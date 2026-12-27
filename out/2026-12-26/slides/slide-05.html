@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#head{left:80px;top:100px;width:900px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:68px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+.pn{font-family:"Unbounded",sans-serif;font-weight:600;font-size:48px;line-height:48px;color:#E8EDF2;text-shadow:-1px -1px 0 rgba(2,6,10,.75),1px 1px 0 rgba(200,214,226,.10);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.pc{width:380px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;color:#D3DBE2;text-shadow:-1px -1px 0 rgba(2,6,10,.7),1px 1px 0 rgba(200,214,226,.08)}
+#guard{left:80px;top:1140px;width:840px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:32px;color:#8C99A3}
+.dg{width:44px;height:70px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:52px;line-height:70px;color:#F2F5F7;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%);mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%)}
+.dg.z{color:#4A545C}
+#tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
+</style></head>
+<body data-breather="true" data-contacts='[{"what":"the meter flange on the brushed panel","shadow":[[527,897,26,10]],"ground":[[527,944,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the meter index tick, the frame one lit mark","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="head">About $10,845<br>per company per year,<br>Interior estimates</div>
+<div class="t dg z" data-decorative style="left:393px;top:610px">0</div>
+<div class="t dg z" data-decorative style="left:443px;top:610px">0</div>
+<div class="t dg" data-decorative style="left:493px;top:610px">4</div>
+<div class="t dg" data-decorative style="left:543px;top:610px">2</div>
+<div class="t dg" data-decorative style="left:593px;top:610px">7</div>
+<div class="t dg" data-decorative style="left:643px;top:610px">1</div>
+<div class="t pn" id="p1n" style="left:110px;top:990px">4,271</div>
+<div class="t pc" id="p1c" style="left:110px;top:1054px">PAPERWORK HOURS A YEAR</div>
+<div class="t pn" id="p2n" style="left:610px;top:990px">$8,263,110</div>
+<div class="t pc" id="p2c" style="left:610px;top:1054px">ESTIMATED TOTAL, UNDISCOUNTED</div>
+<div class="t" id="guard">Interior's estimates, each set on its own basis.</div>
+<div class="t" id="tagtxt" data-decorative>PROPOSED</div>
+<div class="t jb" id="count">05 / 07</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akannunciator.js"></script>
+<script type="module">
+/* SLIDE 05, the breather. One panel-mount elapsed-hour meter on a quiet brushed panel: a
+ * cushion flange with four screws, a turned chrome bezel, a matte dial with a drum window, six
+ * black drums whose curvature the key models, and a glass cover. Front elevation at 1 mm = 1 px
+ * so the drum window stays square to the reader. The drum figures are DOM type laid in the
+ * window, masked top and bottom like a figure rolling on a drum. */
+const PAL = AKANN.PAL, SEED = AKANN.SEED + 5;
+const MC = [540, 645];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 60, max: 72, maxLines: 3 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { flat(); post(); return finish(null); }
+
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: '#1B2731' });
+  const V = AKANN.three(THREE, AKT);
+  const view = V.camera(R, { scale: 1, wx: 0, wz: 0, sx: MC[0], sy: MC[1] });
+  AKT.environment(R, { intensity: 0.8 });
+  R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
+  const M = V.materials({ faceColor: '#34424E' });
+  V.lights(R, { key: 2.3, target: [0, 0, 0], ambient: 0.38, shadowSize: 700 });
+  V.face(R, M);
+
+  const chrome = new THREE.MeshStandardMaterial({ color: new THREE.Color('#D3DAE0'), metalness: 1.0, roughness: 0.22, envMapIntensity: 3.0 });
+  const flangeM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#2A3540'), metalness: 0.35, roughness: 0.45, envMapIntensity: 1.0 });
+  const dialM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#161C21'), metalness: 0.1, roughness: 0.7 });
+  const drumM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1A1F24'), metalness: 0.15, roughness: 0.42, envMapIntensity: 0.9 });
+  const hubM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#2E363D'), metalness: 0.6, roughness: 0.4 });
+  const goldM = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFC72C'), toneMapped: false });
+  const flatLay = (shape, depth, bevel, mat, base) => {
+    const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: !!bevel, bevelThickness: bevel || 0, bevelSize: bevel || 0, bevelSegments: 4, curveSegments: 48 });
+    if (bevel) AKT.creaseNormals(geo, 40);
+    const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.y = base || 0;
+    m.castShadow = true; m.receiveShadow = true; return m;
+  };
+  const rr = (s, x, y, w, h, r) => { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h);
+    s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+  const meter = new THREE.Group();
+
+  /* the cushion flange: a 500 mm square plate with 70 mm corner radii, 6 proud, beveled */
+  const fs = new THREE.Shape(); rr(fs, -250, -250, 500, 500, 70);
+  const flange = flatLay(fs, 2, 5, flangeM, 0); meter.add(flange);
+  /* four panel screws in the flange corners, slotted pan heads */
+  const screws = [];
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((k, i) => {
+    const sg = new THREE.Group(); sg.position.set(k[0] * 196, 6, k[1] * 196);
+    sg.add(AKT.lathe([[11.5, 0], [11.5, 2.5], [10, 5.2], [6, 6.6], [0.01, 7]], M.screw, { segments: 48 }));
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(17, 2.2, 2.4), M.slot); slot.position.y = 6.6; slot.rotation.y = 0.5 + i * 0.9; sg.add(slot);
+    meter.add(sg); screws.push(sg);
+  });
+  /* the turned chrome bezel: outer wall, a rounded crown, a step down to the glass seat */
+  const bezel = AKT.lathe([[221, 6], [222, 12], [219, 24], [210, 31], [196, 32], [184, 29], [178, 24], [176, 20], [172, 19]], chrome, { segments: 160 });
+  meter.add(bezel);
+  /* the dial: matte black, with the drum window cut through it */
+  const ds = new THREE.Shape(); ds.absarc(0, 0, 176, 0, Math.PI * 2, false);
+  const win = new THREE.Path(); rr(win, -152, -37, 304, 74, 6); ds.holes.push(win);
+  meter.add(flatLay(ds, 4, 0, dialM, 10));
+  /* the window's inner chrome frame, a thin bevel around the cut */
+  /* the window's chrome frame: a turned, beveled surround standing 5 proud of the dial, so its
+   * upper-left slope takes the key and its lower-right slope falls into lee */
+  const wf = new THREE.Shape(); rr(wf, -160, -44, 320, 88, 12);
+  const wfh = new THREE.Path(); rr(wfh, -152, -37, 304, 74, 6); wf.holes.push(wfh);
+  meter.add(flatLay(wf, 0.8, 3.4, new THREE.MeshStandardMaterial({ color: new THREE.Color('#AEB8C0'), metalness: 1.0, roughness: 0.3, envMapIntensity: 2.2 }), 14));
+  /* the drum well behind the window */
+  const well = new THREE.Mesh(new THREE.BoxGeometry(320, 4, 100), M.well); well.position.set(0, -70, 0); meter.add(well);
+  /* six drums on one axle, each 44 wide, radius 42, with a hub disc between them */
+  for (let i = 0; i < 6; i++) {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 44, 96, 1), drumM);
+    d.rotation.z = Math.PI / 2; d.position.set(-125 + i * 50, -34, 0); d.castShadow = true; d.receiveShadow = true; meter.add(d);
+    if (i < 6) { const h = new THREE.Mesh(new THREE.CylinderGeometry(40, 40, 6, 64, 1), hubM);
+      h.rotation.z = Math.PI / 2; h.position.set(-125 + i * 50 + 25, -36, 0); meter.add(h); }
+  }
+  /* the gold index tick: a small engraved wedge above the window centre */
+  const ts = new THREE.Shape(); ts.moveTo(-7, 58); ts.lineTo(7, 58); ts.lineTo(0, 48); ts.lineTo(-7, 58);
+  const tick = flatLay(ts, 0.6, 0, goldM, 14.2); tick.castShadow = false; meter.add(tick);
+  /* a hairline ring printed on the dial, an engraved reference circle */
+  const ringM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#3A444C'), roughness: 0.6 });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(150, 151.6, 160), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = 14.1; meter.add(ring);
+  /* the glass cover, seated in the bezel step */
+  /* the cover glass itself is carried by the 2D key reflection in post(): a rasterised shell prints milk */
+  AKT.add(R, meter);
+
+  /* the PROPOSED tag on a wire to the upper left flange screw, hanging off the flange to the left */
+  const tw = view.toWorld(204, 478);
+  const tag = V.tag(R, M, { x: tw[0], z: tw[1], w: 150, h: 40, angle: -0.2, lift: 3, anchor: [-196, 9, -196] });
+
+  AKT.contactShadow(R, flange, { y: 0, height: 26, blur: 2.6, darkness: 1.6, opacity: 0.95 });
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { flat(); post(); return finish(null); }
+  post();
+
+  /* the tag's DOM label, laid on the card through the same projection */
+  const c0 = AKT.projectPoint(R, ...tag.corners[0]), c1 = AKT.projectPoint(R, ...tag.corners[1]), c3 = AKT.projectPoint(R, ...tag.corners[3]);
+  const ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);
+  const tt = document.getElementById('tagtxt');
+  const ux = Math.cos(ang), uy = Math.sin(ang), vx = -uy, vy = ux;
+  const cardH = Math.hypot(c3.x - c0.x, c3.y - c0.y);
+  const ox = c3.x + ux * 12 + vx * ((cardH - 16) / 2), oy = c3.y + uy * 12 + vy * ((cardH - 16) / 2);
+  tt.style.left = ox.toFixed(1) + 'px'; tt.style.top = oy.toFixed(1) + 'px';
+  tt.style.transform = 'rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
+  return finish({ R, meter, tag });
+
+  /* the lower panel: two equal engraved lamacoid plates, the seam and its screws, all 2D on top */
+  function post() {
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    const rnd = AK.rng(SEED);
+    /* the flange's cast on the steel, down-right from the key, clipped to outside the flange so
+     * only the panel darkens: a tight contact core and a wide soft cast */
+    cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1350); rrPath(290, 395, 500, 500, 70); cx.clip('evenodd');
+    cx.shadowColor = 'rgba(0,0,0,0.62)'; cx.shadowBlur = 22; cx.shadowOffsetX = 10; cx.shadowOffsetY = 14;
+    cx.fillStyle = '#000'; rrp(290, 395, 500, 500, 70); cx.fill();
+    cx.shadowColor = 'rgba(0,0,0,0.8)'; cx.shadowBlur = 4; cx.shadowOffsetX = 2; cx.shadowOffsetY = 3;
+    cx.fill(); cx.restore();
+    /* the flange's fillet in two tones: a lit rim along its upper-left edges, lee along its lower right */
+    cx.save(); cx.lineWidth = 4; cx.lineCap = 'round'; cx.filter = 'blur(0.8px)';
+    const rimL = cx.createLinearGradient(290, 395, 790, 895); rimL.addColorStop(0, 'rgba(214,226,236,0.36)'); rimL.addColorStop(0.42, 'rgba(214,226,236,0.12)'); rimL.addColorStop(0.55, 'rgba(214,226,236,0)');
+    cx.strokeStyle = rimL; cx.beginPath(); cx.moveTo(289, 860); cx.lineTo(289, 465); cx.arcTo(289, 394, 360, 394, 71); cx.lineTo(755, 394); cx.stroke();
+    const rimD = cx.createLinearGradient(790, 895, 290, 395); rimD.addColorStop(0, 'rgba(2,5,8,0.75)'); rimD.addColorStop(0.45, 'rgba(2,5,8,0.2)'); rimD.addColorStop(0.6, 'rgba(2,5,8,0)');
+    cx.strokeStyle = rimD; cx.beginPath(); cx.moveTo(791, 430); cx.lineTo(791, 825); cx.arcTo(791, 896, 720, 896, 71); cx.lineTo(325, 896); cx.stroke();
+    cx.restore();
+    /* the drum window: ambient occlusion into the well, heaviest under the frame's upper-left lip */
+    cx.save(); rrp(388, 608, 304, 74, 6); cx.clip();
+    const aoT = cx.createLinearGradient(0, 608, 0, 622); aoT.addColorStop(0, 'rgba(0,0,0,0.85)'); aoT.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = aoT; cx.fillRect(388, 608, 304, 14);
+    const aoB = cx.createLinearGradient(0, 682, 0, 672); aoB.addColorStop(0, 'rgba(0,0,0,0.6)'); aoB.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = aoB; cx.fillRect(388, 672, 304, 10);
+    const aoL = cx.createLinearGradient(388, 0, 398, 0); aoL.addColorStop(0, 'rgba(0,0,0,0.75)'); aoL.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = aoL; cx.fillRect(388, 608, 10, 74);
+    const aoR = cx.createLinearGradient(692, 0, 685, 0); aoR.addColorStop(0, 'rgba(0,0,0,0.5)'); aoR.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = aoR; cx.fillRect(685, 608, 7, 74);
+    /* each drum turns away top and bottom: dark at the ends, a soft key sheen just above centre */
+    for (let i = 0; i < 6; i++) {
+      const x = 393 + i * 50;
+      const dg = cx.createLinearGradient(0, 608, 0, 682);
+      dg.addColorStop(0, 'rgba(0,0,0,0.85)'); dg.addColorStop(0.24, 'rgba(0,0,0,0.3)'); dg.addColorStop(0.4, 'rgba(210,224,236,0.07)');
+      dg.addColorStop(0.5, 'rgba(0,0,0,0)'); dg.addColorStop(0.7, 'rgba(0,0,0,0.25)'); dg.addColorStop(1, 'rgba(0,0,0,0.85)');
+      cx.fillStyle = dg; cx.fillRect(x - 1, 608, 46, 74);
+      cx.fillStyle = 'rgba(0,0,0,0.55)'; cx.fillRect(x + 44.5, 608, 4.5, 74);
+    }
+    cx.restore();
+    /* the frame, modelled in light: a raised chrome bevel whose upper-left slopes take the key and
+     * whose lower-right slopes fall into lee, then the step down into the well (a dark inner
+     * edge under the lit lip, a pale one where the lower-right inner wall faces the key) */
+    cx.save(); cx.beginPath(); rrPath(376.5, 597.5, 327, 95, 15); rrPath(388, 608, 304, 74, 6); cx.clip('evenodd');
+    const fv = cx.createLinearGradient(0, 597.5, 0, 692.5);
+    fv.addColorStop(0, '#DCE4EA'); fv.addColorStop(0.04, '#F4F8FB'); fv.addColorStop(0.075, '#B4BEC6'); fv.addColorStop(0.11, '#5E6A74');
+    fv.addColorStop(0.885, '#56626C'); fv.addColorStop(0.925, '#2A333B'); fv.addColorStop(0.97, '#11171C'); fv.addColorStop(1, '#0B1014');
+    cx.fillStyle = fv; cx.fillRect(370, 590, 340, 110);
+    const fh = cx.createLinearGradient(376.5, 0, 703.5, 0);
+    fh.addColorStop(0, 'rgba(236,242,247,0.55)'); fh.addColorStop(0.035, 'rgba(160,172,182,0.25)'); fh.addColorStop(0.06, 'rgba(0,0,0,0)');
+    fh.addColorStop(0.94, 'rgba(0,0,0,0)'); fh.addColorStop(0.965, 'rgba(0,0,0,0.45)'); fh.addColorStop(1, 'rgba(0,0,0,0.2)');
+    cx.fillStyle = fh; cx.fillRect(370, 590, 340, 110);
+    cx.restore();
+    cx.save(); cx.lineWidth = 1.2;
+    cx.strokeStyle = 'rgba(2,5,8,0.9)'; cx.beginPath(); cx.moveTo(388.6, 676); cx.lineTo(388.6, 614); cx.arcTo(388.6, 608.6, 394, 608.6, 5.4); cx.lineTo(686, 608.6); cx.stroke();
+    cx.strokeStyle = 'rgba(200,214,226,0.42)'; cx.beginPath(); cx.moveTo(394, 681.4); cx.lineTo(686, 681.4); cx.arcTo(691.4, 681.4, 691.4, 676, 5.4); cx.lineTo(691.4, 614); cx.stroke();
+    cx.restore();
+    /* the seam: a 2 px groove with a lit lower lip, four domed screws on the lower panel */
+    cx.fillStyle = '#05090D'; cx.fillRect(0, 1209, 1080, 2);
+    cx.fillStyle = '#4A5864'; cx.fillRect(0, 1211, 1080, 1);
+    const low = cx.createLinearGradient(0, 1212, 0, 1350); low.addColorStop(0, 'rgba(6,10,14,0.06)'); low.addColorStop(1, 'rgba(6,10,14,0.36)');
+    cx.fillStyle = low; cx.fillRect(0, 1212, 1080, 138);
+    const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(190,206,220,0.06)'); lee.addColorStop(0.45, 'rgba(0,0,0,0)'); lee.addColorStop(1, 'rgba(0,0,0,0.16)');
+    cx.fillStyle = lee; cx.fillRect(0, 1212, 1080, 138);
+    [130, 400, 680, 950].forEach((x, i) => screw2d(x, 1240, 9, 0.4 + i * 0.7));
+    /* the plates: 420 x 150 two-ply lamacoid, proud 2, a two-part cast down-right, a two-tone
+     * bevel (lit top and left, lee bottom and right); the type is cut through the face (DOM above,
+     * an inner shadow on its upper-left walls) */
+    [[80, 960], [580, 960]].forEach(([x, y]) => {
+      cx.save(); cx.shadowColor = 'rgba(0,0,0,0.5)'; cx.shadowBlur = 22; cx.shadowOffsetX = 8; cx.shadowOffsetY = 10;
+      cx.fillStyle = '#111A21'; rrp(x, y, 420, 150, 8); cx.fill(); cx.restore();
+      cx.save(); cx.shadowColor = 'rgba(0,0,0,0.75)'; cx.shadowBlur = 2.5; cx.shadowOffsetX = 1.5; cx.shadowOffsetY = 2;
+      cx.fillStyle = '#111A21'; rrp(x, y, 420, 150, 8); cx.fill(); cx.restore();
+      const fc = cx.createLinearGradient(x, y, x + 300, y + 260);
+      fc.addColorStop(0, '#24323C'); fc.addColorStop(1, '#17212A');
+      cx.fillStyle = fc; rrp(x, y, 420, 150, 8); cx.fill();
+      /* fine satin texture on the plastic face */
+      cx.save(); rrp(x + 1.5, y + 1.5, 417, 147, 6.5); cx.clip();
+      for (let k = 0; k < 160; k++) { const yy = y + rnd() * 150, xx = x + rnd() * 420 - 60;
+        cx.strokeStyle = 'rgba(255,255,255,' + (0.008 + rnd() * 0.018).toFixed(3) + ')'; cx.lineWidth = 0.6;
+        cx.beginPath(); cx.moveTo(xx, yy); cx.lineTo(xx + 60 + rnd() * 140, yy); cx.stroke(); }
+      cx.restore();
+      /* the bevel: 1.5 px lit on the top and left edges, 1.5 px lee on the bottom and right */
+      cx.save(); cx.lineWidth = 1.5; cx.lineCap = 'round';
+      cx.strokeStyle = '#8C99A3'; cx.beginPath();
+      cx.moveTo(x + 0.75, y + 150 - 8); cx.lineTo(x + 0.75, y + 8); cx.arcTo(x + 0.75, y + 0.75, x + 8, y + 0.75, 7.25); cx.lineTo(x + 420 - 8, y + 0.75); cx.stroke();
+      cx.strokeStyle = '#0A141E'; cx.beginPath();
+      cx.moveTo(x + 420 - 0.75, y + 8); cx.lineTo(x + 420 - 0.75, y + 150 - 8); cx.arcTo(x + 420 - 0.75, y + 150 - 0.75, x + 420 - 8, y + 150 - 0.75, 7.25); cx.lineTo(x + 8, y + 150 - 0.75); cx.stroke();
+      cx.restore();
+      /* two domed screws at the right end, clear of the type */
+      screw2d(x + 396, y + 24, 6, 0.3); screw2d(x + 396, y + 126, 6, 1.9);
+    });
+    AKPOST.reserve(cx, [[80, 1136, 600, 40], [80, 1282, 170, 20]], { color: '#16212A', feather: 10, strength: 0.4 });
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.05, lift: [0.006, 0.01, 0.016],
+      gain: [1.0, 1.0, 1.01], vignette: 0.2, bloom: { threshold: 0.85, strength: 0.14, radius: 5 },
+      grain: { amount: 0.035, size: 1, seed: SEED }, dither: true });
+    /* a soft reflection of the key on the glass, upper left of the cover */
+    cx.save(); cx.beginPath(); cx.arc(MC[0], MC[1], 174, 0, Math.PI * 2); cx.clip();
+    cx.translate(MC[0] - 70, MC[1] - 95); cx.rotate(-0.7); cx.scale(1, 0.32);
+    const gl = cx.createRadialGradient(0, 0, 0, 0, 0, 150);
+    gl.addColorStop(0, 'rgba(255,255,255,0.13)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = gl; cx.beginPath(); cx.arc(0, 0, 150, 0, Math.PI * 2); cx.fill(); cx.restore();
+    /* the index tick, re-stamped flat after the grade so it prints the deck's exact gold */
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.moveTo(531, 585); cx.lineTo(549, 585); cx.lineTo(540, 598); cx.closePath(); cx.fill();
+    AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [520, 578, 40, 30] });
+  }
+  function rrPath(x, y, w, h, r) { cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r);
+    cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+  function rrp(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r);
+    cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+  function screw2d(x, y, r, a) {
+    /* a domed pan head: cast down-right, a dark rim, a radial dome lit from the upper left, the slot */
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,0.7)'; cx.shadowBlur = 2.5; cx.shadowOffsetX = 1.5; cx.shadowOffsetY = 2;
+    cx.fillStyle = '#2A333B'; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill(); cx.restore();
+    const g = cx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.05, x, y, r);
+    g.addColorStop(0, '#EEF3F6'); g.addColorStop(0.35, '#A7B2BA'); g.addColorStop(0.8, '#55616B'); g.addColorStop(1, '#2E3840');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r - 0.5, 0, Math.PI * 2); cx.fill();
+    cx.save(); cx.translate(x, y); cx.rotate(a);
+    cx.fillStyle = 'rgba(8,12,16,0.9)'; cx.fillRect(-r * 0.78, -r * 0.11, r * 1.56, r * 0.22);
+    cx.fillStyle = 'rgba(230,238,244,0.35)'; cx.fillRect(-r * 0.78, r * 0.11, r * 1.56, Math.max(0.5, r * 0.06));
+    cx.restore();
+  }
+  function finish(S) {
+    let mt = [290, 395, 500, 500], tg = [128, 440, 160, 76];
+    if (S) { const b = AKT.screenBox(R, S.meter); mt = [b.x, b.y, b.w, b.h].map(Math.round);
+      const t = AKT.screenBox(R, S.tag.card); tg = [t.x, t.y, t.w, t.h].map(Math.round); }
+    window.__akMotifs = [
+      { what: 'the elapsed-hour meter reading 4,271 hours', rect: mt },
+      { what: 'the PROPOSED tag wired to the flange screw', rect: tg },
+      { what: 'two equal engraved plates', rect: [80, 960, 920, 150] }];
+    return true;
+  }
+  function flat() {
+    /* designed Canvas fallback: a gradient-solid meter with the same window */
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    const g = cx.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#24313B'); g.addColorStop(1, '#151F28');
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+    cx.fillStyle = '#1E262D'; rrp(290, 395, 500, 500, 70); cx.fill();
+    const b = cx.createLinearGradient(320, 420, 760, 870); b.addColorStop(0, '#E6ECF0'); b.addColorStop(0.5, '#7E8A93'); b.addColorStop(1, '#2C353C');
+    cx.fillStyle = b; cx.beginPath(); cx.arc(MC[0], MC[1], 221, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#0F1418'; cx.beginPath(); cx.arc(MC[0], MC[1], 176, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#1A1F24'; rrp(388, 608, 304, 74, 6); cx.fill();
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.moveTo(533, 587); cx.lineTo(547, 587); cx.lineTo(540, 597); cx.fill();
+  }
+})();
+</script></body></html>
