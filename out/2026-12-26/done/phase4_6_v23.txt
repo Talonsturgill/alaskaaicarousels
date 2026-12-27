@@ -1,0 +1,6 @@
+STATUS: SPAWN
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p3-velocity-producer-3.md
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p3-velocity-producer-4.md
+AFTER: velocity Phase 3 fact-checker sign-off of narration.json for 2026-12-26-velocity-2 and -3; reads /home/user/velocity-worktree/out/2026-12-26-velocity-2/room/handoff.md and /home/user/velocity-worktree/out/2026-12-26-velocity-3/room/handoff.md
+FILES: briefs 4.6-p3-velocity-producer-3.md and -4.md; $VW/out/velocity/2026-12-26-velocity-2/voice_mode.json; $VW/out/velocity/2026-12-26-velocity-3/ak_rows_grep.txt; rooms $VW/out/2026-12-26-velocity-2/room and -3/room (init); out/2026-12-26/HANDOFF.md
+NOTE: claims_check PASS ed 2 18/18, ed 3 17/17; lead facts read at primary. Ed 3's "3 of 8 AK LID" is killed in claims.json, but the local FOICU csv shows 8 AK rows and 3 LID (ak_rows_grep.txt). The sign-off fact-checker may revive it. Checkpoint saved.

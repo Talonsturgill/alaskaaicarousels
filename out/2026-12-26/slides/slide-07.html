@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#070D13}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#5A6873}
+#ask{left:80px;top:100px;width:900px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:70px;line-height:1.04;letter-spacing:-0.02em;color:#F4F8FF}
+#date{left:80px;top:452px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:28px;line-height:1.32;color:#8C99A3}
+#wm{left:122px;top:1205px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:30px;line-height:30px;letter-spacing:0.02em;color:#F4F8FF}
+#pol{position:absolute;left:80px;top:1206px;width:28px;height:28px;z-index:3}
+#tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the ACK button, the reader act, and the Polaris","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="t" id="ask">If half the rigs were never audited, <br>who checks the cyber assessment?</div>
+<div class="t" id="date">Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.</div>
+<svg id="pol" viewBox="-14 -14 28 28" data-decorative><path d="M0,-14 C1.2,-4 4,-1.2 14,0 C4,1.2 1.2,4 0,14 C-1.2,4 -4,1.2 -14,0 C-4,-1.2 -1.2,-4 0,-14Z" fill="#FFC72C"/></svg>
+<div class="t" id="wm">ALASKA.AI</div>
+<div class="t" id="tagtxt" data-decorative>PROPOSED</div>
+<div class="t jb" id="count">07 / 07</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akannunciator.js"></script>
+<script type="module">
+/* SLIDE 07, the close. The 01 panel with every window off, rendered once from the shared
+ * scene and screened to a 35 degree halftone, so its bezel's lit face and lee survive only as
+ * dot size; the one lit object is the gold ACK button in its guard ring, drawn last. */
+const SEED = AKANN.SEED + 7;
+const PC = [540, 820];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('ask'), { min: 64, max: 70, maxLines: 4 });
+  AK.fitText(document.getElementById('date'), { min: 26, max: 28, maxLines: 2 });
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const src = document.createElement('canvas'); src.width = 2160; src.height = 2700;
+  let ok = false, panBox = [290, 570, 500, 500];
+  try {
+    const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+    const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+    await new Promise(r => setTimeout(r, 0));
+    if (AKT.webglOK()) {
+      const R = AKT.setup(src, { w: 1080, h: 1350, exposure: 1.0, supersample: 2, bg: '#0A141E' });
+      const V = AKANN.three(THREE, AKT);
+      const view = V.camera(R, { scale: 1, wx: 0, wz: 0, sx: PC[0], sy: PC[1] });
+      AKT.environment(R, { intensity: 0.7 });
+      R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
+      const M = V.materials();
+      V.lights(R, { key: 2.6, target: [0, 0, 0], ambient: 0.4 });
+      V.face(R, M);
+      const pan = V.panel(R, M, { cx: 0, cz: 0, cols: 10, rows: 10, pitch: 46, lens: 37, state: AKANN.states(100, {}), pad: 22, proud: 22 });
+      V.desk(R, M, { zHinge: view.toWorld(0, 1078)[1], len: 400 });
+      AKT.contactShadow(R, pan.bezel, { y: 0, height: 24, blur: 3.0, darkness: 1.25, opacity: 0.8 });
+      const snap = await AKT.snapshot(R);
+      if (snap.ok) { ok = true; const b = AKT.screenBox(R, pan.bezel); panBox = [b.x, b.y, b.w, b.h].map(Math.round); }
+    }
+  } catch (e) { ok = false; }
+  const sc = src.getContext('2d');
+  if (!ok) {
+    /* fallback halftone source: the 2D builder's elevation of the same panel */
+    sc.setTransform(2, 0, 0, 2, 0, 0);
+    sc.fillStyle = '#0A141E'; sc.fillRect(0, 0, 1080, 1350);
+    const dg = sc.createLinearGradient(0, 1078, 0, 1350); dg.addColorStop(0, '#5A6874'); dg.addColorStop(1, '#141E27');
+    sc.fillStyle = dg; sc.fillRect(0, 1078, 1080, 272);
+    AKANN.panel2d(sc, { x: 310, y: 590, cols: 10, rows: 10, pitch: 46, lens: 37, state: AKANN.states(100, {}), pad: 22 });
+  }
+
+  /* ---- the halftone: 35 degree screen, 7 px cell, dot radius from luminance ---------------- */
+  const px = sc.getImageData(0, 0, 2160, 2700).data;
+  const lum = (x, y) => { const i = ((Math.round(y * 2) * 2160) + Math.round(x * 2)) * 4;
+    return (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255; };
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = '#070D13'; cx.fillRect(0, 0, 1080, 1350);
+  const A = 35 * Math.PI / 180, ca = Math.cos(A), sa = Math.sin(A), cell = 7;
+  /* levels: stretch the render's range so the bezel's lit face prints as full dots */
+  const lo = 0.07, hi = ok ? 0.55 : 0.6;
+  cx.fillStyle = '#34414B';
+  for (let v = -1400; v < 1400; v += cell) for (let u = -1400; u < 1600; u += cell) {
+    const x = u * ca - v * sa + 540, y = u * sa + v * ca + 675;
+    if (x < -4 || x > 1084 || y < 560 || y > 1354) continue;
+    let t = Math.min(1, Math.max(0, (lum(Math.min(1079, Math.max(0, x)), Math.min(1349, Math.max(0, y))) - lo) / (hi - lo)));
+    t = Math.pow(t, 0.8);
+    const fade = Math.min(1, (y - 560) / 70);          // the dots rise out of the dark ground
+    const r = Math.sqrt(t) * cell * 0.56 * fade;
+    if (r < 0.35) continue;
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+  }
+  /* the wordmark sits on the desk's darkest field: hold the dots back under it */
+  AKPOST.reserve(cx, [[80, 1196, 340, 46], [80, 1282, 170, 20]], { color: '#070D13', feather: 26, strength: 0.7 });
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.04, lift: [0.004, 0.006, 0.01],
+    gain: [1.0, 1.0, 1.0], vignette: 0.22, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+
+  /* ---- the ACK button, after the grade: guard ring, steel collar, gold cap ---------------- */
+  const B = [800, 1190];
+  /* contact shadow of the guard ring and collar on the desk, two-part, down-right */
+  shadowDisc(B[0] + 7, B[1] + 10, 104, 30, 0.55); shadowDisc(B[0] + 3, B[1] + 4, 98, 6, 0.7);
+  /* the guard ring: a raised steel torus, lit upper left */
+  ring(B[0], B[1], 98, 80, ['#C3CCD3', '#5F6C76', '#1C252D']);
+  cx.fillStyle = '#0B1117'; cx.beginPath(); cx.arc(B[0], B[1], 80, 0, Math.PI * 2); cx.fill();
+  /* the collar, with the cap's contact shadow on it */
+  ring(B[0], B[1], 68, 54, ['#E2E8EC', '#7E8A93', '#2A333A']);
+  shadowDisc(B[0] + 3, B[1] + 5, 54, 7, 0.75);
+  /* the cap: darker skirt, then the crown, gradient solid, a white crescent upper left */
+  cx.fillStyle = '#C98F12'; cx.beginPath(); cx.arc(B[0], B[1], 52, 0, Math.PI * 2); cx.fill();
+  const crown = cx.createLinearGradient(B[0] - 40, B[1] - 40, B[0] + 40, B[1] + 40);
+  crown.addColorStop(0, '#FFD966'); crown.addColorStop(0.5, '#FFC72C'); crown.addColorStop(1, '#E6A915');
+  cx.fillStyle = crown; cx.beginPath(); cx.arc(B[0] - 0.5, B[1] - 0.5, 48.5, 0, Math.PI * 2); cx.fill();
+  cx.save(); cx.beginPath(); cx.arc(B[0], B[1], 48, 0, Math.PI * 2); cx.clip();
+  cx.strokeStyle = 'rgba(255,255,255,0.75)'; cx.lineWidth = 4; cx.lineCap = 'round';
+  cx.beginPath(); cx.arc(B[0] + 2, B[1] + 2, 38, Math.PI * 1.08, Math.PI * 1.42); cx.stroke();
+  cx.restore();
+  /* the cap's glow on its own collar and the ring's inner wall */
+  cx.save(); cx.globalCompositeOperation = 'screen';
+  const glow = cx.createRadialGradient(B[0], B[1], 50, B[0], B[1], 96);
+  glow.addColorStop(0, 'rgba(255,199,44,0.28)'); glow.addColorStop(1, 'rgba(255,199,44,0)');
+  cx.fillStyle = glow; cx.beginPath(); cx.arc(B[0], B[1], 96, 0, Math.PI * 2); cx.fill(); cx.restore();
+
+  /* ---- the PROPOSED tag, hung on a wire from the guard ring, a blank line under the word ---- */
+  const T = { x: 572, y: 1236, w: 140, h: 58, a: -0.06 };
+  cx.save(); cx.translate(T.x, T.y); cx.rotate(T.a);
+  cx.save(); cx.shadowColor = 'rgba(0,0,0,0.6)'; cx.shadowBlur = 10; cx.shadowOffsetX = 4; cx.shadowOffsetY = 6;
+  tagPath(T.w, T.h); cx.fillStyle = '#B9AA82'; cx.fill(); cx.restore();
+  const mg = cx.createLinearGradient(0, 0, T.w, T.h); mg.addColorStop(0, '#CDBE94'); mg.addColorStop(1, '#A8996F');
+  tagPath(T.w, T.h); cx.fillStyle = mg; cx.fill();
+  cx.strokeStyle = 'rgba(42,42,36,0.55)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(12, 42); cx.lineTo(T.w - 30, 42); cx.stroke();
+  cx.fillStyle = '#E9EDF0'; cx.beginPath(); cx.arc(T.w - 15, T.h / 2, 5, 0, Math.PI * 2); cx.fill();
+  cx.fillStyle = '#070D13'; cx.beginPath(); cx.arc(T.w - 15, T.h / 2, 2.6, 0, Math.PI * 2); cx.fill();
+  cx.restore();
+  const eye = [T.x + Math.cos(T.a) * (T.w - 15) - Math.sin(T.a) * (T.h / 2), T.y + Math.sin(T.a) * (T.w - 15) + Math.cos(T.a) * (T.h / 2)];
+  const hook = [B[0] - 92, B[1] + 34];
+  cx.strokeStyle = '#B8C2CA'; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(eye[0], eye[1]);
+  cx.quadraticCurveTo((eye[0] + hook[0]) / 2, Math.max(eye[1], hook[1]) + 12, hook[0], hook[1]); cx.stroke();
+  const tt = document.getElementById('tagtxt');
+  tt.style.left = (T.x + 12 * Math.cos(T.a) - 14 * Math.sin(T.a)).toFixed(1) + 'px';
+  tt.style.top = (T.y + 12 * Math.sin(T.a) + 14 * Math.cos(T.a)).toFixed(1) + 'px';
+  tt.style.transform = 'rotate(' + (T.a * 180 / Math.PI).toFixed(2) + 'deg)';
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [748, 1138, 104, 104] });
+
+  window.__akMotifs = [
+    { what: 'the dark annunciator in halftone, all 100 windows off', rect: panBox },
+    { what: 'the gold ACK button in its guard ring', rect: [702, 1092, 196, 196] },
+    { what: 'the PROPOSED tag with a blank line', rect: [566, 1224, 150, 70] }];
+  window.__s07 = { webgl: ok };
+  return true;
+
+  function shadowDisc(x, y, r, blur, a) {
+    cx.save(); cx.shadowColor = `rgba(0,0,0,${a})`; cx.shadowBlur = blur * 2; cx.shadowOffsetX = 4000; cx.shadowOffsetY = 0;
+    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(x - 2000, y, r, 0, Math.PI * 2); cx.fill(); cx.restore();
+  }
+  function ring(x, y, ro, ri, c) {
+    const g = cx.createLinearGradient(x - ro, y - ro, x + ro, y + ro);
+    g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]);
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, ro, 0, Math.PI * 2); cx.arc(x, y, ri, 0, Math.PI * 2, true); cx.fill('evenodd');
+    /* the inner wall, lit opposite: lee at upper left, lit lower right */
+    const w = cx.createLinearGradient(x - ri, y - ri, x + ri, y + ri);
+    w.addColorStop(0, 'rgba(10,14,18,0.7)'); w.addColorStop(1, 'rgba(200,210,218,0.35)');
+    cx.strokeStyle = w; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, ri + 1.5, 0, Math.PI * 2); cx.stroke();
+  }
+  function tagPath(w, h) { const c = 12; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(w - c, 0); cx.lineTo(w, c); cx.lineTo(w, h - c); cx.lineTo(w - c, h); cx.lineTo(0, h); cx.closePath(); }
+})();
+</script></body></html>

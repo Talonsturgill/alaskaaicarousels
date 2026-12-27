@@ -127,3 +127,23 @@
 - OPEN, released copy carries wording the checker refused (NOT changed): slide 01 body "of active offshore drilling rigs audited in three years" and slide 02 label "AUDITED IN THE PAST THREE YEARS" drop SEMS from the 27%; slide 02 headline "50% had never been audited at all" carries "at all". Caption "Alaska is in it by reach through one audit clause..." and "...platform equipment, not AI." are borderline (not stated as named; not "none of it AI"). Main session decides on a slide_copy_corrections round.
 - Build producer brief: briefs/6-6-velocity-producer-2.md (voice, plan, stills, animatic; STOP for the full panel). Gemini 0/18.
 - COPY CORRECTION (main, after fact-checker's Reel verdict): slides 01 and 02 now say "had a SEMS audit in three years", "SEMS AUDIT IN THE PAST THREE YEARS" and "50% had never been audited" in copy.json, storyboard.md and both slide HTML files. Phase 7/8: re-render 01 and 02, re-check fit, re-run caption_check --copy and plan_drift.
+## Phase 4.6 editions 2 and 3, Phase 2 claims to the script producers (runner v23): SPAWN
+- claims_check PASS: ed 2 18/18 (claims.json C01-C18), ed 3 17/17 (C01-C17), both in $VW/out/velocity/<edition>/. Lead facts read myself: White House fact sheet Dec 23 signing line; FR 2026-25968 Dec 22 (open noon ET, Feb 26 2027 deadline, approx $3,465,000, $25,000 max SI initiative).
+- Rooms opened: director_room.py init 2026-12-26-velocity-2 and -3 --lane velocity (round brief, cap 3). voice_mode false for both (ed 2 voice_mode.json written).
+- Script producer briefs: out/2026-12-26/briefs/4.6-p3-velocity-producer-3.md (ed 2) and -4.md (ed 3), all claim limits + ed 1's four second-check lessons + the "Super Intelligence" rule.
+- OPEN ed 3: "3 of 8 AK credit unions LID" is KILLED in claims.json, but my csv parse of the local FOICU file confirms 8 AK rows, 3 LID ($VW/out/velocity/2026-12-26-velocity-3/ak_rows_grep.txt). Briefs forbid "of eight" unless a fact-checker revives it at sign-off.
+- OPEN ed 3: my FR read returned "This can include projects that feature Super Intelligence (SI) services and products that can be used by credit unions to improve services for members." C09 still quotes only the phrase. The sign-off fact-checker can widen it.
+- Next: after each script producer, a fact-checker signs that edition's narration.json, then ONE build producer each. Checkpoint saved.
+## Phase 4.6 edition 3 (2026-12-26-velocity-3), Phase 3 fact-check fixes + sign-off: SPAWN build producer
+- Applied narration_check.json word for word: lines 1 and 5, hooks 1 to 3, copy.json document_title and deck_summary_line ($25,000 now per grant; "can apply" -> clear the first bar / hold the required designation).
+- Lint L3 refused 96 words: line 2 trimmed "which is" (meaning unchanged). reel_voice --lint --film clean, 94 words; style_lint clean on both copy fields. hook_who/hook_stake unchanged.
+- SIGNED narration.json fact_check {fact-checker, lines_sha256 3c79d2e1...2cfe, open_flags []}. Room beats.json (payoff, 1, 5), brief.json (proposition, payoff, mandatories 1 and 5) synced; room handoff.md appended.
+- Build producer brief: out/2026-12-26/briefs/4.6-p3-velocity-producer-6.md. Gemini 0/18. Room deadline 10:06Z.
+- Next: after the build producer, a fresh video-judge scores the cut, then cut --score.
+## Phase 4.6 edition 2 (2026-12-26-velocity-2), Phase 3 fact-check fixes + sign-off (runner v2b): SPAWN build producer
+- Applied narration_check.json: lines 3, 6, hooks 1 to 3, copy.json document_title + deck_summary_line ("compete to host AI research hubs", digital ag one focus).
+- Lint L3 (104 words) and H3 forced smallest edits: line 1 = checker's hook 2 framing "Alaska's land-grant university can compete to host AI research hubs under the farm bill"; lines 2, 4 "AI" for "artificial intelligence"; line 6 drops "and no dollar figure" (line 5 says it). Lint clean, 94 words.
+- SIGNED narration.json fact_check {fact-checker, lines_sha256 36838e1e...03f3c5, open_flags []}. Room beats.json/brief.json synced (hub eligibility only, never 7207 grants); room handoff.md appended.
+- Build producer brief: out/2026-12-26/briefs/4.6-p3-velocity-producer-5.md. Room deadline 10:06Z. Gemini 0/18.
+- OPEN (all three editions): per-platform captions (captions/<platform>.txt) do not exist yet for editions 1 to 3; each must be checked against its claims.json (and the fact-checker limits) before publish.
+- Next: after the build producer, a fresh video-judge scores the cut (cut_score.json + film_review.json), then cut --score.

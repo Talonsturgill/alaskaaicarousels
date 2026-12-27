@@ -1,0 +1,8 @@
+The script stage for 2026-12-26-velocity-2 is done. The brief (10 claims signed) and the six beats are submitted, and the room is in round `voice`. No Gemini takes spent (0 of 18 for this post, 13 of 60 for the run).
+- Brief and beats: /home/user/velocity-worktree/out/2026-12-26-velocity-2/room/brief.json and beats.json
+- Narration: /home/user/velocity-worktree/out/velocity/2026-12-26-velocity-2/narration.json, six lines and 93 words, last line paused 0.7 s. The `--film` lint is clean. It is not yet signed (no `fact_check` block).
+- Copy: /home/user/velocity-worktree/out/velocity/2026-12-26-velocity-2/copy.json
+- Line 1: "December 23rd, Alaska's land-grant university can compete for farm AI research under a newly signed law."
+- For the fact-checker: line 1 makes UAF the subject only as an eligible school. Line 3's "schools like it" is the 1862 class. Line 6's "Until Congress appropriates money" paraphrases "subject to the availability of appropriations" (C09).
+- Handoff and next step (sign narration.json, then the build producer voices it once): /home/user/velocity-worktree/out/2026-12-26-velocity-2/room/handoff.md
+- At voicing, check in voice_timing.json that "compete" (word 9) starts by 3.15 s.

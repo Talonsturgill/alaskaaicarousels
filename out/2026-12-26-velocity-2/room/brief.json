@@ -1,0 +1,101 @@
+{
+ "edition": "2026-12-26-velocity-2",
+ "producer": "velocity-producer",
+ "proposition": "The farm bill signed December 23rd lets Alaska's land-grant university compete to host USDA AI research hubs and allows research grants for agricultural uses of AI, but it names no dollar amount and every hub depends on appropriations.",
+ "viewer": "An Alaskan scrolling LinkedIn who cares about the state's university, farms and land and has not heard the new farm bill touches AI research.",
+ "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says every hub depends on appropriations and UAF is eligible to compete, with no award.",
+ "mandatories": [
+  "The law allows and authorizes: 'may be made' (C07), 'at least one' hub and 'subject to the availability of appropriations' (C09) stay in the meaning",
+  "No hub exists, no grant has been made, no rule written; never say money is coming to Alaska, UAF applied or UAF will host (C12)",
+  "1862 Institutions are one class of eligible hosts ('include', C10), never the only one",
+  "Say 'Alaska's land-grant university' or 'UAF', never 'an 1862 Institution' as a bare fact (C15, C16)",
+  "No provision names Alaska; never claim 7207 and 7211 are the only AI lines in the law",
+  "No Mar-a-Lago, no $1.4 trillion, no public law number; 'first comprehensive since 2018' attributed to the White House (C02)",
+  "Senate vote is 88 to 9 on December 18th with the chamber named (C05), never the cloture votes",
+  "Hub focus areas and specialty crops are categories in the text, never an Alaska farm project or anything happening now",
+  "No SNAP executive order"
+ ],
+ "target_runtime_s": 33,
+ "stakes": [
+  "schools",
+  "land"
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "President Trump signed the Farm, Food, and National Security Act of 2026 into law on December 23rd.",
+   "source_url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/",
+   "quote": "Today, President Donald J. Trump signed into law the Farm, Food, and National Security Act of 2026"
+  },
+  {
+   "id": "C02",
+   "text": "The White House calls the law the first comprehensive five-year farm bill since 2018.",
+   "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-farm-bill-into-law-delivering-historic-victory-for-american-farmers-ranchers-and-agriculture/",
+   "quote": "the first comprehensive five-year Farm Bill since 2018"
+  },
+  {
+   "id": "C05",
+   "text": "The Senate passed the farm bill 88 to 9 without amendment on December 18th.",
+   "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11270.xml",
+   "quote": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
+  },
+  {
+   "id": "C07",
+   "text": "Sec. 7207 of the law allows USDA high-priority research and extension grants for developing and evaluating agricultural uses of artificial intelligence.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+   "quote": "Research and extension grants may be made under this section for the purpose of developing and evaluating agricultural uses of artificial intelligence."
+  },
+  {
+   "id": "C09",
+   "text": "Sec. 7211 directs USDA, subject to the availability of appropriations, to establish at least one research innovation hub for each of its areas of focus.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+   "quote": "Subject to the availability of appropriations, the Secretary shall establish at least 1"
+  },
+  {
+   "id": "C10",
+   "text": "Sec. 7211 lists 1862 Institutions among the schools eligible to host or co-host a research innovation hub.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+   "quote": "Institutions eligible to host or co-host a research innovation hub established under this section include"
+  },
+  {
+   "id": "C11",
+   "text": "One Sec. 7211 hub focus area is digital agriculture, including artificial intelligence and remote sensing systems.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+   "quote": "education activities focused on developing, evaluating, and deploying digital agriculture, including artificial intelligence"
+  },
+  {
+   "id": "C12",
+   "text": "The law names no dollar amount for the AI research grants or the innovation hubs and names no award for Alaska, so UAF is eligible to compete, not promised money.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+   "quote": "Subject to the availability of appropriations"
+  },
+  {
+   "id": "C15",
+   "text": "The University of Alaska Fairbanks describes itself as a Land, Sea, and Space Grant university.",
+   "source_url": "https://www.uaf.edu/uaf/about/",
+   "quote": "The University of Alaska Fairbanks is a Land, Sea, and Space Grant university"
+  },
+  {
+   "id": "C16",
+   "text": "UAF's agriculture institute ties its land-grant mission to the Morrill Act of 1862, which established land-grant colleges.",
+   "source_url": "https://www.uaf.edu/ianre/",
+   "quote": "The Morrill Act of 1862 established land-grant colleges"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C05",
+   "C07",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C15",
+   "C16"
+  ],
+  "open_flags": []
+ }
+}

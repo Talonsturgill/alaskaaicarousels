@@ -67,9 +67,9 @@ window.renderReady = (async () => {
   V.lights(R, { key: 2.3, target: [0, 0, 0], ambient: 0.38, shadowSize: 700 });
   V.face(R, M);
 
-  const chrome = new THREE.MeshStandardMaterial({ color: new THREE.Color('#C9D1D8'), metalness: 1.0, roughness: 0.16, envMapIntensity: 2.4 });
+  const chrome = new THREE.MeshStandardMaterial({ color: new THREE.Color('#D3DAE0'), metalness: 1.0, roughness: 0.22, envMapIntensity: 3.0 });
   const flangeM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1E262D'), metalness: 0.35, roughness: 0.5, envMapIntensity: 0.8 });
-  const dialM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#0F1418'), metalness: 0.1, roughness: 0.78 });
+  const dialM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#161C21'), metalness: 0.1, roughness: 0.7 });
   const drumM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1A1F24'), metalness: 0.15, roughness: 0.42, envMapIntensity: 0.9 });
   const hubM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#2E363D'), metalness: 0.6, roughness: 0.4 });
   const goldM = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFC72C'), toneMapped: false });
@@ -104,7 +104,7 @@ window.renderReady = (async () => {
   /* the window's inner chrome frame, a thin bevel around the cut */
   const wf = new THREE.Shape(); rr(wf, -160, -45, 320, 90, 12);
   const wfh = new THREE.Path(); rr(wfh, -152, -37, 304, 74, 6); wf.holes.push(wfh);
-  meter.add(flatLay(wf, 1.2, 1.2, chrome, 14));
+  meter.add(flatLay(wf, 1.2, 1.2, new THREE.MeshStandardMaterial({ color: new THREE.Color('#7C8790'), metalness: 0.9, roughness: 0.34, envMapIntensity: 1.1 }), 14));
   /* the drum well behind the window */
   const well = new THREE.Mesh(new THREE.BoxGeometry(320, 4, 100), M.well); well.position.set(0, -70, 0); meter.add(well);
   /* six drums on one axle, each 44 wide, radius 42, with a hub disc between them */
@@ -121,12 +121,12 @@ window.renderReady = (async () => {
   const ringM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#3A444C'), roughness: 0.6 });
   const ring = new THREE.Mesh(new THREE.RingGeometry(150, 151.6, 160), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = 14.1; meter.add(ring);
   /* the glass cover, seated in the bezel step */
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(176, 176, 2, 160, 1), M.glass); glass.position.y = 21; meter.add(glass);
+  /* the cover glass itself is carried by the 2D key reflection in post(): a rasterised shell prints milk */
   AKT.add(R, meter);
 
-  /* the PROPOSED tag on a wire to the lower right flange screw */
-  const tw = view.toWorld(872, 846);
-  const tag = V.tag(R, M, { x: tw[0], z: tw[1], w: 150, h: 40, angle: 0.32, lift: 3, anchor: [196, 9, 196] });
+  /* the PROPOSED tag on a wire to the upper left flange screw, hanging off the flange to the left */
+  const tw = view.toWorld(204, 478);
+  const tag = V.tag(R, M, { x: tw[0], z: tw[1], w: 150, h: 40, angle: -0.2, lift: 3, anchor: [-196, 9, -196] });
 
   AKT.contactShadow(R, flange, { y: 0, height: 22, blur: 3.2, darkness: 1.3, opacity: 0.82 });
   const snap = await AKT.snapshot(R);
@@ -185,7 +185,7 @@ window.renderReady = (async () => {
     cx.save(); cx.beginPath(); cx.arc(MC[0], MC[1], 174, 0, Math.PI * 2); cx.clip();
     cx.translate(MC[0] - 70, MC[1] - 95); cx.rotate(-0.7); cx.scale(1, 0.32);
     const gl = cx.createRadialGradient(0, 0, 0, 0, 0, 150);
-    gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    gl.addColorStop(0, 'rgba(255,255,255,0.13)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
     cx.fillStyle = gl; cx.beginPath(); cx.arc(0, 0, 150, 0, Math.PI * 2); cx.fill(); cx.restore();
     AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [520, 580, 40, 30] });
   }
@@ -201,7 +201,7 @@ window.renderReady = (async () => {
     cx.save(); cx.translate(x, y); cx.rotate(a); cx.fillStyle = 'rgba(10,14,18,0.85)'; cx.fillRect(-r * 0.8, -0.9, r * 1.6, 1.8); cx.restore();
   }
   function finish(S) {
-    let mt = [290, 395, 500, 500], tg = [800, 812, 150, 70];
+    let mt = [290, 395, 500, 500], tg = [128, 440, 160, 76];
     if (S) { const b = AKT.screenBox(R, S.meter); mt = [b.x, b.y, b.w, b.h].map(Math.round);
       const t = AKT.screenBox(R, S.tag.card); tg = [t.x, t.y, t.w, t.h].map(Math.round); }
     window.__akMotifs = [

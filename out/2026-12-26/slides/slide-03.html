@@ -208,7 +208,7 @@ window.renderReady = (async () => {
 
   /* ---- the door edge with the pilot-light strip, nearest the lens ---------------------- */
   const door = new THREE.Group(); AKT.add(R, door);
-  const dP = onPlane(700, 80, 680), dQ = onPlane(1080, 232, 680);
+  const dP = onPlane(620, 180, 680), dQ = onPlane(1000, 332, 680);
   (function doorStrip() {
     const y0 = dQ.y, y1 = dP.y + 20;
     const pan = new THREE.Mesh(new THREE.BoxGeometry(260, (y1 - y0) + 30, 6), std('#3E4A54', 0.2, 0.55));

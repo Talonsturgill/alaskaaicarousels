@@ -1,0 +1,97 @@
+{
+  "by": "fact-checker",
+  "verdict": "fix",
+  "lines": [
+    {
+      "n": 1,
+      "ok": false,
+      "claims": ["C01", "C09", "C10", "C11", "C15", "C16"],
+      "problem": "Putting December 23rd first next to the broad phrase 'can compete for farm AI research' makes it sound as if UAF became able to compete for any farm AI research that day. The claims back something narrower. The AI grant purpose is new (C07). The research hub program is new and has no earlier version (C09 notes). Nothing in the claims says UAF was barred from farm AI research funding before. Tie the date to the hubs, which really did start with this law.",
+      "replacement": "December 23rd, a farm bill became law that lets schools like Alaska's land-grant university compete to host AI research hubs."
+    },
+    {
+      "n": 2,
+      "ok": true,
+      "claims": ["C07"],
+      "problem": "",
+      "replacement": ""
+    },
+    {
+      "n": 3,
+      "ok": false,
+      "claims": ["C10", "C16"],
+      "problem": "The 'it' in 'schools like it' refers back to the subject of line 2, which is 'the farm bill', so a listener hears 'schools like the farm bill'. The phrase is also vague about the class the law actually names, which is 1862 Institutions (C10). That class is only one of several, because the list says 'include'. The replacement names 1862 and links UAF to it only through UAF's own Morrill Act wording (C16). It doesn't state UAF's 1862 status as a bare fact, because NIFA returned 503 and that status rests on UAF's pages alone.",
+      "replacement": "Yet it goes further, listing 1862 land-grant schools, the Morrill Act line UAF claims, among eligible research hub hosts."
+    },
+    {
+      "n": 4,
+      "ok": true,
+      "claims": ["C11"],
+      "problem": "",
+      "replacement": ""
+    },
+    {
+      "n": 5,
+      "ok": true,
+      "claims": ["C12"],
+      "problem": "Supported as C12 hedges it: Sec. 7207 and Sec. 7211 were read and carry no figure. Don't widen this to 'the law has no money for AI', because parts of the enrolled text were never read (killed list).",
+      "replacement": ""
+    },
+    {
+      "n": 6,
+      "ok": false,
+      "claims": ["C09", "C12"],
+      "problem": "Two problems. First, 'there's no hub to win until Congress appropriates' turns 'subject to the availability of appropriations' (C09) into a flat forecast, and it leaves out that the Secretary still has to establish the hubs. Second, 'UAF stays a school that can compete' has nothing to compete for if there is no hub. The claims only back UAF's eligibility to host a hub (C10), not its eligibility for the Sec. 7207 grants. Keep the limits: eligible only, no award, no dollar figure, hubs depend on appropriations.",
+      "replacement": "Every hub depends on appropriations, so for now UAF is eligible to compete, with no award and no dollar figure."
+    }
+  ],
+  "hooks": [
+    {
+      "n": 1,
+      "ok": false,
+      "claims": ["C01", "C09", "C10"],
+      "problem": "Same text as line 1, same scope problem.",
+      "replacement": "December 23rd, a farm bill became law that lets schools like Alaska's land-grant university compete to host AI research hubs."
+    },
+    {
+      "n": 2,
+      "ok": false,
+      "claims": ["C05", "C10"],
+      "problem": "88 to 9 is correct (C05, the Senate passage vote, not the cloture votes). But 'compete for AI research' is wider than the claims support. The new opening for UAF is hub eligibility.",
+      "replacement": "Eighty-eight senators to nine passed a farm bill that lets Alaska's land-grant university compete to host AI research hubs."
+    },
+    {
+      "n": 3,
+      "ok": false,
+      "claims": ["C01", "C02", "C09", "C10"],
+      "problem": "Five-year (C02) and December 23rd (C01) are supported. 'let ... compete for farm AI research' has the same scope problem as line 1.",
+      "replacement": "Five years of farm policy, signed December 23rd, let Alaska's land-grant university compete to host new AI research hubs."
+    }
+  ],
+  "captions": [
+    {
+      "platform": "all (no per-platform captions present in copy.json)",
+      "n": 0,
+      "ok": false,
+      "claims": [],
+      "problem": "copy.json holds only document_title and deck_summary_line. No platform captions were in the bundle, so none were checked. Send them for a check before posting.",
+      "replacement": ""
+    },
+    {
+      "platform": "document_title",
+      "n": 1,
+      "ok": false,
+      "claims": ["C01", "C09", "C10"],
+      "problem": "Same scope problem as line 1. 'compete for farm AI research' reads as a general eligibility that started December 23rd.",
+      "replacement": "December 23rd farm bill lets Alaska's land-grant university compete to host farm AI research hubs"
+    },
+    {
+      "platform": "deck_summary_line",
+      "n": 2,
+      "ok": false,
+      "claims": ["C01", "C02", "C07", "C09", "C10", "C11", "C12"],
+      "problem": "'research hubs with a digital agriculture focus' makes every hub sound digital-agriculture. In fact digital agriculture is one of several focus areas (C11, subsection (c)(7)). Everything else is supported.",
+      "replacement": "The five year farm bill signed December 23rd says USDA research grants may be made for agricultural uses of AI and lists schools like UAF among those eligible to host research hubs, one focus of which is digital agriculture, but it names no dollar amount and every hub is subject to the availability of appropriations."
+    }
+  ]
+}

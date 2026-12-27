@@ -1,0 +1,58 @@
+{
+ "payoff_frame": "The grant notice's deadline field holds on February 26th, 2027 as three pins in Anchorage, Palmer and Ketchikan stay lit beside the words clear the first bar, with the open window still running.",
+ "beats": [
+  {
+   "summary": "On December 22nd NCUA opened a grant line with up to $25,000 per credit union grant for technology, cybersecurity and AI.",
+   "traces_to": [
+    "C01",
+    "C03",
+    "C07",
+    "C08"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the notice names that line \"Super Intelligence\", the federal term for AI, where NCUA's 2025 round said \"Artificial Intelligence\".",
+   "traces_to": [
+    "C07",
+    "C12",
+    "C13"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the examples the notice lists are ordinary AI work, a chatbot, voice response and analyzing large data sets for red flags.",
+   "traces_to": [
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the round is open only to credit unions with NCUA's low-income designation, with about $3.47 million expected nationwide.",
+   "traces_to": [
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So three Alaska credit unions flagged low-income designated in NCUA's September data, in Anchorage, Palmer and Ketchikan, clear that first bar, and the designation is required but not the only condition.",
+   "traces_to": [
+    "C14",
+    "C15",
+    "C16",
+    "C17"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now the window runs until February 26th, 2027, and no source yet shows any of them applying.",
+   "traces_to": [
+    "C04",
+    "C17"
+   ]
+  }
+ ]
+}

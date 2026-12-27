@@ -1,0 +1,35 @@
+{
+ "lines": [
+  "December 23rd, Alaska's land-grant university can compete to host AI research hubs under the farm bill.",
+  "Now the farm bill says research grants may be made for agricultural uses of AI.",
+  "Yet it goes further, listing 1862 land-grant schools, the Morrill Act line UAF claims, among eligible research hub hosts.",
+  "So one hub focus area is digital agriculture, including AI and remote sensing.",
+  "But the law names no dollar amount for the AI research grants or the hubs.",
+  "Every hub depends on appropriations, so for now UAF is eligible to compete, with no award."
+ ],
+ "hook_options": [
+  "December 23rd, Alaska's land-grant university can compete to host AI research hubs under the farm bill.",
+  "Eighty-eight senators to nine passed a farm bill that lets Alaska's land-grant university compete to host AI research hubs.",
+  "Five years of farm policy, signed December 23rd, let Alaska's land-grant university compete to host new AI research hubs."
+ ],
+ "hook_who": "Alaska's land-grant university",
+ "hook_stake": "can compete",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.7
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "UAF": "U. A. F."
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "36838e1ef10ce69691fb6113f861b9a8acbe19ae0a7e10f3420ef95fb803f3c5",
+  "open_flags": [],
+  "verdict": "out/velocity/2026-12-26-velocity-2/narration_check.json (fix; replacements for lines 1, 3, 6 and hooks 1 to 3 applied; lint L3/H3 forced smallest edits: line 1 uses the checker's own hook 2 framing 'Alaska's land-grant university compete to host AI research hubs' with 'can compete' in 9 words; lines 2 and 4 'artificial intelligence' -> 'AI'; line 6 drops 'and no dollar figure', carried by line 5)"
+ }
+}

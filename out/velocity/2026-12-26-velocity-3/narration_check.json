@@ -1,0 +1,88 @@
+{
+  "by": "fact-checker",
+  "verdict": "fix",
+  "lines": [
+    {
+      "n": 1,
+      "ok": false,
+      "claims": ["C01", "C03", "C07", "C08", "C12"],
+      "problem": "The date (C01, C03) and the $25,000 ceiling (C08 says '$25,000 maximum award amount') are both right. But 'Up to twenty five thousand dollars ... became available' can be heard as a $25,000 pot in total when it is the most one grant can be. The round actually holds about $3,465,000 (C05). The line doesn't claim every credit union is eligible, and line 4 narrows that within seconds. This line is also hook option 1, though, and may play on its own, so the per-grant limit has to be said in the line itself.",
+      "replacement": "Up to twenty five thousand dollars per credit union grant for technology, cybersecurity and AI opened December 22nd."
+    },
+    {
+      "n": 2,
+      "ok": true,
+      "claims": ["C07", "C09", "C12"],
+      "problem": "",
+      "replacement": ""
+    },
+    {
+      "n": 3,
+      "ok": true,
+      "claims": ["C10", "C11"],
+      "problem": "",
+      "replacement": ""
+    },
+    {
+      "n": 4,
+      "ok": true,
+      "claims": ["C06"],
+      "problem": "",
+      "replacement": ""
+    },
+    {
+      "n": 5,
+      "ok": false,
+      "claims": ["C06", "C14", "C15", "C16", "C17"],
+      "problem": "Coming straight after line 4, 'So ... can apply' makes the low-income designation sound like the only condition. Per C06 and C17 it is required but it isn't enough. Applicants also need an active SAM registration and must meet the 12 CFR part 705 requirements. The notice also bars a 2026 applicant from any initiative it won in 2025 and caps each applicant at $150,000 over five years, and nobody checked the Alaska award history. The row data (C14 to C16) supports only that the three are flagged LIMITED_INC 1 as of September 30th.",
+      "replacement": "Three Alaska credit unions are flagged low-income designated in NCUA's September data, so they clear that first bar."
+    },
+    {
+      "n": 6,
+      "ok": true,
+      "claims": ["C04"],
+      "problem": "",
+      "replacement": ""
+    }
+  ],
+  "hooks": [
+    {
+      "n": 1,
+      "ok": false,
+      "claims": ["C01", "C03", "C08"],
+      "problem": "This is the same text as narration line 1 and has the same problem. The per-grant limit isn't clear, and as a standalone hook it gives no eligibility context.",
+      "replacement": "Up to twenty five thousand dollars per credit union grant for technology, cybersecurity and AI opened December 22nd."
+    },
+    {
+      "n": 2,
+      "ok": false,
+      "claims": ["C08", "C14", "C15", "C16", "C17"],
+      "problem": "The hook drops 'low-income designated', so 'flagged in NCUA's September data' never says what they were flagged for. Saying they 'can apply' then makes the designation sound like full eligibility, which C17 says it isn't.",
+      "replacement": "Three Alaska credit unions flagged low-income designated by NCUA clear the first bar for grants of up to twenty five thousand dollars."
+    },
+    {
+      "n": 3,
+      "ok": false,
+      "claims": ["C01", "C03", "C08"],
+      "problem": "'opened with up to twenty five thousand dollars' reads as the size of the whole grant line. The round is about $3,465,000 (C05), and $25,000 is the most a single grant in this initiative can be (C08).",
+      "replacement": "On December 22nd, a federal grant line opened with up to twenty five thousand dollars per grant for credit union AI."
+    }
+  ],
+  "captions": [
+    {
+      "platform": "document_title (all platforms)",
+      "ok": false,
+      "claims": ["C08", "C14", "C15", "C16", "C17"],
+      "problem": "'Up to $25,000' has no per-grant qualifier, and 'can apply' makes the low-income designation sound like full eligibility (C06, C17).",
+      "replacement": "Up to $25,000 per grant for credit union AI, and 3 Alaska credit unions hold the required designation"
+    },
+    {
+      "platform": "deck_summary_line (all platforms)",
+      "ok": false,
+      "claims": ["C01", "C03", "C04", "C06", "C07", "C08", "C12", "C14", "C15", "C16", "C17"],
+      "problem": "The date, the Super Intelligence wording, the federal-term gloss (C12, with no claim that NCUA cited EO 14434) and the deadline are all supported. Two problems remain. '$25,000' is missing 'a grant', and 'can apply' makes the designation sound like full eligibility.",
+      "replacement": "On December 22nd NCUA opened a national grant round with up to $25,000 a grant for technology, cybersecurity and AI, which its notice calls \"Super Intelligence\", the federal term for AI, and three Alaska credit unions are flagged low-income designated in NCUA's September data, the designation the round requires, with applications due February 26th, 2027."
+    }
+  ],
+  "notes": "copy.json has no per-platform caption fields. It holds only document_title and deck_summary_line, so those two were checked as the captions. No text says anyone in Alaska applied or won. No text says NCUA cited EO 14434. No text uses the $3,465,000 national total, so nothing in it needs softening. On 'three of Alaska's eight': ak_rows_grep.txt (the phase runner's csv parse, labeled NOT a signed claim) shows 8 AK rows and 3 with LIMITED_INC 1. Those 3 rows match C14 to C16, so the count agrees with the signed rows. It stays killed until a fact-checker signs it as a claim, and it was not added anywhere. C14 to C16 rest on the local FOICU copy (fetched false) and are single-sourced. No new web research was run."
+}

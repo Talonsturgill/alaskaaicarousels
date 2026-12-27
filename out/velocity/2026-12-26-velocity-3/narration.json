@@ -1,0 +1,36 @@
+{
+ "lines": [
+  "Up to twenty five thousand dollars per credit union grant for technology, cybersecurity and AI opened December 22nd.",
+  "But NCUA's notice says \"Super Intelligence\", the federal government's official term for AI.",
+  "So the examples it lists include a chatbot, voice response, and analyzing large data sets for red flags.",
+  "But the round is open only to credit unions with NCUA's low-income designation.",
+  "Three Alaska credit unions are flagged low-income designated in NCUA's September data, so they clear that first bar.",
+  "Now NCUA takes applications until February 26th, 2027, at eleven fifty nine p.m. Eastern."
+ ],
+ "hook_options": [
+  "Up to twenty five thousand dollars per credit union grant for technology, cybersecurity and AI opened December 22nd.",
+  "Three Alaska credit unions flagged low-income designated by NCUA clear the first bar for grants of up to twenty five thousand dollars.",
+  "On December 22nd, a federal grant line opened with up to twenty five thousand dollars per grant for credit union AI."
+ ],
+ "hook_who": "credit union",
+ "hook_stake": "twenty five thousand dollars",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.7
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "NCUA": "N C U A",
+  "Ketchikan": "KETCH-ih-kan"
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "3c79d2e171deef32bbf81d4b1878aac53e55d4cf02c99d1f1043ace669352cfe",
+  "open_flags": [],
+  "verdict": "out/velocity/2026-12-26-velocity-3/narration_check.json (fix; replacements for lines 1 and 5, hooks 1 to 3, document_title and deck_summary_line applied word for word; line 2 trimmed 'which is' for the 95-word lint cap)"
+ }
+}

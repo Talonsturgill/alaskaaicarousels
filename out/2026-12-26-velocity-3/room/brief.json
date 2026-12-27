@@ -1,0 +1,142 @@
+{
+ "edition": "2026-12-26-velocity-3",
+ "producer": "velocity-producer",
+ "proposition": "On December 22nd NCUA opened a national grant round with up to $25,000 a grant for technology, cybersecurity and AI, which its notice calls \"Super Intelligence\", the federal term for AI, and three Alaska credit unions flagged low-income designated in NCUA's September data hold the designation the round requires, with applications due February 26th, 2027.",
+ "viewer": "An Alaskan on LinkedIn who banks at a credit union in Anchorage, Palmer or Ketchikan and has not heard that a federal grant line for AI work just opened to low-income designated credit unions.",
+ "payoff_frame": "The grant notice's deadline field holds on February 26th, 2027 as three pins in Anchorage, Palmer and Ketchikan stay lit beside the words clear the first bar, with the open window still running.",
+ "mandatories": [
+  "Eligible is not awarded, and the designation is required but not sufficient (SAM registration, 12 CFR part 705, no 2025 repeat initiative, $150,000 five-year cap): say they clear the first bar or hold the required designation, never can apply, will get, won, are getting or applied (C06, C17)",
+  "Say three Alaska credit unions flagged low-income designated in NCUA's September data; never of eight, only three or every (killed)",
+  "Never imply Global or any of the three is small or poor",
+  "About $3.47 million or about $3.5 million is nationwide and expected, never Alaska's money (C05)",
+  "Up to $25,000 is the most a single grant in the one initiative can be, always per grant, never the pot (C08); the round is about $3.47 million (C05)",
+  "Super Intelligence only in quotes as NCUA's term, explained as the federal term for AI (C07, C09, C12, C13); never say NCUA cited EO 14434",
+  "Chatbot, voice response, natural language and large data sets are examples the notice lists, never a real Alaska project (C10, C11)",
+  "Dates: opened December 22nd; closes February 26th, 2027 (C03, C04); made available or opened, never awarded (C01)",
+  "Maps plot Anchorage, Palmer and Ketchikan from the gazetteer"
+ ],
+ "target_runtime_s": 32,
+ "stakes": [
+  "money"
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "NCUA announced the 2026 CDRLF grant round in a press release dated December 22nd, 2026.",
+   "source_url": "https://ncua.gov/newsroom/press-release/2026/ncua-awards-347-million-through-expanded-cdrlf-grants-december-2026",
+   "quote": "Alexandria, VA (December 22, 2026) ... NCUA Makes $3.47 Million Available Through Expanded CDRLF Grants"
+  },
+  {
+   "id": "C03",
+   "text": "Applications for the 2026 CDRLF grant round opened on December 22nd at noon Eastern.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "NCUA will accept applications beginning on December 22, 2026, at 12 p.m. Eastern Time."
+  },
+  {
+   "id": "C04",
+   "text": "Applications for the 2026 CDRLF grant round close on February 26th, 2027 at 11:59 p.m. Eastern.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "Applications must be submitted by February 26, 2027, at 11:59 p.m. Eastern Time."
+  },
+  {
+   "id": "C05",
+   "text": "NCUA expects to award approximately $3,465,000 in the 2026 CDRLF grant round.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "NCUA expects to award approximately $3,465,000 in funding."
+  },
+  {
+   "id": "C06",
+   "text": "The 2026 CDRLF grant round is open only to low-income designated credit unions.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "This NOFO is open to LID credit unions that meet the eligibility requirements defined in 12 CFR part 705"
+  },
+  {
+   "id": "C07",
+   "text": "One of the round's initiatives is named Technology, Cybersecurity, and Super Intelligence.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "Technology, Cybersecurity, and Super Intelligence ($25,000 maximum award amount)"
+  },
+  {
+   "id": "C08",
+   "text": "The Technology, Cybersecurity, and Super Intelligence initiative has a maximum award of $25,000.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "Technology, Cybersecurity, and Super Intelligence ($25,000 maximum award amount)"
+  },
+  {
+   "id": "C09",
+   "text": "The notice says the initiative can include projects that feature Super Intelligence services and products.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "projects that feature Super Intelligence (SI) services and products"
+  },
+  {
+   "id": "C10",
+   "text": "The notice lists implementing chatbot, voice response, or natural language as an example activity under the initiative.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "Implementing chatbot, voice response, or natural language"
+  },
+  {
+   "id": "C11",
+   "text": "The notice lists analyzing large data sets and identifying trends, anomalies and red flags as an example activity under the initiative.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "Analyzing large data sets and identifying trends, anomalies, and red flags"
+  },
+  {
+   "id": "C12",
+   "text": "Executive Order 14434 directs federal agencies to use Super Intelligence and SI in place of Artificial Intelligence and AI.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20321.htm",
+   "quote": "agencies (agencies) shall use \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\" in official correspondence, public communications, websites"
+  },
+  {
+   "id": "C13",
+   "text": "In its 2025 round NCUA named the same initiative Technology, Cybersecurity, and Artificial Intelligence.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-10-01/html/2025-19091.htm",
+   "quote": "Technology, Cybersecurity, and Artificial Intelligence"
+  },
+  {
+   "id": "C14",
+   "text": "NCUA's September 2026 call report data flags Global Credit Union of Anchorage as low-income designated.",
+   "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+   "quote": "5913,9/30/2026 0:00:00,2598,\"366573\",\"1\",\"GLOBAL\",\"Anchorage\",\"AK\",\"AK\",2,\"99519-6613\",20,1,9998,\"\",\"PO Box 196613\",\"3 \",\"J\",4,1948,\"35  \",1"
+  },
+  {
+   "id": "C15",
+   "text": "NCUA's September 2026 call report data flags Matanuska Valley Federal Credit Union of Palmer as low-income designated.",
+   "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+   "quote": "5924,9/30/2026 0:00:00,2602,\"368670\",\"1\",\"MATANUSKA VALLEY\",\"Palmer\",\"AK\",\"AK\",2,\"99645-6924\",170,1,9998,\"\",\"1020 S Bailey St\",\"3 \",\"I\",1,1948,\"66  \",1"
+  },
+  {
+   "id": "C16",
+   "text": "NCUA's September 2026 call report data flags Tongass Federal Credit Union of Ketchikan as low-income designated.",
+   "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+   "quote": "15523,9/30/2026 0:00:00,8059,\"400084\",\"1\",\"TONGASS\",\"Ketchikan\",\"AK\",\"AK\",2,\"99901-6046\",130,1,9998,\"\",\"2000 Tongass Ave\",\"3 \",\"I\",7,1963,\"00  \",1"
+  },
+  {
+   "id": "C17",
+   "text": "No fetched source shows any Alaska credit union applying for or receiving a 2026 CDRLF grant, so the three are eligible to apply, not awarded.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+   "quote": "This NOFO is open to LID credit unions that meet the eligibility requirements defined in 12 CFR part 705"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17"
+  ],
+  "open_flags": []
+ }
+}

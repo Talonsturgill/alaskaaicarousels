@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p3-velocity-producer-6.md
+AFTER: velocity Phase 3, edition 2026-12-26-velocity-3, after the build producer: video-judge on the cut (reads /home/user/velocity-worktree/out/2026-12-26-velocity-3/room/handoff.md, then cut --score)
+FILES: worktree out/velocity/2026-12-26-velocity-3/{narration.json,copy.json}, out/2026-12-26-velocity-3/room/{beats.json,brief.json,handoff.md}; main out/2026-12-26/briefs/4.6-p3-velocity-producer-6.md, out/2026-12-26/HANDOFF.md
+NOTE: checker's replacements applied word for word; lint refused 96 words, so line 2 dropped "which is" (no meaning change), 94 words, signed sha 3c79d2e1...2cfe.

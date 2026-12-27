@@ -1,0 +1,164 @@
+{
+ "scenes": {
+  "v1": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mk",
+     "type": "chip",
+     "x": -4000,
+     "y": -4000,
+     "args": {
+      "text": "mark"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Arizona"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "aimed"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "two"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "example"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "fuses"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "reranks"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "outperforms"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "similar"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "framework"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "v1",
+   "component": "V1Wall"
+  },
+  "s1-b": {
+   "scene": "v1",
+   "component": "V1Scan"
+  },
+  "s2-a": {
+   "scene": "v1",
+   "component": "V1Authors"
+  },
+  "s2-b": {
+   "scene": "v1",
+   "component": "V1Badge"
+  },
+  "s3-a": {
+   "scene": "v1",
+   "component": "V1Abstract"
+  },
+  "s3-b": {
+   "scene": "v1",
+   "component": "V1Coast"
+  },
+  "s4-a": {
+   "scene": "v1",
+   "component": "V1Camera"
+  },
+  "s4-b": {
+   "scene": "v1",
+   "component": "V1Astra"
+  },
+  "s5-a": {
+   "scene": "v1",
+   "component": "V1Race"
+  },
+  "s5-b": {
+   "scene": "v1",
+   "component": "V1Match"
+  },
+  "s6-a": {
+   "scene": "v1",
+   "component": "V1Web"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}
