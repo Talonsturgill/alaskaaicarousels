@@ -7,11 +7,11 @@
         "outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "contacts": [
-        "'the panel bezel on the console face': shadow L* 2.1 vs ground L* 11.8, dL 9.7 at 432w"
+        "'the panel bezel on the console face': shadow L* 2.1 vs ground L* 12.1, dL 10.0 at 432w"
       ],
       "motifs": [
         "'the annunciator, 27 gold windows of 100': canvas 83.1 dE, page 85.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the PROPOSED tag on the TEST button': canvas 45.5 dE, page 42.3 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
+        "'the PROPOSED tag on the TEST button': canvas 45.7 dE, page 42.5 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
       ],
       "fits": [
         "hook '27%' fits 1/1 lines at 239.5px",
@@ -28,7 +28,7 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "contact shadow: 'the panel bezel on the console face': shadow L* 4.5 vs ground L* 10.9, dL 6.3 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "contact shadow: 'the panel bezel on the console face': shadow L* 5.0 vs ground L* 12.2, dL 7.2 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "motifs": [
@@ -63,16 +63,16 @@
         "outside safe zone: '03 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "contacts": [
-        "'the controller chassis on the backplate': shadow L* 16.5 vs ground L* 53.6, dL 37.1 at 432w"
+        "'the controller chassis on the backplate': shadow L* 21.9 vs ground L* 40.9, dL 19.0 at 432w"
       ],
       "motifs": [
-        "'the safety controller chassis on its DIN rail, on the focal plane': canvas 58.0 dE, page 60.8 dE, 99% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
-        "'the PROPOSED tag hung on the CPU keyswitch': canvas 41.9 dE, page 71.6 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
+        "'the safety controller chassis on its DIN rail, on the focal plane': canvas 52.2 dE, page 55.8 dE, 99% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
+        "'the PROPOSED tag hung on the CPU keyswitch': canvas 44.5 dE, page 71.2 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
         "'the one lit pilot light, blurred, nearest the lens': canvas 2.0 dE, page 2.8 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'The software that runs the platform' fits 3/3 lines at 71.5px",
-        "body 'The rule would bring OT hardware and softwar' fits 7/7 lines at 29.5px"
+        "body 'The rule would bring OT hardware and softwar' fits 6/7 lines at 29.5px"
       ]
     },
     {
@@ -82,40 +82,38 @@
         "tiny-text: 'Each panel is its own whole. Don't add them.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'A to C, one window is 1%. D, one per operator.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'A' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'of active drilling rigs had a SEMS audit in three ' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'of active drilling rigs had never been audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'C' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'the audit coverage requirement the rule describes' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'of active drilling rigs had a SEMS audit in three ' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'C' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'of active drilling rigs had never been audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'D' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'active operators assumed in Interior's analysis' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'panel B on the steel ground': shadow L* 8.2 vs ground L* 16.0, dL 7.7 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "outside safe zone: '04 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "encodings": [
-        "'27 of 100 audited, panel A': dE 79.1, AUC 0.80, visible 100%/100%, seen 5265/6615px at 432w",
-        "'50 of 100 never audited, panel B': dE 67.9, AUC 0.81, visible 100%/100%, seen 9045/7020px at 432w"
-      ],
-      "contacts": [
-        "'panel B on the steel ground': shadow L* 6.9 vs ground L* 16.0, dL 9.1 at 432w"
+        "'27 of 100 audited, panel B': dE 73.8, AUC 0.87, visible 100%/100%, seen 5265/6615px at 432w",
+        "'50 of 100 never audited, panel C': dE 71.4, AUC 0.88, visible 100%/100%, seen 8910/7020px at 432w"
       ],
       "motifs": [
-        "'panel A, a small annunciator': canvas 101.3 dE, page 101.5 dE, 100% of its rect is clear of opaque DOM",
-        "'panel B, a small annunciator': canvas 80.7 dE, page 81.0 dE, 100% of its rect is clear of opaque DOM",
-        "'panel C, a small annunciator': canvas 102.0 dE, page 101.9 dE, 100% of its rect is clear of opaque DOM",
-        "'panel D, a small annunciator': canvas 58.0 dE, page 47.8 dE, 100% of its rect is clear of opaque DOM"
+        "'panel A, the annunciator as a printed card': canvas 101.2 dE, page 100.7 dE, 100% of its rect is clear of opaque DOM",
+        "'panel B, the annunciator as a printed card': canvas 100.2 dE, page 99.8 dE, 100% of its rect is clear of opaque DOM",
+        "'panel C, the annunciator as a printed card': canvas 80.6 dE, page 81.3 dE, 100% of its rect is clear of opaque DOM",
+        "'panel D, the annunciator as a printed card': canvas 59.2 dE, page 56.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "title 'Four numbersfrom Interior's own rule' fits 2/2 lines at 59.5px"
       ],
       "asserts": [
-        "'27 gold windows of 100, audited in three years' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
-        "'27 gold windows of 100, audited in three years': 27 mark centres probed at r=14px, cohort median 87.1 dE, all present (weakest 86.8 dE)",
-        "'50 oxide windows of 100, never audited' holds: 50 vs 50 marks, counted over 50 declared marks (within 0)",
-        "'50 oxide windows of 100, never audited': 50 mark centres probed at r=14px, cohort median 70.1 dE, all present (weakest 69.7 dE)",
         "'15 gold windows of 100, the coverage requirement' holds: 15 vs 15 marks, counted over 15 declared marks (within 0)",
-        "'15 gold windows of 100, the coverage requirement': 15 mark centres probed at r=14px, cohort median 87.0 dE, all present (weakest 86.8 dE)",
+        "'15 gold windows of 100, the coverage requirement': 15 mark centres probed at r=14px, cohort median 107.1 dE, all present (weakest 106.5 dE)",
+        "'27 gold windows of 100, audited in three years' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
+        "'27 gold windows of 100, audited in three years': 27 mark centres probed at r=14px, cohort median 107.3 dE, all present (weakest 106.5 dE)",
+        "'50 oxide windows of 100, never audited' holds: 50 vs 50 marks, counted over 50 declared marks (within 0)",
+        "'50 oxide windows of 100, never audited': 50 mark centres probed at r=14px, cohort median 84.5 dE, all present (weakest 84.0 dE)",
         "'64 lit windows, one per assumed operator' holds: 64 vs 64 marks, counted over 64 declared marks (within 0)",
-        "'64 lit windows, one per assumed operator': 64 mark centres probed at r=14px, cohort median 7.7 dE, all present (weakest 7.7 dE)"
+        "'64 lit windows, one per assumed operator': 64 mark centres probed at r=14px, cohort median 2.1 dE, all present (weakest 2.1 dE)"
       ]
     },
     {
@@ -128,10 +126,10 @@
         "outside safe zone: '05 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "contacts": [
-        "'the meter flange on the brushed panel': shadow L* 1.8 vs ground L* 10.0, dL 8.1 at 432w"
+        "'the meter flange on the brushed panel': shadow L* 1.9 vs ground L* 10.2, dL 8.3 at 432w"
       ],
       "motifs": [
-        "'the elapsed-hour meter reading 4,271 hours': canvas 84.3 dE, page 87.4 dE, 93% of its rect is clear of opaque DOM (div.t stands on the rest)",
+        "'the elapsed-hour meter reading 4,271 hours': canvas 83.2 dE, page 86.2 dE, 93% of its rect is clear of opaque DOM (div.t stands on the rest)",
         "'the PROPOSED tag wired to the flange screw': canvas 74.1 dE, page 49.8 dE, 86% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)",
         "'two equal engraved plates': canvas 5.5 dE, page 82.4 dE, 64% of its rect is clear of opaque DOM (div#p2c.t stands on the rest)"
       ],
@@ -151,16 +149,16 @@
         "outside safe zone: '06 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "motifs": [
-        "'the 8 x 8 panel, 64 unlit windows': canvas 46.5 dE, page 52.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the 8 x 8 panel, 64 unlit windows': canvas 85.7 dE, page 86.2 dE, 100% of its rect is clear of opaque DOM",
         "'the ARCTIC OCS module, lit gold': canvas 85.2 dE, page 83.5 dE, 90% of its rect is clear of opaque DOM (div#leg.x stands on the rest)",
-        "'the engraved North Slope coast, unlabelled': canvas 70.5 dE, page 71.7 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
+        "'the engraved North Slope coast, unlabelled': canvas 70.1 dE, page 76.1 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
       ],
       "fits": [
         "title 'Where Alaska is in this rule,and where it is' fits 2/2 lines at 56.5px"
       ],
       "asserts": [
         "'64 unlit windows, one per operator Interior assumes' holds: 64 vs 64 marks, counted over 64 declared marks (within 0)",
-        "'64 unlit windows, one per operator Interior assumes': 64 mark centres probed at r=14px, cohort median 48.6 dE, all present (weakest 47.8 dE)",
+        "'64 unlit windows, one per operator Interior assumes': 64 mark centres probed at r=14px, cohort median 42.2 dE, all present (weakest 41.4 dE)",
         "'one lit module, the Arctic OCS audit clause' holds: 1 vs 1 marks, counted over 1 declared mark (within 0)"
       ]
     },
@@ -184,30 +182,12 @@
     }
   ],
   "fails": 0,
-  "warns": 28,
+  "warns": 29,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,
     "recorded": 7,
     "helpers": [
-      {
-        "call": "AKANN.panel2d",
-        "slides": [
-          1,
-          2,
-          6,
-          7
-        ]
-      },
-      {
-        "call": "AKANN.states",
-        "slides": [
-          1,
-          2,
-          6,
-          7
-        ]
-      },
       {
         "call": "AKANN.three",
         "slides": [

@@ -1,0 +1,77 @@
+{
+ "edition_id": "2026-12-26-velocity-1",
+ "headline": "2 Alaska co-authors on a paper aiming AI at environmental event reports",
+ "angle": "A journal paper published online December 22nd, with two of its seven listed authors at the Alaska Native Tribal Health Consortium, ranks similar environmental event reports with AI that reads text and images, a research framework tested on Local Environmental Observer Network data.",
+ "stakes": [
+  "land",
+  "fish_and_resources"
+ ],
+ "who": "Alaska Native and rural Alaska observers who post unusual changes to land, water, fish and wildlife to the LEO Network, whose data a new AI research framework was tested on.",
+ "source_date": "2026-12-22",
+ "lands": {
+  "facebook": "2026-12-27T19:30:00Z",
+  "tiktok": "2026-12-27T20:30:00Z",
+  "bluesky": "2026-12-27T21:00:00Z",
+  "instagram": "2026-12-27T17:45:00Z",
+  "pinterest": "2026-12-27T20:00:00Z",
+  "threads": "2026-12-27T16:45:00Z",
+  "youtube": "2026-12-27T14:00:00Z"
+ },
+ "map": null,
+ "entities": [
+  "Alaska Native Tribal Health Consortium",
+  "Local Environmental Observer Network",
+  "ACM Transactions on Spatial Algorithms and Systems",
+  "Arizona State University",
+  "Woodwell Climate Research Center"
+ ],
+ "keywords": [
+  "AI search",
+  "environmental event reports",
+  "LEO Network",
+  "vision-language models",
+  "large language models",
+  "ANTHC"
+ ],
+ "sources": [
+  "https://doi.org/10.1145/3828544",
+  "https://api.crossref.org/works/10.1145/3828544",
+  "https://api.openalex.org/works/doi:10.1145/3828544",
+  "https://arxiv.org/abs/2606.28369"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-26-velocity-1)",
+  "copy": "phase-runner vcap (Phase 4.6 velocity captions, editions 1 to 3, no separate copy agent); caption fact-checker flags (brief 4.6-p4-caption-check-1) applied by a phase runner"
+ },
+ "film_review": "out/velocity/2026-12-26-velocity-1/film_review.json",
+ "readback": {
+  "facebook": "ok",
+  "tiktok": "ok",
+  "bluesky": "ok",
+  "instagram": "ok",
+  "pinterest": "ok",
+  "threads": "ok",
+  "youtube": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "pinterest",
+  "threads",
+  "tiktok",
+  "youtube"
+ ],
+ "track": "kuromaru_k_for_kool",
+ "voice": "Sulafat",
+ "x": null,
+ "room": {
+  "video_sha256": "5c8d087628304a300890190dad584e897f4744697a3824b21d22250311c6b5c2",
+  "square_sha256": "d93e10e5823de9030bb7ad406ca6edd59ef42d439472e45907ee51a45e05c3a7",
+  "total": 73,
+  "cut_round": 3,
+  "note": "released at the round cap, no hard fails; film_review round 3 fails linkedin_frame on the older square 00cbad4a"
+ },
+ "open": "telegram, linkedin and x refused at dry run: reel_square.mp4.reel.json carries sha 00cbad4a (the older square), not the rebuilt d93e10e5"
+}

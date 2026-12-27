@@ -1,5 +1,47 @@
 {
- "sha256": "eda7e5940039ed400f11cb06d09df258ff3e5da3580f67f2577529d11ee22ca1",
+ "sha256": "e3e314649c748516c3564bec0cc4e4ee1e81a1d2d47b0f0ee9d50ff6fa19ae35",
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-26-velocity-2/reel_square.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 29.0,
+   "samples": 58,
+   "mean_frame_change": 15.46,
+   "mean_change_after_pan_zoom": 16.45,
+   "cuts": 8,
+   "compositions": 7,
+   "composition_seconds": [
+    3.5,
+    2.5,
+    1.5,
+    5.5,
+    4.0,
+    1.5,
+    9.5
+   ],
+   "dominant_share": 0.328,
+   "live_motion_median": 0.0603,
+   "live_motion_mean": 0.0977,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.0573,
+   "opening_live_motion_median": 0.0506
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-26-velocity-2/reel_square.mp4.sheet.jpg"
+ },
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -51,48 +93,5 @@
    ],
    "pause_music_under_voice_db": 8.0
   }
- },
- "motion_check": {
-  "check": "motion_check",
-  "version": 3,
-  "file": "out/velocity/2026-12-26-velocity-2/reel_square.mp4",
-  "kind": "film",
-  "verdict": "pass",
-  "failures": [],
-  "measurements": {
-   "seconds_sampled": 29.0,
-   "samples": 58,
-   "mean_frame_change": 16.71,
-   "mean_change_after_pan_zoom": 17.28,
-   "cuts": 10,
-   "compositions": 8,
-   "composition_seconds": [
-    3.5,
-    2.0,
-    1.5,
-    5.5,
-    4.0,
-    1.5,
-    4.0,
-    5.5
-   ],
-   "dominant_share": 0.19,
-   "live_motion_median": 0.0603,
-   "live_motion_mean": 0.0942,
-   "black_seconds": 0.0,
-   "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.1065,
-   "opening_live_motion_median": 0.069
-  },
-  "thresholds": {
-   "min_compositions": 3,
-   "min_shot_seconds": 1.5,
-   "max_dominant_share": 0.5,
-   "min_live_motion_median_film": 0.04,
-   "opening_seconds": 3.0,
-   "opening_first_second_min": 0.02,
-   "opening_live_motion_median_min": 0.03
-  },
-  "contact_sheet": "out/velocity/2026-12-26-velocity-2/reel_square.mp4.sheet.jpg"
  }
 }

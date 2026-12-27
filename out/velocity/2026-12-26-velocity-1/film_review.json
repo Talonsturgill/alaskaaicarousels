@@ -1,5 +1,18 @@
-{"reviewer": "video-judge", "rounds": 3,
- "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "pass"},
+{
+ "reviewer": "video-judge",
+ "rounds": 3,
+ "checks": {
+  "story_specific": "pass",
+  "no_slideshow": "pass",
+  "clean_lettering": "pass",
+  "no_generic_people": "pass",
+  "true_geography": "pass",
+  "numbers_match": "pass",
+  "voice_natural": "pass",
+  "captions_earned": "pass",
+  "linkedin_frame": "fail",
+  "polish": "pass"
+ },
  "notes": {
   "story_specific": "Pass: the paper's real title (f0252.png), the abstract's own e.g. line (f0410.png), CAMERA fusing text and image (f0605.png), RESEARCH FRAMEWORK and TESTED ON LEO NETWORK DATA (f1052.png). Nothing on screen or on pin.jpg says ANTHC or LEO uses the framework; ANTHC appears only as the authors' employer (pin.jpg). The landscapes (f0410.png cliff, f0605.png tundra) carry no place name.",
   "no_slideshow": "Pass: every shot has a staged action at its accent word, motion_check live_motion_median 0.0722, 10 compositions.",
@@ -11,4 +24,9 @@
   "captions_earned": "Pass: short word-for-word chunks, with labels adding the title, the abstract quote and the ranking setup.",
   "linkedin_frame": "square_f0000.png, seen at feed size: frame 0 catches the opening move mid-flight. The bloom card sits on top of the sea ice card (x about 425 to 655, y 375 to 655) with the centre slot empty below it, and the AI reticle (x about 105 to 478, y 297 to 607) frames the empty left margin and half of two cards instead of any card. It reads as a layout glitch, not a still. Dark pillar bands at x 0 to 62 and 1018 to 1080 and mountain tips clipped at the bottom edge (y about 1075). Start the square on the settled wall of f0015.png.",
   "polish": "Pass: the r2 faults are fixed. f0790.png has no cut-off column; f0740.png the query card clears the chip (about 10 px); f0410.png FROM THE ABSTRACT sits inside the card; the lower third changes with each scene. The frame-0 thumbnail is scored under linkedin_frame."
- }}
+ },
+ "after_fix": {
+  "item": "linkedin_frame",
+  "note": "The judge failed the earlier square (sha 00cbad4a). reel_square.mp4 was rebuilt (sha d93e10e5) and its frame 0 was looked at once by the run's main session, which did not make it: settled wall of nine cards, no side bars, no cut tips. The judge has not re-scored it, so the check above stays as scored."
+ }
+}

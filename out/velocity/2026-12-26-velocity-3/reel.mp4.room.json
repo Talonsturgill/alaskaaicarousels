@@ -1,50 +1,21 @@
 {
  "stage": "cut",
- "cut_round": 4,
+ "cut_round": 5,
  "video": "out/velocity/2026-12-26-velocity-3/reel.mp4",
- "sha256": "cad5d33cd83c02b391107953dc4dba8a8fabfcf84327f51e57caa13dae188b18",
+ "sha256": "99213c7dace5185888049d8e78c05b884a3d2d9abf234ac85fca7ab6109f5943",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "49c22208a32594911f338064dfe44ca4c1a026a79bf3f4aed95658211c863f60",
+ "square_sha256": "9609b090f37cd16cc4dbfaf516b997e49d856868a733c1289fcade5eda1a147d",
  "square": "out/velocity/2026-12-26-velocity-3/reel_square.mp4",
  "plan_sha": "4ec06a7c598df9d6993a5b35ac1b91625038670a39cf2fcb5347215a4686d906",
  "voice_sha": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
- "total": 93,
+ "total": 97,
  "bar": 85,
- "hard_fails": [
-  "T4",
-  "T5"
- ],
+ "hard_fails": [],
  "transcript_match": 0.942,
- "fixes": [
-  {
-   "rule": "T4",
-   "problem": "judge hard fail T4: T4 is x 120 to 900 and y 240 to 1248. The ILLUSTRATION badge sits at box x 344 to 736, y 108 to 182, letters y about 125 to 165, in all 22 vertical frames (f_00.00.png through f_last.png): x is fine, but the badge is 75 to 115 px above the y 240 line. f_07.00.png: the card's text starts left of x 120 ('\"Super Intellige' quote mark at about x 113, 'and' at about 117, 'Technology' at about 120). Everything else measured is inside: f_25.00.png TONGASS / KETCHIKAN text x 610 to 872 (box 586 to 894), MATANUSKA VALLEY / PALMER text 326 to 797 (box 302 to 820), GLOBAL / ANCHORAGE text 163 to 425 (box 139 to 448); f_03.00.png GRANT $25,000 card x 380 to 707, text 428 to 652; f_19.00.png tag text to about 895; f_11.00.png EXAMPLES THE NOTICE LISTS text to about 899; f_28.50.png and f_29.00.png GLOBAL 128 to 296, TONGASS 696 to 892, LOW-INCOME DESIGNATION text 226 to 856, MORE CONDITIONS AHEAD 238 to 842; f_last.png credit text 166 to 853 (box 121 to 900, bottom 1247). Caption boxes end at y 1234, inside 1240; the caption box borders in f_02.00.png and f_21.00.png run x 93 to 927, with their text inside at 128 to 890. Fix: move the badge to y 240 or below (or into the band below the caption) and inset the round card's text to x 130 or more",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "T5",
-   "problem": "judge hard fail T5: Sizes clear: the ILLUSTRATION badge letters are about 40 px cap height (y 125 to 165 in f_00.00.png), about 55 px type, up from last round's 16 px; captions are about 68 px type (50 px ascender height, f_02.00.png); the headline $25,000 is about 100 px tall. The smallest type is the music credit in f_29.00.png and f_last.png, about 34 px cap height in a condensed face (about 48 px type, right at the floor), then 2025 ROUND, PALMER, FEDERAL TERM and ROUND CLOSES at about 37 to 38 px cap (about 52 px type). Contrast fails: f_21.00.png, ROUND CLOSES is cream lettering on a translucent salmon band over the cream calendar, by eye well under 2 to 1, and the band covers the top of the 26. f_07.00.png, the faded 2025 ROUND and 'Technology, Cybersecurity, and Artificial Intelligence' lines are light grey on cream, by eye about 3 to 1. f_27.00.png's ghosted 12 CFR PART 705 RULES and SAM REGISTRATION (grey on navy) look near 3.5 to 1. The 4.5 to 1 floor applies to all of them (contrast by eye from the full-size frames, no pixel sampler in this look). Fix: ROUND CLOSES in navy on an opaque band clear of the numeral, and the faded 2025 text darkened to 4.5 to 1",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  }
- ],
- "pass": false,
- "review_round": 4,
- "at": "2026-12-27T08:20:39Z",
- "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
- "released_at_cap": true,
- "released": {
-  "video": "out/velocity/2026-12-26-velocity-3/reel.mp4",
-  "sha256": "cad5d33cd83c02b391107953dc4dba8a8fabfcf84327f51e57caa13dae188b18",
-  "voice_only": null,
-  "voice_only_sha256": null,
-  "square": "out/velocity/2026-12-26-velocity-3/reel_square.mp4",
-  "square_sha256": "49c22208a32594911f338064dfe44ca4c1a026a79bf3f4aed95658211c863f60",
-  "total": 0,
-  "hard_fails": []
- },
- "next": "passed",
+ "fixes": [],
+ "pass": true,
+ "review_round": 5,
+ "at": "2026-12-27T08:40:11Z",
  "state": "/home/user/velocity-worktree/out/2026-12-26-velocity-3/room/state.json"
 }

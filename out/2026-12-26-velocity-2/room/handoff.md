@@ -149,3 +149,19 @@ Worktree: /home/user/velocity-worktree. Room: out/2026-12-26-velocity-2/room (ro
 - cutframes/: 24 full-size frames of this cut plus f_last and square_f0, index.json rebuilt (shot and words per frame).
 - Pin: pin_art.png (wordless), pin-01.jpg recomposed with the same title, number 1862, label and kicker.
 - Captions must not claim (unchanged): a hub exists or is planned for Fairbanks; UAF applied, will host, or gets money; any dollar figure; Sec. 7207 grants; AI as every hub's focus; "an 1862 Institution" as a bare fact; a provision naming Alaska; Mar-a-Lago, $1.4 trillion, a public law number. Also: no hub has been awarded to anyone is NOT a claim.
+
+## Round 3 picture polish (2026-12-27, polish producer; voice locked, 0 Gemini takes, same track)
+- Recorded first: `cut ... --score cut_score_r2.json` on the round 2 cut (sha e17a55d5...) gave total 92, pass true, review_round 3, fixes []. state.json was not touched by hand.
+- Fixed only what film_review.json named:
+  - V2Map: the date stamp now reads SIGNED / DECEMBER 23RD at 48 px, centred at (650, 340), rot -3, box about x 415 to 885, y 253 to 425. It sits on the desk from frame 0 (the bill was signed before the film opens), presses again on "23rd" (the stamp sfx stays on that word), and fades back in during the payoff's last settle so f_last still matches frame 0. The hub inset moved down to y 252 (w 255, HUB 54 px) so nothing sits above y 240. make_plan.py props_and_labels say SIGNED DECEMBER 23RD.
+  - NO MONEY PROMISED stamp moved up to y 995 (bottom about 1060). The credit box starts at y 1084, so they no longer overlap (f_28.00).
+  - Credit wrap: scripts/deck_reel.py credit_strip now breaks a too-long title row before " by ", so it reads `Music "Drummo"` / `by Deadman and Digi Hartatak` / `Internet Archive, CC BY 3.0, trimmed`. This is a shared tool change (machine note). `deck_reel.py --selftest` is clean.
+  - Square bands: V2Parts Frame now fades its left and right 120 px to black (off on the full-bleed paper shot, V2Text), so deck_reel's blurred and dimmed side fill matches the picture. square_f0 samples 0 to 1 on both sides of the x 62 and x 1018 seams. square_f0 now shows the map, UAF on Fairbanks and SIGNED DECEMBER 23RD.
+  - Pin: Manrope draws U+0027 as a curly glyph, and the compose tool picks the font. pin-01.jpg title is now "Alaska UAF Can Compete to Host New Farm Research Hubs" (no apostrophe). Number, label and kicker are unchanged. captions/pinterest_title.txt is unchanged.
+- Validate PASS (notes T6 x2, S1). Preflight 100.
+- CUT: out/velocity/2026-12-26-velocity-2/reel.mp4 sha edd5fd8cc97c7669f0261e4a206fe223db2cfc07c1078600c142aa600ed80573 (29.13 s). reel_square.mp4 sha e3e314649c748516c3564bec0cc4e4ee1e81a1d2d47b0f0ee9d50ff6fa19ae35. Sound pass (voice 23.0 dB over the music) and motion pass (7 compositions, dominant 33%) on both cuts. Track Drummo kept.
+- cutframes/: 27 frames (the round 2 set plus 28.5 s, f_last and square_f0), index.json count 27, every frame carries the new shas.
+- Gemini: spent (13, 42), unchanged. Revoices used 1 of 2.
+- NOT run: `cut`. The judge scores this cut first, then runs, from /home/user/velocity-worktree:
+  python3 scripts/director_room.py cut 2026-12-26-velocity-2 out/velocity/2026-12-26-velocity-2/reel.mp4 --score out/velocity/2026-12-26-velocity-2/cut_score_r3.json --stem out/velocity/2026-12-26-velocity-2/reel.mp4.voice.flac --square out/velocity/2026-12-26-velocity-2/reel_square.mp4 --transcript out/velocity/2026-12-26-velocity-2/build/transcript.json
+- Captions must not claim: unchanged from round 2.

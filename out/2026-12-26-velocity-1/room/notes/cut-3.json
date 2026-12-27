@@ -1,0 +1,76 @@
+{
+ "stage": "cut",
+ "cut_round": 3,
+ "video": "out/velocity/2026-12-26-velocity-1/reel.mp4",
+ "sha256": "5c8d087628304a300890190dad584e897f4744697a3824b21d22250311c6b5c2",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "d93e10e5823de9030bb7ad406ca6edd59ef42d439472e45907ee51a45e05c3a7",
+ "square": "out/velocity/2026-12-26-velocity-1/reel_square.mp4",
+ "plan_sha": "9ecf721362f19eaad3e577073e3bbc1e5f6bcab980c64162a8ef79be149952b5",
+ "voice_sha": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
+ "total": 73,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.989,
+ "fixes": [
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (VOICE FAULT, carried from r2 (voice locked). By 3.0s (f0090.png) the words are 'and Alaska researchers aimed'. f0040.png (1.33s) shows the wall and AI LINKS RELATED EVENT REPORTS, so Q1 and Q4 pass, but nothing said or drawn by 3s gives an Alaskan a stake.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (VOICE FAULT, carried. l3 ('...a dead whale washed ashore') to l4 ('One method fuses...', f0528.png 17.6s) has no but or therefore; the whale example does not cause the methods.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (VOICE FAULT, carried. None of the six lines in narration.json says who in Alaska gains or loses.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Carried: muted, what the AI does reads (f0040.png, f0575.png) but no frame from 0 to 36.6s draws an Alaskan or an Alaska use touched by it; f0252.png shows only author icons. Barely, not with ease.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (VOICE FAULT, carried. 87 words over voiced span 0.18 to 35.2s (sound_check) is about 149 wpm, under 160.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "loops_to_frame_0",
+   "problem": "judge: no on Loops to frame 0 (The picture now settles back: f1097.png (36.57s) has the lifted bloom card, the AI reticle and the bare wall of f0000.png. But the music credit box (y about 1135 to 1250) is still up on the last frame and absent from f0000.png, so the loop pops a text box off. End the credit before the settle or hold it into frame 0.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (VOICE FAULT in the main. Voiced span ends 35.2s and the file runs 36.61s (sound_check seconds); a velocity film is 35s at most.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 5,
+ "at": "2026-12-27T08:42:54Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-26-velocity-1/reel.mp4",
+  "sha256": "5c8d087628304a300890190dad584e897f4744697a3824b21d22250311c6b5c2",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-26-velocity-1/reel_square.mp4",
+  "square_sha256": "d93e10e5823de9030bb7ad406ca6edd59ef42d439472e45907ee51a45e05c3a7",
+  "total": 73,
+  "hard_fails": []
+ },
+ "next": "passed"
+}

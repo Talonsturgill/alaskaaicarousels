@@ -1,0 +1,121 @@
+{
+ "edition_id": "2026-12-26-velocity-2",
+ "headline": "December 23rd farm bill lets UAF compete to host new farm research hubs, with AI in one focus and no money promised",
+ "angle": "The five year farm bill signed December 23rd lets 1862 land-grant schools host new research innovation hubs, one focus of which is digital agriculture including AI and remote sensing, so UAF can compete for a hub, but the law names no dollar amount for the hubs and every hub depends on appropriations.",
+ "stakes": [
+  "schools",
+  "land"
+ ],
+ "who": "The University of Alaska Fairbanks, which ties its land-grant roots to 1862 and can now compete to host the farm bill's new research hubs, one focus of which is digital agriculture including AI.",
+ "source_date": "2026-12-23",
+ "lands": {
+  "bluesky": "2026-12-27T23:00:00Z",
+  "threads": "2026-12-28T00:15:00Z",
+  "tiktok": "2026-12-28T01:15:00Z",
+  "telegram": "2026-12-27T21:00:00Z",
+  "instagram": "2026-12-27T22:30:00Z",
+  "pinterest": "2026-12-27T23:00:00Z",
+  "linkedin": "2026-12-28T00:15:00Z",
+  "youtube": "2026-12-27T18:00:00Z",
+  "x": "2026-12-27T23:15:00Z",
+  "facebook": "2026-12-27T23:30:00Z"
+ },
+ "map": {
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 1502.405682485977,
+   "translate": [
+    509.31438836230683,
+    560.3118835943641
+   ]
+  },
+  "labels": [
+   {
+    "place": "Fairbanks",
+    "text": "FAIRBANKS",
+    "x": 579.25,
+    "y": 167.79
+   }
+  ]
+ },
+ "entities": [
+  "Farm, Food, and National Security Act of 2026",
+  "H.R. 11270",
+  "USDA",
+  "University of Alaska Fairbanks",
+  "Fairbanks",
+  "1862 Institutions",
+  "Congress",
+  "Alaska Beacon"
+ ],
+ "keywords": [
+  "farm bill",
+  "research innovation hubs",
+  "digital agriculture",
+  "AI in agriculture",
+  "land-grant university",
+  "UAF",
+  "appropriations"
+ ],
+ "sources": [
+  "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-farm-bill-into-law-delivering-historic-victory-for-american-farmers-ranchers-and-agriculture/",
+  "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/",
+  "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+  "https://www.uaf.edu/uaf/about/",
+  "https://www.uaf.edu/ianre/",
+  "https://alaskabeacon.com/2026/12/24/repub/trump-signs-farm-bill-along-with-order-weakening-food-assistance-provision/"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-26-velocity-2: build, fix and polish producers)",
+  "copy": "phase-runner vcap (Phase 4.6 velocity captions, editions 1 to 3, no separate copy agent); caption fact-checker flags (brief 4.6-p4-caption-check-2) applied by a phase runner; pin title aligned to the pin image by a phase runner"
+ },
+ "film_review": "out/velocity/2026-12-26-velocity-2/film_review.json",
+ "readback": {
+  "bluesky": "ok",
+  "threads": "ok",
+  "tiktok": "ok",
+  "telegram": "ok",
+  "instagram": "ok",
+  "pinterest": "ok",
+  "linkedin": "ok",
+  "youtube": "ok",
+  "x": "ok",
+  "facebook": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "deadman_digi_hartatak_drummo",
+ "voice": "Sulafat",
+ "x": "2026-12-27T23:15:00Z",
+ "room": {
+  "video_sha256": "edd5fd8cc97c7669f0261e4a206fe223db2cfc07c1078600c142aa600ed80573",
+  "square_sha256": "e3e314649c748516c3564bec0cc4e4ee1e81a1d2d47b0f0ee9d50ff6fa19ae35",
+  "total": 92,
+  "cut_round": 3,
+  "score": "out/velocity/2026-12-26-velocity-2/cut_score_r3.json",
+  "note": "judged pass, no hard fails, film_review all ten checks pass"
+ }
+}

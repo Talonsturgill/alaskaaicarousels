@@ -13,11 +13,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#141E27}
 #body{left:80px;top:990px;width:540px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.38;color:#F4F8FF}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[212,760,26,10]],"ground":[[98,760,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
+<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[1014,760,10,10]],"ground":[[1050,760,20,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
 <canvas id="plate" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="w" id="head">The software<br> that runs<br> the platform</div>
-<div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.</div>
+<div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.</div>
 <div class="w" id="tagtxt" data-decorative>PROPOSED</div>
 <div class="w mono" id="count">03 / 07</div>
 <div class="w mono" id="site" data-decorative>alaskaaihq.com</div>
@@ -308,8 +308,10 @@ window.renderReady = (async () => {
   const loop = AKT.tube([[cpuX + 4, 39, 22.6], [cpuX + 1, 50, 18], [cpuX - 1, 58, 12], [cpuX + 2, 62, 8]], 0.6, steelM, { segments: 40, radial: 6 }); AKT.add(R, loop);
 
   /* ---- light: the work lamp over the chassis, the deck's key, a front fill ------------- */
+  /* craft cycle (flow review): the lamp hangs left of the chassis centre and above it, so the
+   * chassis cast falls down and right like the deck key's on every other frame */
   const lamp = new THREE.SpotLight(C('#FFF3E2'), 78000, 0, 0.95, 0.8, 1.5);
-  lamp.position.set(-40, 420, 300); lamp.target.position.set(10, -40, -100);
+  lamp.position.set(-250, 470, 320); lamp.target.position.set(40, -60, -100);
   lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.radius = 14; lamp.shadow.blurSamples = 24; lamp.shadow.camera.near = 150; lamp.shadow.camera.far = 1600; lamp.shadow.bias = -0.0004; lamp.shadow.normalBias = 0.6;
   R.scene.add(lamp); R.scene.add(lamp.target);
   /* a second, weaker lamp over the duct: the PVC reads grey, lit from above, its slots occluded */
@@ -326,7 +328,7 @@ window.renderReady = (async () => {
     g.filter = 'blur(26px)'; g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(70, 70, 372, 372);
     const t = new THREE.CanvasTexture(c);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(620, 450), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.75 }));
-    m.position.set(6, -8, -139.6); m.renderOrder = 1; R.scene.add(m);
+    m.position.set(22, -24, -139.6); m.renderOrder = 1; R.scene.add(m);
   })();
 
   /* groups were added empty, so give every part its shadow flags now (wires excepted: a wire's

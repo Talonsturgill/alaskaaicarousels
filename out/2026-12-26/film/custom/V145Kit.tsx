@@ -263,7 +263,8 @@ export const GOLD_DIM = 0.42;
  */
 export const panelState = (film: FilmData, f: number, reset = 1e9, end = 1e9) => {
   const t0 = at(film, 'l1', 'Twenty');
-  const tp = at(film, 'l1', 'percent');
+  // window 27 reaches full gold on frame 28, one frame before the planned relay click (0.978 s, frame 29)
+  const tp = sec(0.978) - 1;
   const tf = at(film, 'l2', 'fifty');
   const tn = at(film, 'l2', 'never');
   const back = clamp01((f - reset) / Math.max(1, end - reset));

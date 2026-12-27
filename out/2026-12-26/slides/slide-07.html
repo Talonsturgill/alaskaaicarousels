@@ -90,6 +90,7 @@ window.renderReady = (async () => {
   for (let v = -1400; v < 1400; v += cell) for (let u = -1400; u < 1600; u += cell) {
     const x = u * ca - v * sa + 540, y = u * sa + v * ca + 675;
     if (x < -4 || x > 1084 || y < 560 || y > 1354) continue;
+    let wall = false;
     let t = Math.min(1, Math.max(0, (lum(Math.min(1079, Math.max(0, x)), Math.min(1349, Math.max(0, y))) - lo) / (hi - lo)));
     const inPanel = x >= PB[0] - 2 && x <= PB[0] + PB[2] + 2 && y >= PB[1] - 2 && y <= PB[1] + PB[3] + 2;
     const inGrid = x > gx0 && x < gx1 && y > gy0 && y < gy1;
@@ -107,6 +108,7 @@ window.renderReady = (async () => {
       const tb = (m === dt || m === dl) ? 0.80 - 0.16 * along : 0.13 - 0.04 * along;
       t = t * 0.25 + tb * 0.75;
     } else if (!inPanel && y < DESK - 2) {
+      wall = true;
       /* the wall: the key's falloff, a pool at the upper left shrinking to bare ground at the
        * right, so the panel no longer sits as a dark hole in an even grey screen. The panel's
        * own cast (darker source) keeps its darkness through the min. */
@@ -127,6 +129,10 @@ window.renderReady = (async () => {
     const fade = inPanel ? 1 : Math.min(1, (y - 560) / 70);    // the wall's dots rise out of the dark ground
     let r = Math.sqrt(Math.min(1, t)) * cell * 0.56 * fade;
     if (inGrid) r = Math.max(r, 1.15);
+    /* craft cycle (flow review): the wall's screen never stops. Past the key pool it carries on to
+     * the right edge at the screen's smallest printing dot, so the falloff fades into a fine
+     * floor screen instead of ending on a findable soft edge near x 800 */
+    if (wall) r = Math.max(r, 0.6 * fade);
     if (r < 0.35) continue;
     cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
   }

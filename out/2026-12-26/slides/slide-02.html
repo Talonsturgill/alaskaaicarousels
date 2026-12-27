@@ -118,6 +118,36 @@ window.renderReady = (async () => {
     });
   }
 
+  /* faceField (craft cycle, flow review): the console face's grain is this frame's own field,
+   * laid once across the visible face (two texels per screen px), not the module's 3x3 tiled
+   * streak tile, whose full-width streaks of even contrast read as scanlines on the open ground.
+   * Streaks run mostly short with a few long ones (12 to 420 texels), each tapered to nothing at
+   * both ends with its peak off centre; their strength follows the key pool's falloff and a slow
+   * noise, so the lay is clear where the key catches it and breaks up in the lee. */
+  function faceField(THREE, M, toW, o) {
+    const a = toW(-20, -20), b = toW(1100, 1370);
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), z0 = Math.min(a[1], b[1]), z1 = Math.max(a[1], b[1]);
+    const TW = 2240, TH = 2780, c = document.createElement('canvas'); c.width = TW; c.height = TH;
+    const g = c.getContext('2d'), rnd = AK.rng(o.seed);
+    g.fillStyle = '#3A4955'; g.fillRect(0, 0, TW, TH);
+    const scr = t => t / 2 - 20;
+    const pool = (x, y) => { const d = Math.hypot(x - o.pool[0], (y - o.pool[1]) * 1.15) / o.pool[2]; return Math.exp(-d * d); };
+    for (let i = 0; i < o.n; i++) {
+      const y = rnd() * TH, xc = rnd() * TW, u = rnd(), len = 12 + 408 * u * u * u;
+      const px = scr(xc), py = scr(y), f = pool(px, py), nz = 0.5 + 0.5 * AK.simplex2(px / 260, py / 90);
+      const al = 1.8 * (0.012 + rnd() * 0.034) * (0.2 + 1.15 * f) * (0.3 + 0.95 * nz) * (rnd() < 0.08 ? 2 : 1);
+      const v = rnd() < 0.52 ? 255 : 0, xA = xc - len / 2, xB = xc + len / 2, dy = (rnd() - 0.5) * len * 0.006, pk = 0.25 + rnd() * 0.5;
+      const lw = 1.2 + rnd() * 2.4;
+      if (al < 0.004) continue;
+      const lg = g.createLinearGradient(xA, 0, xB, 0);
+      lg.addColorStop(0, `rgba(${v},${v},${v},0)`); lg.addColorStop(pk, `rgba(${v},${v},${v},${al.toFixed(4)})`); lg.addColorStop(1, `rgba(${v},${v},${v},0)`);
+      g.strokeStyle = lg; g.lineWidth = lw;
+      g.beginPath(); g.moveTo(xA, y); g.lineTo(xB, y + dy); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    M.face.map = t; M.face.needsUpdate = true;
+    return { w: x1 - x0, h: z1 - z0, x: (x0 + x1) / 2, z: (z0 + z1) / 2 };
+  }
   async function scene() {
     const R = AKT.setup(canvasEl, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: AKANN.PAL.base });
     const V = AKANN.three(THREE, AKT);
@@ -127,7 +157,7 @@ window.renderReady = (async () => {
     const M = V.materials();
     M.grille.color.set('#62676C'); M.grille.envMapIntensity = 0.8;
     V.lights(R, { key: 2.4, target: [100, 0, 300], ambient: 0.4, shadowSize: 1100 });
-    V.face(R, M);
+    V.face(R, M, faceField(THREE, M, cam.toWorld, { seed: AKANN.SEED + 21, n: 18000, pool: [220, 300, 950] }));
     const pan = V.panel(R, M, { cx: 135, cz: 175, cols: 10, rows: 10, pitch: 66, lens: 54, state: hold.state, pad: 24, proud: 24 });
     const gri = V.grille(R, M, { x: -80, z: 563, w: 188, h: 36, pitch: 7, hole: 1.7 });
     const caps = [280, 360, 440].map((x, i) => V.button(R, M, { x, z: 563, r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }));

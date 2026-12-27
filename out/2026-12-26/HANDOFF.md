@@ -236,3 +236,29 @@
 - review-room --for flow: open at 10.0 percent (reserve). No more pixel-critic rounds.
 - Briefs: briefs/8-5-flow-critic-1.md refreshed (rounds 2, r2 reviews, current renders/thumbs/sheet) -> flow_review.json; briefs/10-1-scorer-1.md written for Phase 10.
 - Next runner (8 step 4): persist flow_review.json, apply flow fixes if revise (bump revision_rounds to 3, re-render, re-assemble, gates, --sync), then Phase 9/10.
+- MAIN (08:43Z): flow critic returned revise 7.3 (artwork 7.0); its fixes are the one craft cycle (done/phase8_craftA.txt, phase8_craftB.txt). flow_review.json saved. No second flow round: next is merge, then Phase 9 and the scorer.
+- MAIN: the velocity 2 producer edited the shared tool scripts/deck_reel.py in /home/user/velocity-worktree (credit title breaks before " by "). Selftest clean. Review the diff in Phase 12 and carry it in the PR or drop it. The pin font draws a straight apostrophe curly: queue it.
+## Velocity Phase 4 publish, edition 2026-12-26-velocity-3 (runner v3pub): DONE
+- cut --score cut_score_r3.json --square: cut_round 5, total 97, pass; both reel.mp4 99213c7d and reel_square.mp4 9609b090 verdict clean. Gate on 13 captions BAD 0 (done/velocity_captions_gate3.txt).
+- velocity_publish publish --alert deadline:2027-02-26 --reserve carousel: 10 sent, 10 read back ok. Telegram posted 08:41Z Dec 27; others 2026-12-27T20:00Z (YouTube) to 2026-12-28T04:30Z (X, Bluesky). Job ids in done/v3_publish.txt.
+- post.json written and `velocity.py record` = recorded; ledger/velocity.json uncommitted in /home/user/velocity-worktree for Wrap. owed 1/3 (velocity-1, -2 still to record).
+- Worktree also shows scripts/deck_reel.py modified (not this runner): Wrap decides whether it belongs on the branch.
+## Phase 8 step 4 craft cycle, slides 05 + 06 (runner craftB): DONE
+- 06: panel redrawn as a slide-local white-line intaglio plate (ruled bezel lit/lee by weight, 64 cut recesses, no specular dot); AKANN.panel2d now on 01, 02, 07 only. 06 no longer loads akannunciator.js.
+- 06: coast raised 125 px (PROJ y0 985, same DEM/projection), lay field tanh-capped so the Brooks Range has no loops; shoreline below the module's cast; L* 21.0 (unchanged).
+- 05: modelled dial (grain, 60-tick engraved ring, shadows), broad glass band, lit spun flange, lower cover with chamfer + louvres, regional brushing; L* 15.0 (was 14.4). No words changed.
+- Installed slides/slide-05,06.html, render PNGs/canvases/crops, 2 render_report records. Deck qa 0 fails (machine_qa.json rewritten). Before/after + storyboard lines: done/phase8_craftB.txt.
+- Merger: storyboard reconciliation lines, revision_rounds, assemble, tonal_flow, gate_status --sync.
+## Phase 8 step 4 flow craft cycle, runner A (01, 02, 03, 04, 07): DONE
+- 03 body cut to the C14-bounded wording (6 lines); work lamp left of the chassis, cast now down-right, data-contacts at the right edge.
+- 04 reordered A 15 / B 27 / C 50 / D 64 (lines unchanged); panels redrawn as printed cards (card04), bottom row 16 px lower.
+- 01/02 slide-local faceField grain (tapered, pool-modulated streaks); 07 wall halftone carries to the right edge at a 0.6 px dot. akannunciator.js untouched.
+- Installed slides + render PNGs/canvases/crops/report records; copy.json and storyboard.md (dossier + reconciliation) updated.
+- Gates: qa 0 fails all 7, copy_sync, plan_drift, caption_check (--ledger --deck-summary --copy), tonal_arc PASS. Before/after: done/phase8_craftA.txt.
+- Next runner: merge with the 05/06 sibling, bump run_state revision_rounds to 3, re-assemble final/, gate_status --sync, then Phase 9/10.
+## Velocity Phase 4 publish eds 1 and 2 + Wrap (runner v12pub)
+- ed2: cut --score r3 --square total 92 pass; 10/10 sent and read back (YouTube 12-27T18:00Z to TikTok 12-28T01:15Z), recorded. Pin title now "Alaska UAF Can Compete..." to match the image.
+- ed1: 7/10 sent and read back (YouTube 14:00Z to Bluesky 21:00Z Dec 27). Telegram, LinkedIn, X REFUSED: reel_square.mp4.reel.json is the old square's sidecar (sha 00cbad4a vs d93e10e5). Not recorded; owed 2 of 3.
+- ed1 fix (main session/producer): re-render the square with deck_reel so its sidecar matches, get a room verdict for the new sha (`cut`), then rerun `velocity_publish.py publish --edition 2026-12-26-velocity-1 --reserve carousel`, then `velocity.py record` (post.json ready) and `log --outcome published`.
+- Gate 26 files BAD 0 (done/velocity_captions_gate4.txt). Ledger + deck_reel credit wrap (reviewed, tests clean) merged in PR #736 (e80ee65b). velocity.py log not run yet.
+- Details: done/v12_publish.txt.

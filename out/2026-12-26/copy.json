@@ -49,6 +49,20 @@
    "was": "Comments are due February 22nd, 2027, at regulations.gov, docket BSEE-2026-0331",
    "now": "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.",
    "why": "Copywriter note 4: C10 gives the docket ID as MMA-2026-0174; BSEE-2026-0331 is the search string at regulations.gov, so the slide no longer calls it the docket. Claim-ids C10 and C11 kept."
+  },
+  {
+   "slide": 3,
+   "field": "body",
+   "was": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.",
+   "now": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
+   "why": "Flow critic (phase 8 step 4): 02, 03 and 04 are three dense frames in a row. A cut and reorder of released wording only: 'develop, implement and' and 'potential' dropped, 'response procedures for cyberattacks' reordered to 'cyberattack response procedures'. Every word stays inside C14 (develop, implement and routinely exercise response procedures for potential cyberattacks) and C13. Claim-ids C12, C13, C14 kept."
+  },
+  {
+   "slide": 4,
+   "field": "panel order",
+   "was": "A 27% (C20), B 50% (C20), C 15% (C21), D 64 (C15)",
+   "now": "A 15% (C21), B 27% (C20), C 50% (C20), D 64 (C15)",
+   "why": "Flow critic (phase 8 step 4): the card read as a recap because 27% and 50% led it for the third frame running. The 15% requirement now leads beside the 27% coverage. Each line's words unchanged, letters follow the new order; the legend 'A to C, one window is 1%. D, one per operator.' still holds (A to C are all percents)."
   }
  ],
  "aftercare": [
@@ -199,7 +213,7 @@
    "beat": "method",
    "kicker": "",
    "headline": "The software that runs the platform",
-   "body": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.",
+   "body": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
    "labels": [
     "PROPOSED",
     "03 / 07",
@@ -219,7 +233,7 @@
      ]
     },
     {
-     "text": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.",
+     "text": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
      "claim_ids": [
       "C12",
       "C13",
@@ -250,14 +264,14 @@
     "Each panel is its own whole. Don't add them.",
     "A to C, one window is 1%. D, one per operator.",
     "A",
-    "27%",
-    "of active drilling rigs had a SEMS audit in three years",
-    "B",
-    "50%",
-    "of active drilling rigs had never been audited",
-    "C",
     "15%",
     "the audit coverage requirement the rule describes",
+    "B",
+    "27%",
+    "of active drilling rigs had a SEMS audit in three years",
+    "C",
+    "50%",
+    "of active drilling rigs had never been audited",
     "D",
     "64",
     "active operators assumed in Interior's analysis",
@@ -287,6 +301,22 @@
      "claim_ids": []
     },
     {
+     "text": "15%",
+     "claim_ids": [
+      "C21"
+     ]
+    },
+    {
+     "text": "the audit coverage requirement the rule describes",
+     "claim_ids": [
+      "C21"
+     ]
+    },
+    {
+     "text": "B",
+     "claim_ids": []
+    },
+    {
      "text": "27%",
      "claim_ids": [
       "C20"
@@ -299,7 +329,7 @@
      ]
     },
     {
-     "text": "B",
+     "text": "C",
      "claim_ids": []
     },
     {
@@ -312,22 +342,6 @@
      "text": "of active drilling rigs had never been audited",
      "claim_ids": [
       "C20"
-     ]
-    },
-    {
-     "text": "C",
-     "claim_ids": []
-    },
-    {
-     "text": "15%",
-     "claim_ids": [
-      "C21"
-     ]
-    },
-    {
-     "text": "the audit coverage requirement the rule describes",
-     "claim_ids": [
-      "C21"
      ]
     },
     {

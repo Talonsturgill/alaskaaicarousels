@@ -17,7 +17,7 @@
 | 01 | 100 windows, 27 lit gold row-major from top left (rows 1 and 2, row 3 cols 1 to 7), 73 unlit | grey + gold | wired to the TEST button |
 | 02 | the 27 gold stay; the bottom 50 lit oxide (rows 6 to 10, reverse row-major); 23 unlit and unlabeled | + oxide | same, swinging 6 deg [design] |
 | 03 | the door pilot-light strip (four lenses) blurred at top right, one lit gold | warmest, highest key | hung on the CPU keyswitch |
-| 04 | four mini panels: A 27 gold of 100, B 50 oxide of 100, C 15 gold of 100, D 64 snow-lit of an 8x8 | full budget | absent (a data card carries no prop) |
+| 04 | four printed cards: A 15 gold of 100, B 27 gold of 100, C 50 oxide of 100, D 64 snow of an 8x8 | full budget | absent (a data card carries no prop) |
 | 05 | powered down and out of frame; the state is carried by the meter's gold index tick | steel + one gold | wired to the meter flange |
 | 06 | an 8x8 panel of 64 unlit windows, plus a separate single-window module lit gold, `ARCTIC OCS` | steel + one gold | absent |
 | 07 | the whole 10x10 panel dark as a 35 deg halftone; the ACK pushbutton lit gold | darkest | hung on the ACK guard ring, a blank line under PROPOSED |
@@ -133,7 +133,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 1. **Beat.** What OT is, in its own metal, and what the rule would ask of it. Inherits "what is OT?", plants "what does Interior count, all of it on one card?"
 2. **COPY**
 - headline `The software that runs the platform`, 35 chars
-- body `The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.` (C13, C14, C12), 35 words
+- body `The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.` (C13, C14, C12), 35 words
 - PROPOSED tag `PROPOSED`
 - counter `03 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** The rule is about the controllers and code that run platform equipment, with drills for cyberattacks, and it is not about AI.
@@ -164,31 +164,31 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - title `Four numbers from Interior's own rule`, 37 chars
 - guard `Each panel is its own whole. Don't add them.`
 - legend `A to C, one window is 1%. D, one per operator.` [design]
-- panel A numeral `27%` and line `of active drilling rigs had a SEMS audit in three years` (C20)
-- panel B numeral `50%` and line `of active drilling rigs had never been audited` (C20)
-- panel C numeral `15%` and line `the audit coverage requirement the rule describes` (C21)
+- panel A numeral `15%` and line `the audit coverage requirement the rule describes` (C21)
+- panel B numeral `27%` and line `of active drilling rigs had a SEMS audit in three years` (C20)
+- panel C numeral `50%` and line `of active drilling rigs had never been audited` (C20)
 - panel D numeral `64` and line `active operators assumed in Interior's analysis` (C15)
 - panel letters `A`, `B`, `C`, `D`
 - counter `04 / 07`, site fixture `alaskaaihq.com`
-3. **Reader takeaway.** Four numbers from the rule itself, each its own whole: 27% audited, 50% never, a 15% coverage requirement, 64 operators.
+3. **Reader takeaway.** Four numbers from the rule itself, each its own whole: a 15% coverage requirement against 27% audited, 50% never, 64 operators.
 4. **Layout map.** Title columns 1 to 12, y 96 to 200 (one or two lines). Guard and legend y 210 to 280, two short lines. Panels 380 x 380 each: A x 80 to 460, y 300 to 680; B x 600 to 980, y 300 to 680; C x 80 to 460, y 790 to 1170; D x 600 to 980, y 790 to 1170. Labels under each panel: numeral left (Unbounded 44 px) and line right (Manrope 22 px, two lines), A and B at y 690 to 770, C and D at y 1180 to 1260. Focal point panel B's oxide block at (790, 590), near the upper-right third (720, 450) drawn down. Eye path: title, A, B, C, D (a Z), then the guard. Quiet zone the title band y 96 to 280 on plain steel. Grid violation none.
 4a. **Lower-third treatment.** The bottom band carries panels C and D at full modelling, each bezel beveled with a lit upper-left face and a lee, every lens with an inner gradient, C's 15 gold lenses and D's 64 snow-lit lenses glowing, each panel's two-part cast shadow (tight contact plus wide ambient) falling down-right onto a graded steel ground that runs off the left, right and bottom edges, with their labels on hatch knockouts, so the lowest third is the card's densest modelled mass.
 5. **Depth plan.** Flat graphic with an argued depth move, because counts must stay crisp at 432 px: steel ground graded #22303B at top to #121C25 at the bottom with a soft key pool at upper left; each panel a bezel with a two-step bevel (#4A5864 lit edge, #0E171F lee edge); lenses gradient-solid (#43) with a 2 px inner shadow (recess) and, when lit, an inner bloom plus the white engraved bar; two-part cast per panel (tight 4 px at 0.55, wide 28 px at 0.22, offset 6 px down-right). Cues: bevel light and lee, cast shadow, recess occlusion, emissive glow, scale (D's larger lenses against A to C's). No camera (flat).
-6. **Continuity device state.** The annunciator as four small multiples: A 27 gold of 100, B 50 oxide of 100, C 15 gold of 100, D 64 snow of 64. Palette load full budget. No tag.
+6. **Continuity device state.** The annunciator as four printed small multiples: A 15 gold of 100, B 27 gold of 100, C 50 oxide of 100, D 64 snow of 64. Palette load full budget. No tag.
 7. **Technique stack.** Canvas 2D from `akannunciator.js`'s 2D panel builder (the same lens and bezel geometry as the PBR frames, flattened): gradient-solid lenses (#43), bezel emboss by a two-step bevel (#44), two-part cast (DESIGN_DOCTRINE 3), hatch knockouts (#75) under labels. Panels A to C 10 x 10 at pitch 34, lens 28; D 8 x 8 at pitch 42, lens 35. Steel ground grain `AK.grainTile` 0.04. `AKPOST.holdInk('#FFC72C')` last. `data-encodes` declared on A's gold block and B's oxide block.
-8. **Data-in-art mapping.** A: gold windows = 27 of 100 (C20), row-major. B: oxide windows = 50 of 100 (C20), reverse row-major (bottom five rows). C: gold windows = 15 of 100 (C21), row-major (row 1 and row 2 cols 1 to 5). D: snow-lit windows = 64 of 64 (C15), one per operator. Units differ by panel and the legend says so; panels are never summed or compared by area. `__akAssert` on each state array.
-9. **Palette.** Title #F4F8FF on #22303B about 12:1; numerals gold #FFC72C (A, C), oxide #D9542A at 44 px (B), snow #F4F8FF (D); lines #F4F8FF on the knockout #121C25 about 16:1; guard #8C99A3 on #22303B about 4.6:1. Gold only on A's and C's lenses and numerals.
+8. **Data-in-art mapping.** A: gold windows = 15 of 100 (C21), row-major (row 1 and row 2 cols 1 to 5). B: gold windows = 27 of 100 (C20), row-major. C: oxide windows = 50 of 100 (C20), reverse row-major (bottom five rows). D: snow windows = 64 of 64 (C15), one per operator. Units differ by panel and the legend says so; panels are never summed or compared by area. `__akAssert` on each state array.
+9. **Palette.** Title #F4F8FF on #22303B about 12:1; numerals gold #FFC72C (A, B), oxide #D9542A at 44 px (C), snow #F4F8FF (D); lines #F4F8FF on the knockout #121C25 about 16:1; guard #8C99A3 on #22303B about 4.6:1. Gold only on A's and B's windows and numerals.
 10. **Type spec.** Title Unbounded wght 600, fit 52 to 60 px, leading 1.02, max width 920, two lines max. Guard and legend Manrope wght 500 22 px, #8C99A3. Numerals Unbounded wght 600 44 px tabular. Lines Manrope wght 500 22 px, leading 1.3, max width 280, three lines max. Panel letters Manrope wght 650 caps 20 px at each bezel's top-left corner.
 11. **Iconography/anchor spec.** Four mini annunciators from the 01 panel (same lens shape, same bezel), no buttons. Labels anchored to each panel's lower-left corner. No leaders.
 12. **Reference intent.** A Financial Times small-multiples card, printed on an instrument panel.
 13. **Risk flags.** Tiny text (lines at 22 px clear the 20 px floor; checked at 432 px). Four panels read as one chart summed to 100 (the guard line, the letters, the legend and 140 px of steel between columns). D's unit confusion (legend line D, and D has 8 x 8, visibly a different grid). Label lines run three lines and hit the next panel (max width 280, fit check).
 14. **Acceptance checklist.**
-- [ ] A 27 gold, B 50 oxide, C 15 gold, D 64 lit, each countable at full size
+- [ ] A 15 gold, B 27 gold, C 50 oxide, D 64 lit, each countable at full size
 - [ ] the guard line and the unit legend present and readable at 432 px
 - [ ] every panel casts a two-part shadow onto the graded steel; the ground runs off three edges
 - [ ] no label collides with a panel below it
 - [ ] no figure on this card is divided, summed or compared by area
-- [ ] gold only on A and C
+- [ ] gold only on A and B
 
 ## SLIDE 05 BREATHER
 
@@ -308,22 +308,43 @@ What the build changed against the dossiers above (Phase 7, art build runner):
 - 06 (pixel round 2 fix): streamlines stop at 1.75 px (0.5 DSEP), not 2.5; lines under 40 px dropped; converging lines thin to the 0.6 px floor; 6 px tapered ends; hillshade weight averaged along each line over about 17 px.
 - 04 (pixel round 2 fix): A's label line box 310 px (C stays 330).
 - 05 re-rendered after the round 2 module change (render.py --only 5 --only-exact); no build change.
+- 03 (flow craft cycle): body cut to "...Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI." (C12, C13, C14), six lines. Work lamp moved left of the chassis centre (-250, 470, 320, target 40, -60, -100) and the occlusion print offset (22, -24), so the chassis cast falls down and right like the deck key; data-contacts re-aimed at the right edge, shadow [1014,760] ground [1050,760]. Chassis geometry untouched.
+- 04 (flow craft cycle): panel order A 15% (C21), B 27% (C20), C 50% oxide (C20), D 64 (C15), lines unchanged, letters follow. Panels are printed cards (card04), not bench04 bezels: matte card stock #4E5A64 to #37424B with paper tooth and fibres, a printed border rule and two registration targets, every window a flat ink square in a keyline with the colour 0.6 px off register, no bevel, lens or specular, a lit top edge and dark foot, four photo corners, two-part cast (wide 9,11 blur 30 a 0.55, tight 4,5 blur 5 a 0.95). Bottom row 16 px lower (C, D grids at y 826 and 828, labels at y 1204 to 1216) so B's three-line label clears D. B line box x 760, width 240.
+- 01, 02 (flow craft cycle): the console face takes a slide-local faceField texture laid once across the visible face (2 texels per px) instead of the module's 3x3 tiled streaks: 18000 tapered streaks, 12 to 420 texels, alpha following the key pool falloff (01 pool 200,320 r 900; 02 220,300 r 950) and a slow simplex noise. akannunciator.js not edited.
+- 07 (flow craft cycle): the wall's halftone carries to the right edge at the smallest dot (radius floor 0.6 px times the top fade), so the key falloff fades instead of stopping near x 800.
+- 06 (flow craft cycle): the 8x8 panel is a slide-local white-line intaglio plate (ruled bezel lit and lee by weight, 64 cut recesses, no specular dot), not AKANN.panel2d, and the slide no longer loads akannunciator.js; the coast projection y0 is 985 (raised 125 px, same DEM and projection otherwise), the lay field has a tanh ceiling 10, blur 9, ramp 0.105; sea ruling starts at y 830 on the left. Shoreline about 25 px under the module's cast. Mean L* 21.0, unchanged.
+- 05 (flow craft cycle): modelled dial (grain, 60-tick engraved scale ring, bezel and frame shadows), broad glass reflection band, lit spun flange, lower cover with chamfer, orbital finish and two louvre banks, regional brushing on the steel. No words changed. Mean L* 15.0 (was 14.4).
+- Census after the craft cycle: AKANN.panel2d now on 01, 02, 07 only.
+
+## FLOW REVIEW ANSWERS (flow_review.json, revise 7.3, answered in the one craft cycle, revision round 3)
+
+- Rhythm, major, 02-03-04 dense run: 03 body cut from seven lines to six ("Operators would be expected to routinely exercise cyberattack response procedures"), a cut and reorder inside C12 to C14. Not cut to the critic's two-sentence wording; the first sentence stands as built.
+- Rhythm, polish, 04 recap: panels reordered A 15% (C21), B 27%, C 50% oxide, D 64, so the card opens on the new requirement beside the coverage. Lines and claims unchanged; legend still true.
+- Predicted bail point 04: answered by the two fixes above.
+- Continuity, polish, 03 to 04 pull: NOT taken. The suggested closing line was new copy needing a fresh claim check against C12/C15, and the round added no copy. The 03-04, 04-05 and 05-06 junctions stay weak as the critic read them.
+- Consistency, 03 light: work lamp moved left of the chassis centre; the cast now falls down and right with the deck key.
+- Consistency, brushed scanlines on 01, 02 (04, 05): 01 and 02 take a slide-local tapered faceField modulated by the key pool; 04 is now card stock; 05 has regional brushing passes and a mottle.
+- Craft weakest 06 (6.5, c): coast raised 125 px into the empty lower-left steel, shoreline under the module's cast; L* held at 21.
+- Craft weakest 05 (7.0, b): dial modelled (grain, 60-tick engraved ring), broad glass band, lit spun flange, lower cover with chamfer and louvres.
+- Craft weakest 07 (7.5, c): wall halftone carried to the right edge at the 0.6 px floor dot.
+- Cross-frame a (01, 02, 04, 06): 06 panel re-engraved as a white-line intaglio plate, 04 panels redrawn as printed cards; the flat lens grid stays on 01 and 02 (one scene, two states). AKANN.panel2d now 01, 02, 07.
+- Cross-frame e (05 then 06 lift): 06 held at 21 L*, 05 rose to 15; census after: 01 22, 02 21, 03 36, 04 28, 05 15, 06 21, 07 11, span 25.5, PASS.
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
 
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-26. Do not hand-write these lines.
 [WARN] render         7/7 slides OK, 0 page errors, 16 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 28 warns
+[WARN] qa.py          WARN, 0 fails, 29 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 21 line(s), 8653 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 28 line(s), 11170 chars
 [PASS] caption_check  PASS, 883 chars, hook 100, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-26 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 45 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 6 declared -> out/2026-12-26/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 15 claims indexed, 0 declared counts checked, 2 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
-[PASS] tonal_arc      brightest 03, darkest 07, span 25.6 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.053 (fail at 0.60), max pair 0.138, drawn share 76% (196 drawn vs 61 block
+[PASS] tonal_arc      brightest 03, darkest 07, span 25.5 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.048 (fail at 0.60), max pair 0.116, drawn share 75% (217 drawn vs 74 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead bsee-sems-ot-cyber-rule, primary event 4 day(s) old; 0 rejected
@@ -332,7 +353,7 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-27T06:17:25Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-27T06:17:27.661331Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-26 (537 generated files)
-[PASS] assemble       7 slides, pdf vector 7.83 MB, 7 thumbs, sources verified
+[PASS] assemble       7 slides, pdf vector 8.47 MB, 7 thumbs, sources verified
 [n/a ] score          score_report.json missing
 [FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid

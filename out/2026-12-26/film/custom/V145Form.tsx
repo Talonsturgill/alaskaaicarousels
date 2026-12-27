@@ -14,7 +14,8 @@ const V145Form: React.FC<Props> = ({film, shot, frame}) => {
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const tA = at(film, 'l3', 'assess');
   const tT = at(film, 'l3', 'operational');
-  const tK = at(film, 'l3', 'risk');
+  // the press lands on "risk" at the planned peak 15.347 s (frame 460), with its stamp sound
+  const tK = Math.max(at(film, 'l3', 'risk'), sec(15.347));
   const title1 = 'OT CYBERSECURITY';
   const title2 = 'RISK ASSESSMENT';
   const typed = Math.floor(lin(f, tT, 1.2) * (title1.length + title2.length));

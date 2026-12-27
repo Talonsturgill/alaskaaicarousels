@@ -1,0 +1,113 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/2026-12-26/film/reel.mp4",
+ "sha256": "d092bee3f2805ace815162b62fe0dbc54a2a5fabe3e6bafebba7319f3d6ac663",
+ "voice_only_sha256": "77c4a6d60389bc37e394892288a719feb5229f3560ef120afdd01b0f4bb3233c",
+ "voice_only": "out/2026-12-26/film/reel_voice_only.mp4",
+ "square_sha256": "cb64fb0dfc528afe31634144c1957f21a0dc3b8a1adc6257d12bbb247a623e80",
+ "square": "out/2026-12-26/film/reel_square.mp4",
+ "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+ "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+ "total": 73,
+ "bar": 85,
+ "hard_fails": [
+  "A7",
+  "D1",
+  "P2",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.967,
+ "fixes": [
+  {
+   "rule": "P2",
+   "problem": "judge hard fail P2: WOULD BE REQUIRED is already stamped and settled at f0428 14.267s, more than 1.0s before its planned peak word 'risk' at 15.347s (the caption reads 'cybersecurity risk.'). Quick picture fix: hold the press up until frame 460 and land the stamp on 'risk'.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "A7",
+   "problem": "judge hard fail A7: The relay click is planned at 0.978s 'as the light wave reaches the 27th window'. At f0030 (frame 30, one frame after the click) windows 1 to 24 are full gold, 25 is half lit and 26 and 27 are still the dim amber of f0000. Window 27 is full only by f0045 (1.5s). The handoff's 'full gold by frame 29' did not reach the render. Quick picture fix: speed the wave so window 27 is full on frame 29.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: Read from the full-size f0331: the rotated PROPOSED on the tag runs to about x 910, past the x 900 edge. Quick picture fix: move or rotate the tag about 30 px left so the D ends inside x 900.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: Read from the full-size f0882: MARINE MINERALS ADMINISTRATION is mid grey on a slate plate. Its contrast is about 3.5 to 1 by eye, under 4.5 to 1. Quick picture fix: light text (as PUBLIC COMMENT PERIOD in f0975) or a darker plate.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "D1",
+   "problem": "judge hard fail D1: Detector item 1: the stamp lands more than 0.5s from its words. Same fault as P2.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q1, Q3 and Q4 pass: f0000 0.0s reads 27% OF ACTIVE OFFSHORE RIGS HAD A SEMS AUDIT IN THREE YEARS over the panel. Q2 fails: nothing in the first 3s (f0000, f0015, f0045, f0090) or in the voice to 3.0s says why an Alaskan would care. Alaska first shows at the s5a map, 22.08s (f0704).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (plan hook_answered_at_s is still 10.766 ('require'). The answer, 'assess their operational technology cybersecurity risk', runs about 12.0s to 15.5s (s3b, f0428 14.267s). The handoff says the field was not changed.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (Voice links b2 to b3 with 'Now' (l3 9.3s), an and-then. Locked voice.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l4 about 15.8s carries two facts: the hardware and software come under the rule (C13), and 'a security rule, not AI'. Locked voice.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (plan s4c rule character: verb 'takes the SECURITY RULE stamp' (f0626 20.867s) against obstacle 'Half the rigs had never been audited', which the action has nothing to do with. Not changed per handoff.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (handoff: with the real-ending skip of 200.93s the cuts sit 0.37s off the downbeats (snapped to the 68.08s grid). The ending is real, but the edits are not on downbeats.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-27T08:51:41Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/2026-12-26/film/reel.mp4",
+  "sha256": "d092bee3f2805ace815162b62fe0dbc54a2a5fabe3e6bafebba7319f3d6ac663",
+  "voice_only": "out/2026-12-26/film/reel_voice_only.mp4",
+  "voice_only_sha256": "77c4a6d60389bc37e394892288a719feb5229f3560ef120afdd01b0f4bb3233c",
+  "square": "out/2026-12-26/film/reel_square.mp4",
+  "square_sha256": "cb64fb0dfc528afe31634144c1957f21a0dc3b8a1adc6257d12bbb247a623e80",
+  "total": 73,
+  "hard_fails": [
+   "A7",
+   "D1",
+   "P2",
+   "T4",
+   "T5"
+  ]
+ },
+ "next": "passed",
+ "state": "/home/user/alaskaaicarousels/out/2026-12-26/room/state.json"
+}

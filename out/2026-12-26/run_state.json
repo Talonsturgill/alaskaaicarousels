@@ -134,8 +134,25 @@
    ],
    "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed; round 2 critics done, fix round 2 applied (fix2A 01/02/07 + module, fix2B 03/04/06), 05 re-rendered; revision_rounds 2; pixel budget used, flow critic next"
   },
-  "flow_review": "pending",
-  "assemble": "pending",
+  "flow_review": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/flow_review.json",
+    "out/2026-12-26/done/phase8_craftA.txt",
+    "out/2026-12-26/done/phase8_craftB.txt"
+   ],
+   "note": "revise 7.3 answered in the craft cycle (revision round 3); answers in storyboard.md FLOW REVIEW ANSWERS"
+  },
+  "assemble": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/final/carousel.pdf",
+    "out/2026-12-26/final/contact_sheet.png",
+    "out/2026-12-26/final/thumbs/",
+    "out/2026-12-26/final/assemble_report.json"
+   ],
+   "note": "vector, 7 pages 1080x1350, 8.47 MB"
+  },
   "scoring": "pending",
   "ship": "pending",
   "upgrade": "pending",
@@ -147,5 +164,11 @@
   "reason": "read_social_feedback.py printed [] (unavailable)",
   "archive": "runs/2026-12-26/social_feedback.json = []"
  },
- "revision_rounds": 2
+ "revision_rounds": 3,
+ "round_log": [
+  {
+   "round": 3,
+   "what": "flow craft cycle (flow_review.json revise 7.3): 03 body cut + lamp, 04 reorder + printed cards, 01/02 faceField, 07 wall halftone, 05 dial/glass/flange/cover, 06 intaglio panel + coast raised"
+  }
+ ]
 }

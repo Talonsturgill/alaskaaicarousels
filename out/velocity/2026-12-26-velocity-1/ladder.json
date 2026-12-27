@@ -7,6 +7,13 @@
    "platform": null,
    "detail": "freshness_gate.py candidates REJECT lead: petersburg-moratorium-adopted 12 days old; the lead must be within 5 days",
    "next": "replace_story"
+  },
+  {
+   "at": "2026-12-27T08:50:59Z",
+   "event": "gate_refused",
+   "platform": "linkedin",
+   "detail": "upload_post_rest reel_voice_problem: reel_square.mp4.reel.json belongs to another render (sidecar sha 00cbad4a, square on disk d93e10e5); telegram, linkedin, x refused at dry run, other 7 sent",
+   "next": "rebuild"
   }
  ]
 }

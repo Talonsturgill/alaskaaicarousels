@@ -49,7 +49,7 @@ const V145Belt: React.FC<Props> = ({film, shot, frame}) => {
           </g>
           <rect x={380} y={y + 70} width={320} height={4} fill="#22272B" />
           {Array.from({length: 9}).map((_, i) => <rect key={i} x={380} y={y + 110 + i * 38} width={300 - ((i * 47) % 90)} height={12} rx={3} fill="#B9B6AC" />)}
-          <Tag x={700} y={y + 60} rot={-14 + swing} w={460} wireLen={60} />
+          <Tag x={666} y={y + 60} rot={-14 + swing} w={460} wireLen={60} />
         </g>
         {/* tray front lip and its plate */}
         <g transform={`translate(0 ${bump})`}>

@@ -31,13 +31,14 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akcolor.js"></script>
 <script src="@@ASSETS@@/js/akengrave.js"></script>
-<script src="@@ASSETS@@/js/akannunciator.js"></script>
 <script>
 /* SLIDE 06, the Alaska answer. An 8 x 8 panel of 64 unlit windows (the operators the rule
  * assumes and never places), a separate single-window ARCTIC OCS module lit gold (a clause, not
  * an operator), and under them the North Slope coast engraved in white line from the DEM, lit
  * from the northwest, with no label of any kind. */
-const PROJ = { type: 'plan', lon0: -152, lat0: 70.3, k: 137.6, x0: 609.5, y0: 1110 };
+/* craft cycle: the same projection translated up 125 px (y0 1110 -> 985), so the Brooks foothills
+ * climb into the lower-left steel; nothing is scaled, rotated or invented */
+const PROJ = { type: 'plan', lon0: -152, lat0: 70.3, k: 137.6, x0: 609.5, y0: 985 };
 /* the map names no place, so it declares no __akMap (qa: a map that names no place needs no declaration) */
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -65,7 +66,7 @@ window.renderReady = (async () => {
     g.beginPath(); g.moveTo(x, yy); g.lineTo(x + len, yy + (rnd() - 0.5)); g.stroke();
   }
 
-  /* ---- the engraved coast, y 960 to 1350 ---------------------------------------------- */
+  /* ---- the engraved coast, y 835 to 1350 ---------------------------------------------- */
   let coastOK = false;
   try {
     const meta = await (await fetch('@@ASSETS@@/geo/ak-northslope-dem.json')).json();
@@ -84,7 +85,7 @@ window.renderReady = (async () => {
      * hillshade of the DEM. White ink on dark steel, so a lit face is a heavier, brighter line and
      * a lee a finer, dimmer one, never under 0.6 px or 0.7 alpha over land. The coast is the
      * true 0 m line, islets and sea specks under 40 px2 dropped, smoothed and antialiased. */
-    const X0 = -24, Y0 = 936, W = 1128, HH = 438;                    // padded field, design px
+    const X0 = -24, Y0 = 811, W = 1128, HH = 563;                    // padded field, design px
     const E = new Float32Array(W * HH);
     for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) E[j * W + i] = elev(X0 + i + 0.5, Y0 + j + 0.5);
     const boxBlur = (src, r) => {                                    // separable box, run twice by the caller
@@ -94,9 +95,12 @@ window.renderReady = (async () => {
       for (let i = 0; i < W; i++) { let acc = 0; for (let j = -r; j <= r; j++) acc += t[Math.min(HH - 1, Math.max(0, j)) * W + i];
         for (let j = 0; j < HH; j++) { o[j * W + i] = acc / (2 * r + 1); acc += t[Math.min(HH - 1, j + r + 1) * W + i] - t[Math.max(0, j - r) * W + i]; } }
       return o; };
-    let G = new Float32Array(W * HH); for (let k = 0; k < G.length; k++) G[k] = Math.log1p(Math.max(0, E[k]) / 40) * 6;
-    G = boxBlur(boxBlur(boxBlur(G, 6), 6), 6);
-    for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) G[j * W + i] += Math.max(0, Y0 + j - 960) * 0.08;
+    /* craft cycle: the raised strip now reaches the Brooks Range, where contour tangents close into
+     * loops around every summit. The lay field takes a soft ceiling (tanh, about 10), a ramp of 0.105 a px and a wider
+     * blur, so the lay sweeps over the range and the relief is carried by the hillshade weight */
+    let G = new Float32Array(W * HH); for (let k = 0; k < G.length; k++) G[k] = 10 * Math.tanh(Math.log1p(Math.max(0, E[k]) / 40) * 6 / 10);
+    G = boxBlur(boxBlur(boxBlur(G, 9), 9), 9);
+    for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) G[j * W + i] += Math.max(0, Y0 + j - 835) * 0.105 + Math.pow(Math.max(0, Y0 + j - 1150), 2) * 0.0004;
     let Es = new Float32Array(W * HH); for (let k = 0; k < Es.length; k++) Es[k] = Math.max(0, E[k]);
     Es = boxBlur(boxBlur(Es, 1), 1);
     const at = (A, x, y) => { const fx = Math.min(W - 1.001, Math.max(0, x - X0 - 0.5)), fy = Math.min(HH - 1.001, Math.max(0, y - Y0 - 0.5));
@@ -142,35 +146,46 @@ window.renderReady = (async () => {
     }
     ccx.putImageData(cid, 0, 0); rcx.putImageData(rid, 0, 0);
 
-    /* the sea: calm steel ruled every 4 px in #24323E, fading in from the steel above */
-    const sg = g.createLinearGradient(0, 950, 0, 1040); sg.addColorStop(0, 'rgba(14,23,31,0)'); sg.addColorStop(1, 'rgba(14,23,31,1)');
-    g.fillStyle = sg; g.fillRect(0, 950, 1080, 400);
-    for (let yy = 958; yy < 1350; yy += 4) {
-      g.globalAlpha = Math.min(1, Math.max(0, (yy - 952) / 70)); g.strokeStyle = '#24323E'; g.lineWidth = 0.8;
-      g.beginPath(); g.moveTo(0, yy + 0.25); g.lineTo(1080, yy + 0.25); g.stroke();
+    /* the sea: calm steel ruled every 4 px in #24323E, fading in from the steel above. Craft
+     * cycle: the fade starts higher on the left, where the raised coast now reaches, and stays
+     * under the module's cast on the right (start ys(x) 830 left of x 470, 945 from x 650) */
+    const sstep = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+    const ys = x => 945 - 115 * (1 - sstep((x - 470) / 180));
+    for (let x = 0; x < 1080; x += 4) {
+      const y0 = ys(x + 2);
+      const sg = g.createLinearGradient(0, y0, 0, y0 + 90); sg.addColorStop(0, 'rgba(14,23,31,0)'); sg.addColorStop(1, 'rgba(14,23,31,1)');
+      g.fillStyle = sg; g.fillRect(x, y0, 4, 1360 - y0);
+      g.fillStyle = '#24323E';
+      for (let yy = 958 - 128; yy < 1350; yy += 4) {
+        const a = Math.min(1, Math.max(0, (yy - (y0 + 2)) / 70)); if (a <= 0) continue;
+        g.globalAlpha = a; g.fillRect(x, yy - 0.15, 4, 0.8);
+      }
+      g.globalAlpha = 1;
     }
     g.globalAlpha = 1;
 
     /* the land layer: a hillshade underpaint, then the lay, then clipped by the smooth coast */
     const ofs = document.createElement('canvas'); ofs.width = 2160; ofs.height = 2700;
     const oc = ofs.getContext('2d'); oc.scale(2, 2);
-    const up = document.createElement('canvas'); up.width = W / 2 | 0; up.height = HH / 2 | 0;
+    /* craft cycle: the underpaint is computed at the device pixel (2x backing) and drawn 1:1, so the
+     * larger strip never prints as blurred blocks */
+    const up = document.createElement('canvas'); up.width = W * 2; up.height = HH * 2;
     const upc = up.getContext('2d'), uid = upc.createImageData(up.width, up.height);
     for (let j = 0; j < up.height; j++) for (let i = 0; i < up.width; i++) {
-      const s = shade(X0 + i * 2 + 1, Y0 + j * 2 + 1), o = (j * up.width + i) * 4;
-      uid.data[o] = 10 + s * 22; uid.data[o + 1] = 18 + s * 26; uid.data[o + 2] = 25 + s * 28; uid.data[o + 3] = 255; }
+      const s = shade(X0 + (i + 0.5) / 2, Y0 + (j + 0.5) / 2), o = (j * up.width + i) * 4;
+      uid.data[o] = 8 + s * 16; uid.data[o + 1] = 15 + s * 19; uid.data[o + 2] = 21 + s * 21; uid.data[o + 3] = 255; }   // darker, so the larger strip keeps the frame near 21 L*
     upc.putImageData(uid, 0, 0);
-    oc.imageSmoothingQuality = 'high'; oc.drawImage(up, X0, Y0, W, HH);
+    oc.save(); oc.setTransform(1, 0, 0, 1, 0, 0); oc.drawImage(up, X0 * 2, Y0 * 2); oc.restore();
     const RES = [72, 1272, 208, 38];                                  // the fixture reserve, rounded 6
     const inRes = (x, y) => x > RES[0] - 3 && x < RES[0] + RES[2] + 3 && y > RES[1] - 3 && y < RES[1] + RES[3] + 3;
-    const ok = (x, y) => x > -6 && x < 1086 && y > 950 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
-    const DSEP = 3.5, DTEST = 0.5 * DSEP, DTHIN = 0.7 * DSEP, MINLEN = 40, TAPER = 6, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(420 / CELL);
+    const ok = (x, y) => x > -6 && x < 1086 && y > 825 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
+    const DSEP = 3.5, DTEST = 0.5 * DSEP, DTHIN = 0.7 * DSEP, MINLEN = 40, TAPER = 6, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(545 / CELL);
     const grid = Array.from({ length: GW * GH }, () => []);
-    const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 945) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
+    const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 820) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
     /* fix round 2: the test returns the nearest neighbour's distance (DSEP when none is near),
      * or 0 when a neighbour is closer than d, so a converging line can thin instead of stopping */
     const near = (x, y, d, line, idx) => {
-      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 945) / CELL), rr2 = d * d; let m2 = DSEP * DSEP;
+      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 820) / CELL), rr2 = d * d; let m2 = DSEP * DSEP;
       for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
         if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         for (const p of grid[j * GW + i]) { if (p[2] === line && Math.abs(p[3] - idx) < 12) continue;
@@ -204,7 +219,7 @@ window.renderReady = (async () => {
     const grow = pts => { for (let k = 0; k < pts.length; k += 2) { const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
       let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
       queue.push([pts[k][0] + nx * DSEP, pts[k][1] + ny * DSEP], [pts[k][0] - nx * DSEP, pts[k][1] - ny * DSEP]); } };
-    for (let sy = 952; sy < 1356; sy += 18) for (let sx = -4; sx < 1086; sx += 18) {
+    for (let sy = 827; sy < 1356; sy += 18) for (let sx = -4; sx < 1086; sx += 18) {
       const first = trace(sx, sy); if (!first) continue; grow(first);
       while (queue.length) { const q = queue.pop(); const l = trace(q[0], q[1]); if (l) grow(l); }
     }
@@ -226,7 +241,7 @@ window.renderReady = (async () => {
       const t = Math.round(Math.pow(s, 1.4) * 10) / 10;   // eleven inks, so the frame's paint census stays countable
       const c = cv[m];
       const endD = Math.min((k + e) / 2, L - (k + e) / 2) * 0.9, tp = Math.min(1, endD / TAPER);
-      oc.lineWidth = (0.6 + t * 1.6 * c) * (0.15 + 0.85 * tp);
+      oc.lineWidth = (0.6 + t * 1.1 * c) * (0.15 + 0.85 * tp);
       oc.globalAlpha = 0.5 + 0.5 * tp;
       const al = 0.7 + 0.3 * t;   // alpha pre-mixed over the land ground, so overlapping run ends never stack into beads
       oc.strokeStyle = `rgb(${lerp(0x14, lerp(0x7A, 0xE6, t), al)},${lerp(0x1E, lerp(0x89, 0xEC, t), al)},${lerp(0x28, lerp(0x94, 0xF1, t), al)})`;
@@ -250,9 +265,66 @@ window.renderReady = (async () => {
   kp.addColorStop(0, 'rgba(120,140,156,0.30)'); kp.addColorStop(0.6, 'rgba(120,140,156,0.10)'); kp.addColorStop(1, 'rgba(120,140,156,0)');
   g.fillStyle = kp; g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.fill(); g.restore();
 
-  /* ---- the 8 x 8 panel, 64 unlit windows ---------------------------------------------- */
-  const pan = AKANN.panel2d(g, { x: 616, y: 334, cols: 8, rows: 8, pitch: 46, lens: 37, state: AKANN.states(64, {}), pad: 16,
-    seed: 20261226 + 66, cast: [{ off: 6, blur: 28, a: 0.26 }, { off: 3, blur: 4, a: 0.6 }] });
+  /* ---- the 8 x 8 panel, 64 unlit windows, ENGRAVED (craft cycle) ------------------------
+   * Not the shared bevel-and-lens drawing: a white-line intaglio plate cut in the coast's own
+   * line, same inks, same 3.5 px lay, so 06 reads as one engraved survey plate. Light from the
+   * upper left is carried by line weight alone. The bezel is a chamfered frame of five ruled
+   * lines per member: on the top and left members the outer chamfer faces the key (heavy, bright)
+   * and the inner slope falls into lee (fine, dim); on the bottom and right the order flips. The
+   * face sits one step down and carries the lay. Each window is a cut recess: no line in the
+   * shadow its top and left walls throw, a faint cross-hatched floor, and its bottom and right
+   * walls, which face the key, cut as bright lines. No specular dot, no gradient-solid lens. */
+  const inkT = t => { t = Math.max(0, Math.min(1, Math.round(t * 10) / 10)); const al = 0.7 + 0.3 * t, m = (a, b, u) => Math.round(a + (b - a) * u);
+    return `rgb(${m(0x14, m(0x7A, 0xE6, t), al)},${m(0x1E, m(0x89, 0xEC, t), al)},${m(0x28, m(0x94, 0xF1, t), al)})`; };
+  const pan = (() => {
+    const bx = 600, by = 318, bw = 400, bh = 400, br = 6, gx = 616, gy = 334, P = 46, L = 37, gw = 368, gh = 368;
+    const seg = (x1, y1, x2, y2, w, t) => { g.lineWidth = w; g.strokeStyle = inkT(t); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    [{ off: 6, blur: 28, a: 0.26 }, { off: 3, blur: 4, a: 0.6 }].forEach(c => {
+      g.save(); g.shadowColor = `rgba(2,5,9,${c.a})`; g.shadowBlur = c.blur * 2; g.shadowOffsetX = c.off * 2; g.shadowOffsetY = c.off * 1.3 * 2;
+      g.fillStyle = '#0E171F'; rr(bx, by, bw, bh, br); g.fill(); g.restore(); });
+    g.fillStyle = '#121B23'; rr(bx, by, bw, bh, br); g.fill();
+    g.save(); rr(bx, by, bw, bh, br); g.clip(); g.lineCap = 'butt';
+    /* the bezel: five ruled lines per member, [inset, top/left weight, ink, bottom/right weight, ink] */
+    const prof = [[1.6, 1.5, 0.9, 0.6, 0.1], [4.6, 1.3, 0.8, 0.6, 0.2], [7.6, 1.0, 0.6, 0.9, 0.5], [10.6, 0.6, 0.2, 1.2, 0.8], [13.4, 0.6, 0.1, 1.3, 0.9]];
+    for (const [d, wl, tl, wd, td] of prof) {
+      const x1 = bx + d, y1 = by + d, x2 = bx + bw - d, y2 = by + bh - d;
+      seg(x1, y1, x2, y1, wl, tl); seg(x1, y1, x1, y2, wl, tl);
+      seg(x1, y2, x2, y2, wd, td); seg(x2, y1, x2, y2, wd, td);
+    }
+    /* the step down to the face: lee (no line) along the top and left, a cut bright edge along the bottom and right */
+    g.fillStyle = '#080E13'; g.fillRect(gx - 1.5, gy - 1.5, gw + 3, gh + 3);
+    seg(gx - 1.5, gy + gh + 1.2, gx + gw + 1.5, gy + gh + 1.2, 1.1, 1.0); seg(gx + gw + 1.2, gy - 1.5, gx + gw + 1.2, gy + gh + 1.5, 1.1, 1.0);
+    g.fillStyle = '#0F171E'; g.fillRect(gx, gy, gw, gh);
+    /* the face lay: horizontal lines 3.5 px apart with the coast plain's slow swell, weight falling
+     * off the key from the top left, cut away at every window */
+    const centres = [], wins = [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const lx = gx + c * P + (P - L) / 2, ly = gy + r * P + (P - L) / 2; wins.push([lx, ly]); centres.push([lx + L / 2, ly + L / 2]); }
+    g.save(); g.beginPath(); g.rect(gx, gy, gw, gh); for (const [lx, ly] of wins) g.rect(lx - 1.2, ly - 1.2, L + 2.4, L + 2.4); g.clip('evenodd');
+    for (let y = gy + 1.75; y < gy + gh; y += 3.5) {
+      for (let x = gx; x < gx + gw; x += 23) {
+        const k = 1 - ((x - gx) / gw * 0.45 + (y - gy) / gh * 0.55), t = 0.15 + 0.35 * k;
+        const yw = q => y + 0.9 * Math.sin(q / 61 + y / 29) + 0.5 * Math.sin(q / 23 + y / 11);
+        g.lineWidth = 0.6 + 0.4 * k; g.strokeStyle = inkT(t); g.beginPath(); g.moveTo(x, yw(x));
+        for (let q = x + 2; q <= x + 23.5; q += 2) g.lineTo(q, yw(q)); g.stroke();
+      }
+    }
+    g.restore();
+    /* the recesses */
+    for (const [lx, ly] of wins) {
+      g.fillStyle = '#060B10'; g.fillRect(lx, ly, L, L);
+      const sh = 7;                                  // the shadow the top and left walls throw
+      /* the floor carries the same lay, dimmer and offset half a pitch by the depth of the cut, so
+       * every line visibly breaks at the wall; none falls in the shadow of the top and left walls */
+      g.save(); g.beginPath(); g.rect(lx + sh, ly + sh, L - sh - 2.6, L - sh - 2.6); g.clip();
+      for (let y = gy + 3.5 * Math.ceil((ly - gy) / 3.5); y < ly + L; y += 7) seg(lx, y, lx + L, y + 0.4, 0.45, 0.0);
+      g.restore();
+      /* the lit walls: bottom and right face the key, two cut lines each, mitred at the corner */
+      seg(lx + 2.5, ly + L - 0.8, lx + L - 0.8, ly + L - 0.8, 1.4, 1.0); seg(lx + L - 0.8, ly + 2.5, lx + L - 0.8, ly + L - 0.8, 1.4, 1.0);
+      seg(lx + 5, ly + L - 2.7, lx + L - 2.7, ly + L - 2.7, 0.6, 0.6); seg(lx + L - 2.7, ly + 5, lx + L - 2.7, ly + L - 2.7, 0.6, 0.6);
+    }
+    g.restore();
+    return { centres, bezel: [bx, by, bw, bh] };
+  })();
 
   /* ---- the ARCTIC OCS module: one lit window in its own bezel, proud 8, casting down-right */
   const mx = 700, my = 820, mw = 160, mh = 110;

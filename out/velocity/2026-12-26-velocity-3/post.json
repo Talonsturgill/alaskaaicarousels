@@ -1,0 +1,136 @@
+{
+ "edition_id": "2026-12-26-velocity-3",
+ "headline": "Up to $25,000 per grant for credit union AI, and 3 Alaska credit unions hold the required designation",
+ "angle": "On December 22nd NCUA opened a national technical assistance grant round whose technology initiative pays up to $25,000 a grant for projects that can include what its notice calls \"Super Intelligence\", the federal term for AI, open only to low-income-designated credit unions, and NCUA's September data flags three Alaska credit unions with that designation before applications close February 26th, 2027.",
+ "stakes": [
+  "money"
+ ],
+ "who": "Members of Global in Anchorage, Matanuska Valley in Palmer and Tongass in Ketchikan, whose credit unions hold the low-income designation this AI grant round requires.",
+ "source_date": "2026-12-22",
+ "lands": {
+  "youtube": "2026-12-27T20:00:00Z",
+  "tiktok": "2026-12-28T02:45:00Z",
+  "x": "2026-12-28T04:30:00Z",
+  "bluesky": "2026-12-28T04:30:00Z",
+  "threads": "2026-12-28T02:00:00Z",
+  "pinterest": "2026-12-28T01:00:00Z",
+  "linkedin": "2026-12-28T01:30:00Z",
+  "instagram": "2026-12-28T00:45:00Z",
+  "facebook": "2026-12-28T02:30:00Z",
+  "telegram": "2026-12-27T08:41:12Z"
+ },
+ "map": {
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 1292.7676802786311,
+   "translate": [
+    438.2472644047756,
+    482.128830069569
+   ]
+  },
+  "labels": [
+   {
+    "place": "Anchorage",
+    "text": "GLOBAL / ANCHORAGE",
+    "x": 482.59,
+    "y": 227.73
+   },
+   {
+    "place": "Palmer",
+    "text": "MATANUSKA VALLEY / PALMER",
+    "x": 490.46,
+    "y": 218.54
+   },
+   {
+    "place": "Ketchikan",
+    "text": "TONGASS / KETCHIKAN",
+    "x": 719.56,
+    "y": 314.26
+   }
+  ]
+ },
+ "entities": [
+  "NCUA",
+  "Community Development Revolving Loan Fund",
+  "Global Credit Union",
+  "Matanuska Valley Federal Credit Union",
+  "Tongass Federal Credit Union",
+  "Anchorage",
+  "Palmer",
+  "Ketchikan",
+  "Federal Register"
+ ],
+ "keywords": [
+  "NCUA grant",
+  "credit union AI",
+  "Super Intelligence",
+  "low-income designation",
+  "CDRLF technical assistance grants",
+  "up to $25,000",
+  "February 26th, 2027 deadline"
+ ],
+ "sources": [
+  "https://ncua.gov/newsroom/press-release/2026/ncua-awards-347-million-through-expanded-cdrlf-grants-december-2026",
+  "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+  "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+  "https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20321.htm",
+  "https://www.govinfo.gov/content/pkg/FR-2025-10-01/html/2025-19091.htm"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-26-velocity-3)",
+  "copy": "phase-runner vcap (Phase 4.6 velocity captions, editions 1 to 3, no separate copy agent); caption fact-checker flags (brief 4.6-p4-caption-check-3) applied by a phase runner"
+ },
+ "film_review": "out/velocity/2026-12-26-velocity-3/film_review.json",
+ "readback": {
+  "youtube": "ok",
+  "tiktok": "ok",
+  "x": "ok",
+  "bluesky": "ok",
+  "threads": "ok",
+  "pinterest": "ok",
+  "linkedin": "ok",
+  "instagram": "ok",
+  "facebook": "ok",
+  "telegram": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "bff_my_always_mood",
+ "voice": "Sulafat",
+ "x": "2026-12-28T04:30:00Z",
+ "alert": {
+  "kind": "deadline",
+  "date": "2027-02-26"
+ },
+ "room": {
+  "video_sha256": "99213c7dace5185888049d8e78c05b884a3d2d9abf234ac85fca7ab6109f5943",
+  "square_sha256": "9609b090f37cd16cc4dbfaf516b997e49d856868a733c1289fcade5eda1a147d",
+  "total": 97,
+  "cut_round": 5,
+  "score": "out/velocity/2026-12-26-velocity-3/cut_score_r3.json",
+  "note": "judged pass, no hard fails; soft item one_fact_per_sentence open (line 4 carries two facts, voice locked)"
+ }
+}

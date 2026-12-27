@@ -1,0 +1,7 @@
+STATUS: DONE velocity Phase 4 publish, edition 2026-12-26-velocity-3 (recorded; ledger commit left to Wrap)
+Room: director_room.py cut --score cut_score_r3.json --square, cut_round 5, total 97/85, no hard fails, pass; verdict_problems [] for reel.mp4 99213c7d and reel_square.mp4 9609b090 (state.json final records 97 for both).
+Gate: publish-mode caption gate on all 13 files BAD 0 (done/velocity_captions_gate3.txt). Dry run 10/10 DRY_RUN OK.
+Publish (--alert deadline:2027-02-26 --reserve carousel): sent 10, read back ok 10, X slot velocity_3, exit 0 (done/v3_publish.log). Nothing refused.
+telegram posted 2026-12-27T08:41:12Z d80d27dfb87e4d16b10626e8fa204a83 | youtube 2026-12-27T20:00Z 64b6fa78e9164f339ff0b212d2e10988 | instagram 12-28T00:45Z db10ed106ee24c90ba8890917dd1d312 | pinterest 12-28T01:00Z b3a7c088537c44c5a3420ecdff568eaf | linkedin 12-28T01:30Z 71e01052e30d424ba26b36539bed0507 | threads 12-28T02:00Z 0e56d6d4d4e74909b0a998e7ba294737 | facebook 12-28T02:30Z 9bb8ec13e2a7456aad913856211aec4f | tiktok 12-28T02:45Z 5a6f98a4d0bf43889fec8d0f6f605909 | x 12-28T04:30Z 51f306a1153841e4b7e2c480afe69767 | bluesky 12-28T04:30Z f57fda5f667f4557ad654eccb49a3b71
+Record: out/velocity/2026-12-26-velocity-3/post.json (made_by art velocity-producer, copy phase-runner vcap + fact-checker flags) -> velocity.py record "recorded"; ledger/velocity.json modified in /home/user/velocity-worktree, uncommitted. owed: 1 of 3 (velocity-1, -2 missing).
+NOTE: scripts/deck_reel.py shows modified in the worktree, not by this runner.

@@ -16,7 +16,8 @@ const HookHeader: React.FC<{f: number; o: number; drift: number}> = ({o}) => (
     <Honesty x={470} y={262} />
   </g>
 );
-const PT = 'translate(540 1168) scale(0.92) translate(-540 -1110)';
+// raised and scaled so the tenth row clears the caption card (y 1130): windows end at y 1114
+const PT = 'translate(540 564) scale(0.88) translate(-540 -470)';
 
 // The annunciator: s1a (front, the 27 gold flare on the hook), s2a (low and skewed, the oxide half lights
 // straight after the gold), s6b (front, the comment plate stamps its date, then the loop back to frame 0).
@@ -39,7 +40,7 @@ const V145Panel: React.FC<Props> = ({film, shot, frame}) => {
   if (id.startsWith('s1')) {
     // a slow push toward the windows, motivated by the light wave crossing them
     const s = 1.0 + 0.035 * EASE.inOut(k);
-    cam = `translate(540 880) scale(${s}) translate(-540 -880) ${PT}`;
+    cam = `translate(540 1000) scale(${s}) translate(-540 -1000) ${PT}`;
     over = <HookHeader f={f} o={1} drift={0} />;
   } else if (id.startsWith('s2')) {
     // low and skewed: the oxide rows light straight after the gold, two shares of the same hundred

@@ -78,3 +78,32 @@ One fresh fact-checker look, then the video-judge. Status shows round room, roun
 
 ## Gemini takes
 spent('2026-12-26') = (6, 12), unchanged in this stage. Post budget left 12 of 18.
+
+# Final render stage (velocity-producer-4, lane deck, 2026-12-27)
+
+## Done
+- The fact-checker's r2 notes (0 notes) and the judge's plan score went in through `submit notes` and `submit score`: total 57, hard fails A7 A9 H3 T4 T5, `released_at_cap` (spend cap). Round render. `approved` exits 0. Plan sha 78b8daed...aa5d not changed, voice sha 5a53504b...caa6 not changed, no re-voice. Gemini still (6, 12) for this post.
+- Picture fixes, all in `film/custom/V145*.tsx` (installed in the engine; the plan was not touched):
+  - H3: frame 0 and the loop frame read "27%" (112 px) over "OF ACTIVE OFFSHORE / RIGS HAD A SEMS AUDIT / IN THREE YEARS" (48 px, x 122 to about 710, y 377 to 532). OFFSHORE DRILLING RIGS header is gone. No year. The panel is scaled 0.92 and sits lower (top y 579) in s1a and s6b.
+  - ILLUSTRATION chip: own 48 px chip at x 470 to 900, y 262 to 338 (beside the 27%); in s5a it sits at y 1062.
+  - A7: the wave runs window 27 to full gold by frame 29 ("percent", 0.978 s). The window flicker is gone.
+  - one_signal_per_word: the 27% numeral no longer drifts.
+  - LED freeze / nothing_off_hook / moving_holds_one_focal: console LEDs, knobs and rack LEDs are static.
+  - T5: every string is 48 px or more. EACH WINDOW IS ONE PERCENT dropped (100 windows still true without it); INTERIOR on the belt page dropped. Nameplate, DEPARTMENT OF / THE INTERIOR, OFFSHORE OPERATOR, AUDIT tab, EXPLORATORY DRILLING, A SEPARATE / AUDIT PROVISION, PUBLIC COMMENT PERIOD, COMMENTS DUE, MARINE MINERALS ADMINISTRATION, SEMS AUDIT, SECURITY RULE and PROPOSED are all 48 px or larger.
+  - T4: the s3a page starts on the belt already in frame (top y 250) with no text above y 240; the s6a tray sheet starts lower too (its text at y 300 or lower).
+  - sound_off_ease: s1b AUDITED IN THREE YEARS shows from the cut (2.3 s, readable 1.84 s); s4b ALL ASSETS AND PROCESSES, INCLUDING OT shows from 18.55 s (readable about 1.1 s).
+  - s2b tag: in frame from the first frame of the shot (E1), no drop. It only sways and settles on "rule".
+  - A9: final mix uses comfortable_mystery with `--music-skip 200.93 --music-fade 0.12` (deck_reel's ending_offset), real_ending true. Cost: the cuts were snapped to the 68.08 grid, so they are now 0.37 s off the downbeats.
+- NOT fixed (plan fields only; changing them changes the plan sha, sends the film back to animatic and room, and `approved` stops): hook_answered_at_s (still 10.766; the judge's value is 15.347), the s4b and s5a carry fields, the s2b entrance text in the plan, the s4c obstacle text, plan.music (still says skip 68.08 / fade 1.84 / real_ending false, though the mix now has the real ending), and the plan's label texts (lbl-offshore, lbl-key) that the picture has changed. Voice items (links_but_therefore, one_fact_per_sentence) stay as they were: voice is locked.
+- Gate note: video_kit `voice` passes the plan's skip/fade to deck_reel and gives no way to ask for the real ending, and deck_reel treats `--music-fade 0` as 2.2. I ran deck_reel directly with the same args video_kit builds (starts, sfx, --lane deck) plus skip 200.93 / fade 0.12.
+- Music log: my first `video_kit voice` used the default lane velocity and logged a stray play {lane velocity, edition 2026-12-26, lyvo_unreal} in the shared log (append-only, so it was not removed). The deck play comfortable_mystery is "kept". Use `--lane deck` on this edition.
+
+## Files
+- `out/2026-12-26/film/reel.mp4`: sha256 d092bee3f2805ace815162b62fe0dbc54a2a5fabe3e6bafebba7319f3d6ac663, 34.967 s, 1080x1920. Stem `reel.mp4.voice.flac`, facts `voice_final.json`, `reel.mp4.reel.json`.
+- `out/2026-12-26/film/reel_square.mp4` (1080x1080, 34.967 s), `out/2026-12-26/film/reel_voice_only.mp4` (Pinterest, voice only, silent film plus stem, 34.967 s).
+- Checks: sound pass (-15.9 LUFS, voice 22.3 dB over the music), motion pass (12 compositions, dominant 12.9 percent) on all three. Voice-only sound check run with --voice-only. Transcript `film/reel.transcript.json` (faster-whisper on the final mix), match 0.967.
+- Cut frames `out/2026-12-26/film/cutframes/` with index.json (count 23: hook 0, 0.5, 1, 1.5, 2, 3 s, every shot mid, date plate f0975, true last frame f1048, square frame 0 sq0000).
+- Pinterest pin (pin_art.png / pinterest_pins.py compose) not made in this stage.
+
+## Next step: the judge scores the cut (score file has video_sha256 d092bee3...c663), then:
+python3 scripts/director_room.py cut 2026-12-26 out/2026-12-26/film/reel.mp4 --score out/2026-12-26/room/cut_score.json --stem out/2026-12-26/film/reel.mp4.voice.flac --transcript out/2026-12-26/film/reel.transcript.json --voice-only out/2026-12-26/film/reel_voice_only.mp4 --square out/2026-12-26/film/reel_square.mp4

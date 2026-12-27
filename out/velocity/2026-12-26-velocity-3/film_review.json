@@ -1,8 +1,8 @@
-{"reviewer": "video-judge", "rounds": 2,
+{"reviewer": "video-judge", "rounds": 3,
  "checks": {
   "story_specific": "pass",
   "no_slideshow": "pass",
-  "clean_lettering": "fail",
+  "clean_lettering": "pass",
   "no_generic_people": "pass",
   "true_geography": "pass",
   "numbers_match": "pass",
@@ -12,15 +12,15 @@
   "polish": "pass"
  },
  "notes": {
-  "story_specific": "Every scene draws this story's own things: the NCUA GRANT ROUND card (f_03.00.png), the 2025 and 2026 initiative names (f_07.00.png), FEDERAL TERM AI = \"Super Intelligence\" (f_09.00.png), the notice's listed examples (f_11.00.png, f_13.00.png), the low-income gate (f_16.50.png), the FEBRUARY 2027 26 calendar (f_21.00.png), the Alaska map with the named credit unions (f_25.00.png), and the SAM and 12 CFR bars (f_28.50.png)",
-  "no_slideshow": "Each shot is staged motion: the column fills, the card lands, the strike and type-in (cursor visible in f_07.00.png), the gate, the tag, the page flip, the pins, the columns push through and gather back to one. Motion check live_motion_median 0.0754, no frozen run",
-  "clean_lettering": "f_21.00.png: ROUND CLOSES is cream lettering on a translucent salmon band, barely readable, and the band covers the top of the 26. f_07.00.png: the caption reads 'AI \"Super' with an open quote and no close, splitting the quoted term, and the card's text starts at about x 113, past the x 120 safe line. Every frame: the ILLUSTRATION badge letters sit at y 125 to 165, above the y 240 safe line. About 9.6 s the SAME TECHNOLOGY label meets the caption 'word for it.' (no full frame at 9.6 s to clear it). Spelling is right everywhere I read",
+  "story_specific": "Every scene draws this story's own things: the NCUA GRANT ROUND card, the 2025 and 2026 initiative names (f_07.10.png), FEDERAL TERM AI = \"Super Intelligence\" (f_09.60.png), VOICE RESPONSE, the low-income gate, FEBRUARY 2027 26 (f_21.00.png), the Alaska map with the named credit unions (f_24.22.png), the SAM and 12 CFR bars (f_29.00.png)",
+  "no_slideshow": "Staged motion in every shot (fill, card, strike and type-in with cursor in f_07.00.png, gate, tag, page flip, pins, columns gathering to one in f_last.png). live_motion_median 0.0717, no frozen run",
+  "clean_lettering": "Fixed since r2. ILLUSTRATION badge now at y 244 to 308 in every vertical frame (f_00.00.png to f_last.png), inside the y 240 line. f_07.10.png: the card's text starts at about x 152 (highlight box) and 163 (quote mark), inside x 120; the caption reads 'AI Super' with no stray quote mark. f_21.00.png: ROUND CLOSES is cream on an opaque navy band at y 876 to 958, clear of the 26 (ends about y 845). f_29.00.png: credit box x 121 to 900, y 1137 to 1247. Spelling right everywhere read",
   "no_generic_people": "No people are drawn",
-  "true_geography": "build/map.json puts the label points at Anchorage (482.6, 227.7), Palmer (490.5, 218.5) and Ketchikan (719.6, 314.3) through the conicEqualArea projection. f_25.00.png: the pins sit at south-central Alaska (about x 628, y 750) and the tip of the southern panhandle (about x 870, y 847). The Ketchikan pin is labelled: TONGASS / KETCHIKAN in a box at x 586 to 894, y 967 to 1094, with a leader line to the pin. MATANUSKA VALLEY / PALMER sits above the outline and GLOBAL / ANCHORAGE below, each with its leader to the south-central pin",
-  "numbers_match": "UP TO $25,000 (f_00.00.png) and GRANT $25,000 (f_03.00.png) match C08. Technology, Cybersecurity, and Artificial Intelligence for 2025 (C13), Super Intelligence (C07, C12), VOICE RESPONSE (C10), FEBRUARY 2027 26 and the caption 'February 26th, 2027.' (C04), Global / Anchorage, Matanuska Valley / Palmer and Tongass / Ketchikan (C14 to C16), SAM REGISTRATION and 12 CFR PART 705 RULES (C06, C17). All match claims.json and the narration",
-  "voice_natural": "No proper names are spoken except Alaska. NCUA and Ketchikan are in the pronunciation list but not in the lines. No transcript was in the brief, and voice_timing.json is a syllable estimate, so this rests on the script, not on a listen",
-  "captions_earned": "The captions are short verbatim chunks (two to four words, f_02.00.png to f_28.50.png). The added words are labels the voice leaves out: NCUA GRANT ROUND, FEDERAL TERM, EXAMPLES THE NOTICE LISTS, VOICE RESPONSE, LOW-INCOME TAG ONLY, MORE CONDITIONS AHEAD, the credit union names",
-  "linkedin_frame": "square_f0.png (first frame of reel_square.mp4, 1080x1080) read at full size: ILLUSTRATION, UP TO $25,000 over the dashed ceiling and the part-filled column, centred, reads as a still at feed size. Blemish: slightly darker strips at x 0 to 62 and 1018 to 1080 show where the vertical background was fitted into the square",
-  "polish": "Better than the first cut. The gate reads the right way round (f_16.50.png), the map box no longer covers the state (f_25.00.png), the ending gathers back to frame 0 (f_last.png). Blemishes left are the ROUND CLOSES band over the 26 at 21.0 s, SAME TECHNOLOGY crowding the caption at about 9.6 s, and the side strips on the square"
+  "true_geography": "Carried from r2 (map unchanged): build/map.json label points at Anchorage, Palmer and Ketchikan through conicEqualArea; f_24.22.png shows the pins at south-central Alaska and the southern panhandle",
+  "numbers_match": "UP TO $25,000 (f_00.00.png) matches C08. 2025 'Technology, Cybersecurity, and Artificial Intelligence' (C13) and the 2026 name with 'Super Intelligence' (C07) in f_07.10.png; AI = \"Super Intelligence\" (C12); FEBRUARY 2027 26 and caption 'February 26th, 2027.' (C04, f_21.00.png); GLOBAL, MATANUSKA VALLEY, TONGASS (C14 to C16); SAM REGISTRATION and 12 CFR PART 705 RULES (C06, C17) in f_29.00.png. All match claims.json",
+  "voice_natural": "Narration unchanged from r2; the only proper name spoken is Alaska. No transcript in the brief, so this rests on the script, not a listen",
+  "captions_earned": "Short verbatim chunks (f_07.10.png 'AI Super', f_09.60.png 'word for it.', f_21.00.png 'February 26th, 2027.'), now without quote marks splitting a term. Added on-screen words are labels the voice leaves out",
+  "linkedin_frame": "square_f0.png at full size: ILLUSTRATION, UP TO $25,000 over the ceiling and the column, centred, reads as a still at feed size. Blemish left: darker strips at x 0 to 62 and 1018 to 1080 where the vertical background was fitted",
+  "polish": "The r2 blemishes are fixed: ROUND CLOSES on an opaque band (f_21.00.png), no label collisions at 7.08 s or 9.6 s (f_07.08.png, f_09.60.png), badge inside the safe area. Left: the square's side strips, and SAME TECHNOLOGY sitting close above the 'word for it.' caption in sheet cell 4 (no overlap)"
  }
 }
