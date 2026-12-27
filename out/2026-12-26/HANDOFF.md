@@ -27,3 +27,10 @@
 - Instagram first 3 s: deck_reel loses 78.8% by second 3 vs film 44%: open moving from frame 0, never a held slide.
 - TODAY IS AN EXPLORE DAY: Phase 4 must try one unproven lever (n under 3) and write runs/2026-12-26/view_choices.json (mode explore, beat, hook, length, lever_tried, why). Not written yet: owed at selection.
 - Committed by path 8b686c2: docs/views.json, ledger/views/{follows_daily,posts,scorecard}.json, ledger/views/snapshots.jsonl. Not pushed.
+## Phase 2 (persist + scout gate) and Phase 3 (claims) to the fact-checker spawn: SPAWN
+- freshness_gate scouts: PASS (science FULL 4/4, field FULL 3/3, maritime/policy/power/community EMPTY_DECLARED; 0 THIN) so no re-scout. Log out/2026-12-26/p2/scout_gate.log.
+- Lead-eligible (>= 12-21) only two: S1 NSF award 2628482 to UAF (12-21, AI link weak, sensor network) and S2 BSEE SEMS proposed rule FR 2026-26076 (12-22, OT cybersecurity, Alaska tie thin). NDAA Senate vote is 12-20, NOT lead-eligible.
+- Runner keyless sweep (FR API term=Alaska since 12-21: 28 docs; NSF API AK since 12-21: 1 award) found no further AI-linked event; M/V REMOTE SUPPLIER permit is a fuel barge waiver, not autonomy.
+- Merged: out/2026-12-26/findings_merged.json (S1-S9, versions verbatim, 4 background excluded). run_state research done; checkpoint saved; run_cost phase 3 marked.
+- Fact-checker brief: out/2026-12-26/briefs/3-claims-fact-checker-1.md, writes out/2026-12-26/claims.json.
+- Next runner: Phase 3 after the fact-checker: claims_check.py --date 2026-12-26; if fewer than 2 stories survive, rerun the Phase 2 fallback ladder for 5-day events (maritime/science feeds first). Phase 4 must weigh that both leads have a thin AI tie.

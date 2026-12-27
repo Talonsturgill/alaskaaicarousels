@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: fact-checker /home/user/alaskaaicarousels/out/2026-12-26/briefs/3-claims-fact-checker-1.md
+AFTER: phase_3 step "claims_check.py" (after the fact-checker), reading /home/user/alaskaaicarousels/out/2026-12-26/claims.json
+FILES: out/2026-12-26/findings_merged.json, out/2026-12-26/p2/scout_gate.log, out/2026-12-26/run_state.json, out/2026-12-26/HANDOFF.md, out/2026-12-26/briefs/3-claims-fact-checker-1.md
+NOTE: Scout gate PASS, 0 THIN, no re-scout. Only 2 lead-eligible stories (S1 NSF UAF award 12-21, S2 BSEE SEMS cyber rule 12-22), both with a thin AI tie; runner keyless FR/NSF sweep added nothing. out/ is gitignored, so nothing committed; checkpoint saved.
