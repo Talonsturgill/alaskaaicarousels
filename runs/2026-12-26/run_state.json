@@ -173,9 +173,26 @@
       ],
       "note": "phase 11: artifacts shipped (WebP, og.jpg, PDF kept vector, shrink declined), site built at 2026-12-27 (main already at 12-27), parsers/scanner/docket_dates/seo/site_fresh PASS, docket_alerts none due, prune 1 run, gate_status --require 0 FAIL, verify-pasted PASS; PR open, merge is phase 12 step 5"
     },
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending"
+    "upgrade": {
+      "status": "done",
+      "weekly_pass_due": false,
+      "upgrade_commit": "a0bddd370",
+      "queued_new": 5,
+      "queued_raised": 9,
+      "merged_sha": "8f3fc4cfd857d11a35e374cacb44f6c325ac50c8",
+      "merged_at": "2026-12-27",
+      "raw_urls_ok": true,
+      "archive_page_ok": true
+    },
+    "gmail": "done",
+    "retro": {
+      "status": "done",
+      "artifacts": [
+        "out/cost_final.json",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "completed_at": "2026-12-27T11:20:14Z"
+    }
   },
   "social_feedback": {
     "status": "none",
@@ -196,5 +213,14 @@
       "round": 5,
       "what": "craft floor cycle after scorer 8.06 (art 8, artwork_weakest_frames 4, 7, 6, 5): 04 recessed beveled lenses, cards varied, guard/legend/panel letters 24 px; 07 graded wall halftone, panel cast and desk contact; 06 coast lay recedes with depth, footer knockout replaced by feathered ellipse, labels 24 px; 05 lower cover lit, plate captions 24 px. Round cap reached."
     }
-  ]
+  ],
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 367 pages, 18 of 18 checks clean (post-docket build).",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, last verified 2026-12-26 (first read WARN late_post; gaswatch.yml dispatched once, re-audit PASS, no incident).",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, page check clean, chart present.",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed.",
+    "site_fixes": "none. One gaswatch.yml dispatch for a late CINGSA post, no page repairs."
+  },
+  "complete": true,
+  "status": "complete"
 }
