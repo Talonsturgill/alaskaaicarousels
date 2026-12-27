@@ -65,3 +65,16 @@
 - Deck Reel room OPEN: director_room.py init 2026-12-26 --lane deck -> out/2026-12-26/room, round brief, cap 3. Producer brief.json waits for released copy (after Phase 6), so no room agent spawned now.
 - out/ is gitignored: nothing of mine to commit; checkpoint saved (directors_room_briefs). run_state directors_room in_progress.
 - Next runner: Phase 5 step 2 (judge, synthesize into selection.md), step 3 storyboard.md with CRAFT PLAN, step 4 dossier_check.py.
+## Phase 5 steps 2 to 4 + Phase 6 step 1 to the caption room spawn (phase5b runner): SPAWN
+- Synthesis in selection.md: WINNER treatment 2 THE ANNUNCIATOR LEDGER (10x10 annunciator, 1 window = 1% of rigs, 27 gold then 50 oxide); from 1 the controller chassis on 03, the PROPOSED tag, Unbounded + Manrope; from 3 the close question and the "not AI" line. Cut the jack-up rig, the exploded stack, CAMERA readouts, C17 on slides.
+- out/2026-12-26/storyboard.md: 7 dossiers + CRAFT PLAN (PBR 01/02/03, small multiples 04, aksdf 05, akengrave 06, halftone 07; masterful depth 03 built first; highest key 03, darkest close 07). dossier_check PASS 7/7, 0 warns. 05 is the BREATHER (data-breather owed). New shared module assets/js/akannunciator.js owed at Phase 7.
+- Locks: no year on 27%/50%; C21 softened only; 64 never shares a frame with a dollar figure; 06 ARCTIC OCS module separate from the 64 panel; 06 coast from ak-northslope-dem.json with ZERO map labels ("Arctic OCS" absent from gazetteer, Beaufort deliberately unused), window.__akMap labels [] and geo_check at build.
+- run_state directors_room done, checkpoint saved; run_cost phase 6 marked. voice_mode: voice false. Burns in out/2026-12-26/caption_burns.txt.
+- Caption briefs: out/2026-12-26/briefs/6-2-caption-director-{1,2}.md (+ ctx/caption_room_common.md). Main session saves each director's final text verbatim to out/2026-12-26/caption_room/director-{1,2}.md (folder exists).
+- Next runner: Phase 6 step 3, brief the caption-critic with both director files, then the copywriter (step 4), caption.txt and copy.json, caption_check with --deck-summary and --copy. Deck Reel room producer brief.json waits for released copy.
+## Phase 6 step 3, lint + caption-critic brief (phase6b runner): SPAWN
+- Extracted both candidates to caption_room/lint/ (candidate-, deck_summary-, instagram-{1,2}.txt). caption_check --ledger --deck-summary: A PASS 866 chars hook 103; B PASS 869 hook 117; both 0.84 commas/100, 0 warns. Reports caption_report-{1,2}.json.
+- caption_meta vs ledger windows: both PASS (B's FORK is 2 of last 6 closes). caption_gate linkedin/instagram exit 0 both; style_lint clean (gate-{1,2}.txt, meta_and_words.txt).
+- OPEN: B's instagram_caption is 57 words by caption_gate.caption_words (cap 55): must be cut if B wins. The LinkedIn gate's opening-join folds B's first Q into paragraph one.
+- Critic brief: briefs/6-3-caption-critic-1.md. Main session saves its JSON verbatim to caption_room/critic.json.
+- Next runner: Phase 6 step 3 apply verdict (on "neither", re-run ONE director once), then step 4 copywriter brief.

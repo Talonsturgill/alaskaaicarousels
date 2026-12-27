@@ -1,0 +1,25 @@
+### candidate 2
+-- caption_gate linkedin (caption)
+{
+  "text": "\"Only 27% of active drilling rigs had received a SEMS audit in the past 3 years,\" Interior says in its proposed rule. The rule says 50% had never been audited. What would operators have to do?\nAssess their OT cybersecurity risk and routinely exercise response procedures for potential cyberattacks. OT means the hardware and software that monitor and control platform equipment. None of it is AI.\n\nWhat would it cost?\nInterior estimates about $10,845 per company per year.\n\nDoes it touch Alaska?\nBy reach, not by name. One audit clause covers exploratory drilling on the Arctic OCS.\n\nThe slides show an alarm panel lit one window per percent of rigs, a controller rack, the rule's numbers and its Alaska reach.\n\nComments are due February 22nd, 2027. Should operators grade their own cyber risk, or should BSEE check every assessment?\n\n#OffshoreSafety #OTSecurity #BSEE",
+  "fixes": [
+    "joined the opening lines so the first 250 characters read as one paragraph"
+  ],
+  "blocks": [],
+  "sources": []
+}
+exit 0
+-- caption_gate instagram (instagram_caption)
+{
+  "text": "\"Only 27% of active drilling rigs had received a SEMS audit in the past 3 years,\" Interior says in a proposed offshore rule. 50% had never been audited. The rule would have operators assess the cyber risk of the hardware and software that run platform equipment. None of it is AI. Comments are due February 22nd, 2027.\n\n#OffshoreSafety #OTSecurity #BSEE",
+  "fixes": [],
+  "blocks": [],
+  "sources": []
+}
+exit 0
+-- style_lint caption
+style_lint: clean (no prose colons)
+exit 0
+-- style_lint instagram
+style_lint: clean (no prose colons)
+exit 0

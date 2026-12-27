@@ -1,0 +1,12 @@
+{
+ "edition_id": "2026-12-26-velocity-2",
+ "events": [
+  {
+   "at": "2026-12-27T06:44:17Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "freshness_gate.py candidates REJECT lead: fnsb-ordinance-2026-42-hearing 9 days old; the lead must be within 5 days",
+   "next": "replace_story"
+  }
+ ]
+}

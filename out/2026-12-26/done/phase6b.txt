@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: caption-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/6-3-caption-critic-1.md
+AFTER: phase 6 step 3 (apply the verdict), reading out/2026-12-26/caption_room/critic.json (main session saves the critic's final message there verbatim), then step 4 copywriter brief
+FILES: out/2026-12-26/briefs/6-3-caption-critic-1.md, out/2026-12-26/caption_room/lint/*, out/2026-12-26/HANDOFF.md, out/2026-12-26/done/phase6b.txt
+NOTE: Both candidates pass caption_check, caption_gate, style_lint and the ledger move windows. B's instagram_caption is 57 words (cap 55), flagged in the brief. Nothing committed (out/ is gitignored).
