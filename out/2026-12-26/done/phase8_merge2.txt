@@ -1,0 +1,9 @@
+STATUS: SPAWN 8 step 4 flow critic (after fix round 2; pixel budget used, no more pixel-critic rounds)
+SPAWN: flow-critic out/2026-12-26/briefs/8-5-flow-critic-1.md (JSON -> out/2026-12-26/flow_review.json)
+LATER: scorer out/2026-12-26/briefs/10-1-scorer-1.md (Phase 10, needs flow_review.json and any flow-round fix first)
+Merge work: only 05 was STALE (akannunciator.js 51428814c); re-rendered --only 5 --only-exact (26 s). 06 was current. All 7 viewed full size: text, art, alaskaaihq.com intact.
+Storyboard BUILD RECONCILIATION: added round 2 rows for 01/02 (desk2d, cast2d, plate2d), 07, 03, 06, 04 and the 05 re-render.
+run_state.json revision_rounds 2. final/ re-assembled (p8/assemble_r3.txt). p8/tonal_flow.txt refreshed.
+Gates (p8/*_r3.txt): qa 0 fails 28 warns; caption_check --ledger --deck-summary --copy PASS 883 chars hook 100; plan_drift PASS; copy_sync PASS; tonal_arc PASS (03 36.4, 07 10.9); bespoke PASS 0.053. gate_status --sync: only ship_gate FAIL (unscored, expected).
+review-room --for flow: open, 10.0 percent (flow critic reserve). After the flow critic: no further review rounds except the scorer.
+Committed slides/slide-03.html (fix2B) as 6a1ab6045.

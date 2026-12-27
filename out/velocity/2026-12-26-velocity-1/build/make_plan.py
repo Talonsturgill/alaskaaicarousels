@@ -246,7 +246,7 @@ kit = {"scenes": {"v1": {"set": "office", "set_args": {}, "actors": [],
                          "props": [{"id": "mk", "type": "chip", "x": -4000, "y": -4000, "args": {"text": "mark"}}],
                          "events": events}},
        "shots": {s["shot_id"]: {"scene": "v1", "component": s["component"]} for s in S},
-       "captions": True, "tag": "",
+       "captions": False, "tag": "",
        "grade": {"warmth": 0.04, "vignette": 0.45, "grain": 0.05, "bloom": 0.35}}
 json.dump(kit, open(B / "kit.json", "w"), indent=1)
 print("ok", len(S), "shots", length)

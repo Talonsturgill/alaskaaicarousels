@@ -1,15 +1,61 @@
 {
- "note": "Full-size frames. Open `file` to judge type size, edges and detail; a contact sheet cell is a thumbnail and is never evidence of a pixel size.",
+ "note": "Full-size frames extracted from the rendered cut (with voice mix, captions and music credit). Open `file` to judge type size, edges and detail.",
  "dir": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut",
  "fps": 30,
- "count": 20,
+ "video": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/reel.mp4",
+ "video_sha256": "5c8d087628304a300890190dad584e897f4744697a3824b21d22250311c6b5c2",
+ "square_sha256": "00cbad4aa810d303c2894b321d6da63db3eefb4512739d35502687d9d3c269de",
+ "count": 47,
  "frames": [
   {
    "frame": 0,
    "t_s": 0.0,
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0000.png",
    "width": 1080,
-   "height": 1920
+   "height": 1920,
+   "why": "frame 0",
+   "line_id": "l1",
+   "words": "December"
+  },
+  {
+   "frame": 8,
+   "t_s": 0.267,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0008.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s1-a start",
+   "line_id": "l1",
+   "words": "December"
+  },
+  {
+   "frame": 15,
+   "t_s": 0.5,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0015.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "0.5 s",
+   "line_id": "l1",
+   "words": "December 22nd,"
+  },
+  {
+   "frame": 30,
+   "t_s": 1.0,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0030.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "1.0 s",
+   "line_id": "l1",
+   "words": "December 22nd, Arizona"
+  },
+  {
+   "frame": 38,
+   "t_s": 1.267,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0038.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s1-a mid",
+   "line_id": "l1",
+   "words": "December 22nd, Arizona"
   },
   {
    "frame": 40,
@@ -17,35 +63,69 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0040.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l1",
    "words": "December 22nd, Arizona"
   },
   {
-   "frame": 57,
-   "t_s": 1.9,
-   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0057.png",
+   "frame": 45,
+   "t_s": 1.5,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0045.png",
    "width": 1080,
    "height": 1920,
+   "why": "1.5 s",
    "line_id": "l1",
-   "words": "Arizona and Alaska"
+   "words": "December 22nd, Arizona"
   },
   {
-   "frame": 70,
-   "t_s": 2.333,
-   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0070.png",
+   "frame": 84,
+   "t_s": 2.8,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0084.png",
    "width": 1080,
    "height": 1920,
+   "why": "s1-b start",
    "line_id": "l1",
-   "words": "Arizona and Alaska"
+   "words": "Arizona and Alaska researchers"
   },
   {
-   "frame": 140,
-   "t_s": 4.667,
-   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0140.png",
+   "frame": 90,
+   "t_s": 3.0,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0090.png",
    "width": 1080,
    "height": 1920,
+   "why": "3.0 s",
    "line_id": "l1",
-   "words": "at reports of unusual environmental"
+   "words": "and Alaska researchers aimed"
+  },
+  {
+   "frame": 150,
+   "t_s": 5.0,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0150.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s1-b mid",
+   "line_id": "l1",
+   "words": "reports of unusual environmental"
+  },
+  {
+   "frame": 233,
+   "t_s": 7.767,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0233.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s2-a start",
+   "line_id": "l2",
+   "words": "But only two of the seven"
+  },
+  {
+   "frame": 242,
+   "t_s": 8.067,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0242.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s2-a mid",
+   "line_id": "l2",
+   "words": "only two of the seven listed"
   },
   {
    "frame": 252,
@@ -53,8 +133,29 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0252.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l2",
    "words": "two of the seven listed authors"
+  },
+  {
+   "frame": 266,
+   "t_s": 8.867,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0266.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s2-b start",
+   "line_id": "l2",
+   "words": "seven listed authors work at"
+  },
+  {
+   "frame": 316,
+   "t_s": 10.533,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0316.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s2-b mid",
+   "line_id": "l2",
+   "words": "Alaska Native Tribal Health"
   },
   {
    "frame": 345,
@@ -62,8 +163,29 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0345.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l2",
    "words": "Tribal Health Consortium."
+  },
+  {
+   "frame": 382,
+   "t_s": 12.733,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0382.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s3-a start",
+   "line_id": "l3",
+   "words": "Yet the paper's own example"
+  },
+  {
+   "frame": 399,
+   "t_s": 13.3,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0399.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s3-a mid",
+   "line_id": "l3",
+   "words": "paper's own example is"
   },
   {
    "frame": 410,
@@ -71,8 +193,19 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0410.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l3",
    "words": "own example is set"
+  },
+  {
+   "frame": 431,
+   "t_s": 14.367,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0431.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s3-b start",
+   "line_id": "l3",
+   "words": "example is set in Alaska,"
   },
   {
    "frame": 480,
@@ -80,6 +213,7 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0480.png",
    "width": 1080,
    "height": 1920,
+   "why": "s3-b mid",
    "line_id": "l3",
    "words": "a dead whale washed"
   },
@@ -89,15 +223,17 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0528.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l4",
    "words": "One method fuses"
   },
   {
-   "frame": 545,
-   "t_s": 18.167,
-   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0545.png",
+   "frame": 546,
+   "t_s": 18.2,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0546.png",
    "width": 1080,
    "height": 1920,
+   "why": "s4-a start",
    "line_id": "l4",
    "words": "One method fuses a"
   },
@@ -107,8 +243,19 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0575.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l4",
    "words": "fuses a report's text and images,"
+  },
+  {
+   "frame": 579,
+   "t_s": 19.3,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0579.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s4-a mid",
+   "line_id": "l4",
+   "words": "a report's text and images,"
   },
   {
    "frame": 605,
@@ -116,8 +263,19 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0605.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l4",
    "words": "and images, another"
+  },
+  {
+   "frame": 629,
+   "t_s": 20.967,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0629.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s4-b start",
+   "line_id": "l4",
+   "words": "another reranks"
   },
   {
    "frame": 650,
@@ -125,8 +283,39 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0650.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l4",
    "words": "another reranks matches by"
+  },
+  {
+   "frame": 670,
+   "t_s": 22.333,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0670.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s4-b mid",
+   "line_id": "l4",
+   "words": "reranks matches by place and time."
+  },
+  {
+   "frame": 728,
+   "t_s": 24.267,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0728.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s5-a start",
+   "line_id": "l5",
+   "words": "That's why, the authors report,"
+  },
+  {
+   "frame": 736,
+   "t_s": 24.533,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0736.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s5-a mid",
+   "line_id": "l5",
+   "words": "why, the authors report,"
   },
   {
    "frame": 740,
@@ -134,8 +323,29 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0740.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l5",
    "words": "the authors report,"
+  },
+  {
+   "frame": 761,
+   "t_s": 25.367,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0761.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s5-b start",
+   "line_id": "l5",
+   "words": "report, it outperforms"
+  },
+  {
+   "frame": 777,
+   "t_s": 25.9,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0777.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s5-b mid",
+   "line_id": "l5",
+   "words": "it outperforms text"
   },
   {
    "frame": 790,
@@ -143,8 +353,19 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0790.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l5",
    "words": "outperforms text only"
+  },
+  {
+   "frame": 810,
+   "t_s": 27.0,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0810.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s5-c start",
+   "line_id": "l5",
+   "words": "text only AI at ranking"
   },
   {
    "frame": 860,
@@ -152,8 +373,19 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0860.png",
    "width": 1080,
    "height": 1920,
+   "why": "s5-c mid",
    "line_id": "l5",
    "words": "similar reports."
+  },
+  {
+   "frame": 926,
+   "t_s": 30.867,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0926.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s6-a start",
+   "line_id": "l6",
+   "words": "Still, it's a research framework,"
   },
   {
    "frame": 960,
@@ -161,6 +393,7 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f0960.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l6",
    "words": "framework, tested on data"
   },
@@ -170,8 +403,49 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1000.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l6",
    "words": "data from the Local Environmental"
+  },
+  {
+   "frame": 1008,
+   "t_s": 33.6,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1008.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "s6-a mid",
+   "line_id": "l6",
+   "words": "from the Local Environmental"
+  },
+  {
+   "frame": 1052,
+   "t_s": 35.067,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1052.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "last caption frame",
+   "line_id": "l6",
+   "words": "Observer Network."
+  },
+  {
+   "frame": 1053,
+   "t_s": 35.1,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1053.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "between last caption and credit",
+   "line_id": "l6",
+   "words": "Observer Network."
+  },
+  {
+   "frame": 1054,
+   "t_s": 35.133,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1054.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "credit moment (credit_from_s 35.12)",
+   "line_id": "l6",
+   "words": "Observer Network."
   },
   {
    "frame": 1057,
@@ -179,8 +453,26 @@
    "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1057.png",
    "width": 1080,
    "height": 1920,
+   "why": "frame the judge cited last round",
    "line_id": "l6",
    "words": "Observer Network."
+  },
+  {
+   "frame": 1097,
+   "t_s": 36.567,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/f1097.png",
+   "width": 1080,
+   "height": 1920,
+   "why": "true last frame (loop)"
+  },
+  {
+   "frame": 0,
+   "t_s": 0.0,
+   "file": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/build/stills_cut/square_f0000.png",
+   "width": 1080,
+   "height": 1080,
+   "why": "square cut frame 0 (LinkedIn, X, Telegram)",
+   "video": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/reel_square.mp4"
   }
  ]
 }

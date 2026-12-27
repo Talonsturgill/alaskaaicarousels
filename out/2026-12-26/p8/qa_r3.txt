@@ -1,0 +1,32 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-02.html  fails=0 warns=2
+    warn: contact shadow: 'the panel bezel on the console face': shadow L* 4.5 vs ground L* 10.9, dL 6.3 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-03.html  fails=0 warns=1
+    warn: outside safe zone: '03 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-04.html  fails=0 warns=11
+    warn: tiny-text: 'Each panel is its own whole. Don't add them.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'A to C, one window is 1%. D, one per operator.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'A' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'of active drilling rigs had a SEMS audit in three ' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'of active drilling rigs had never been audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-05.html  fails=0 warns=4
+    warn: tiny-text: 'PAPERWORK HOURS A YEAR' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ESTIMATED TOTAL, UNDISCOUNTED' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: ragged display line: line 1 of 3 in 'About $10,845 per company per year, Interior' ends 'About' -- an article, conjunction or preposition left hanging at the line end. It reads at 67.5px, so the break is the first thing a feed sees. Author the break with <br> before 'per' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line
+    warn: outside safe zone: '05 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-06.html  fails=0 warns=6
+    warn: tiny-text: 'IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'NOT IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: '64 operators assumed. The rule doesn't say where.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ARCTIC OCS' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))
+    warn: contact shadow: 'the ARCTIC OCS module on the steel': shadow L* 6.7 vs ground L* 14.1, dL 7.4 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: outside safe zone: '06 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-07.html  fails=0 warns=3
+    warn: contact shadow: 'the ACK guard ring on the desk': shadow L* 0.6 vs ground L* 6.0, dL 5.5 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: busy art under text (bg edge density 0.04) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: AKANN.panel2d on 01,02,06,07; AKANN.states on 01,02,06,07; AKANN.three on 01,02,05,07; AKPOST.holdInk on 02,03,04,05,06,07; AKPOST.reserve on 03,04,05,07; akthree.contactShadow on 01,02,05,07; akthree.environment on 01,02,03,05,07
+verdict: WARN  (report -> out/2026-12-26/render/machine_qa.json)

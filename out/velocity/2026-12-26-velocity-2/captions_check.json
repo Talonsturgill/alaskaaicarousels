@@ -1,0 +1,109 @@
+{
+  "by": "fact-checker",
+  "edition": "2026-12-26-velocity-2",
+  "verdict": "fix",
+  "files": {
+    "linkedin": {
+      "verdict": "pass",
+      "claims": ["C01", "C02", "C03", "C04", "C05", "C09", "C10", "C11", "C12", "C15", "C16", "C17"],
+      "flags": []
+    },
+    "linkedin_comment": {
+      "verdict": "fix",
+      "claims": ["C01", "C02", "C03", "C04", "C05", "C09", "C10", "C11", "C12", "C15", "C16", "C17"],
+      "flags": [
+        {
+          "text": "https://www.uaf.edu/ianre/",
+          "why": "The four URLs listed are the claims' own sources, but the LinkedIn caption also states C02 (White House calls it the first comprehensive five-year farm bill since 2018), C15 (Land, Sea, and Space Grant) and C17 (Alaska Beacon, Palm Beach) and their sources are missing from the source block.",
+          "replacement": "https://www.uaf.edu/ianre/\nhttps://www.whitehouse.gov/releases/2026/12/president-trump-signs-farm-bill-into-law-delivering-historic-victory-for-american-farmers-ranchers-and-agriculture/ (C02)\nhttps://www.uaf.edu/uaf/about/ (C15)\nhttps://alaskabeacon.com/feed/ (C17)"
+        }
+      ]
+    },
+    "facebook": {
+      "verdict": "pass",
+      "claims": ["C01", "C02", "C09", "C10", "C11", "C12", "C16"],
+      "flags": []
+    },
+    "instagram": {
+      "verdict": "fix",
+      "claims": ["C01", "C10", "C11", "C12", "C16"],
+      "flags": [
+        {
+          "text": "The law sets no dollar amount so no money is promised.",
+          "why": "C12 is limited to the hubs (and the AI grants). Unqualified, a reader takes away that the whole farm bill sets no dollar amount, which C12 does not support.",
+          "replacement": "The law sets no dollar amount for the hubs so no money is promised. (C12)"
+        }
+      ]
+    },
+    "tiktok": {
+      "verdict": "fix",
+      "claims": ["C01", "C10", "C11", "C12", "C16"],
+      "flags": [
+        {
+          "text": "No dollar amount is set, so nothing is promised.",
+          "why": "C12 covers no dollar amount for the hubs, not for the whole law, and line5_fix says no money is promised. \"Nothing is promised\" goes past it because the law does make 1862 Institutions eligible (C10).",
+          "replacement": "No dollar amount is set for the hubs, so no money is promised. (C12)"
+        }
+      ]
+    },
+    "youtube": {
+      "verdict": "pass",
+      "claims": ["C01", "C03", "C09", "C10", "C11", "C12", "C16"],
+      "flags": []
+    },
+    "youtube_title": {
+      "verdict": "fix",
+      "claims": ["C10", "C12", "C16"],
+      "flags": [
+        {
+          "text": "compete for AI farm hubs",
+          "why": "Breaks the limit against saying AI is every hub's focus. C11 makes digital agriculture including AI one of several focus areas, so \"AI farm hubs\" makes AI the hubs' defining purpose.",
+          "replacement": "compete to host farm research hubs (C10, C12)"
+        }
+      ]
+    },
+    "x": {
+      "verdict": "fix",
+      "claims": ["C01", "C10", "C11", "C12", "C16"],
+      "flags": [
+        {
+          "text": "No dollar amount set.",
+          "why": "C12 is limited to the hubs. Unqualified, it reads as the whole law setting no dollar amount.",
+          "replacement": "No dollar amount set for hubs. (C12)"
+        }
+      ]
+    },
+    "threads": {
+      "verdict": "fix",
+      "claims": ["C01", "C04", "C05", "C10", "C11", "C12", "C16"],
+      "flags": [
+        {
+          "text": "The law sets no dollar amount, so Alaska's school can only compete and no money is promised.",
+          "why": "C12 is limited to the hubs. Unqualified, it reads as the whole law setting no dollar amount.",
+          "replacement": "The law sets no dollar amount for the hubs, so Alaska's school can only compete and no money is promised. (C12)"
+        }
+      ]
+    },
+    "bluesky": {
+      "verdict": "pass",
+      "claims": ["C01", "C10", "C11", "C12"],
+      "flags": []
+    },
+    "telegram": {
+      "verdict": "pass",
+      "claims": ["C01", "C02", "C09", "C10", "C11", "C12", "C16"],
+      "flags": []
+    },
+    "pinterest": {
+      "verdict": "pass",
+      "claims": ["C01", "C10", "C11", "C12", "C16"],
+      "flags": []
+    },
+    "pinterest_title": {
+      "verdict": "pass",
+      "claims": ["C10", "C12"],
+      "flags": []
+    }
+  },
+  "notes": "Fetched nothing. Checked for award, Mar-a-Lago, $1.4 trillion, a public law number, Sec. 7207, any dollar figure, a hub in Fairbanks, UAF applied or will host, and a bare 1862 Institution statement. None of them appears in any file. Attributions hold. \"First comprehensive five-year farm bill since 2018\" is attributed to the White House (LinkedIn only), and Palm Beach is attributed to Alaska Beacon (LinkedIn only). Vote tallies name their chambers (LinkedIn, Threads). The music credit \"Drummo\" by Deadman and Digi Hartatak, CC BY 3.0, matches build/scene_plan.json music.track_id deadman_digi_hartatak_drummo and the room handoff's logged track. reel.mp4.reel.json does not exist in the edition folder, so I could not read its music and credit fields. Rerun the credit check against it if it gets written. The X and Bluesky credits drop \"(Internet Archive)\", which is not a fact error. Pinterest's \"lets 1862 land-grant schools host or co-host\" matches signed narration line 2, so it passes. The source block flag adds URLs only and keeps the first four lines as they are. Drop the (Cxx) tags when you apply it if the comment format forbids them."
+}

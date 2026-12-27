@@ -29,7 +29,7 @@ const V3Grant: React.FC<Props> = ({film, shot, frame: f}) => {
           <text x={0} y={56} fontFamily={MONO} fontSize={48} fontWeight={700} fill={GOLD} textAnchor="middle">$25,000</text>
         </g>
       </g>
-      <Chip x={540} y={330} text="NCUA GRANT ROUND" k={lab} color={NAVY} fg={PAPER} />
+      <Chip x={540} y={334} text="NCUA GRANT ROUND" k={lab} color={NAVY} fg={PAPER} />
     </Frame>
   );
 };

@@ -84,7 +84,7 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
         </g>
         <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>
           <rect x={120} y={960} width={840} height={110} rx={12} fill="#0A141E" opacity={0.92} />
-          <text x={540} y={1032} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={46} letterSpacing={3} fill={C.snow}>MONITORS AND CONTROLS</text>
+          <text x={540} y={1032} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={2} fill={C.snow}>MONITORS AND CONTROLS</text>
         </g>
       </svg>
     );
@@ -93,7 +93,7 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
   const tU = at(film, 'l4', 'under');
   const tI = at(film, 'l4', 'it');
   const br = EASE.inOut(clamp01((f - (tU - sec(0.45))) / sec(0.45)));
-  const lab = rise(f, tI, 0.3);
+  const lab = rise(f, shot.from + sec(0.15), 0.3); // from the cut, so it reads muted before s4c
   const spin = f * 9;
   const pad = 140 * (1 - br);
   return (
@@ -112,9 +112,9 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={150 - pad} y={210 - pad} width={780 + pad * 2} height={760 + pad * 2} rx={26} fill="none" stroke={C.snow} strokeWidth={5} strokeDasharray="22 14" opacity={br} />
       </g>
       <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>
-        <rect x={120} y={250} width={780} height={124} rx={12} fill="#0A141E" opacity={0.92} />
-        <text x={510} y={302} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={36} letterSpacing={3} fill={C.snow}>ALL ASSETS AND PROCESSES,</text>
-        <text x={510} y={350} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={36} letterSpacing={3} fill={C.snow}>INCLUDING OT</text>
+        <rect x={120} y={248} width={800} height={140} rx={12} fill="#0A141E" opacity={0.92} />
+        <text x={520} y={306} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={1} textLength={740} lengthAdjust="spacingAndGlyphs" fill={C.snow}>ALL ASSETS AND PROCESSES,</text>
+        <text x={520} y={366} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={1} fill={C.snow}>INCLUDING OT</text>
       </g>
     </svg>
   );

@@ -6,10 +6,10 @@ import {Chip, Desk, Frame, Marker, at, lerp, ramp, rnd, GOLD, PAPER, TEAL, DIM, 
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-// s2-b: a timeline as ground. The UAF marker walks in at today's end; on "roots" it drives a gold
+// s2-b: a timeline as ground. The UAF marker already stands at today's end (E1); on "roots" it drives a gold
 // root under the ground back to the 1862 node (UAF's own account, C16). Labels on their own words.
 const GY = 760;
-const X62 = 170, XNOW = 900;
+const X62 = 260, XNOW = 780;
 
 function rootPath(k: number) {
   // an organic root from XNOW back to X62 under the ground, drawn to fraction k
@@ -28,13 +28,16 @@ function rootPath(k: number) {
 const V2Roots: React.FC<Props> = ({film, shot, frame: f}) => {
   const t = clamp01((f - shot.from) / shot.dur);
   const roots = at(film, 'l2', 'roots');
-  const rk = ramp(f, roots - sec(0.45), 0.6, EASE.inOut);
-  const dx = lerp(-40, 70, EASE.inOut(clamp01((f - (roots - sec(0.6))) / sec(1.4))));
-  const walk = EASE.decel(clamp01((f - shot.from) / sec(0.8)));
-  const mx = lerp(1150, XNOW, walk);
+  // the root lands on the 1862 node just before "roots" is said (the accent word)
+  const rk = ramp(f, roots - sec(0.95), 0.85, EASE.inOut);
+  const dx = lerp(18, -18, EASE.inOut(t));
+  const u = at(film, 'l2', 'UAF');
+  const hk = clamp01((f - (u - sec(0.15))) / sec(0.4));
+  const hop = Math.sin(hk * Math.PI);
+  const mx = XNOW;
   const morrill = ramp(f, at(film, 'l2', 'land') - sec(0.12), 0.3);
-  const lsg = ramp(f, at(film, 'l2', 'UAF') - sec(0.12), 0.3);
-  const own = ramp(f, at(film, 'l2', 'year') - sec(0.12), 0.3);
+  const lawK = ramp(f, at(film, 'l2', 'law') - sec(0.12), 0.3);
+  const own = ramp(f, at(film, 'l2', 'ties') - sec(0.12), 0.3);
   const glow = rk >= 1 ? 0.6 + 0.4 * Math.sin(f / 4) : 0;
   const ticks = [];
   for (let i = 1; i < 16; i++) {
@@ -66,17 +69,19 @@ const V2Roots: React.FC<Props> = ({film, shot, frame: f}) => {
         {/* the 1862 node */}
         <circle cx={X62} cy={GY} r={30 + glow * 10} fill={GOLD} opacity={0.18 + 0.3 * glow} />
         <circle cx={X62} cy={GY} r={20} fill={rk >= 1 ? GOLD : DIM} stroke={PAPER} strokeWidth={4} />
-        <text x={X62} y={GY - 44} fontFamily={MONO} fontSize={44} fontWeight={800} fill={PAPER} textAnchor="middle">1862</text>
+        <text x={X62} y={GY - 44} fontFamily={MONO} fontSize={60} fontWeight={800} fill={PAPER} textAnchor="middle">1862</text>
         {/* today's node: the farm bill */}
         <rect x={XNOW - 26} y={GY - 26} width={52} height={52} rx={6} fill={PAPER} stroke={TEAL} strokeWidth={4} />
-        <text x={XNOW - 10} y={GY + 200} fontFamily={MONO} fontSize={34} fontWeight={700} fill={TEAL} textAnchor="middle">FARM BILL</text>
         <path d={rootPath(rk)} fill="none" stroke={GOLD} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
         {lets}
-        <Marker x={mx} y={GY - 34} k={1} s={1} glow={rk > 0 && rk < 1 ? 1 : 0} />
-        <Chip x={X62 - 40} y={GY - 230} text="MORRILL ACT, 1862" k={morrill} color={GOLD} size={38} />
+        <Marker x={mx} y={GY - 34 - hop * 40 + Math.sin(f / 11) * 2} k={1} s={1} glow={rk > 0 && rk < 1 ? 1 : 0.3 * hop} />
       </g>
-      <Chip x={540} y={400} text="LAND, SEA AND SPACE GRANT" k={lsg} color={PAPER} size={36} anchor="middle" />
-      <Chip x={540} y={1010} text="UAF'S OWN ACCOUNT" k={own} color={PAPER} size={32} anchor="middle" outline />
+      <Chip x={140} y={GY - 300} text="MORRILL ACT, 1862" k={morrill} color={GOLD} size={56} />
+      <g opacity={lawK}>
+        <rect x={560} y={GY + 158} width={330} height={80} rx={10} fill="#08121a" fillOpacity={0.85} />
+        <text x={880} y={GY + 218} fontFamily={MONO} fontSize={56} fontWeight={700} fill={TEAL} textAnchor="end" letterSpacing={1}>FARM BILL</text>
+      </g>
+      <Chip x={530} y={1010} text="UAF'S OWN ACCOUNT" k={own} color={PAPER} size={54} anchor="middle" outline />
     </Frame>
   );
 };

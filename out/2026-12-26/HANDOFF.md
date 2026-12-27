@@ -203,3 +203,36 @@
 - review-room: open, 6.7 percent (round stops at 7, the rest is the flow critic's reserve).
 - Round 2 briefs: briefs/8-3-pixel-critic-1.md (01+02+07), -2 (03+05), -3 (04+06) -> reviews/pixel-r2-critic-<n>.json. Each lists round 1's asks, no builder self-scores.
 - Flow brief: briefs/8-5-flow-critic-1.md (Read-only, JSON -> flow_review.json). Before spawning it: apply round 2 fixes, re-render changed slides, re-assemble, rerun tonal_arc_check into p8/tonal_flow.txt, gate_status --sync, and run review-room --for flow.
+- MAIN (08:20Z) RETRO: (1) the kit's default ILLUSTRATION tag sits at y 108 to 182 and about 16 px letters, so every velocity film fails T4 and T5 until it is overridden: fix the kit default (video-kit PlanFilm Tag). (2) `director_room.py cut` without --score takes a review round and can release an unjudged cut at the cap with total 0: velocity 1 and 3 did; both are being judged by hand before posting. (3) A hand-built stills index with count 0 cost one judge look: `video_kit.py index` should refuse an empty list.
+## Phase 4.6 velocity Phase 4 captions, editions 1 to 3 (runner vcap): SPAWN 3 caption fact-checkers
+- WROTE $VW/out/velocity/2026-12-26-velocity-{1,2,3}/captions/ (13 files each, the names velocity_publish.py reads). No manifests run, nothing published, no reel/build/room file touched.
+- Gated in publish mode (caption_gate.review rewrite=False: number first, IG 55 words) + copy-check + PUBLIC_URL + X 280/Bluesky 300/Threads 500 + pin title/desc rules + commas < 6.2 + banned words: 0 fails (done/velocity_captions_gate.txt). NOTE: the caption_gate.py CLI runs audit mode (hooks off), which is why a 57-word IG passed it.
+- Limits applied: ed1 research framework, never ANTHC/LEO use; ed2 line5_fix wording, no "award", no dollar figure, no 7207; ed3 only "up to $25,000 per grant" and "about $3.47 million nationwide" with "expects", no award/applied.
+- Music credit is link-free (DAILY SOCIAL DELIVERY no-URL rule) and names each logged track; the films draw the full credit. ed3 Telegram is shaped as a deadline alert (bold line 1, line 2 "Applications close February 26th, 2027").
+- Briefs: briefs/4.6-p4-caption-check-{1,2,3}.md, each writes $VW/out/velocity/<edition>/captions_check.json. Apply every flag's replacement word for word, re-run the gate, then publish (commands in done/velocity_captions.txt).
+- OPEN: post.json made_by.copy is this phase runner (no separate copy agent per post, THE BAR); record it honestly. Publish also needs film_review.json pass or cap for each edition (ed2 producer still working).
+- 4.6 p4 caption fixes (runner, 2026-12-27): all 23 captions_check.json flags for velocity-{1,2,3} applied word for word to out/velocity/<ed>/captions/*.txt in /home/user/velocity-worktree, claim ids left out. captions_check.json has no applied field, so it is unchanged (its verdicts are still "fix").
+- ed1 linkedin_comment keeps the DOI and adds "Abstract read in the OpenAlex record https://api.openalex.org/works/doi:10.1145/3828544". ed2 linkedin_comment cites the Beacon article https://alaskabeacon.com/2026/12/24/repub/trump-signs-farm-bill-along-with-order-weakening-food-assistance-provision/ (feed fetched once; that item has the verbatim "Dec. 23, 2026, in Palm Beach, Florida"). claims.json C17 still lists the feed URL.
+- ed2 and ed3 threads.txt came out at 508 and 515 chars after the fixes, so their music credit dropped ", trimmed and mixed for this video" (now 474 and 481). Title, artist and licence stay.
+- Gate re-run (caption_gate.review publish mode, copy-check, IG <=55, X distinct, commas, banned words, dates, lengths): BAD 0, log in done/velocity_captions_gate2.txt. IG words: 49, 47, 48.
+- Dry run (manifests + send --dry-run, nothing posted): 10/10 platforms DRY_RUN OK for each edition. Sound/motion and room verdict pass locally for all three. Only ed2 is blocked: film_review.json fails clean_lettering, true_geography, voice_natural, linkedin_frame and polish. Manifests are written under out/velocity/<ed>/manifests/.
+## Phase 8 step 3, pixel fix round 2, slides 03 + 06 + 04 A box (runner fix2B): DONE
+- 03: second lee grade under the body's right ends, worst contrast 4.87 -> 9.46:1; focus pull 11 -> 25 bands with 40 mm overlap, left wires routed behind the duct's near cap: no stub at (625, 945). Chassis untouched.
+- 06: streamlines MINLEN 40 px, stop 1.75 px, thin instead of stop, 6 px tapered ends, hillshade weight averaged along each line (it had chopped lines into dashes). r3c2 and r3c1 bottom read as continuous lay.
+- 04: A line box 310 px (2 lines, gutter about 86 px); C kept 330 (wrapped to 3 lines at 310).
+- Installed slides/slide-03,04,06.html, render PNGs/canvases/crops and their 3 render_report records. qa: 0 fails on 03/04/06, same warns as before.
+- 06 (and 05) load akannunciator.js: re-render them after the sibling's last module edit. Storyboard reconciliation lines for this round are in done/phase8_fix2B.txt (storyboard.md not touched).
+- Before/after: out/2026-12-26/done/phase8_fix2B.txt.
+## Phase 8 step 3 fix round 2, runner A (01, 02, 07 + akannunciator.js): DONE
+- 01/02: desk painted in 2D (AKANN.desk2d: #4A5864 lit to #1B2731, key pool, contact band); bezel cast now 2D two-part (cast2d), shadow-map cast off for the panel group; site fixture #B4BEC6 on the lit desk. 02 legend plate is AKANN.plate2d (graded, beveled, cast, screws, oxide spill, two engraved brackets at x 343).
+- 07: halftone bezel toned per member (top/left large dots, bottom/right small, mitred), wall key falloff to bare ground at right, desk ramp 0.42 to 0.09 + radial lee.
+- qa 0 fails on 01/02/07 (1/2/3 warns). Merged PNGs, canvases, crops, render_report records into render/. Before/after: done/phase8_fix2A.txt.
+- MODULE: new exports only (desk2d, cast2d, plate2d, screw2d, groove2d), signatures/defaults unchanged. It makes 05 STALE for qa (and any of 03-06 rendered before this commit): the next runner re-renders 05 (pixels unchanged) before qa/assemble.
+- run_state revision_rounds bump to 2, assemble, gate_status --sync, tonal_flow left to the merge runner.
+## Phase 8 step 3 merge of fix round 2 (merge2 runner): SPAWN flow critic
+- 05 re-rendered (only STALE slide after module 51428814c); all 7 viewed full size, intact. final/ re-assembled, p8/tonal_flow.txt refreshed.
+- storyboard.md BUILD RECONCILIATION: round 2 rows for 01/02, 07, 03, 06, 04 and the 05 re-render. run_state revision_rounds 2.
+- Gates (p8/*_r3.txt): qa 0 fails 28 warns, caption_check/plan_drift/copy_sync/tonal_arc/bespoke PASS; gate_status --sync only ship_gate FAIL (unscored).
+- review-room --for flow: open at 10.0 percent (reserve). No more pixel-critic rounds.
+- Briefs: briefs/8-5-flow-critic-1.md refreshed (rounds 2, r2 reviews, current renders/thumbs/sheet) -> flow_review.json; briefs/10-1-scorer-1.md written for Phase 10.
+- Next runner (8 step 4): persist flow_review.json, apply flow fixes if revise (bump revision_rounds to 3, re-render, re-assemble, gates, --sync), then Phase 9/10.

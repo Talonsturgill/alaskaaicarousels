@@ -1,6 +1,6 @@
 {
   "path": "out/velocity/2026-12-26-velocity-2/reel.mp4",
-  "seconds": 28.77,
+  "seconds": 29.13,
   "width": 1080,
   "height": 1920,
   "film": "out/velocity/2026-12-26-velocity-2/build/reel_silent.mp4",
@@ -18,7 +18,7 @@
   "music_log": "kept",
   "credit": "Music \"Drummo\" by Deadman and Digi Hartatak (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
   "credit_drawn": true,
-  "credit_from_s": 27.29,
+  "credit_from_s": 27.64,
   "credit_drawn_text": "Music \"Drummo\" by Deadman and Digi Hartatak / Internet Archive, CC BY 3.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/velocity/2026-12-26-velocity-2/narration.json",
@@ -27,25 +27,25 @@
     "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
     "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
     "But the law sets no dollar amount for hubs and any money depends on Congress.",
-    "So for now Alaska's school can only compete for a hub and there is no award."
+    "So for now Alaska's school can only compete for a hub and no money is promised."
   ],
   "heard": [
     "December 23rd, UAF can compete to host new farm research hubs under the Farm Bill.",
     "The law lets 1862 land-grant schools host hubs, and UAF ties its roots to that year.",
     "Digital farming is one focus for the hubs, and it takes in AI and remote sensing.",
     "but the law sets no dollar amount for hubs, and any money depends on Congress.",
-    "So for now Alaska School can only compete for a hub, and there is no reward."
+    "So for now, Alaska School can only compete for a hub, and no money is promised."
   ],
-  "voice_seconds": 25.69,
+  "voice_seconds": 26.04,
   "voice_lufs": -15.8,
   "music_under_voice_lufs": -38.8,
-  "music_in_pauses_lufs": -28.9,
+  "music_in_pauses_lufs": -29.5,
   "voice_over_music_db": 23.0,
   "bed_offset_seconds": 126.67,
   "real_ending": true,
   "drop_at_s": null,
-  "duck_db": 9.9,
-  "pause_under_voice_db": 13.1,
+  "duck_db": 9.3,
+  "pause_under_voice_db": 13.7,
   "voiced": [
     [
       0.16,
@@ -64,8 +64,8 @@
       22.3
     ],
     [
-      23.06,
-      27.36
+      23.08,
+      27.74
     ]
   ],
   "effects": 4,
@@ -75,8 +75,8 @@
   "motion": {
     "seconds_sampled": 29.0,
     "samples": 58,
-    "mean_frame_change": 14.49,
-    "mean_change_after_pan_zoom": 14.52,
+    "mean_frame_change": 14.27,
+    "mean_change_after_pan_zoom": 14.37,
     "cuts": 8,
     "compositions": 7,
     "composition_seconds": [
@@ -89,21 +89,21 @@
       9.5
     ],
     "dominant_share": 0.328,
-    "live_motion_median": 0.06,
-    "live_motion_mean": 0.072,
+    "live_motion_median": 0.0613,
+    "live_motion_mean": 0.0694,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0781,
-    "opening_live_motion_median": 0.0509
+    "opening_first_second_motion": 0.0725,
+    "opening_live_motion_median": 0.0453
   },
   "sound": {
     "integrated_lufs": -15.9,
-    "true_peak_dbtp": -2.2,
-    "first_second_lufs": -15.8,
+    "true_peak_dbtp": -2.3,
+    "first_second_lufs": -15.5,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": 0.6,
-    "voice_over_music_db": 21.8
+    "bed_jump_db": -1.0,
+    "voice_over_music_db": 22.1
   },
   "lufs": -15.9,
-  "sha256": "1f1da51216f0e68637aa7af74b2ce6968384d44416ef3fe396dd55e5b59d50e5"
+  "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b"
 }

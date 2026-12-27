@@ -43,10 +43,10 @@ const V145Cards: React.FC<Props> = ({film, shot, frame}) => {
         {/* the clause card */}
         <g transform={`translate(0 ${cy - 760})`}>
           <rect x={170} y={760} width={740} height={520} rx={12} fill={CARD} filter="url(#v145shadow)" />
-          <rect x={200} y={722} width={220} height={46} rx={10} fill={tab > 0 ? C.gold : '#C9B98F'} opacity={0.6 + 0.4 * tab} />
-          <text x={226} y={756} fontFamily={MONOF} fontSize={22} letterSpacing={2} fill="#22272B">AUDIT</text>
+          <rect x={200} y={696} width={250} height={74} rx={10} fill={tab > 0 ? C.gold : '#C9B98F'} opacity={0.6 + 0.4 * tab} />
+          <text x={230} y={748} fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={2} fill="#22272B">AUDIT</text>
           <text x={210} y={880} fontFamily={DISP} fontWeight={700} fontSize={80} textLength={560} lengthAdjust="spacingAndGlyphs" fill="#22272B">ARCTIC OCS</text>
-          <text x={212} y={944} fontFamily={BODY} fontWeight={800} fontSize={38} letterSpacing={3} fill="#5E646A">EXPLORATORY DRILLING</text>
+          <text x={212} y={944} fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={1} textLength={670} lengthAdjust="spacingAndGlyphs" fill="#3A3F44">EXPLORATORY DRILLING</text>
           {Array.from({length: 4}).map((_, i) => <rect key={i} x={212} y={990 + i * 40} width={560 - ((i * 71) % 160)} height={12} rx={3} fill="#B9B6AC" />)}
         </g>
         {/* front cards hide the card's foot */}
@@ -57,9 +57,10 @@ const V145Cards: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={470} y={1080} width={140} height={50} rx={4} fill="#E9E6DC" stroke="#8C99A3" strokeWidth={3} />
       </g>
       <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>
-        <rect x={120} y={960} width={780} height={100} rx={12} fill="#0A141E" opacity={0.94} />
+        <rect x={120} y={930} width={780} height={160} rx={12} fill="#0A141E" opacity={0.94} />
         <circle cx={180} cy={1010} r={22} fill="url(#v145gold)" filter="url(#v145glow)" />
-        <text x={560} y={1022} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={34} letterSpacing={3} fill={C.gold}>A SEPARATE AUDIT PROVISION</text>
+        <text x={560} y={995} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={52} letterSpacing={2} fill={C.gold}>A SEPARATE</text>
+        <text x={560} y={1060} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={52} letterSpacing={2} fill={C.gold}>AUDIT PROVISION</text>
       </g>
     </svg>
   );

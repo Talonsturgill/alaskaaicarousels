@@ -1,7 +1,171 @@
 {
- "note": "Full-size frames. Open `file` to judge type size, edges and detail; a contact sheet cell is a thumbnail and is never evidence of a pixel size.",
- "dir": "/home/user/velocity-worktree/out/velocity/2026-12-26-velocity-3/cutframes",
- "fps": 30,
- "count": 0,
- "frames": []
+ "video": "out/velocity/2026-12-26-velocity-3/reel.mp4",
+ "video_sha256": "99213c7dace5185888049d8e78c05b884a3d2d9abf234ac85fca7ab6109f5943",
+ "square": "out/velocity/2026-12-26-velocity-3/reel_square.mp4",
+ "square_sha256": "9609b090f37cd16cc4dbfaf516b997e49d856868a733c1289fcade5eda1a147d",
+ "count": 27,
+ "frames": [
+  {
+   "file": "f_00.00.png",
+   "t_s": 0.0,
+   "what": "requested 0.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_00.50.png",
+   "t_s": 0.5,
+   "what": "requested 0.50 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_01.00.png",
+   "t_s": 1.0,
+   "what": "requested 1.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_01.07.png",
+   "t_s": 1.07,
+   "what": "shot s1-a mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_01.50.png",
+   "t_s": 1.5,
+   "what": "requested 1.50 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_02.78.png",
+   "t_s": 2.78,
+   "what": "shot s1-b mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_03.00.png",
+   "t_s": 3.0,
+   "what": "requested 3.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_04.50.png",
+   "t_s": 4.5,
+   "what": "shot s1-c mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_07.00.png",
+   "t_s": 7.0,
+   "what": "requested 7.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_07.08.png",
+   "t_s": 7.08,
+   "what": "shot s2-a mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_07.10.png",
+   "t_s": 7.1,
+   "what": "requested 7.10 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_09.60.png",
+   "t_s": 9.6,
+   "what": "requested 9.60 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_09.67.png",
+   "t_s": 9.67,
+   "what": "shot s2-b mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_11.60.png",
+   "t_s": 11.6,
+   "what": "shot s3-a mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_13.03.png",
+   "t_s": 13.03,
+   "what": "shot s3-b mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_14.63.png",
+   "t_s": 14.63,
+   "what": "shot s3-c mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_16.87.png",
+   "t_s": 16.87,
+   "what": "shot s4-a mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_18.70.png",
+   "t_s": 18.7,
+   "what": "shot s4-b mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_21.00.png",
+   "t_s": 21.0,
+   "what": "requested 21.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_21.20.png",
+   "t_s": 21.2,
+   "what": "shot s4-c mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_24.22.png",
+   "t_s": 24.22,
+   "what": "shot s5-a mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_26.02.png",
+   "t_s": 26.02,
+   "what": "shot s5-b mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_28.38.png",
+   "t_s": 28.38,
+   "what": "shot s5-c mid",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_29.00.png",
+   "t_s": 29.0,
+   "what": "requested 29.00 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_29.50.png",
+   "t_s": 29.5,
+   "what": "requested 29.50 s",
+   "size": "1080x1920"
+  },
+  {
+   "file": "f_last.png",
+   "t_s": 30.1,
+   "what": "true last frame",
+   "size": "1080x1920"
+  },
+  {
+   "file": "square_f0.png",
+   "t_s": 0,
+   "what": "reel_square.mp4 frame 0",
+   "size": "1080x1080"
+  }
+ ]
 }

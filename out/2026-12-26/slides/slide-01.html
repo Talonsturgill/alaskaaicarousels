@@ -8,7 +8,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .t{position:absolute;z-index:3}
 .jb{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
-#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#B4BEC6}
 #hook{left:72px;top:80px;width:780px;height:250px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:240px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 #deck{left:80px;top:350px;width:845px;font-family:"Manrope",sans-serif;font-weight:500;font-size:38px;line-height:1.3;color:#F4F8FF}
 #stamp{left:80px;top:1132px;width:228px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;text-transform:uppercase;color:#8C99A3}
@@ -64,11 +64,9 @@ window.renderReady = (async () => {
   const btn = [820, 900, 980].map((sx, i) => { const p = W(sx, 1238);
     return V.button(R, M, { x: p[0], z: p[1], r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }); });
   /* the sloped desk hinged at y 1262 */
-  /* the desk's box UV runs its canvas top at the hinge, so the 88 px the frame
-   * shows are the FIRST quarter of the canvas: the ramp is laid there. A contact pool where the
-   * console foot meets it, the lit nosing band just below, then lit to lee down the frame. */
-  V.desk(R, M, { zHinge: W(0, 1262)[1], len: 400, mat: M.desk([[0, 'rgba(4,8,12,0.75)'], [0.01, 'rgba(10,16,22,0.5)'],
-    [0.022, 'rgba(126,142,156,0.5)'], [0.04, 'rgba(96,112,126,0.38)'], [0.075, 'rgba(14,20,26,0.66)'], [0.24, 'rgba(6,10,14,0.8)'], [1, 'rgba(6,10,14,0.8)']]) });
+  /* (the desk's tone is painted in 2D after the snapshot, AKANN.desk2d: the albedo ramp
+   * printed a neutral slab darker than the face; the mesh stays for the lip and the shadows) */
+  V.desk(R, M, { zHinge: W(0, 1262)[1], len: 400 });
   /* an access cover on the console face left of the bezel, so the left third has hardware */
   { const a = W(84, 716), b = W(292, 1086); V.plate(R, M, { x0: a[0], z0: a[1], x1: b[0], z1: b[1], inset: 15, louvres: { n: 9, at: 0.56, pitch: 15 } }); }
   /* the PROPOSED tag on its wire to the TEST collar */
@@ -76,6 +74,9 @@ window.renderReady = (async () => {
   const tag = V.tag(R, M, { x: tc[0], z: tc[1], w: 150, h: 40, angle: -0.035, lift: 5, anchor: [an[0], 7, an[1]] });
 
   /* contact: the bezel and each button meet the face; the shadow is read off their shape */
+  /* the bezel's cast on the face is painted in 2D (AKANN.cast2d): the key's shadow map
+   * printed it as a hard-edged slab */
+  pan.group.traverse(k => { if (k.isMesh && k !== pan.mullion) k.castShadow = false; });
   AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
   btn.forEach(b => AKT.contactShadow(R, b.collar, { y: 0, height: 9, blur: 2.2, darkness: 1.3, opacity: 0.85 }));
   AKT.contactShadow(R, gr.group, { y: 0, height: 9, blur: 2.4, darkness: 1.2, opacity: 0.8 });
@@ -83,6 +84,11 @@ window.renderReady = (async () => {
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { flat(); return finish(null); }
   cx.setTransform(2, 0, 0, 2, 0, 0);
+  /* the bezel's cast: a tight core and a wide soft fall, down-right, away from the key */
+  { const b = AKT.screenBox(R, pan.bezel); AKANN.cast2d(cx, [b.x, b.y, b.w, b.h], { r: 10,
+    core: { dx: 5, dy: 6, blur: 4, a: 0.8 }, wide: { dx: 12, dy: 15, blur: 20, a: 0.72 } }); }
+  /* the desk below the lip: lit top lighter than the face, key pool upper left, contact band */
+  AKANN.desk2d(cx, { y0: 1267, pool: { x: 250, y: 1290, r: 290, a: 0.24, color: '106,120,132' } });
 
   /* the 27 gold windows warm their own top rail: a 2D pool, since a point light over the
    * glass printed its own reflection as a hotspot between rows 1 and 2 */

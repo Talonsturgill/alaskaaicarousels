@@ -3,14 +3,34 @@
  "version": 1,
  "edition": "2026-12-26",
  "lane": "deck",
- "round": "room",
+ "round": "render",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "ccb7c2e5758b54fbab9a1238a4109a79378cd13c526b5bbc660cb4b72e3b9885",
+ "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
  "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 57,
+  "bar": 85,
+  "hard_fails": [
+   "A7",
+   "A9",
+   "H3",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+  "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2026-12-27T08:22:36Z",
+  "released_at_cap": true,
+  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)"
+ },
  "final": {},
  "history": [
   {
@@ -78,12 +98,57 @@
    "event": "notes",
    "role": "fact-checker",
    "count": 7
+  },
+  {
+   "at": "2026-12-27T08:14:48Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 43
+  },
+  {
+   "at": "2026-12-27T08:14:54Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-27T08:15:00Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-27T08:22:32Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 0
+  },
+  {
+   "at": "2026-12-27T08:22:36Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 57,
+   "hard": [
+    "A7",
+    "A9",
+    "H3",
+    "T4",
+    "T5"
+   ],
+   "review_round": 1
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "ccb7c2e5758b54fbab9a1238a4109a79378cd13c526b5bbc660cb4b72e3b9885",
- "animatic_plan_sha": "ccb7c2e5758b54fbab9a1238a4109a79378cd13c526b5bbc660cb4b72e3b9885"
+ "animatic_plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+ "needs_replan": true,
+ "panel_done": true,
+ "director": "velocity-producer",
+ "debate_plan_sha": "ccb7c2e5758b54fbab9a1238a4109a79378cd13c526b5bbc660cb4b72e3b9885",
+ "best_plan_total": 57
 }

@@ -2,15 +2,15 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {Desk, Frame, Chip, at, ramp, lerp, camT, GOLD, PAPER, NAVY, DIM, SERIF, MONO, METER, OPEN_FILL} from './V3Parts';
+import {Desk, Frame, Chip, at, ramp, lerp, camT, GOLD, PAPER, NAVY, DIM, PALE, SERIF, MONO, METER, OPEN_FILL} from './V3Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // The ceiling: dashed line, UP TO and the $25,000 figure. Drawn the same at frame 0 and at the loop end.
 export const Ceiling: React.FC<{k: number; flash?: number}> = ({k, flash = 0}) => (
   <g opacity={k}>
-    <text x={540} y={300} fontFamily={MONO} fontSize={52} fontWeight={700} fill={DIM} textAnchor="middle" letterSpacing={6}>UP TO</text>
-    <text x={540} y={404} fontFamily={SERIF} fontSize={124} fontWeight={700} fill={GOLD} textAnchor="middle">$25,000</text>
+    <text x={366} y={410} fontFamily={MONO} fontSize={52} fontWeight={700} fill={PALE} textAnchor="end" letterSpacing={4}>UP TO</text>
+    <text x={390} y={414} fontFamily={SERIF} fontSize={112} fontWeight={700} fill={GOLD} textAnchor="start">$25,000</text>
     <line x1={170} y1={METER.top} x2={910} y2={METER.top} stroke={GOLD} strokeWidth={6 + flash * 6} strokeDasharray="26 14" />
     {flash > 0 && <rect x={170} y={METER.top - 40} width={740} height={80} fill={GOLD} opacity={0.25 * flash} />}
   </g>
@@ -46,11 +46,11 @@ const V3Meter: React.FC<Props> = ({film, shot, frame: f}) => {
   return (
     <Frame>
       <Desk f={f} />
-      <g transform={camT(lerp(1.0, 1.06, EASE.inOut(t)), 540, 640)}>
+      <g transform={camT(lerp(1.0, 1.05, EASE.inOut(t)), 540, 420)}>
         <Ceiling k={1} flash={flash} />
         <Column cx={540} w={METER.w} fill={fill} f={f} />
       </g>
-      <Chip x={540} y={1010} text="MAXIMUM PER GRANT" k={lab} color={PAPER} fg={NAVY} />
+      <Chip x={540} y={1044} text="MAXIMUM PER GRANT" k={lab} color={PAPER} fg={NAVY} />
     </Frame>
   );
 };

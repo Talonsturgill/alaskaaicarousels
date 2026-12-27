@@ -17,7 +17,7 @@ const V145Belt: React.FC<Props> = ({film, shot, frame}) => {
   const ride = clamp01((f - shot.from) / Math.max(1, tR - shot.from));
   const after = Math.max(0, f - tR);
   const drop = EASE.standard(clamp01(after / sec(0.35)));
-  const y = -360 + (520 - -360) * ride + 150 * drop;
+  const y = 250 + (520 - 250) * ride + 150 * drop;
   const sc = 1 - 0.06 * drop;
   const bump = after > 0 ? 8 * Math.exp(-after / 5) * Math.sin(after * 1.6) : 0;
   const swing = f < tR ? 10 * Math.sin(f / 6) : 16 * Math.exp(-after / 12) * Math.sin(after / 2.6);
@@ -47,16 +47,15 @@ const V145Belt: React.FC<Props> = ({film, shot, frame}) => {
           <g filter="url(#v145shadow)">
             <rect x={350} y={y} width={380} height={480} fill="#E9E6DC" />
           </g>
-          <text x={380} y={y + 56} fontFamily={MONOF} fontSize={20} letterSpacing={2} fill="#5E646A">INTERIOR</text>
           <rect x={380} y={y + 70} width={320} height={4} fill="#22272B" />
           {Array.from({length: 9}).map((_, i) => <rect key={i} x={380} y={y + 110 + i * 38} width={300 - ((i * 47) % 90)} height={12} rx={3} fill="#B9B6AC" />)}
-          <Tag x={690} y={y + 50} rot={-20 + swing} w={330} wireLen={50} />
+          <Tag x={700} y={y + 60} rot={-14 + swing} w={460} wireLen={60} />
         </g>
         {/* tray front lip and its plate */}
         <g transform={`translate(0 ${bump})`}>
           <rect x={210} y={1100} width={660} height={80} rx={12} fill="#4A5864" />
           <rect x={330} y={1040} width={420} height={70} rx={8} fill="#0A141E" stroke={lab > 0.5 ? C.snow : '#56636E'} strokeWidth={3} />
-          <text x={540} y={1090} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={42} letterSpacing={6} fill={lab > 0 ? C.snow : C.grey} opacity={0.45 + 0.55 * lab}>OPERATORS</text>
+          <text x={540} y={1090} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={4} fill={lab > 0 ? C.snow : C.grey} opacity={0.45 + 0.55 * lab}>OPERATORS</text>
         </g>
       </g>
     </svg>

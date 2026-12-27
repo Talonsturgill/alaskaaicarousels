@@ -1,0 +1,20 @@
+STATUS: DONE phase 8 step 3, pixel fix round 2, runner fix2B: slides 03, 06 and 04 (A line box). No words changed, 05 untouched, no akannunciator.js or 01/02/07 edits.
+Rendered in scratch (render.py --only N --only-exact), installed slides/slide-03,04,06.html, render/slide-03,04,06{.png,.canvas.png}, render/crops/slide-03*,04*,06*, and the three render_report.json records (source paths rewritten to out/2026-12-26/slides).
+
+03 (critic 2, 7.9)
+- Body contrast: before, right ends of lines 1, 2 and 6 on the lit plate, worst 4.87:1 at line 1 x 580 (my canvas measure, 90th percentile backplate luminance vs #F4F8FF; critic read 3.5 to 4.4) / after, the elliptical plate-shade kept and a second soft lee grade added centred on the column's right end (bb.right - 30, r 150 x 187, 0.62 core, feathered over the outer 45 percent): worst 9.46:1 (line 1), every other line 12.1 to 13.3:1. No visible edge.
+- Focus-pull seam at (625, 945): before, eleven hard depth bands, the PSU wires cut to a stub at x 625 and restarted fully blurred at x 640 / after, 25 bands cut so blur grows at most about 0.8 device px band to band, each farther band drawn 40 mm deeper toward the lens under the nearer one (no transparent gap at a blurred band's edge); the left wires now run (z 200 at x 600, z 290 at x 700) and enter the duct 64 mm further along, so their turn forward is hidden behind the duct's near cap and the drop loops. Read at 100 percent: the wires go behind the duct, no stub, no detached piece. Render 80 s (was about 40).
+- Not done (optional polish): CPU black port, lamp cast shape. Chassis untouched.
+06 (critic 3, 7.8)
+- Foothill fragments r3c2 / r3c1 bottom: before, 6 to 25 px streamline fragments with bright blunt ends / after, MINLEN 40 px (lines under 40 px dropped), stop distance 0.5 DSEP = 1.75 px (was 2.5), a converging line thins toward the 0.6 px floor (clearance-weighted, full width at 0.7 DSEP) instead of stopping, every end tapers over 6 px (width to 15 percent, globalAlpha to 0.5). Root cause found on the way: weight came from an unsmoothed per-run hillshade, so rough foothills alternated thick/thin every 2.7 px and read as dashes; shade is now averaged along each line (window 9 points, about 17 px) and clearance over 8 points. Inks stay eleven (alpha is not an ink). r3c2 re-cut and read: continuous contour lay, relief swell kept, bottom strip clean.
+- Coastline, sea ruling, module, copy untouched.
+04 (critic 3, 8.4 ship; optional polish)
+- A line box: before 330 px, "of active drilling rigs had a SEMS / audit in three years", A ended x 577, 23 px from B / after 310 px, "of active drilling rigs had a / SEMS audit in three years", A ends x 514, about 86 px gutter.
+- C line box kept at 330: at 310 it wrapped to three lines ("describes" alone), and C has a 147 px gutter to D already.
+Viewed full size and as 432 px thumbs: 03, 04, 06 all intact, text unchanged.
+qa.py: scratch 03 0 fails 1 warn (counter safe zone), 04 0 fails 11 warns (tiny text, as before), 06 0 fails 6 warns (tiny text, module dL 7.4, counter, as before). Deck qa: 01, 02, 05, 07 FAIL only STALE (akannunciator.js being edited by the sibling); 06 was rendered against the module's working-tree state at about this time and goes STALE again if the module changes: re-render 06 (and 05) after the sibling's last module edit.
+Self-score: 03 8.6, 06 8.5, 04 8.5.
+STORYBOARD RECONCILIATION lines needed (I did not touch the shared storyboard.md):
+- 03 (pixel round 2 fix): focus pull is 25 depth bands (blur step under about 0.8 device px) with a 40 mm overlap toward the lens; a second lee grade under the body's right ends (worst body contrast 9.5:1); left wires run to screen x 700 at z 290 and enter the duct 64 mm further along, behind its near cap.
+- 06 (pixel round 2 fix): streamlines stop at 1.75 px (0.5 DSEP), not 2.5; lines under 40 px dropped; converging lines thin to the 0.6 px floor; 6 px tapered ends; hillshade weight averaged along each line over about 17 px.
+- 04 (pixel round 2 fix): A's label line box 310 px (C stays 330).

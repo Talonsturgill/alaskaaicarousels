@@ -19,10 +19,10 @@ const V1Camera: React.FC<Props> = ({film, shot, frame: f}) => {
   const N = 12;
   // the notes half goes left, the photo half right; both hold in view through the fuse
   const nx = lerp(LIFT_X, 130, split), px = lerp(LIFT_X, 590, split);
-  const cy = lerp(LIFT_Y, 380, split);
+  const cy = lerp(LIFT_Y, 430, split);
   const cw = lerp(LIFT_W, 360, split), ch = lerp(LIFT_H, 250, split);
   const pulse = 0.6 + 0.4 * Math.sin(f / 5);
-  const rowY = 840, rowH = 150, rowX = 150, cellW = 780 / N;
+  const rowY = 890, rowH = 150, rowX = 150, cellW = 780 / N;
   const notes = (x: number, y: number, w: number, h: number) => (
     <g>
       <rect x={x + 6} y={y + 10} width={w} height={h} rx={12} fill="#000" opacity={0.35} />
@@ -52,8 +52,8 @@ const V1Camera: React.FC<Props> = ({film, shot, frame: f}) => {
     }
   }
   return (
-    <Frame>
-      <Board f={f} tint="#132632" />
+    <Frame film={film} f={f}>
+      <Board f={f} tint="#132632" v={5} />
       {split < 0.02 ? (
         <Card x={LIFT_X} y={LIFT_Y} w={LIFT_W} h={LIFT_H} p={0} f={f} glow={0.8} glowColor={AMBER} />
       ) : (
@@ -84,7 +84,7 @@ const V1Camera: React.FC<Props> = ({film, shot, frame: f}) => {
         );
       })}
       <Reticle x={rowX} y={rowY} w={780} h={rowH} f={f} lock={lock} />
-      <Chip x={540} y={180} text="CAMERA" k={head} anchor="middle" color={TEAL} fg={INK} />
+      <Chip x={540} y={334} text="CAMERA" k={head} anchor="middle" color={TEAL} fg={INK} />
     </Frame>
   );
 };

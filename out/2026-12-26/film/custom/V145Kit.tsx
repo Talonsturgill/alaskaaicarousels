@@ -128,7 +128,7 @@ const Console: React.FC<{f: number; glow?: string}> = ({f, glow}) => (
     {glow ? <ellipse cx={540} cy={1230} rx={460} ry={60} fill={glow} opacity={0.16} filter="url(#v145soft)" /> : null}
     {/* LED row */}
     {Array.from({length: 12}).map((_, i) => {
-      const on = Math.sin(f / (7 + (i % 5)) + i * 1.7) > 0.2;
+      const on = [1, 4, 5, 9, 10].includes(i);
       return <circle key={i} cx={120 + i * 76} cy={1300} r={9} fill={on ? (i % 4 === 1 ? C.gold : '#7FD39A') : '#24303A'} opacity={on ? 0.95 : 1} />;
     })}
     {/* toggle switches */}
@@ -146,7 +146,7 @@ const Console: React.FC<{f: number; glow?: string}> = ({f, glow}) => (
     {/* knobs */}
     {Array.from({length: 5}).map((_, i) => {
       const x = 190 + i * 175;
-      const a = -40 + i * 25 + 6 * Math.sin(f / 40 + i);
+      const a = -40 + i * 25;
       return (
         <g key={i} transform={`translate(${x} 1640)`}>
           <circle r={58} fill="#0E171F" />
@@ -194,7 +194,7 @@ const RackFloor: React.FC<{f: number}> = ({f}) => (
     {Array.from({length: 6}).map((_, i) => <rect key={i} x={400 + i * 50} y={1700} width={34} height={22} rx={4} fill="#16212A" />)}
     <rect x={380} y={1690} width={320} height={10} rx={4} fill="#5E6B75" />
     {Array.from({length: 6}).map((_, i) => {
-      const on = Math.sin(f / (6 + i) + i) > 0;
+      const on = i % 2 === 0;
       return <circle key={i} cx={417 + i * 50} cy={1760} r={8} fill={on ? '#7FD39A' : '#24303A'} />;
     })}
   </g>
@@ -243,11 +243,10 @@ export const Plotter: React.FC<{y: number; x0: number; x1: number; cx: number; d
 );
 
 /** Honesty chip, drawn by the film (kit tag off). */
-export const Honesty: React.FC<{y?: number; line?: string}> = ({y = 250, line}) => (
+export const Honesty: React.FC<{y?: number; x?: number}> = ({y = 262, x = 470}) => (
   <g>
-    <rect x={120} y={y} width={300} height={54} rx={8} fill="#0A141E" stroke={C.grey} strokeWidth={2} opacity={0.92} />
-    <text x={270} y={y + 37} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={28} letterSpacing={3} fill={C.grey}>ILLUSTRATION</text>
-    {line ? <text x={120} y={y + 96} fontFamily={BODY} fontWeight={650} fontSize={30} letterSpacing={2} fill={C.grey}>{line}</text> : null}
+    <rect x={x} y={y} width={430} height={76} rx={10} fill="#0A141E" stroke={C.grey} strokeWidth={3} opacity={0.95} />
+    <text x={x + 215} y={y + 55} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={48} letterSpacing={2} textLength={380} lengthAdjust="spacingAndGlyphs" fill="#C9D1D6">ILLUSTRATION</text>
   </g>
 );
 
@@ -274,7 +273,7 @@ export const panelState = (film: FilmData, f: number, reset = 1e9, end = 1e9) =>
     let g = 0;
     let o = 0;
     if (i < 27) {
-      const ti = t0 + ((tp - t0) * i) / 26;
+      const ti = t0 + ((tp - 2 - t0) * i) / 26;
       g = GOLD_DIM + (1 - GOLD_DIM) * clamp01((f - ti) / 2);
       if (back > 0) g = g + (GOLD_DIM - g) * bk;
     } else if (i < 77) {
@@ -299,12 +298,11 @@ export const Panel: React.FC<{state: {g: number; o: number}[]; f: number; key2?:
         <g key={k}><circle cx={x} cy={y} r={7} fill="#6A7884" /><line x1={x - 4} y1={y - 4} x2={x + 4} y2={y + 4} stroke="#2A3540" strokeWidth={2} /></g>
       ))}
       {/* nameplate, top: what the windows count */}
-      <rect x={P.x + 50} y={P.y + 22} width={P.w - 100} height={64} rx={6} fill="#26323C" stroke="#56636E" strokeWidth={2} />
-      <text x={540} y={P.y + 50} textAnchor="middle" fontFamily={MONOF} fontSize={24} letterSpacing={3} fill={C.snow}>ACTIVE DRILLING RIGS</text>
-      <text x={540} y={P.y + 76} textAnchor="middle" fontFamily={MONOF} fontSize={19} letterSpacing={2} fill={C.grey}>EACH WINDOW IS ONE PERCENT</text>
+      <rect x={P.x + 30} y={P.y + 20} width={P.w - 60} height={70} rx={6} fill="#26323C" stroke="#56636E" strokeWidth={2} />
+      <text x={540} y={P.y + 73} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={1} textLength={590} lengthAdjust="spacingAndGlyphs" fill={C.snow}>ACTIVE DRILLING RIGS</text>
       {state.map((s, i) => {
         const [x, y] = lensXY(i);
-        const flick = s.g > GOLD_DIM && s.g < 1 ? 0.75 + 0.25 * Math.sin(f * 2.3 + i) : 1;
+        const flick = 1;
         return (
           <g key={i}>
             <rect x={x - 4} y={y - 4} width={P.lens + 8} height={P.lens + 8} rx={7} fill="#0E171F" />
@@ -327,7 +325,7 @@ export const Tag: React.FC<{x: number; y: number; rot: number; w?: number; child
       <g transform={`translate(${-w / 2} 0)`} filter="url(#v145shadow)">
         <path d={`M${w * 0.14} 0 L${w} 0 L${w} ${h} L${w * 0.14} ${h} L0 ${h / 2} Z`} fill={C.manila} />
         <circle cx={w * 0.14} cy={h / 2} r={w * 0.035} fill="#0A141E" stroke="#8A7D55" strokeWidth={3} />
-        <text x={w * 0.58} y={children ? h * 0.42 : h * 0.6} textAnchor="middle" fontFamily={DISP} fontWeight={650} fontSize={w * 0.1} letterSpacing={1} fill={C.ink}>PROPOSED</text>
+        <text x={w * 0.58} y={children ? h * 0.42 : h * 0.6} textAnchor="middle" fontFamily={DISP} fontWeight={650} fontSize={Math.max(48, w * 0.1)} letterSpacing={1} fill={C.ink}>PROPOSED</text>
         {children}
       </g>
     </g>

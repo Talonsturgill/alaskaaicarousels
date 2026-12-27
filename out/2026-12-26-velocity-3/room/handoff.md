@@ -200,3 +200,41 @@ build producer voices ONCE (deck_reel.py --film --measure --copy copy.json --out
   $25,000 as a pot or Alaska's money ($3.47M only as about, nationwide, expected); NCUA citing EO 14434; any example as an Alaska project.
 - Next (`status`): "a passing verdict (or the round cap release of the best cut) is recorded; the video may go to the upload helper".
   The orchestrator may still have a judge look at the released cut before posting.
+
+## Fix stage, round 3 picture-only (velocity-producer fix, 2026-12-27 08:40Z): STOP for the video-judge
+- Step 1: `python3 scripts/director_room.py cut 2026-12-26-velocity-3 out/velocity/2026-12-26-velocity-3/reel.mp4 --score
+  out/velocity/2026-12-26-velocity-3/cut_score_r2.json --stem out/velocity/2026-12-26-velocity-3/reel.mp4.voice.flac --square
+  out/velocity/2026-12-26-velocity-3/reel_square.mp4` exit 0: the room recorded the judge's 93 (hard fails T4, T5) on cut_round 4
+  for sha cad5d33c. It stays `passed` / released at cap, but the `released` block still shows the round-1 release (same sha) with
+  total 0. For the sheet: a scored `cut` after a cap release does not update `released.total`. state.json was not touched.
+- Fixes (voice locked, no Gemini takes: still 16 of 18 for the post; plan unchanged, canonical sha same as room/scene_plan.json, so no
+  submit plan or animatic; the room refuses submit plan in `passed` anyway). Only build/custom/*.tsx and film.json changed:
+  - T4 badge: V3Parts Badge box y 244 to 308 (48 px type). Clearance: Meter "UP TO" now inline left of $25,000 (112 px, baseline 414),
+    zoom anchored at y 420; Gate chip y 336, Examples chip y 326 (camera anchored at y 420), Grant chip 334, Notice sheet y 350 with
+    zoom 1.04 to 1.0 about y 760, Term content moved down 20 to 36 px with smaller zoom. Every label starts at y 320 or lower.
+  - T4 round card at 7.0 s: Rename text at x 175, zoom 1.0 to 1.04, no drift (card text starts about x 157 in the frame).
+  - T5: ROUND CLOSES on an opaque navy plate (paper text, 14.9:1) that rises only within the page foot (y 872 to 952), below the 26,
+    settled by 20.95 s. 2025 lines and the dashed rule in GREY #59627a (5.1:1 on paper); the struck 2026 line fades only to 0.7 (5.5:1).
+    Also raised: Bars ghost labels PALE #b8c0d2 at full opacity (9.7:1), Term FEDERAL TERM PALE, Rows header and sub-lines GREY,
+    Notice FEDERAL REGISTER 40 px GREY.
+  - Timing: SAME $25,000 CAP is now a navy chip on the sheet foot (y 958), entering at Intelligence + 0.5 s (about 7.6 s), after the
+    type-in ends (7.09) and clear of caption changes (7.13, 8.17). SAME TECHNOLOGY enters at "for" + 0.1 s (about 9.85 s), clear of
+    the 9.6 s caption change. NOTE: the plan's `at_s` for lbl-cap (7.087) and lbl-same (9.553) are unchanged word anchors, because the
+    plan can't be resubmitted; the drawn entry times are the ones above.
+  - Captions: quote marks stripped from the two timing words in build/film.json after `prep` (captions read "AI Super" /
+    "Intelligence which"). A future `prep` must strip them again (`"` from timing words).
+  - Ending: the ticked columns hold still under the music credit (drawn from 28.66 s by deck_reel); the gather now runs only in the last
+    0.42 s (29.65 to 30.03 s) and still lands on frame 0.
+- Render: reel_silent.mp4 -> `video_kit.py voice ... --lane velocity --edition 2026-12-26-velocity-3 --square-out` (music_log kept).
+  reel.mp4 sha 99213c7dace5185888049d8e78c05b884a3d2d9abf234ac85fca7ab6109f5943 (30.1 s, -16.0 LUFS, voice over music 22.1 dB,
+  5 sfx); reel_square.mp4 sha 9609b090f37cd16cc4dbfaf516b997e49d856868a733c1289fcade5eda1a147d. sound_check and motion_check pass on
+  both (re-run standalone, recorded in *.checks.json). Track unchanged bff_my_always_mood. Pin unchanged.
+- Frames: out/velocity/2026-12-26-velocity-3/cutframes/ (27 full-size frames: each shot's midpoint, 0, 0.5, 1, 1.5, 3, 7.0, 7.1, 9.6,
+  21, 29, 29.5 s, f_last, square_f0) with index.json (count 27, both shas). Round-2 frames kept in the scratchpad (cutframes_round2),
+  round-2 components in scratchpad custom_round2.
+- `cut` was NOT run on the new file. Next: the video-judge scores reel.mp4 sha 99213c7d... into a new score file (say
+  out/velocity/2026-12-26-velocity-3/cut_score_r3.json), then a runner runs once:
+  `python3 scripts/director_room.py cut 2026-12-26-velocity-3 out/velocity/2026-12-26-velocity-3/reel.mp4 --score out/velocity/2026-12-26-velocity-3/cut_score_r3.json --stem out/velocity/2026-12-26-velocity-3/reel.mp4.voice.flac --square out/velocity/2026-12-26-velocity-3/reel_square.mp4`
+- Still lost upstream: line 4 carries two facts (voice locked). Caption writers must not claim: any Alaska credit union applied, is
+  eligible in full, will get or won; "only three", "of eight"; $25,000 as a pot or Alaska's money ($3.47M only as about, nationwide,
+  expected); NCUA citing EO 14434; any example as an Alaska project.

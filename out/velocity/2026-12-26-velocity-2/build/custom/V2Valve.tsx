@@ -9,7 +9,9 @@ type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScen
 // s4-b: the condition as plumbing. A pipe runs from CONGRESS down to the dashed hub ring; on "money"
 // a trickle starts down the pipe and stops at the gold valve; the law's own words tag the valve on
 // "depends"; on "Congress" the wheel turns a notch and locks shut. Below the valve nothing flows.
-const PX = 540, TOP = 470, VY = 760, HUBY = 970;
+const PX = 640, TOP = 470, VY = 760, HUBY = 970;
+// screen x of the valve after the 1.2 scale about x 540
+const SX = 540 + (PX - 540) * 1.2;
 const V2Valve: React.FC<Props> = ({film, shot, frame: f}) => {
   const t = clamp01((f - shot.from) / shot.dur);
   const dy = lerp(-40, 30, EASE.inOut(t));
@@ -32,7 +34,7 @@ const V2Valve: React.FC<Props> = ({film, shot, frame: f}) => {
       <Desk f={f} tint="#1d2633" seed={5} />
       <g transform={`translate(0, ${dy}) translate(540, 760) scale(1.2) translate(-540, -760)`}>
         {/* Congress box */}
-        <rect x={PX - 210} y={TOP - 90} width={420} height={110} rx={14} fill={PAPER} />
+        <rect x={PX - 190} y={TOP - 90} width={380} height={110} rx={14} fill={PAPER} />
         <text x={PX} y={TOP - 18} fontFamily={MONO} fontSize={50} fontWeight={800} fill={INK} textAnchor="middle" letterSpacing={5}>CONGRESS</text>
         {/* pipe */}
         <rect x={PX - 26} y={TOP + 20} width={52} height={HUBY - 90 - TOP - 20} fill="#3a4a56" />
@@ -46,18 +48,17 @@ const V2Valve: React.FC<Props> = ({film, shot, frame: f}) => {
           <circle r={18} fill={GOLD} />
         </g>
         <rect x={PX - 44} y={VY - 16} width={88} height={32} rx={6} fill="#24313a" opacity={0.0} />
-        {lock > 0.98 && <text x={PX + 100} y={VY + 14} fontFamily={MONO} fontSize={36} fontWeight={800} fill={GOLD}>SHUT</text>}
         {/* the hub ring at the pipe's end, unlit */}
         <HubRing cx={PX} cy={HUBY} r={80} trace={1} f={f} />
       </g>
       <g transform={`translate(0, ${dy})`}>
         {/* the law's own words, tagged on the valve */}
-        <g opacity={tag} transform={`translate(${(1 - tag) * -220}, 0) rotate(-3, 260, ${VY})`}>
-          <line x1={PX - 90} y1={VY} x2={330} y2={VY + 40} stroke={PAPER} strokeWidth={3} />
-          <rect x={60} y={VY + 40} width={430} height={196} rx={10} fill={PAPER} />
-          <text x={84} y={VY + 102} fontFamily={SERIF} fontSize={40} fontStyle="italic" fill={INK}>"Subject to the</text>
-          <text x={84} y={VY + 150} fontFamily={SERIF} fontSize={40} fontStyle="italic" fill={INK}>availability of</text>
-          <text x={84} y={VY + 196} fontFamily={SERIF} fontSize={40} fontStyle="italic" fill={INK}>appropriations"</text>
+        <g opacity={tag} transform={`translate(${(1 - tag) * -220}, 0) rotate(-2, 300, ${VY + 140})`}>
+          <line x1={SX - 96} y1={VY} x2={470} y2={VY + 60} stroke={PAPER} strokeWidth={3} />
+          <rect x={104} y={VY + 50} width={440} height={226} rx={10} fill={PAPER} />
+          <text x={136} y={VY + 120} fontFamily={SERIF} fontSize={50} fontStyle="italic" fill={INK}>"Subject to the</text>
+          <text x={136} y={VY + 184} fontFamily={SERIF} fontSize={50} fontStyle="italic" fill={INK}>availability of</text>
+          <text x={136} y={VY + 248} fontFamily={SERIF} fontSize={50} fontStyle="italic" fill={INK}>appropriations"</text>
         </g>
       </g>
     </Frame>

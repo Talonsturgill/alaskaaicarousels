@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {Desk, Frame, Chip, at, ramp, lerp, GOLD, PAPER, NAVY, DIM, MONO, METER, OPEN_FILL} from './V3Parts';
+import {Desk, Frame, Chip, at, ramp, lerp, GOLD, PAPER, NAVY, DIM, PALE, MONO, METER, OPEN_FILL} from './V3Parts';
 import {Ceiling, Column} from './V3Meter';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -12,12 +12,12 @@ const COLS = [{cx: 212, name: ['GLOBAL']}, {cx: 497, name: ['MATANUSKA', 'VALLEY
 const BARS = [{y: 900, text: 'LOW-INCOME DESIGNATION'}, {y: 720, text: 'SAM REGISTRATION'}, {y: 560, text: '12 CFR PART 705 RULES'}];
 
 // s5-c, the payoff: three gold columns push through the first bar on "clear"; the higher bars stay ahead.
-// In the last 0.6 s the columns gather into frame 0's single column under the $25,000 ceiling, so the film loops.
+// The ticked columns hold still under the music credit (drawn from about 28.66 s); only in the last 0.42 s do they gather into frame 0's single column under the $25,000 ceiling, so the film loops.
 const V3Bars: React.FC<Props> = ({film, shot, frame: f}) => {
   const clear = at(film, 'l5', 'clear');
   const ahead = ramp(f, at(film, 'l5', 'bar') - sec(0.12), 0.25);
   const end = shot.from + shot.dur;
-  const g = EASE.inOut(clamp01((f - (end - sec(0.62))) / sec(0.58)));
+  const g = EASE.inOut(clamp01((f - (end - sec(0.42))) / sec(0.38)));
   const climb = EASE.decel(clamp01((f - (clear - sec(0.45))) / sec(0.5)));
   const bottom = METER.bottom;
   const yFill = lerp(lerp(950, 790, climb), bottom - OPEN_FILL * (bottom - METER.top), g);
@@ -58,9 +58,9 @@ const V3Bars: React.FC<Props> = ({film, shot, frame: f}) => {
         const lit = i === 0 ? climb : 0;
         const w = b.text.length * 48 * 0.61 + 40;
         return (
-          <g key={'l' + i} opacity={(1 - g) * (i === 0 ? 1 : 0.85)}>
+          <g key={'l' + i} opacity={1 - g}>
             <rect x={540 - w / 2} y={b.y - 84} width={w} height={64} rx={10} fill={NAVY} stroke={i === 0 ? GOLD : DIM} strokeWidth={3} strokeOpacity={i === 0 ? 0.4 + 0.6 * lit : 0.5} />
-            <text x={540} y={b.y - 35} fontFamily={MONO} fontSize={48} fontWeight={700} fill={i === 0 ? (lit > 0.5 ? GOLD : PAPER) : DIM} textAnchor="middle">{b.text}</text>
+            <text x={540} y={b.y - 35} fontFamily={MONO} fontSize={48} fontWeight={700} fill={i === 0 ? (lit > 0.5 ? GOLD : PAPER) : PALE} textAnchor="middle">{b.text}</text>
           </g>
         );
       })}

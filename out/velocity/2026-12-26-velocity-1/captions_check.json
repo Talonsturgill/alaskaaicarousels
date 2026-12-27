@@ -1,0 +1,56 @@
+{"by": "fact-checker", "edition": "2026-12-26-velocity-1", "verdict": "fix",
+ "files": {
+  "linkedin": {"verdict": "fix", "claims": ["C01", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C17", "C18"],
+   "flags": [
+    {"text": "Two of the seven authors on a new AI search paper work at the Alaska Native Tribal Health Consortium.",
+     "why": "Limit: not brand new. An earlier version was on arXiv in June (C17), so 'a new AI search paper' reads as new work. The December 22nd journal publication (C01) is the dated event.",
+     "replacement": "Two of the seven authors on an AI search paper work at the Alaska Native Tribal Health Consortium. (C12, C10, C11)"},
+    {"text": "fuses a report's text and its images into a richer description than text alone",
+     "why": "C05's verbatim says 'richer embeddings than those derived from text alone'. An embedding is not a description, so the paraphrase goes past the claim.",
+     "replacement": "fuses a report's text and its images into richer embeddings than text alone (C05)"}
+   ]},
+  "linkedin_comment": {"verdict": "fix", "claims": ["C01", "C17"],
+   "flags": [
+    {"text": "https://doi.org/10.1145/3828544",
+     "why": "No claim's source_url. The DOI resolves to the ACM Digital Library page, which returned 403, and the killed list says nothing rests on it. The first comment must list the claims' own sources.",
+     "replacement": "https://api.openalex.org/works/doi:10.1145/3828544 (C11's source)"}
+   ]},
+  "facebook": {"verdict": "fix", "claims": ["C01", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C18"],
+   "flags": [
+    {"text": "Its framework reads a report's words and photos, then reranks similar reports by place and time.",
+     "why": "'then' makes CAMERA and ASTRA one pipeline. The handoff bans that, since they are two separate methods (C05, C06).",
+     "replacement": "One method reads a report's words and photos and another reranks similar reports by place and time. (C05, C06)"},
+    {"text": "It's a research framework for now,",
+     "why": "'for now' suggests that deployment is coming. No claim supports any path to use, and the limit bans any suggestion of production use (C18).",
+     "replacement": "It's a research framework, (C18)"}
+   ]},
+  "instagram": {"verdict": "fix", "claims": ["C01", "C05", "C06", "C08", "C10", "C11", "C12", "C18"],
+   "flags": [
+    {"text": "Their framework reads",
+     "why": "Coming right after '2 of the 7 authors ... work at the Alaska Native Tribal Health Consortium', 'Their' reads as the Alaska authors' framework. That implies an Alaska-led team, which is banned (C12, C13).",
+     "replacement": "The framework reads (C04)"},
+    {"text": "A research framework for now.",
+     "why": "'for now' suggests that deployment is coming (C18 limit).",
+     "replacement": "A research framework. (C18)"}
+   ]},
+  "tiktok": {"verdict": "pass", "claims": ["C01", "C05", "C06", "C10", "C11", "C12", "C18"], "flags": []},
+  "youtube": {"verdict": "pass", "claims": ["C01", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C17", "C18"], "flags": []},
+  "youtube_title": {"verdict": "pass", "claims": ["C10", "C11", "C12"], "flags": []},
+  "x": {"verdict": "pass", "claims": ["C01", "C05", "C06", "C10", "C11", "C12", "C18"], "flags": []},
+  "threads": {"verdict": "pass", "claims": ["C01", "C05", "C06", "C07", "C08", "C10", "C11", "C12", "C18"], "flags": []},
+  "bluesky": {"verdict": "pass", "claims": ["C01", "C05", "C06", "C10", "C11", "C12", "C18"], "flags": []},
+  "telegram": {"verdict": "fix", "claims": ["C01", "C04", "C06", "C07", "C08", "C10", "C11", "C18"],
+   "flags": [
+    {"text": "to find similar reports of unusual environmental events, then reranks them by place and time.",
+     "why": "'then' chains the vision-language retrieval into the reranker as one pipeline. The handoff bans that, since CAMERA and ASTRA are two separate methods (C05, C06).",
+     "replacement": "to find similar reports of unusual environmental events, and a second method reranks them by place and time. (C04, C06)"}
+   ]},
+  "pinterest": {"verdict": "fix", "claims": ["C01", "C05", "C06", "C08", "C10", "C11", "C12"],
+   "flags": [
+    {"text": "Their AI framework reads",
+     "why": "Coming right after 'Two of seven authors ... work at the Alaska Native Tribal Health Consortium', 'Their' reads as the Alaska authors' framework, which implies an Alaska-led team (C12, C13).",
+     "replacement": "The AI framework reads (C04)"}
+   ]},
+  "pinterest_title": {"verdict": "pass", "claims": ["C10", "C11", "C18"], "flags": []}
+ },
+ "notes": "No URL was fetched. Every check ran against claims.json verbatim text. The music credit is right in every file ('K For Kool' by Kuromaru, CC BY 4.0, matching reel.mp4.reel.json). 'Work at' for the ANTHC co-authors follows the signed narration line 2 (C10, C11 say 'listed with'). 'Outperform' is attributed to the authors everywhere it appears. No file states a killed claim, an accuracy figure, a count, the CAMERA expansion, 'ANTHC's LEO Network', who runs or posts to LEO, or a dated whale event. After applying the fixes, re-run the caption gate. The Instagram fixes cut one word net (51 to 50 before hashtags)."}

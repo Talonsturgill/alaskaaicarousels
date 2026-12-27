@@ -56,3 +56,25 @@ First look: naive-viewer, critic-swipe, critic-craft and fact-checker each `subm
 
 ## Gemini takes
 spent('2026-12-26') = (6, 12). 6 post takes for the first voicing. 6 more run takes went to my mistake: I ran voice_takes.py on a scratch copy of narration.json, which voiced it fresh under the tag "vjob". Those takes are the faster ones that let the voice lock at 163 wpm. Post budget left 12 of 18. The run total counts both sets.
+
+# Debate and replan stage (velocity-producer, lane deck, round 0, 2026-12-27)
+
+## Done and locked
+- `room/debate.json` submitted: 26 items answered (23 accept, 3 counter, 0 reject, 0 dropped), all 7 FACT items fixed. Voice unchanged (sha 5a53504b...caa6), no re-voice.
+- Plan `film/scene_plan.json`, submitted, plan_sha 78b8daed...aa5d: validate PASS 0 notes, film_preflight 100 of 92 with the animatic. Same 14 shot ids, new cuts 0, 2.3, 4.14, 5.75, 8.4, 9.66, 12.42, 16.1, 18.4, 19.66, 22.08, 24.84, 28.52, 30.3 (length 34.967). l3 accent is now "require". hook_question now "...what would the proposed rule make operators do?", answered 10.77 s. stake on screen at 0.0. Rule is a character in s2b, s3a, s4c.
+- Picture: frame 0 = 27% large (drifting) + OFFSHORE DRILLING RIGS + ILLUSTRATION chip, 27 gold windows dim amber, light wave to full gold on "twenty seven percent". Oxide lights windows 27 to 76 straight after the gold; 27% AUDITED IN THREE YEARS and 50% NEVER AUDITED side by side over the panel. Nameplate ACTIVE DRILLING RIGS / EACH WINDOW IS ONE PERCENT in every panel shot. Payoff: own PUBLIC COMMENT PERIOD plate, press stamps COMMENTS DUE February 22nd, 2027 on "February" (fixed 712 px width, inside the frame), held until 34.26 s (0.62 s after the last word), then the reset back to the frame 0 state (last frame = frame 0). MECHANICAL INTEGRITY PROGRAM gone (s4b reads ALL ASSETS AND PROCESSES, INCLUDING OT); hatch gone (soft edgeless offshore tint). Machines act in every paperwork shot (press, plotter, conveyor, print head, card lifter). Stamps no longer scale. Lower third carries picture in every shot (console, desk, cable duct, diamond plate).
+- Custom shots `film/custom/`: new V145Belt.tsx (s3a) and V145Cards.tsx (s5b); V145Kit, Panel, Page, Lens, Form, Tag, Chassis, Coast, Tray rewritten. Installed in the engine clone. kit.json binds s3a V145Belt, s5b V145Cards. film.json re-prepped (cached takes, 0 spend).
+- Animatic `film/animatic.mp4` (stem `.voice.flac`): sound pass (-15.9 LUFS, voice 22.1 dB over music), motion pass (12 compositions, dominant 12.9 percent). `submit animatic` cleared.
+- Stills `film/stills/` + index.json: 29 frames, every shot, hook at f0000, f0015, f0030, f0060, f0090, and the true last frame f1048.
+
+## Next step
+One fresh fact-checker look, then the video-judge. Status shows round room, round_cap 1 (the room's cap dropped to the current round, likely the time deadline): the judge's first score decides release.
+
+## Open notes
+- The animatic was rendered before one small fix: the s3b print head now parks off the title once typing ends (component installed; stills f0410 and f0470 show it). The final render picks it up; the plan is unchanged.
+- The animatic mix chose "Unreal" (lyvo_unreal) under --no-log; the logged track is comfortable_mystery. The final `voice` without --no-log should use the logged track; check the printed track_id.
+- On screen, new words for the fact-checker: OFFSHORE DRILLING RIGS (brief's director instruction; C12 says offshore operators), AUDITED IN THREE YEARS, NEVER AUDITED, OPERATORS, ALL ASSETS AND PROCESSES, INCLUDING OT (C13), ARCTIC OCS / EXPLORATORY DRILLING / AUDIT (card, C22), MARINE MINERALS ADMINISTRATION (C10/C11), PUBLIC COMMENT PERIOD, COMMENTS DUE February 22nd, 2027. No docket string on screen. No AI imagery. Coast: zero labels, no boundary; map declaration unchanged (w 2600, origin -955, 480, labels []).
+- voice_timing method is still syllable_estimate (countered, item 24).
+
+## Gemini takes
+spent('2026-12-26') = (6, 12), unchanged in this stage. Post budget left 12 of 18.

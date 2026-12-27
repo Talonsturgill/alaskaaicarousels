@@ -7,11 +7,11 @@
         "outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "contacts": [
-        "'the panel bezel on the console face': shadow L* 2.9 vs ground L* 12.1, dL 9.2 at 432w"
+        "'the panel bezel on the console face': shadow L* 2.1 vs ground L* 11.8, dL 9.7 at 432w"
       ],
       "motifs": [
         "'the annunciator, 27 gold windows of 100': canvas 83.1 dE, page 85.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the PROPOSED tag on the TEST button': canvas 49.3 dE, page 49.2 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
+        "'the PROPOSED tag on the TEST button': canvas 45.5 dE, page 42.3 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
       ],
       "fits": [
         "hook '27%' fits 1/1 lines at 239.5px",
@@ -28,12 +28,12 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "contact shadow: 'the panel bezel on the console face': shadow L* 2.9 vs ground L* 10.9, dL 8.0 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "contact shadow: 'the panel bezel on the console face': shadow L* 4.5 vs ground L* 10.9, dL 6.3 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "motifs": [
-        "'the annunciator, 27 gold and 50 oxide of 100': canvas 95.5 dE, page 95.5 dE, 100% of its rect is clear of opaque DOM",
-        "'the PROPOSED tag, swung on its wire': canvas 62.1 dE, page 45.5 dE, 72% of its rect is clear of opaque DOM (div#tagtxt.c stands on the rest)"
+        "'the annunciator, 27 gold and 50 oxide of 100': canvas 95.5 dE, page 95.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the PROPOSED tag, swung on its wire': canvas 50.7 dE, page 45.4 dE, 72% of its rect is clear of opaque DOM (div#tagtxt.c stands on the rest)"
       ],
       "leaders": [
         "leader 'the gold block, audited in the past three years' lands 2.0px from its target",
@@ -66,9 +66,9 @@
         "'the controller chassis on the backplate': shadow L* 16.5 vs ground L* 53.6, dL 37.1 at 432w"
       ],
       "motifs": [
-        "'the safety controller chassis on its DIN rail, on the focal plane': canvas 58.1 dE, page 60.8 dE, 99% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
+        "'the safety controller chassis on its DIN rail, on the focal plane': canvas 58.0 dE, page 60.8 dE, 99% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
         "'the PROPOSED tag hung on the CPU keyswitch': canvas 41.9 dE, page 71.6 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
-        "'the one lit pilot light, blurred, nearest the lens': canvas 3.0 dE, page 3.4 dE, 100% of its rect is clear of opaque DOM"
+        "'the one lit pilot light, blurred, nearest the lens': canvas 2.0 dE, page 2.8 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'The software that runs the platform' fits 3/3 lines at 71.5px",
@@ -153,7 +153,7 @@
       "motifs": [
         "'the 8 x 8 panel, 64 unlit windows': canvas 46.5 dE, page 52.0 dE, 100% of its rect is clear of opaque DOM",
         "'the ARCTIC OCS module, lit gold': canvas 85.2 dE, page 83.5 dE, 90% of its rect is clear of opaque DOM (div#leg.x stands on the rest)",
-        "'the engraved North Slope coast, unlabelled': canvas 76.6 dE, page 76.5 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
+        "'the engraved North Slope coast, unlabelled': canvas 70.5 dE, page 71.7 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
       ],
       "fits": [
         "title 'Where Alaska is in this rule,and where it is' fits 2/2 lines at 56.5px"
@@ -168,12 +168,12 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "contact shadow: 'the ACK guard ring on the desk': shadow L* 0.7 vs ground L* 5.7, dL 5.0 at 432w -- under the 8.0 L* comfort band; it reads, barely",
-        "busy art under text (bg edge density 0.03) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "contact shadow: 'the ACK guard ring on the desk': shadow L* 0.6 vs ground L* 6.0, dL 5.5 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "busy art under text (bg edge density 0.04) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "motifs": [
-        "'the dark annunciator in halftone, all 100 windows off': canvas 24.5 dE, page 25.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the dark annunciator in halftone, all 100 windows off': canvas 24.5 dE, page 25.3 dE, 100% of its rect is clear of opaque DOM",
         "'the gold ACK button in its guard ring': canvas 85.3 dE, page 85.9 dE, 100% of its rect is clear of opaque DOM",
         "'the PROPOSED tag with a blank line': canvas 71.9 dE, page 71.6 dE, 84% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
       ],

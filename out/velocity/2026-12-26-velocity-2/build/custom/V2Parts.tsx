@@ -30,8 +30,28 @@ export const rnd = (i: number) => {
 export const camT = (zoom: number, cx = 540, cy = 700, dx = 0, dy = 0) =>
   `translate(${cx + dx}, ${cy + dy}) scale(${zoom}) translate(${-cx}, ${-cy})`;
 
-export const Frame: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>
+// The frame's side edges fall to black over 120 px: the LinkedIn square scales the film into 956 px and
+// fills its sides with a blurred, dimmed copy, and only a black edge makes those sides read as one
+// field with the picture (judge linkedin_frame, cut round 2). Labels sit inside x 120 to 900, clear of it.
+// A full-bleed paper shot (V2Text) turns it off: black bars on cream read as a pillarbox in the tall film.
+export const Frame: React.FC<{children: React.ReactNode; edge?: boolean}> = ({children, edge = true}) => (
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+    {children}
+    <defs>
+      <linearGradient id="v2edgeL" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#000" stopOpacity={1} />
+        <stop offset="45%" stopColor="#000" stopOpacity={0.85} />
+        <stop offset="100%" stopColor="#000" stopOpacity={0} />
+      </linearGradient>
+      <linearGradient id="v2edgeR" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stopColor="#000" stopOpacity={1} />
+        <stop offset="45%" stopColor="#000" stopOpacity={0.85} />
+        <stop offset="100%" stopColor="#000" stopOpacity={0} />
+      </linearGradient>
+    </defs>
+    {edge && <rect x={0} y={0} width={120} height={H} fill="url(#v2edgeL)" />}
+    {edge && <rect x={W - 120} y={0} width={120} height={H} fill="url(#v2edgeR)" />}
+  </svg>
 );
 
 // The night desk: deep slate with a faint survey grid and drifting dust, so nothing is ever frozen.

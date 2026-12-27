@@ -1,0 +1,208 @@
+{
+ "moderator": "room-moderator",
+ "director": "velocity-producer",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f2",
+    "naive-viewer:n9",
+    "critic-swipe:s8",
+    "critic-swipe:s9",
+    "critic-craft:c9"
+   ],
+   "response": "accept",
+   "change": "s6b holds 27 gold and 50 oxide settled from its first frame; nothing resets until 0.62 s after the last word ends (34.26 s). The date stamps on February and holds 2.9 s. The reset only dims the 27 gold windows back to their frame 0 glow; all 27 stay visible, so the count never steps back."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f1",
+    "naive-viewer:n8"
+   ],
+   "response": "accept",
+   "change": "The comment plate is its own box at x 120 to 900, y 250 to 456. The date is drawn at a fixed width of 712 px (x 150 to 862), so 'February 22nd, 2027' sits whole inside the frame and the safe box on every frame it shows (stills f0960 to f1012)."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f4",
+    "naive-viewer:n2"
+   ],
+   "response": "accept",
+   "change": "Oxide now lights windows 27 to 76, straight after the 27th gold one. The 23 unlit windows are only the end of the panel (77 to 99), not a band between the two groups. s2a shows 27% AUDITED IN THREE YEARS and 50% NEVER AUDITED side by side over one panel of one hundred, so they read as two shares of the same rigs."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f5",
+    "critic-craft:c11"
+   ],
+   "response": "accept",
+   "change": "The 50% label sits above the panel with no plate over any window. The whole panel is in frame in s2a (no crop), all 27 gold windows visible (f0230)."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "response": "accept",
+   "change": "The panel's nameplate reads ACTIVE DRILLING RIGS and EACH WINDOW IS ONE PERCENT in every panel shot, s6b included. PUBLIC COMMENT PERIOD is on its own plate above the panel, apart from the windows."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f7"
+   ],
+   "response": "accept",
+   "change": "MECHANICAL INTEGRITY PROGRAM is removed. s4b's label is now 'ALL ASSETS AND PROCESSES, INCLUDING OT' (C13 verbatim words), inside the safe box at y 250 to 374, on 'it'."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f6"
+   ],
+   "response": "accept",
+   "change": "The hatched band is removed. s5a now has only a soft offshore tint, a vertical fade over the northern water with no edge and no boundary line, rising on 'OCS'. The coast keeps zero labels."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "naive-viewer:n6"
+   ],
+   "response": "counter",
+   "change": "The voice is locked (no re-voice, the run's Gemini budget is kept for the films still building), so the fix is in the picture: frame 0 shows 27% large with OFFSHORE DRILLING RIGS in the safe box, so offshore is on screen by 0.0 s. SEMS gets a picture (a press stamps SEMS AUDIT on a gold window) and AUDITED IN THREE YEARS on 'three'. Alaska stays only where the brief allows it: an unlabeled coast and the Arctic OCS card."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "critic-craft:c12",
+    "naive-viewer:n1"
+   ],
+   "response": "accept",
+   "change": "27% is on screen, large, from frame 0 (stake.on_screen_s 0.0) and never leaves the hook. The 27 gold windows are lit (dim amber) from frame 0 too and a light wave runs them to full gold as the voice says twenty seven percent, so there is no tile count to read against the number."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5",
+    "naive-viewer:n3",
+    "naive-viewer:n4",
+    "naive-viewer:n7"
+   ],
+   "response": "counter",
+   "change": "The words are locked, so the spine is fixed in the plan and picture: hook_question is now 'what would the proposed rule make operators do?', answered at 'require' (10.77 s) when the rule, the PROPOSED tag on its page, drops into the OPERATORS tray. The tag swings in on 'the rule says' so the rule is named in picture as it is said. MMA is named on screen on its words in s6a (MARINE MINERALS ADMINISTRATION lights on 'Marine')."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "critic-swipe:s7"
+   ],
+   "response": "accept",
+   "change": "Frame 0 is the numeral 27% large and moving (it drifts into place over the first second), OFFSHORE DRILLING RIGS, the ILLUSTRATION chip and the annunciator. The lower third is a control console with switches, knobs and blinking LEDs. The light wave across the gold windows is the first change, from 0.15 s to 0.98 s."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "response": "accept",
+   "change": "The rule is a character in s2b (swings down on its wire, peak on 'says'), s3a (rides the belt and drops into the operators tray, peak on 'require') and s4c (takes the SECURITY RULE stamp and jolts on its wire, peak on 'rule'), each with acts_on_words, verb, objective, obstacle and entrance. Its obstacle, half the rigs never audited, is the oxide light it swings into."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "response": "accept",
+   "change": "lbl-one is now AUDITED IN THREE YEARS on 'three'. lbl-agency is removed from l3. lbl-sep lands on 'clause'. In s6a MARINE MINERALS ADMINISTRATION lights on 'Marine'. The annunciator no longer carries the agency."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "response": "accept",
+   "change": "The PROPOSED tag is out of the hook. Every visible label in s1a is listed in props_and_labels (annunciator, 27%, OFFSHORE DRILLING RIGS, ACTIVE DRILLING RIGS, EACH WINDOW IS ONE PERCENT, ILLUSTRATION). The honesty stamp wording stays: the ILLUSTRATION chip plus the panel's key."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c10"
+   ],
+   "response": "accept",
+   "change": "Every label is moved inside x 120 to 900, y 250 to 1110: the hook header at y 300 to 456, the s2a shares at y 270 to 448, the page header now at x 190 and y 330, the s4b label at y 250, the comment plate at y 250 to 456, the ILLUSTRATION chip at y 250 (s1a) or y 1062 (s5a). The year is drawn at a fixed width inside the frame."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-swipe:s6"
+   ],
+   "response": "accept",
+   "change": "27 is now said in picture twice, not four times: the numeral and the gold windows. s1b has no 27 label (it reads AUDITED IN THREE YEARS) and the press descends from the first frame of s1b, so there is no dead second. s1c no longer reprints the sentence."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5",
+    "critic-craft:c13"
+   ],
+   "response": "counter",
+   "change": "The voiced 'a security rule, not AI' is a brief mandatory and the voice is locked. The picture now ties 'security' back to the OT risk form: the same stamp press that stamped WOULD BE REQUIRED on the operator's form comes down and stamps SECURITY RULE on the PROPOSED tag. No AI imagery and nothing showing the hardware has no AI."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "response": "accept",
+   "change": "Every paperwork shot now has a machine acting: s1b a stamp press, s1c a plotter carriage laying the highlight, s3a a conveyor carrying the rule into a tray, s3b a print head typing the title and a press stamping, s4c the press on the tag, s5b a lifter popping the card out of a drawer, s6b a press stamping the date. The page shots are different objects (a page, a belt, a clipboard, a card drawer)."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c6"
+   ],
+   "response": "accept",
+   "change": "s3a is no longer a stamp on a page: it is an overhead conveyor carrying the tagged page into the OPERATORS tray, so the tag continues as the rule acting rather than repeating PROPOSED as a stamp. s3a (belt) and s3b (clipboard with print head) are different objects. s5b is a card drawer, not a page."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "response": "accept",
+   "change": "Stamps no longer scale. The ink fades on over three frames as the press head lands, and stamp text is drawn at fixed widths (SECURITY RULE at 380 px inside its 430 px box), so nothing overflows or reflows."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c5"
+   ],
+   "response": "accept",
+   "change": "The page in s1c shows only DEPARTMENT OF THE INTERIOR and greyed lines, with the highlight on one unprinted line. The Arctic clause is now a card with five words (ARCTIC OCS, EXPLORATORY DRILLING), not the sentence."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "response": "accept",
+   "change": "PROPOSED shows only on the tag in s2b, s3a and s4c, the rule as a character. It is gone from the hook, the s1c page, the s5b clause, the s6a sheet and the payoff."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s11",
+    "critic-craft:c14"
+   ],
+   "response": "accept",
+   "change": "s3b now runs 3.68 s (12.42 to 16.1), under the 4.0 s R1 limit, and it has events in the middle: the print head types the title from 12.6 s, a scan line works down the checklist, and the press comes down from 14.65 s and stamps on 'risk'. Stills f0410 and f0470 cover it."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c15"
+   ],
+   "response": "counter",
+   "change": "Re-locking with measured words means reopening the voice round, which the brief rules out. Instead every action peak sits at the estimated onset of its word and the animatic's transcript matches the narration line for line ('heard' in the voice log), so the words are the right ones in the right order. The next producer can run cut's transcript check on the final mix."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s10"
+   ],
+   "response": "accept",
+   "change": "The last frame now equals frame 0: 27 gold windows at their dim glow, 27% OFFSHORE DRILLING RIGS, the ILLUSTRATION chip, the same wide framing. Stills f0000 and f1048 match."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "response": "accept",
+   "change": "The lower third now carries picture that differs by scene: a control console with switches, knobs and LEDs under the panel, a desk with ruler, pen and papers (mirrored for the clipboard and card shots), cable duct and wiring under the controller, diamond plate under the conveyor."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Round 0: 26 items answered, 23 accepted, 3 countered, none rejected, none dropped. All seven FACT items accepted and fixed in the picture. The voice stays locked (no re-voice, the run's Gemini budget is kept for the other films), so the three script-level items (hook words, story spine, 'not AI') are answered in the picture and plan. The plan changes (needs_replan): new plan, new animatic, fresh stills.",
+ "needs_replan": true
+}

@@ -14,21 +14,17 @@ const V1Scan: React.FC<Props> = ({film, shot, frame: f}) => {
   const lock = ramp(f, lockF - sec(0.15), 0.15, EASE.decel);
   const read = clamp01((f - lockF) / Math.max(1, endF - lockF));
   const zoom = lerp(1.0, 1.08, EASE.inOut(clamp01((f - shot.from) / Math.max(1, shot.dur))));
-  const x = 170, y = 380, w = 740, h = 570;
+  const x = 170, y = 440, w = 740, h = 540;
   const chip = ramp(f, at(film, 'l1', 'unusual') - sec(0.12), 0.25);
   // neighbours peek in at the edges, so this is one report among many
   return (
-    <Frame>
-      <Board f={f} />
-      <g transform={camT(zoom, 540, 660)}>
-        <g opacity={0.5}>
-          <Card x={-260} y={420} w={CW * 1.3} h={CH * 1.3} p={1} f={f} />
-          <Card x={960} y={470} w={CW * 1.3} h={CH * 1.3} p={3} f={f + 11} />
-        </g>
+    <Frame film={film} f={f}>
+      <Board f={f} v={1} />
+      <g transform={camT(zoom, 540, 640)}>
         <Card x={x} y={y + Math.sin(f / 25) * 4} w={w} h={h} p={WALL[DROP].p} f={f} lit={read * 1.05} glow={lock * 0.8} />
-        <Reticle x={x} y={y} w={w} h={h * 0.6} f={f} lock={lock} read={read < 1 && f >= lockF ? read * 1.0 : -1} />
+        <Reticle x={x} y={y} w={w} h={h * 0.6} f={f} lock={lock} labelLeft read={read < 1 && f >= lockF ? read * 1.0 : -1} />
       </g>
-      <Chip x={540} y={1010} text="PHOTO AND FIELD NOTES" k={chip} anchor="middle" />
+      <Chip x={540} y={1028} text="PHOTO AND FIELD NOTES" k={chip} anchor="middle" />
     </Frame>
   );
 };

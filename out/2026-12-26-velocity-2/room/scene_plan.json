@@ -2,13 +2,13 @@
  "film_id": "2026-12-26-velocity-2",
  "edition": "2026-12-26-velocity-2",
  "fps": 30,
- "planned_utc": "2026-12-27T07:45:00Z",
+ "planned_utc": "2026-12-27T08:40:00Z",
  "proposition": "The farm bill signed December 23rd lets Alaska's land-grant university compete to host USDA research hubs, one focus of which is digital agriculture including AI, but it sets no dollar amount for the hubs and any money depends on Congress.",
- "payoff_frame": "The Alaska map with the gold UAF marker on Fairbanks beside a dashed hub ring that stays unlit, a NO AWARD stamp beside it.",
+ "payoff_frame": "The Alaska map with the gold UAF marker on Fairbanks reaching toward a dashed hub ring in an inset off the map that stays unlit, a NO MONEY PROMISED stamp below the map.",
  "hook_question": "Does the farm bill send UAF money for AI farm research?",
- "hook_answered_at_s": 26.95,
+ "hook_answered_at_s": 27.15,
  "voice": {
-  "sha256": "84f8b564797a8e1aa7a61efb295173a0f5a758276db0f798571530243cbd8ea2",
+  "sha256": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
   "timing": "out/2026-12-26-velocity-2/room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
@@ -56,12 +56,12 @@
        "shot_id": "s1-a",
        "start_s": 0.0,
        "duration_s": 3.6,
-       "purpose": "Opens on Alaska with the law's date stamped and UAF dropped on Fairbanks.",
-       "what_the_viewer_sees": "A coded Alaska map on a night desk, Fairbanks plotted from the gazetteer, a SIGNED DEC 23 stamp, a gold UAF marker dropping on Fairbanks and a dashed hub ring tracing around it, unlit.",
-       "what_it_adds_beyond_the_words": "The school sits in Fairbanks, and the hub it can compete for is only an outline.",
+       "purpose": "Opens on Alaska with UAF already standing on Fairbanks, the law's date stamped and the hub drawn as an empty outline.",
+       "what_the_viewer_sees": "A coded Alaska map on a night desk, Fairbanks plotted from the gazetteer, the gold UAF marker standing on the Fairbanks point from frame 0 and hopping on its name, a SIGNED DEC 23 stamp, and a dashed hub ring tracing inside a framed inset off the map, unlit.",
+       "what_it_adds_beyond_the_words": "The school sits in Fairbanks, and the hub it can compete for is only an outline in a box that marks no ground.",
        "action": {
         "who": "dashed hub ring",
-        "verb": "traces around the Fairbanks pin, unlit",
+        "verb": "traces inside the inset off the map, unlit",
         "peak_s": 1.817,
         "peak_word": "compete"
        },
@@ -71,10 +71,10 @@
          "objective": "Win the right to host a USDA research hub.",
          "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress.",
          "acts_on_words": "UAF",
-         "verb": "drops onto Fairbanks",
+         "verb": "hops on the Fairbanks point as it is named",
          "peak_s": 1.15,
-         "entrance": "E3",
-         "entrance_why": "It lands from above on its own name."
+         "entrance": "E1",
+         "entrance_why": "The marker is already on Fairbanks at frame 0, so the hook opens on the protagonist."
         }
        ],
        "props_and_labels": [
@@ -83,6 +83,11 @@
          "carries_words": "December 23rd",
          "text_on_screen": "SIGNED DEC 23",
          "at_s": 0.917
+        },
+        {
+         "id": "lbl-hub",
+         "carries_words": "hubs",
+         "text_on_screen": "HUB"
         },
         {
          "id": "lbl-stake",
@@ -97,7 +102,7 @@
         "motivated_by": "The push closes on Fairbanks, where the story's school is.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The dashed hub ring carries into the law's hub section.",
+       "carry_into_next_cut": "The gold of the UAF marker carries into the gold pen on the law's hub section.",
        "transition": "cut",
        "sound": [
         {
@@ -119,7 +124,7 @@
        "start_s": 3.6,
        "duration_s": 2.6333,
        "purpose": "Shows the hubs are written into the farm bill itself.",
-       "what_the_viewer_sees": "An enrolled bill page in close insert, the section heading RESEARCH INNOVATION HUB underlined by a gold pen stroke, the act's title band at the foot.",
+       "what_the_viewer_sees": "A drawn bill page in close insert, tagged ILLUSTRATION: the law's words eligible to host or co-host a research innovation hub, innovation hub underlined by a gold pen stroke, the section number SEC. 7211 lighting gold.",
        "what_it_adds_beyond_the_words": "The hubs are a numbered section of a signed act, Sec. 7211.",
        "action": {
         "who": "gold pen stroke",
@@ -134,6 +139,16 @@
          "carries_words": "farm bill",
          "text_on_screen": "SEC. 7211",
          "at_s": 4.75
+        },
+        {
+         "id": "txt-hub",
+         "carries_words": "host new farm research hubs",
+         "text_on_screen": "eligible to host or co-host a research innovation hub"
+        },
+        {
+         "id": "tag-ill",
+         "carries_words": "under the farm bill",
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
@@ -188,9 +203,24 @@
        "characters": [],
        "props_and_labels": [
         {
+         "id": "txt-sec",
+         "carries_words": "The law",
+         "text_on_screen": "SEC. 7211"
+        },
+        {
          "id": "txt-law",
-         "carries_words": "land grant schools host hubs",
+         "carries_words": "host hubs",
+         "text_on_screen": "Institutions eligible to host or co-host a research innovation hub established under this section include ..."
+        },
+        {
+         "id": "txt-1862",
+         "carries_words": "1862",
          "text_on_screen": "1862 Institutions"
+        },
+        {
+         "id": "tag-ill2",
+         "carries_words": "The law",
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
@@ -211,7 +241,7 @@
        "start_s": 7.5333,
        "duration_s": 5.3,
        "purpose": "Draws UAF's own claim to the 1862 Morrill Act as a root reaching back on a timeline.",
-       "what_the_viewer_sees": "A timeline from an 1862 node to today's farm bill; the gold UAF marker sits at today and drives a root line back along the years to the 1862 node.",
+       "what_the_viewer_sees": "A timeline from an 1862 node to today's farm bill; the gold UAF marker already stands at today's end, hops on its name, and a gold root line runs back under the years and lands on the 1862 node as roots is said.",
        "what_it_adds_beyond_the_words": "The tie runs through the Morrill Act, and it is UAF's own account.",
        "action": {
         "who": "UAF marker",
@@ -227,11 +257,22 @@
          "acts_on_words": "roots",
          "verb": "drives a root line back to 1862",
          "peak_s": 11.133,
-         "entrance": "E2",
-         "entrance_why": "The marker walks in from today's end of the line."
+         "entrance": "E1",
+         "entrance_why": "The marker is already standing at today's end of the timeline when the shot opens."
         }
        ],
        "props_and_labels": [
+        {
+         "id": "lbl-1862",
+         "carries_words": "1862",
+         "text_on_screen": "1862"
+        },
+        {
+         "id": "lbl-farmbill",
+         "carries_words": "The law",
+         "text_on_screen": "FARM BILL",
+         "at_s": 5.967
+        },
         {
          "id": "lbl-morrill",
          "carries_words": "land grant",
@@ -246,9 +287,9 @@
         },
         {
          "id": "lbl-own",
-         "carries_words": "that year",
+         "carries_words": "UAF ties its roots",
          "text_on_screen": "UAF'S OWN ACCOUNT",
-         "at_s": 11.967
+         "at_s": 10.567
         }
        ],
        "camera": {
@@ -294,6 +335,11 @@
        "characters": [],
        "props_and_labels": [
         {
+         "id": "lbl-areas",
+         "carries_words": "focus for the hubs",
+         "text_on_screen": "HUB FOCUS AREAS"
+        },
+        {
          "id": "card-dig",
          "carries_words": "Digital farming",
          "text_on_screen": "DIGITAL AGRICULTURE"
@@ -317,7 +363,7 @@
        "start_s": 14.1333,
        "duration_s": 3.9667,
        "purpose": "Draws what the category covers: an AI grid reading field rows, a satellite pass sensing from above.",
-       "what_the_viewer_sees": "An overhead illustration of generic crop rows; a teal AI grid classifies the rows cell by cell, then a satellite pass sweeps a sensing band across them.",
+       "what_the_viewer_sees": "An overhead drawing of generic crop rows tagged ILLUSTRATION; a teal AI grid classifies the rows cell by cell, then a satellite pass sweeps a sensing band across them.",
        "what_it_adds_beyond_the_words": "AI and remote sensing are the tools named in the category; the field is an illustration, not an Alaska farm.",
        "action": {
         "who": "teal AI grid",
@@ -328,15 +374,20 @@
        "characters": [],
        "props_and_labels": [
         {
+         "id": "lbl-ai",
+         "carries_words": "AI",
+         "text_on_screen": "AI"
+        },
+        {
          "id": "lbl-sat",
          "carries_words": "remote sensing",
          "text_on_screen": "SATELLITE PASS",
          "at_s": 16.883
         },
         {
-         "id": "lbl-cat",
+         "id": "tag-ill3",
          "carries_words": "takes in",
-         "text_on_screen": "THE CATEGORY, ILLUSTRATED"
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
@@ -393,6 +444,16 @@
          "id": "lbl-line",
          "carries_words": "for hubs",
          "text_on_screen": "HUB FUNDING LINE"
+        },
+        {
+         "id": "lbl-amount",
+         "carries_words": "dollar amount for hubs",
+         "text_on_screen": "Amount for the hubs"
+        },
+        {
+         "id": "lbl-dollar",
+         "carries_words": "dollar",
+         "text_on_screen": "$"
         }
        ],
        "camera": {
@@ -422,7 +483,7 @@
        "start_s": 19.4333,
        "duration_s": 3.9667,
        "purpose": "Puts the condition on screen in the law's own words: money flows only if Congress appropriates.",
-       "what_the_viewer_sees": "A pipe from a box marked CONGRESS down to the dashed hub ring, its gold valve shut; the law's words SUBJECT TO THE AVAILABILITY OF APPROPRIATIONS tagged on the valve.",
+       "what_the_viewer_sees": "A pipe from a box marked CONGRESS down to the dashed hub ring, its gold valve turning shut; the law's words Subject to the availability of appropriations tagged on the valve.",
        "what_it_adds_beyond_the_words": "The law's own clause is subject to the availability of appropriations; nothing flows yet.",
        "action": {
         "who": "gold valve",
@@ -464,16 +525,16 @@
   },
   {
    "beat_id": "b3",
-   "summary": "So for now Alaska's school can only compete for a hub, with no award.",
+   "summary": "So for now Alaska's school can only compete for a hub and no money is promised.",
    "link_to_next": "END",
    "lines": [
     {
      "line_id": "l5",
-     "text": "So for now Alaska's school can only compete for a hub and there is no award.",
+     "text": "So for now Alaska's school can only compete for a hub and no money is promised.",
      "start_s": 23.05,
-     "end_s": 27.44,
-     "accent_word": "award",
-     "accent_word_s": 27.022,
+     "end_s": 27.79,
+     "accent_word": "promised",
+     "accent_word_s": 27.172,
      "claim_ids": [
       "C10",
       "C12"
@@ -482,15 +543,15 @@
       {
        "shot_id": "s5-a",
        "start_s": 23.4,
-       "duration_s": 5.37,
-       "purpose": "Lands the answer on the frame 0 map: UAF can only compete, the hub ring stays dark, no award.",
-       "what_the_viewer_sees": "The frame 0 Alaska map: the gold UAF marker on Fairbanks steps up to the dashed hub ring, the ring stays unlit, a NO AWARD stamp presses beside it, then the marks settle to the opening frame.",
-       "what_it_adds_beyond_the_words": "Eligible is not funded: the ring is still an outline, and Fairbanks has nothing lit.",
+       "duration_s": 5.72,
+       "purpose": "Lands the answer on the frame 0 map: UAF can only compete, the hub stays an empty outline, no money is promised.",
+       "what_the_viewer_sees": "The frame 0 Alaska map: the gold UAF marker stays on the Fairbanks point and reaches a dashed gold line toward the hub inset that stops short, the ring stays unlit, a NO MONEY PROMISED stamp presses over open water below the map, then the marks settle to the opening frame.",
+       "what_it_adds_beyond_the_words": "Eligible is not funded: the reach stops short, the ring is still an outline, and Fairbanks has nothing lit.",
        "action": {
-        "who": "NO AWARD stamp",
-        "verb": "presses beside the unlit hub ring",
-        "peak_s": 26.95,
-        "peak_word": "award"
+        "who": "NO MONEY PROMISED stamp",
+        "verb": "presses below the map as the reach stops short",
+        "peak_s": 27.15,
+        "peak_word": "promised"
        },
        "characters": [
         {
@@ -498,17 +559,22 @@
          "objective": "Win the right to host a USDA research hub.",
          "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress.",
          "acts_on_words": "compete",
-         "verb": "steps up to the dashed hub ring",
-         "peak_s": 25.017,
+         "verb": "reaches toward the hub inset and stops short",
+         "peak_s": 24.883,
          "entrance": "E1",
          "entrance_why": "The marker is already on Fairbanks from frame 0's map."
         }
        ],
        "props_and_labels": [
         {
+         "id": "lbl-hub5",
+         "carries_words": "hub",
+         "text_on_screen": "HUB"
+        },
+        {
          "id": "stamp-none",
-         "carries_words": "no award",
-         "text_on_screen": "NO AWARD"
+         "carries_words": "no money is promised",
+         "text_on_screen": "NO MONEY PROMISED"
         }
        ],
        "camera": {
@@ -522,8 +588,8 @@
        "sound": [
         {
          "type": "sfx",
-         "what": "soft stamp beside the ring",
-         "at_s": 26.95,
+         "what": "soft stamp below the map",
+         "at_s": 27.15,
          "why": "The answer lands as a stamp.",
          "kind": "stamp",
          "gain_db": -32
@@ -532,7 +598,7 @@
        "caption_chunk": "Eligible, not funded",
        "framing": "wide",
        "scene": "v2",
-       "hold": "payoff: the unlit hub ring and the UAF marker hold from compete to the last frame, no camera move after award."
+       "hold": "payoff: the unlit hub ring and the UAF marker hold from compete to the last frame, no camera move after promised."
       }
      ]
     }
@@ -611,9 +677,9 @@
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The Alaska map settles back to frame 0: Fairbanks pin, dashed hub ring unlit, the UAF marker lifting off as at the start."
+  "loops_to_frame_0": "The Alaska map settles back to frame 0: the UAF marker on the Fairbanks point, the inset, the reach and the stamp fading out as at the start."
  },
- "length_s": 28.77,
+ "length_s": 29.12,
  "key_idea_metaphors": {
   "candidates": [
    "An unlit dashed hub ring beside Fairbanks on a coded Alaska map (chosen: it is the law's hub, plotted where the school is, and it stays dark)",
@@ -622,5 +688,5 @@
   ],
   "chosen": 0
  },
- "notes": "Weighed three metaphors; chose the unlit hub ring. Beats grouped as setup, BUT, THEREFORE for the plan (the room's five beats map to the five lines). No Sec. 7207 grant on screen. No hub lit or built, no money arrow reaching Alaska. The field in s3-b is a labelled illustration of the category, not an Alaska farm. Fairbanks plotted from the gazetteer through akProject. Line 5's last word is shown as NO AWARD."
+ "notes": "Weighed three metaphors; chose the unlit hub ring. Beats grouped as setup, BUT, THEREFORE for the plan (the room's five beats map to the five lines). No Sec. 7207 grant on screen. No hub lit or built, no money arrow reaching Alaska. The field in s3-b is a labelled illustration of the category, not an Alaska farm. Fairbanks plotted from the gazetteer through akProject. Line 5's ending is shown as NO MONEY PROMISED (C12). The hub ring sits in a framed inset off the map, so it marks no ground. Every word on screen is 52 px or more and inside x 120 to 900; the ILLUSTRATION tag is drawn at 56 px on the drawn bill page, the law close and the field, and the kit's small chip is off."
 }

@@ -229,8 +229,12 @@ window.renderReady = (async () => {
     } else {
       pts.push(onPlane(sp.x + 24, 918 + rnd() * 8, 40).toArray());
       pts.push(onPlane(Math.max(sp.x + 150, 520 + j * 4), 930 + rnd() * 10, 140).toArray());
-      pts.push(onPlane(648 + j * 5, 944 + rnd() * 6, 290).toArray());
-      entry = ductX0 + 10 + (j % 8) * 5.5 + rnd() * 3;
+      /* fix round 2: the run toward the duct ends behind the blurred drop loops (screen x 690 and
+       * on), and the wire enters the duct further along, so its turn forward, where the depth
+       * changes fastest, is hidden by the nearer loops instead of reading as a cut stub */
+      pts.push(onPlane(600 + j * 3, 940 + rnd() * 6, 200).toArray());
+      pts.push(onPlane(700 + j * 5, 946 + rnd() * 6, 290).toArray());
+      entry = ductX0 + 64 + (j % 8) * 6 + rnd() * 3;
     }
     const ty = ductY + 6 + rnd() * 14, tz = ductZ - 18 + rnd() * 36;
     if (entry < ductX0 + 58) pts.push([entry, ductY + 60, tz], [entry + 18, ty + 6, tz]);
@@ -334,13 +338,20 @@ window.renderReady = (async () => {
   /* ---- the focus pull, five bands of camera distance ----------------------------------- */
   const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
   const base = fwd.dot(cam);
-  /* eleven bands, finest where the wires run from the chassis into the duct, so the defocus grows
-   * in steps too small to see */
-  const bands = [[1100, 6000], [1045, 1100], [990, 1045], [935, 990], [880, 935], [825, 880], [770, 825], [715, 770], [650, 715], [520, 650], [300, 520]];
+  /* the bands are cut so the blur grows by at most about 0.8 device px from one band to the next
+   * (fix round 2: eleven bands stepped hard where the wires dive from the chassis to the duct), and
+   * each farther band is drawn 40 mm deeper toward the lens than its own range, under the nearer
+   * band, so a blurred band's feathered far edge always has the same wire under it, never a gap */
+  const bands = [[1120, 6000]];
+  { let u = 1180 / 1120 - 1; const uEnd = 1180 / 300 - 1;
+    while (u < uEnd) { const un = Math.min(uEnd, u + Math.max(0.057, 0.12 * u));
+      bands.push([Math.round(1180 / (1 + un)), Math.round(1180 / (1 + u))]); u = un; } }
+  const OV = 40;
   R.renderer.setClearColor(0x000000, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bands.forEach(([a, b], i) => {
-    R.renderer.clippingPlanes = [new THREE.Plane(fwd.clone(), -(base + a)), new THREE.Plane(fwd.clone().negate(), base + b)];
+    const aa = i === bands.length - 1 ? a : a - OV;
+    R.renderer.clippingPlanes = [new THREE.Plane(fwd.clone(), -(base + aa)), new THREE.Plane(fwd.clone().negate(), base + b)];
     R.scene.background = i === 0 ? C('#141E27') : null;
     R.renderer.render(R.scene, R.camera);
     const mid = i === 0 ? FOCUS : (a + b) / 2, sigma = i === 0 ? 0 : coc(mid) * 0.42;
@@ -358,6 +369,13 @@ window.renderReady = (async () => {
     const r = bb.width * 0.98, gsh = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
     gsh.addColorStop(0, 'rgba(24,32,39,0.86)'); gsh.addColorStop(0.45, 'rgba(24,32,39,0.78)'); gsh.addColorStop(0.75, 'rgba(24,32,39,0.4)'); gsh.addColorStop(1, 'rgba(24,32,39,0)');
     ctx.fillStyle = gsh; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+    /* fix round 2: the lee carries on under the right ends of the lines, where the lamp-lit plate
+     * still showed through (measured under 4.5:1): a second soft grade, centred on the right end of
+     * the measured column, feathered out over its outer 45 percent so no edge returns */
+    ctx.save(); ctx.translate(bb.right - 30, bb.top + bb.height * 0.45); ctx.scale(1, 1.25);
+    const r2 = 150, g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, r2);
+    g2.addColorStop(0, 'rgba(24,32,39,0.62)'); g2.addColorStop(0.55, 'rgba(24,32,39,0.5)'); g2.addColorStop(1, 'rgba(24,32,39,0)');
+    ctx.fillStyle = g2; ctx.fillRect(-r2, -r2, 2 * r2, 2 * r2); ctx.restore();
   })();
   const hb = document.getElementById('head').getBoundingClientRect();
   AKPOST.reserve(ctx, [[hb.left, hb.top, hb.width, hb.height]], { color: '#121B23', feather: 22, strength: 0.6 });

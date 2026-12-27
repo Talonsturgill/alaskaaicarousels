@@ -3,15 +3,42 @@
  "version": 1,
  "edition": "2026-12-26-velocity-2",
  "lane": "velocity",
- "round": "plan",
+ "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 2,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
  "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
- "plan_verdict": null,
- "final": {},
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+  "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+  "at": "2026-12-27T08:21:46Z"
+ },
+ "final": {
+  "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b": {
+   "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b",
+   "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+   "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+   "total": 92,
+   "at": "2026-12-27T08:29:42Z",
+   "cut_round": 2
+  },
+  "eda7e5940039ed400f11cb06d09df258ff3e5da3580f67f2577529d11ee22ca1": {
+   "sha256": "eda7e5940039ed400f11cb06d09df258ff3e5da3580f67f2577529d11ee22ca1",
+   "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+   "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+   "total": 92,
+   "at": "2026-12-27T08:29:42Z",
+   "cut_round": 2,
+   "variant": "square",
+   "film_sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b"
+  }
+ },
  "history": [
   {
    "at": "2026-12-27T07:06:26Z",
@@ -80,9 +107,37 @@
    "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
    "seconds": 27.79,
    "notes": []
+  },
+  {
+   "at": "2026-12-27T08:19:05Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-27T08:21:46Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-27T08:23:56Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b",
+   "total": 0,
+   "hard": [],
+   "review_round": 2
+  },
+  {
+   "at": "2026-12-27T08:29:42Z",
+   "round": "passed",
+   "event": "cut passed",
+   "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b",
+   "total": 92
   }
  ],
- "review_round": 1,
+ "review_round": 3,
  "cuts": [
   {
    "sha256": "1f1da51216f0e68637aa7af74b2ce6968384d44416ef3fe396dd55e5b59d50e5",
@@ -99,12 +154,44 @@
    "review_round": 1,
    "at": "2026-12-27T08:02:41Z",
    "fixes": 1
+  },
+  {
+   "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b",
+   "video": "out/velocity/2026-12-26-velocity-2/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "eda7e5940039ed400f11cb06d09df258ff3e5da3580f67f2577529d11ee22ca1",
+   "square": "out/velocity/2026-12-26-velocity-2/reel_square.mp4",
+   "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+   "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 2,
+   "at": "2026-12-27T08:23:55Z",
+   "fixes": 1
+  },
+  {
+   "sha256": "e17a55d5db11ff47000197fa6c1b8e4acccd44a9c33ebf71c4399f2d8036304b",
+   "video": "out/velocity/2026-12-26-velocity-2/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "eda7e5940039ed400f11cb06d09df258ff3e5da3580f67f2577529d11ee22ca1",
+   "square": "out/velocity/2026-12-26-velocity-2/reel_square.mp4",
+   "plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
+   "voice_sha": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+   "total": 92,
+   "hard_fails": [],
+   "cut_round": 2,
+   "review_round": 3,
+   "at": "2026-12-27T08:29:42Z",
+   "fixes": 0
   }
  ],
  "panel": "judge",
  "deadline_utc": "2026-12-27T10:06:26Z",
  "voice_lines": 5,
- "animatic_plan_sha": null,
+ "animatic_plan_sha": "545304ea081260674a1795cef0a0373fc5a80cee9f6a6aa973f0f3659c195287",
  "revoices": 1,
  "needs_replan": false
 }

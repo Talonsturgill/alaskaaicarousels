@@ -1,0 +1,129 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": ["01 / 07", "27%", "of active offshore drilling rigs had a SEMS audit", "in three years, Interior says", "ILLUSTRATION.", "EACH WINDOW IS", "ONE PERCENT OF", "RIGS.", "PROPOSED", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the 10x10 annunciator panel in its mitred brushed bezel", "where": "x 321-1029, y 496-1204", "why": "Best-modelled thing on the frame: the bezel is mitred with the brushed lay running along each member (tile r2c1 shows vertical lay on the left stile and horizontal on the top rail), the lit top and left faces against a lee and a cast at the right, the lit lenses are radial emissive inside the recess with a glass crescent, and the unlit lenses sit in recesses with a dark upper-left ring and a specular dot."},
+      "c": {"ok": false, "where": "x 0-1080, y 1262-1350 (tiles r3c1 and r3c2, crop y 730-900)", "why": "4a promises a desk graded from lit #4A5864 to lee #1B2731 that carries the bezel's contact shadow. What rendered is a near-neutral black slab, about #2A2F35 at a thin lip, then #1C1F22 falling to about #131416, with no cool steel hue, no key pool and no contact shadow you can read. A desk sloping 20 deg up toward an overhead key should be LIGHTER than the vertical face, but here it is darker, so the light is inconsistent. Round 1 asked for this and it is not fixed. The rest of the lower third (lenses, grille, buttons, tag) delivers."},
+      "d": {"ok": true, "where": "all six tiles", "why": "Read every tile at native size. The brushed streaks are continuous with no seam where the console face meets the V.plate cover, the lenses are snapped and clean, the louvres and grille perforations are crisp, and there is no banding in the desk or stair-stepping on the bezel mitres. The lit lip at y 1262 has a faint speckle (r3c1, crop y 718) that reads as texture, not as an artifact."}
+    },
+    "checklist_results": [
+      {"item": "exactly 27 gold windows, rows 1 and 2 and row 3 cols 1 to 7, countable at 432 px", "pass": true},
+      {"item": "the panel reads as hardware at 160 px (grid, bezel, three buttons)", "pass": true},
+      {"item": "contact shadow under the bezel lip and every button; the desk runs off three edges", "pass": false},
+      {"item": "no lens bloom within 24 px of a type box; deck line in two lines", "pass": true},
+      {"item": "gold only on the 27 lenses", "pass": true},
+      {"item": "cover word count 12 or fewer", "pass": true},
+      {"item": "the stamp says illustration and the unit", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "console desk, x 0-1080, y 1262-1350", "problem": "Round 1's desk ask is NOT fixed. The desk renders as a neutral near-black slab (about #1C1F22 to #131416) that is darker than the console face above it, has no cool steel hue, no key pool and no readable contact shadow. The 4a promise 'graded from lit #4A5864 to lee #1B2731, carrying the bezel's contact shadow' is not on the frame.", "fix": "In akannunciator.js desk: set the base to #4A5864 (or the brushed steel preset tinted to it), then paint a 2D vertical gradient after the grade from #4A5864 at y 1264 to #1B2731 at y 1350, add a radial key pool centred (300, 1270) r 380 at alpha 0.22 of #6A7884, and a contact band under the console foot: #05090D at alpha 0.5, y 1262 to 1274, 8 px feather. Keep the lit lip line. Make sure the site fixture at (80, 1300) stays at least 3:1 against the new desk tone (it's decorative, but don't lose it)."},
+      {"severity": "polish", "where": "cast right of the bezel, x 1030-1052, y 505-1225 (tiles r2c2, r3c2)", "problem": "The bezel's cast is a solid dark slab with a near-hard vertical edge and a rounded corner, so it reads like a CSS offset shadow.", "fix": "Split it into a tight 4 px core at 0.6 plus a wide 24 px Gaussian at 0.3, offset (10, 12)."}
+    ],
+    "round1_asks": [
+      {"ask": "clip gold re-stamp to the lens aperture with recess ring, radial emissive", "status": "fixed"},
+      {"ask": "desk gradient #4A5864 to #1B2731, key pool, contact shadow", "status": "not fixed (major above)"},
+      {"ask": "model the console face (seam, screws, key grade)", "status": "fixed by another route: a V.plate access cover with screws and louvres at left. Accepted"},
+      {"ask": "feather or drop the site knockout", "status": "fixed (dropped)"},
+      {"ask": "mitred bezel with brushed lay along each member", "status": "fixed"},
+      {"ask": "remove the point light / bloom sprite", "status": "fixed, no stray glint in any tile"},
+      {"ask": "author the deck-line break", "status": "fixed"},
+      {"ask": "desaturate bezel", "status": "fixed, the lenses are the only saturated light"},
+      {"ask": "regressions", "status": "none found"}
+    ],
+    "strengths": [
+      "The 27 lit lenses: radial emissive, glass crescent and white engraved bar, clipped to the aperture. The count reads instantly in the 432 thumb",
+      "Mitred brushed bezel with the lay along each member, screws at four corners",
+      "The 27% hook and the two-line deck break, with a quiet brushed field under them",
+      "The V.plate louvred cover gives the left column a real object and holds the stamp",
+      "PROPOSED tag wired to TEST, buttons on lit collars"
+    ],
+    "score_0_10": 7.8
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": ["02 / 07", "50% had never", "been audited", "Interior's own proposed rule, published December 22nd,", "carries both numbers. It would require offshore operators", "to assess their operational technology cybersecurity risk,", "the hardware and software that monitor and control", "platform equipment.", "27%", "SEMS AUDIT IN THE", "PAST THREE YEARS", "50%", "NEVER AUDITED", "PROPOSED", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the annunciator panel, 27 gold, 23 unlit, 50 oxide", "where": "x 380-960, y 600-1185", "why": "Modelled as planned. Each lens has one specular (the double highlight is gone), the lit lenses are radial emissive with a crescent, the oxide spill tints the bezel's left stile and lower corner, and the mitred bezel has lit and lee faces (tiles r2c1, r3c1, r3c2)."},
+      "c": {"ok": false, "where": "legend plate field x 0-362, y 790-1090 (r2c1 crop y 680-900, r3c1 crop y 0-200), and the desk x 0-1080, y 1240-1350", "why": "Two eventless fields. (1) Between the 27% label and the 50% label the legend plate is a flat brushed field about 360 x 300 px with nothing happening in it. It sits outside the quiet zone (y 90-580) and is outlined by a bright hairline that reads as a UI box rather than a screwed plate. (2) 4a's desk 'graded lit to lee with the bezel's contact shadow' renders as a neutral black slab (about #1C1F22 to #121315) with a warm oxide pool at top centre and no lit-to-lee grade, the same failure as 01."},
+      "d": {"ok": true, "where": "all six tiles", "why": "Read every tile. The brushed streaks are seamless across the frame and plate (the round 1 texture boundary is gone), the lens edges are clean, the leaders are crisp 1.5 px knees, and there is no banding in the desk falloff or the oxide pool."}
+    },
+    "checklist_results": [
+      {"item": "27 gold, 50 oxide, 23 unlit, the oxide block exactly the bottom five rows", "pass": true},
+      {"item": "the 23 carries no number and no label", "pass": true},
+      {"item": "body fits in five lines, clear of the bezel", "pass": true},
+      {"item": "both labels readable at 432 px, leaders end on the grid edge", "pass": true},
+      {"item": "oxide spill on the bezel and desk, contact shadow at the lip", "pass": false},
+      {"item": "gold only on the 27 lenses and the gold numeral", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "legend plate, x 0-362, y 600-1213, empty field y 790-1090", "problem": "A 360 x 300 px flat field between the two labels with no event, and the plate's bright hairline outline (right edge x 360, bottom y 1213) reads as a drawn box, not hardware.", "fix": "Make the plate a modelled object. Replace the hairline with a 1.5 px two-tone bevel (#6A7884 top and left, #05090D bottom and right) plus a (6, 8) soft cast. Grade its face from a key pool at upper left (#2A3844) to lee (#141E27) at lower right, and let the oxide spill reach its lower-right quadrant (radial #7A3420 at alpha 0.18, centred (362, 1150), r 260). Add two engraved bracket rules on the plate's right edge at x 340, one spanning y 620-782 (gold rows) and one y 890-1160 (oxide rows), each 2 px groove with a lit lower lip, so the plate carries an event and the 23 stays unlabelled."},
+      {"severity": "major", "where": "console desk, x 0-1080, y 1240-1350", "problem": "The desk is still a neutral black slab with only a warm pool at top centre. There's no lit-to-lee grade and no readable contact shadow, so 4a is unmet.", "fix": "Use the same desk fix as 01 in akannunciator.js: a gradient from #4A5864 at y 1238 to #1B2731 at y 1350 under the oxide pool, a key pool at upper left, and a contact band #05090D at alpha 0.5, 10 px under the console foot. Keep the oxide pool on top of it, multiplied warm."},
+      {"severity": "polish", "where": "cast right of the bezel, x 960-985, y 610-1200", "problem": "Hard-edged slab shadow, as on 01.", "fix": "Use a two-part cast, a 4 px core at 0.6 plus a 24 px blur at 0.3."}
+    ],
+    "round1_asks": [
+      {"ask": "per-row oxide area light / spill onto lower rail and desk", "status": "partly fixed: a warm pool on the desk and a tint on the bezel's left stile. Accepted"},
+      {"ask": "clipped radial re-stamp, crescent on every lit lens", "status": "fixed"},
+      {"ask": "remove the duplicate highlight", "status": "fixed, one specular per lens"},
+      {"ask": "texture plane past the frame, feather reserve", "status": "fixed, no seam"},
+      {"ask": "grade console face, seam at x 360 with screws, oxide spill to lower right", "status": "seam and screws arrive as the legend plate edge. The grade and spill on the plate are missing (folded into the plate major)"},
+      {"ask": "tag back face / knockout", "status": "fixed"},
+      {"ask": "body five lines ending 'platform equipment.'", "status": "fixed"},
+      {"ask": "caps 24 px", "status": "fixed"},
+      {"ask": "regressions", "status": "the legend plate introduced a hairline box and an eventless field (major above)"}
+    ],
+    "strengths": [
+      "The gold / unlit / oxide split reads at 432 px with no legend inside the grid",
+      "Single clean specular per lens; oxide lenses are glowing glass, not flat fills",
+      "Five-line body ending 'platform equipment.' with clear air above the bezel",
+      "Short knee leaders and 24 px caps labels, legible in the thumb"
+    ],
+    "score_0_10": 7.4
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": ["07 / 07", "If half the rigs", "were never audited,", "who checks the cyber", "assessment?", "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at", "regulations.gov.", "ALASKA.AI", "PROPOSED", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the halftone annunciator panel", "where": "x 284-800, y 562-1075", "why": "The plan says halftone dots model the bezel's lit face and lee. At native size the bezel dots are the same size on all four members: the top and left in r2c1 and r2c2 are about 10 device px, the right stile in r2c2 (crop x 460-510) is about 9 px, and the bottom rail in r3c1 (crop y 300-350) is about 10 px. The bezel reads as an evenly lit outline with no lee. Round 1's tone-curve ask (top and left faces large dots, bottom and right small) did not reach the bezel."},
+      "c": {"ok": false, "where": "wall fields x 0-280 and x 815-1080, y 580-1075 (r2c1 crop x 0-560, r2c2 crop x 550-1080); desk x 0-1080, y 1085-1350", "why": "The lower band's events are there: the ACK button, the tag, the wordmark and the nosing row at y 1080. But the wall either side of the panel is a uniform mid-tone dot field, two regions of about 280 x 500 px with nothing happening, outside the quiet zone, and not in the dossier (ground #070D13). The desk's lit-to-lee grade is barely measurable (dots about 8 px at top-left against about 7 px at the bottom in r3c1 and r3c2), so the 'darkest field' under the wordmark does not read as a lee."},
+      "d": {"ok": true, "where": "all six tiles", "why": "Read every tile. The screen is regular with no moire against the lens rosettes, and the top fade of the wall is smooth with no band. The panel and wall share one screen with no pitch seam. The button gradient is smooth with no banding, and the guard ring and cap edges are antialiased."}
+    },
+    "checklist_results": [
+      {"item": "one single ask, no source note anywhere", "pass": true},
+      {"item": "the date reads February 22nd, 2027 with the docket", "pass": true},
+      {"item": "the halftone panel's grid and bezel readable at 432 px", "pass": true},
+      {"item": "the ACK button is the only lit object, with a contact shadow on its collar", "pass": true},
+      {"item": "the frame is the darkest of the deck by mean L*", "pass": true},
+      {"item": "gold only on the button and the Polaris", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "panel bezel, x 284-800, y 562-1075", "problem": "No lit face or lee in the bezel. The dot radius is uniform on all four members, so the panel's largest modelled form is flat.", "fix": "In slide-07's halftone pass, sample luminance per bezel member before screening and apply the tone curve there. Top and left members (normal az 315) map to dot radius 0.48 of the cell. Bottom and right members map to 0.18 of the cell, with a 2 px floor of 1.15. Alternatively, multiply the offscreen source by a linear gradient across the bezel from 1.15 at the upper-left corner to 0.45 at the lower-right corner before computing radius."},
+      {"severity": "major", "where": "wall fields x 0-280 and x 815-1080, y 580-1075", "problem": "Uniform halftone wall, eventless and brighter than the panel face, so the panel reads as a dark hole in a grey screen. The dossier specifies ground #070D13.", "fix": "Feed the wall source a key falloff before screening: luminance 0.30 at the upper left (0, 580) falling to 0.06 at the right (1080, 1075), so the right wall field goes nearly dotless (the ground #070D13) and the left wall carries a visible pool that shrinks smoothly. Keep the panel's own cast strip at x 800-815."},
+      {"severity": "polish", "where": "desk, x 0-1080, y 1085-1350", "problem": "The lit-to-lee ramp and the radial lee under the wordmark from round 1 are too weak to see (dot size changes about 1 px).", "fix": "Raise the desk ramp to 0.42 at (0, 1088), then 0.10 at (1080, 1350), and deepen the radial lee at (260, 1260) r 420 to multiply 0.5."}
+    ],
+    "round1_asks": [
+      {"ask": "tone curve so bezel top/left land at large dots and bottom/right small", "status": "not fixed on the bezel (major above)"},
+      {"ask": "desk darkest field as a lee grade, not a reserve", "status": "reserve gone (fixed), grade too weak (polish)"},
+      {"ask": "lit nosing strip at the desk edge", "status": "fixed, a row of large dots at y 1080 reads in the thumb"},
+      {"ask": "desk linear ramp", "status": "present but too weak (polish)"},
+      {"ask": "filled ACK crescent", "status": "fixed"},
+      {"ask": "regressions", "status": "none found"}
+    ],
+    "strengths": [
+      "The ask breaks by sense after 'audited,' and fills the quiet dark band",
+      "The gold ACK button: gradient crown, filled crescent, guard ring and a soft contact cast. It's the one lit object and it stops the eye in the thumb",
+      "The tag with a blank line under PROPOSED",
+      "The 10x10 grid still reads through the screen at 432 px"
+    ],
+    "score_0_10": 7.2
+  }
+]

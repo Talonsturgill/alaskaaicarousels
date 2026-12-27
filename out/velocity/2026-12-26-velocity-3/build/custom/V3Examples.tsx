@@ -16,7 +16,7 @@ const Chat: React.FC<{film: FilmData; f: number; from: number; dur: number}> = (
   const t = clamp01((f - from) / Math.max(1, dur));
   return (
     <>
-      <g transform={camT(lerp(1.0, 1.05, EASE.inOut(t)), 540, 720)}>
+      <g transform={camT(lerp(1.0, 1.05, EASE.inOut(t)), 540, 420)}>
         <rect x={250} y={420} width={580} height={640} rx={40} fill={NAVY} stroke={PAPER} strokeOpacity={0.5} strokeWidth={5} />
         <rect x={250} y={420} width={580} height={86} rx={40} fill={SEA} opacity={0.9} />
         <text x={540} y={478} fontFamily={MONO} fontSize={48} fontWeight={700} fill={NAVY} textAnchor="middle">CHATBOT</text>
@@ -40,7 +40,7 @@ const Chat: React.FC<{film: FilmData; f: number; from: number; dur: number}> = (
           </g>
         )}
       </g>
-      <Chip x={540} y={300} text="EXAMPLES THE NOTICE LISTS" k={lab} color={PAPER} fg={INK} />
+      <Chip x={540} y={326} text="EXAMPLES THE NOTICE LISTS" k={lab} color={PAPER} fg={INK} />
     </>
   );
 };

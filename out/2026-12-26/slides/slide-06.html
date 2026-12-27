@@ -164,16 +164,19 @@ window.renderReady = (async () => {
     const RES = [72, 1272, 208, 38];                                  // the fixture reserve, rounded 6
     const inRes = (x, y) => x > RES[0] - 3 && x < RES[0] + RES[2] + 3 && y > RES[1] - 3 && y < RES[1] + RES[3] + 3;
     const ok = (x, y) => x > -6 && x < 1086 && y > 950 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
-    const DSEP = 3.5, DTEST = 2.5, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(420 / CELL);
+    const DSEP = 3.5, DTEST = 0.5 * DSEP, DTHIN = 0.7 * DSEP, MINLEN = 40, TAPER = 6, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(420 / CELL);
     const grid = Array.from({ length: GW * GH }, () => []);
     const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 945) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
-    const clear = (x, y, d, line, idx) => {
-      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 945) / CELL), rr2 = d * d;
+    /* fix round 2: the test returns the nearest neighbour's distance (DSEP when none is near),
+     * or 0 when a neighbour is closer than d, so a converging line can thin instead of stopping */
+    const near = (x, y, d, line, idx) => {
+      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 945) / CELL), rr2 = d * d; let m2 = DSEP * DSEP;
       for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
         if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         for (const p of grid[j * GW + i]) { if (p[2] === line && Math.abs(p[3] - idx) < 12) continue;
-          const dx = p[0] - x, dy = p[1] - y; if (dx * dx + dy * dy < rr2) return false; } }
-      return true; };
+          const dx = p[0] - x, dy = p[1] - y, q = dx * dx + dy * dy; if (q < rr2) return 0; if (q < m2) m2 = q; } }
+      return Math.sqrt(m2); };
+    const clear = (x, y, d, line, idx) => near(x, y, d, line, idx) > 0;
     const dir = (x, y, px, py) => {
       const gx = at(G, x + 1, y) - at(G, x - 1, y), gy = at(G, x, y + 1) - at(G, x, y - 1);
       let tx = -gy, ty = gx; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
@@ -188,12 +191,13 @@ window.renderReady = (async () => {
         for (let n = 0; n < 1600; n++) {
           const a = dir(x, y, px, py), mx = x + a[0] * 0.45, my = y + a[1] * 0.45, b = dir(mx, my, a[0], a[1]);
           const nx = x + b[0] * 0.9, ny = y + b[1] * 0.9;
-          if (!ok(nx, ny) || !clear(nx, ny, DTEST, id, h === 0 ? n : -n)) break;
-          half[h].push([nx, ny]); x = nx; y = ny; px = b[0]; py = b[1];
+          const nd = ok(nx, ny) ? near(nx, ny, DTEST, id, h === 0 ? n : -n) : 0;
+          if (!nd) break;
+          half[h].push([nx, ny, Math.min(1, Math.max(0, (nd - DTEST) / (DTHIN - DTEST)))]); x = nx; y = ny; px = b[0]; py = b[1];
         }
       });
-      const pts = half[1].reverse().concat([[sx, sy]], half[0]);
-      if (pts.length < 9) return null;
+      const pts = half[1].reverse().concat([[sx, sy, 1]], half[0]);
+      if ((pts.length - 1) * 0.9 < MINLEN) return null;      // fix round 2: no fragment under 40 px
       pts.forEach((p, k) => { const c = cellOf(p[0], p[1]); if (c >= 0) grid[c].push([p[0], p[1], id, k - half[1].length]); });
       lines.push(pts); return pts; };
     const queue = [];
@@ -207,14 +211,28 @@ window.renderReady = (async () => {
     /* stroke each line in short runs, weight and value from the hillshade */
     const lerp = (a, b, t) => Math.round(a + (b - a) * t);
     oc.lineCap = 'round'; oc.lineJoin = 'round';
-    for (const pts of lines) for (let k = 0; k + 1 < pts.length; k += 3) {
-      const e = Math.min(pts.length - 1, k + 3), mxp = pts[(k + e) >> 1], s = shade(mxp[0], mxp[1]);
+    /* fix round 2: where a line runs close to a neighbour it thins to the 0.6 px floor instead of
+     * stopping (clearance c, 0 at the stop distance, 1 at 0.7 DSEP), and every line end tapers over
+     * its last 6 px, width to nothing and alpha to half, so no end reads as a blunt dash */
+    /* weight and clearance are averaged ALONG the line over about 17 px, so rough foothill shade
+     * swells and thins a line smoothly and never chops it into alternating bright and dim dashes */
+    const along = (a, r) => { const o = new Float32Array(a.length); let acc = 0, n = 0;
+      for (let q = 0; q < a.length + r; q++) { if (q < a.length) { acc += a[q]; n++; } if (q - 2 * r - 1 >= 0) { acc -= a[q - 2 * r - 1]; n--; }
+        const m = q - r; if (m >= 0 && m < a.length) o[m] = acc / n; } return o; };
+    for (const pts of lines) { const L = pts.length - 1;
+     const sv = along(pts.map(p => shade(p[0], p[1])), 9), cv = along(pts.map(p => p[2]), 8);
+     for (let k = 0; k + 1 < pts.length; k += 3) {
+      const e = Math.min(pts.length - 1, k + 3), m = (k + e) >> 1, s = sv[m];
       const t = Math.round(Math.pow(s, 1.4) * 10) / 10;   // eleven inks, so the frame's paint census stays countable
-      oc.lineWidth = 0.6 + t * 1.6;
+      const c = cv[m];
+      const endD = Math.min((k + e) / 2, L - (k + e) / 2) * 0.9, tp = Math.min(1, endD / TAPER);
+      oc.lineWidth = (0.6 + t * 1.6 * c) * (0.15 + 0.85 * tp);
+      oc.globalAlpha = 0.5 + 0.5 * tp;
       const al = 0.7 + 0.3 * t;   // alpha pre-mixed over the land ground, so overlapping run ends never stack into beads
       oc.strokeStyle = `rgb(${lerp(0x14, lerp(0x7A, 0xE6, t), al)},${lerp(0x1E, lerp(0x89, 0xEC, t), al)},${lerp(0x28, lerp(0x94, 0xF1, t), al)})`;
       oc.beginPath(); oc.moveTo(pts[k][0], pts[k][1]); for (let q = k + 1; q <= e; q++) oc.lineTo(pts[q][0], pts[q][1]); oc.stroke();
-    }
+     } }
+    oc.globalAlpha = 1;
     /* the fixture reserve: a calm rounded plate of land ground, a 6 px feather, line ends stop at it */
     oc.save(); oc.shadowColor = '#0E171F'; oc.shadowBlur = 6 * 2; oc.fillStyle = '#0E171F';
     oc.beginPath(); oc.roundRect(RES[0], RES[1], RES[2], RES[3], 6); oc.fill(); oc.restore();

@@ -43,7 +43,7 @@ const V3Gate: React.FC<Props> = ({film, shot, frame: f}) => {
         </g>
         <text x={540} y={690} fontFamily={MONO} fontSize={48} fontWeight={700} fill={GOLD} textAnchor="middle" opacity={bar}>LOW-INCOME TAG ONLY</text>
       </g>
-      <Chip2 x={540} y={300} lines={['ABOUT $3.47 MILLION', 'NATIONWIDE, EXPECTED']} k={lab} color={PAPER} fg={NAVY} />
+      <Chip2 x={540} y={336} lines={['ABOUT $3.47 MILLION', 'NATIONWIDE, EXPECTED']} k={lab} color={PAPER} fg={NAVY} />
     </Frame>
   );
 };

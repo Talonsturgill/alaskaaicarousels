@@ -21,7 +21,7 @@ const Page: React.FC<{month: string; day: string; red?: boolean}> = ({month, day
 const V3Calendar: React.FC<Props> = ({film, shot, frame: f}) => {
   const flipAt = at(film, 'l4', 'February');
   const flip = EASE.inOut(clamp01((f - (flipAt - sec(0.3))) / sec(0.3)));
-  const seal = ramp(f, at(film, 'l4', '2027') - sec(0.14), 0.16, EASE.accel);
+  const seal = ramp(f, at(film, 'l4', '2027') - sec(0.2), 0.16, EASE.accel);
   const lab = ramp(f, at(film, 'l4', '2027') + sec(0.55), 0.25);
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const sy = Math.cos(flip * Math.PI);
@@ -37,8 +37,9 @@ const V3Calendar: React.FC<Props> = ({film, shot, frame: f}) => {
           </g>
         )}
         {seal > 0 && (
-          <g opacity={seal} transform={`translate(540 ${lerp(300, 920, seal)})`}>
-            <rect x={-330} y={-40} width={660} height={80} rx={14} fill={CORAL} stroke={PAPER} strokeWidth={4} />
+          <g opacity={Math.min(1, seal * 3)} transform={`translate(540 ${lerp(960, 912, seal)})`}>
+            {/* Judge T5 (cut round 2): an opaque navy plate (paper on navy 14.9:1) that rises only within the page foot, below the 26. */}
+            <rect x={-300} y={-40} width={600} height={80} rx={14} fill={NAVY} stroke={CORAL} strokeWidth={5} />
             <text x={0} y={18} fontFamily={MONO} fontSize={52} fontWeight={800} fill={PAPER} textAnchor="middle">ROUND CLOSES</text>
           </g>
         )}

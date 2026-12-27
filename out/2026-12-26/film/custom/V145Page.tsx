@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, DISP, Defs, MONOF, Plotter, Room, at, useV145Fonts} from './V145Kit';
+import {BODY, C, DISP, Defs, MONOF, Plotter, Room, at, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -37,9 +37,10 @@ const V145Page: React.FC<Props> = ({film, shot, frame}) => {
       <g transform={`translate(540 760) rotate(${-3 + 1.0 * k}) scale(${1.0 + 0.04 * k}) translate(-540 -760)`}>
         <rect x={110} y={250} width={860} height={1180} fill={PAPER} filter="url(#v145shadow)" />
         <rect x={110} y={250} width={860} height={1180} fill="none" stroke="#CFCBBF" strokeWidth={2} />
-        <text x={190} y={330} fontFamily={MONOF} fontSize={30} letterSpacing={3} fill="#5E646A">DEPARTMENT OF THE INTERIOR</text>
-        <rect x={190} y={352} width={700} height={4} fill={TXT} />
-        <Bars x={190} y={420} w={700} n={5} gap={52} seed={1} />
+        <text x={190} y={326} fontFamily={BODY} fontWeight={800} fontSize={50} letterSpacing={2} fill="#2E3338">DEPARTMENT OF</text>
+        <text x={190} y={386} fontFamily={BODY} fontWeight={800} fontSize={50} letterSpacing={2} fill="#2E3338">THE INTERIOR</text>
+        <rect x={190} y={410} width={700} height={4} fill={TXT} />
+        <Bars x={190} y={450} w={700} n={5} gap={52} seed={1} />
         {/* the highlighted line */}
         <rect x={x0} y={lineY - 7} width={660} height={14} rx={3} fill="#8E8A7E" />
         <rect x={x0 - 8} y={lineY - 22} width={Math.max(0, cx - x0 + 8)} height={44} rx={4} fill={C.gold} opacity={0.62} />

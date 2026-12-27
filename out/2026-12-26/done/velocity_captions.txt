@@ -1,0 +1,11 @@
+STATUS: SPAWN 4.6 p4 caption-check (velocity captions written, gated, not published)
+Captions: /home/user/velocity-worktree/out/velocity/2026-12-26-velocity-{1,2,3}/captions/*.txt (13 files each: linkedin, linkedin_comment, facebook, instagram, tiktok, youtube, youtube_title, x, threads, bluesky, telegram, pinterest, pinterest_title)
+Gate: caption_gate.review in publish mode (rewrite=False, hooks on) + velocity.py copy-check + PUBLIC_URL + X/Bluesky/Threads/pin limits + commas < 6.2/100 + banned words + date forms: 0 fails (log done/velocity_captions_gate.txt). Instagram words: ed1 51, ed2 44, ed3 48 (caption_words, hashtags and credit excluded).
+Music credit (link-free, per DAILY SOCIAL DELIVERY no-URL rule; full credit is drawn in each film): ed1 "K For Kool" Kuromaru CC BY 4.0; ed2 "Drummo" Deadman and Digi Hartatak CC BY 3.0; ed3 "My Always Mood" Broke For Free CC BY 3.0. X and Bluesky carry the short form. Pinterest none.
+SPAWN: fact-checker out/2026-12-26/briefs/4.6-p4-caption-check-1.md
+SPAWN: fact-checker out/2026-12-26/briefs/4.6-p4-caption-check-2.md
+SPAWN: fact-checker out/2026-12-26/briefs/4.6-p4-caption-check-3.md
+Publish (from /home/user/velocity-worktree, after captions_check.json pass and film_review.json pass/cap per edition):
+  python3 scripts/velocity_publish.py publish --edition 2026-12-26-velocity-1 --reserve carousel
+  python3 scripts/velocity_publish.py publish --edition 2026-12-26-velocity-2 --reserve carousel
+  python3 scripts/velocity_publish.py publish --edition 2026-12-26-velocity-3 --alert deadline:2027-02-26 --reserve carousel

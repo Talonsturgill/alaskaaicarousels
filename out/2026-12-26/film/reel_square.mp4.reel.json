@@ -1,0 +1,121 @@
+{
+  "path": "out/2026-12-26/film/reel_square.mp4",
+  "seconds": 34.97,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/2026-12-26/film/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.52,
+    9.3,
+    15.83,
+    21.92,
+    28.38
+  ],
+  "audio": true,
+  "music": "Unreal",
+  "track_id": "lyvo_unreal",
+  "music_log": "recorded",
+  "credit": "Music \"Unreal\" by Lyvo (Lyvo) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.49,
+  "credit_drawn_text": "Music \"Unreal\" by Lyvo / Lyvo, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-26/narration.json",
+  "narration": [
+    "Twenty seven percent of active drilling rigs had a SEMS audit in three years, Interior says.",
+    "But fifty percent of the rigs had never been audited, the rule says.",
+    "Now the proposed rule would require operators to assess their operational technology cybersecurity risk.",
+    "So the hardware and software that run platform equipment would come under it, a security rule, not AI.",
+    "Still, the Arctic OCS off Alaska shows up in one audit clause for exploratory drilling.",
+    "So comments go to the Marine Minerals Administration by February twenty second, twenty twenty seven."
+  ],
+  "heard": [
+    "27% of active drilling rigs had a sems audit in three years, interior says.",
+    "But 50% of the rigs had never been audited, the rule says.",
+    "Now, the proposed rule would require operators to assess their operational technology cybersecurity risk.",
+    "So the hardware and software that run platform equipment would come under it. A security rule, not AI.",
+    "Still, the Arctic OCS of Alaska shows up in one audit clause for exploratory drilling.",
+    "So comments go to the Marine Minerals Administration by February 22nd, 2027."
+  ],
+  "voice_seconds": 31.59,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -37.9,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 68.08,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": 0.9,
+  "pause_under_voice_db": 22.1,
+  "voiced": [
+    [
+      0.26,
+      5.16
+    ],
+    [
+      5.54,
+      8.94
+    ],
+    [
+      9.32,
+      15.48
+    ],
+    [
+      15.88,
+      21.54
+    ],
+    [
+      21.96,
+      27.52
+    ],
+    [
+      28.4,
+      33.58
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-26/film/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.0,
+    "samples": 70,
+    "mean_frame_change": 13.57,
+    "mean_change_after_pan_zoom": 14.55,
+    "cuts": 13,
+    "compositions": 12,
+    "composition_seconds": [
+      2.5,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      2.5,
+      2.5,
+      3.0,
+      3.5,
+      2.0,
+      4.5
+    ],
+    "dominant_share": 0.129,
+    "live_motion_median": 0.0805,
+    "live_motion_mean": 0.0979,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0828,
+    "opening_live_motion_median": 0.0662
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.9,
+    "first_second_lufs": -15.9,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -6.3,
+    "voice_over_music_db": 22.1
+  },
+  "lufs": -15.9,
+  "sha256": "925b36a76ba4d7cb0bf6f9e512031a4a11bac5a83d6171146bcca808148215bf"
+}

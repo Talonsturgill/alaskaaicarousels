@@ -1,0 +1,90 @@
+[
+  {
+    "slide": 4,
+    "verdict": "ship",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "04 / 07",
+      "Four numbers",
+      "from Interior's own rule",
+      "Each panel is its own whole. Don't add them.",
+      "A to C, one window is 1%. D, one per operator.",
+      "A", "27%", "of active drilling rigs had a SEMS", "audit in three years",
+      "B", "50%", "of active drilling rigs", "had never been audited",
+      "C", "15%", "the audit coverage requirement", "the rule describes",
+      "D", "64", "active operators assumed", "in Interior's analysis",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the four mini annunciators, each about 380 x 380 (D the brightest)", "where": "A x 80-460 y 300-680, B x 600-980 y 300-680, C x 80-460 y 790-1170, D x 600-980 y 790-1170", "why": "Every panel is modelled as the CRAFT PLAN row says: mitred 24 px bezel with a lit upper-left face and a dark lee lower right, grain running along each run, recessed lenses with inner gradients and a specular dot, lit lenses with a bloom and engraved bar, and a two-part #05090D cast falling down-right onto the graded steel (tiles r1c1, r2c1, r2c2, r3c2)."}
+      ,
+      "c": {"ok": true, "where": "y 790-1350", "why": "The band carries C (15 gold) and D (64 snow-lit, gradient to cool edge with a faint bloom) at full modelling with casts, labels on a hatch knockout at y 1180-1275, and graded steel running off left, right and bottom. The only plain steel is about 75 px under the labels, below the 150 px threshold."},
+      "d": {"ok": true, "where": "all six tiles read", "why": "No banding in the steel grade, the brushed streaks stop at the panel rects (r1c1, r1c2), bezel mitres meet cleanly, lenses are snapped (no stair-stepping on lens edges in r2c2, r3c2), no upscale blur. The hatch knockout's right end at x about 1000 (r2c2, r3c2) is a soft, faint edge at the margin, not a seam."}
+    },
+    "checklist_results": [
+      {"item": "A 27 gold, B 50 oxide, C 15 gold, D 64 lit, each countable at full size", "pass": true},
+      {"item": "the guard line and the unit legend present and readable at 432 px", "pass": true},
+      {"item": "every panel casts a two-part shadow onto the graded steel; the ground runs off three edges", "pass": true},
+      {"item": "no label collides with a panel below it", "pass": true},
+      {"item": "no figure on this card is divided, summed or compared by area", "pass": true},
+      {"item": "gold only on A and C", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "round 1 asks, whole panel set", "problem": "Status check on the round 1 asks. FIXED: two-part cast strengthened and now reads down-right of every bezel; grain clipped out of the panel rects, with side runs carrying vertical grain; D's recess is cool, with no warm spill on snow lenses; B line sets in two lines ending about x 997; title break authored as 'Four numbers / from Interior's own rule'; D inner gradient plus bloom present. RECONCILED: panel letters stay inline before the numeral (BUILD RECONCILIATION 04 fix line). No regression found: the counts, the colour budget and the thumb read are all intact.", "fix": "None required."},
+      {"severity": "polish", "where": "label row y 690-770, x 560-610", "problem": "A's line 'of active drilling rigs had a SEMS' ends about x 577 and B's letter starts about x 600, so the two label columns sit about 23 px apart and 'SEMS B 50%' runs together on a quick scan. The colour change carries it at 432 px.", "fix": "Optional: narrow A's and C's line box from 330 to 310 px so 'SEMS' wraps to line 2 ('of active drilling rigs had a / SEMS audit in three years'), giving a gutter of about 40 px."}
+    ],
+    "strengths": [
+      "Exact countable encodings: A 27 row-major, B 50 in the bottom five rows, C 15, D 8x8 all lit",
+      "Mitred, lit and lee bezels with two-part casts: real hardware, not flat boxes",
+      "Strict colour budget: gold only on A and C, oxide only on B, snow on D",
+      "The guard and the legend sit in the title band on plain steel and read at 432 px",
+      "At thumb size the oxide block of B is the obvious focal point"
+    ],
+    "score_0_10": 8.4
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "06 / 07",
+      "Where Alaska is in this rule,",
+      "and where it isn't",
+      "IN THE RULE",
+      "One audit clause for exploratory", "drilling on the Arctic OCS",
+      "A record of consultation with", "ANCSA corporations",
+      "NOT IN THE RULE",
+      "No named Alaska sea or project,", "and no Alaska count among the 64",
+      "64 operators assumed. The rule", "doesn't say where.",
+      "ARCTIC OCS",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the engraved north coast strip, full width", "where": "x 0-1080, y 965-1350", "why": "The coast is the true 0 m line, smooth and stroked, with Point Barrow at about x 390, which is where the stated projection puts it. The coastal plain carries an even lay and the Brooks foothills swell into heavier, brighter lines from the hillshade, so it reads as relief at full size and at 432 px. The modelling holds; the defect in its lower band is logged under d."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "The band renders the engraved coast running off the left, right and bottom edges, the ruled sea field (4 px rules visible in tiles r3c1 and r3c2) above the shoreline, and the module's key pool and cast on the steel just above. The empty steel at x 80-400, y 690-900 sits inside the dossier's declared quiet zone, and below 900 it gives way to the declared ruled sea."},
+      "d": {"ok": false, "where": "x 800-1080, y 1190-1350 (tile r3c2 lower right) and x 0-540, y 1290-1350 (tile r3c1 bottom)", "why": "At 100 percent the Brooks foothill lay breaks into a tangle of short streamline fragments, about 6 to 25 px long, with bright blunt ends pointing in mixed directions. That is scratch lay where a surface was meant. The marks stop reading as contours that follow the form and read as noise, and the lowest strip of the frame, the densest part, turns into a scribble."}
+    },
+    "checklist_results": [
+      {"item": "64 unlit windows, none lit, none detached", "pass": true},
+      {"item": "the ARCTIC OCS module is separate from the panel and carries the only gold", "pass": true},
+      {"item": "the map carries zero labels; no Beaufort, Chukchi, wells or boundary", "pass": true},
+      {"item": "geo_check passes on window.__akMap (reconciled: no __akMap declared, zero labels)", "pass": true},
+      {"item": "the coast reads as relief at 432 px and runs off three edges", "pass": true},
+      {"item": "IN and NOT IN items readable at 432 px, clear of the panel", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "coast engraving, x 800-1080 y 1190-1350 (r3c2) and x 0-540 y 1290-1350 (r3c1)", "problem": "Cause d. In the Brooks foothills the lay fragments into short broken streamlines with bright blunt ends at mixed angles: scratch lay, not a modelled surface. It's the only texture artifact on the frame, and it sits in the band 4a calls the modelled relief.", "fix": "In the slide-local streamline tracer: drop any streamline shorter than 40 design px after tracing; loosen the termination test from 2.5 px to 0.5 x dsep (1.75 px) so lines run on through the steep zone instead of stopping; and in the steepest decile let a line thin to 0.6 px at the 0.7 alpha floor rather than terminate. Taper every line end over its last 6 px (width to 0, alpha to 0.5) so no end reads as a blunt white dash. Then re-crop r3c2 and check that the foothills read as continuous contour lay."},
+      {"severity": "polish", "where": "round 1 asks", "problem": "Status check on the round 1 asks. FIXED: tone ramp removed from tone, weight from the az 315 hillshade (inverse on purpose for white ink, reconciled); smoothed true coastline with islets dropped and a single shoreline stroke; lay runs to the frame edges; headline authored 'Where Alaska is in this rule, / and where it isn't' from top 116 and clear of the counter vertically; rounded fixture reserve with feather; stronger two-part module cast plus key pool; soft elliptical highlight on the module glass. PARTIAL: the min-width/alpha floor holds on the plain, but in the foothills the lay now breaks up (the major issue above). No regression to the panel, the copy column or the module.", "fix": "See the major issue."}
+    ],
+    "strengths": [
+      "The coastline is smooth and geographically right (Barrow at about x 390), with zero labels",
+      "The ruled sea field and the even coastal-plain lay: calm and engraved, and they read at 432 px",
+      "The ARCTIC OCS module: gold the only saturated mark, bevelled bezel with screws, two-part cast and key pool, sitting on steel and never on the map",
+      "The 64 unlit lenses, equal and countable",
+      "The copy column hierarchy (grey kickers, snow items) on a clean quiet zone"
+    ],
+    "score_0_10": 7.8
+  }
+]

@@ -148,3 +148,42 @@ false because the budget can't pay for a six-line voicing.
 - Gemini: 13 of 18 for this post (no takes this stage), run 42 of 60. Revoices 0 of 2 used, can_revoice false.
 - Captions must not claim (unchanged): production use or adoption by ANTHC or LEO, any accuracy or count, an Alaska-led team,
   a real dated whale event, "brand new".
+
+## FIX stage, round 3 picture-only (2026-12-27 08:15Z to 09:05Z): NEW CUT RENDERED, NOT YET SCORED
+- 08:19Z recorded the judge's real score of the old cut (sha bf029f2d...a11f):
+  `python3 scripts/director_room.py cut 2026-12-26-velocity-1 out/velocity/2026-12-26-velocity-1/reel.mp4 --score out/velocity/2026-12-26-velocity-1/cut_score_r2.json --square out/velocity/2026-12-26-velocity-1/reel_square.mp4`
+  Exit 0. reel.mp4.room.json now reads total 73, hard_fails T1 T4, review_round 4, released_at_cap true (released_why: review
+  reached ten percent of run spend). ROOM BUG TO FIX: the `released` block still names the earlier UNSCORED record (total 0,
+  hard []) as best, because "fewest hard fails" ranks an unscored cut above a scored one. State not edited by hand.
+- Voice locked (voice_sha ab8bcab0...0f05), 0 Gemini takes (13 of 18 post, 42 of 60 run), same logged track kuromaru_k_for_kool,
+  bed_offset 130.2, real_ending true. scene_plan.json unchanged byte for byte (sha 8aef1377...c532), so no plan or animatic
+  resubmission was asked for; the room status still says passed. Validate PASS, preflight 92 of 92.
+
+### What changed (custom shots and kit.json only)
+- T1 credit over caption: kit captions off (kit.json "captions": false); V1Parts Captions draws the same cards, style and rect,
+  and ends the last card at credit_from - 0.05 s (voice end - 0.2 s = 35.07 s). Frame 1052 shows "Observer Network.", 1053 is
+  clean, the credit lands at 1054 (credit_from_s 35.12) with nothing under it.
+- T4: ILLUSTRATION tag now y 246 to 312, x 480 to 900. Every top label starts at y 330 or lower (AI LINKS RELATED EVENT REPORTS,
+  TESTED ON LEO NETWORK DATA, CAMERA, ASTRA, TEXT AND IMAGES, SAME QUERY, TWO RANKINGS), all clamped to x 120 to 900. Content
+  moved down to fit y 330 to 1110: wall rows 486/690/894 (cards 260x190), title and ring in s2-a, cards in s1-b, s4-a, s4-b.
+- f0790 (s5-b close): the text-only column and divider are hidden in the close, so no half cards at the frame edge.
+- f0740 (s5-a): query card moved to x 150, y 336, beside the SAME QUERY chip, clear of the tag.
+- f0410: FROM THE ABSTRACT is now the card's own heading inside the card (y 384), no longer over its bottom edge or near the caption.
+- Lower third: ten land variants under the shots (village shore, sea ice, river flood, spruce and smoke, eroding bluff, gravel
+  beach, tundra thaw ponds, landslide, rain on snow, bloom), each moving. s1-a and s6-a share the village so the loop matches.
+- Loop: last frame f1097 equals frame 0 (dropped card, AI frame on card 0, no threads, stamp or chips) except the licence credit,
+  which deck_reel draws to the end by rule.
+- Also: Scan peeks at the frame edges removed; Match cards pulled in so the reticle stays inside the frame; AI reticle label
+  hides while a top chip is up.
+
+### Files
+- out/velocity/2026-12-26-velocity-1/reel.mp4 sha 5c8d0876... and reel_square.mp4 sha 00cbad4a..., sound and motion pass on
+  both (checks.json shas match), voice over music 23.0 dB, 10 compositions, live motion median 0.072.
+- Stills from the new cut: build/stills_cut/ (46 full-size frames: 0, 0.5, 1, 1.5, 3 s, two per shot, last round's cited
+  frames, 1052/1053/1054 credit moment, 1097 true last frame, plus square_f0000.png), index.json count 47.
+- Custom shots build/custom/ (round 2 copies in build/custom_r2_backup). Plan stills build/stills5, build/stills6.
+- Pin unchanged (pin_art.png and pin.jpg not touched; the wall art did not need it).
+- Still lost and locked by the voice: hook_test Q2, stake_line, links_but_therefore, pace_pause, length_l3 (36.6 s file).
+
+### Next runner (after the judge writes its score of sha 5c8d0876... as cut_score_r3.json)
+`python3 scripts/director_room.py cut 2026-12-26-velocity-1 out/velocity/2026-12-26-velocity-1/reel.mp4 --score out/velocity/2026-12-26-velocity-1/cut_score_r3.json --square out/velocity/2026-12-26-velocity-1/reel_square.mp4`

@@ -1,5 +1,5 @@
 import React from 'react';
-import {EASE, W, H, clamp01, resolveAt, sec} from '../core';
+import {EASE, W, H, FPS, clamp01, resolveAt, sec, captionCards} from '../core';
 import type {FilmData} from '../core';
 import {MONO, SERIF} from '../props/props';
 
@@ -26,7 +26,7 @@ const rnd = (i: number) => {
 };
 
 // The research board: deep slate, faint grid, drifting motes with their own paths (live motion).
-export const Board: React.FC<{f: number; tint?: string}> = ({f, tint = '#12242f'}) => {
+export const Board: React.FC<{f: number; tint?: string; v?: number}> = ({f, tint = '#12242f', v = 0}) => {
   const motes = [];
   for (let i = 0; i < 70; i++) {
     const sp = 0.25 + rnd(i) * 0.9;
@@ -51,58 +51,130 @@ export const Board: React.FC<{f: number; tint?: string}> = ({f, tint = '#12242f'
       <rect x={0} y={0} width={W} height={H} fill="url(#v1bg)" />
       {grid}
       {motes}
-      <Ground f={f} />
+      <Ground f={f} v={v} />
     </g>
   );
 };
 
-// The land the reports come from, under every shot (below the square window and the captions):
-// a mountain range, a coast and a working shoreline with moving water, so the tall frame is full.
-export const Ground: React.FC<{f: number}> = ({f}) => {
+// The land the reports come from, under every shot (below the square window and the captions).
+// Each shot gets its own stretch of Alaska land, matching the kinds of event the reports describe,
+// and every variant moves (water, ice, smoke, rain), so the tall frame is full and never static.
+export const Ground: React.FC<{f: number; v?: number}> = ({f, v = 0}) => {
   const Y0 = 1262;
-  const ridge = (y: number, amp: number, ph: number) => {
+  const ridge = (y: number, amp: number, ph: number, n = 12) => {
     let d = `M0 ${y}`;
-    for (let i = 0; i <= 12; i++) {
-      const x = i * 90;
+    for (let i = 0; i <= n; i++) {
+      const x = (i * W) / n;
       const yy = y - amp * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.37 + ph)));
       d += ` L${x} ${yy}`;
     }
     return d + ` L${W} ${H} L0 ${H} Z`;
   };
-  const waves = [];
-  for (let i = 0; i < 22; i++) {
-    const row = i % 6;
-    const y = 1560 + row * 52 + (i > 11 ? 26 : 0);
-    const len = 60 + rnd(i + 5) * 90;
-    const x = ((rnd(i + 3) * W + f * (0.6 + row * 0.18)) % (W + 200)) - 100;
-    waves.push(<line key={i} x1={x} y1={y} x2={x + len} y2={y} stroke="#9fd8d0" strokeOpacity={0.16 + row * 0.03} strokeWidth={4} strokeLinecap="round" />);
+  const wave = (n: number, y0: number, step: number, col = '#9fd8d0', sp = 0.6, op = 0.16) => {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const row = i % 6;
+      const y = y0 + row * step + (i > 11 ? step / 2 : 0);
+      const len = 60 + rnd(i + 5 + v) * 90;
+      const x = ((rnd(i + 3 + v) * W + f * (sp + row * 0.18)) % (W + 200)) - 100;
+      out.push(<line key={'wv' + i} x1={x} y1={y} x2={x + len} y2={y} stroke={col} strokeOpacity={op + row * 0.03} strokeWidth={4} strokeLinecap="round" />);
+    }
+    return out;
+  };
+  const sea = (y: number, top = '#123241') => (
+    <g>
+      <defs>
+        <linearGradient id={'v1sea' + v} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={top} />
+          <stop offset="100%" stopColor="#07141b" />
+        </linearGradient>
+      </defs>
+      <rect x={0} y={y} width={W} height={H - y} fill={`url(#v1sea${v})`} />
+    </g>
+  );
+  const cabin = (x: number, y: number, i: number, tilt = 0) => (
+    <g key={'cb' + i} transform={`rotate(${tilt} ${x + 22} ${y})`}>
+      <rect x={x} y={y - 26} width={44} height={26} fill="#3a5560" />
+      <path d={`M${x - 6} ${y - 26} L${x + 22} ${y - 46} L${x + 50} ${y - 26} Z`} fill="#2a434d" />
+      <rect x={x + 16} y={y - 18} width={10} height={10} fill={AMBER} opacity={0.55 + 0.35 * Math.sin(f / 20 + i * 2)} />
+    </g>
+  );
+  const spruce = (x: number, base: number, h: number, i: number, col = '#13261f') => (
+    <path key={'sp' + i} d={`M${x} ${base - h} L${x + h * 0.22} ${base} L${x - h * 0.22} ${base} Z`} fill={col} />
+  );
+  const el: React.ReactNode[] = [];
+  const k = ((v % 10) + 10) % 10;
+  if (k === 0) { // a village shore: range, cabins, moving water
+    el.push(<path key="r1" d={ridge(Y0 + 150, 130, 0.4)} fill="#1b3442" />, <path key="r2" d={ridge(Y0 + 210, 90, 2.1)} fill="#16303b" />);
+    el.push(<path key="sn" d={`M340 ${Y0 + 30} l26 30 l-52 0 Z`} fill="#c9d8df" opacity={0.5} />, <g key="sea">{sea(1520)}</g>);
+    el.push(<path key="sh" d={`M0 1528 Q270 ${1506 + 6 * Math.sin(f / 30)} 540 1522 T1080 1516 L1080 1540 L0 1540 Z`} fill="#2d4a4f" />);
+    [[150, 1505], [300, 1515], [820, 1498]].forEach(([x, y], i) => el.push(cabin(x, y, i)));
+    el.push(...wave(22, 1560, 52));
+  } else if (k === 1) { // sea ice breaking up, floes drifting apart
+    el.push(<path key="r1" d={ridge(Y0 + 90, 70, 1.3)} fill="#2a4250" />, <g key="sea">{sea(1360, '#1b3a4a')}</g>);
+    for (let i = 0; i < 16; i++) {
+      const row = i % 4, y = 1390 + row * 120 + rnd(i) * 30;
+      const w = 120 + rnd(i + 40) * 150, dir = row % 2 ? -1 : 1;
+      const x = ((rnd(i + 9) * (W + 300) + dir * f * (0.25 + row * 0.08)) % (W + 300) + W + 300) % (W + 300) - 200;
+      el.push(<path key={'fl' + i} d={`M${x} ${y} l${w} ${8} l${-w * 0.12} ${36 + row * 8} l${-w * 0.8} ${-4} Z`} fill="#e3edf2" opacity={0.92 - row * 0.12} />);
+    }
+  } else if (k === 2) { // a river over its bank, fence posts standing in the water
+    el.push(<path key="r1" d={ridge(Y0 + 120, 110, 0.9)} fill="#22392f" />, <path key="r2" d={ridge(Y0 + 190, 60, 3.1)} fill="#2d4a36" />);
+    el.push(<rect key="riv" x={0} y={1440} width={W} height={H - 1440} fill="#5b4a37" />, ...wave(22, 1470, 60, '#d9c9a8', 1.1, 0.22));
+    for (let i = 0; i < 9; i++) el.push(<rect key={'po' + i} x={60 + i * 118} y={1450 + i * 22} width={12} height={80} fill="#2a2018" />);
+    el.push(<path key="wi" d={`M66 1480 L${66 + 8 * 118} ${1480 + 8 * 22}`} stroke="#2a2018" strokeWidth={4} />);
+  } else if (k === 3) { // spruce hills under wildfire smoke
+    el.push(<path key="r1" d={ridge(Y0 + 110, 120, 2.4)} fill="#2a2f2a" />, <rect key="gr" x={0} y={1480} width={W} height={H - 1480} fill="#17201a" />);
+    for (let i = 0; i < 5; i++) {
+      const rise = ((f * 0.5 + i * 90) % 420);
+      el.push(<ellipse key={'sm' + i} cx={120 + i * 220 + Math.sin(f / 40 + i) * 30} cy={1460 - rise} rx={150 + rise * 0.3} ry={60 + rise * 0.1} fill="#6d625c" opacity={0.42 * (1 - rise / 420)} />);
+    }
+    el.push(<circle key="sun" cx={860} cy={1330} r={36} fill="#e0573a" opacity={0.75} />);
+    for (let i = 0; i < 26; i++) el.push(spruce(10 + i * 42 + rnd(i) * 20, 1500 + (i % 3) * 40, 90 + rnd(i + 3) * 70, i));
+  } else if (k === 4) { // an eroding bluff, a cabin leaning at the edge, surf cutting in
+    el.push(<g key="sea">{sea(1430, '#1d4658')}</g>, ...wave(18, 1460, 70));
+    el.push(<path key="bl" d={`M0 1350 L560 1350 L600 1420 L585 1520 L640 1700 L620 ${H} L0 ${H} Z`} fill="#5d4a36" />);
+    el.push(<rect key="tp" x={0} y={1338} width={575} height={18} fill="#4f6b42" />, cabin(470, 1340, 7, 9));
+    for (let i = 0; i < 3; i++) { const fall = (f * 1.2 + i * 70) % 220; el.push(<circle key={'cl' + i} cx={606 + i * 10 + fall * 0.08} cy={1430 + fall} r={8} fill="#5d4a36" opacity={1 - fall / 220} />); }
+  } else if (k === 5) { // tundra flats with thaw ponds and a slump
+    el.push(<path key="r1" d={ridge(Y0 + 60, 40, 0.2)} fill="#33452e" />, <rect key="tu" x={0} y={1330} width={W} height={H - 1330} fill="#4b5a35" />);
+    for (let i = 0; i < 8; i++) el.push(<path key={'pg' + i} d={`M${i * 140} 1360 l70 120 l-50 150 l90 140`} stroke="#3a4729" strokeWidth={5} fill="none" />);
+    [[200, 1450, 90], [620, 1540, 120], [900, 1420, 60], [380, 1680, 80]].forEach(([x, y, r], i) => {
+      el.push(<ellipse key={'pd' + i} cx={x} cy={y} rx={r} ry={r * 0.32} fill="#2f5866" />);
+      el.push(<ellipse key={'gl' + i} cx={x + Math.sin(f / 20 + i) * r * 0.4} cy={y - r * 0.06} rx={r * 0.3} ry={r * 0.05} fill="#cfe8ef" opacity={0.4} />);
+    });
+    el.push(<path key="sl" d="M700 1700 Q820 1640 960 1710 Q880 1800 760 1790 Z" fill="#5b4532" />);
+  } else if (k === 6) { // mountains with a fresh landslide scar
+    el.push(<path key="mt" d={`M0 1600 L260 ${Y0 + 40} L470 1500 L700 ${Y0 + 10} L1080 1560 L1080 ${H} L0 ${H} Z`} fill="#3d4a47" />);
+    el.push(<path key="s1" d={`M215 ${Y0 + 100} L260 ${Y0 + 40} L305 ${Y0 + 100} Z`} fill="#dfe7ec" />, <path key="s2" d={`M650 ${Y0 + 80} L700 ${Y0 + 10} L755 ${Y0 + 80} Z`} fill="#dfe7ec" />);
+    el.push(<path key="sc" d={`M690 ${Y0 + 110} L725 ${Y0 + 110} L820 1720 L640 1720 Z`} fill="#7a6248" />);
+    for (let i = 0; i < 5; i++) { const t = ((f * 0.006 + i * 0.2) % 1); el.push(<circle key={'rk' + i} cx={705 + t * 60 + i * 6} cy={Y0 + 120 + t * 580} r={9} fill="#4a3b2c" />); }
+    el.push(<rect key="vl" x={0} y={1720} width={W} height={H - 1720} fill="#1f2c2a" />);
+  } else if (k === 7) { // rain falling on snow, a glaze crust forming
+    el.push(<path key="r1" d={ridge(Y0 + 120, 100, 1.8)} fill="#8796a2" />, <rect key="sn" x={0} y={1420} width={W} height={H - 1420} fill="#c7d2da" />);
+    el.push(<rect key="cr" x={0} y={1600} width={W} height={10} fill="#8fb3c8" />);
+    for (let i = 0; i < 40; i++) { const y = ((rnd(i) * 660 + f * 9) % 660) + Y0; const x = rnd(i + 50) * W; el.push(<line key={'rn' + i} x1={x} y1={y} x2={x - 8} y2={y + 34} stroke="#4f6d86" strokeWidth={3} strokeOpacity={0.7} strokeLinecap="round" />); }
+  } else if (k === 8) { // a bloom staining a bay
+    el.push(<path key="r1" d={ridge(Y0 + 110, 90, 0.7)} fill="#2a4640" />, <g key="sea">{sea(1400, '#1c4a55')}</g>);
+    [[240, 1520, 160, '#9b4a38'], [700, 1610, 200, '#6f9a44'], [460, 1760, 180, '#9b4a38']].forEach(([x, y, r, c], i) => {
+      const s = 1 + 0.06 * Math.sin(f / 16 + i);
+      el.push(<ellipse key={'bm' + i} cx={x as number} cy={y as number} rx={(r as number) * s} ry={(r as number) * 0.32 * s} fill={c as string} opacity={0.55} />);
+    });
+    el.push(...wave(14, 1430, 70, '#cfe8ef', 0.5, 0.12));
+  } else { // a gravel beach with driftwood under a low range
+    el.push(<path key="r1" d={ridge(Y0 + 140, 120, 2.7)} fill="#20384a" />, <g key="sea">{sea(1450, '#163b4d')}</g>, ...wave(16, 1480, 50));
+    el.push(<path key="be" d={`M0 1680 Q540 ${1630 + 8 * Math.sin(f / 28)} 1080 1690 L1080 ${H} L0 ${H} Z`} fill="#6e6350" />);
+    [[120, 1720, 180], [560, 1760, 240], [880, 1710, 140]].forEach(([x, y, l], i) => el.push(<line key={'dw' + i} x1={x} y1={y} x2={x + l} y2={y - 14} stroke="#a58b68" strokeWidth={12} strokeLinecap="round" />));
   }
-  const huts = [[150, 1505], [300, 1515], [820, 1498]];
   return (
     <g>
       <defs>
-        <linearGradient id="v1sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#123241" />
-          <stop offset="100%" stopColor="#07141b" />
-        </linearGradient>
         <linearGradient id="v1fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#060d12" stopOpacity={0} />
           <stop offset="100%" stopColor="#060d12" stopOpacity={0.55} />
         </linearGradient>
       </defs>
-      <path d={ridge(Y0 + 150, 130, 0.4)} fill="#1b3442" />
-      <path d={ridge(Y0 + 210, 90, 2.1)} fill="#16303b" />
-      <path d={`M${300 + 40} ${Y0 + 150 - 120} l26 30 l-52 0 Z`} fill="#c9d8df" opacity={0.5} />
-      <rect x={0} y={1520} width={W} height={H - 1520} fill="url(#v1sea)" />
-      <path d={`M0 1528 Q270 ${1506 + 6 * Math.sin(f / 30)} 540 1522 T1080 1516 L1080 1540 L0 1540 Z`} fill="#2d4a4f" />
-      {huts.map(([x, y], i) => (
-        <g key={i}>
-          <rect x={x} y={y - 26} width={44} height={26} fill="#3a5560" />
-          <path d={`M${x - 6} ${y - 26} L${x + 22} ${y - 46} L${x + 50} ${y - 26} Z`} fill="#2a434d" />
-          <rect x={x + 16} y={y - 18} width={10} height={10} fill={AMBER} opacity={0.55 + 0.35 * Math.sin(f / 20 + i * 2)} />
-        </g>
-      ))}
-      {waves}
+      {el}
       <rect x={0} y={1700} width={W} height={H - 1700} fill="url(#v1fade)" />
     </g>
   );
@@ -241,7 +313,7 @@ export const Card: React.FC<{
 };
 
 // The AI protagonist: a teal reading frame (corner brackets with a sweeping read line).
-export const Reticle: React.FC<{x: number; y: number; w: number; h: number; f: number; lock: number; read?: number; label?: boolean}> = ({x, y, w, h, f, lock, read = -1, label = true}) => {
+export const Reticle: React.FC<{x: number; y: number; w: number; h: number; f: number; lock: number; read?: number; label?: boolean; labelK?: number; labelLeft?: boolean}> = ({x, y, w, h, f, lock, read = -1, label = true, labelK = 1, labelLeft = false}) => {
   const gap = lerp(40, 0, lock);
   const L = Math.min(w, h) * 0.22;
   const sw = 7;
@@ -261,11 +333,11 @@ export const Reticle: React.FC<{x: number; y: number; w: number; h: number; f: n
           <rect x={x} y={y + h * read - 40} width={w} height={40} fill={TEAL} opacity={0.12} />
         </g>
       )}
-      {label && (() => {
-        const lx = Math.min(Math.max(x + w + 10 - 104, 120), 900 - 104);
+      {label && labelK > 0 && (() => {
+        const lx = Math.min(Math.max(labelLeft ? x - 10 : x + w + 10 - 104, 120), 900 - 104);
         const ly = y - 92;
         return (
-          <g opacity={0.7 + 0.3 * pulse}>
+          <g opacity={(0.7 + 0.3 * pulse) * labelK}>
             <rect x={lx} y={ly} width={104} height={68} rx={10} fill={TEAL} />
             <text x={lx + 52} y={ly + 51} fontFamily={MONO} fontSize={52} fontWeight={700} fill={INK} textAnchor="middle">AI</text>
           </g>
@@ -312,8 +384,31 @@ export const Chip: React.FC<{x: number; y: number; text: string; k: number; colo
 export const camT = (zoom: number, cx = 540, cy = 700, dx = 0, dy = 0) =>
   `translate(${cx + dx}, ${cy + dy}) scale(${zoom}) translate(${-cx}, ${-cy})`;
 
-export const TAG_Y = 96;
-export const Frame: React.FC<{children: React.ReactNode; tag?: boolean}> = ({children, tag = true}) => (
+export const TAG_Y = 246;
+// Captions drawn here (kit captions off) in the kit's style and rect, so the last card clears before
+// the music credit lands on the same rect (credit from the voice's end less 0.15 s; judge T1, round 2).
+export const Captions: React.FC<{film: FilmData; f: number}> = ({film, f}) => {
+  const lines = film.timing.lines;
+  if (!lines.length) return null;
+  const cards = captionCards(lines, 20);
+  const creditFrom = lines[lines.length - 1].end_s - 0.15;
+  const t = f / FPS;
+  const c = cards.filter((x, i) => {
+    const end = Math.min(x.t + x.d + 0.15, i === cards.length - 1 ? creditFrom - 0.05 : 1e9);
+    return t >= x.t + 0.03 && t < end;
+  }).pop();
+  if (!c) return null;
+  const fs = 64;
+  const w = Math.min(900, c.text.length * fs * 0.6 + 64);
+  const k = EASE.decel(clamp01((t - c.t - 0.03) / 0.12));
+  return (
+    <g opacity={k} transform={`translate(0,${(1 - k) * 8})`}>
+      <rect x={510 - w / 2} y={1130} width={w} height={104} rx={18} fill="#0A1418" stroke="#F4EEE0" strokeWidth={3} />
+      <text x={510} y={1204} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={fs} fill="#F4EEE0">{c.text}</text>
+    </g>
+  );
+};
+export const Frame: React.FC<{children: React.ReactNode; tag?: boolean; film?: FilmData; f?: number}> = ({children, tag = true, film, f}) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
     {children}
     {tag && (
@@ -322,6 +417,7 @@ export const Frame: React.FC<{children: React.ReactNode; tag?: boolean}> = ({chi
         <text x={900 - 210} y={TAG_Y + 50} fontFamily={MONO} fontSize={50} fontWeight={700} fill={AMBER} textAnchor="middle">ILLUSTRATION</text>
       </g>
     )}
+    {film && f !== undefined && <Captions film={film} f={f} />}
   </svg>
 );
 
@@ -329,13 +425,13 @@ export const Frame: React.FC<{children: React.ReactNode; tag?: boolean}> = ({chi
 export const WALL = (() => {
   const out: {x: number; y: number; p: number}[] = [];
   const xs = [130, 410, 690];
-  const ys = [400, 630, 860];
+  const ys = [486, 690, 894];
   let p = 0;
   for (const y of ys) for (const x of xs) out.push({x, y, p: p++ % 9});
   return out;
 })();
 export const CW = 260;
-export const CH = 200;
+export const CH = 190;
 export const DROP = 4; // the card that drops at frame 0 and lifts at the end
 
 const V1Parts: React.FC = () => null;

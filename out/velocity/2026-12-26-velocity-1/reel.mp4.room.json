@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 1,
+ "cut_round": 2,
  "video": "out/velocity/2026-12-26-velocity-1/reel.mp4",
  "sha256": "bf029f2d6d93d3297984fe4f848051116092f6e9a05a08b7eda0f9e4c7c1a11f",
  "voice_only_sha256": null,
@@ -9,21 +9,73 @@
  "square": "out/velocity/2026-12-26-velocity-1/reel_square.mp4",
  "plan_sha": "9ecf721362f19eaad3e577073e3bbc1e5f6bcab980c64162a8ef79be149952b5",
  "voice_sha": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
- "total": 0,
+ "total": 73,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "T1",
+  "T4"
+ ],
  "transcript_match": 0.989,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "T1",
+   "problem": "judge hard fail T1: The music credit 'Music \"K For Kool\" by Kuromaru / auboutdufil.com, CC BY 4.0, trimmed' is printed over the caption box while 'Observer Network.' is still being spoken, so the last caption words show only as a ghost under it. The captions don't run legibly to the last word.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: Text above y 240 on full frames. The ILLUSTRATION chip glyphs sit at y about 108 to 150 in every frame (f0000.png). AI LINKS RELATED EVENT REPORTS glyphs start at y about 188 (f0040.png, f0057.png). The paper title's first line starts at y about 200 (f0252.png). CAMERA at y about 198 to 240 (f0605.png). TEXT AND IMAGES at y about 218 to 262 (f0790.png). TESTED ON LEO NETWORK DATA at y about 188 (f1000.png, f1057.png). The x faults are gone: ANCHORAGE glyphs end near x 873 (f0345.png) and AI chip glyphs end near x 890 (f0860.png).",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (VOICE FAULT. Words by 3.0s are 'December 22nd, Arizona and Alaska research-' ('researchers' ends 3.326, voice_timing). Q1 and Q4 now pass: f0040.png (1.33s) shows the full report wall with the label AI LINKS RELATED EVENT REPORTS and threads linking cards. Q2 still fails: nothing said or drawn by 3s gives an Alaskan a stake, no gain or loss for anyone in Alaska.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (VOICE FAULT. Inside beat b3, l3 ('...a dead whale washed ashore', ends 17.26) goes straight to l4 ('One method fuses...', 17.56) with no but or therefore; the whale example does not cause the methods. Heard as an 'and then'.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (VOICE FAULT. None of the six lines in narration.json says who in Alaska gains or loses. The brief's stakes are never said.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, what the AI does now reads (f0040.png label, f0575.png fuse), but who it affects never shows: no frame from 0 to 36.6s draws any Alaskan or Alaska use touched by it, only authors (f0345.png) and an unpinned map (f0480.png). The meaning of 'Arizona and Alaska' at 1.9s depends on the caption. Barely, not with ease.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (VOICE FAULT. 87 words from 0.15 to 35.27s is 149 wpm, under 160; line 1 is 14 words in 6.66s (126 wpm). The 0.7s pause before l6 is there but doesn't save the item.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "loops_to_frame_0",
+   "problem": "judge: no on Loops to frame 0 (The last full frame in the index, f1057.png (35.23s), still carries the RESEARCH FRAMEWORK stamp, the threads, TESTED ON LEO NETWORK DATA and the music credit over the caption, none of which is in f0000.png. The plan's settle back to frame 0 (35.3 to 36.6s) has no frame in stills_cut/index.json, so it is unseen.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (VOICE FAULT in the main. The voice alone runs 35.27s and the file 36.61s (sound_check seconds); a velocity film is 35s at most.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   }
  ],
  "pass": false,
- "review_round": 3,
- "at": "2026-12-27T08:12:54Z",
+ "review_round": 4,
+ "at": "2026-12-27T08:19:16Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-26-velocity-1/reel.mp4",

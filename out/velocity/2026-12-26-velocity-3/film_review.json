@@ -1,4 +1,4 @@
-{"reviewer": "video-judge", "rounds": 1,
+{"reviewer": "video-judge", "rounds": 2,
  "checks": {
   "story_specific": "pass",
   "no_slideshow": "pass",
@@ -9,18 +9,18 @@
   "voice_natural": "pass",
   "captions_earned": "pass",
   "linkedin_frame": "pass",
-  "polish": "fail"
+  "polish": "pass"
  },
  "notes": {
-  "story_specific": "Every scene draws this story's own things: the Federal Register CDRLF notice (f_05.00), the 2025 vs 2026 initiative names (f_07.00), the notice's three listed examples (f_11.00 to f_15.00), the Feb 26 calendar, a gazetteer map with the three named credit unions (f_25.00) and the SAM/12 CFR bars (f_28.50)",
-  "no_slideshow": "Each shot is staged motion: column fill, card landing, stamp, strike and type-in, gate, tag, page flip, pin drop, columns pushing through. No still under a pan",
-  "clean_lettering": "f_07.00.png: the SAME $25,000 CAP label sits half under the caption box and can't be read. Every frame: the ILLUSTRATION badge is about 16 px cap height, too small at phone size. f_25.00.png: KETCHIKAN and f_28.50.png: TONGASS run past x 900. pin-01.jpg: the column outlines cut through the kicker 'APPLICATIONS CLOSE FEBRUARY 26TH, 2027'",
-  "no_generic_people": "No people drawn",
-  "true_geography": "f_25.00.png: Anchorage pin near (647,697), Palmer about 15 px north-east, Ketchikan at the south tip of the panhandle (948,805). Matches build/map.json, gazetteer via akProject, and geo_check OK",
-  "numbers_match": "$25,000, December 22nd, noon Eastern, February 26th 2027, 11:59 p.m. Eastern, about $3.47 million nationwide expected and 12 CFR part 705 all match claims C03 to C08, C05 and C17, and the narration",
-  "voice_natural": "No proper names are spoken. The transcript heard 'superintelligence' for \"Super Intelligence\" (correct) and 'open' for 'opened' in line 1, read as a d-elision into 'December' that keeps a true meaning. Taken from the transcript, not a listen",
-  "captions_earned": "Captions are short verbatim chunks (T1). The added words are labels the voice leaves out: NOON EASTERN, VOICE RESPONSE, 11:59 P.M. EASTERN, the credit union names",
-  "linkedin_frame": "square_f0.png: UP TO $25,000 over the gold column reads as a still at feed size",
-  "polish": "Fails beside the daily film. f_17.00.png: the gate shows tagged branches stopped behind the bar, which reads as the opposite of the line. f_25.00.png: the MATANUSKA VALLEY / PALMER box covers the north of the Alaska outline (y up to 442), so the state reads cut off. Plus the lettering faults above"
+  "story_specific": "Every scene draws this story's own things: the NCUA GRANT ROUND card (f_03.00.png), the 2025 and 2026 initiative names (f_07.00.png), FEDERAL TERM AI = \"Super Intelligence\" (f_09.00.png), the notice's listed examples (f_11.00.png, f_13.00.png), the low-income gate (f_16.50.png), the FEBRUARY 2027 26 calendar (f_21.00.png), the Alaska map with the named credit unions (f_25.00.png), and the SAM and 12 CFR bars (f_28.50.png)",
+  "no_slideshow": "Each shot is staged motion: the column fills, the card lands, the strike and type-in (cursor visible in f_07.00.png), the gate, the tag, the page flip, the pins, the columns push through and gather back to one. Motion check live_motion_median 0.0754, no frozen run",
+  "clean_lettering": "f_21.00.png: ROUND CLOSES is cream lettering on a translucent salmon band, barely readable, and the band covers the top of the 26. f_07.00.png: the caption reads 'AI \"Super' with an open quote and no close, splitting the quoted term, and the card's text starts at about x 113, past the x 120 safe line. Every frame: the ILLUSTRATION badge letters sit at y 125 to 165, above the y 240 safe line. About 9.6 s the SAME TECHNOLOGY label meets the caption 'word for it.' (no full frame at 9.6 s to clear it). Spelling is right everywhere I read",
+  "no_generic_people": "No people are drawn",
+  "true_geography": "build/map.json puts the label points at Anchorage (482.6, 227.7), Palmer (490.5, 218.5) and Ketchikan (719.6, 314.3) through the conicEqualArea projection. f_25.00.png: the pins sit at south-central Alaska (about x 628, y 750) and the tip of the southern panhandle (about x 870, y 847). The Ketchikan pin is labelled: TONGASS / KETCHIKAN in a box at x 586 to 894, y 967 to 1094, with a leader line to the pin. MATANUSKA VALLEY / PALMER sits above the outline and GLOBAL / ANCHORAGE below, each with its leader to the south-central pin",
+  "numbers_match": "UP TO $25,000 (f_00.00.png) and GRANT $25,000 (f_03.00.png) match C08. Technology, Cybersecurity, and Artificial Intelligence for 2025 (C13), Super Intelligence (C07, C12), VOICE RESPONSE (C10), FEBRUARY 2027 26 and the caption 'February 26th, 2027.' (C04), Global / Anchorage, Matanuska Valley / Palmer and Tongass / Ketchikan (C14 to C16), SAM REGISTRATION and 12 CFR PART 705 RULES (C06, C17). All match claims.json and the narration",
+  "voice_natural": "No proper names are spoken except Alaska. NCUA and Ketchikan are in the pronunciation list but not in the lines. No transcript was in the brief, and voice_timing.json is a syllable estimate, so this rests on the script, not on a listen",
+  "captions_earned": "The captions are short verbatim chunks (two to four words, f_02.00.png to f_28.50.png). The added words are labels the voice leaves out: NCUA GRANT ROUND, FEDERAL TERM, EXAMPLES THE NOTICE LISTS, VOICE RESPONSE, LOW-INCOME TAG ONLY, MORE CONDITIONS AHEAD, the credit union names",
+  "linkedin_frame": "square_f0.png (first frame of reel_square.mp4, 1080x1080) read at full size: ILLUSTRATION, UP TO $25,000 over the dashed ceiling and the part-filled column, centred, reads as a still at feed size. Blemish: slightly darker strips at x 0 to 62 and 1018 to 1080 show where the vertical background was fitted into the square",
+  "polish": "Better than the first cut. The gate reads the right way round (f_16.50.png), the map box no longer covers the state (f_25.00.png), the ending gathers back to frame 0 (f_last.png). Blemishes left are the ROUND CLOSES band over the 26 at 21.0 s, SAME TECHNOLOGY crowding the caption at about 9.6 s, and the side strips on the square"
  }
 }

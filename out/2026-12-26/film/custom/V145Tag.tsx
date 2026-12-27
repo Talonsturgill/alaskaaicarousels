@@ -18,8 +18,8 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
     // swings in from the top-left, settles on "rule" with a damped sway
     const a = EASE.decel(clamp01((f - shot.from) / Math.max(1, tR - shot.from)));
     const t = Math.max(0, f - tR);
-    const rot = f < tR ? -38 * (1 - a) : 7 * Math.exp(-t / 14) * Math.sin(t / 3.2);
-    const y = 300 + 260 * a;
+    const rot = f < tR ? -12 * (1 - a) : 5 * Math.exp(-t / 14) * Math.sin(t / 3.2);
+    const y = 560;
     const bok: React.ReactNode[] = [];
     for (let i = 0; i < 18; i++) {
       const bx = 80 + ((i * 197) % 960);
@@ -58,7 +58,7 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
       <Tag x={540} y={470} rot={sway} w={640} wireLen={300}>
         <g opacity={st.o} transform={`translate(371 245) rotate(-5) scale(${st.s}) translate(-371 -245)`}>
           <rect x={156} y={200} width={430} height={84} rx={8} fill="none" stroke="#1B3A52" strokeWidth={6} />
-          <text x={371} y={258} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={40} letterSpacing={1} textLength={380} lengthAdjust="spacingAndGlyphs" fill="#1B3A52">SECURITY RULE</text>
+          <text x={371} y={258} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={52} letterSpacing={1} textLength={390} lengthAdjust="spacingAndGlyphs" fill="#1B3A52">SECURITY RULE</text>
         </g>
       </Tag>
       {f < tR + sec(0.7) ? <Press x={591} face={face} w={470} color="#1B3A52" /> : null}

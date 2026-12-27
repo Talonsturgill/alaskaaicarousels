@@ -1,0 +1,123 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "The software",
+      "that runs",
+      "the platform",
+      "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.",
+      "PROPOSED",
+      "03 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the controller rack (PSU, CPU with brass keyswitch, eight I/O cards with green terminal blocks) on the DIN rail", "where": "x 240-1040, y 420-900", "why": "Tiles r2c1 and r2c2: powder-coat cards graded by the work lamp, 4x2 LED windows, recessed label holders with engraved rules, brass screws with specular dots on every terminal, vented PSU, brass key at RUN with position ticks, soft VSM cast onto the galvanized plate and a dark contact line at the chassis foot. It is the best-modelled thing on the frame, as the CRAFT PLAN row asks."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "Tiles r3c1 and r3c2: wires sweep above the body into a lit grey duct, defocused, with its fingers and wire ends, and the lower DIN run carries 22 sharp feed-through terminals (2 blue), an end stop and field wires running off the bottom edge. The body sits on the graded backplate. This is a lit foreground plane of real hardware with events in it, as 4a promised."},
+      "d": {"ok": false, "where": "tile r3c2 top-left, design x 600-660, y 900-960", "why": "The focus-slice boundary shows on the wire bundle. The sharp black and blue PSU wires run right along y ~945 and stop dead in a cut stub at about x 625 (r3c2 tile x ~170, y ~95). The same wires reappear as a heavily blurred bundle starting at x ~640, with no defocus ramp between them. At 100 percent this reads as a seam, two depth slices meeting, not as a wire going out of focus. All other tiles are clean: the r1c1 lip, the r1c2 strip housing, the r2 cards and screws and the r3c2 rail terminals show no banding, moire or stair-stepping."}
+    },
+    "checklist_results": [
+      {"item": "the chassis reads as a controller rack at 160 px (cards on a rail, the keyswitch)", "pass": true},
+      {"item": "three depth planes separable at 432 px: blurred strip, sharp chassis, blurred duct", "pass": true},
+      {"item": "contact shadow where the chassis meets the rail", "pass": true},
+      {"item": "body in seven lines or fewer, on a calm graded patch, clear of the duct", "pass": false},
+      {"item": "\"not AI\" present in the body", "pass": true},
+      {"item": "the frame is the brightest of the deck by mean L*", "pass": true},
+      {"item": "gold only on the one pilot light", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "body text right ends, design x 520-615, y 990-1060 and y 1180-1220 (tile r3c2 left edge: 'and', 'rules.', 'control-')",
+        "problem": "The elliptical plate-shade grade that replaced the box reserve does not reach the right end of the body lines. 'and' (line 1), 'rules.' (line 2) and 'control-' (line 6) sit on the lit galvanized plate, roughly #6E757B to #80878D. #F4F8FF body text at 30 px on that measures about 3.5 to 4.4:1, under 4.5:1. The dossier promised #1E262D under the text (about 13:1). On the thumb the right ends of those lines visibly thin out.",
+        "fix": "Widen the plate-shade ellipse so it covers the measured glyph rect plus 40 px (x 40 to 660, y 960 to 1270), with its core at or below #2A333B under every glyph run. Feather it over 60 px so no edge returns. Alternatively, keep the ellipse and add a second soft grade, centred at (580, 1100) with r 120, at 0.5 multiply."
+      },
+      {
+        "severity": "major",
+        "where": "wire bundle entering the duct, design x 600-660, y 900-960 (tile r3c2 top-left)",
+        "problem": "Cause d. The black and blue PSU wires end in a cut stub at x ~625 and restart, fully blurred, at x ~640. The eleven-slice focus pull still steps hard at this depth, so the wire seems to break. Round 1 asked for a gradual defocus toward the duct. The slice count was raised, but the transition on the wires was not smoothed.",
+        "fix": "In the focus-pull compositor, crossfade adjacent slice masks over at least 40 mm of depth (smoothstep on depth between slice centres) instead of a hard depth threshold. Or route the PSU wires so they enter the bundle behind the first blurred wire, before x 600, and their ends are occluded and never seen at the slice edge. Then re-cut the tiles and check r3c2 for a continuous sharp-to-soft ramp."
+      },
+      {
+        "severity": "polish",
+        "where": "backplate left of the chassis, design x 0-240, y 420-900 (tile r2c1)",
+        "problem": "The VSM cast reads as a soft blob with a curved shoulder rather than the penumbra of a rectangular rack. It also falls to the left, which puts the lamp to the right of the deck's overhead-left key.",
+        "fix": "Optional: move the work-lamp rect slightly left of the chassis centre (x -60 mm) and reduce the VSM blur so the cast keeps a straighter top edge."
+      },
+      {
+        "severity": "polish",
+        "where": "CPU face, design x 398-428, y 803-830",
+        "problem": "A plain black square port remains on the CPU face. It is the last unmodelled rectangle on the rack.",
+        "fix": "Optional: give it a 1 px lit lower lip and an inner RJ45 key notch, or delete it."
+      }
+    ],
+    "strengths": [
+      "Round 1 asks fixed: body column 540 px, 7 lines, right edge ~x 610, with the vertical tubes gone; real VSM casts; folded steel lip at the top seam with a lit top and front face (r1c1); 4x2 LED windows, engraved label holders and a brass key at RUN; a lit grey duct; the lower rail with feed-through terminals and field wires off the bottom; a smooth backplate with no visible spangle hatch; the strip housing with soft lit edges (r1c2).",
+      "No regressions found against round 1 strengths.",
+      "The blurred gold pilot light at top right is the only gold and carries the deck motif. Keep its size and position.",
+      "The headline sits on the dark back panel, clean, with no geometry under it.",
+      "The rack's terminal-screw speculars and card shading are the deck's best modelling. Do not touch the chassis."
+    ],
+    "score_0_10": 7.9
+  },
+  {
+    "slide": 5,
+    "verdict": "ship",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "About $10,845",
+      "per company per year,",
+      "Interior estimates",
+      "004271",
+      "PROPOSED",
+      "4,271",
+      "PAPERWORK HOURS A YEAR",
+      "$8,263,110",
+      "ESTIMATED TOTAL,",
+      "UNDISCOUNTED",
+      "Interior's estimates, each set on its own basis.",
+      "05 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the elapsed-hour meter: cushion flange, chrome bezel, drum window", "where": "x 290-790, y 390-900", "why": "Tiles r2c1 and r2c2: a turned chrome bezel with concentric specular rings, its own crescent cast onto the flange at lower right, a raised chrome drum-window frame lit along its top with a dark step under the lip, drums with curvature gradients, dim leading zeros, domed slotted screws with contact shadows, a flange rim line upper left and a down-right cast onto the brushed panel (contact dL 8.0). It is the best-modelled object on the frame. The flange face and dial are quiet, but they are modelled, not flat bars."},
+      "c": {"ok": true, "where": "y 940-1350", "why": "4a declares the BREATHER, and the band renders what it promised: two equal plates with lit top and left bevels and soft down-right casts, a guard line, the seam groove with its lit lip at y ~1210, four domed screws with casts, and brushed steel grading toward lee off three edges. The band below the seam is about 135 px, under 150, and holds the screws and the fixture."},
+      "d": {"ok": true, "where": "", "why": "I read all six tiles. The brushed steel streaks run horizontally, with the panel (r1c1, r2c2), and show no banding, moire or seam. The chrome rings and drum frame are antialiased with no stair-stepping (r2c1, r2c2). The type is crisp. The one small drawing slip, plate bevel lines that stop short of the rounded corners, is logged as polish below. It is not a texture artifact."}
+    },
+    "checklist_results": [
+      {"item": "the meter reads as an hour meter at 160 px", "pass": true},
+      {"item": "the drum digits are legible at 432 px and match C19 (004271 / 4,271)", "pass": true},
+      {"item": "two plates exactly equal in size", "pass": true},
+      {"item": "no operator count and no annualized figure on this frame", "pass": true},
+      {"item": "flange and plates carry contact shadows; steel runs off three edges", "pass": true},
+      {"item": "slide body carries data-breather", "pass": true},
+      {"item": "gold only on the index tick", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "polish",
+        "where": "plate bevels, design x ~485-500 and ~985-1000 at y ~961, and the left edges at y ~1100-1110 (tiles r3c1, r3c2)",
+        "problem": "The lit 1.5 px top and left bevel lines stop about 7 px short of each rounded corner instead of turning round the radius. The #0A141E bottom and right lee bevel is almost invisible on the dark steel, so the plates read lit on one side, with the cast alone doing the lee.",
+        "fix": "Optional: stroke the lit bevel as a rounded-rect path clipped to the top-left half (around the corner radius), and lift the lee bevel to #05090D at 2 px so it separates from the steel."
+      },
+      {
+        "severity": "polish",
+        "where": "dial face inside the bezel, design x 390-690, y 470-560 and 690-820",
+        "problem": "The dial above and below the drums is near-flat black. Only a faint key reflection marks the glass.",
+        "fix": "Optional: raise the 2D glass reflection to a soft upper-left arc at 0.12 opacity so the window reads as glazed at 432 px."
+      }
+    ],
+    "strengths": [
+      "Every round 1 major fixed: a raised chrome drum-window frame with AO, a #2A3540 flange with a rim line and a clipped two-part cast, two-tone plates with casts and domed screws, a seam groove with a lit lip and screw casts, and the authored three-line headline.",
+      "Round 1 polish fixed: headline line 1 ends near x 680, far clear of the counter.",
+      "The gold index tick is the frame's only gold and sits exactly on the drum window's top centre.",
+      "The drums read 004271 with dim leading zeros, legible on the thumb.",
+      "The tag hangs from the upper-left flange screw on a wire with its own cast. Keep it.",
+      "No regressions found."
+    ],
+    "score_0_10": 8.4
+  }
+]

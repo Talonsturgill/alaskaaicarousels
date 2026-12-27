@@ -2,13 +2,13 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {Chip, Frame, at, camT, lerp, ramp, rnd, GOLD, INK, PAPER, TEAL, MONO} from './V2Parts';
+import {Chip, Frame, Tag, at, camT, lerp, ramp, rnd, GOLD, INK, PAPER, TEAL, MONO} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s3-b: what the category covers, drawn as an illustration (not an Alaska farm). Overhead crop rows; a
 // teal AI grid reads the rows cell by cell, landing on "AI"; a satellite pass sweeps a sensing band.
-const GX = 132, GY = 470, COLS = 6, ROWS = 4, CS = 136;
+const GX = 132, GY = 540, COLS = 6, ROWS = 4, CS = 136;
 const V2Scan: React.FC<Props> = ({film, shot, frame: f}) => {
   const t = clamp01((f - shot.from) / shot.dur);
   const zoom = lerp(1.14, 1.0, EASE.inOut(t));
@@ -62,19 +62,19 @@ const V2Scan: React.FC<Props> = ({film, shot, frame: f}) => {
         )}
       </g>
       {sat > 0 && sat < 1 && (
-        <g transform={`translate(${sx}, 300)`}>
+        <g transform={`translate(${sx}, 352)`}>
           <rect x={-70} y={-12} width={44} height={24} fill="#7aa7c7" />
           <rect x={26} y={-12} width={44} height={24} fill="#7aa7c7" />
           <rect x={-22} y={-22} width={44} height={44} rx={6} fill={PAPER} />
           <line x1={0} y1={22} x2={0} y2={40} stroke={PAPER} strokeWidth={4} />
         </g>
       )}
-      <g>
-        <rect x={GX + COLS * CS - 104} y={GY - 86} width={104} height={62} rx={10} fill={TEAL} opacity={gridOn} />
-        <text x={GX + COLS * CS - 52} y={GY - 41} fontFamily={MONO} fontSize={38} fontWeight={800} fill={INK} textAnchor="middle" opacity={gridOn}>AI</text>
+      <g opacity={gridOn}>
+        <rect x={760} y={392} width={130} height={80} rx={10} fill={TEAL} />
+        <text x={825} y={452} fontFamily={MONO} fontSize={58} fontWeight={800} fill={INK} textAnchor="middle">AI</text>
       </g>
-      <Chip x={GX} y={GY - 86} text="SATELLITE PASS" k={satLbl} color={PAPER} size={32} />
-      <text x={GX} y={GY + ROWS * CS + 66} fontFamily={MONO} fontSize={30} fill={PAPER} opacity={0.8} letterSpacing={2}>THE CATEGORY, ILLUSTRATED</text>
+      <Chip x={140} y={392} text="SATELLITE PASS" k={satLbl} color={PAPER} size={54} />
+      <Tag />
     </Frame>
   );
 };

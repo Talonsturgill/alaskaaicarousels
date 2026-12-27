@@ -1,0 +1,191 @@
+{
+ "judge": "video-judge",
+ "stage": "plan",
+ "video_sha256": "5b76a6ab07d4f902124b84e51433953d5ecfd0c9d522fa6f6afeee3e479013c6",
+ "items": {
+  "hook_test": {
+   "pass": false,
+   "evidence": "First 3s of script: 'Twenty seven percent of active drilling rigs had a SEMS' (audit arrives at 3.254s). Frames f0000/f0030/f0060/f0090: 27% OFFSHORE DRILLING RIGS, then a macro of gold windows. Q1 fails muted (27% of rigs WHAT is not on screen until the stamp at 3.254s), Q2 fails (no stake for an Alaskan before the Arctic OCS line at 22.5s). Q3 and Q4 pass (big number at frame 0)."
+  },
+  "hook_concrete_noun": {
+   "pass": true,
+   "evidence": "l1 at 0.15s: 'active drilling rigs', 'SEMS audit', a number."
+  },
+  "hook_answered": {
+   "pass": false,
+   "evidence": "hook_answered_at_s 10.766 is the word 'require'; the answer to 'what would the rule make operators do' is 'assess their operational technology cybersecurity risk', 12.05s to 15.53s, stamped WOULD BE REQUIRED at 15.347s (s3b). Set hook_answered_at_s to 15.347."
+  },
+  "first_change_1_5s": {
+   "pass": true,
+   "evidence": "s1a light wave runs the gold windows from 0.15s (f0000 dim, f0030 lit at 1.0s)."
+  },
+  "nothing_off_hook": {
+   "pass": false,
+   "evidence": "s1a 0 to 2.3s: the console LEDs under the panel blink with no job (lit pattern differs f0000, f0030, f0060) and are not in props_and_labels; moving decoration in the hook."
+  },
+  "links_but_therefore": {
+   "pass": false,
+   "evidence": "Labels say BUT/THEREFORE but the voice links b2 to b3 with 'Now' (l3 9.3s), an and-then, and b5 to b6 ('Arctic clause' THEREFORE 'comments go to MMA', l6 28.38s) does not follow causally. Locked voice, not fixable in picture."
+  },
+  "stake_line": {
+   "pass": true,
+   "evidence": "l3 9.3s names who carries the duty: 'require operators to assess their operational technology cybersecurity risk'."
+  },
+  "one_fact_per_sentence": {
+   "pass": false,
+   "evidence": "l4 15.83s carries two: OT hardware and software come under the rule (C13), and 'a security rule, not AI'. Locked voice."
+  },
+  "three_metaphors": {
+   "pass": true,
+   "evidence": "notes: annunciator windows, a pie of rigs, a checklist weighed; annunciator chosen as the story's own OT hardware."
+  },
+  "adds_beyond_words": {
+   "pass": true,
+   "evidence": "Every shot's what_it_adds field adds scale, status or reach: s1a part of 100, s2b PROPOSED status, s4b reach of all assets, s5b a separate card among many."
+  },
+  "no_static_line_over_3s": {
+   "pass": true,
+   "evidence": "Longest stretch without an event is s5b 26.034s to 28.52s (2.5s, with push in); l3 has events at 10.766, 12.6, 14.65, 15.347."
+  },
+  "one_signal_per_word": {
+   "pass": false,
+   "evidence": "'percent' 0.978s (s1a): the 27% numeral drifts into place over the first second (x moves f0000 to f0030), the light wave peaks, the camera pushes and the relay clicks, all at once."
+  },
+  "pairs_mean": {
+   "pass": true,
+   "evidence": "s1a/s1b whole to one window (scale), s2a/s2b problem to proposed fix (cause), s3a/s3b delivery to duty, s4a/s4b controller to its reach (scale)."
+  },
+  "sound_off_ease": {
+   "pass": false,
+   "evidence": "Two labels can't be read muted: s1b AUDITED IN THREE YEARS lands 3.875s and cuts at 4.14s (0.27s); s4b ALL ASSETS AND PROCESSES, INCLUDING OT lands 19.424s and cuts at 19.66s (0.24s, absent at f0575 19.167s)."
+  },
+  "verb_objective_obstacle": {
+   "pass": false,
+   "evidence": "s4c rule character: verb 'takes the SECURITY RULE stamp' against obstacle 'Half the rigs had never been audited' (pasted from s2b); the action has nothing to do with that obstacle."
+  },
+  "entrances_fit": {
+   "pass": false,
+   "evidence": "s2b 8.4s: tag coded E1 but plan says it 'swings down on its wire', a drop-in from out of frame, not on the E1 to E6 list."
+  },
+  "recurring_job": {
+   "pass": true,
+   "evidence": "Rule tag appears only on rule words: s2b 'rule says', s3a 'would require', s4c 'rule'."
+  },
+  "moving_holds_one_focal": {
+   "pass": false,
+   "evidence": "Console LEDs blink under every panel shot (s1a, s2a, s2b, s6b; pattern changes f0960 to f0990) while the 27% and the payoff date must be read; competes as a second focal motion."
+  },
+  "lengths_vary_payoff_hold": {
+   "pass": true,
+   "evidence": "Shots run 1.26s to 4.667s, every 10s window at least 2x; s6b named payoff hold, date stamps 31.312s and holds past 33.64s."
+  },
+  "half_cuts_carry": {
+   "pass": true,
+   "evidence": "6 of 12 cuts carry credibly (s1a/s1b glow, s2a/s2b oxide bokeh, s2b/s3a tag, s3a/s3b page, s3b/s4a rows, s4a/s4b pull back). Two carry fields are false: s4b names a tag not in frame (f0575), s5a names the removed hatched band."
+  },
+  "ambient_quarter": {
+   "pass": true,
+   "evidence": "No shot is drift-only; every shot has a machine or light event."
+  },
+  "j_l_cuts": {
+   "pass": true,
+   "evidence": "Voice leads each scene change by 0.14s to 0.36s (l2 5.52 vs s2a 5.75, l3 9.3 vs s3a 9.66, l5 21.92 vs s5a 22.08); music continuous."
+  },
+  "effects_count_reason": {
+   "pass": true,
+   "evidence": "6 effects in 35s (0.978, 3.254, 7.126, 15.347, 20.722, 31.312), none within 2s of another, each with a why."
+  },
+  "downbeats_real_ending": {
+   "pass": false,
+   "evidence": "music.real_ending false, fade_s 1.84: 'the bed plays to the last frame (the track is too short for its real ending)'; bed_last_20_lufs -25.9 vs -19.7."
+  },
+  "pace_pause": {
+   "pass": true,
+   "evidence": "91 words over 0.15s to 33.64s, about 163 wpm with gaps, 173 without; 0.7s pause before the payoff line l6 at 28.38s."
+  },
+  "loops_to_frame_0": {
+   "pass": true,
+   "evidence": "f1048 (34.933s) matches f0000: 27 dim gold windows, 27% OFFSHORE DRILLING RIGS, same framing."
+  },
+  "length_l3": {
+   "pass": true,
+   "evidence": "length_s 34.967, inside 20 to 35."
+  }
+ },
+ "hard_checked": {
+  "H1": "clear",
+  "H2": "clear",
+  "H3": "fail",
+  "S2": "clear",
+  "P1": "clear",
+  "P2": "clear",
+  "P4": "clear",
+  "P7": "clear",
+  "C1": "clear",
+  "C2": "clear",
+  "C4": "clear",
+  "M1": "n/a",
+  "A1": "clear",
+  "A2": "clear",
+  "A3": "clear",
+  "A5": "clear",
+  "A7": "fail",
+  "A9": "fail",
+  "T1": "n/a",
+  "T2": "clear",
+  "T4": "fail",
+  "T5": "fail",
+  "L1": "clear",
+  "D1": "clear",
+  "D2": "clear",
+  "D4": "clear",
+  "D9": "clear",
+  "FACT": "clear"
+ },
+ "hard_fails": [
+  {
+   "id": "H3",
+   "where": "s1a, 0.0s to 3.0s",
+   "evidence": "Muted at 3.0s the only words are 27% OFFSHORE DRILLING RIGS (f0000, f0060); the consequence (audited) first shows on the stamp at 3.254s. Fix: frame 0 header 27% with subline OF OFFSHORE RIGS AUDITED IN THREE YEARS (two lines, inside x 120 to 900), same on the loop frame."
+  },
+  {
+   "id": "A7",
+   "where": "s1a, 0.978s",
+   "evidence": "Relay click at 0.978s 'as the light wave reaches the 27th window', but at f0030 (1.0s) the wave's lit edge is at window 23 and windows 24 to 27 are still dim; the 27th lands about 5 frames late. Fix: retime the wave so window 27 reaches full gold on frame 29 (0.978s)."
+  },
+  {
+   "id": "A9",
+   "where": "music, last 2s (32.97s to 34.967s)",
+   "evidence": "music.real_ending false, fade_s 1.84, a fade of the bed, never the track's real ending. Fix: set skip_s so the track's own ending lands on 34.967s with fade_s 0, or take the rotation's next track that has a real ending."
+  },
+  {
+   "id": "T4",
+   "where": "s3a, 10.0s (f0300)",
+   "evidence": "The belt page header INTERIOR sits at y about 14 and the PROPOSED tag text at y about 40 to 200, above y 240. Fix: start the page on the belt already in frame (E1) with all its text at y 240 or lower, then ride down to the tray."
+  },
+  {
+   "id": "T5",
+   "where": "f0000 0.0s, f0125 4.167s, f0300 10.0s, f0410 13.667s, f0770 25.667s, f0990 33.0s",
+   "evidence": "Read from the full-size frames: nameplate EACH WINDOW IS ONE PERCENT cap height about 17 px, grey on dark (f0000); ACTIVE DRILLING RIGS and ILLUSTRATION about 24 px (f0000, f0700); DEPARTMENT OF THE INTERIOR about 24 px (f0125); INTERIOR about 16 px (f0300); OFFSHORE OPERATOR about 20 px (f0410); AUDIT tab about 18 px (f0770); PUBLIC COMMENT PERIOD about 22 px (f0990). All under 48 px type. Fix: every on-screen string at 48 px or more with 4.5:1 contrast, or drop the decorative ones (INTERIOR on the belt page)."
+  }
+ ],
+ "result": {
+  "stage": "plan",
+  "total": 57,
+  "bar": 85,
+  "hard_fails": [
+   "A7",
+   "A9",
+   "H3",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+  "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2026-12-27T08:22:36Z"
+ }
+}

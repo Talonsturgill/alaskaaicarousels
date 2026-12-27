@@ -11,6 +11,9 @@ export const GOLD = '#e8b440';
 export const CORAL = '#e2654b';
 export const SEA = '#5cc6b6';
 export const DIM = '#8d97ad';
+// Faded text: GREY on PAPER is 5.1:1, PALE on NAVY is 9.7:1 (judge T5 floor 4.5:1).
+export const GREY = '#59627a';
+export const PALE = '#b8c0d2';
 export {MONO, SERIF};
 
 export const at = (film: FilmData, line: string, word: string, occurrence?: number) =>
@@ -30,13 +33,14 @@ export const camT = (z: number, cx = 540, cy = 700, dx = 0, dy = 0) =>
   `translate(${cx + dx} ${cy + dy}) scale(${z}) translate(${-cx} ${-cy})`;
 
 // The ILLUSTRATION badge at 48 px type (the kit's own tag chip draws about 22 px, under the T5 floor, so kit.tag is "").
+// Judge T4 (cut round 2): the whole badge sits inside the y 240 safe line, box y 244 to 308; every shot keeps its labels below y 326.
 export const Badge: React.FC = () => {
   const size = 48, text = 'ILLUSTRATION';
-  const w = text.length * size * 0.61 + 40, h = size + 26;
+  const w = text.length * size * 0.61 + 40, h = size + 16, y0 = 244;
   return (
     <g>
-      <rect x={540 - w / 2} y={108} width={w} height={h} rx={10} fill="#0b1124" fillOpacity={0.88} stroke={GOLD} strokeOpacity={0.55} strokeWidth={2} />
-      <text x={540} y={108 + h / 2 + size * 0.36} fontFamily={MONO} fontSize={size} fontWeight={700} fill={GOLD} textAnchor="middle" letterSpacing={1}>{text}</text>
+      <rect x={540 - w / 2} y={y0} width={w} height={h} rx={10} fill="#0b1124" fillOpacity={0.88} stroke={GOLD} strokeOpacity={0.55} strokeWidth={2} />
+      <text x={540} y={y0 + h / 2 + size * 0.36} fontFamily={MONO} fontSize={size} fontWeight={700} fill={GOLD} textAnchor="middle" letterSpacing={1}>{text}</text>
     </g>
   );
 };

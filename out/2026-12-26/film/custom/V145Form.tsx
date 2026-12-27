@@ -26,7 +26,7 @@ const V145Form: React.FC<Props> = ({film, shot, frame}) => {
   const onL2 = typed > title1.length;
   const doneT = typed >= title1.length + title2.length;
   const park = doneT ? EASE.inOut(clamp01((f - (tT + sec(1.25))) / sec(0.3))) : 0;
-  const headX = 230 + (onL2 ? t2.length : t1.length) * 33 + 10 + park * 200;
+  const headX = 230 + (onL2 ? t2.length : t1.length) * 35 + 10 + park * 200;
   const headDrop = (onL2 ? 176 : 120) - park * 90;
   const p = pressTravel(f, tK - sec(0.7), tK, 0.3);
   const face = -200 + (962 - -200) * p;
@@ -40,10 +40,10 @@ const V145Form: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={190} y={210} width={700} height={970} fill="#E9E6DC" />
         <rect x={420} y={128} width={240} height={86} rx={16} fill="#9AA6AF" />
         <rect x={450} y={150} width={180} height={30} rx={8} fill="#5E6B75" />
-        <text x={230} y={300} fontFamily={MONOF} fontSize={24} letterSpacing={3} fill="#5E646A">OFFSHORE OPERATOR</text>
-        <text x={230} y={372} fontFamily={DISP} fontWeight={650} fontSize={46} fill="#22272B">{t1}</text>
-        <text x={230} y={428} fontFamily={DISP} fontWeight={650} fontSize={46} fill="#22272B">{t2}</text>
-        <rect x={230} y={452} width={620} height={4} fill="#22272B" />
+        <text x={230} y={312} fontFamily={BODY} fontWeight={800} fontSize={48} letterSpacing={2} fill="#3A3F44">OFFSHORE OPERATOR</text>
+        <text x={230} y={382} fontFamily={DISP} fontWeight={650} fontSize={48} fill="#22272B">{t1}</text>
+        <text x={230} y={440} fontFamily={DISP} fontWeight={650} fontSize={48} fill="#22272B">{t2}</text>
+        <rect x={230} y={462} width={620} height={4} fill="#22272B" />
         {Array.from({length: rows}).map((_, i) => {
           const y = 500 + i * 70;
           const on = scan * rows > i;

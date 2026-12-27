@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {Desk, Frame, Chip, Sheet, Ruled, at, ramp, lerp, camT, GOLD, PAPER, NAVY, INK, CORAL, DIM, SERIF, MONO} from './V3Parts';
+import {Desk, Frame, Chip, Sheet, Ruled, at, ramp, lerp, camT, GOLD, PAPER, NAVY, INK, CORAL, DIM, GREY, SERIF, MONO} from './V3Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -16,9 +16,9 @@ const V3Notice: React.FC<Props> = ({film, shot, frame: f}) => {
   return (
     <Frame>
       <Desk f={f} tint="#6a4630" />
-      <g transform={`${camT(lerp(1.08, 1.0, EASE.inOut(t)), 540, 700)} translate(${shake} 0)`}>
-        <Sheet x={130} y={330} w={820} h={720} rot={-2}>
-          <text x={170} y={392} fontFamily={MONO} fontSize={30} fontWeight={700} fill={DIM}>FEDERAL REGISTER</text>
+      <g transform={`${camT(lerp(1.04, 1.0, EASE.inOut(t)), 540, 760)} translate(${shake} 0)`}>
+        <Sheet x={130} y={350} w={820} h={700} rot={-2}>
+          <text x={170} y={402} fontFamily={MONO} fontSize={40} fontWeight={700} fill={GREY}>FEDERAL REGISTER</text>
           <line x1={170} y1={410} x2={910} y2={410} stroke={INK} strokeWidth={3} />
           <text x={170} y={476} fontFamily={SERIF} fontSize={50} fontWeight={700} fill={INK}>National Credit Union</text>
           <text x={170} y={534} fontFamily={SERIF} fontSize={50} fontWeight={700} fill={INK}>Administration</text>

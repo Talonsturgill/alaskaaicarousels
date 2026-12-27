@@ -16,8 +16,8 @@ const V1Badge: React.FC<Props> = ({film, shot, frame: f}) => {
   const zoom = lerp(1.0, 1.06, EASE.inOut(clamp01((f - shot.from) / Math.max(1, shot.dur))));
   const five = [[240, 500], [420, 470], [330, 640], [190, 700], [460, 680]];
   return (
-    <Frame>
-      <Board f={f} tint="#172b30" />
+    <Frame film={film} f={f}>
+      <Board f={f} tint="#172b30" v={3} />
       <g transform={camT(zoom, 540, 650)}>
         <line x1={575} y1={lerp(650, 400, split)} x2={575} y2={lerp(650, 860, split)} stroke={PAPER} strokeWidth={4} strokeDasharray="14 12" opacity={0.5 * split} />
         {five.map(([x, y], i) => (

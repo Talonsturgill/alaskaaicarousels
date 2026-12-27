@@ -15,7 +15,7 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
   const tA = at(film, 'l1', 'audit');
   const tT = at(film, 'l1', 'three');
   const st = stamp(f, tA);
-  const lab = rise(f, tT, 0.3);
+  const lab = rise(f, shot.from, 0.3); // on screen from the cut so it reads muted (the key for the gold window)
   const p = pressTravel(f, shot.from, tA, 0.3);
   const face = -80 + (700 - -80) * p;
   const glow = 0.85 + 0.15 * Math.sin(f / 5);
@@ -45,9 +45,9 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
         {cells}
         {/* the audit stamp, ink on the steel above the lit lens */}
         <g opacity={st.o} transform={`translate(540 640) rotate(-7) scale(${st.s}) translate(-540 -640)`}>
-          <rect x={385} y={590} width={310} height={100} rx={12} fill="none" stroke="#3A2600" strokeWidth={8} />
-          <text x={540} y={630} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={38} letterSpacing={2} fill="#3A2600">SEMS</text>
-          <text x={540} y={675} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={38} letterSpacing={2} fill="#3A2600">AUDIT</text>
+          <rect x={360} y={570} width={360} height={140} rx={12} fill="none" stroke="#3A2600" strokeWidth={8} />
+          <text x={540} y={632} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={50} letterSpacing={2} fill="#3A2600">SEMS</text>
+          <text x={540} y={690} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={50} letterSpacing={2} fill="#3A2600">AUDIT</text>
         </g>
       </g>
       <Press x={540} face={face} w={360} color="#3A2600" />

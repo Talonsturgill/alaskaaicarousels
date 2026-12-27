@@ -9,7 +9,7 @@ svg#ink{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:3}
 .c{position:absolute;z-index:4}
 .m{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
-#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#B4BEC6}
 #head{left:80px;top:100px;width:900px;height:190px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 #body{left:80px;top:318px;width:850px;font-family:"Manrope",sans-serif;font-weight:500;font-size:32px;line-height:1.38;color:#F4F8FF}
 .num{font-family:"Unbounded",sans-serif;font-weight:600;font-size:44px;line-height:44px;font-variant-numeric:tabular-nums lining-nums}
@@ -55,7 +55,12 @@ window.renderReady = (async () => {
   if (AKT.webglOK()) geo = await scene();
   if (!geo) geo = flatPanel();
   g2.setTransform(2, 0, 0, 2, 0, 0);
+  labels(geo);
   if (geo.gl) {
+    /* the bezel's cast, then the desk under the lip, then the legend plate */
+    AKANN.cast2d(g2, geo.bezelF, { r: 10, core: { dx: 5, dy: 6, blur: 4, a: 0.8 }, wide: { dx: 12, dy: 15, blur: 20, a: 0.72 } });
+    AKANN.desk2d(g2, { y0: geo.deskY + 5, pool: { x: 260, y: geo.deskY + 8, r: 380, a: 0.22, color: '106,120,132' } });
+    legendPlate(geo);
     /* emissive spill as light in the room, composited in 2D: point lights over the domed glass
      * printed their own reflections as paired glints beside the lens centres. The oxide rows
      * warm the bezel's lower rail, the desk under it and the console face to its lower left;
@@ -82,8 +87,36 @@ window.renderReady = (async () => {
       grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
     AKPOST.holdInk(g2, { hex: '#FFC72C', rect: [390, 610, 560, 190] });
   }
-  labels(geo);
   return true;
+
+  function legendPlate(G) {
+    /* a screwed steel plate under the labels: key pool upper left, lee lower right, two-tone
+     * bevel and a soft cast; its right edge carries two engraved brackets, one beside the gold
+     * rows and one beside the oxide rows, so the unlit 23 between them stays unnamed */
+    const X0 = -60, Y0 = 604, X1 = 362, Y1 = 1214;
+    AKANN.plate2d(g2, { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0, r: 6, lit: '#2A3844', lee: '#141E27',
+      cast: { dx: 6, dy: 8, blur: 14, a: 0.5 }, screws: [[350, 614], [350, 1203]], screwR: 5 });
+    /* the oxide rows spill onto the plate's lower right */
+    g2.save(); g2.beginPath(); g2.rect(X0, Y0, X1 - X0, Y1 - Y0); g2.clip(); g2.globalCompositeOperation = 'screen';
+    { const sp = g2.createRadialGradient(362, 1150, 0, 362, 1150, 260); sp.addColorStop(0, 'rgba(122,52,32,0.18)'); sp.addColorStop(1, 'rgba(122,52,32,0)');
+      g2.fillStyle = sp; g2.fillRect(X0, Y0, X1 - X0, Y1 - Y0); }
+    g2.restore();
+    const lead = (window.__akLeaders || []).map(l => l.from[1]);
+    const BX = 343, half = 27;
+    [[G.rowY(0) - half + 4, G.rowY(2) + half - 4], [G.rowY(5) - half + 4, G.rowY(9) + half - 4]].forEach(([ya, yb]) => {
+      /* a bracket: short return, the run down the rows, short return; broken where a leader crosses */
+      const cuts = lead.filter(y => y > ya && y < yb).sort((a, b) => a - b);
+      let y = ya; const segs = [];
+      cuts.forEach(c => { segs.push([y, c - 6]); y = c + 6; }); segs.push([y, yb]);
+      segs.forEach(([a, b], i) => {
+        const pts = [];
+        if (i === 0) pts.push([BX - 10, a]);
+        pts.push([BX, a], [BX, b]);
+        if (i === segs.length - 1) pts.push([BX - 10, b]);
+        AKANN.groove2d(g2, pts);
+      });
+    });
+  }
 
   async function scene() {
     const R = AKT.setup(canvasEl, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: AKANN.PAL.base });
@@ -100,15 +133,17 @@ window.renderReady = (async () => {
     const caps = [280, 360, 440].map((x, i) => V.button(R, M, { x, z: 563, r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }));
     /* the desk ramp, laid over the first third of its canvas, the part this frame shows: a
      * contact pool at the console foot, the lit nosing band, then lit to lee */
-    V.desk(R, M, { zHinge: 587, len: 500, mat: M.desk([[0, 'rgba(4,8,12,0.75)'], [0.008, 'rgba(10,16,22,0.5)'],
-      [0.018, 'rgba(126,142,156,0.5)'], [0.032, 'rgba(96,112,126,0.38)'], [0.06, 'rgba(14,20,26,0.66)'], [0.19, 'rgba(6,10,14,0.8)'], [1, 'rgba(6,10,14,0.8)']]) });
-    /* the legend plate the labels are set on, its right edge a seam at x 362 */
-    { const a = cam.toWorld(-60, 604), b = cam.toWorld(362, 1214); V.plate(R, M, { x0: a[0], z0: a[1], x1: b[0], z1: b[1], inset: 16 }); }
+    /* the desk mesh keeps the lip and the shadows; its tone is painted in 2D (AKANN.desk2d) */
+    V.desk(R, M, { zHinge: 587, len: 500 });
+    /* (the legend plate is painted in 2D after the snapshot, AKANN.plate2d: the 3D groove read
+     * as a hairline box around an eventless field) */
     /* the tag has swung 6 degrees on its wire since the cover */
     const tag = V.tag(R, M, { x: 156, z: 561, w: 150, h: 40, angle: -0.105, lift: 5, anchor: [257, 7, 568] });
     /* emissive spill: the oxide rows are the frame's brightest mass and warm the lower bezel
      * lip and the desk, one light per lit row scaled by that row's count; gold warms the top */
     /* (the spill is composited in 2D after the snapshot: see renderReady) */
+    /* the bezel's cast on the face is painted in 2D (AKANN.cast2d), not the shadow map's slab */
+    pan.group.traverse(k => { if (k.isMesh && k !== pan.mullion) k.castShadow = false; });
     AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
     caps.forEach(b => AKT.contactShadow(R, b.collar, { y: 0, height: 9, blur: 2.2, darkness: 1.3, opacity: 0.85 }));
     AKT.contactShadow(R, gri.group, { y: 0, height: 9, blur: 2.4, darkness: 1.2, opacity: 0.8 });
@@ -119,7 +154,7 @@ window.renderReady = (async () => {
     const gridL = cam.toScreen(135 - 330, 0)[0];
     const bz = AKT.screenBox(R, pan.bezel), tb = AKT.screenBox(R, tag.card);
     const tc = tag.corners.map(c => P(...c));
-    return { gl: true, lens, gridL, bezel: [bz.x, bz.y, bz.w, bz.h].map(Math.round),
+    return { gl: true, lens, gridL, bezel: [bz.x, bz.y, bz.w, bz.h].map(Math.round), bezelF: [bz.x, bz.y, bz.w, bz.h], deskY: cam.toScreen(0, 587)[1],
              tagBox: [tb.x, tb.y, tb.w, tb.h].map(Math.round), tagCorners: tc, rowY: r => cam.toScreen(0, 175 - 330 + 33 + r * 66)[1] };
   }
 

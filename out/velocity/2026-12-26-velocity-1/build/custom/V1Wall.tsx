@@ -23,7 +23,7 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
     retX = lerp(WALL[0].x, d.x, m);
     retY = lerp(WALL[0].y, d.y, m);
     retLock = f >= lockF ? 1 : lerp(0.35, 0.6, m);
-    zoom = lerp(1.0, 1.07, EASE.inOut(clamp01((f - from) / Math.max(1, dur))));
+    zoom = lerp(1.0, 1.04, EASE.inOut(clamp01((f - from) / Math.max(1, dur))));
     journal = ramp(f, at(film, 'l1', '22nd') - sec(0.12), 0.25);
     // the AI's job, shown before the words reach it: the new report's threads reach its relatives
     threads = clamp01((f - sec(0.25)) / sec(0.9)) * 2 / 5;
@@ -40,10 +40,12 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
     retLock = lerp(1, 0.35, fadeOut);
   }
   const links: [number, number][] = [[DROP, 0], [DROP, 2], [DROP, 7], [2, 5], [0, 6]];
+  const journalK = journal * (1 - ramp(f, from + dur - sec(0.4), 0.3));
+  const chipK = Math.max(journalK, leo);
   const ctr = (i: number) => [WALL[i].x + CW / 2, WALL[i].y + CH / 2 + (i === DROP ? dropY : 0)];
   return (
-    <Frame>
-      <Board f={f} />
+    <Frame film={film} f={f}>
+      <Board f={f} v={0} />
       <g transform={camT(zoom)}>
         {WALL.map((c, i) => {
           const bob = i === DROP ? 0 : Math.sin(f / 22 + i * 1.7) * 5;
@@ -57,7 +59,7 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
           const pulse = 0.7 + 0.3 * Math.sin(f / 5 + i);
           return <line key={'t' + i} x1={x1} y1={y1} x2={lerp(x1, x2, k)} y2={lerp(y1, y2, k)} stroke={TEAL} strokeWidth={7} strokeLinecap="round" opacity={pulse} />;
         })}
-        <Reticle x={retX} y={retY + (retX === d.x ? dropY : 0)} w={CW} h={CH} f={f} lock={retLock} />
+        <Reticle x={retX} y={retY + (retX === d.x ? dropY : 0)} w={CW} h={CH} f={f} lock={retLock} labelK={1 - chipK} />
         {stamp > 0 && (
           <g transform={`translate(540, 730) rotate(-8) scale(${lerp(1.6, 1, stamp)})`} opacity={stamp}>
             <rect x={-375} y={-62} width={750} height={124} rx={12} fill="rgba(13,27,36,0.82)" stroke={AMBER} strokeWidth={8} />
@@ -65,8 +67,8 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
           </g>
         )}
       </g>
-      <Chip x={540} y={170} text="AI LINKS RELATED EVENT REPORTS" k={journal * (1 - ramp(f, from + dur - sec(0.4), 0.3))} anchor="middle" color={TEAL} />
-      <Chip x={540} y={170} text="TESTED ON LEO NETWORK DATA" k={leo} anchor="middle" />
+      <Chip x={540} y={330} text="AI LINKS RELATED EVENT REPORTS" k={journalK} anchor="middle" color={TEAL} />
+      <Chip x={540} y={330} text="TESTED ON LEO NETWORK DATA" k={leo} anchor="middle" />
     </Frame>
   );
 };

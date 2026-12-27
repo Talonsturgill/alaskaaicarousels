@@ -16,11 +16,11 @@ const V1Astra: React.FC<Props> = ({film, shot, frame: f}) => {
   const zoom = lerp(1.0, 1.05, EASE.inOut(t));
   // candidates: [palette, near in place and time?, slot before, slot after]
   const C: [number, boolean, number, number][] = [[2, false, 0, 2], [0, true, 1, 0], [3, false, 2, 3], [5, true, 3, 1]];
-  const slotY = (s: number) => 430 + s * 175;
+  const slotY = (s: number) => 445 + s * 165;
   const spin = f / 4;
   return (
-    <Frame>
-      <Board f={f} tint="#142531" />
+    <Frame film={film} f={f}>
+      <Board f={f} tint="#142531" v={6} />
       <g transform={camT(zoom, 540, 700)}>
         <Card x={90} y={520} w={330} h={250} p={0} f={f} pin clock glow={0.9} glowColor={AMBER} />
         <g transform="translate(255, 840)">
@@ -31,12 +31,12 @@ const V1Astra: React.FC<Props> = ({film, shot, frame: f}) => {
         {C.map(([p, near, a, b], i) => {
           const y = lerp(slotY(a), slotY(b), k);
           const x = 520 + (near ? -20 * Math.sin(Math.PI * k) : 20 * Math.sin(Math.PI * k));
-          return <Card key={i} x={x} y={y} w={210} h={155} p={p} f={f + i * 7} pin={near} clock={near} glow={near ? k * 0.9 : 0} glowColor={AMBER} dim={near ? 0 : k * 0.6} />;
+          return <Card key={i} x={x} y={y} w={210} h={148} p={p} f={f + i * 7} pin={near} clock={near} glow={near ? k * 0.9 : 0} glowColor={AMBER} dim={near ? 0 : k * 0.6} />;
         })}
-        <line x1={460} y1={420} x2={460} y2={1110} stroke={DIM} strokeWidth={3} opacity={0.5} />
-        <rect x={505} y={slotY(0) - 15} width={240} height={2 * 175} rx={14} fill="none" stroke={TEAL} strokeWidth={5} opacity={k} />
+        <line x1={460} y1={440} x2={460} y2={1090} stroke={DIM} strokeWidth={3} opacity={0.5} />
+        <rect x={505} y={slotY(0) - 15} width={240} height={2 * 165} rx={14} fill="none" stroke={TEAL} strokeWidth={5} opacity={k} />
       </g>
-      <Chip x={540} y={300} text="ASTRA" k={head} anchor="middle" size={48} color={AMBER} fg={INK} />
+      <Chip x={540} y={334} text="ASTRA" k={head} anchor="middle" size={48} color={AMBER} fg={INK} />
     </Frame>
   );
 };

@@ -16,11 +16,11 @@ const V1Match: React.FC<Props> = ({film, shot, frame: f}) => {
   const lab = ramp(f, at(film, 'l5', 'reports') - sec(0.12), 0.25);
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const zoom = lerp(1.0, 1.08, EASE.inOut(t));
-  const ax = 80, bx = 590, y = 520, w = 410, h = 315;
+  const ax = 120, bx = 560, y = 540, w = 380, h = 292;
   const pulse = 0.75 + 0.25 * Math.sin(f / 5);
   return (
-    <Frame>
-      <Board f={f} tint="#152733" />
+    <Frame film={film} f={f}>
+      <Board f={f} tint="#152733" v={1} />
       <g transform={camT(zoom, 540, 680)}>
         <Card x={ax} y={y + Math.sin(f / 21) * 5} w={w} h={h} p={0} f={f} glow={0.9} glowColor={AMBER} />
         <Card x={bx} y={y + Math.sin(f / 21 + 2) * 5} w={w} h={h} p={9} f={f + 13} glow={thread * 0.9} glowColor={TEAL} />

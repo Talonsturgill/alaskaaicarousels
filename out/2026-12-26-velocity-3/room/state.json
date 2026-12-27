@@ -6,7 +6,7 @@
  "round": "passed",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 3,
+ "cut_round": 4,
  "suspicious": false,
  "plan_sha": "4ec06a7c598df9d6993a5b35ac1b91625038670a39cf2fcb5347215a4686d906",
  "voice_sha": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
@@ -27,9 +27,9 @@
    "total": 0,
    "hard_fails": [],
    "cut_round": 3,
-   "at": "2026-12-27T08:12:39Z",
+   "at": "2026-12-27T08:20:40Z",
    "released_at_cap": true,
-   "review_round": 3
+   "review_round": 4
   },
   "49c22208a32594911f338064dfe44ca4c1a026a79bf3f4aed95658211c863f60": {
    "sha256": "49c22208a32594911f338064dfe44ca4c1a026a79bf3f4aed95658211c863f60",
@@ -38,9 +38,9 @@
    "total": 0,
    "hard_fails": [],
    "cut_round": 3,
-   "at": "2026-12-27T08:12:39Z",
+   "at": "2026-12-27T08:20:40Z",
    "released_at_cap": true,
-   "review_round": 3,
+   "review_round": 4,
    "variant": "square",
    "film_sha256": "cad5d33cd83c02b391107953dc4dba8a8fabfcf84327f51e57caa13dae188b18"
   }
@@ -106,9 +106,18 @@
    "total": 0,
    "hard": [],
    "review_round": 3
+  },
+  {
+   "at": "2026-12-27T08:20:40Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "cad5d33cd83c02b391107953dc4dba8a8fabfcf84327f51e57caa13dae188b18",
+   "total": 0,
+   "hard": [],
+   "review_round": 4
   }
  ],
- "review_round": 3,
+ "review_round": 4,
  "cuts": [
   {
    "sha256": "031c03c8f6894b162a8a4ab467eceadd13604825eff0f8629af176faee1b62e8",
@@ -160,6 +169,25 @@
    "review_round": 3,
    "at": "2026-12-27T08:12:38Z",
    "fixes": 1
+  },
+  {
+   "sha256": "cad5d33cd83c02b391107953dc4dba8a8fabfcf84327f51e57caa13dae188b18",
+   "video": "out/velocity/2026-12-26-velocity-3/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "49c22208a32594911f338064dfe44ca4c1a026a79bf3f4aed95658211c863f60",
+   "square": "out/velocity/2026-12-26-velocity-3/reel_square.mp4",
+   "plan_sha": "4ec06a7c598df9d6993a5b35ac1b91625038670a39cf2fcb5347215a4686d906",
+   "voice_sha": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
+   "total": 93,
+   "hard_fails": [
+    "T4",
+    "T5"
+   ],
+   "cut_round": 4,
+   "review_round": 4,
+   "at": "2026-12-27T08:20:39Z",
+   "fixes": 2
   }
  ],
  "panel": "judge",
