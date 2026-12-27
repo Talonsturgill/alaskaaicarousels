@@ -58,3 +58,10 @@
 - ask payload 174,384 of 190,000 bytes (15,616 headroom). docket_dates_check clean.
 - site_build --date 2026-12-26 --out docs (364 pages). SITE SIGN-OFF: PASS, 367 pages, 18 checks. Gas watch page check PASS. browser_suites ALL PASS (ask_engine, home_ask, docket_ask, power_line, mobile_docket_map 8 devices 148 checks). Logs out/2026-12-26/p2/{signoff,gaspagecheck,browser_suites}_35.log.
 - Committed by path f86c4fdda (ledger/docket.json + rebuilt docs). Not pushed. run_state docket done; checkpoint saved.
+## Phase 5 step 1, treatment briefs written (phase5a runner): SPAWN
+- run_cost phase 5 marked. Social feedback: repo attached, read_social_feedback.py printed [] (unavailable): no experiment this week; archive writes runs/2026-12-26/social_feedback.json as [] (run_state social_feedback).
+- Lenses (12-25 was systems-illustrator/field-documentarian/editorial-essayist): 1 systems-illustrator (platform control layer, exploded), 2 data-journalist (Interior's audit shares and costs), 3 cinematographer (one platform, camera in and out). Briefs out/2026-12-26/briefs/5-1-treatment-director-{1,2,3}.md, 7 slides pitched, ~1,800 words each.
+- treatment-director has Read only: main session saves each final markdown verbatim to out/2026-12-26/treatments/treatment-{1-systems-illustrator,2-data-journalist,3-cinematographer}.md (folder exists).
+- Deck Reel room OPEN: director_room.py init 2026-12-26 --lane deck -> out/2026-12-26/room, round brief, cap 3. Producer brief.json waits for released copy (after Phase 6), so no room agent spawned now.
+- out/ is gitignored: nothing of mine to commit; checkpoint saved (directors_room_briefs). run_state directors_room in_progress.
+- Next runner: Phase 5 step 2 (judge, synthesize into selection.md), step 3 storyboard.md with CRAFT PLAN, step 4 dossier_check.py.

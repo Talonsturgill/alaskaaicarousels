@@ -1,0 +1,7 @@
+STATUS: SPAWN
+SPAWN: treatment-director out/2026-12-26/briefs/5-1-treatment-director-1.md
+SPAWN: treatment-director out/2026-12-26/briefs/5-1-treatment-director-2.md
+SPAWN: treatment-director out/2026-12-26/briefs/5-1-treatment-director-3.md
+AFTER: phase_5 step 2, reading out/2026-12-26/treatments/treatment-{1-systems-illustrator,2-data-journalist,3-cinematographer}.md (main session saves each director's last message there verbatim)
+FILES: out/2026-12-26/briefs/5-1-treatment-director-{1,2,3}.md, out/2026-12-26/treatments/ (empty), out/2026-12-26/room/state.json, out/2026-12-26/run_state.json, out/2026-12-26/HANDOFF.md
+NOTE: Deck Reel room opened (lane deck, round brief, cap 3); its first agent (producer brief.json) needs the released copy, so no room SPAWN yet. Social feedback [] (no experiment). Nothing committed: all files are under gitignored out/; checkpoint saved.
