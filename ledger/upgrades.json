@@ -4395,6 +4395,32 @@
    ],
    "verification": "scripts/freshness_gate_test.py 16 passed (reads the routine); tests/test_owner_rules.py 37 OK.",
    "rollback": "git revert b00df34f5"
+  },
+  {
+   "run_date": "2026-12-26",
+   "kind": "fix",
+   "commit": "a0bddd370",
+   "files": [
+    "prompts/routine_instructions.md"
+   ],
+   "verification": "scripts/runbook_split.py regenerated 31 files; scripts/freshness_gate_test.py and tests/test_owner_rules.py OK (both read the routine).",
+   "rollback": "git revert a0bddd370",
+   "area": "prompts/routine_instructions Phase 2",
+   "change": "Phase 2 step 2: every AI query against a federal source, Federal Register API terms included, runs \"Super Intelligence\" beside \"artificial intelligence\".",
+   "trigger": "No.145: federal documents now write Super Intelligence for AI (EO 14434); the NCUA CDRLF round surfaced only by reading the notice."
+  },
+  {
+   "run_date": "2026-12-26",
+   "kind": "fix",
+   "commit": "a0bddd370",
+   "files": [
+    "prompts/routine_instructions.md"
+   ],
+   "verification": "scripts/runbook_split.py regenerated 31 files; scripts/freshness_gate_test.py and tests/test_owner_rules.py OK (both read the routine).",
+   "rollback": "git revert a0bddd370",
+   "area": "prompts/routine_instructions Phase 3.56",
+   "change": "The governor check reads gov.alaska.gov/newsroom/ and notes the old press-releases category path is dead.",
+   "trigger": "No.145 Phase 3.56: /newsroom/category/press-releases/ returned 404."
   }
  ],
  "scan_log": [

@@ -5410,6 +5410,47 @@
         "weighted_total": 8.57,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-26",
+      "carousel_no": 145,
+      "slide_count": 7,
+      "hero_structure": "NEW: THE ANNUNCIATOR LEDGER, the story's own OT hardware as the chart, a 10x10 alarm annunciator whose lit lens windows are the data (each window 1% of active drilling rigs), front elevation through an orthographic camera",
+      "atmosphere": "NEW: NIGHT-SHIFT ISA-101 GREY, a desaturated control room under one overhead-left key (az 315, el 35), the lenses the only saturated light, a work lamp inside the open enclosure on 03",
+      "depth_technique": "lit PBR through akthree in orthographic front elevation (01, 02) and a perspective macro with a thin-lens focus pull on 03 (blurred pilot-light repoussoir, defocused duct foreground); beveled gradient-solid small multiples with two-part casts (04); raymarched SDF meter (05); akengrave coast lay fading with depth (06); 35 deg halftone panel with a cast onto wall and desk (07)",
+      "line_voice": "instrument",
+      "continuity_device": "motif:the annunciator's state changing frame to frame (27 gold, then 50 oxide, four printed panels, 64 unlit plus one ARCTIC OCS module, dark halftone with the ACK lit)",
+      "continuity_devices": [
+        "annunciator state motif",
+        "alarm-load palette arc (ISA-101: colour only when abnormal)",
+        "the PROPOSED hang tag"
+      ],
+      "hook_archetype": "NEW: THE SHARE OF A WHOLE, LIT (a regulator's own percentage drawn as lit windows of 100)",
+      "palette_family": "NEW: HMI GREY AND SIGNAL OXIDE (base #0A141E, panel steel #1B2731, brushed steel lit #4A5864, unlit lens #3A464F, oxide alarm #D9542A, manila tag #C9B98F, snow #F4F8FF; gold #FFC72C only on audited windows, audit clauses, the ACK and the Polaris)",
+      "type_pairing": "Unbounded variable wght 600 + Manrope variable wght 500 and 650; JetBrains Mono only on the counter and site fixture",
+      "narrative_structure": "argument from the record: the share lit on the machine, the worse share and what the rule would do, what OT is (not AI), the keepable four-number card, the cost as a breather, the Alaska answer exactly as the record has it, one ask about the weak link with a real date",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 4,
+        "type_temperature": 1
+      },
+      "techniques": [
+        "akannunciator shared scene module (one geometry, PBR and Canvas 2D builders)",
+        "lens states as data (AKANN.states, gold row-major, oxide reverse row-major, throws on overflow)",
+        "recessed beveled lenses with lit and lee lips and bloom",
+        "thin-lens focus pull on a PBR controller chassis",
+        "raymarched SDF elapsed-hour meter",
+        "graded halftone wall with panel cast and contact seam",
+        "coast lay fading in weight and contrast with depth",
+        "feathered thinning ellipse under the site fixture"
+      ],
+      "new_techniques_logged": [
+        "annunciator state chassis (TECHNIQUE_LIBRARY, NEW 2026-12-26)"
+      ],
+      "scores": {
+        "weighted_total": 8.13,
+        "artwork": 8
+      }
     }
   ]
 }

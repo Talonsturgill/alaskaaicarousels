@@ -1,0 +1,422 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#141E27}
+#plate{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.w{position:absolute;z-index:3}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#head{left:80px;top:100px;width:640px;height:230px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+#body{left:80px;top:990px;width:548px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.3;color:#F4F8FF}
+#tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
+</style></head>
+<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[1014,760,10,10]],"ground":[[1050,760,20,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
+<canvas id="plate" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="w" id="head">The software<br> that runs<br> the platform</div>
+<div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.</div>
+<div class="w" id="tagtxt" data-decorative>PROPOSED</div>
+<div class="w mono" id="count">03 / 07</div>
+<div class="w mono" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script type="module">
+/* SLIDE 03, the masterful depth frame. Inside an open control cabinet: a modular safety
+ * controller on its DIN rail under one work lamp, through a perspective camera 250 mm above
+ * the chassis at 1,180 mm, pitched down 12 degrees. The thin-lens focus pull is done by
+ * DEPTH SLICES: the scene is rendered five times, each clipped to a band of camera distance,
+ * and each band is blurred by its own circle of confusion (aperture 10 mm, focus 1,180 mm)
+ * and laid back to front. Units are mm. */
+const SEED = 20261226 + 3;
+const FOCUS = 1180, APER = 10, FPX = 675 / Math.tan(19 * Math.PI / 180);   // 1,960 px
+const coc = d => FPX * APER * Math.abs(d - FOCUS) / (d * FOCUS);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 60, max: 72, maxLines: 3 });
+  AK.fitText(document.getElementById('body'), { min: 27, max: 32, maxLines: 7 });
+  { const bd = document.getElementById('body'), h = bd.getBoundingClientRect().height; if (990 + h > 1256) bd.style.top = Math.round(1256 - h) + 'px'; }
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
+  const out = document.getElementById('plate'), ctx = out.getContext('2d');
+  const rnd = AK.rng(SEED);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { wire2d(); return true; }
+
+  const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+  const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 0.9, bg: 0x141E27, softShadows: 14 });
+  AKT.frame(R, { from: [-60, 250, 1180], look: [-60, 0, 0], fov: 38 });
+  R.camera.near = 50; R.camera.far = 6000; R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+  AKT.environment(R, { intensity: 0.45 });
+  const C = c => new THREE.Color(c);
+  const std = (c, m, r, o) => new THREE.MeshStandardMaterial(Object.assign({ color: C(c), metalness: m, roughness: r }, o || {}));
+  const cam = R.camera.position.clone();
+  /* the screen point (sx, sy) on the plane z = Z, for placing things by the layout map */
+  function onPlane(sx, sy, Z) {
+    const v = new THREE.Vector3(sx / 540 - 1, 1 - sy / 675, 0.5).unproject(R.camera).sub(cam).normalize();
+    const t = (Z - cam.z) / v.z; return cam.clone().add(v.multiplyScalar(t));
+  }
+
+  /* ---- the cabinet: dark back wall, galvanized mounting plate ------------------------- */
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(4000, 3000), std('#141E27', 0.1, 0.85));
+  wall.position.set(0, 0, -175); AKT.add(R, wall, { cast: false });
+  const spangle = (() => {   /* hot-dip spangle: crystalline patches a few L* apart, feathered edges */
+    const N = 1024, G = 24, cs = N / G, c = document.createElement('canvas'); c.width = N; c.height = N; const g = c.getContext('2d');
+    const seeds = []; for (let i = 0; i < G * G; i++) seeds.push([((i % G) + 0.1 + rnd() * 0.8) * cs, (Math.floor(i / G) + 0.1 + rnd() * 0.8) * cs, 0.978 + rnd() * 0.044, rnd() * Math.PI]);
+    const img = g.createImageData(N, N), d = img.data, base = [140, 150, 158];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const gx = Math.floor(x / cs), gy = Math.floor(y / cs); let d1 = 1e9, d2 = 1e9, k1 = 0, k2 = 0;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const cx2 = (gx + ox + G) % G, cy2 = (gy + oy + G) % G, sd = seeds[cy2 * G + cx2];
+        const dx = x - (sd[0] + (gx + ox - cx2) * cs), dy = y - (sd[1] + (gy + oy - cy2) * cs), q = dx * dx + dy * dy;
+        if (q < d1) { d2 = d1; k2 = k1; d1 = q; k1 = cy2 * G + cx2; } else if (q < d2) { d2 = q; k2 = cy2 * G + cx2; }
+      }
+      const e = Math.min(1, (Math.sqrt(d2) - Math.sqrt(d1)) / 5), w = 0.5 + 0.5 * (e * e * (3 - 2 * e));
+      const s1 = seeds[k1], v1 = s1[2] * (1 + 0.005 * Math.sin((x * Math.cos(s1[3]) + y * Math.sin(s1[3])) * 0.35)), v2 = seeds[k2][2];
+      const v = v1 * w + v2 * (1 - w), o = (y * N + x) * 4;
+      d[o] = base[0] * v; d[o + 1] = base[1] * v; d[o + 2] = base[2] * v; d[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); g.filter = 'none';
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.4, 1.0);
+    t.anisotropy = R.renderer.capabilities.getMaxAnisotropy();
+    return t;
+  })();
+  const pTop = onPlane(540, 372, -140).y;
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1700, 1200, 3), std('#FFFFFF', 0.35, 0.5, { map: spangle, envMapIntensity: 0.32 }));
+  plate.position.set(60, pTop - 600, -141.5); plate.userData.edgeShown = true; AKT.add(R, plate);
+  /* the enclosure's top flange: a folded steel lip along the plate's top edge, its top face lit by
+   * the lamp and its cast laid on the plate below, so the plate ends at an object, not a seam */
+  const lipM = std('#69737B', 0.3, 0.45, { envMapIntensity: 1.2 });
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(1700, 10, 52), lipM); lip.position.set(60, pTop + 5, -115); lip.userData.edgeShown = true; AKT.add(R, lip);
+  const lipFace = new THREE.Mesh(new THREE.BoxGeometry(1694, 21, 2.5), lipM); lipFace.position.set(60, pTop - 1.5, -88); AKT.add(R, lipFace);
+
+  /* ---- the DIN rail: 35 mm top hat, steel, running the plate's width ------------------- */
+  const hat = new THREE.Shape([[-17.5, 0], [-17.5, 1], [-12.5, 1], [-12.5, 7.5], [12.5, 7.5], [12.5, 1], [17.5, 1], [17.5, 0], [11.5, 0], [11.5, 6.5], [-11.5, 6.5], [-11.5, 0]].map(p => new THREE.Vector2(p[0], p[1])));
+  const railGeo = new THREE.ExtrudeGeometry(hat, { depth: 1500, bevelEnabled: false });
+  railGeo.translate(0, 0, -750);
+  /* profile u across the 35 mm (world y), v standing off the plate (world z), extruded along x */
+  railGeo.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+  railGeo.computeVertexNormals(); AKT.creaseNormals(railGeo, 40);
+  const rail = new THREE.Mesh(railGeo, std('#C2CAD0', 0.9, 0.3, { envMapIntensity: 1.6 }));
+  rail.position.set(60, -20, -140); AKT.add(R, rail);
+  /* slotted holes along the rail's web */
+  for (let x = -700; x < 820; x += 25) {
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(15, 5, 0.6), std('#2A3138', 0.2, 0.8));
+    slot.position.set(x, -20, -132.2); AKT.add(R, slot, { cast: false });
+  }
+
+  /* ---- the chassis -------------------------------------------------------------------- */
+  const powder = std('#5E6B75', 0.15, 0.55), powderDk = std('#3A464F', 0.15, 0.6);
+  const chassis = new THREE.Group(); AKT.add(R, chassis);
+  const backplane = new THREE.Mesh(new THREE.BoxGeometry(482, 304, 24), std('#252F38', 0.4, 0.5));
+  backplane.position.set(0, 0, -122); chassis.add(backplane);
+  function rounded(w, h, d, r, mat) {
+    const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.0, bevelSegments: 3, curveSegments: 5 });
+    AKT.creaseNormals(geo, 40);
+    return new THREE.Mesh(geo, mat);
+  }
+  function screwHead(r, mat) {
+    const g = new THREE.Group();
+    const h = AKT.lathe([[r, 0], [r, 0.9], [r * 0.7, 1.45], [0.01, 1.6]], mat, { segments: 28 }); h.rotation.x = Math.PI / 2; g.add(h);
+    const sl = new THREE.Mesh(new THREE.BoxGeometry(r * 1.7, r * 0.28, 0.8), std('#1A1410', 0.3, 0.7)); sl.position.z = 1.4; g.add(sl);
+    return g;
+  }
+  const brass = std('#C9A66B', 1.0, 0.3, { envMapIntensity: 1.5 }), tinned = std('#C7CDD2', 1.0, 0.28, { envMapIntensity: 1.6 });
+  const steelM = std('#B9C2C9', 0.95, 0.25, { envMapIntensity: 1.8 });
+  const wireCols = ['#2B3A55', '#8A2A22', '#2A2A2A', '#D9D3C4'];
+  const terminals = [];
+  /* end caps */
+  [-236, 236].forEach(x => { const e = rounded(8, 296, 104, 2, powderDk); e.position.set(x, 0, -110); chassis.add(e); });
+
+  /* power module, 72 mm: anodized fins over the face, a three-way power plug below */
+  (function power() {
+    const x = -196, b = rounded(70, 284, 110, 2.5, powder); b.position.set(x, 0, -110); chassis.add(b);
+    const fin = std('#56636D', 0.45, 0.42, { envMapIntensity: 1.0 });
+    for (let i = 0; i < 11; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(2.2, 118, 12), fin); f.position.set(x - 28 + i * 5.6, 72, 6); chassis.add(f); }
+    const plug = rounded(52, 70, 14, 2, std('#3F5A4E', 0.05, 0.5)); plug.position.set(x, -98, 0); chassis.add(plug);
+    [-16, 0, 16].forEach((dx, i) => { const s = screwHead(3.6, brass); s.position.set(x + dx, -86, 15); chassis.add(s);
+      terminals.push({ at: [x + dx, -133, 7], col: ['#2A2A2A', '#8C99A3', '#2B3A55'][i], r: 2.4 }); });
+    const led = new THREE.Mesh(new THREE.BoxGeometry(5, 3, 1.2), new THREE.MeshBasicMaterial({ color: C('#E8F1FF'), toneMapped: false }));
+    led.position.set(x + 22, -30, 0.7); chassis.add(led);
+  })();
+
+  /* the CPU, 42 mm: four status LEDs, the three-position keyswitch, a card slot, a port */
+  const cpuX = -139;
+  (function cpu() {
+    const x = cpuX, b = rounded(40, 284, 110, 2.5, powder); b.position.set(x, 0, -110); chassis.add(b);
+    for (let i = 0; i < 4; i++) {
+      const lit = i === 0, m = lit ? new THREE.MeshBasicMaterial({ color: C('#EAF4FF'), toneMapped: false }) : std('#1C242B', 0.1, 0.3);
+      const l = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 1.4), m); l.position.set(x - 8, 124 - i * 8, 0.8); chassis.add(l);
+    }
+    const ring = AKT.lathe([[7.5, 0], [10, 0], [10, 3.5], [8.5, 5.5], [7.5, 5.5]], steelM, { segments: 48 }); ring.rotation.x = Math.PI / 2;
+    ring.position.set(x, 60, 0); chassis.add(ring);
+    const barrel = AKT.lathe([[7.4, 0], [7.4, 4], [6.8, 6.0], [0.01, 6.2]], std('#9AA4AB', 0.95, 0.3, { envMapIntensity: 1.6 }), { segments: 48 }); barrel.rotation.x = Math.PI / 2;
+    barrel.position.set(x, 60, 0); chassis.add(barrel);
+    /* the keyway, three engraved position ticks on the ring, and a flat brass key standing out of
+     * the barrel at RUN: seen from the lens it is a lit brass bar across the cylinder */
+    const kw = new THREE.Mesh(new THREE.BoxGeometry(1.8, 9.5, 0.6), std('#06080A', 0.1, 0.9)); kw.position.set(x, 60, 6.3); kw.rotation.z = 0.62; chassis.add(kw);
+    [-0.62, 0, 0.62].forEach((a, i) => { const tk = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.5), new THREE.MeshBasicMaterial({ color: C(i === 2 ? '#F4F8FF' : '#AEB8C0') }));
+      tk.position.set(x - Math.sin(a) * 13.2, 60 + Math.cos(a) * 13.2, 1.2); tk.rotation.z = a; chassis.add(tk); });
+    const key = new THREE.Group(); key.position.set(x, 60, 6.1); key.rotation.z = 0.62; chassis.add(key);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(1.6, 7.5, 3), brass); blade.position.z = 1.5; key.add(blade);
+    const bow = rounded(3.2, 17, 15, 1.2, brass); bow.position.set(0, 0, 2.6); key.add(bow);
+    const bowHole = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 3.6, 20), std('#0B0F12', 0.1, 0.8)); bowHole.rotation.z = Math.PI / 2; bowHole.position.set(0, 4.5, 13); key.add(bowHole);
+    const slotM = new THREE.Mesh(new THREE.BoxGeometry(26, 3, 2), std('#0B1014', 0.1, 0.8)); slotM.position.set(x, -30, 0.9); chassis.add(slotM);
+    const port = rounded(16, 14, 3, 1.5, std('#0F1418', 0.2, 0.6)); port.position.set(x, -90, 0); chassis.add(port);
+    const portLip = new THREE.Mesh(new THREE.BoxGeometry(12, 1.2, 1), steelM); portLip.position.set(x, -83.5, 3.2); chassis.add(portLip);
+  })();
+
+  /* eight I/O cards, 43.75 mm: LED window, label holder, vents, latch, a removable 20-way
+   * terminal block with brass screws and wire entries */
+  const cardW = 43.75;
+  for (let k = 0; k < 8; k++) {
+    const x = -118 + cardW * (k + 0.5);
+    const b = rounded(cardW - 1.6, 284, 110, 2.2, powder); b.position.set(x, 0, -110); chassis.add(b);
+    const win = rounded(cardW - 12, 30, 0.4, 1.5, std('#151C22', 0.1, 0.3, { envMapIntensity: 0.9 })); win.position.set(x, 115, 0); chassis.add(win);
+    for (let j = 0; j < 8; j++) {
+      const on = rnd() < 0.34;
+      const m = on ? new THREE.MeshBasicMaterial({ color: C('#CDEBD5'), toneMapped: false }) : std('#34404A', 0.1, 0.35);
+      const l = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.4, 0.6), m); l.position.set(x - 7 + (j % 2) * 14, 125 - Math.floor(j / 2) * 6.5, 2.0); chassis.add(l);
+      const tx2 = new THREE.Mesh(new THREE.BoxGeometry(5, 0.7, 0.3), std('#6A757E', 0.0, 0.8)); tx2.position.set(x - 7 + (j % 2) * 14 + 5, 125 - Math.floor(j / 2) * 6.5, 1.8); chassis.add(tx2);
+    }
+    /* the label holder: a dark recessed frame, the insert inside it, engraved legend rules */
+    const labF = rounded(cardW - 11, 62, 0.3, 1.8, std('#252E36', 0.1, 0.6)); labF.position.set(x, 55, 0); chassis.add(labF);
+    const lab = rounded(cardW - 15, 56, 0.3, 1, std('#A3ACB3', 0.0, 0.8)); lab.position.set(x, 55, 0.5); chassis.add(lab);
+    [[22, 1], [13, 0.7], [4, 1], [-5, 0.55], [-14, 0.8], [-23, 0.45]].forEach(([dy, f]) => {
+      const ln = new THREE.Mesh(new THREE.BoxGeometry((cardW - 22) * f, 0.9, 0.3), std('#4E5861', 0.0, 0.9));
+      ln.position.set(x - (cardW - 22) * (1 - f) / 2, 55 + dy, 2.2); chassis.add(ln); });
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(12, 4, 5), std('#2C363E', 0.2, 0.5)); foot.position.set(x, -140, 1.5); chassis.add(foot);
+    for (let v = 0; v < 7; v++) { const s = new THREE.Mesh(new THREE.BoxGeometry(cardW - 16, 0.8, 3.5), std('#0A0E12', 0.1, 0.9)); s.position.set(x, 143.2, -10 - v * 11); chassis.add(s); }
+    const latch = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 6), powderDk); latch.position.set(x, 139, 2); chassis.add(latch);
+    const blk = rounded(cardW - 7, 122, 14, 2, std('#4F6B5E', 0.05, 0.55)); blk.position.set(x, -75, 0); chassis.add(blk);
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 2; c++) {
+      const sx = x - 8.5 + c * 17, sy = -24 - r * 11;
+      const s = screwHead(2.5, brass); s.position.set(sx, sy, 14.4); s.rotation.z = rnd() * 3; chassis.add(s);
+      const hole = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.0, 0.3), std('#0B0F12', 0.1, 0.9)); hole.position.set(sx, sy - 5, 15.3); chassis.add(hole);
+    }
+  }
+
+  for (let k = 0; k < 8; k++) {
+    const x = -118 + cardW * (k + 0.5), n = [3, 3, 2, 3, 2, 3, 2, 3][k];
+    for (let j = 0; j < n; j++) terminals.push({ at: [x - 9 + j * (18 / Math.max(1, n - 1)), -131, 7], col: wireCols[(k * 3 + j * 2) % 4], r: 1.15 });
+  }
+  /* ---- 24 ferruled wires, seeded, from the terminal entries down and forward into the duct */
+  const duct = new THREE.Group(); AKT.add(R, duct);
+  const dA = onPlane(620, 1060, 420);
+  const ductY = dA.y, ductZ = 420, ductX0 = dA.x;
+  /* every wire leaves from UNDER its terminal block, drops below the chassis, and sweeps right
+   * through the band above the body text into the duct's open top: none crosses a screw head and
+   * none enters the body's calm ground (routed by screen position, so the layout holds) */
+  const pickT = terminals;
+  pickT.forEach((t, i) => {
+    const m = std(t.col, 0.0, 0.45), [x, y, z] = t.at;
+    const fer = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 1.15, t.r * 1.15, 6, 16), tinned);
+    fer.position.set(x, y - 6, z); chassis.add(fer);
+    const sp = AKT.projectPoint(R, x, y - 10, z), j = i % 12;
+    const pts = [[x, y, z], [x, y - 9, z], [x + 1, -150 - rnd() * 6, z + 4 + rnd() * 4]];
+    let entry;
+    if (sp.x > 640) {
+      pts.push(onPlane(sp.x + 6, 922 + rnd() * 10, 90).toArray());
+      entry = Math.max(ductX0 + 30, onPlane(sp.x + 22, 1000, ductZ).x);
+    } else {
+      pts.push(onPlane(sp.x + 24, 918 + rnd() * 8, 40).toArray());
+      pts.push(onPlane(Math.max(sp.x + 150, 520 + j * 4), 930 + rnd() * 10, 140).toArray());
+      /* fix round 2: the run toward the duct ends behind the blurred drop loops (screen x 690 and
+       * on), and the wire enters the duct further along, so its turn forward, where the depth
+       * changes fastest, is hidden by the nearer loops instead of reading as a cut stub */
+      pts.push(onPlane(600 + j * 3, 940 + rnd() * 6, 200).toArray());
+      pts.push(onPlane(700 + j * 5, 946 + rnd() * 6, 290).toArray());
+      entry = ductX0 + 64 + (j % 8) * 6 + rnd() * 3;
+    }
+    const ty = ductY + 6 + rnd() * 14, tz = ductZ - 18 + rnd() * 36;
+    if (entry < ductX0 + 58) pts.push([entry, ductY + 60, tz], [entry + 18, ty + 6, tz]);
+    else pts.push([entry, ductY + 30, ductZ - 70], [entry + 6, ductY + 14, ductZ - 40], [entry + 18, ty + 4, tz - 10]);
+    pts.push([entry + 200, ty, tz], [entry + 700, ty - 2, tz]);
+    const w = AKT.tube(pts, t.r, m, { segments: 200, radial: 10, tension: 0.4 }); AKT.add(R, w, { cast: false });
+  });
+  /* the slotted PVC duct: a U channel with fingers along both walls, its near end capped */
+  (function buildDuct() {
+    const pvc = std('#7E8790', 0.0, 0.66), L = 900, H = 80, D = 70, cx = ductX0 + L / 2;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(L, 3, D), pvc); base.position.set(cx, ductY - H / 2, ductZ); duct.add(base);
+    [ductZ - D / 2, ductZ + D / 2].forEach(z => {
+      const low = new THREE.Mesh(new THREE.BoxGeometry(L, 22, 2.4), pvc); low.position.set(cx, ductY - H / 2 + 11, z); low.userData.coplanar = true; duct.add(low);
+      for (let x = ductX0 + 4; x < ductX0 + L; x += 12) { const f = new THREE.Mesh(new THREE.BoxGeometry(7, H - 22, 2.4), pvc); f.position.set(x + 3.5, ductY + 11, z); duct.add(f); }
+    });
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, H, D), pvc); cap.position.set(ductX0, ductY, ductZ); duct.add(cap);
+    /* the snap-on cover, pushed back 60 mm at the near end so the first wires show dropping in */
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(L - 60, 3, D + 6), std('#8A939C', 0.0, 0.6)); lid.position.set(cx + 30, ductY + H / 2 + 1.6, ductZ); duct.add(lid);
+    const lidLip = new THREE.Mesh(new THREE.BoxGeometry(L - 60, 9, 1.6), std('#8A939C', 0.0, 0.6)); lidLip.position.set(cx + 30, ductY + H / 2 - 3, ductZ + D / 2 + 3.6); duct.add(lidLip);
+  })();
+
+  /* ---- the rail's lower run on the plate, below the duct: an end stop and a row of feed-through
+   * terminals whose field wires leave downward, off the frame; it fills the lower right band with hardware ------- */
+  const low = new THREE.Group(); AKT.add(R, low);
+  (function lowerRun() {
+    const a0 = onPlane(668, 1232, -140), y0 = a0.y, x0 = a0.x;
+    const lr = new THREE.Mesh(railGeo.clone(), std('#C2CAD0', 0.9, 0.3, { envMapIntensity: 1.6 })); lr.position.set(x0 + 758, y0, -140); low.add(lr);
+    const stop = rounded(10, 54, 46, 2, std('#3E4A54', 0.1, 0.55)); stop.position.set(x0 + 6, y0, -140); low.add(stop);
+    const grey = std('#7C858D', 0.0, 0.62), blue = std('#3A5880', 0.0, 0.55);
+    for (let i = 0; i < 22; i++) {
+      const tx = x0 + 22 + i * 8.4, mt = (i === 6 || i === 7) ? blue : grey;
+      const tb = rounded(7.6, 50, 40, 1.2, mt); tb.position.set(tx, y0, -138); low.add(tb);
+      [14, -14].forEach(dy => { const sc = screwHead(2.0, tinned); sc.position.set(tx, y0 + dy, -96.6); low.add(sc); });
+      if (i % 2 === 0) {
+        const wc = wireCols[i % 4], w = AKT.tube([[tx, y0 - 25, -110], [tx, y0 - 34, -104], [tx + 0.5, y0 - 60, -99], [tx + 1, y0 - 120, -101], [tx + 1.5, y0 - 200, -103]], 1.0, std(wc, 0.0, 0.45), { segments: 80, radial: 8, tension: 0.4 });
+        w.userData.noCast = true; low.add(w);
+      }
+    }
+  })();
+
+  /* ---- the door edge with the pilot-light strip, nearest the lens ---------------------- */
+  const door = new THREE.Group(); AKT.add(R, door);
+  const dP = onPlane(620, 180, 680), dQ = onPlane(1000, 332, 680);
+  (function doorStrip() {
+    const y0 = dQ.y, y1 = dP.y + 20;
+    const pan = new THREE.Mesh(new THREE.BoxGeometry(260, (y1 - y0) + 30, 6), std('#3E4A54', 0.2, 0.55));
+    pan.position.set(dP.x + 120, (y0 + y1) / 2, 680); door.add(pan);
+    const panLip = new THREE.Mesh(new THREE.BoxGeometry(256, 3, 7), new THREE.MeshBasicMaterial({ color: C('#7E8A94') })); panLip.position.set(dP.x + 120, y1 + 15, 681); door.add(panLip);
+    const cy = (y0 + y1) / 2 - 4;
+    for (let i = 0; i < 4; i++) {
+      const lx = dP.x + 22 + i * 30, lit = i === 1;
+      const bez = AKT.lathe([[9, 0], [12.5, 0], [12.5, 4], [10.5, 6], [9, 6]], steelM, { segments: 40 }); bez.rotation.x = Math.PI / 2; bez.position.set(lx, cy, 683); door.add(bez);
+      const lens = AKT.lathe([[9, 0], [9, 4.5], [6, 7], [0.01, 7.5]], lit ? new THREE.MeshBasicMaterial({ color: C('#FFC72C'), toneMapped: false }) : std('#4A5660', 0.0, 0.3), { segments: 40 });
+      lens.rotation.x = Math.PI / 2; lens.position.set(lx, cy, 683); door.add(lens);
+      if (lit) door.userData.pilot = [lx, cy, 690];
+    }
+    const mush = AKT.lathe([[9, 0], [9, 8], [17, 8], [19, 10], [18, 16], [12, 21], [0.01, 22]], std('#D9542A', 0.05, 0.4), { segments: 48 });
+    mush.rotation.x = Math.PI / 2; mush.position.set(dP.x + 160, cy, 683); door.add(mush);
+  })();
+
+  /* ---- the PROPOSED tag on the keyswitch ----------------------------------------------- */
+  const tagG = new THREE.Group(); tagG.position.set(cpuX + 4, 46, 22); tagG.rotation.z = -0.06; AKT.add(R, tagG);
+  (function tag() {
+    const s = new THREE.Shape(); const w = 30, h = 78, ch = 8;
+    s.moveTo(-w / 2, -h); s.lineTo(w / 2, -h); s.lineTo(w / 2, -ch); s.lineTo(w / 2 - ch, 0); s.lineTo(-w / 2 + ch, 0); s.lineTo(-w / 2, -ch); s.lineTo(-w / 2, -h);
+    const hole = new THREE.Path(); hole.absarc(0, -7, 2.4, 0, Math.PI * 2, true); s.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: false }); AKT.creaseNormals(geo, 40); const card = new THREE.Mesh(geo, std('#C9B98F', 0, 0.92));
+    tagG.add(card); tagG.userData.card = card;
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.9, 10, 28), steelM); eye.position.set(0, -7, 1.7); tagG.add(eye);
+  })();
+  const loop = AKT.tube([[cpuX + 4, 39, 22.6], [cpuX + 1, 50, 18], [cpuX - 1, 58, 12], [cpuX + 2, 62, 8]], 0.6, steelM, { segments: 40, radial: 6 }); AKT.add(R, loop);
+
+  /* ---- light: the work lamp over the chassis, the deck's key, a front fill ------------- */
+  /* craft cycle (flow review): the lamp hangs left of the chassis centre and above it, so the
+   * chassis cast falls down and right like the deck key's on every other frame */
+  const lamp = new THREE.SpotLight(C('#FFF3E2'), 78000, 0, 0.95, 0.8, 1.5);
+  lamp.position.set(-250, 470, 320); lamp.target.position.set(40, -60, -100);
+  lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.radius = 14; lamp.shadow.blurSamples = 24; lamp.shadow.camera.near = 150; lamp.shadow.camera.far = 1600; lamp.shadow.bias = -0.0004; lamp.shadow.normalBias = 0.6;
+  R.scene.add(lamp); R.scene.add(lamp.target);
+  /* a second, weaker lamp over the duct: the PVC reads grey, lit from above, its slots occluded */
+  const dl = new THREE.SpotLight(C('#FFF3E2'), 4.2, 0, 0.5, 0.85, 0);
+  dl.position.set(ductX0 + 120, ductY + 300, ductZ + 400); dl.target.position.set(ductX0 + 110, ductY - 10, ductZ);
+  dl.castShadow = false;
+  R.scene.add(dl); R.scene.add(dl.target);
+  const key = new THREE.DirectionalLight(C('#E6EEF6'), 0.55); key.position.set(-700, 700, 700); R.scene.add(key);
+  const fill = new THREE.DirectionalLight(C('#BFD4E6'), 0.14); fill.position.set(0, 0, 1000); R.scene.add(fill);
+  R.scene.add(new THREE.HemisphereLight(C('#A9BCCD'), C('#0B1218'), 0.28));
+  /* contact: a soft occlusion print of the chassis on the plate, larger than its outline */
+  (function occl() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
+    g.filter = 'blur(26px)'; g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(70, 70, 372, 372);
+    const t = new THREE.CanvasTexture(c);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(620, 450), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.75 }));
+    m.position.set(22, -24, -139.6); m.renderOrder = 1; R.scene.add(m);
+  })();
+
+  /* groups were added empty, so give every part its shadow flags now (wires excepted: a wire's
+   * cast on the plate far below reads as loose wires from nowhere) */
+  [chassis, duct, door, low].forEach(G => G.traverse(m => { if (m.isMesh) { m.castShadow = !m.userData.noCast; m.receiveShadow = true; } }));
+  const shot = await AKT.snapshot(R);
+  if (!shot.ok) { wire2d(); return true; }
+
+  /* ---- the focus pull, five bands of camera distance ----------------------------------- */
+  const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
+  const base = fwd.dot(cam);
+  /* the bands are cut so the blur grows by at most about 0.8 device px from one band to the next
+   * (fix round 2: eleven bands stepped hard where the wires dive from the chassis to the duct), and
+   * each farther band is drawn 40 mm deeper toward the lens than its own range, under the nearer
+   * band, so a blurred band's feathered far edge always has the same wire under it, never a gap */
+  const bands = [[1120, 6000]];
+  { let u = 1180 / 1120 - 1; const uEnd = 1180 / 300 - 1;
+    while (u < uEnd) { const un = Math.min(uEnd, u + Math.max(0.057, 0.12 * u));
+      bands.push([Math.round(1180 / (1 + un)), Math.round(1180 / (1 + u))]); u = un; } }
+  const OV = 40;
+  R.renderer.setClearColor(0x000000, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  bands.forEach(([a, b], i) => {
+    const aa = i === bands.length - 1 ? a : a - OV;
+    R.renderer.clippingPlanes = [new THREE.Plane(fwd.clone(), -(base + aa)), new THREE.Plane(fwd.clone().negate(), base + b)];
+    R.scene.background = i === 0 ? C('#141E27') : null;
+    R.renderer.render(R.scene, R.camera);
+    const mid = i === 0 ? FOCUS : (a + b) / 2, sigma = i === 0 ? 0 : coc(mid) * 0.42;
+    ctx.filter = sigma > 0.3 ? `blur(${(sigma * 2).toFixed(2)}px)` : 'none';
+    ctx.drawImage(glc, 0, 0);
+    ctx.filter = 'none';
+  });
+  R.renderer.clippingPlanes = [];
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* the body's calm ground: the plate graded down under the measured text block */
+  const bb = document.getElementById('body').getBoundingClientRect();
+  (function plateShade() {   /* the plate falling into the lamp's lee: an elliptical grade, no edges */
+    ctx.save(); ctx.translate(bb.left + bb.width * 0.42, bb.top + bb.height * 0.56); ctx.scale(1, 0.62);
+    const r = bb.width * 0.98, gsh = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    gsh.addColorStop(0, 'rgba(24,32,39,0.86)'); gsh.addColorStop(0.45, 'rgba(24,32,39,0.78)'); gsh.addColorStop(0.75, 'rgba(24,32,39,0.4)'); gsh.addColorStop(1, 'rgba(24,32,39,0)');
+    ctx.fillStyle = gsh; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+    /* fix round 2: the lee carries on under the right ends of the lines, where the lamp-lit plate
+     * still showed through (measured under 4.5:1): a second soft grade, centred on the right end of
+     * the measured column, feathered out over its outer 45 percent so no edge returns */
+    ctx.save(); ctx.translate(bb.right - 30, bb.top + bb.height * 0.45); ctx.scale(1, 1.25);
+    const r2 = 150, g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, r2);
+    g2.addColorStop(0, 'rgba(24,32,39,0.62)'); g2.addColorStop(0.55, 'rgba(24,32,39,0.5)'); g2.addColorStop(1, 'rgba(24,32,39,0)');
+    ctx.fillStyle = g2; ctx.fillRect(-r2, -r2, 2 * r2, 2 * r2); ctx.restore();
+  })();
+  const hb = document.getElementById('head').getBoundingClientRect();
+  AKPOST.reserve(ctx, [[hb.left, hb.top, hb.width, hb.height]], { color: '#121B23', feather: 22, strength: 0.6 });
+  AKPOST.reserve(ctx, [[80, 1282, 170, 20]], { color: '#1A2229', feather: 6, strength: 0.5 });
+  AKPOST.grade(ctx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.08, lift: [0.008, 0.009, 0.012],
+    gain: [1.02, 1.0, 0.98], vignette: 0.18, bloom: { threshold: 0.82, strength: 0.18, radius: 7 },
+    grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
+  /* the pilot light's gold, re-stamped after the blur as a soft disc, not a sharp dot */
+  const pl = AKT.projectPoint(R, ...door.userData.pilot), cr = coc(500) * 0.5 + 14;
+  const pg = ctx.createRadialGradient(pl.x, pl.y, 0, pl.x, pl.y, cr);
+  pg.addColorStop(0, 'rgba(255,214,90,0.95)'); pg.addColorStop(0.55, 'rgba(255,199,44,0.75)'); pg.addColorStop(1, 'rgba(255,199,44,0)');
+  ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(pl.x, pl.y, cr, 0, Math.PI * 2); ctx.fill();
+  AKPOST.holdInk(ctx, { hex: '#FFC72C', rect: [Math.round(pl.x - cr - 10), Math.round(pl.y - cr - 10), Math.round(2 * cr + 20), Math.round(2 * cr + 20)] });
+
+  /* the tag's label, along the card */
+  const card = tagG.userData.card; card.updateMatrixWorld(true);
+  const top = new THREE.Vector3(0, -16, 1.7).applyMatrix4(card.matrixWorld), bot = new THREE.Vector3(0, -74, 1.7).applyMatrix4(card.matrixWorld);
+  const pt = AKT.projectPoint(R, top.x, top.y, top.z), pb = AKT.projectPoint(R, bot.x, bot.y, bot.z);
+  const ang = Math.atan2(pt.y - pb.y, pt.x - pb.x), tt = document.getElementById('tagtxt');
+  const twd = tt.getBoundingClientRect().width, len = Math.hypot(pt.x - pb.x, pt.y - pb.y), st = (len - twd) / 2;
+  const ux = Math.cos(ang), uy = Math.sin(ang);
+  tt.style.left = (pb.x + ux * st + uy * 8).toFixed(1) + 'px'; tt.style.top = (pb.y + uy * st - ux * 8).toFixed(1) + 'px';
+  tt.style.transform = `rotate(${(ang * 180 / Math.PI).toFixed(2)}deg)`;
+
+  const cb = AKT.screenBox(R, chassis), tb = AKT.screenBox(R, card), db = AKT.screenBox(R, duct);
+  window.__akMotifs = [
+    { what: 'the safety controller chassis on its DIN rail, on the focal plane', rect: [cb.x, cb.y, cb.w, cb.h].map(Math.round) },
+    { what: 'the PROPOSED tag hung on the CPU keyswitch', rect: [tb.x, tb.y, tb.w, tb.h].map(Math.round) },
+    { what: 'the one lit pilot light, blurred, nearest the lens', rect: [Math.round(pl.x - 14), Math.round(pl.y - 14), 28, 28] }];
+  window.__s03 = { chassis: cb, duct: db, pilot: pl, coc: { door: coc(500), duct: coc(760), plate: coc(1300) } };
+  return true;
+
+  function wire2d() {
+    /* designed fallback: the rack as a flat front elevation under a lamp pool */
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.fillStyle = '#141E27'; ctx.fillRect(0, 0, 1080, 1350);
+    const g = ctx.createRadialGradient(640, 640, 40, 640, 640, 700); g.addColorStop(0, '#9AA4AC'); g.addColorStop(1, '#3A444C');
+    ctx.fillStyle = g; ctx.fillRect(0, 380, 1080, 970);
+    for (let k = 0; k < 10; k++) { ctx.fillStyle = k < 2 ? '#4E5A64' : '#5E6B75'; ctx.fillRect(240 + k * 80, 420, 76, 500); ctx.fillStyle = '#4F6B5E'; ctx.fillRect(244 + k * 80, 700, 68, 200); }
+  }
+})();
+</script></body></html>

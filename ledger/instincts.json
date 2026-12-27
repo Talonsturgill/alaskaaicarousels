@@ -3361,9 +3361,25 @@
       "id": "thin-record-short-deck-holds-score",
       "learned": "2026-12-25",
       "instinct": "A ONE-SOURCE STORY SHIPS AS A SEVEN-FRAME DECK WITHOUT LOSING SCORE when every frame is carried by its own claim family and the thinness is disclosed, so cut to the claims instead of padding to nine.",
-      "evidence": "No.144: one primary source and seven deck claims, seven slides, 8.57 with no completeness penalty for the count.",
+      "evidence": "No.144: one primary source and seven deck claims, seven slides, 8.57 with no completeness penalty for the count. No.145: one primary document and fifteen deck claims, seven slides, no completeness penalty for the count (deliverable completeness 8).",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-26"
+    },
+    {
+      "id": "alaska-by-reach-caps-authenticity",
+      "learned": "2026-12-26",
+      "instinct": "WHEN THE LEAD'S ALASKA TIE IS ONE CLAUSE IN A NATIONAL RULE, EXPECT ALASKA AUTHENTICITY AT 5 WHATEVER THE CRAFT, so pick it only when no fresh Alaska-native lead survives and budget the total around that ceiling.",
+      "evidence": "No.145: a federal offshore OT rule with Alaska in it only through the Arctic OCS audit clause scored 5 on Alaska authenticity in rounds 4 and 5, the weakest criterion, and the deck shipped at 8.13, under the 8.3 house bar.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-26"
+    },
+    {
+      "id": "craft-cycle-spread-holds-art-score",
+      "learned": "2026-12-26",
+      "instinct": "A CRAFT CYCLE SPREAD THIN OVER FOUR FRAMES LIFTS EACH ONE BUT DOES NOT MOVE THE ARTWORK SCORE; spend it on the frame the scorer names as flat until that frame is no longer a flat grid.",
+      "evidence": "No.145 round 5: visible repairs on 04, 07, 06 and 05 left artwork at 8 to 8, and the scorer still named 07's flat halftone grid, 06's flat 8x8 plate and 04's identical cards.",
       "confidence": 0.45,
-      "last_confirmed": "2026-12-25"
+      "last_confirmed": "2026-12-26"
     }
   ]
 }
