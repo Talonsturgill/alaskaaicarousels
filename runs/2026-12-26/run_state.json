@@ -161,8 +161,17 @@
       "note": "round 5 score 8.13 against 7.7, ship true; craft_cycle art 8 to 8"
     },
     "ship": {
-      "status": "in_progress",
-      "note": "phase 11 runner"
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-26/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md",
+        "docs/"
+      ],
+      "note": "phase 11: artifacts shipped (WebP, og.jpg, PDF kept vector, shrink declined), site built at 2026-12-27 (main already at 12-27), parsers/scanner/docket_dates/seo/site_fresh PASS, docket_alerts none due, prune 1 run, gate_status --require 0 FAIL, verify-pasted PASS; PR open, merge is phase 12 step 5"
     },
     "upgrade": "pending",
     "gmail": "pending",
