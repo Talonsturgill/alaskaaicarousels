@@ -1768,6 +1768,11 @@ every brief. A scout that skips a step has not searched.
    month ("Coast Guard Arctic District December 2026", "NOAA Fisheries
    Alaska rule December 2026"), never a bare topic. Vary phrasing across
    outlet-specific, entity-specific and community wording.
+   Federal documents now write "Super Intelligence" (or "SI") where they
+   used to write AI (EO 14434; No.145, December 26th, found an NCUA grant
+   round only under that term), so every AI query against a federal source,
+   Federal Register API terms included, runs "Super Intelligence" beside
+   "artificial intelligence".
 3. THE FALLBACK LADDER, only while the scout is below its minimum, in this
    order until it reaches the minimum or its cap: (a) `site:` queries on
    primary hosts (uscg.mil, noaa.gov, fisheries.noaa.gov, usgs.gov,
@@ -2162,7 +2167,8 @@ live. NEVER change `live` yourself. Only the owner turns it on.
 Keep this phase lean. It is one check, not research.
 
 1. READ, in this order. The governor's press releases
-   (`https://gov.alaska.gov/newsroom/category/press-releases/`), then `moved` in `ledger/bills.json`
+   (`https://gov.alaska.gov/newsroom/`; the old
+   `/newsroom/category/press-releases/` path returns 404 since December 26th), then `moved` in `ledger/bills.json`
    for any bill filed by the governor or at his request, or any bill named in
    a promise's `bills`, then ONE news search for the governor's name with
    "AI" or "data center" for the last day. Open each result itself, never a
