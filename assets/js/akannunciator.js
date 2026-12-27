@@ -62,13 +62,58 @@
       o.grad.stops.forEach(function (s) { lg.addColorStop(s[0], s[1]); });
       g.fillStyle = lg; g.fillRect(0, 0, w, h);
     }
-    var n = o.streaks || Math.round(h * 2.2);
+    streaks(g, w, h, rnd, o.streaks || Math.round(h * 2.2), o.contrast || 0.05);
+    return c;
+  }
+  /* The grain itself. Every streak is also drawn one tile left, right, up and down, so a
+   * RepeatWrapping texture tiles with no seam (2026-12-26 fix round: the console face's 3x3
+   * repeat printed a vertical seam where streaks stopped at the canvas edge). The random draw
+   * order is the one brushed() always used, so a frame keeps its own streaks. */
+  function streaks(g, w, h, rnd, n, contrast) {
     for (var i = 0; i < n; i++) {
       var y = rnd() * h, len = w * (0.15 + rnd() * 0.85), x = rnd() * w - len * 0.3;
-      var v = rnd() < 0.5 ? 255 : 0, a = 0.015 + rnd() * (o.contrast || 0.05);
+      var v = rnd() < 0.5 ? 255 : 0, a = 0.015 + rnd() * contrast;
       g.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + a + ')';
       g.lineWidth = 0.6 + rnd() * 1.4;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (rnd() - 0.5) * 1.2); g.stroke();
+      var dy = (rnd() - 0.5) * 1.2;
+      for (var ox = -w; ox <= w; ox += w) {
+        if (x + ox + len < 0 || x + ox > w) continue;
+        for (var oy = -h; oy <= h; oy += h) {
+          if (y + oy < -3 || y + oy > h + 3) continue;
+          g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x + ox + len, y + oy + dy); g.stroke();
+        }
+      }
+    }
+  }
+  /* A mitred frame of brushed steel: the lay runs along each member's length, horizontal on
+   * the top and bottom rails and vertical on the stiles, meeting on 45 degree mitres. (padU,
+   * padV) are the member widths in canvas px. The ramp `grad` is laid over all four members
+   * after the grain, so the light runs continuously across the mitres. */
+  function brushedFrame(w, h, o) {
+    o = o || {};
+    var c = canvas(w, h), g = c.getContext('2d'), rnd = AK.rng(o.seed || SEED);
+    g.fillStyle = o.color || PAL.steel; g.fillRect(0, 0, w, h);
+    var pu = o.padU, pv = o.padV, n = o.streaks || Math.round(h * 2.2), k = o.contrast || 0.05;
+    /* rails */
+    g.save(); g.beginPath();
+    g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w - pu, pv); g.lineTo(pu, pv); g.closePath();
+    g.moveTo(0, h); g.lineTo(pu, h - pv); g.lineTo(w - pu, h - pv); g.lineTo(w, h); g.closePath();
+    g.clip(); streaks(g, w, h, rnd, n, k); g.restore();
+    /* stiles: the same grain drawn on a rotated canvas */
+    var vc = canvas(h, w), vg = vc.getContext('2d');
+    streaks(vg, h, w, rnd, Math.round(n * w / h), k);
+    g.save(); g.beginPath();
+    g.moveTo(0, 0); g.lineTo(pu, pv); g.lineTo(pu, h - pv); g.lineTo(0, h); g.closePath();
+    g.moveTo(w, 0); g.lineTo(w, h); g.lineTo(w - pu, h - pv); g.lineTo(w - pu, pv); g.closePath();
+    g.clip(); g.translate(w, 0); g.rotate(Math.PI / 2); g.drawImage(vc, 0, 0); g.restore();
+    /* the mitre joints: a hairline of lee where two members meet */
+    g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 1.2; g.beginPath();
+    g.moveTo(0, 0); g.lineTo(pu, pv); g.moveTo(w, 0); g.lineTo(w - pu, pv);
+    g.moveTo(0, h); g.lineTo(pu, h - pv); g.moveTo(w, h); g.lineTo(w - pu, h - pv); g.stroke();
+    if (o.grad) {
+      var lg = o.grad.diag ? g.createLinearGradient(0, 0, w, h) : g.createLinearGradient(0, 0, 0, h);
+      o.grad.stops.forEach(function (s) { lg.addColorStop(s[0], s[1]); });
+      g.fillStyle = lg; g.fillRect(0, 0, w, h);
     }
     return c;
   }
@@ -91,6 +136,57 @@
     for (var i = 0; i < px * 6; i++) {
       g.fillStyle = 'rgba(255,255,255,' + (0.03 + rnd() * 0.05) + ')';
       g.fillRect(rnd() * px, rnd() * px, 1, 1);
+    }
+    return c;
+  }
+  /* A lit lens as glass in its recess (2026-12-26 fix round, used by B.panel). The diffuser
+   * alone filled the whole window edge to edge, so a lit lens printed larger and flatter than
+   * an unlit one beside it. Here the emissive field is a radial ramp (a hot core, the ink over
+   * the middle, a deeper edge), the window's own recess occludes its rim on every side and
+   * hardest at the top and left where the mullion shades it from the key, and a soft glass
+   * crescent sits upper left. `rim` is the recess width as a fraction of the lens. */
+  function lensLit(state, px, o) {
+    o = o || {};
+    var c = canvas(px, px), g = c.getContext('2d'), h = px / 2;
+    var stops = {
+      gold: [[0, '#FFF1C4'], [0.12, '#FFE08A'], [0.30, '#FFD04A'], [0.62, '#FFC72C'], [0.86, '#E2AA1E'], [1, '#B8861A']],
+      oxide: [[0, '#F7A57E'], [0.14, '#EE7A4E'], [0.34, '#E2643A'], [0.64, '#D9542A'], [0.86, '#B8451F'], [1, '#8A3016']],
+      snow: [[0, '#FFFFFF'], [0.5, '#F4F8FF'], [1, '#C9D3DE']]
+    }[state];
+    var rg = g.createRadialGradient(h * 0.94, h * 0.9, 0, h, h, h * 1.38);
+    stops.forEach(function (s) { rg.addColorStop(s[0], s[1]); });
+    g.fillStyle = rg; g.fillRect(0, 0, px, px);
+    var rnd = AK.rng(SEED + px + state.length);
+    for (var i = 0; i < px * 6; i++) {
+      g.fillStyle = 'rgba(255,255,255,' + (0.02 + rnd() * 0.04) + ')';
+      g.fillRect(rnd() * px, rnd() * px, 1, 1);
+    }
+    /* the recess: a dark ring on all four sides, deeper top and left */
+    var rim = Math.max(2, Math.round(px * (o.rim != null ? o.rim : 0.075)));
+    var dark = state === 'gold' ? '58,34,4' : state === 'oxide' ? '52,16,6' : '30,36,44';
+    function edge(x0, y0, x1, y1, w, a) {
+      var lg = g.createLinearGradient(x0, y0, x1, y1);
+      lg.addColorStop(0, 'rgba(' + dark + ',' + a + ')'); lg.addColorStop(1, 'rgba(' + dark + ',0)');
+      g.fillStyle = lg;
+      if (x0 === x1) g.fillRect(0, Math.min(y0, y1), px, w); else g.fillRect(Math.min(x0, x1), 0, w, px);
+    }
+    edge(0, 0, 0, rim * 1.5, rim * 1.5, 0.92);           // top, in the mullion's shadow
+    edge(0, 0, rim * 1.5, 0, rim * 1.5, 0.86);           // left
+    edge(0, px, 0, px - rim, rim, 0.62);                 // bottom
+    edge(px, 0, px - rim, 0, rim, 0.62);                 // right
+    g.strokeStyle = 'rgba(' + dark + ',0.95)'; g.lineWidth = Math.max(1.5, rim * 0.45);
+    g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, px - g.lineWidth, px - g.lineWidth);
+    /* the glass crescent, upper left: a soft lens of white, never a hard dot */
+    if (o.specular !== false) {
+      g.save();
+      g.beginPath(); g.rect(rim, rim, px - 2 * rim, px - 2 * rim); g.clip();
+      var cx0 = px * 0.34, cy0 = px * 0.3, r0 = px * 0.3;
+      g.beginPath(); g.arc(cx0, cy0, r0, 0, Math.PI * 2);
+      g.arc(cx0 + px * 0.07, cy0 + px * 0.07, r0 * 0.92, 0, Math.PI * 2, true);
+      var sg = g.createRadialGradient(cx0 - r0 * 0.4, cy0 - r0 * 0.4, 0, cx0, cy0, r0);
+      sg.addColorStop(0, 'rgba(255,255,255,0.42)'); sg.addColorStop(0.7, 'rgba(255,255,255,0.22)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sg; g.fill('evenodd');
+      g.restore();
     }
     return c;
   }
@@ -233,11 +329,18 @@
       var outer = rrect(x0 - pad, y0 - pad, gw + 2 * pad, gh + 2 * pad, 10);
       outer.holes.push(holePath(x0 - 2, y0 - 2, gw + 4, gh + 4, 3));
       var bw = gw + 2 * pad, bh = gh + 2 * pad;
-      var bc = brushed(1024, 1024, { color: '#56636E', contrast: 0.07, seed: SEED + 2,
+      /* four mitred members, each brushed along its own length (2026-12-26 fix round: one
+       * horizontal grain ran across the stiles) */
+      var bc = brushedFrame(1024, 1024, { color: '#56636E', contrast: 0.07, seed: SEED + 2,
+        padU: 1024 * pad / bw, padV: 1024 * pad / bh, streaks: 2000,
         grad: { diag: true, stops: [[0, 'rgba(176,190,202,0.6)'], [0.4, 'rgba(96,110,122,0.08)'], [1, 'rgba(4,8,12,0.7)']] } });
       /* the ramp runs from the upper-left corner (canvas top-left) to the lower right */
       var bt = tex(bc); bt.repeat.set(1 / bw, 1 / bh); bt.offset.set(-(x0 - pad) / bw, -(y0 - pad) / bh);
-      var bmat = M.bezel.clone(); bmat.map = bt;
+      var bmat = M.bezel.clone(); bmat.map = bt; bmat.needsUpdate = true;
+      /* the studio environment is cool, and a 0.72 metal mirrors it: a warm tint and a lower
+       * env gain hold the bezel at the palette's steel rather than a saturated blue, so the
+       * lenses stay the only saturated light on the panel (o.bezelTint, o.bezelEnv) */
+      bmat.color = new THREE.Color(o.bezelTint || '#F2E2D2'); bmat.envMapIntensity = o.bezelEnv != null ? o.bezelEnv : 0.75;
       var bezel = lay(extrude(outer, proud - 3, 3), bmat, 0);
       root.add(bezel);
       /* the dark well floor behind the windows */
@@ -264,11 +367,17 @@
         }
         geo.computeVertexNormals();
       })(gGeo);
+      /* lit windows: glass in a recess (lensLit), never the bare diffuser */
+      M._lens = M._lens || {};
+      function lensMat(s) {
+        if (!M._lens[s]) M._lens[s] = new THREE.MeshBasicMaterial({ map: tex(lensLit(s, 128, { rim: o.rim })), toneMapped: false });
+        return M._lens[s];
+      }
       var idx = 0;
       for (r = 0; r < rows; r++) for (c = 0; c < cols; c++, idx++) {
         var s = st[idx] || 'off';
         var wx = x0 + c * P + P / 2, wy = y0 + (rows - 1 - r) * P + P / 2;
-        var d = new THREE.Mesh(dGeo, s === 'off' ? M.off : M.lit(s));
+        var d = new THREE.Mesh(dGeo, s === 'off' ? M.off : lensMat(s));
         d.rotation.x = -Math.PI / 2; d.position.set(wx, proud - recess - 3, -wy);
         d.castShadow = false; d.receiveShadow = s === 'off';
         root.add(d);
@@ -300,6 +409,47 @@
       });
       return { group: root, bezel: bezel, mullion: mull, lenses: lenses,
                rect: { x0: o.cx + x0 - pad, x1: o.cx - x0 + pad, z0: o.cz + y0 - pad, z1: o.cz - y0 + pad } };
+    };
+
+    /* An access cover on the console face (2026-12-26 fix round): a 2 mm groove around a
+     * rounded rectangle, dark in its floor with a lit lip on the right and lower walls (the key
+     * is upper left), and a domed slotted screw near each corner. World rect {x0, z0, x1, z1}. */
+    B.plate = function (R, M, o) {
+      var g = new THREE.Group(), w = o.x1 - o.x0, h = o.z1 - o.z0, gw = o.groove || 2;
+      g.position.set((o.x0 + o.x1) / 2, 0, (o.z0 + o.z1) / 2);
+      var fr = rrect(-w / 2, -h / 2, w, h, 6); fr.holes.push(holePath(-w / 2 + gw, -h / 2 + gw, w - 2 * gw, h - 2 * gw, 5));
+      /* groove, louvres and lips are decals on the face: polygon offset, stacked, so the depth
+       * test never dithers them against the face or each other */
+      var dec = function (m, k) { var c = m.clone(); c.polygonOffset = true; c.polygonOffsetFactor = -k; c.polygonOffsetUnits = -k; return c; };
+      var grooveM = M._groove || (M._groove = dec(M.slot, 1));
+      var louvM = M._louv || (M._louv = dec(M.slot, 2));
+      g.add(lay(new THREE.ShapeGeometry(fr, 8), grooveM, 0.15));
+      var lipM = M._lip || (M._lip = dec(new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A97A2'), metalness: 0.6, roughness: 0.4 }), 3));
+      var lw = o.lip || 1.1;
+      var r1 = new THREE.Mesh(new THREE.PlaneGeometry(lw, h - 2 * gw - 8), lipM);   // right wall
+      r1.rotation.x = -Math.PI / 2; r1.position.set(w / 2 - gw + lw / 2 - 0.2, 0.25, 0); g.add(r1);
+      var r2 = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * gw - 8, lw), lipM);   // lower wall
+      r2.rotation.x = -Math.PI / 2; r2.position.set(0, 0.25, h / 2 - gw + lw / 2 - 0.2); g.add(r2);
+      /* optional ventilation louvres: o.louvres = {n, at (0 top to 1 bottom), pitch, h, w} */
+      if (o.louvres) {
+        var Lv = o.louvres, lwid = Lv.w || (w - 70), lh = Lv.h || 4, lp = Lv.pitch || 15, n = Lv.n || 8;
+        var top = -h / 2 + (Lv.at != null ? Lv.at : 0.62) * h;
+        var sl = new THREE.PlaneGeometry(lwid, lh), li = new THREE.PlaneGeometry(lwid - 4, 1.1);
+        for (var q = 0; q < n; q++) {
+          var zq = top + q * lp;
+          var s1 = new THREE.Mesh(sl, louvM); s1.rotation.x = -Math.PI / 2; s1.position.set(0, 0.2, zq); g.add(s1);
+          var s2 = new THREE.Mesh(li, lipM); s2.rotation.x = -Math.PI / 2; s2.position.set(0, 0.25, zq + lh / 2 + 0.3); g.add(s2);
+        }
+      }
+      var sgeo = new THREE.SphereGeometry(o.screw || 5, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), ins = o.inset || 14;
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (k, i) {
+        var hx = k[0] * (w / 2 - ins), hz = k[1] * (h / 2 - ins);
+        var head = new THREE.Mesh(sgeo, M.screw); head.scale.y = 0.45; head.position.set(hx, 0, hz); g.add(head);
+        var slot = new THREE.Mesh(new THREE.BoxGeometry((o.screw || 5) * 1.6, 1.0, 1.3), M.slot);
+        slot.position.set(hx, (o.screw || 5) * 0.4, hz); slot.rotation.y = 0.3 + i * 0.9; g.add(slot);
+      });
+      AKT.add(R, g);
+      return { group: g };
     };
 
     /* A perforated horn grille on a dark housing. (x, z) world centre, w x h. */
@@ -507,5 +657,6 @@
   }
 
   global.AKANN = { PAL: PAL, SEED: SEED, states: states, count: count, brushed: brushed,
+                   brushedFrame: brushedFrame, lensLit: lensLit,
                    diffuser: diffuser, three: three, panel2d: panel2d };
 })(typeof window !== 'undefined' ? window : globalThis);
