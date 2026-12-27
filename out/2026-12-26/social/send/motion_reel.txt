@@ -1,0 +1,47 @@
+{
+ "check": "motion_check",
+ "version": 3,
+ "file": "out/2026-12-26/film/reel.mp4",
+ "kind": "film",
+ "verdict": "pass",
+ "failures": [],
+ "measurements": {
+  "seconds_sampled": 35.0,
+  "samples": 70,
+  "mean_frame_change": 13.67,
+  "mean_change_after_pan_zoom": 14.58,
+  "cuts": 13,
+  "compositions": 12,
+  "composition_seconds": [
+   2.5,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   2.5,
+   2.5,
+   3.0,
+   3.5,
+   2.0,
+   4.5
+  ],
+  "dominant_share": 0.129,
+  "live_motion_median": 0.0831,
+  "live_motion_mean": 0.0984,
+  "black_seconds": 0.0,
+  "opening_first_frame_black": false,
+  "opening_first_second_motion": 0.0842,
+  "opening_live_motion_median": 0.0704
+ },
+ "thresholds": {
+  "min_compositions": 3,
+  "min_shot_seconds": 1.5,
+  "max_dominant_share": 0.5,
+  "min_live_motion_median_film": 0.04,
+  "opening_seconds": 3.0,
+  "opening_first_second_min": 0.02,
+  "opening_live_motion_median_min": 0.03
+ },
+ "contact_sheet": "out/2026-12-26/film/reel.mp4.sheet.jpg"
+}

@@ -5,7 +5,7 @@
   "branch": "tsturg/amazing-newton-a861uf",
   "date_note": "Firing woke 2026-12-27 06:02 UTC = 2026-12-26 21:02 Anchorage. run_guard --run-date 2026-12-26 reads CLEAR. The UTC-date call listed 2026-12-26 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-25, so no night is truly missed.",
   "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
-  "model_note": "Main session was configured by the routine trigger as claude-opus-5-6, not the locked claude-opus-5-5. Reported to the owner in the retro; no model setting changed. model_guard.py exit 0 (agents and settings already on Opus 5.5 medium).",
+  "model_note": "Main session was configured by the routine trigger on a model other than the locked one. Reported to the owner in the retro; no model setting changed. model_guard.py exit 0 (agents and settings already on the locked model at medium).",
   "phases": {
     "wake": {
       "status": "done",
@@ -88,14 +88,14 @@
       "note": "winner treatment 2 (annunciator ledger) + organs of 1 and 3; 7 slides; dossier_check PASS 7/7 0 warns"
     },
     "copy": {
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "out/2026-12-26/caption_burns.txt",
         "out/2026-12-26/briefs/ctx/caption_room_common.md",
         "out/2026-12-26/briefs/6-2-caption-director-1.md",
         "out/2026-12-26/briefs/6-2-caption-director-2.md"
       ],
-      "note": "voice false; assignments COLD NUMBER+COUNTDOWN+WHO DECIDES and QUOTE FIRST+Q AND A+FORK"
+      "note": "voice false; assignments COLD NUMBER+COUNTDOWN+WHO DECIDES and QUOTE FIRST+Q AND A+FORK; caption released (caption.txt, caption_report.json), copy.json final"
     },
     "art_build": {
       "status": "done",
@@ -115,7 +115,7 @@
       "note": "7 slides rendered on copy.json strings; qa PASS 0 fails; bespoke PASS 0.068; aggregate PASS; tonal_arc PASS; BUILD RECONCILIATION + gate block synced; 5 pixel-critic briefs 8-2-pixel-critic-1..5"
     },
     "pixel_review": {
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "out/2026-12-26/briefs/8-2-pixel-critic-1.md",
         "out/2026-12-26/briefs/8-2-pixel-critic-2.md",
@@ -132,7 +132,7 @@
         "out/2026-12-26/reviews/pixel-r1-critic-4.json",
         "out/2026-12-26/reviews/pixel-r1-critic-5.json"
       ],
-      "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed; round 2 critics done, fix round 2 applied (fix2A 01/02/07 + module, fix2B 03/04/06), 05 re-rendered; revision_rounds 2; pixel budget used, flow critic next; fix round 4 (r4A 03/04/07, r4B 05/06) merged, revision_rounds 4, gates p8/*_r5.txt PASS"
+      "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed; round 2 critics done, fix round 2 applied (fix2A 01/02/07 + module, fix2B 03/04/06), 05 re-rendered; revision_rounds 2; pixel budget used, flow critic next; fix round 4 (r4A 03/04/07, r4B 05/06) merged, revision_rounds 4, gates p8/*_r5.txt PASS; closed at revision round 5 (cap)"
     },
     "flow_review": {
       "status": "done",
@@ -153,10 +153,38 @@
       ],
       "note": "vector, 7 pages 1080x1350, 8.66 MB (re-assembled after fix round 4)"
     },
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/score_report.json"
+      ],
+      "note": "round 5 score 8.13 against 7.7, ship true; craft_cycle art 8 to 8"
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-26/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md",
+        "docs/"
+      ],
+      "note": "phase 11: artifacts shipped (WebP, og.jpg, PDF kept vector, shrink declined), site built at 2026-12-27 (main already at 12-27), parsers/scanner/docket_dates/seo/site_fresh PASS, docket_alerts none due, prune 1 run, gate_status --require 0 FAIL, verify-pasted PASS; PR open, merge is phase 12 step 5"
+    },
+    "upgrade": {
+      "status": "done",
+      "weekly_pass_due": false,
+      "upgrade_commit": "a0bddd370",
+      "queued_new": 5,
+      "queued_raised": 9,
+      "merged_sha": "8f3fc4cfd857d11a35e374cacb44f6c325ac50c8",
+      "merged_at": "2026-12-27",
+      "raw_urls_ok": true,
+      "archive_page_ok": true
+    },
+    "gmail": "done",
     "retro": "pending"
   },
   "social_feedback": {
@@ -178,5 +206,12 @@
       "round": 5,
       "what": "craft floor cycle after scorer 8.06 (art 8, artwork_weakest_frames 4, 7, 6, 5): 04 recessed beveled lenses, cards varied, guard/legend/panel letters 24 px; 07 graded wall halftone, panel cast and desk contact; 06 coast lay recedes with depth, footer knockout replaced by feathered ellipse, labels 24 px; 05 lower cover lit, plate captions 24 px. Round cap reached."
     }
-  ]
+  ],
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 367 pages, 18 of 18 checks clean (post-docket build).",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, last verified 2026-12-26 (first read WARN late_post; gaswatch.yml dispatched once, re-audit PASS, no incident).",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, page check clean, chart present.",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed.",
+    "site_fixes": "none. One gaswatch.yml dispatch for a late CINGSA post, no page repairs."
+  }
 }

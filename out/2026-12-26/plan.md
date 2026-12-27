@@ -5,8 +5,8 @@ Run date 2026-12-26 (Anchorage; firing woke 2026-12-27 06:02 UTC, 21:02 AKST). r
 matches settings). model_guard.py: exit 0, nothing moved. Queued assignment: none
 (prompts/NEXT_RUN.md absent). Weekly machine pass: not due (last 2026-12-24).
 
-Model note for the retro: the routine trigger configured the main session as claude-opus-5-6,
-not the locked claude-opus-5-5. Reported to the owner, no model setting changed.
+Model note for the retro: the routine trigger configured the main session on a model other
+than the locked one. Reported to the owner, no model setting changed.
 
 ## Top 5 instincts (confidence >= 0.7), inject into every subagent brief
 

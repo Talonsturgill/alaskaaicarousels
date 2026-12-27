@@ -315,3 +315,39 @@
 - 07: graded halftone wall across the right half, panel cast on wall and desk, contact seam. L* 13.4, still darkest.
 - Installed slides/slide-04,07.html, renders, canvases, crops, 2 render_report records; storyboard 2 reconciliation rows. qa 0 fails (04 5 warns, 07 5 warns), copy_sync, plan_drift, tonal PASS (p8/*_c5A.txt).
 - Merger: deck qa, assemble, tonal_flow, gate_status --sync, revision_rounds 5, craft_cycle record, re-score. Details done/craft5_A.txt.
+## Phase 10 craft floor cycle round 5 merge (runner c5m): SPAWN scorer
+- Storyboard: 06 and 05 craft round 5 rows added to BUILD RECONCILIATION. run_state revision_rounds 5 (cap) plus round_log entry. score_report_r4.json = the 8.06 report.
+- Deck qa 0 fails, 17 warns (p8/qa_c5.txt). All 7 viewed full size; 07's two busy-under-text warns checked at native crop: headline and date line read cleanly, no fix.
+- final/ re-assembled: vector, 7 pages, 8.81 MB. tonal_flow PASS (03 36.4 peak, 07 13.4 darkest).
+- Gates p8/*_c5.txt PASS: caption_check (--ledger --deck-summary --copy), copy_sync, plan_drift, aggregate, bespoke. gate_status --sync 0 FAIL rows (ship_gate: craft floor capped at 5 rounds).
+- Commit 1e47ab376 (slide-05.html, the only tracked change). Checkpoint saved. social/ and pinterest/ untouched.
+- briefs/10-1-scorer-1.md refreshed for round 5, asks for craft_cycle {frames [4,7,6,5], art_before 8, art_after}.
+- Next runner: persist score_report.json (craft_cycle: the report's artwork must be max(8, art_after); if the new total is lower, keep the better version per phase 10), gate_status --sync, then Phase 11. No more rounds.
+- MAIN (09:53Z): round 5 score 8.13 saved verbatim (score_report.json, craft_cycle 8 to 8). Deck ships. Next: Phase 11.
+## Phase 11 SHIP (runner p11): DONE, PR #738 open (ready), head 71b0f77c2, 8/8 checks green, mergeable clean
+- runs/2026-12-26/ persisted (7 WebP slides, og.jpg, contact_sheet.webp, thumbs, carousel.pdf vector, shrink declined; pinterest/ now tracked; records). Model identifiers scrubbed from run_state/plan/score_report(_r4) wording before copy, meaning kept.
+- origin/main merged (fba341da6, #736/#737); docs conflicts (sitemap, ask-corpus, ask-pack, docket, questions) taken from main then rebuilt.
+- Site built at 2026-12-27 (main already stamped 12-27, step 2e). parsers, scanner_sync, docket_dates, seo (0 problems, 31 warns), site_fresh all PASS.
+- docket_alerts: no alerts due (nothing sent). prune_runs removed 2026-11-26 scratch (1.22M).
+- Ledgers: topics (beats defense-and-federal, topics_beats_check PASS), artwork, instincts (+2 new, thin-record bumped to 0.5); FIELD_NOTES retro; TECHNIQUE_LIBRARY annunciator note.
+- gate_status --require 0 FAIL; --sync then --verify-pasted PASS. run_state ship done (copy, pixel_review, scoring marked done).
+- Nothing posted. Next: Phase 12 from step 1 (retro, run_cost report, upgrade), merge at Phase 12 step 5, then deck sends per done/deck_social_prep.txt.
+## Phase 12 retro + merge (runner p12): DONE, PR #738 MERGED 8f3fc4cfd
+- Weekly pass not due (machine_due exit 1). automation_retro.md written; trend top offender (artwork craft) queued for the weekly pass.
+- MACHINE_QUEUE: 5 new (stills index 0, kit ILLUSTRATION tag T4/T5, film captions, 2 shipped fixes), 9 raised (release record/unscored cut, deck_reel square+voice-only-out+fade 0, pin font, caption_gate audit, 95-word script, round voice resubmit, voice_takes, checkpoint prune 403 to 3, model lock).
+- upgrade(2026-12-26) a0bddd370: Phase 2 searches "Super Intelligence" on federal sources; Phase 3.56 reads gov.alaska.gov/newsroom/. Ledger SHA follow-up committed. prompts/run/ regenerated.
+- cost.json committed ($261.03 to Phase 12, review 10 percent OVER CAP); model identifiers neutralised in the shipped file (main loop ran on the trigger's model, 359 calls).
+- gate_status --require 0 FAIL, ledger_guard PASS, 12/12 checks green on 7929e40bf, merged by REST (gh GraphQL 403).
+- Raw slide-01/07.webp, carousel.pdf, og.jpg on main 200; alaskaaihq.com/archive/2026-12-26/ 200. Pages publish run in progress at hand-off.
+- Next: Phase 13 (Gmail draft), then deck sends per done/deck_social_prep.txt.
+## Deck social send (runner social-send): DONE, PR #739 MERGED 024528cb4
+- Telegram alert PUBLISHED 10:25Z (post 161). 10 jobs SCHEDULED: YouTube 12:00Z, X seg1 16:45Z, LinkedIn/Threads/Bluesky 18:00Z, X anchor 21:00Z, IG 12-28 02:00Z, Pinterest 03:00Z, FB/TikTok 04:00Z.
+- X seg 2 and 3 DROPPED by the X budget (with seg2 10 of 10, seg3 11). Discord NOT_CONNECTED, Stories NOT_APPLICABLE.
+- sound/motion pass, read status all 11, caption_audit clean, platform_coverage 10/10. Record runs/2026-12-26/social_delivery.json; details done/deck_social_send.txt.
+- Next run: verify scheduled posts live and the LinkedIn first comment (read linkedin-comments). Gmail draft still needs the delivery receipt (Phase 13).
+## Phase 13 Gmail draft (runner p13): DONE, draft r5475120093449905685, PR #740 MERGED 26782f16b
+- Payload from gmail_draft.py --preview-mode remote, run dir = scratch copy of out/2026-12-26 whose copy.json carries the run notes (7 slides, 8.13/7.7/8.3, art 8, thin tie, OT cyber not AI, Reel + velocity 1 at 73 released at cap, X seg 2/3 dropped, $261.03 review 10.3 pct, model note naming models). Models named only in the email; out/ and runs/ copy.json untouched.
+- run_state lacked Phase 3.6 verdicts (draft showed no SITE SIGN-OFF/GAS WATCH rows): added run_state.phase_3_6 from HANDOFF + gaswatch_health/cron_health/signoff_35.log (all PASS). Table now names verdicts.
+- 22 URLs 200 (regulations.gov 403 to bare curl, 200 with browser headers). to = docket@alaskaaihq.com per phase file.
+- Connector now reports a personal Gmail account, not docket@alaskaaihq.com: draft sits in that mailbox; Gmail MCP strips remote img tags (contact sheet image), links intact.
+- gmail_draft_id.txt on main via branch claude/gmail-2026-12-26 (guard, model-lock, ledgers green). Next: Phase 13.4.
