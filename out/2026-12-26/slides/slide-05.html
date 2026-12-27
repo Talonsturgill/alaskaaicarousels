@@ -12,10 +12,11 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #head{left:80px;top:100px;width:900px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:68px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 .pn{font-family:"Unbounded",sans-serif;font-weight:600;font-size:48px;line-height:48px;color:#E8EDF2;text-shadow:-1px -1px 0 rgba(2,6,10,.75),1px 1px 0 rgba(200,214,226,.10);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .pc{width:380px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;color:#D3DBE2;text-shadow:-1px -1px 0 rgba(2,6,10,.7),1px 1px 0 rgba(200,214,226,.08)}
-#guard{left:80px;top:1140px;width:840px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:32px;color:#8C99A3}
+#guard{left:80px;top:1100px;width:840px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:32px;color:#8C99A3}
 .dg{width:44px;height:70px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:52px;line-height:70px;color:#F2F5F7;
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%);mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%)}
 .dg.z{color:#4A545C}
+#link{left:80px;top:1146px;width:920px;font-family:"Manrope",sans-serif;font-weight:500;font-size:32px;line-height:40px;color:#DCE3E9}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
 <body data-breather="true" data-contacts='[{"what":"the meter flange on the brushed panel","shadow":[[527,897,26,10]],"ground":[[527,944,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the meter index tick, the frame one lit mark","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
@@ -28,11 +29,12 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <div class="t dg" data-decorative style="left:543px;top:610px">2</div>
 <div class="t dg" data-decorative style="left:593px;top:610px">7</div>
 <div class="t dg" data-decorative style="left:643px;top:610px">1</div>
-<div class="t pn" id="p1n" style="left:110px;top:990px">4,271</div>
-<div class="t pc" id="p1c" style="left:110px;top:1054px">PAPERWORK HOURS A YEAR</div>
-<div class="t pn" id="p2n" style="left:610px;top:990px">$8,263,110</div>
-<div class="t pc" id="p2c" style="left:610px;top:1054px">ESTIMATED TOTAL, UNDISCOUNTED</div>
+<div class="t pn" id="p1n" style="left:110px;top:958px">4,271</div>
+<div class="t pc" id="p1c" style="left:110px;top:1022px">PAPERWORK HOURS A YEAR</div>
+<div class="t pn" id="p2n" style="left:610px;top:958px">$8,263,110</div>
+<div class="t pc" id="p2c" style="left:610px;top:1022px">ESTIMATED TOTAL, UNDISCOUNTED</div>
 <div class="t" id="guard">Interior's estimates, each set on its own basis.</div>
+<div class="t" id="link">The proposal also has a separate audit clause for Arctic offshore exploratory drilling.</div>
 <div class="t" id="tagtxt" data-decorative>PROPOSED</div>
 <div class="t jb" id="count">05 / 07</div>
 <div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
@@ -158,7 +160,7 @@ window.renderReady = (async () => {
      * and dulled areas, then overlapping brushing passes, each a band of its own height, density
      * and slight angle that fades out at both ends. Clipped off the flange and the tag. */
     const rg = AK.rng(SEED + 77);
-    cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1209); rrPath(286, 391, 508, 508, 74);
+    cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1245); rrPath(286, 391, 508, 508, 74);
     if (TAGPOLY) { cx.moveTo(TAGPOLY[0][0], TAGPOLY[0][1]); for (let k = 1; k < 4; k++) cx.lineTo(TAGPOLY[k][0], TAGPOLY[k][1]); cx.closePath(); }
     cx.clip('evenodd');
     for (let k = 0; k < 14; k++) {
@@ -291,39 +293,56 @@ window.renderReady = (async () => {
      * chamfer on the cover's top edge, the cover's own orbital finish (a different region from the
      * brushed panel above), and two banks of pressed louvres between the screws: each a hood lit
      * on top, a dark slot, a pale lower lip and a soft cast. Nothing written. */
-    cx.fillStyle = '#04070A'; cx.fillRect(0, 1208, 1080, 3);
-    const ch = cx.createLinearGradient(0, 1211, 0, 1215); ch.addColorStop(0, '#6A7884'); ch.addColorStop(1, 'rgba(74,88,100,0)');
-    cx.fillStyle = ch; cx.fillRect(0, 1211, 1080, 4);
-    const low = cx.createLinearGradient(0, 1212, 0, 1350); low.addColorStop(0, 'rgba(6,10,14,0.06)'); low.addColorStop(1, 'rgba(6,10,14,0.36)');
-    cx.fillStyle = low; cx.fillRect(0, 1212, 1080, 138);
-    const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(190,206,220,0.06)'); lee.addColorStop(0.45, 'rgba(0,0,0,0)'); lee.addColorStop(1, 'rgba(0,0,0,0.16)');
-    cx.fillStyle = lee; cx.fillRect(0, 1212, 1080, 138);
-    cx.save(); cx.beginPath(); cx.rect(0, 1215, 1080, 135); cx.clip();
+    /* FIX ROUND 4: the lower cover carries light. It stands proud of the panel (seam moved to
+     * y 1246 to seat the closing line): the inner corner above it takes a soft contact cast on the
+     * panel, a 2 px groove, then a lit 45 degree chamfer whose brightness falls off from the key at
+     * the upper left, a dark turn onto the face, and a key pool on the face itself that falls into
+     * lee toward the lower right. Orbital finish and the louvre banks sit in that light. */
+    const TOP = 1246;
+    const ao = cx.createLinearGradient(0, TOP - 18, 0, TOP); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(0.7, 'rgba(0,0,0,0.22)'); ao.addColorStop(1, 'rgba(0,0,0,0.55)');
+    cx.fillStyle = ao; cx.fillRect(0, TOP - 18, 1080, 18);
+    cx.fillStyle = '#03060A'; cx.fillRect(0, TOP, 1080, 2);
+    const cf = cx.createLinearGradient(0, 0, 1080, 0);
+    cf.addColorStop(0, '#9DABB6'); cf.addColorStop(0.3, '#7C8A96'); cf.addColorStop(0.7, '#4E5B66'); cf.addColorStop(1, '#36424C');
+    cx.fillStyle = cf; cx.fillRect(0, TOP + 2, 1080, 7);
+    const cfv = cx.createLinearGradient(0, TOP + 2, 0, TOP + 9); cfv.addColorStop(0, 'rgba(240,246,250,0.45)'); cfv.addColorStop(0.3, 'rgba(240,246,250,0.08)'); cfv.addColorStop(1, 'rgba(0,0,0,0.25)');
+    cx.fillStyle = cfv; cx.fillRect(0, TOP + 2, 1080, 7);
+    cx.fillStyle = 'rgba(4,8,12,0.7)'; cx.fillRect(0, TOP + 9, 1080, 1);
+    const low = cx.createLinearGradient(0, TOP + 10, 0, 1350); low.addColorStop(0, 'rgba(6,10,14,0.0)'); low.addColorStop(1, 'rgba(6,10,14,0.42)');
+    cx.fillStyle = low; cx.fillRect(0, TOP + 10, 1080, 1350 - TOP - 10);
+    cx.save(); cx.beginPath(); cx.rect(0, TOP + 10, 1080, 1350 - TOP - 10); cx.clip();
+    cx.save(); cx.translate(250, TOP + 10); cx.scale(1, 0.32);
+    const kp = cx.createRadialGradient(0, 0, 0, 0, 0, 720); kp.addColorStop(0, 'rgba(176,196,212,0.17)'); kp.addColorStop(0.45, 'rgba(176,196,212,0.06)'); kp.addColorStop(1, 'rgba(176,196,212,0)');
+    cx.fillStyle = kp; cx.beginPath(); cx.arc(0, 0, 720, 0, Math.PI * 2); cx.fill(); cx.restore();
+    const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(0,0,0,0)'); lee.addColorStop(0.5, 'rgba(0,0,0,0.05)'); lee.addColorStop(1, 'rgba(0,0,0,0.30)');
+    cx.fillStyle = lee; cx.fillRect(0, TOP + 10, 1080, 1350 - TOP - 10);
     const orb = AK.rng(SEED + 55);
     for (let k = 0; k < 1500; k++) {
-      const x = orb() * 1080, y = 1215 + orb() * 140, r = 5 + orb() * 16, a0 = orb() * Math.PI * 2, lit = orb() < 0.5;
-      cx.strokeStyle = lit ? `rgba(200,214,226,${(0.015 + orb() * 0.03).toFixed(3)})` : `rgba(0,0,0,${(0.05 + orb() * 0.08).toFixed(3)})`;
+      const x = orb() * 1080, y = TOP + 10 + orb() * 110, r = 5 + orb() * 16, a0 = orb() * Math.PI * 2, lit = orb() < 0.5;
+      const kf = Math.max(0.25, 1 - x / 1300);                // the finish catches light only in the pool
+      cx.strokeStyle = lit ? `rgba(200,214,226,${((0.015 + orb() * 0.03) * kf * 1.4).toFixed(3)})` : `rgba(0,0,0,${(0.05 + orb() * 0.08).toFixed(3)})`;
       cx.lineWidth = 0.5; cx.beginPath(); cx.arc(x, y, r, a0, a0 + 1 + orb() * 2.2); cx.stroke();
     }
     cx.restore();
     [[442, 638], [722, 918]].forEach(([xa, xb]) => {
       for (let row = 0; row < 4; row++) {
-        const y = 1250 + row * 19, w = xb - xa;
+        const y = TOP + 22 + row * 17, w = xb - xa;
         cx.save(); cx.shadowColor = 'rgba(0,0,0,0.6)'; cx.shadowBlur = 5; cx.shadowOffsetX = 2; cx.shadowOffsetY = 3;
         cx.fillStyle = '#1A242D'; rrp(xa, y, w, 9, 4.5); cx.fill(); cx.restore();
         const hood = cx.createLinearGradient(0, y, 0, y + 9); hood.addColorStop(0, '#5C6A75'); hood.addColorStop(0.3, '#33404B'); hood.addColorStop(1, '#1A242D');
         cx.fillStyle = hood; rrp(xa, y, w, 9, 4.5); cx.fill();
-        const hl = cx.createLinearGradient(xa, 0, xb, 0); hl.addColorStop(0, 'rgba(226,234,240,0.55)'); hl.addColorStop(1, 'rgba(226,234,240,0.12)');
+        const k0 = 0.62 - xa / 1600, k1 = 0.5 - xb / 1600;
+        const hl = cx.createLinearGradient(xa, 0, xb, 0); hl.addColorStop(0, `rgba(226,234,240,${k0.toFixed(2)})`); hl.addColorStop(1, `rgba(226,234,240,${Math.max(0.08, k1).toFixed(2)})`);
         cx.strokeStyle = hl; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(xa + 4.5, y + 0.6); cx.lineTo(xb - 4.5, y + 0.6); cx.stroke();
         cx.fillStyle = '#020406'; rrp(xa + 3, y + 5, w - 6, 5, 2.5); cx.fill();
         cx.strokeStyle = 'rgba(170,186,198,0.30)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(xa + 6, y + 10.6); cx.lineTo(xb - 6, y + 10.6); cx.stroke();
       }
     });
-    [130, 400, 680, 950].forEach((x, i) => screw2d(x, 1240, 9, 0.4 + i * 0.7));
+    [130, 400, 680, 950].forEach((x, i) => screw2d(x, TOP + 20, 9, 0.4 + i * 0.7));
     /* the plates: 420 x 150 two-ply lamacoid, proud 2, a two-part cast down-right, a two-tone
      * bevel (lit top and left, lee bottom and right); the type is cut through the face (DOM above,
      * an inner shadow on its upper-left walls) */
-    [[80, 960], [580, 960]].forEach(([x, y]) => {
+    [[80, 928], [580, 928]].forEach(([x, y]) => {
       cx.save(); cx.shadowColor = 'rgba(0,0,0,0.5)'; cx.shadowBlur = 22; cx.shadowOffsetX = 8; cx.shadowOffsetY = 10;
       cx.fillStyle = '#111A21'; rrp(x, y, 420, 150, 8); cx.fill(); cx.restore();
       cx.save(); cx.shadowColor = 'rgba(0,0,0,0.75)'; cx.shadowBlur = 2.5; cx.shadowOffsetX = 1.5; cx.shadowOffsetY = 2;
@@ -347,7 +366,7 @@ window.renderReady = (async () => {
       /* two domed screws at the right end, clear of the type */
       screw2d(x + 396, y + 24, 6, 0.3); screw2d(x + 396, y + 126, 6, 1.9);
     });
-    AKPOST.reserve(cx, [[80, 1136, 600, 40], [80, 1282, 170, 20]], { color: '#16212A', feather: 10, strength: 0.4 });
+    AKPOST.reserve(cx, [[80, 1096, 600, 40], [80, 1144, 920, 84], [80, 1282, 170, 20]], { color: '#16212A', feather: 10, strength: 0.4 });
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.05, lift: [0.006, 0.01, 0.016],
       gain: [1.0, 1.0, 1.01], vignette: 0.2, bloom: { threshold: 0.85, strength: 0.14, radius: 5 },
       grain: { amount: 0.035, size: 1, seed: SEED }, dither: true });
@@ -387,7 +406,7 @@ window.renderReady = (async () => {
     window.__akMotifs = [
       { what: 'the elapsed-hour meter reading 4,271 hours', rect: mt },
       { what: 'the PROPOSED tag wired to the flange screw', rect: tg },
-      { what: 'two equal engraved plates', rect: [80, 960, 920, 150] }];
+      { what: 'two equal engraved plates', rect: [80, 928, 920, 150] }];
     return true;
   }
   function flat() {

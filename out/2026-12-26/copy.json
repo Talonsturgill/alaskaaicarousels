@@ -63,6 +63,20 @@
    "was": "A 27% (C20), B 50% (C20), C 15% (C21), D 64 (C15)",
    "now": "A 15% (C21), B 27% (C20), C 50% (C20), D 64 (C15)",
    "why": "Flow critic (phase 8 step 4): the card read as a recap because 27% and 50% led it for the third frame running. The 15% requirement now leads beside the 27% coverage. Each line's words unchanged, letters follow the new order; the legend 'A to C, one window is 1%. D, one per operator.' still holds (A to C are all percents)."
+  },
+  {
+   "slide": 3,
+   "field": "body",
+   "was": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
+   "now": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.",
+   "why": "Scorer (7.99, phase 8 fix round 4): 03 ended on a full stop with no pull into the 04 card. One closing sentence planting Interior's own audit share, wording from the fact-checker's revise in out/2026-12-26/p8/link_lines_check.json (C20: the proposed rule's preamble reports the share of active drilling rigs audited; 'had been' because the as-of date is unverified). Claim-ids C12, C13, C14, C20."
+  },
+  {
+   "slide": 5,
+   "field": "closing line (new)",
+   "was": "",
+   "now": "The proposal also has a separate audit clause for Arctic offshore exploratory drilling.",
+   "why": "Scorer (7.99, phase 8 fix round 4): 05 had nothing pointing at Alaska before 06. One closing line pointing at the Arctic OCS audit clause, wording from the fact-checker's revise in out/2026-12-26/p8/link_lines_check.json (C22, verbatim 'For exploratory drilling operations taking place on the Arctic OCS'; 'proposal' because the rule is not in force). Claim-id C22. The line's HTML on 05 is the sibling runner's."
   }
  ],
  "aftercare": [
@@ -213,7 +227,7 @@
    "beat": "method",
    "kicker": "",
    "headline": "The software that runs the platform",
-   "body": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
+   "body": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.",
    "labels": [
     "PROPOSED",
     "03 / 07",
@@ -222,7 +236,8 @@
    "claim_ids": [
     "C12",
     "C13",
-    "C14"
+    "C14",
+    "C20"
    ],
    "lines": [
     {
@@ -233,11 +248,12 @@
      ]
     },
     {
-     "text": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.",
+     "text": "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.",
      "claim_ids": [
       "C12",
       "C13",
-      "C14"
+      "C14",
+      "C20"
      ]
     },
     {
@@ -382,6 +398,7 @@
     "$8,263,110",
     "ESTIMATED TOTAL, UNDISCOUNTED",
     "Interior's estimates, each set on its own basis.",
+    "The proposal also has a separate audit clause for Arctic offshore exploratory drilling.",
     "PROPOSED",
     "05 / 07",
     "alaskaaihq.com"
@@ -389,7 +406,8 @@
    "claim_ids": [
     "C16",
     "C18",
-    "C19"
+    "C19",
+    "C22"
    ],
    "lines": [
     {
@@ -428,6 +446,12 @@
       "C16",
       "C18",
       "C19"
+     ]
+    },
+    {
+     "text": "The proposal also has a separate audit clause for Arctic offshore exploratory drilling.",
+     "claim_ids": [
+      "C22"
      ]
     },
     {

@@ -1,0 +1,6 @@
+STATUS: SPAWN 10 step 1 scorer (phase 8 step 4 merge + phase 9 done)
+Merge: storyboard BUILD RECONCILIATION got the 05/06 craft rows + census line; FLOW REVIEW ANSWERS section records each flow_review.json finding and how it was answered (03-04 pull copy line NOT taken: needs new claim). run_state revision_rounds 3, flow_review + assemble done.
+qa (p8/qa_r4.txt): no STALE slide, 0 fails, 29 warns. No re-render needed. All 7 viewed full size: 03 six-line body, 04 A15/B27/C50/D64 cards, 06 raised coast + intaglio panel, 05 modelled dial, all intact.
+final/ re-assembled: vector PDF, 7 pages 810x1013 pt (1080x1350), 8.47 MB, contact sheet + 7 thumbs. p8/tonal_flow.txt refreshed: 01 22 02 21 03 36 04 28 05 15 06 21 07 11, PASS.
+Gates (p8/*_r4.txt): caption_check --ledger --deck-summary --copy PASS 883/hook 100; plan_drift, copy_sync, tonal_arc, bespoke (0.048), aggregate PASS; geo_check n/a (06 names no place, no __akMap). gate_status --sync: only ship_gate FAIL (unscored).
+Scorer brief refreshed: briefs/10-1-scorer-1.md -> out/2026-12-26/score_report.json. run_cost phase 9 and phase 10 marked. Commit 569fcef39 (slides 03, 05). Checkpoint saved (phase9).

@@ -1,0 +1,7 @@
+STATUS: DONE 8 fix round 4, runner A (03, 04, 07 + copy.json/storyboard for 03 and 05 lines). 05/06 HTML not touched.
+04: cards loose on the brushed desk, turned A +1.8 B -2.2 C -1.3 D +2.6 deg, B over A's top corner, C over D's foot corner (stock only), one key at (230,250) lighting desk, stock and ink, ambient+soft+contact casts down-right; labels 24 px; guard/legend 22 px (no room at 24); probes re-aimed; counts asserted 15/27/50/64.
+07: panel re-screened: lit members near-solid, lee sparse, webs mid tone, empty lens recesses with a lit far wall; faint key pool up the wall behind the ask; L* 12.2, still darkest, one gold button.
+03: body + "The same proposed rule reports what share of drilling rigs had been audited." (C20); 7 lines at 27 px (32 px did not fit: hits the wire run, or the duct when widened).
+05: "The proposal also has a separate audit clause for Arctic offshore exploratory drilling." (C22) in copy.json + storyboard; sibling's HTML already rendered.
+Gates (p8/*_r4A.txt): qa 0 fails (03 1, 04 10, 07 3 warns), copy_sync PASS 46 strings, plan_drift PASS, caption_check --ledger --deck-summary --copy PASS, tonal_arc PASS (03 36 peak, 07 12 darkest), aggregate PASS.
+Next: merger bumps run_state revision_rounds to 4, assemble, gate_status --sync, scorer.

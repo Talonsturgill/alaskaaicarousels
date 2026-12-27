@@ -6,7 +6,7 @@
  "round": "passed",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 1,
+ "cut_round": 2,
  "suspicious": false,
  "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
  "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
@@ -86,6 +86,43 @@
    "review_round": 2,
    "variant": "square",
    "film_sha256": "d092bee3f2805ace815162b62fe0dbc54a2a5fabe3e6bafebba7319f3d6ac663"
+  },
+  "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69": {
+   "sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69",
+   "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+   "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+   "total": 73,
+   "hard_fails": [],
+   "cut_round": 2,
+   "at": "2026-12-27T09:13:44Z",
+   "released_at_cap": true,
+   "review_round": 3
+  },
+  "20275173f9516fa0d3419545a3448935f5642a72c90bc8231bd7d7e7243c7702": {
+   "sha256": "20275173f9516fa0d3419545a3448935f5642a72c90bc8231bd7d7e7243c7702",
+   "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+   "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+   "total": 73,
+   "hard_fails": [],
+   "cut_round": 2,
+   "at": "2026-12-27T09:13:44Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "voice_only",
+   "film_sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69"
+  },
+  "6b8ce8e20aff75acc9ca928ffd19c20519a6c24f414a065b63a86251f0978673": {
+   "sha256": "6b8ce8e20aff75acc9ca928ffd19c20519a6c24f414a065b63a86251f0978673",
+   "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+   "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+   "total": 73,
+   "hard_fails": [],
+   "cut_round": 2,
+   "at": "2026-12-27T09:13:44Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "square",
+   "film_sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69"
   }
  },
  "history": [
@@ -209,9 +246,18 @@
     "T5"
    ],
    "review_round": 2
+  },
+  {
+   "at": "2026-12-27T09:13:44Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69",
+   "total": 73,
+   "hard": [],
+   "review_round": 3
   }
  ],
- "review_round": 2,
+ "review_round": 3,
  "cuts": [
   {
    "sha256": "d092bee3f2805ace815162b62fe0dbc54a2a5fabe3e6bafebba7319f3d6ac663",
@@ -234,6 +280,22 @@
    "review_round": 2,
    "at": "2026-12-27T08:51:41Z",
    "fixes": 11
+  },
+  {
+   "sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69",
+   "video": "out/2026-12-26/film/reel.mp4",
+   "voice_only_sha256": "20275173f9516fa0d3419545a3448935f5642a72c90bc8231bd7d7e7243c7702",
+   "voice_only": "out/2026-12-26/film/reel_voice_only.mp4",
+   "square_sha256": "6b8ce8e20aff75acc9ca928ffd19c20519a6c24f414a065b63a86251f0978673",
+   "square": "out/2026-12-26/film/reel_square.mp4",
+   "plan_sha": "78b8daed87f00b5380a8ad5883e681b7488c2c54e6c75335c239772a8f80aa5d",
+   "voice_sha": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+   "total": 73,
+   "hard_fails": [],
+   "cut_round": 2,
+   "review_round": 3,
+   "at": "2026-12-27T09:13:43Z",
+   "fixes": 6
   }
  ],
  "panel": "full",

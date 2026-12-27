@@ -27,6 +27,6 @@
  },
  "after_fix": {
   "item": "linkedin_frame",
-  "note": "The judge failed the earlier square (sha 00cbad4a). reel_square.mp4 was rebuilt (sha d93e10e5) and its frame 0 was looked at once by the run's main session, which did not make it: settled wall of nine cards, no side bars, no cut tips. The judge has not re-scored it, so the check above stays as scored."
+  "note": "The judge failed the earlier square (sha 00cbad4a). reel_square.mp4 was re-rendered through deck_reel (sha 9181ee2b, its own sidecar) and the room recorded cut round 4 for it. Its frame 0 was looked at once by a phase runner that did not make it: settled wall of nine cards, AI chip and corner ticks on the top-left card, date lower third, no cut tips, and thin dark side bars about 62 px wide on the left and right. The judge has not re-scored this frame, so the check above stays as scored."
  }
 }

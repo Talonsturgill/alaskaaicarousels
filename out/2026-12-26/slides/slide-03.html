@@ -10,14 +10,14 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#141E27}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #head{left:80px;top:100px;width:640px;height:230px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
-#body{left:80px;top:990px;width:540px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.38;color:#F4F8FF}
+#body{left:80px;top:990px;width:548px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.3;color:#F4F8FF}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
 <body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[1014,760,10,10]],"ground":[[1050,760,20,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
 <canvas id="plate" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="w" id="head">The software<br> that runs<br> the platform</div>
-<div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.</div>
+<div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.</div>
 <div class="w" id="tagtxt" data-decorative>PROPOSED</div>
 <div class="w mono" id="count">03 / 07</div>
 <div class="w mono" id="site" data-decorative>alaskaaihq.com</div>
@@ -37,7 +37,7 @@ const coc = d => FPX * APER * Math.abs(d - FOCUS) / (d * FOCUS);
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('head'), { min: 60, max: 72, maxLines: 3 });
-  AK.fitText(document.getElementById('body'), { min: 28, max: 30, maxLines: 7 });
+  AK.fitText(document.getElementById('body'), { min: 27, max: 32, maxLines: 7 });
   { const bd = document.getElementById('body'), h = bd.getBoundingClientRect().height; if (990 + h > 1256) bd.style.top = Math.round(1256 - h) + 'px'; }
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
   const out = document.getElementById('plate'), ctx = out.getContext('2d');

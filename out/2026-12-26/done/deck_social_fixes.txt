@@ -1,0 +1,10 @@
+Deck social fixes 2026-12-26 (applied, NOT sent, nothing committed).
+Fact-checker social/captions_check.json, all 7 flags applied in social/build_social.py:
+- LinkedIn, Facebook, TikTok, YouTube description: the released caption with its deck_summary_line replaced by the film line "An alarm panel lights both audit shares before an operator checklist, a controller rack, an Alaska map and the Arctic OCS audit card." (build_social.py DECK_LINE/FILM_LINE, asserted once). caption.txt and copy.json untouched (the deck line stays right for the carousel). Claim-id parentheticals in the replacements are annotations, not post text.
+- x_seg1: "and the rule doesn't say how many of them operate off Alaska." (C15)
+- pinterest_alt_text: replacement word for word. pinterest_title text kept (checker: it may keep Alaska; description separates and attributes the share).
+- Pin re-rendered: runs/2026-12-26/pinterest/pin-01.jpg (sha 67e72754), compose --hero render/slide-01.canvas.png --crop 0.25,0.25,0.99,1 --title "A proposed offshore OT cybersecurity rule from BSEE" --number "27%" --number-label "of active drilling rigs had a SEMS audit in three years, the rule says" --kicker "Offshore OT security"; contrast 19.0, title 3 lines, label wraps 2 lines. Viewed full size: kicker clears the panel, no overlap. Old pin kept at scratchpad only.
+- Film check: reel.mp4 and reel_square.mp4 sheets show panel, checklist (OT CYBERSECURITY RISK ASSESSMENT, WOULD BE REQUIRED), controller rack, Alaska map, ARCTIC OCS audit card in that order. No four-number card or cost.
+No gate refused any replacement wording; no meaning changes.
+Gates: rebuild 17 captions + 13 manifests; linkedin_mentions rc 0, no tags (tagged == plain). caption_gate publish mode (rewrite=False) 0 blocks on all post texts (linkedin_first_comment link block is n/a, as in prep). x_series check ok. Dry run 13/13 DRY_RUN rc 0, logs social/dryrun/*.log, no receipts written. Pinterest dry run carries pin sha 67e72754.
+Not applied (note, not a flag): Telegram "It is searchable as BSEE-2026-0331" could read "The rule is searchable at regulations.gov as BSEE-2026-0331" (C10).

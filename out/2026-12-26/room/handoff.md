@@ -107,3 +107,30 @@ spent('2026-12-26') = (6, 12), unchanged in this stage. Post budget left 12 of 1
 
 ## Next step: the judge scores the cut (score file has video_sha256 d092bee3...c663), then:
 python3 scripts/director_room.py cut 2026-12-26 out/2026-12-26/film/reel.mp4 --score out/2026-12-26/room/cut_score.json --stem out/2026-12-26/film/reel.mp4.voice.flac --transcript out/2026-12-26/film/reel.transcript.json --voice-only out/2026-12-26/film/reel_voice_only.mp4 --square out/2026-12-26/film/reel_square.mp4
+
+# Picture-only fix, round 2 (velocity-producer fix, lane deck, 2026-12-27)
+
+## Done
+- Round 1 recorded: `director_room.py cut ... --score room/cut_score.json` on reel d092bee3...c663 gave total 73, hard A7 D1 P2 T4 T5, review_round 2, `released_at_cap` true (spend cap), released = that cut. state.json was not hand-edited.
+- Voice, plan (`film/scene_plan.json`), film.json, track comfortable_mystery (skip 200.93, fade 0.12, real ending on the last frame) all unchanged. Gemini spent('2026-12-26') = (6, 12) before and after: 0 new takes.
+- Fixes, all in `film/custom/` (installed in out/velocity/engine/video-engine):
+  - A7 s1a wave (V145Kit panelState): window 27 hits full gold on frame 28, one frame before the click (0.978 s, frame 29). Pixels in reel.mp4: window 27 = (254,209,74) f28, (254,208,71) f29, (253,207,68) f30. Window 28 stays unlit (78,86,93).
+  - P2/A7/D1 s3b (V145Form): the press lands at frame 460 (15.33 s, "risk", matching the stamp sfx at 15.347). At f428 (14.27 s) the press is up and nothing is stamped. At f460 the press is down and the ink is coming in.
+  - T4 s3a (V145Belt): tag x 700 to 666. The D of PROPOSED now ends at x 877 in f0331.
+  - T5 s6a (V145Tray): MARINE MINERALS ADMINISTRATION is full snow on a #0A141E plate (about 17:1 measured), and the stroke goes gold on "Marine". The box and sheet are scaled 1.3 from (540, 1110), and the PUBLIC COMMENT sheet stays half filed in the slot, so the top of the frame is not empty.
+  - Polish, caption over row ten (V145Panel): PT is now translate(540 564) scale(0.88), and the s1 push is anchored at y 1000. The windows end at about y 1114, above the caption card (y 1130), in f0030 and f0975: all 23 unlit windows can be counted. s2a was raised 35 px for the same reason (f0212).
+  - Music start was NOT moved. Any skip change shifts the real ending off the last frame, and an onset estimate of the bar phase near 200 to 236 s was too noisy to trust. downbeats_real_ending stays as judged.
+- Not fixable in the picture (plan or voice fields, unchanged): hook_test Q2, hook_answered field 10.766, links_but_therefore, one_fact_per_sentence, verb_objective_obstacle (s4c plan text).
+
+## Files
+- `film/reel.mp4` sha256 29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69 (34.967 s, stem `film/reel.mp4.voice.flac`, mix facts `film/voice_final.json`, track_id comfortable_mystery, music_log kept)
+- `film/reel_square.mp4` sha256 6b8ce8e20aff75acc9ca928ffd19c20519a6c24f414a065b63a86251f0978673
+- `film/reel_voice_only.mp4` sha256 20275173f9516fa0d3419545a3448935f5642a72c90bc8231bd7d7e7243c7702 (silent film plus stem. deck_reel with --film ignored --voice-only-out, so I built it with ffmpeg)
+- Checks: sound pass on all three (-15.9 LUFS, voice 22.3 dB over the music; voice-only -16.0 with --voice-only). Motion pass on all three (12 compositions, dominant 12.9 percent). `film/reel.transcript.json` faster-whisper small on the final mix, match 0.978.
+- `film/cutframes/` + index.json, count 22: f0000, f0028 to f0030, each shot mid, 14.27 s f0428, 15.35 s f0460, 11.03 s f0331, 29.4 s f0882, 32.5 s f0975, f0979, the true last frame f1048, square frame 0 sq0000.
+
+## Next step: the judge scores this cut into room/cut_score_r2.json (video_sha256 29aeac8c...fe69), then:
+python3 scripts/director_room.py cut 2026-12-26 out/2026-12-26/film/reel.mp4 --score out/2026-12-26/room/cut_score_r2.json --stem out/2026-12-26/film/reel.mp4.voice.flac --transcript out/2026-12-26/film/reel.transcript.json --voice-only out/2026-12-26/film/reel_voice_only.mp4 --square out/2026-12-26/film/reel_square.mp4
+
+## Gemini takes
+spent('2026-12-26') = (6, 12). 12 of 18 post takes left.

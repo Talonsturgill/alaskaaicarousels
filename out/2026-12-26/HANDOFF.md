@@ -262,3 +262,38 @@
 - ed1 fix (main session/producer): re-render the square with deck_reel so its sidecar matches, get a room verdict for the new sha (`cut`), then rerun `velocity_publish.py publish --edition 2026-12-26-velocity-1 --reserve carousel`, then `velocity.py record` (post.json ready) and `log --outcome published`.
 - Gate 26 files BAD 0 (done/velocity_captions_gate4.txt). Ledger + deck_reel credit wrap (reviewed, tests clean) merged in PR #736 (e80ee65b). velocity.py log not run yet.
 - Details: done/v12_publish.txt.
+## Phase 8 step 4 merge + Phase 9 (runner p9): SPAWN scorer
+- Storyboard: 05/06 craft rows, census line, new FLOW REVIEW ANSWERS section (03-04 pull copy line not taken, junctions 3-4/4-5/5-6 still weak). run_state revision_rounds 3; flow_review, assemble done.
+- qa: no STALE slide, 0 fails 29 warns; nothing re-rendered. All 7 viewed full size, intact.
+- final/: vector PDF 7 pages 1080x1350, 8.47 MB. tonal_flow refreshed (03 36 peak, 07 11 darkest, PASS).
+- Gates p8/*_r4.txt all PASS (geo_check n/a); gate_status --sync only ship_gate FAIL (unscored).
+- briefs/10-1-scorer-1.md refreshed -> score_report.json. run_cost phase 9 + 10 marked. Commit 569fcef39. Checkpoint saved.
+- Next runner: Phase 10 after the scorer: persist score_report.json, craft floor if art < 8.5 (rounds 3 of 5 used).
+## Phase 8 fix round 4, slides 05 + 06 (runner r4B): DONE
+- 06: 8x8 panel rebuilt as a pixel-snapped ruled plate (straight rules, lit/lee by weight only, 64 centres unchanged); foothill lay opened to 5.5 px on a smoothed field and tone; zero labels, module unchanged; L* 19.8.
+- 05: lower cover reseated at y 1246 with contact cast, lit chamfer, key pool; plates y 928, guard y 1100; closing line (C22, exact text from p8/link_lines_check.json "05") at 32 px, y 1146 to 1226.
+- Installed slides/slide-05,06.html, render PNGs/canvases/crops, 2 render_report records. qa on 05/06: 0 fails, warns as before. Deck machine_qa.json not rewritten.
+- Merger: add the 05 closing line to copy.json (C22) for copy_sync, storyboard rows (see done/phase8_r4B.txt), deck qa, assemble, gate_status --sync, re-score.
+## Velocity ed1 finish + Wrap (runner v1fin): DONE
+- Square 9181ee2b frame 0 viewed (~62 px dark side bars L/R); film_review.json after_fix note only updated.
+- publish rc 0: Telegram, LinkedIn, X sent; seven not resent; read back 10/10. Recorded; owed 3 of 3; log published.
+- PR #737 merged (5b132188): ledger/velocity.json + MACHINE_QUEUE open item (deck_reel square window flag, side-made square has no sidecar). Phase 12 raises its repeat, never re-adds it.
+- Phase 14 line for ed1: film, lands 12-27 14:00Z (YouTube) to 21:00Z (Bluesky). Details: done/v1_finish.txt.
+## Deck social delivery prep (runner dsprep): SPAWN fact-checker, nothing sent
+- director_room cut r2 run once: total 73, released_at_cap, no hard fails; room verdicts recorded for reel 29aeac8c, voice-only 20275173, square 6b8ce8e2. state.json untouched.
+- Voice-only cut needs no sidecar: the deck pins a designed image on Pinterest (deck-format), the helper never uploads that cut. Pin made: runs/2026-12-26/pinterest/pin-01.jpg.
+- social/build_social.py writes captions/ (17) and manifests/ (13, every one with alert deadline 2027-02-22, so Telegram posts FIRST). Gate 0 blocks, story_guard clear, x_series ok, dry run 13/13 OK, no receipts.
+- Brief briefs/11-9-deck-caption-check-1.md -> social/captions_check.json. Fixes go in build_social.py, then rebuild + gate + dry run.
+- Send only after the scorer clears, Phase 11/12 merge (archive page live). Order and commands: done/deck_social_prep.txt and the runner report.
+## Phase 8 fix round 4, runner A (03, 04, 07 + 03/05 copy): DONE
+- 04 cards loose on the brushed desk (turned 1.3 to 2.6 deg, B/A and C/D corners overlap on stock only, one overhead-left key, three-part casts), labels 24 px; 07 panel re-screened (wide dot range, empty lens recesses) plus a faint wall pool behind the ask, still darkest (L* 12.2).
+- 03 body + C20 closing sentence (7 lines, 27 px: 32 px does not fit). 05 C22 closing line in copy.json/storyboard (sibling's HTML).
+- Installed slides/slide-03,04,07.html, render PNGs/canvases/crops, 3 render_report records; copy.json (lines, claim_ids, 2 corrections), storyboard (claims index, dossiers, 4 reconciliation lines).
+- Gates p8/*_r4A.txt: qa 0 fails, copy_sync, plan_drift, caption_check --copy, tonal_arc, aggregate PASS. Details done/phase8_r4A.txt.
+- Merger: revision_rounds 4 (the cap is 5), assemble final/, tonal_flow, gate_status --sync, then the scorer.
+## Deck social fixes (runner dsfix): DONE, nothing sent or committed
+- All 7 fact-check flags applied in social/build_social.py: film line replaces deck_summary_line in LinkedIn/FB/TikTok/YT only (caption.txt, copy.json untouched); x_seg1 C15 wording; pin alt text word for word; pinterest_title text kept (checker allows).
+- Pin re-rendered runs/2026-12-26/pinterest/pin-01.jpg sha 67e72754 (new title, attributed 27% label), viewed full size. New pin dir is untracked: the committer must add runs/2026-12-26/pinterest/.
+- Film line checked against reel and square sheets: on screen, in order.
+- Rebuild 17/13, mentions no tags, caption_gate publish 0 blocks, x_series ok, dry run 13/13 DRY_RUN, no receipts. Details done/deck_social_fixes.txt.
+- Send still waits for the scorer, Phase 11/12 merge (archive page live); order in done/deck_social_prep.txt.

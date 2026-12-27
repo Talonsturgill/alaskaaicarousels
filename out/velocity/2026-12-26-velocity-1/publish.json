@@ -7,19 +7,29 @@
   "pinterest",
   "threads",
   "tiktok",
-  "youtube"
- ],
- "skipped": {},
- "refused": [
+  "youtube",
   "telegram",
   "linkedin",
   "x"
  ],
+ "skipped": {
+  "threads": "already sent",
+  "pinterest": "already sent",
+  "tiktok": "already sent",
+  "instagram": "already sent",
+  "facebook": "already sent",
+  "bluesky": "already sent",
+  "youtube": "already sent"
+ },
+ "refused": [],
  "readback": {
+  "telegram": "ok",
   "facebook": "ok",
   "tiktok": "ok",
   "bluesky": "ok",
   "instagram": "ok",
+  "x": "ok",
+  "linkedin": "ok",
   "pinterest": "ok",
   "threads": "ok",
   "youtube": "ok"
@@ -31,7 +41,7 @@
   "live_count_before": 8,
   "after": 9,
   "cap": 10,
-  "counted": 20,
+  "counted": 21,
   "tried": [
    {
     "slot": "velocity_1",

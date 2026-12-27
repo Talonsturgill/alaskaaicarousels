@@ -46,9 +46,9 @@
 | C17 $826,311 annualized | not printed (held back so no slide invites a division) |
 | C18 about $10,845 per company per year | 05 |
 | C19 4,271 annual paperwork burden hours | 05 |
-| C20 27% audited in three years, 50% never audited (no year) | 01, 02, 04, 07 |
+| C20 27% audited in three years, 50% never audited (no year) | 01, 02, 03, 04, 07 |
 | C21 15% audit coverage requirement, softened wording | 04 |
-| C22 separate audit provision for exploratory drilling on the Arctic OCS | 06 |
+| C22 separate audit provision for exploratory drilling on the Arctic OCS | 05, 06 |
 | C23 consultation with ANCSA corporations (outcome not characterized) | 06 |
 
 ## CRAFT PLAN
@@ -133,7 +133,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 1. **Beat.** What OT is, in its own metal, and what the rule would ask of it. Inherits "what is OT?", plants "what does Interior count, all of it on one card?"
 2. **COPY**
 - headline `The software that runs the platform`, 35 chars
-- body `The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI.` (C13, C14, C12), 35 words
+- body `The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to routinely exercise cyberattack response procedures. This is control-system security, not AI. The same proposed rule reports what share of drilling rigs had been audited.` (C13, C14, C12, C20), 48 words
 - PROPOSED tag `PROPOSED`
 - counter `03 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** The rule is about the controllers and code that run platform equipment, with drills for cyberattacks, and it is not about AI.
@@ -198,6 +198,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - plate 1 `4,271` `PAPERWORK HOURS A YEAR` (C19)
 - plate 2 `$8,263,110` `ESTIMATED TOTAL, UNDISCOUNTED` (C16)
 - guard `Interior's estimates, each set on its own basis.`
+- closing line `The proposal also has a separate audit clause for Arctic offshore exploratory drilling.` (C22)
 - PROPOSED tag `PROPOSED`
 - counter `05 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Interior puts the cost at about $10,845 a company a year, and these are estimates, not invoices.
@@ -315,6 +316,11 @@ What the build changed against the dossiers above (Phase 7, art build runner):
 - 06 (flow craft cycle): the 8x8 panel is a slide-local white-line intaglio plate (ruled bezel lit and lee by weight, 64 cut recesses, no specular dot), not AKANN.panel2d, and the slide no longer loads akannunciator.js; the coast projection y0 is 985 (raised 125 px, same DEM and projection otherwise), the lay field has a tanh ceiling 10, blur 9, ramp 0.105; sea ruling starts at y 830 on the left. Shoreline about 25 px under the module's cast. Mean L* 21.0, unchanged.
 - 05 (flow craft cycle): modelled dial (grain, 60-tick engraved scale ring, bezel and frame shadows), broad glass reflection band, lit spun flange, lower cover with chamfer, orbital finish and two louvre banks, regional brushing on the steel. No words changed. Mean L* 15.0 (was 14.4).
 - Census after the craft cycle: AKANN.panel2d now on 01, 02, 07 only.
+- 03 (fix round 4, scorer 7.99): body ends on a planted loop, "The same proposed rule reports what share of drilling rigs had been audited." (C20, fact-checker revise in p8/link_lines_check.json). Seven lines at 27 px fit (box 548, leading 1.3, fit 27 to 32, max 7 lines): 32 px needed eight or nine lines and pushed the first line into the wire run under the chassis, and a 580 box ran the line ends onto the duct. The dossier's seven-line limit and x 80 to 700 band hold; body below 30 px.
+- 04 (fix round 4): the four printed cards lie loose on the brushed desk, each turned (A +1.8, B -2.2, C -1.3, D +2.6 degrees), cards 460 wide with blank stock margins, B's upper-left corner over A's margin, C's lower-right corner over D's margin (only stock overlaps, every window clear). One overhead-left key at (230, 250) lights the desk pool, the brushing and every card's stock and ink; each card throws an ambient (blur 70), a soft cast (10, 13, blur 30) and a contact (3, 4, blur 5) down-right. Grids pitch 33 lens 27 (D 41 / 34), photo corners removed. Labels Manrope 24 px at leading 1.28 (A, C x 240; B x 768 box 234; D x 710 box 294), rows at y 692 and 1198. Guard and legend stay 22 px: at 24 the legend meets card A's turned corner. data-contacts and data-encodes re-aimed at the turned cards.
+- 07 (fix round 4): panel re-screened with a wider range: lit top and left members near-solid dots (arris row full), lee members a sparse fine dot with a 0.3 arris row, the plate's webs a mid tone falling from upper left, and no dot inside a lens recess except a thin lit far wall (lower and right). Panel dots #4E5D69, wall #34414B. A faint key pool (centre 120, 260) carries the screen up the wall behind the ask in #2C3843. 07 stays the darkest frame (L* 12.2) with one gold button.
+- 05 (fix round 4): closing line "The proposal also has a separate audit clause for Arctic offshore exploratory drilling." (C22, text exactly p8/link_lines_check.json "05"), Manrope 500 32 px/40, two lines, y 1146 to 1226. Lower cover reseated: seam at y 1246 with a contact cast on the panel above, 2 px groove, lit 45 degree chamfer falling off left to right, key pool on the face into the lee lower right, orbital finish weighted to the pool, louvre highlights following the key. Plates moved y 960 to 928, guard 1140 to 1100. Mean L* 15.0 to 15.8.
+- 06 (fix round 4): the 8x8 panel rebuilt as a pixel-snapped ruled plate: every cut a device-pixel rect, whole device px wide, no sine wobble and no gradients; bezel five rules per member (top/left 3, 3, 2, 1, 1 px heavy outside, bottom/right reversed), face lay 1 px every 4 px locked to the 46 px cell, windows a fine lee rule top/left plus a 3 px lit rule and fine second cut bottom/right, faint floor lay out of the wall shadow. Same geometry and the same 64 __akAssert centres. Coast: below y 1000 the lay opens from SEP 3.5 to 5.5 px (LOW ramp y 1000 to 1130), steered by a 22 px blurred field, with hillshade weight and underpaint from a 12 px blurred DEM at 0.6 contrast, so the lower lay carries no moire at 100 percent or at 432 px. Zero labels, DEM projection and the ARCTIC OCS module unchanged. Mean L* 21.0 to 19.8.
 
 ## FLOW REVIEW ANSWERS (flow_review.json, revise 7.3, answered in the one craft cycle, revision round 3)
 
@@ -334,17 +340,17 @@ What the build changed against the dossiers above (Phase 7, art build runner):
 
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-26. Do not hand-write these lines.
-[WARN] render         7/7 slides OK, 0 page errors, 16 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 29 warns
+[WARN] render         7/7 slides OK, 0 page errors, 12 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 27 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 28 line(s), 11170 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 33 line(s), 14333 chars
 [PASS] caption_check  PASS, 883 chars, hook 100, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-26 and the docket
-[PASS] copy_sync      copy_sync_check: PASS -- 45 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] copy_sync      copy_sync_check: PASS -- 46 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 6 declared -> out/2026-12-26/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 15 claims indexed, 0 declared counts checked, 2 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
-[PASS] tonal_arc      brightest 03, darkest 07, span 25.5 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.048 (fail at 0.60), max pair 0.116, drawn share 75% (217 drawn vs 74 block
+[PASS] tonal_arc      brightest 03, darkest 07, span 24.2 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.048 (fail at 0.60), max pair 0.116, drawn share 73% (223 drawn vs 81 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead bsee-sems-ot-cyber-rule, primary event 4 day(s) old; 0 rejected
@@ -353,10 +359,10 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-27T06:17:25Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-27T06:17:27.661331Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-26 (537 generated files)
-[PASS] assemble       7 slides, pdf vector 8.47 MB, 7 thumbs, sources verified
-[n/a ] score          score_report.json missing
-[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[PASS] assemble       7 slides, pdf vector 8.66 MB, 7 thumbs, sources verified
+[FAIL] score          7.99 / 10 vs threshold 8.0, scorer says passes=False
+[FAIL] ship_gate      scored 7.99 against a threshold of 8.00. This run does NOT stop here. ITERATE, do not stop. weakest: Alaska authenticity & local relevance
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid
->> 1 FAIL row(s). Fix the artifact, not the sentence.
+>> 2 FAIL row(s). Fix the artifact, not the sentence.
 ```
 

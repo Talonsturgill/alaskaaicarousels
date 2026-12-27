@@ -1,0 +1,145 @@
+{
+ "by": "fact-checker",
+ "edition": "2026-12-26",
+ "verdict": "fix",
+ "files": {
+  "linkedin": {
+   "verdict": "fix",
+   "claims": ["C11", "C12", "C14", "C18", "C20", "C22"],
+   "flags": [
+    {
+     "text": "An alarm panel lights both audit shares before a controller rack, a four-number card, Interior's costs and the Alaska reach.",
+     "why": "This post carries the film (reel_square.mp4, the same cut as reel.mp4), not the carousel. The film's contact sheet shows the audit panel, the PROPOSED operators tag, the OT risk checklist, the OT asset rack, an Alaska map and the Arctic OCS audit card, then the panel under the comment period sign. There is no four-number card and no cost figure anywhere in the film, so the sentence describes media the reader can't see. It is copy.json's deck_summary_line, written for the slides.",
+     "replacement": "An alarm panel lights both audit shares before an operator checklist, a controller rack, an Alaska map and the Arctic OCS audit card. (C20, C12, C13, C22)"
+    }
+   ]
+  },
+  "linkedin_first_comment": {
+   "verdict": "pass",
+   "claims": [],
+   "flags": []
+  },
+  "facebook": {
+   "verdict": "fix",
+   "claims": ["C11", "C12", "C14", "C18", "C20", "C22"],
+   "flags": [
+    {
+     "text": "An alarm panel lights both audit shares before a controller rack, a four-number card, Interior's costs and the Alaska reach.",
+     "why": "Same as linkedin. Facebook carries reel.mp4, which has no four-number card and no cost figure.",
+     "replacement": "An alarm panel lights both audit shares before an operator checklist, a controller rack, an Alaska map and the Arctic OCS audit card. (C20, C12, C13, C22)"
+    }
+   ]
+  },
+  "instagram": {
+   "verdict": "pass",
+   "claims": ["C11", "C12", "C20"],
+   "flags": []
+  },
+  "tiktok": {
+   "verdict": "fix",
+   "claims": ["C11", "C12", "C14", "C18", "C20", "C22"],
+   "flags": [
+    {
+     "text": "An alarm panel lights both audit shares before a controller rack, a four-number card, Interior's costs and the Alaska reach.",
+     "why": "Same as linkedin. TikTok carries reel.mp4, which has no four-number card and no cost figure.",
+     "replacement": "An alarm panel lights both audit shares before an operator checklist, a controller rack, an Alaska map and the Arctic OCS audit card. (C20, C12, C13, C22)"
+    }
+   ]
+  },
+  "youtube_title": {
+   "verdict": "pass",
+   "claims": ["C10", "C12"],
+   "flags": []
+  },
+  "youtube_description": {
+   "verdict": "fix",
+   "claims": ["C11", "C12", "C14", "C18", "C20", "C22"],
+   "flags": [
+    {
+     "text": "An alarm panel lights both audit shares before a controller rack, a four-number card, Interior's costs and the Alaska reach.",
+     "why": "Same as linkedin. YouTube carries reel.mp4, which has no four-number card and no cost figure.",
+     "replacement": "An alarm panel lights both audit shares before an operator checklist, a controller rack, an Alaska map and the Arctic OCS audit card. (C20, C12, C13, C22)"
+    }
+   ]
+  },
+  "x": {
+   "verdict": "pass",
+   "claims": ["C11", "C12", "C20"],
+   "flags": []
+  },
+  "x_seg1": {
+   "verdict": "fix",
+   "claims": ["C15", "C22", "C23"],
+   "flags": [
+    {
+     "text": "and the rule doesn't say where they work.",
+     "why": "Goes past C15. Its note supports only that the rule does not say how many of the 64 operate off Alaska. The rule is an OCS rule, so saying it doesn't say where they work at all is broader than the record.",
+     "replacement": "and the rule doesn't say how many of them operate off Alaska. (C15)"
+    }
+   ]
+  },
+  "x_seg2": {
+   "verdict": "pass",
+   "claims": ["C16", "C18", "C19"],
+   "flags": []
+  },
+  "x_seg3": {
+   "verdict": "pass",
+   "claims": ["C12", "C21"],
+   "flags": []
+  },
+  "threads": {
+   "verdict": "pass",
+   "claims": ["C11", "C12", "C20", "C22"],
+   "flags": []
+  },
+  "bluesky": {
+   "verdict": "pass",
+   "claims": ["C12", "C20", "C22"],
+   "flags": []
+  },
+  "telegram": {
+   "verdict": "pass",
+   "claims": ["C09", "C10", "C11", "C12", "C20", "C22"],
+   "flags": []
+  },
+  "pinterest_title": {
+   "verdict": "pass",
+   "claims": ["C10", "C12", "C22"],
+   "flags": []
+  },
+  "pinterest_description": {
+   "verdict": "pass",
+   "claims": ["C10", "C11", "C12", "C20", "C22"],
+   "flags": []
+  },
+  "pinterest_alt_text": {
+   "verdict": "fix",
+   "claims": ["C20", "C22"],
+   "flags": [
+    {
+     "text": "An alarm panel of 100 square windows with 27 lit gold, over the title Alaska Arctic OCS in a BSEE proposed offshore OT cybersecurity rule and the number 27% of active drilling rigs had a SEMS audit in three years.",
+     "why": "Follows the pin image, which is flagged. The 27% is unattributed (the limit attributes it to the rule or Interior, C20), and under an Alaska Arctic OCS title it reads as an Alaska share. Also only about eight rows of windows show on the pin before the fade, so the count of 100 can't be confirmed from the image.",
+     "replacement": "An alarm panel of square windows with 27 lit gold, over the title A proposed offshore OT cybersecurity rule from BSEE and the number 27% of active drilling rigs had a SEMS audit in three years, the rule says. (C20, C10, C12)"
+    }
+   ]
+  },
+  "pin-01": {
+   "verdict": "fix",
+   "claims": ["C10", "C12", "C20", "C22"],
+   "flags": [
+    {
+     "text": "of active drilling rigs had a SEMS audit in three years",
+     "why": "The on-image 27% line carries no attribution, and the limit attributes both shares to the rule or Interior (C20). It sits directly under the title 'Alaska Arctic OCS in a BSEE proposed offshore OT cybersecurity rule', so a reader takes the 27% as the share of Alaska Arctic rigs. That is an Alaska count the record doesn't have (C15, C22).",
+     "replacement": "of active drilling rigs had a SEMS audit in three years, the rule says (C20)"
+    },
+    {
+     "text": "Alaska Arctic OCS in a BSEE proposed offshore OT cybersecurity rule",
+     "why": "Above the 27% number, this title ties the share to Alaska. C22 supports only an Arctic OCS audit clause, not an Alaska rig figure. The text pinterest_title can keep Alaska, because the pinterest_description separates the share from Alaska and attributes it.",
+     "replacement": "A proposed offshore OT cybersecurity rule from BSEE (C10, C12)"
+    }
+   ]
+  }
+ },
+ "notes": "1. The music credit matches the film log (reel.mp4.reel.json music 'Comfortable Mystery', credit Kevin MacLeod, CC BY 4.0) in every file that carries it. 2. Bluesky BSKY_ALT in build_social.py passes against reel.mp4.sheet.jpg. The panel shows 27% gold and 50% red, the checklist reads OFFSHORE OPERATOR OT CYBERSECURITY RISK ASSESSMENT with a WOULD BE REQUIRED stamp, an Alaska map is followed by the ARCTIC OCS EXPLORATORY DRILLING audit card, and the panel returns under PUBLIC COMMENT PERIOD. 'Beside' is loose, since the map and the card are consecutive shots, but it isn't a fact error. 3. Every limit holds in the text files. Each says proposed or would. Nothing calls the rule AI. 27% and 50% carry no year and are attributed. 64 never shares a string with a dollar figure (x_seg1 has none, x_seg2 has no 64, and the slide-04 image on x_seg3 has no dollars). Alaska appears only through C22 and C23. BSEE-2026-0331 is never called the docket (telegram names MMA-2026-0174 as the docket). 15% appears only as the requirement the rule describes. $10,845 is 'about' and Interior's, $8,263,110 is an undiscounted estimated total with no period, and 4,271 is annual paperwork hours. C17 and every killed claim are absent. 4. Telegram, not a flag. In 'It is searchable as BSEE-2026-0331', the 'It' follows the Alaska clause sentence and doesn't say where the search runs. 'The rule is searchable at regulations.gov as BSEE-2026-0331' would be clearer (C10). 5. The pin flags need a re-render of runs/2026-12-26/pinterest/pin-01.jpg, then the alt text replacement. If the pin title stays as it is, the attribution fix on the 27% line is the minimum. 6. The deck_summary_line flag applies only where that line ships with the film. On the carousel itself it is accurate. 7. Nothing was fetched. Every judgment rests on claims.json and the files read."
+}

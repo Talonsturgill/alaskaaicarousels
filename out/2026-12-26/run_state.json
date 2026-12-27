@@ -132,7 +132,7 @@
     "out/2026-12-26/reviews/pixel-r1-critic-4.json",
     "out/2026-12-26/reviews/pixel-r1-critic-5.json"
    ],
-   "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed; round 2 critics done, fix round 2 applied (fix2A 01/02/07 + module, fix2B 03/04/06), 05 re-rendered; revision_rounds 2; pixel budget used, flow critic next"
+   "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed; round 2 critics done, fix round 2 applied (fix2A 01/02/07 + module, fix2B 03/04/06), 05 re-rendered; revision_rounds 2; pixel budget used, flow critic next; fix round 4 (r4A 03/04/07, r4B 05/06) merged, revision_rounds 4, gates p8/*_r5.txt PASS"
   },
   "flow_review": {
    "status": "done",
@@ -151,7 +151,7 @@
     "out/2026-12-26/final/thumbs/",
     "out/2026-12-26/final/assemble_report.json"
    ],
-   "note": "vector, 7 pages 1080x1350, 8.47 MB"
+   "note": "vector, 7 pages 1080x1350, 8.66 MB (re-assembled after fix round 4)"
   },
   "scoring": "pending",
   "ship": "pending",
@@ -164,11 +164,15 @@
   "reason": "read_social_feedback.py printed [] (unavailable)",
   "archive": "runs/2026-12-26/social_feedback.json = []"
  },
- "revision_rounds": 3,
+ "revision_rounds": 4,
  "round_log": [
   {
    "round": 3,
    "what": "flow craft cycle (flow_review.json revise 7.3): 03 body cut + lamp, 04 reorder + printed cards, 01/02 faceField, 07 wall halftone, 05 dial/glass/flange/cover, 06 intaglio panel + coast raised"
+  },
+  {
+   "round": 4,
+   "what": "fix round 4 after scorer 7.99: 03 body closing line C20 (27 px, 7 lines); 04 cards loose on the brushed desk, turned, one key, labels 24 px; 05 closing line C22, lower cover reseated y 1246; 06 pixel-snapped ruled plate + foothill lay opened; 07 panel re-screened, wall pool"
   }
  ]
 }

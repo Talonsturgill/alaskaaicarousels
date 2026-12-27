@@ -45,7 +45,7 @@ const V145Panel: React.FC<Props> = ({film, shot, frame}) => {
   } else if (id.startsWith('s2')) {
     // low and skewed: the oxide rows light straight after the gold, two shares of the same hundred
     const sk = -5 + 3 * EASE.inOut(k);
-    cam = `translate(540 870) skewY(${sk}) scale(0.92 0.95) translate(-540 -830)`;
+    cam = `translate(540 835) skewY(${sk}) scale(0.92 0.95) translate(-540 -830)`;
     glow = C.oxide;
     const t50 = at(film, 'l2', 'percent');
     const a = rise(f, t50, 0.3);

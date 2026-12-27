@@ -99,19 +99,28 @@ window.renderReady = (async () => {
      * loops around every summit. The lay field takes a soft ceiling (tanh, about 10), a ramp of 0.105 a px and a wider
      * blur, so the lay sweeps over the range and the relief is carried by the hillshade weight */
     let G = new Float32Array(W * HH); for (let k = 0; k < G.length; k++) G[k] = 10 * Math.tanh(Math.log1p(Math.max(0, E[k]) / 40) * 6 / 10);
+    /* fix round 4: below the coastal plain the foothill lay steers off a much wider blur, so it
+     * sweeps in long calm lines instead of rippling over every knoll */
+    const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t), LOW = y => sm((y - 1000) / 130);
+    const Gw = boxBlur(boxBlur(boxBlur(G, 22), 22), 22);
     G = boxBlur(boxBlur(boxBlur(G, 9), 9), 9);
+    for (let j = 0; j < HH; j++) { const w = LOW(Y0 + j); for (let i = 0; i < W; i++) G[j * W + i] += (Gw[j * W + i] - G[j * W + i]) * w; }
     for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) G[j * W + i] += Math.max(0, Y0 + j - 835) * 0.105 + Math.pow(Math.max(0, Y0 + j - 1150), 2) * 0.0004;
     let Es = new Float32Array(W * HH); for (let k = 0; k < Es.length; k++) Es[k] = Math.max(0, E[k]);
     Es = boxBlur(boxBlur(Es, 1), 1);
+    const Ew = boxBlur(boxBlur(boxBlur(Es, 12), 12), 12);           // fix round 4: the smooth tone field for the foothills
     const at = (A, x, y) => { const fx = Math.min(W - 1.001, Math.max(0, x - X0 - 0.5)), fy = Math.min(HH - 1.001, Math.max(0, y - Y0 - 0.5));
       const i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = j * W + i;
       return (A[k] * (1 - u) + A[k + 1] * u) * (1 - v) + (A[k + W] * (1 - u) + A[k + W + 1] * u) * v; };
     const azr = 315 * Math.PI / 180, elr = 35 * Math.PI / 180;
     const Lv = [Math.sin(azr) * Math.cos(elr), -Math.cos(azr) * Math.cos(elr), Math.sin(elr)];  // screen x east, y south
-    const shade = (x, y) => {                                         // 0 deep lee, 0.5 flat, 1 full lit face
-      const zx = (at(Es, x + 1.5, y) - at(Es, x - 1.5, y)) / 3 / 807 * 14, zy = (at(Es, x, y + 1.5) - at(Es, x, y - 1.5)) / 3 / 807 * 14;
+    const shade1 = (A, x, y, h) => {
+      const zx = (at(A, x + h, y) - at(A, x - h, y)) / (2 * h) / 807 * 14, zy = (at(A, x, y + h) - at(A, x, y - h)) / (2 * h) / 807 * 14;
       const d = (-zx * Lv[0] - zy * Lv[1] + Lv[2]) / Math.hypot(zx, zy, 1);
       return Math.max(0, Math.min(1, 0.5 + (d - Lv[2]) * 1.6)); };
+    const shade = (x, y) => {                                         // 0 deep lee, 0.5 flat, 1 full lit face
+      const w = LOW(y), a = shade1(Es, x, y, 1.5);
+      return w <= 0 ? a : a + (0.5 + (shade1(Ew, x, y, 4) - 0.5) * 0.6 - a) * w; };
     /* the land mask at the 2x backing, padded: islets and sea specks under 40 design px2 go */
     const MW = W * 2, MH = HH * 2, M = new Uint8Array(MW * MH);
     for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) M[j * MW + i] = elev(X0 + (i + 0.5) / 2, Y0 + (j + 0.5) / 2) > 0 ? 1 : 0;
@@ -179,13 +188,15 @@ window.renderReady = (async () => {
     const RES = [72, 1272, 208, 38];                                  // the fixture reserve, rounded 6
     const inRes = (x, y) => x > RES[0] - 3 && x < RES[0] + RES[2] + 3 && y > RES[1] - 3 && y < RES[1] + RES[3] + 3;
     const ok = (x, y) => x > -6 && x < 1086 && y > 825 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
-    const DSEP = 3.5, DTEST = 0.5 * DSEP, DTHIN = 0.7 * DSEP, MINLEN = 40, TAPER = 6, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(545 / CELL);
+    /* fix round 4: the lay opens from 3.5 px on the plain to 5.5 px in the foothills */
+    const SEP = y => 3.5 + 2.0 * LOW(y);
+    const DSEP = 3.5, MINLEN = 40, TAPER = 6, CELL = 5.5, GW = Math.ceil(1100 / CELL), GH = Math.ceil(545 / CELL);
     const grid = Array.from({ length: GW * GH }, () => []);
     const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 820) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
     /* fix round 2: the test returns the nearest neighbour's distance (DSEP when none is near),
      * or 0 when a neighbour is closer than d, so a converging line can thin instead of stopping */
     const near = (x, y, d, line, idx) => {
-      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 820) / CELL), rr2 = d * d; let m2 = DSEP * DSEP;
+      const sp = SEP(y), ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 820) / CELL), rr2 = d * d; let m2 = sp * sp;
       for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
         if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         for (const p of grid[j * GW + i]) { if (p[2] === line && Math.abs(p[3] - idx) < 12) continue;
@@ -198,7 +209,7 @@ window.renderReady = (async () => {
       if (tx * px + ty * py < 0) { tx = -tx; ty = -ty; } return [tx, ty]; };
     const lines = []; let lineId = 0;
     const trace = (sx, sy) => {
-      if (!ok(sx, sy) || !clear(sx, sy, DSEP * 0.95, -1, 0)) return null;
+      if (!ok(sx, sy) || !clear(sx, sy, SEP(sy) * 0.95, -1, 0)) return null;
       const id = lineId++, half = [[], []];
       const d0 = dir(sx, sy, 1, 0);
       [1, -1].forEach((sgn, h) => {
@@ -206,6 +217,7 @@ window.renderReady = (async () => {
         for (let n = 0; n < 1600; n++) {
           const a = dir(x, y, px, py), mx = x + a[0] * 0.45, my = y + a[1] * 0.45, b = dir(mx, my, a[0], a[1]);
           const nx = x + b[0] * 0.9, ny = y + b[1] * 0.9;
+          const sp = SEP(ny), DTEST = 0.5 * sp, DTHIN = 0.7 * sp;
           const nd = ok(nx, ny) ? near(nx, ny, DTEST, id, h === 0 ? n : -n) : 0;
           if (!nd) break;
           half[h].push([nx, ny, Math.min(1, Math.max(0, (nd - DTEST) / (DTHIN - DTEST)))]); x = nx; y = ny; px = b[0]; py = b[1];
@@ -218,7 +230,7 @@ window.renderReady = (async () => {
     const queue = [];
     const grow = pts => { for (let k = 0; k < pts.length; k += 2) { const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
       let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
-      queue.push([pts[k][0] + nx * DSEP, pts[k][1] + ny * DSEP], [pts[k][0] - nx * DSEP, pts[k][1] - ny * DSEP]); } };
+      const sp = SEP(pts[k][1]); queue.push([pts[k][0] + nx * sp, pts[k][1] + ny * sp], [pts[k][0] - nx * sp, pts[k][1] - ny * sp]); } };
     for (let sy = 827; sy < 1356; sy += 18) for (let sx = -4; sx < 1086; sx += 18) {
       const first = trace(sx, sy); if (!first) continue; grow(first);
       while (queue.length) { const q = queue.pop(); const l = trace(q[0], q[1]); if (l) grow(l); }
@@ -277,51 +289,60 @@ window.renderReady = (async () => {
   const inkT = t => { t = Math.max(0, Math.min(1, Math.round(t * 10) / 10)); const al = 0.7 + 0.3 * t, m = (a, b, u) => Math.round(a + (b - a) * u);
     return `rgb(${m(0x14, m(0x7A, 0xE6, t), al)},${m(0x1E, m(0x89, 0xEC, t), al)},${m(0x28, m(0x94, 0xF1, t), al)})`; };
   const pan = (() => {
+    /* FIX ROUND 4: a cleanly ruled plate. Every cut is a straight rect filled on the device pixel
+     * grid (2x backing), whole device pixels wide, so no rule wobbles, steps or antialiases. Light
+     * from the upper left is carried by line WEIGHT alone, never by a gradient: on the bezel the
+     * top and left members cut heavy outside and fine inside, the bottom and right the reverse; in
+     * each window the shadowed top and left walls are one fine rule, the lit bottom and right walls
+     * a heavy rule with a fine second cut. The face carries a straight 2 design px lay locked to the
+     * 46 px cell, so every gutter holds the same four lines. Geometry and centres as before. */
     const bx = 600, by = 318, bw = 400, bh = 400, br = 6, gx = 616, gy = 334, P = 46, L = 37, gw = 368, gh = 368;
-    const seg = (x1, y1, x2, y2, w, t) => { g.lineWidth = w; g.strokeStyle = inkT(t); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    const D = 2;                                           // device px per design px
+    const hr = (x1, x2, y, w, t) => { g.fillStyle = inkT(t); g.fillRect(x1, y, x2 - x1, w); };   // device coords, integer
+    const vr = (x, y1, y2, w, t) => { g.fillStyle = inkT(t); g.fillRect(x, y1, w, y2 - y1); };
     [{ off: 6, blur: 28, a: 0.26 }, { off: 3, blur: 4, a: 0.6 }].forEach(c => {
       g.save(); g.shadowColor = `rgba(2,5,9,${c.a})`; g.shadowBlur = c.blur * 2; g.shadowOffsetX = c.off * 2; g.shadowOffsetY = c.off * 1.3 * 2;
       g.fillStyle = '#0E171F'; rr(bx, by, bw, bh, br); g.fill(); g.restore(); });
     g.fillStyle = '#121B23'; rr(bx, by, bw, bh, br); g.fill();
-    g.save(); rr(bx, by, bw, bh, br); g.clip(); g.lineCap = 'butt';
-    /* the bezel: five ruled lines per member, [inset, top/left weight, ink, bottom/right weight, ink] */
-    const prof = [[1.6, 1.5, 0.9, 0.6, 0.1], [4.6, 1.3, 0.8, 0.6, 0.2], [7.6, 1.0, 0.6, 0.9, 0.5], [10.6, 0.6, 0.2, 1.2, 0.8], [13.4, 0.6, 0.1, 1.3, 0.9]];
+    g.save(); rr(bx, by, bw, bh, br); g.clip();
+    g.setTransform(1, 0, 0, 1, 0, 0);                      // from here every cut is in device pixels
+    const BX = bx * D, BY = by * D, BW = bw * D, BH = bh * D;
+    /* the bezel: five rules per member, [inset, top/left width, ink, bottom/right width, ink] */
+    const prof = [[3, 3, 0.9, 1, 0.1], [9, 3, 0.8, 1, 0.2], [15, 2, 0.6, 2, 0.5], [21, 1, 0.3, 3, 0.8], [26, 1, 0.1, 3, 0.9]];
     for (const [d, wl, tl, wd, td] of prof) {
-      const x1 = bx + d, y1 = by + d, x2 = bx + bw - d, y2 = by + bh - d;
-      seg(x1, y1, x2, y1, wl, tl); seg(x1, y1, x1, y2, wl, tl);
-      seg(x1, y2, x2, y2, wd, td); seg(x2, y1, x2, y2, wd, td);
+      const x1 = BX + d, y1 = BY + d, x2 = BX + BW - d, y2 = BY + BH - d;
+      /* mitred by drawing order: the lee members first, the lit members over them, each stopping at its corner */
+      hr(x1, x2, y2 - wd, wd, td); vr(x2 - wd, y1, y2, wd, td);
+      hr(x1, x2 - wd, y1, wl, tl); vr(x1, y1, y2 - wd, wl, tl);
     }
-    /* the step down to the face: lee (no line) along the top and left, a cut bright edge along the bottom and right */
-    g.fillStyle = '#080E13'; g.fillRect(gx - 1.5, gy - 1.5, gw + 3, gh + 3);
-    seg(gx - 1.5, gy + gh + 1.2, gx + gw + 1.5, gy + gh + 1.2, 1.1, 1.0); seg(gx + gw + 1.2, gy - 1.5, gx + gw + 1.2, gy + gh + 1.5, 1.1, 1.0);
-    g.fillStyle = '#0F171E'; g.fillRect(gx, gy, gw, gh);
-    /* the face lay: horizontal lines 3.5 px apart with the coast plain's slow swell, weight falling
-     * off the key from the top left, cut away at every window */
+    /* the step down to the face: a lee gap along the top and left, a lit 2 px cut along the bottom and right */
+    const GX = gx * D, GY = gy * D, GW = gw * D, GH = gh * D, PP = P * D, LL = L * D, IN = (PP - LL) / 2;
+    g.fillStyle = '#080E13'; g.fillRect(GX - 3, GY - 3, GW + 6, GH + 6);
+    hr(GX - 3, GX + GW + 3, GY + GH + 1, 2, 1.0); vr(GX + GW + 1, GY - 3, GY + GH + 3, 2, 1.0);
+    g.fillStyle = '#0F171E'; g.fillRect(GX, GY, GW, GH);
     const centres = [], wins = [];
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const lx = gx + c * P + (P - L) / 2, ly = gy + r * P + (P - L) / 2; wins.push([lx, ly]); centres.push([lx + L / 2, ly + L / 2]); }
-    g.save(); g.beginPath(); g.rect(gx, gy, gw, gh); for (const [lx, ly] of wins) g.rect(lx - 1.2, ly - 1.2, L + 2.4, L + 2.4); g.clip('evenodd');
-    for (let y = gy + 1.75; y < gy + gh; y += 3.5) {
-      for (let x = gx; x < gx + gw; x += 23) {
-        const k = 1 - ((x - gx) / gw * 0.45 + (y - gy) / gh * 0.55), t = 0.15 + 0.35 * k;
-        const yw = q => y + 0.9 * Math.sin(q / 61 + y / 29) + 0.5 * Math.sin(q / 23 + y / 11);
-        g.lineWidth = 0.6 + 0.4 * k; g.strokeStyle = inkT(t); g.beginPath(); g.moveTo(x, yw(x));
-        for (let q = x + 2; q <= x + 23.5; q += 2) g.lineTo(q, yw(q)); g.stroke();
-      }
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const lx = GX + c * PP + IN, ly = GY + r * PP + IN; wins.push([lx, ly]); centres.push([(lx + LL / 2) / D, (ly + LL / 2) / D]); }
+    /* the face lay: 1 device px rules every 4 device px, phase locked to the cell (92 = 23 x 4), ink
+     * stepping down one notch per two cells away from the key at the upper left */
+    g.save(); g.beginPath(); g.rect(GX, GY, GW, GH); for (const [lx, ly] of wins) g.rect(lx - 2, ly - 2, LL + 4, LL + 4); g.clip('evenodd');
+    for (let r = 0; r <= 8; r++) for (let c = 0; c < 8; c++) {
+      const t = 0.5 - 0.1 * Math.floor((Math.min(r, 7) + c) / 4);   // 0.5, 0.4, 0.3, 0.2
+      for (let y = GY + r * PP - 7; y < GY + r * PP + PP - 7; y += 4) hr(GX + c * PP, GX + c * PP + PP, y, 1, t);
     }
     g.restore();
     /* the recesses */
     for (const [lx, ly] of wins) {
-      g.fillStyle = '#060B10'; g.fillRect(lx, ly, L, L);
-      const sh = 7;                                  // the shadow the top and left walls throw
-      /* the floor carries the same lay, dimmer and offset half a pitch by the depth of the cut, so
-       * every line visibly breaks at the wall; none falls in the shadow of the top and left walls */
-      g.save(); g.beginPath(); g.rect(lx + sh, ly + sh, L - sh - 2.6, L - sh - 2.6); g.clip();
-      for (let y = gy + 3.5 * Math.ceil((ly - gy) / 3.5); y < ly + L; y += 7) seg(lx, y, lx + L, y + 0.4, 0.45, 0.0);
-      g.restore();
-      /* the lit walls: bottom and right face the key, two cut lines each, mitred at the corner */
-      seg(lx + 2.5, ly + L - 0.8, lx + L - 0.8, ly + L - 0.8, 1.4, 1.0); seg(lx + L - 0.8, ly + 2.5, lx + L - 0.8, ly + L - 0.8, 1.4, 1.0);
-      seg(lx + 5, ly + L - 2.7, lx + L - 2.7, ly + L - 2.7, 0.6, 0.6); seg(lx + L - 2.7, ly + 5, lx + L - 2.7, ly + L - 2.7, 0.6, 0.6);
+      g.fillStyle = '#060B10'; g.fillRect(lx, ly, LL, LL);
+      /* the floor: a fainter lay on its own phase (offset two device px, every 8), so the lines visibly
+       * break at the wall; none in the 14 px shadow the top and left walls throw */
+      for (let y = ly + 16; y < ly + LL - 6; y += 8) hr(lx + 14, lx + LL - 6, y, 1, 0.0);
+      /* lee walls: one fine rule; lit walls: a heavy rule and a fine second cut, mitred at the corners */
+      hr(lx, lx + LL - 3, ly, 1, 0.1); vr(lx, ly, ly + LL - 3, 1, 0.1);
+      hr(lx + 1, lx + LL, ly + LL - 3, 3, 1.0); vr(lx + LL - 3, ly + 1, ly + LL, 3, 1.0);
+      hr(lx + 8, lx + LL - 6, ly + LL - 6, 1, 0.6); vr(lx + LL - 6, ly + 8, ly + LL - 6, 1, 0.6);
     }
+    g.setTransform(2, 0, 0, 2, 0, 0);
     g.restore();
     return { centres, bezel: [bx, by, bw, bh] };
   })();

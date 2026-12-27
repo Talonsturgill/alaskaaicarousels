@@ -1,5 +1,5 @@
 {
- "sha256": "b695b9fdf45c215ed71ac004bfd15cd4bedb9ef4130cba609b79b61fe8a92149",
+ "sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -33,10 +33,7 @@
    "music_lufs_while_speaking": -38.1,
    "voice_over_music_db": 22.3,
    "music_in_pauses_lufs": -45.6,
-   "pause_music_under_voice_db": 29.8,
-   "narration_lines": 6,
-   "narration_words": 91,
-   "words_per_second": 2.95
+   "pause_music_under_voice_db": 29.8
   },
   "thresholds": {
    "lufs": [
@@ -65,8 +62,8 @@
   "measurements": {
    "seconds_sampled": 35.0,
    "samples": 70,
-   "mean_frame_change": 13.66,
-   "mean_change_after_pan_zoom": 14.57,
+   "mean_frame_change": 13.67,
+   "mean_change_after_pan_zoom": 14.58,
    "cuts": 13,
    "compositions": 12,
    "composition_seconds": [
@@ -85,7 +82,7 @@
    ],
    "dominant_share": 0.129,
    "live_motion_median": 0.0831,
-   "live_motion_mean": 0.0985,
+   "live_motion_mean": 0.0984,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.0842,

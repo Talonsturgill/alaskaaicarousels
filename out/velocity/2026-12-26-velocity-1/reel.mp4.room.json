@@ -1,11 +1,11 @@
 {
  "stage": "cut",
- "cut_round": 3,
+ "cut_round": 4,
  "video": "out/velocity/2026-12-26-velocity-1/reel.mp4",
  "sha256": "5c8d087628304a300890190dad584e897f4744697a3824b21d22250311c6b5c2",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "d93e10e5823de9030bb7ad406ca6edd59ef42d439472e45907ee51a45e05c3a7",
+ "square_sha256": "9181ee2b86b99c1b820570b47afb8f6170640bdadc8ff9043d711ab781c89f5a",
  "square": "out/velocity/2026-12-26-velocity-1/reel_square.mp4",
  "plan_sha": "9ecf721362f19eaad3e577073e3bbc1e5f6bcab980c64162a8ef79be149952b5",
  "voice_sha": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
@@ -58,8 +58,8 @@
   }
  ],
  "pass": false,
- "review_round": 5,
- "at": "2026-12-27T08:42:54Z",
+ "review_round": 6,
+ "at": "2026-12-27T09:07:59Z",
  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
  "released_at_cap": true,
  "released": {
@@ -68,7 +68,7 @@
   "voice_only": null,
   "voice_only_sha256": null,
   "square": "out/velocity/2026-12-26-velocity-1/reel_square.mp4",
-  "square_sha256": "d93e10e5823de9030bb7ad406ca6edd59ef42d439472e45907ee51a45e05c3a7",
+  "square_sha256": "9181ee2b86b99c1b820570b47afb8f6170640bdadc8ff9043d711ab781c89f5a",
   "total": 73,
   "hard_fails": []
  },

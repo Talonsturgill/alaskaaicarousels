@@ -3,7 +3,7 @@
   "seconds": 36.6,
   "width": 1080,
   "height": 1080,
-  "film": "out/velocity/2026-12-26-velocity-1/build/reel_silent.mp4",
+  "film": "out/velocity/2026-12-26-velocity-1/build/reel_silent_square_carrier.mp4",
   "slides": 0,
   "starts": [
     0.15,
@@ -82,33 +82,31 @@
   "effects": 6,
   "sound_check": "pass",
   "motion_check": "pass",
-  "contact_sheet": "out/velocity/2026-12-26-velocity-1/reel.mp4.sheet.jpg",
+  "contact_sheet": "/tmp/claude-0/-home-user-alaskaaicarousels/66c6a441-f600-5b70-985e-0f123e889aee/scratchpad/sq2/carrier_voiced.mp4.sheet.jpg",
   "motion": {
     "seconds_sampled": 36.5,
     "samples": 73,
-    "mean_frame_change": 9.84,
-    "mean_change_after_pan_zoom": 10.96,
-    "cuts": 11,
-    "compositions": 10,
+    "mean_frame_change": 8.92,
+    "mean_change_after_pan_zoom": 10.12,
+    "cuts": 9,
+    "compositions": 8,
     "composition_seconds": [
       2.5,
       5.0,
       4.0,
       1.5,
-      4.0,
-      2.5,
+      6.5,
       3.5,
-      1.5,
-      4.0,
+      5.5,
       6.0
     ],
-    "dominant_share": 0.164,
-    "live_motion_median": 0.0722,
-    "live_motion_mean": 0.0747,
+    "dominant_share": 0.178,
+    "live_motion_median": 0.0814,
+    "live_motion_mean": 0.0881,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.1613,
-    "opening_live_motion_median": 0.1297
+    "opening_first_second_motion": 0.1797,
+    "opening_live_motion_median": 0.1675
   },
   "sound": {
     "integrated_lufs": -15.9,
@@ -119,5 +117,5 @@
     "voice_over_music_db": 22.2
   },
   "lufs": -15.9,
-  "sha256": "00cbad4aa810d303c2894b321d6da63db3eefb4512739d35502687d9d3c269de"
+  "sha256": "9181ee2b86b99c1b820570b47afb8f6170640bdadc8ff9043d711ab781c89f5a"
 }

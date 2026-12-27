@@ -1,0 +1,14 @@
+{
+  "03": {
+    "verdict": "revise",
+    "text": "The same proposed rule reports what share of drilling rigs had been audited.",
+    "claim_ids": ["C20"],
+    "why": "As worded it says the rule counts who has been audited. C20 says the rule's preamble reports that 27% of active drilling rigs had a SEMS audit in the past 3 years and 50% had never been audited. The rule reports a share of rigs. It doesn't count, the subjects are rigs and not people, and the as-of date is unverified, so past tense ('had been') is safer than 'has been'. Added 'proposed'."
+  },
+  "05": {
+    "verdict": "revise",
+    "text": "The proposal also has a separate audit clause for Arctic offshore exploratory drilling.",
+    "claim_ids": ["C22"],
+    "why": "The verbatim is 'For exploratory drilling operations taking place on the Arctic OCS'. 'Keeps' suggests the clause already exists and survives unchanged, and the fetched text doesn't show that. 'The rule' with no qualifier reads as if it were in force. 'Offshore' keeps it to the Arctic OCS. This is the only Arctic mention in the rule (thin Alaska tie, see C22 notes)."
+  }
+}

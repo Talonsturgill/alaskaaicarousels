@@ -1,14 +1,14 @@
-{"reviewer": "video-judge", "rounds": 1,
- "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+{"reviewer": "video-judge", "rounds": 3,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "pass"},
  "notes": {
-  "story_specific": "The annunciator of rigs (f0000), the SEMS stamp (f0090), the OT risk assessment form (f0428), ARCTIC OCS EXPLORATORY DRILLING card (f0800) all belong to this rule. The controller in f0571 has valve and motor symbols, so it reads as OT, not a stock server rack.",
-  "no_slideshow": "motion_check: 12 compositions, live motion median 0.0805, dominant share 12.9 percent. Machines act in each sampled shot.",
-  "clean_lettering": "Every string spelled right and upright in f0000 to f1048. MARINE MINERALS ADMINISTRATION (f0882) is low contrast, scored as T5.",
+  "story_specific": "The annunciator of rigs (f0000), the OT risk assessment form (f0428), the PROPOSED tag (f0331), the comment slot to MARINE MINERALS ADMINISTRATION (f0882) and the ARCTIC OCS card (f0800) all belong to this rule.",
+  "no_slideshow": "motion_check on this file: 12 compositions, live motion median 0.0831, dominant share 12.9 percent. A machine acts in every sampled shot.",
+  "clean_lettering": "Every string spelled right and upright in f0000 to f1048. MARINE MINERALS ADMINISTRATION is now near white on a near-black plate (f0882). PROPOSED ends inside x 900 (f0331).",
   "no_generic_people": "No people in the film.",
   "true_geography": "f0704: north and northwest Alaska coastline from AK_GEO_PATH, zero labels, no pins, no Beaufort or Chukchi label.",
   "numbers_match": "27%, 50%, February 22nd, 2027 match l1, l2, l6 and C20, C11. No year on the 27%, no docket, no 64, no dollar figure on screen.",
-  "voice_natural": "Transcript match 0.967; SEMS and OCS heard as planned per the build log; 163 wpm.",
-  "captions_earned": "Labels add status and scale (PROPOSED, WOULD BE REQUIRED, 50% NEVER AUDITED). The frame 0 header repeats l1 close to word for word under the caption (f0030). It is the H3 fix and is allowed, but it is the most redundant text in the film.",
-  "linkedin_frame": "sq0000: 27% header and the panel read as a still at feed size, nothing cropped.",
-  "polish": "f0030 and f0975: the caption box covers the panel's tenth row, so in the payoff the 23 never-lit windows can't be counted. f0882 29.4s: the top 40 percent of the frame is empty above a grey plate. 0.978s click and the 14.267s stamp are out of sync (A7, P2)."
+  "voice_natural": "Transcript match 0.967; SEMS and OCS heard as planned per the build log; 2.95 words a second.",
+  "captions_earned": "Labels add status and scale (PROPOSED, WOULD BE REQUIRED, 50% NEVER AUDITED). The frame 0 header repeats l1 nearly word for word (f0030), allowed as the H3 fix.",
+  "linkedin_frame": "sq0000: 27% header and the full ten-row panel read as a still at feed size, nothing cropped. Small thing: faint pillar edges at about x 62 and x 1018 where the desk line stops.",
+  "polish": "Last round's faults are fixed: the caption clears the tenth row (f0030, f0975), the click and the stamp land on their picture (f0028, f0460), and the f0882 machine fills the frame. What's left is small: the MacLeod credit covers row ten in the end frame f1048, plus the square's pillar edges."
  }}
