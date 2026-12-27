@@ -1,0 +1,124 @@
+dedupe_check: candidate vs ledger/topics.json, window 30 days ending 2026-12-27
+candidate fingerprint: 3d, atmosphere, aurora, award, conde, dataset, eiscat, fairbanks, foundation, mark, national, nsf, open, science, space, titan, university, upper, weather
+
+  [SOFT OVERLAP] No.144 2026-12-25 (0.12 radians)
+    topic: A seismic deployment near Fairbanks (Journal of Vibration and Acoustics, DOI 10.1002/jova.70011, published online December 20th): about 15 m
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.017
+
+  [SOFT OVERLAP] No.140 2026-12-17 ($142.3 million unfunded. The December 15th capital list carries no CIPLink line.)
+    topic: The Alaska Energy Authority still has $142.3 million of the Cook Inlet Powerlink's $206.5 million non-federal match to find after securing $
+    shared keywords: award
+    token jaccard: 0.009
+
+  [SOFT OVERLAP] No.133 2026-12-05 (77,540 travel authorizations in one year. Alaska plans to automate them.)
+    topic: Alaska Department of Health RFP 2026-1600-0073, the Alaska Electronic Service Authorization Solution: a September 4th Notice of Intent to Aw
+    shared keywords: award
+    token jaccard: 0.007
+
+  soft overlaps only; confirm by eye that the angle/entities are genuinely distinct.
+
+  EARLIER COVERAGE, 31 to 120 days back (ledger/topics.json _spec: 90-day repeat rule, 120-day matching scan):
+
+  [LIKELY DUPLICATE, inside the 90-day repeat rule] No.82 2026-10-09, 79 days ago (Alaska's newest rare-earth AI won't hunt for ore. It will mind microbes.)
+    topic: NSF's EPSCoR smart bio-refinery award: UAA leads (2614749, $3,824,575, PI Brandon Briggs) with UAF (2614751, $913,037, Srijan Aggarwal) and 
+    shared entities: national science foundation, university of alaska fairbanks
+    token jaccard: 0.049
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.45 2026-08-30, 119 days ago (Eight Machines, One Sheet)
+    topic: Alaska's Rural Health Transformation Program award list at 185 projects and $181,871,366, parsed out of the state's own Notice of Intent to 
+    shared entities: university of alaska fairbanks
+    shared keywords: award
+    token jaccard: 0.032
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.116 2026-11-15, 42 days ago ()
+    topic: UPDATE of No.109: University of Alaska regents postponed the vote on AI Engaged, the four-page system AI statement of intent, to February an
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.031
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.44 2026-08-29, 120 days ago (Written Before the Water)
+    topic: The Woods Hole / Oregon State / UAF Chukchi Sea acoustic glider (Unit 595, deployed July 24th, 2026), its published eight-class call library
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.025
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.59 2026-09-14, 104 days ago (The Plan Got $250,000. The Aircraft Got More.)
+    topic: Alaska's Rural Health Transformation Program awarded Ryan Air $4,171,115 on September 4th, row BP1-IA-284, category IMPLEMENTATION, to deplo
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.019
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.63 2026-09-19, 99 days ago (Utqiagvik Observers and an Arctic Ocean Model)
+    topic: Hauri et al. published "Indigenous Knowledge and observations improve Arctic Ocean model skill and relevance" in Communications Earth and En
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.017
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.62 2026-09-18, 100 days ago (Out of Nenana and Back, With the Finding Pending)
+    topic: On August 19th ACUASI, part of the University of Alaska Fairbanks, flew a Windracers ULTRA 1,000 kilometres out of Nenana Municipal Airport 
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.016
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.109 2026-11-08, 49 days ago (Who drafted UA's AI statement?)
+    topic: The University of Alaska Board of Regents' system AI statement, "AI Engaged" (6 guiding principles, 4 investment priorities, 5 system-wide e
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.016
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.53 2026-09-07, 111 days ago (A Comma Hides $20,632,119.41)
+    topic: Two FPDS-NG contract searches filtered identically to vendors with an Alaska address, differing only in the phrase searched, return 24 recor
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.014
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.67 2026-09-24, 94 days ago (Tested at Nenana. Awarded in New York. Next stop unnamed.)
+    topic: XPRIZE Wildfire's autonomous track was examined in June 2026 at Nenana, Alaska, with the finalists flying from Nenana Municipal Airport, UAF
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.013
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.89 2026-10-17, 71 days ago (Forecasts now run on AI. The map under them has holes.)
+    topic: One year after ex-Typhoon Halong flooded the Kuskokwim Delta coast on October 12th, 2025, NOAA's AI global models (AIGFS, operational Decemb
+    shared keywords: upper, weather
+    token jaccard: 0.023
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.91 2026-10-20, 68 days ago (Played Bethel's Yup'ik, the model most often answered across the sea.)
+    topic: Open speech AI barely hears Central Alaskan Yup'ik: a Brandeis AmericasNLP 2026 paper played KYUK's Yup'ik clips (9 videos, 5.1 hours, via t
+    shared keywords: space
+    token jaccard: 0.02
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.86 2026-10-14, 74 days ago (Software can read the tape. 76 boats would still lose the camera.)
+    topic: The North Pacific Fishery Management Council's October 9th motion at its 280th meeting in Anchorage backing NMFS's draft 2027 Annual Deploym
+    shared keywords: space
+    token jaccard: 0.017
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.114 2026-11-13, 44 days ago ()
+    topic: Waymo's cold-weather self-driving testing in Alaska this winter: its November 5th post said it would run closed-course evaluations and heavy
+    shared keywords: weather
+    token jaccard: 0.015
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.110 2026-11-09, 48 days ago (254 rural health awards. Seven include AI.)
+    topic: Alaska's Rural Health Transformation Program: CMS awarded Alaska $272,653,149 for Year 2 on November 9th, second only to Texas in the award 
+    shared keywords: award
+    token jaccard: 0.008
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.90 2026-10-19, 69 days ago (One rock. Two readings.)
+    topic: Alaska DNR's October 13th preliminary written finding on the Kenai Loop gas storage lease favors ENSTAR over Hilcorp: both sought the same d
+    shared keywords: space
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.92 2026-10-21, 67 days ago (The State Flew the Kuskokwim. An AI Prospector Arrived.)
+    topic: Geomorphic AI, a self-described AI-driven minerals prospect generator, formed Golden Dyke Exploration LLC, a wholly owned Alaska subsidiary,
+    shared keywords: open
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.105 2026-11-04, 53 days ago (Weight. Cold. Mountains. The Army's Alaska drone, taken apart.)
+    topic: The 11th Airborne Division's fall drone record: the first kinetic drone strike within the Richardson Training Area (2nd Mobile Brigade Comba
+    shared keywords: weather
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.95 2026-10-24, 64 days ago (The sky has no state rule. The ground does now.)
+    topic: UPDATE of No.64 (September 20th, the same ordinance as a draft). Kenai Peninsula Borough Ordinance 2026-35, enacted October 20th 7 to 0 with
+    shared keywords: weather
+    token jaccard: 0.006
+
+  >> 1 LIKELY DUPLICATE match(es) inside 90 days. READ each in full; this deck goes ahead only as an UPDATE that names the material new development since that run (selection.md and the cover), or pick another story.
+
+==========================================================================
+  STRONGEST MATCH: No.82 2026-10-09 (79 days ago) -- LIKELY DUPLICATE -- 2 shared entities, jaccard 0.049
+  >> READ THIS ENTRY IN FULL before the directors room. Do NOT `tail` this output.
+==========================================================================

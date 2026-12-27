@@ -1,0 +1,76 @@
+dedupe_check: candidate vs ledger/topics.json, window 30 days ending 2026-12-27
+candidate fingerprint: administration, ancsa, arctic, bureau, cyberattack, cybersecurity, drilling, enforcement, environmental, interior, marine, minerals, ocs, offshore, operational, proposed, rule, safety, sems, technology
+
+  [SOFT OVERLAP] No.144 2026-12-25 (0.12 radians)
+    topic: A seismic deployment near Fairbanks (Journal of Vibration and Acoustics, DOI 10.1002/jova.70011, published online December 20th): about 15 m
+    shared entities: interior
+    token jaccard: 0.008
+
+  [SOFT OVERLAP] No.128 2026-11-29 (The transfer call beat the CT report. Proof is still out.)
+    topic: UPDATE of No.110. Alaska's AI stroke-triage network as STAT reported it on November 24th: the Alaska Stroke Coalition (a volunteer nonprofit
+    shared entities: interior
+    token jaccard: 0.005
+
+  [SOFT OVERLAP] No.131 2026-12-03 ($61,000. State Troopers licensed Closure. Anchorage put it to a vote.)
+    topic: The Alaska State Troopers paid Closure Intelligence, Inc (NY) $61,000 on October 28th for a 'Closure Intelligence License Agreement PO 27000
+    shared keywords: technology
+    token jaccard: 0.02
+
+  [SOFT OVERLAP] No.142 2026-12-22 (60 to 120 meters up, drones join the seal watch.)
+    topic: NMFS final rule FR Doc. 2026-26056 (published December 22nd, in force through December 22nd, 2031) lets drones fly the weekly ringed seal su
+    shared keywords: rule
+    token jaccard: 0.016
+
+  soft overlaps only; confirm by eye that the angle/entities are genuinely distinct.
+
+  EARLIER COVERAGE, 31 to 120 days back (ledger/topics.json _spec: 90-day repeat rule, 120-day matching scan):
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.87 2026-10-15, 73 days ago (Fairbanks' grid had 15 MW to spare. This carousel is one gigawatt wide.)
+    topic: Golden Valley Electric's first Energy Emergency Alert in its history, a Level 2 on October 12th (reserves below 15 MW on its alert page; KUA
+    shared entities: interior
+    token jaccard: 0.013
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.96 2026-10-25, 63 days ago (96 trillion cubic feet. "No method" to market it.)
+    topic: UPDATE of No.78 (October 5th, North Slope Power's 3 to 10 gigawatts for AI data centers near Prudhoe Bay). USGS Fact Sheet 2026-3031 (Octobe
+    shared entities: interior
+    token jaccard: 0.013
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.71 2026-09-28, 90 days ago (A Say on 5 Megawatts at Eielson, Until September 30th)
+    topic: The Air Force asks for public comment by September 30th on site preparation work (clearing, excavation, fill, grading) near wetlands for a 5
+    shared entities: interior
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.59 2026-09-14, 104 days ago (The Plan Got $250,000. The Aircraft Got More.)
+    topic: Alaska's Rural Health Transformation Program awarded Ryan Air $4,171,115 on September 4th, row BP1-IA-284, category IMPLEMENTATION, to deplo
+    shared entities: interior
+    token jaccard: 0.006
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.62 2026-09-18, 100 days ago (Out of Nenana and Back, With the Finding Pending)
+    topic: On August 19th ACUASI, part of the University of Alaska Fairbanks, flew a Windracers ULTRA 1,000 kilometres out of Nenana Municipal Airport 
+    shared entities: interior
+    token jaccard: 0.005
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.66 2026-09-23, 95 days ago (What Mat-Su's Plate Reader Ban Actually Reaches)
+    topic: On September 15th, 2026 the Matanuska-Susitna Borough Assembly adopted Ordinance Serial No. 26-106, creating borough code chapter MSB 23.30,
+    shared keywords: technology
+    token jaccard: 0.012
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.91 2026-10-20, 68 days ago (Played Bethel's Yup'ik, the model most often answered across the sea.)
+    topic: Open speech AI barely hears Central Alaskan Yup'ik: a Brandeis AmericasNLP 2026 paper played KYUK's Yup'ik clips (9 videos, 5.1 hours, via t
+    shared keywords: technology
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.101 2026-10-31, 57 days ago (The FCC cleared GCI's Arctic fiber deal citing Starlink, regardless of whether)
+    topic: FCC order DA 26-1124 (October 20th) approving with conditions the transfer of Quintillion's subsea cable landing license to GCI: 1,176 miles
+    shared keywords: arctic
+    token jaccard: 0.007
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.105 2026-11-04, 53 days ago (Weight. Cold. Mountains. The Army's Alaska drone, taken apart.)
+    topic: The 11th Airborne Division's fall drone record: the first kinetic drone strike within the Richardson Training Area (2nd Mobile Brigade Comba
+    shared keywords: arctic
+    token jaccard: 0.007
+
+==========================================================================
+  STRONGEST MATCH: No.144 2026-12-25 (2 days ago) -- SOFT OVERLAP -- 1 shared entity, jaccard 0.008
+  >> READ THIS ENTRY IN FULL before the directors room. Do NOT `tail` this output.
+==========================================================================
