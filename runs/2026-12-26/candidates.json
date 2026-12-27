@@ -1,0 +1,337 @@
+[
+ {
+  "id": "bsee-sems-ot-cyber-rule",
+  "headline": "Interior proposes making 64 offshore operators assess cyber risk to the software that runs their platforms",
+  "summary": "A proposed SEMS rule published December 22nd (FR Doc. 2026-26076, BSEE and MMA) would require offshore operators to assess their operational technology cybersecurity risk and exercise cyberattack response procedures, at an estimated $8,263,110 total. Comments are due February 22nd, 2027. The Alaska tie is thin: the Arctic OCS appears in one exploratory drilling audit clause and the rule records consultation with ANCSA corporations.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "64 offshore operators",
+  "date_ahead": "2027-02-22",
+  "stakes": [],
+  "who": "Offshore operators on the federal OCS, Arctic OCS exploratory drilling included, and the ANCSA corporations consulted.",
+  "source_date": "2026-12-22",
+  "claims": [
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23"
+  ],
+  "entities": [
+   "Bureau of Safety and Environmental Enforcement",
+   "Marine Minerals Administration",
+   "Department of the Interior",
+   "Federal Register",
+   "Arctic OCS",
+   "ANCSA corporations"
+  ],
+  "keywords": [
+   "SEMS",
+   "operational technology",
+   "OT cybersecurity",
+   "offshore safety rule",
+   "cyberattack response",
+   "Arctic OCS",
+   "proposed rule"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-22",
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "what": "BSEE and MMA published the proposed SEMS rule with an OT cybersecurity risk assessment requirement in the Federal Register"
+  },
+  "role": "lead"
+ },
+ {
+  "id": "uaf-nsf-titan3d-award",
+  "headline": "NSF awards UAF $459,185 to run its TITAN-3D upper-atmosphere network beside Europe's EISCAT-3D radar",
+  "summary": "NSF award 2628482, dated December 21st, gives UAF $459,185 from January 15th, 2027 to December 31st, 2029 to study ion-neutral coupling with the three-site TITAN-3D network and EISCAT-3D. It is a sensor network and open dataset, not an AI project, and the abstract never mentions machine learning or AI.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "$459,185",
+  "date_ahead": "2027-01-15",
+  "stakes": [
+   "schools"
+  ],
+  "who": "UAF upper-atmosphere researchers and students, and users of the open dataset.",
+  "source_date": "2026-12-21",
+  "claims": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08"
+  ],
+  "entities": [
+   "National Science Foundation",
+   "University of Alaska Fairbanks",
+   "Mark Conde",
+   "TITAN-3D",
+   "EISCAT-3D"
+  ],
+  "keywords": [
+   "aurora",
+   "upper atmosphere",
+   "ion-neutral coupling",
+   "space weather",
+   "NSF award",
+   "open dataset"
+  ],
+  "primary_event": {
+   "kind": "award",
+   "date": "2026-12-21",
+   "url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText",
+   "what": "NSF made award 2628482 to the University of Alaska Fairbanks"
+  }
+ },
+ {
+  "id": "petersburg-moratorium-adopted",
+  "headline": "Petersburg adopts a data center permit moratorium that names AI computing, to September 30th, 2027",
+  "summary": "The Petersburg Borough Assembly took up Ordinance 2026-24A for final reading December 14th and adopted it 5-2 per KFSK. It defines data centers to include AI computing servers and runs to September 30th, 2027.",
+  "editorial": 7.5,
+  "verified": true,
+  "number": "5-2",
+  "date_ahead": "2027-06-21",
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "who": "Petersburg residents, the borough's hydro customers and the Mazzella Alaska project.",
+  "source_date": "2026-12-14",
+  "claims": [
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C37",
+   "C38"
+  ],
+  "entities": [
+   "Petersburg Borough Assembly",
+   "Southeast Alaska Power Agency",
+   "Mazzella Alaska",
+   "KFSK",
+   "CoastAlaska"
+  ],
+  "keywords": [
+   "data center moratorium",
+   "Petersburg",
+   "Ordinance 2026-24A",
+   "artificial intelligence computing",
+   "hydropower",
+   "SEAPA"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-14",
+   "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+   "what": "Petersburg Borough Assembly final reading of Ordinance 2026-24A"
+  }
+ },
+ {
+  "id": "fnsb-ordinance-2026-42-hearing",
+  "headline": "Fairbanks sets a January 14th hearing on its large data center moratorium",
+  "summary": "FNSB Ordinance 2026-42 was on the December 17th consent agenda for introduction, referral to the Committee of the Whole on January 7th, 2027 and a public hearing January 14th, 2027.",
+  "editorial": 6.5,
+  "verified": true,
+  "number": "January 14th",
+  "date_ahead": "2027-01-14",
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "who": "Fairbanks North Star Borough residents and data center developers.",
+  "source_date": "2026-12-17",
+  "claims": [
+   "C40",
+   "C41",
+   "C42",
+   "C43"
+  ],
+  "entities": [
+   "Fairbanks North Star Borough Assembly",
+   "Mayor Hopkins"
+  ],
+  "keywords": [
+   "data center moratorium",
+   "Fairbanks",
+   "Ordinance 2026-42",
+   "land use permits"
+  ],
+  "primary_event": {
+   "kind": "decision",
+   "date": "2026-12-17",
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "what": "FNSB Assembly consent agenda introduced Ordinance 2026-42 and set its hearing"
+  }
+ },
+ {
+  "id": "ndaa-senate-cloture-fails",
+  "headline": "The Senate rejects cloture on the fiscal 2027 defense bill 56 to 42",
+  "summary": "On December 20th the Senate rejected cloture on S. 4784 56 to 42, with Murkowski and Sullivan voting yea. The committee bill carried $15 million for resilient autonomous sensing in the Arctic per a June 23rd Sullivan release.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "56 to 42",
+  "date_ahead": "",
+  "stakes": [],
+  "who": "Alaska military installations and Arctic autonomy programs.",
+  "source_date": "2026-12-20",
+  "claims": [
+   "C44",
+   "C45",
+   "C46",
+   "C47",
+   "C48",
+   "C49"
+  ],
+  "entities": [
+   "U.S. Senate",
+   "Lisa Murkowski",
+   "Dan Sullivan",
+   "S. 4784"
+  ],
+  "keywords": [
+   "NDAA",
+   "cloture",
+   "defense authorization",
+   "Arctic autonomous sensing",
+   "Golden Dome"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-20",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm",
+   "what": "Senate roll call 340 rejected cloture on the motion to proceed to S. 4784"
+  }
+ },
+ {
+  "id": "aoos-heatwave-tracker-dec18",
+  "headline": "AOOS Marine Heatwave Tracker reads no active marine heatwave in Alaska waters on December 18th",
+  "summary": "The tracker posted December 18th that no marine heatwave conditions are active, with a December 12th to 18th sea surface temperature map, while El Nino sits in the Very Strong category.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "December 12th to 18th",
+  "date_ahead": "",
+  "stakes": [
+   "fish_and_resources"
+  ],
+  "who": "Fishermen and fishery managers in the Gulf and Bering.",
+  "source_date": "2026-12-18",
+  "claims": [
+   "C50",
+   "C51",
+   "C52",
+   "C53",
+   "C54"
+  ],
+  "entities": [
+   "Alaska Ocean Observing System",
+   "NOAA",
+   "ACCAP"
+  ],
+  "keywords": [
+   "marine heatwave",
+   "sea surface temperature",
+   "El Nino",
+   "tracker"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-18",
+   "url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/",
+   "what": "AOOS tracker posted its December 18th status"
+  }
+ },
+ {
+  "id": "aoos-ocean-tech-day",
+  "headline": "About 90 Anchorage students pilot an ocean glider and mini ROVs at AOOS Ocean Technology Day",
+  "summary": "AOOS posted December 16th that about 90 students from Bartlett, Eagle River and West high schools practiced with an ocean glider and mini ROVs.",
+  "editorial": 4.5,
+  "verified": true,
+  "number": "about 90 students",
+  "date_ahead": "",
+  "stakes": [
+   "schools"
+  ],
+  "who": "Anchorage high school students.",
+  "source_date": "2026-12-16",
+  "claims": [
+   "C55",
+   "C56",
+   "C57"
+  ],
+  "entities": [
+   "Alaska Ocean Observing System",
+   "Bartlett High School"
+  ],
+  "keywords": [
+   "ocean technology",
+   "glider",
+   "ROV",
+   "students"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-16",
+   "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+   "what": "AOOS posted about Ocean Technology Day"
+  }
+ },
+ {
+  "id": "uaa-sleeper-shark-model",
+  "headline": "A UAA spatial model puts Pacific sleeper sharks where 18 juvenile Steller sea lions died",
+  "summary": "UAA News reported December 14th that graduate Lizi Byrd built a sleeper shark spatial distribution model in the Gulf of Alaska from 2018 to 2025 data, overlapping 18 juvenile Steller sea lion predation cases.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "18 predation cases",
+  "date_ahead": "",
+  "stakes": [
+   "fish_and_resources"
+  ],
+  "who": "Gulf of Alaska fishermen and Steller sea lion managers.",
+  "source_date": "2026-12-14",
+  "claims": [
+   "C58",
+   "C59",
+   "C60"
+  ],
+  "entities": [
+   "University of Alaska Anchorage",
+   "Lizi Byrd"
+  ],
+  "keywords": [
+   "sleeper shark",
+   "Steller sea lion",
+   "spatial model",
+   "Gulf of Alaska"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-14",
+   "url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml",
+   "what": "UAA News published the sleeper shark model story"
+  }
+ }
+]

@@ -1,0 +1,77 @@
+{
+ "run_date": "2026-12-26",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "bsee-sems-ot-cyber-rule",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 4
+  },
+  {
+   "id": "uaf-nsf-titan3d-award",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 5
+  },
+  {
+   "id": "petersburg-moratorium-adopted",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 12
+  },
+  {
+   "id": "fnsb-ordinance-2026-42-hearing",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 9
+  },
+  {
+   "id": "ndaa-senate-cloture-fails",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  },
+  {
+   "id": "aoos-heatwave-tracker-dec18",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 8
+  },
+  {
+   "id": "aoos-ocean-tech-day",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 10
+  },
+  {
+   "id": "uaa-sleeper-shark-model",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 12
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "bsee-sems-ot-cyber-rule",
+  "uaf-nsf-titan3d-award",
+  "petersburg-moratorium-adopted",
+  "fnsb-ordinance-2026-42-hearing",
+  "ndaa-senate-cloture-fails",
+  "aoos-heatwave-tracker-dec18",
+  "aoos-ocean-tech-day",
+  "uaa-sleeper-shark-model"
+ ],
+ "lead": "bsee-sems-ot-cyber-rule"
+}
