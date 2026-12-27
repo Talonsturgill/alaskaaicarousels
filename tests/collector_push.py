@@ -49,5 +49,15 @@ if command == 'pull' and os.environ['CRON_TEST_CONFLICT'] == 'yes':
                     self.assertEqual(int((root / "attempts").read_text()), attempts)
 
 
+    def test_agency_watch_sweep_starts_from_the_tip_of_main(self):
+        # A queued schedule or workflow_run run checked out the commit main had
+        # when it fired, swept from a stale queue and hit CONFLICT on
+        # ledger/agency_watch.json (December 21st, 22nd and 26th, 2026).
+        doc = yaml.load((REPO / ".github/workflows/agency-watch.yml").read_text(), Loader=yaml.BaseLoader)
+        checkout = next(s for s in doc["jobs"]["sweep"]["steps"]
+                        if str(s.get("uses", "")).startswith("actions/checkout"))
+        self.assertEqual((checkout.get("with") or {}).get("ref"), "main")
+
+
 if __name__ == "__main__":
     unittest.main()

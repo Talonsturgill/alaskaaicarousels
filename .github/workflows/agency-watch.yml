@@ -86,7 +86,14 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     steps:
+      # Start from the tip of main, never the event's commit. A schedule or
+      # workflow_run event pins the commit main had when it fired, and a run
+      # that waited in the concurrency group then swept from a queue the run
+      # before it had already moved, so its commit could never rebase
+      # (CONFLICT in ledger/agency_watch.json on December 21st, 22nd and 26th).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
