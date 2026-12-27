@@ -656,7 +656,124 @@
     return { centres: centres, bezel: [bx, by, bw, bh] };
   }
 
+  /* ======================================================================== 2D finishing
+   * Painted over a WebGL snapshot (context at 2x, design px), after the 3D pass and before the
+   * grade. Added 2026-12-26 pixel round 2: the 3D desk's albedo ramp printed as a neutral black
+   * slab darker than the face above it, a directional shadow map printed the bezel's cast as a
+   * hard slab, and a 3D access-cover groove read as a hairline UI box. */
+
+  /* desk2d(ctx, o): the sloped desk from the lip down. o: {y0 (top of the desk, under the
+   * lip), y1 (default 1350), w (1080), lit, lee, pool: {x, y, r, a, color}, contact: {a, h},
+   * leeX (multiply at the right edge, 1 = none), seed}. A sloped desk facing an overhead key is
+   * LIGHTER at its lit top than the vertical face above, then falls to lee down the frame. */
+  function desk2d(ctx, o) {
+    var y0 = o.y0, y1 = o.y1 || 1350, w = o.w || 1080, h = y1 - y0;
+    var sc = (ctx.getTransform ? ctx.getTransform().a : 2) || 2;
+    var tile = brushed(Math.round(w * sc), Math.round(h * sc), { color: o.lee || PAL.steel, contrast: 0.022,
+      streaks: Math.round(h * sc * 5), seed: o.seed || SEED + 9,
+      grad: { stops: [[0, o.lit || PAL.steelLit], [0.18, o.mid || '#34424E'], [1, o.lee || PAL.steel]] } });
+    ctx.save(); ctx.beginPath(); ctx.rect(0, y0, w, h); ctx.clip();
+    ctx.drawImage(tile, 0, y0, w, h);
+    /* the overhead-left key pools on the desk's lit half */
+    var p = o.pool || { x: 300, y: y0 + 8, r: 380, a: 0.22, color: '106,120,132' };
+    ctx.globalCompositeOperation = 'screen';
+    var pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+    pg.addColorStop(0, 'rgba(' + p.color + ',' + p.a + ')'); pg.addColorStop(1, 'rgba(' + p.color + ',0)');
+    ctx.fillStyle = pg; ctx.fillRect(0, y0, w, h);
+    /* lee toward the right, away from the key */
+    ctx.globalCompositeOperation = 'multiply';
+    var lx = Math.round(255 * (o.leeX != null ? o.leeX : 0.78));
+    var hg = ctx.createLinearGradient(0, 0, w, 0);
+    hg.addColorStop(0, '#FFFFFF'); hg.addColorStop(0.35, '#FFFFFF'); hg.addColorStop(1, 'rgb(' + lx + ',' + lx + ',' + lx + ')');
+    ctx.fillStyle = hg; ctx.fillRect(0, y0, w, h);
+    /* the contact band where the console foot meets the desk */
+    ctx.globalCompositeOperation = 'source-over';
+    var c = o.contact || { a: 0.5, h: 12 };
+    var cg = ctx.createLinearGradient(0, y0, 0, y0 + c.h);
+    cg.addColorStop(0, 'rgba(5,9,13,' + c.a + ')'); cg.addColorStop(0.45, 'rgba(5,9,13,' + (c.a * 0.45) + ')'); cg.addColorStop(1, 'rgba(5,9,13,0)');
+    ctx.fillStyle = cg; ctx.fillRect(0, y0, w, c.h);
+    ctx.restore();
+  }
+
+  function rrPath(ctx, x, y, w, h, r) {
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  /* cast2d(ctx, rect, o): an object's cast on the face, painted OUTSIDE its own rounded rect
+   * so it reads as falling behind it: a tight core plus a wide Gaussian, both down-right.
+   * rect [x, y, w, h]; o: {r, core: {dx, dy, blur, a}, wide: {dx, dy, blur, a}, clipOut}. */
+  function cast2d(ctx, rect, o) {
+    o = o || {};
+    var x = rect[0], y = rect[1], w = rect[2], h = rect[3], r = o.r != null ? o.r : 10;
+    var sc = (ctx.getTransform ? ctx.getTransform().a : 2) || 2;
+    var parts = [o.wide || { dx: 10, dy: 12, blur: 24, a: 0.3 }, o.core || { dx: 3, dy: 4, blur: 4, a: 0.6 }];
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-50, -50, 2000, 2000); rrPath(ctx, x, y, w, h, r);
+    (o.clipOut || []).forEach(function (q) { ctx.rect(q[0], q[1], q[2], q[3]); });
+    ctx.clip('evenodd');
+    parts.forEach(function (c) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(3,6,10,' + c.a + ')'; ctx.shadowBlur = c.blur * sc;
+      ctx.shadowOffsetX = (c.dx + 4000) * sc; ctx.shadowOffsetY = c.dy * sc;
+      ctx.fillStyle = '#000'; ctx.beginPath(); rrPath(ctx, x - 4000, y, w, h, r); ctx.fill();
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  /* screw2d: a domed slotted head lit from the upper left, in a dark countersink */
+  function screw2d(ctx, x, y, r, ang) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(3,6,10,0.7)'; ctx.beginPath(); ctx.arc(x + 0.6, y + 0.8, r + 1.2, 0, Math.PI * 2); ctx.fill();
+    var g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, 0, x, y, r);
+    g.addColorStop(0, '#D4DCE2'); g.addColorStop(0.55, '#7D8992'); g.addColorStop(1, '#2C353D');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.translate(x, y); ctx.rotate(ang || 0.5);
+    ctx.fillStyle = '#0B1015'; ctx.fillRect(-r * 0.8, -0.7, r * 1.6, 1.4);
+    ctx.fillStyle = 'rgba(200,212,222,0.45)'; ctx.fillRect(-r * 0.8, 0.7, r * 1.6, 0.6);
+    ctx.restore();
+  }
+
+  /* plate2d(ctx, o): a screwed steel plate on the face. o: {x, y, w, h, r, lit, lee (face grade
+   * upper left to lower right), bevelLit, bevelLee, bevel (1.5), cast {dx, dy, blur, a},
+   * screws: [[x, y]], seed}. Returns the face rect. */
+  function plate2d(ctx, o) {
+    var x = o.x, y = o.y, w = o.w, h = o.h, r = o.r != null ? o.r : 6, bv = o.bevel || 1.5;
+    var sc = (ctx.getTransform ? ctx.getTransform().a : 2) || 2;
+    var c = o.cast || { dx: 6, dy: 8, blur: 14, a: 0.5 };
+    cast2d(ctx, [x, y, w, h], { r: r, wide: c, core: { dx: 1.5, dy: 2, blur: 3, a: 0.55 } });
+    var tile = brushed(Math.round(w * sc), Math.round(h * sc), { color: o.lee || '#141E27', contrast: 0.018,
+      streaks: Math.round(h * sc * 1.6), seed: o.seed || SEED + 11,
+      grad: { diag: true, stops: [[0, o.lit || '#2A3844'], [1, o.lee || '#141E27']] } });
+    ctx.save(); ctx.beginPath(); rrPath(ctx, x, y, w, h, r); ctx.clip();
+    ctx.drawImage(tile, x, y, w, h);
+    ctx.restore();
+    /* two-tone bevel: lit top and left, lee bottom and right */
+    ctx.save(); ctx.lineWidth = bv;
+    ctx.strokeStyle = o.bevelLee || '#05090D';
+    ctx.beginPath(); ctx.moveTo(x + w - bv / 2, y + r); ctx.lineTo(x + w - bv / 2, y + h - r);
+    ctx.arcTo(x + w - bv / 2, y + h - bv / 2, x + w - r, y + h - bv / 2, r - bv / 2); ctx.lineTo(x + r, y + h - bv / 2); ctx.stroke();
+    ctx.strokeStyle = o.bevelLit || '#6A7884';
+    ctx.beginPath(); ctx.moveTo(x + bv / 2, y + h - r); ctx.lineTo(x + bv / 2, y + r);
+    ctx.arcTo(x + bv / 2, y + bv / 2, x + r, y + bv / 2, r - bv / 2); ctx.lineTo(x + w - r, y + bv / 2); ctx.stroke();
+    ctx.restore();
+    (o.screws || []).forEach(function (s, i) { screw2d(ctx, s[0], s[1], o.screwR || 5, 0.4 + i * 0.9); });
+    return [x, y, w, h];
+  }
+
+  /* groove2d(ctx, pts): an engraved line, a dark 2 px floor with a lit lower/right lip */
+  function groove2d(ctx, pts, o) {
+    o = o || {};
+    ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+    var path = function (dx, dy) { ctx.beginPath(); pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0] + dx, p[1] + dy); else ctx.moveTo(p[0] + dx, p[1] + dy); }); };
+    ctx.strokeStyle = o.lip || 'rgba(150,166,178,0.55)'; ctx.lineWidth = 1; path(1.2, 1.2); ctx.stroke();
+    ctx.strokeStyle = o.floor || '#05090D'; ctx.lineWidth = o.w || 2; path(0, 0); ctx.stroke();
+    ctx.restore();
+  }
+
   global.AKANN = { PAL: PAL, SEED: SEED, states: states, count: count, brushed: brushed,
                    brushedFrame: brushedFrame, lensLit: lensLit,
-                   diffuser: diffuser, three: three, panel2d: panel2d };
+                   diffuser: diffuser, three: three, panel2d: panel2d,
+                   desk2d: desk2d, cast2d: cast2d, plate2d: plate2d, screw2d: screw2d, groove2d: groove2d };
 })(typeof window !== 'undefined' ? window : globalThis);
