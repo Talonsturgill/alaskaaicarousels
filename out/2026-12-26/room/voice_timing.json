@@ -1,0 +1,801 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+ "locked_utc": "2026-12-27T07:05:50Z",
+ "voice": "Sulafat",
+ "narration_sha256": "669008086d835b15d0081ed7a4025ce924c74eec6f0a75d4abf9302a7e897ea0",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "d0ba18fcfac09dc0e2f11453229fe503881975ef27013b205e73b8837899a6b4",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Twenty seven percent of active drilling rigs had a SEMS audit in three years, Interior says.",
+   "start_s": 0.15,
+   "end_s": 5.22,
+   "take": ".tmp/reel-voice/d014b965be5bd84e07c7.wav",
+   "seconds": 5.07
+  },
+  {
+   "index": 1,
+   "text": "But fifty percent of the rigs had never been audited, the rule says.",
+   "start_s": 5.52,
+   "end_s": 9.0,
+   "take": ".tmp/reel-voice/7c56a136b225d74a4f72.wav",
+   "seconds": 3.48
+  },
+  {
+   "index": 2,
+   "text": "Now the proposed rule would require operators to assess their operational technology cybersecurity risk.",
+   "start_s": 9.3,
+   "end_s": 15.53,
+   "take": ".tmp/reel-voice/80a5fd0a317eb4c899fc.wav",
+   "seconds": 6.23
+  },
+  {
+   "index": 3,
+   "text": "So the hardware and software that run platform equipment would come under it, a security rule, not AI.",
+   "start_s": 15.83,
+   "end_s": 21.62,
+   "take": ".tmp/reel-voice/9625a5226f947ef3d259.wav",
+   "seconds": 5.79
+  },
+  {
+   "index": 4,
+   "text": "Still, the Arctic OCS off Alaska shows up in one audit clause for exploratory drilling.",
+   "start_s": 21.92,
+   "end_s": 27.68,
+   "take": ".tmp/reel-voice/5b5e4dcdbb999b055231.wav",
+   "seconds": 5.76
+  },
+  {
+   "index": 5,
+   "text": "So comments go to the Marine Minerals Administration by February twenty second, twenty twenty seven.",
+   "start_s": 28.38,
+   "end_s": 33.64,
+   "take": ".tmp/reel-voice/03d2d2bc277ac94c15f6.wav",
+   "seconds": 5.26
+  }
+ ],
+ "words": [
+  {
+   "w": "Twenty",
+   "norm": "twenty",
+   "start_s": 0.15,
+   "end_s": 0.564,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 0.564,
+   "end_s": 0.978,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 0.978,
+   "end_s": 1.392,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 1.392,
+   "end_s": 1.599,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "active",
+   "norm": "active",
+   "start_s": 1.599,
+   "end_s": 2.012,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "drilling",
+   "norm": "drilling",
+   "start_s": 2.012,
+   "end_s": 2.426,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "rigs",
+   "norm": "rigs",
+   "start_s": 2.426,
+   "end_s": 2.633,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "had",
+   "norm": "had",
+   "start_s": 2.633,
+   "end_s": 2.84,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 2.84,
+   "end_s": 3.047,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "SEMS",
+   "norm": "sems",
+   "start_s": 3.047,
+   "end_s": 3.254,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "audit",
+   "norm": "audit",
+   "start_s": 3.254,
+   "end_s": 3.668,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 3.668,
+   "end_s": 3.875,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 3.875,
+   "end_s": 4.082,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "years",
+   "norm": "years",
+   "start_s": 4.082,
+   "end_s": 4.289,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "Interior",
+   "norm": "interior",
+   "start_s": 4.392,
+   "end_s": 5.013,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 5.013,
+   "end_s": 5.22,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.52,
+   "end_s": 5.698,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "fifty",
+   "norm": "fifty",
+   "start_s": 5.698,
+   "end_s": 6.055,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 6.055,
+   "end_s": 6.412,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 6.412,
+   "end_s": 6.591,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.591,
+   "end_s": 6.769,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "rigs",
+   "norm": "rigs",
+   "start_s": 6.769,
+   "end_s": 6.948,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "had",
+   "norm": "had",
+   "start_s": 6.948,
+   "end_s": 7.126,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "never",
+   "norm": "never",
+   "start_s": 7.126,
+   "end_s": 7.483,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "been",
+   "norm": "been",
+   "start_s": 7.483,
+   "end_s": 7.662,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "audited",
+   "norm": "audited",
+   "start_s": 7.662,
+   "end_s": 8.197,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 8.286,
+   "end_s": 8.465,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 8.465,
+   "end_s": 8.822,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 8.822,
+   "end_s": 9.0,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 9.3,
+   "end_s": 9.483,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.483,
+   "end_s": 9.666,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "proposed",
+   "norm": "proposed",
+   "start_s": 9.666,
+   "end_s": 10.216,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 10.216,
+   "end_s": 10.583,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 10.583,
+   "end_s": 10.766,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "require",
+   "norm": "require",
+   "start_s": 10.766,
+   "end_s": 11.132,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "operators",
+   "norm": "operators",
+   "start_s": 11.132,
+   "end_s": 11.865,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 11.865,
+   "end_s": 12.049,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "assess",
+   "norm": "assess",
+   "start_s": 12.049,
+   "end_s": 12.415,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 12.415,
+   "end_s": 12.598,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "operational",
+   "norm": "operational",
+   "start_s": 12.598,
+   "end_s": 13.514,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "technology",
+   "norm": "technology",
+   "start_s": 13.514,
+   "end_s": 14.247,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "cybersecurity",
+   "norm": "cybersecurity",
+   "start_s": 14.247,
+   "end_s": 15.347,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "risk",
+   "norm": "risk",
+   "start_s": 15.347,
+   "end_s": 15.53,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 15.83,
+   "end_s": 16.03,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 16.03,
+   "end_s": 16.229,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "hardware",
+   "norm": "hardware",
+   "start_s": 16.229,
+   "end_s": 16.629,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 16.629,
+   "end_s": 16.828,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "software",
+   "norm": "software",
+   "start_s": 16.828,
+   "end_s": 17.228,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 17.228,
+   "end_s": 17.427,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 17.427,
+   "end_s": 17.627,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "platform",
+   "norm": "platform",
+   "start_s": 17.627,
+   "end_s": 18.026,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "equipment",
+   "norm": "equipment",
+   "start_s": 18.026,
+   "end_s": 18.625,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 18.625,
+   "end_s": 18.825,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "come",
+   "norm": "come",
+   "start_s": 18.825,
+   "end_s": 19.024,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 19.024,
+   "end_s": 19.424,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 19.424,
+   "end_s": 19.623,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 19.723,
+   "end_s": 19.923,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "security",
+   "norm": "security",
+   "start_s": 19.923,
+   "end_s": 20.722,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 20.722,
+   "end_s": 21.121,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 21.221,
+   "end_s": 21.42,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 21.42,
+   "end_s": 21.62,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 21.92,
+   "end_s": 22.155,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.273,
+   "end_s": 22.508,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "Arctic",
+   "norm": "arctic",
+   "start_s": 22.508,
+   "end_s": 22.978,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "OCS",
+   "norm": "ocs",
+   "start_s": 22.978,
+   "end_s": 23.213,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "off",
+   "norm": "off",
+   "start_s": 23.213,
+   "end_s": 23.448,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 23.448,
+   "end_s": 24.153,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "shows",
+   "norm": "shows",
+   "start_s": 24.153,
+   "end_s": 24.389,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "up",
+   "norm": "up",
+   "start_s": 24.389,
+   "end_s": 24.624,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 24.624,
+   "end_s": 24.859,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 24.859,
+   "end_s": 25.094,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "audit",
+   "norm": "audit",
+   "start_s": 25.094,
+   "end_s": 25.564,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "clause",
+   "norm": "clause",
+   "start_s": 25.564,
+   "end_s": 25.799,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 25.799,
+   "end_s": 26.034,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "exploratory",
+   "norm": "exploratory",
+   "start_s": 26.034,
+   "end_s": 27.21,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "drilling",
+   "norm": "drilling",
+   "start_s": 27.21,
+   "end_s": 27.68,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 28.38,
+   "end_s": 28.552,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "comments",
+   "norm": "comments",
+   "start_s": 28.552,
+   "end_s": 28.897,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "go",
+   "norm": "go",
+   "start_s": 28.897,
+   "end_s": 29.07,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 29.07,
+   "end_s": 29.242,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.242,
+   "end_s": 29.415,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "Marine",
+   "norm": "marine",
+   "start_s": 29.415,
+   "end_s": 29.76,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "Minerals",
+   "norm": "minerals",
+   "start_s": 29.76,
+   "end_s": 30.277,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "Administration",
+   "norm": "administration",
+   "start_s": 30.277,
+   "end_s": 31.139,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 31.139,
+   "end_s": 31.312,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "February",
+   "norm": "february",
+   "start_s": 31.312,
+   "end_s": 31.829,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 31.829,
+   "end_s": 32.174,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "second",
+   "norm": "second",
+   "start_s": 32.174,
+   "end_s": 32.519,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 32.605,
+   "end_s": 32.95,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 32.95,
+   "end_s": 33.295,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 33.295,
+   "end_s": 33.64,
+   "line": 5,
+   "i": 90
+  }
+ ],
+ "length_s": 33.64
+}

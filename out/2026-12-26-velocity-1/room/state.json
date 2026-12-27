@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-26-velocity-1",
  "lane": "velocity",
- "round": "voice",
+ "round": "plan",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -30,10 +30,23 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-27T07:05:45Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
+   "seconds": 35.27,
+   "notes": [
+    "locked over budget: A11: the takes read at 149 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch",
+    "locked over budget: L3: the voice runs 35.27s; a velocity film is 35s at most. Cut words, never speed up",
+    "locked over budget: H3: hook_stake \"aimed AI\" is not in the words said by 3 seconds (missing ['aimed', 'ai']); move it into the hook"
+   ]
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
- "deadline_utc": "2026-12-27T09:53:01Z"
+ "deadline_utc": "2026-12-27T09:53:01Z",
+ "voice_lines": 6
 }

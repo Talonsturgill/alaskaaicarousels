@@ -1,0 +1,260 @@
+{
+  "run_date": "2026-12-26",
+  "story": "NCUA opens its 2026 CDRLF grant round with up to $25,000 for Super Intelligence (the federal term for AI) projects, and three Alaska credit unions are low-income designated in NCUA's September 2026 data",
+  "source_fetch_summary": {
+    "webfetch_calls": 11,
+    "distinct_urls_fetched": 10,
+    "repeat_reasons": [
+      {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/html/2026-25945.htm",
+        "reason": "conflicting evidence. The pick said this notice carries an EO 14434 note on the term. The first response showed none, so one targeted full-text search for 14434, Super Intelligence and Executive Order was run. It also found none."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "NCUA announced the 2026 CDRLF grant round in a press release dated December 22nd, 2026.",
+      "value": "December 22nd",
+      "verbatim": "Alexandria, VA (December 22, 2026) ... NCUA Makes $3.47 Million Available Through Expanded CDRLF Grants",
+      "source_url": "https://ncua.gov/newsroom/press-release/2026/ncua-awards-347-million-through-expanded-cdrlf-grants-december-2026",
+      "source_outlet": "National Credit Union Administration",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Lead-eligible (velocity lead, within 5 days of 2026-12-26). Corroborated by the Federal Register notice FR Doc. 2026-25968 published the same day (C02). The headline on the page reads 'Makes ... Available', while the URL slug says 'awards'. Use 'makes available' or 'opened'."
+    },
+    {
+      "id": "C02",
+      "claim": "NCUA published the 2026 CDRLF Technical Assistance Grants notice in the Federal Register as FR Doc. 2026-25968 on December 22nd, 2026.",
+      "value": "FR Doc. 2026-25968",
+      "verbatim": "FR Doc No: 2026-25968",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Federal Register Vol. 91, No. 244, Tuesday, December 22, 2026. Also listed on the federalregister.gov API as document 2026-25968, published 2026-12-22."
+    },
+    {
+      "id": "C03",
+      "claim": "Applications for the 2026 CDRLF grant round opened on December 22nd at noon Eastern.",
+      "value": "December 22nd at noon Eastern",
+      "verbatim": "NCUA will accept applications beginning on December 22, 2026, at 12 p.m. Eastern Time.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Corroborated by the NCUA press release, 'The grant application period opens on December 22, 2026, at 12:00 p.m. Eastern'."
+    },
+    {
+      "id": "C04",
+      "claim": "Applications for the 2026 CDRLF grant round close on February 26th, 2027 at 11:59 p.m. Eastern.",
+      "value": "February 26th, 2027",
+      "verbatim": "Applications must be submitted by February 26, 2027, at 11:59 p.m. Eastern Time.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Corroborated by the NCUA press release, 'will close on February 26, 2027, at 11:59 p.m. Eastern'. Date ahead for the alert."
+    },
+    {
+      "id": "C05",
+      "claim": "NCUA expects to award approximately $3,465,000 in the 2026 CDRLF grant round.",
+      "value": "$3,465,000",
+      "verbatim": "NCUA expects to award approximately $3,465,000 in funding.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Corroborated by the press release, 'NCUA expects to award approximately $3,465,000 in CDRLF grants to LID credit unions.' The headline rounds it to $3.47 million. This is an expectation, so say 'about' or 'expects to award'.",
+      "needs_softening": true
+    },
+    {
+      "id": "C06",
+      "claim": "The 2026 CDRLF grant round is open only to low-income designated credit unions.",
+      "value": "low-income designated",
+      "verbatim": "This NOFO is open to LID credit unions that meet the eligibility requirements defined in 12 CFR part 705",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.94,
+      "notes": "Press release agrees, 'Credit unions must have the low-income designation'. It also requires an active System for Award Management registration, so LID status is necessary but not the only requirement."
+    },
+    {
+      "id": "C07",
+      "claim": "One of the round's initiatives is named Technology, Cybersecurity, and Super Intelligence.",
+      "value": "Technology, Cybersecurity, and Super Intelligence",
+      "verbatim": "Technology, Cybersecurity, and Super Intelligence ($25,000 maximum award amount)",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "The press release uses the same initiative name. Quote the name as NCUA's own term."
+    },
+    {
+      "id": "C08",
+      "claim": "The Technology, Cybersecurity, and Super Intelligence initiative has a maximum award of $25,000.",
+      "value": "$25,000",
+      "verbatim": "Technology, Cybersecurity, and Super Intelligence ($25,000 maximum award amount)",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Press release agrees, 'maximum award of $25,000'. It is a ceiling, so write 'up to $25,000'. Other initiatives are Underserved Outreach ($50,000 maximum) and Training ($25,000 maximum) per the press release."
+    },
+    {
+      "id": "C09",
+      "claim": "The notice says the initiative can include projects that feature Super Intelligence services and products.",
+      "value": "Super Intelligence (SI) services and products",
+      "verbatim": "projects that feature Super Intelligence (SI) services and products",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "The fetched passage confirmed the quoted phrase. The leading words 'can include' come from the pick and did not come back in the response, so quote only the phrase in straight quotes. Press release describes the aim as 'to implement super intelligence services.'"
+    },
+    {
+      "id": "C10",
+      "claim": "The notice lists implementing chatbot, voice response, or natural language as an example activity under the initiative.",
+      "value": "chatbot, voice response, or natural language",
+      "verbatim": "Implementing chatbot, voice response, or natural language",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Single-source (notice only). The response cut the item off after 'natural language', so do not complete the phrase."
+    },
+    {
+      "id": "C11",
+      "claim": "The notice lists analyzing large data sets and identifying trends, anomalies and red flags as an example activity under the initiative.",
+      "value": "large data sets",
+      "verbatim": "Analyzing large data sets and identifying trends, anomalies, and red flags",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Single-source (notice only). A third listed activity is 'Implementing new financial services, such as bill pay, and/or integration of cybersecurity measures.'"
+    },
+    {
+      "id": "C12",
+      "claim": "Executive Order 14434 directs federal agencies to use Super Intelligence and SI in place of Artificial Intelligence and AI.",
+      "value": "Executive Order 14434",
+      "verbatim": "agencies (agencies) shall use \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\" in official correspondence, public communications, websites",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20321.htm",
+      "source_outlet": "Federal Register (Executive Order 14434)",
+      "source_is_primary": true,
+      "date_of_source": "2026-10-02",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Background, outside the window by design. EO 14434, 'Inaugurating the Era of Super Intelligence', signed September 29th, published October 2nd, 2026, FR Doc. 2026-20321, Sec. 2(a). Sec. 3(a) defines the terms as the technologies encompassed by 'artificial intelligence' under 15 U.S.C. 9401(3), so 'the federal term for AI' is accurate. Found through the federalregister.gov API. The 2026 NCUA notice itself does not cite EO 14434, so do not say NCUA invoked it."
+    },
+    {
+      "id": "C13",
+      "claim": "In its 2025 round NCUA named the same initiative Technology, Cybersecurity, and Artificial Intelligence.",
+      "value": "Technology, Cybersecurity, and Artificial Intelligence",
+      "verbatim": "Technology, Cybersecurity, and Artificial Intelligence",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-10-01/html/2025-19091.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2025-10-01",
+      "fetched": true,
+      "confidence": 0.85,
+      "notes": "Background. FR Doc. 2025-19091, the 2025 CDRLF notice, published October 1st, 2025. The response confirmed the name and a $25,000 cap but gave no longer passage, so it rests on this one page. The 2025 NCUA round web page could not be reached (404)."
+    },
+    {
+      "id": "C14",
+      "claim": "NCUA's September 2026 call report data flags Global Credit Union of Anchorage as low-income designated.",
+      "value": "Global, Anchorage",
+      "verbatim": "5913,9/30/2026 0:00:00,2598,\"366573\",\"1\",\"GLOBAL\",\"Anchorage\",\"AK\",\"AK\",2,\"99519-6613\",20,1,9998,\"\",\"PO Box 196613\",\"3 \",\"J\",4,1948,\"35  \",1",
+      "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+      "source_outlet": "National Credit Union Administration call report data (FOICU.txt)",
+      "source_is_primary": true,
+      "date_of_source": "2026-09-30",
+      "fetched": false,
+      "confidence": 0.9,
+      "notes": "Read from the local copy at out/velocity/2026-12-26-velocity-3/ncua_foicu_2026-09.txt, line 653. The zip was not re-downloaded this run because WebFetch can't open a zip. LIMITED_INC is the 22nd column, and its value is 1. Cycle date 9/30/2026. Single-source. LID describes members' areas and incomes. Do not imply Global is small or poor."
+    },
+    {
+      "id": "C15",
+      "claim": "NCUA's September 2026 call report data flags Matanuska Valley Federal Credit Union of Palmer as low-income designated.",
+      "value": "Matanuska Valley, Palmer",
+      "verbatim": "5924,9/30/2026 0:00:00,2602,\"368670\",\"1\",\"MATANUSKA VALLEY\",\"Palmer\",\"AK\",\"AK\",2,\"99645-6924\",170,1,9998,\"\",\"1020 S Bailey St\",\"3 \",\"I\",1,1948,\"66  \",1",
+      "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+      "source_outlet": "National Credit Union Administration call report data (FOICU.txt)",
+      "source_is_primary": true,
+      "date_of_source": "2026-09-30",
+      "fetched": false,
+      "confidence": 0.9,
+      "notes": "Local copy, line 655. LIMITED_INC is 1. Single-source."
+    },
+    {
+      "id": "C16",
+      "claim": "NCUA's September 2026 call report data flags Tongass Federal Credit Union of Ketchikan as low-income designated.",
+      "value": "Tongass, Ketchikan",
+      "verbatim": "15523,9/30/2026 0:00:00,8059,\"400084\",\"1\",\"TONGASS\",\"Ketchikan\",\"AK\",\"AK\",2,\"99901-6046\",130,1,9998,\"\",\"2000 Tongass Ave\",\"3 \",\"I\",7,1963,\"00  \",1",
+      "source_url": "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+      "source_outlet": "National Credit Union Administration call report data (FOICU.txt)",
+      "source_is_primary": true,
+      "date_of_source": "2026-09-30",
+      "fetched": false,
+      "confidence": 0.9,
+      "notes": "Local copy, line 1675. LIMITED_INC is 1. Single-source. For contrast, True North of Juneau (line 652) shows LIMITED_INC 0."
+    },
+    {
+      "id": "C17",
+      "claim": "No fetched source shows any Alaska credit union applying for or receiving a 2026 CDRLF grant, so the three are eligible to apply, not awarded.",
+      "value": "eligible to apply",
+      "verbatim": "This NOFO is open to LID credit unions that meet the eligibility requirements defined in 12 CFR part 705",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+      "source_outlet": "Federal Register (National Credit Union Administration notice)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Caution claim. Every caption and spoken line says 'can apply' or 'eligible'. Never 'will get' or 'won'. LID status alone is not full eligibility (SAM registration and 12 CFR 705 requirements apply). The notice also bars 2026 applicants from any initiative they were awarded in 2025 and caps an applicant at $150,000 over five years. Both are context only, and no Alaska award history was checked.",
+      "needs_softening": true
+    }
+  ],
+  "stories_surviving": [
+    "NCUA's AI grant line and Alaska's low-income credit unions"
+  ],
+  "killed": [
+    {
+      "claim": "3 of the 8 Alaska credit unions in NCUA's September 2026 data are low-income designated.",
+      "why": "I confirmed the three LID rows (Global, Matanuska Valley, Tongass) and one non-LID row (True North). I had no search tool and could not scan all of the roughly 4,000-row FOICU.txt, so I verified neither the total of 8 AK rows nor that no other AK row has LIMITED_INC 1. Revive only after a grep of STATE AK on the local file."
+    },
+    {
+      "claim": "ED's Upward Bound notice FR Doc. 2026-25945 says EO 14434 directed agencies to use Super Intelligence in place of Artificial Intelligence.",
+      "why": "Fetched twice. The notice contains neither '14434', 'Super Intelligence' nor 'Executive Order', and it still uses 'Advancing Artificial Intelligence in Education'. The term is sourced to EO 14434 itself instead (C12)."
+    },
+    {
+      "claim": "The 2026 notice carries an allowable cost line for Super Intelligence software and hardware.",
+      "why": "Not found in the fetched notice or press release. The NCUA grant round and guidelines pages returned 404."
+    },
+    {
+      "claim": "The 2026 NCUA notice cites EO 14434.",
+      "why": "The notice cites E.O. 14151, 14173, 14218, 14332 and 14249, not 14434."
+    }
+  ]
+}

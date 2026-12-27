@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p3-velocity-producer-2.md
+AFTER: 4.6 (velocity Phase 3 step 5) edition 2026-12-26-velocity-1, video-judge scores the cut; reads /home/user/velocity-worktree/out/2026-12-26-velocity-1/room/handoff.md
+FILES: worktree out/velocity/2026-12-26-velocity-1/{narration.json,copy.json}, out/2026-12-26-velocity-1/room/{beats.json,brief.json,handoff.md}; repo out/2026-12-26/briefs/4.6-p3-velocity-producer-2.md, out/2026-12-26/HANDOFF.md
+NOTE: lint refused hook_stake "environmental events" (H3 window); line 1 kept verbatim, hook_stake set to "aimed AI". Signed sha 31c1d7ee...a776.

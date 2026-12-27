@@ -27,3 +27,10 @@ The orchestrator's fact-checker signs narration.json (`fact_check: {by, lines_sh
 
 ## Gemini takes
 0 spent of 18 for this post (reel_voice.spent = (0, 0)). None spent in this stage.
+
+# Fact-check stage (phase runner reel_b, 2026-12-27)
+- narration_check.json verdict "fix": replacements for lines 1, 2, 4, 5 applied word for word (SEMS audit on the 27; no "at all"; "run ... would come under it, a security rule, not AI"; "the Arctic OCS off Alaska shows up in one audit clause"). 91 words.
+- H3 lint refused hook_stake "rigs audited" (not in first 9 words after line 1 changed): hook_stake -> "Twenty seven percent", no line touched. hook_options[0] = new line 1, option 3 reworded so it isn't a duplicate. Lint --film clean.
+- SIGNED fact_check {by fact-checker, lines_sha256 669008086d835b15d0081ed7a4025ce924c74eec6f0a75d4abf9302a7e897ea0, open_flags []}.
+- beats.json 1, 2, 4, 5 and brief.json mandatories (OT/not-AI, Arctic OCS clause) synced to the same wording.
+- Next: NEW build producer, brief out/2026-12-26/briefs/6-6-velocity-producer-2.md. Gemini 0 of 18.

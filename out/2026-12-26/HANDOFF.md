@@ -106,3 +106,24 @@
 - OPEN: slide 04 stays about 58 words (declared exception per copywriter note 5). weighted_total and editor_notes_for_email are added to copy.json later (Phase 8/11).
 - Deck Reel room (out/2026-12-26/room, round brief, cap 3): producer SCRIPT brief briefs/6-6-velocity-producer-1.md, frame-0 motion mandatory, 0 Gemini takes spent.
 - Next runner: Phase 7 art continues on copy.json; after the producer, a fact-checker signs out/2026-12-26/narration.json, then a NEW build producer.
+## Phase 4.6 edition 1 (2026-12-26-velocity-1), Phase 3 fact-check fixes + sign-off: SPAWN build producer
+- Applied narration_check.json word for word: lines 1, 3, 4 and copy.json document_title. Hook options 2 and 3 rewritten off "wildlife and land" and Alaska-led framing.
+- Lint refused hook_stake "environmental events" (H3); line 1 kept verbatim, hook_stake -> "aimed AI". reel_voice --lint --film clean, 87 words. style_lint clean.
+- SIGNED narration.json fact_check {fact-checker, lines_sha256 31c1d7ee...a776, open_flags []}. Room beats.json (1, 3, 4) and brief.json viewer synced; room handoff.md appended.
+- Build producer brief: out/2026-12-26/briefs/4.6-p3-velocity-producer-2.md. Engine not cloned; video-kit is in the worktree. Gemini 0/18. Room deadline 09:53Z.
+- Next: after the build producer, a fresh video-judge scores the cut (cut_score.json + film_review.json), then cut --score.
+## Phase 4.6 (velocity lane) runner B, Phase 1 for editions 2 and 3: SPAWN (2 and 3 of 3)
+- Edition 1 story_guard re-run: CLEAR on all 10 platforms ($VW/out/velocity/2026-12-26-velocity-1/story_guard.txt).
+- Edition 2 = farm-bill-ai-research-uaf: H.R. 11270 signed Dec 23rd (White House release); Sec. 7207 AI research grants, Sec. 7211 digital-ag hubs open to 1862 land-grants (UAF). Stakes schools, land. freshness PASS 3 days, velocity check clean, dedupe soft only, story_guard CLEAR, beat 7.0, voice false.
+- Edition 3 = ncua-cdrlf-super-intelligence-alaska-lid: NCUA CDRLF round opened Dec 22nd ($3,465,000, due Feb 26th, 2027), "Technology, Cybersecurity, and Super Intelligence" up to $25,000; NCUA Sept 2026 FOICU flags 3 of 8 AK credit unions LID (Global, Matanuska Valley, Tongass). Stakes money. All four gates pass, beat 7.812, voice false.
+- Rejected: Upward Bound FY2027 AI priority (FR Dec 21 summarizes a Dec 16th Grants.gov posting, stale). Ladder story_failed logged for edition 3. Sweep log updated ($VW/out/velocity/sweep_2026-12-26.md, "Continued sweep").
+- Lesson for the lane: federal documents now write "Super Intelligence" for AI (EO 14434); the FR term search must include it.
+- Fact-checker briefs: out/2026-12-26/briefs/4.6-p2-fact-checker-2.md and -3.md (edition 1's -1.md was written earlier). Checkpoint saved.
+- Next runner: velocity Phase 2 for all three: persist claims, claims_check.py until exit 0, then Phase 3 (room init per edition).
+- RETRO (main): federal documents now write "Super Intelligence" for AI (EO 14434, per the velocity sweep); scout and Federal Register queries in Phase 2 need that term.
+## Deck Reel fact-check fixes + sign-off (reel_b runner): SPAWN build producer
+- Applied narration_check.json word for word to narration.json lines 1, 2, 4, 5 (91 words). Lint H3 refused hook_stake "rigs audited": hook_stake -> "Twenty seven percent" (no line changed). reel_voice --lint --film clean.
+- SIGNED narration.json fact_check {fact-checker, lines_sha256 66900808...7ea0, open_flags []}. room/beats.json (1, 2, 4, 5) and room/brief.json mandatories synced; room/handoff.md appended.
+- OPEN, released copy carries wording the checker refused (NOT changed): slide 01 body "of active offshore drilling rigs audited in three years" and slide 02 label "AUDITED IN THE PAST THREE YEARS" drop SEMS from the 27%; slide 02 headline "50% had never been audited at all" carries "at all". Caption "Alaska is in it by reach through one audit clause..." and "...platform equipment, not AI." are borderline (not stated as named; not "none of it AI"). Main session decides on a slide_copy_corrections round.
+- Build producer brief: briefs/6-6-velocity-producer-2.md (voice, plan, stills, animatic; STOP for the full panel). Gemini 0/18.
+- COPY CORRECTION (main, after fact-checker's Reel verdict): slides 01 and 02 now say "had a SEMS audit in three years", "SEMS AUDIT IN THE PAST THREE YEARS" and "50% had never been audited" in copy.json, storyboard.md and both slide HTML files. Phase 7/8: re-render 01 and 02, re-check fit, re-run caption_check --copy and plan_drift.

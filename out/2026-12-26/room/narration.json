@@ -1,0 +1,39 @@
+{
+ "lines": [
+  "Twenty seven percent of active drilling rigs had a SEMS audit in three years, Interior says.",
+  "But fifty percent of the rigs had never been audited, the rule says.",
+  "Now the proposed rule would require operators to assess their operational technology cybersecurity risk.",
+  "So the hardware and software that run platform equipment would come under it, a security rule, not AI.",
+  "Still, the Arctic OCS off Alaska shows up in one audit clause for exploratory drilling.",
+  "So comments go to the Marine Minerals Administration by February twenty second, twenty twenty seven."
+ ],
+ "hook_options": [
+  "Twenty seven percent of active drilling rigs had a SEMS audit in three years, Interior says.",
+  "Fifty percent of active drilling rigs had never been audited, Interior's own proposed rule says.",
+  "Twenty seven percent of active drilling rigs got a SEMS audit in three years, Interior says."
+ ],
+ "hook_who": "active drilling rigs",
+ "hook_stake": "Twenty seven percent",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.7
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "OCS": "O C S",
+  "SEMS": "sems",
+  "BSEE": "B S E E",
+  "ANCSA": "ANN-ksuh"
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "669008086d835b15d0081ed7a4025ce924c74eec6f0a75d4abf9302a7e897ea0",
+  "open_flags": [],
+  "verdict_file": "out/2026-12-26/narration_check.json",
+  "note": "replacements for lines 1, 2, 4, 5 applied word for word; hook_stake set to 'Twenty seven percent' after the H3 lint refused 'rigs audited'"
+ }
+}

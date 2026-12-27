@@ -72,7 +72,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 1. **Beat.** Hook, the share of a whole lit on the machine. Plants the loop: 27 audited, so what about the other 73, and audited for what?
 2. **COPY**
 - display `27%` (C20)
-- deck line `of active offshore drilling rigs audited in three years, Interior says` (C20), 70 chars, two lines
+- deck line `of active offshore drilling rigs had a SEMS audit in three years, Interior says` (C20), 70 chars, two lines
 - honesty stamp `ILLUSTRATION. EACH WINDOW IS ONE PERCENT OF RIGS.` [design]
 - PROPOSED tag `PROPOSED`
 - counter `01 / 07`, site fixture `alaskaaihq.com`
@@ -102,9 +102,9 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 
 1. **Beat.** Payoff, and worse: the other half of Interior's own number, and what the rule would do. Inherits "audited for what?", plants "what is OT, and why put it under safety audits?"
 2. **COPY**
-- headline `50% had never been audited at all` (C20), 33 chars
+- headline `50% had never been audited` (C20), 33 chars
 - body `Interior's own proposed rule, published December 22nd, carries both numbers. It would require offshore operators to assess their operational technology cybersecurity risk, the hardware and software that monitor and control platform equipment.` (C09, C12, C20), 33 words
-- gold label `27%` `AUDITED IN THE PAST THREE YEARS` (C20)
+- gold label `27%` `SEMS AUDIT IN THE PAST THREE YEARS` (C20)
 - oxide label `50%` `NEVER AUDITED` (C20)
 - PROPOSED tag `PROPOSED`
 - counter `02 / 07`, site fixture `alaskaaihq.com`

@@ -1,0 +1,6 @@
+STATUS: SPAWN
+SPAWN: fact-checker /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p2-fact-checker-2.md
+SPAWN: fact-checker /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p2-fact-checker-3.md
+AFTER: velocity Phase 2 (claims_check) for editions 1 to 3, reading $VW/out/velocity/2026-12-26-velocity-{1,2,3}/claims.json (start fact-checker-1.md too if it has not run)
+FILES: $VW/out/velocity/2026-12-26-velocity-{2,3}/{pick.md,candidates.json,freshness.json,velocity_check.txt,dedupe.txt,story_guard.txt}, -1/story_guard.txt, candidates.json, beat_rank.json, sweep_2026-12-26.md, out/2026-12-26/HANDOFF.md
+NOTE: edition 1 story_guard now CLEAR. Ed 2 = farm bill AI research lines (UAF land-grant), ed 3 = NCUA $25,000 AI grant line, 3 Alaska LID credit unions. All gates pass. $VW=/home/user/velocity-worktree

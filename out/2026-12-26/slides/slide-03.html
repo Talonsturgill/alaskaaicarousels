@@ -168,7 +168,7 @@ window.renderReady = (async () => {
       const m = on ? new THREE.MeshBasicMaterial({ color: C('#DDE9F5'), toneMapped: false }) : std('#2A333B', 0.1, 0.4);
       const l = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 0.6), m); l.position.set(x - 7 + (j % 2) * 14, 125 - Math.floor(j / 2) * 6.5, 1.4); chassis.add(l);
     }
-    const lab = rounded(cardW - 14, 56, 0.8, 1, std('#A4ADB4', 0.0, 0.85)); lab.position.set(x, 55, 0.2); chassis.add(lab);
+    const lab = rounded(cardW - 14, 56, 0.8, 1, std('#8E979E', 0.0, 0.85)); lab.position.set(x, 55, 0.2); chassis.add(lab);
     for (let v = 0; v < 7; v++) { const s = new THREE.Mesh(new THREE.BoxGeometry(cardW - 16, 0.8, 3.5), std('#0A0E12', 0.1, 0.9)); s.position.set(x, 143.2, -10 - v * 11); chassis.add(s); }
     const latch = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 6), powderDk); latch.position.set(x, 139, 2); chassis.add(latch);
     const blk = rounded(cardW - 7, 122, 14, 2, std('#4F6B5E', 0.05, 0.55)); blk.position.set(x, -75, 0); chassis.add(blk);
@@ -190,8 +190,9 @@ window.renderReady = (async () => {
     const fer = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 1.15, t.r * 1.15, 7, 16), tinned);
     fer.position.set(x, y - 3.5, z + 1.2); chassis.add(fer);
     const tx = ductX0 + 30 + (i % 8) * 7 + rnd() * 6, ty = ductY + 8 + Math.floor(i / 8) * 7 + rnd() * 3;
-    const pts = [[x, y - 7, z + 1.2], [x + (rnd() - 0.5) * 6, -175 - rnd() * 20, z + 30 + rnd() * 20],
-                 [x * 0.6 + tx * 0.4, ductY - 50 + rnd() * 20, 200 + rnd() * 40], [tx - 10, ty + 4, ductZ - 12], [tx + 160, ty, ductZ + rnd() * 10], [tx + 600, ty - 2, ductZ + rnd() * 10]];
+    /* every wire turns right under the chassis, so none crosses the body's calm ground */
+    const pts = [[x, y - 7, z + 1.2], [x + 6 + rnd() * 8, -172 - rnd() * 16, z + 26 + rnd() * 16],
+                 [Math.max(x + 60, ductX0 + 20 + rnd() * 30), ductY - 30 + rnd() * 16, 230 + rnd() * 40], [tx - 10, ty + 4, ductZ - 12], [tx + 160, ty, ductZ + rnd() * 10], [tx + 600, ty - 2, ductZ + rnd() * 10]];
     const w = AKT.tube(pts, t.r, m, { segments: 140, radial: 10, tension: 0.45 }); AKT.add(R, w);
   });
   /* the slotted PVC duct: a U channel with fingers along both walls, its near end capped */
@@ -207,7 +208,7 @@ window.renderReady = (async () => {
 
   /* ---- the door edge with the pilot-light strip, nearest the lens ---------------------- */
   const door = new THREE.Group(); AKT.add(R, door);
-  const dP = onPlane(700, 40, 680), dQ = onPlane(1080, 200, 680);
+  const dP = onPlane(700, 80, 680), dQ = onPlane(1080, 232, 680);
   (function doorStrip() {
     const y0 = dQ.y, y1 = dP.y + 20;
     const pan = new THREE.Mesh(new THREE.BoxGeometry(260, (y1 - y0) + 30, 6), std('#3E4A54', 0.2, 0.55));
