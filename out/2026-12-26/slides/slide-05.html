@@ -48,6 +48,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
  * window, masked top and bottom like a figure rolling on a drum. */
 const PAL = AKANN.PAL, SEED = AKANN.SEED + 5;
 const MC = [540, 645];
+let TAGPOLY = null;   // the tag's card on screen, so the steel's regional finish never paints over it
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('head'), { min: 60, max: 72, maxLines: 3 });
@@ -134,6 +135,7 @@ window.renderReady = (async () => {
   AKT.contactShadow(R, flange, { y: 0, height: 26, blur: 2.6, darkness: 1.6, opacity: 0.95 });
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { flat(); post(); return finish(null); }
+  TAGPOLY = tag.corners.map(c => { const q = AKT.projectPoint(R, ...c); return [q.x, q.y]; });
   post();
 
   /* the tag's DOM label, laid on the card through the same projection */
@@ -151,6 +153,33 @@ window.renderReady = (async () => {
   function post() {
     cx.setTransform(2, 0, 0, 2, 0, 0);
     const rnd = AK.rng(SEED);
+    /* CRAFT CYCLE: the steel ground broken up by region. The panel's own brushing is one even
+     * horizontal streak field; a real panel is finished in passes, so here: a slow mottle of lit
+     * and dulled areas, then overlapping brushing passes, each a band of its own height, density
+     * and slight angle that fades out at both ends. Clipped off the flange and the tag. */
+    const rg = AK.rng(SEED + 77);
+    cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1209); rrPath(286, 391, 508, 508, 74);
+    if (TAGPOLY) { cx.moveTo(TAGPOLY[0][0], TAGPOLY[0][1]); for (let k = 1; k < 4; k++) cx.lineTo(TAGPOLY[k][0], TAGPOLY[k][1]); cx.closePath(); }
+    cx.clip('evenodd');
+    for (let k = 0; k < 14; k++) {
+      const x = rg() * 1080, y = rg() * 1209, r = 120 + rg() * 220, lit = rg() < 0.45;
+      const m = cx.createRadialGradient(x, y, 0, x, y, r);
+      m.addColorStop(0, lit ? 'rgba(170,190,206,0.035)' : 'rgba(0,0,0,0.13)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = m; cx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    for (let b = 0; b < 11; b++) {
+      const y0 = rg() * 1180, h = 24 + rg() * 110, x0 = -100 + rg() * 700, len = 380 + rg() * 700, ang = (rg() - 0.5) * 0.06, dens = 0.5 + rg() * 1.6, bright = rg() < 0.5;
+      cx.save(); cx.translate(x0, y0); cx.rotate(ang);
+      const fade = cx.createLinearGradient(0, 0, len, 0); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(0.2, '#000'); fade.addColorStop(0.75, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+      for (let i = 0; i < h * dens; i++) {
+        const yy = rg() * h, xs = rg() * len * 0.4, xe = xs + len * (0.3 + rg() * 0.6), v = bright ? 225 : 0;
+        const a = bright ? 0.012 + rg() * 0.03 : 0.05 + rg() * 0.08;
+        const sg = cx.createLinearGradient(xs, 0, xe, 0); sg.addColorStop(0, `rgba(${v},${v},${v},0)`); sg.addColorStop(0.5, `rgba(${v},${v},${v},${a.toFixed(3)})`); sg.addColorStop(1, `rgba(${v},${v},${v},0)`);
+        cx.strokeStyle = sg; cx.lineWidth = 0.5 + rg() * 0.9; cx.beginPath(); cx.moveTo(xs, yy); cx.lineTo(xe, yy); cx.stroke();
+      }
+      cx.restore();
+    }
+    cx.restore();
     /* the flange's cast on the steel, down-right from the key, clipped to outside the flange so
      * only the panel darkens: a tight contact core and a wide soft cast */
     cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1350); rrPath(290, 395, 500, 500, 70); cx.clip('evenodd');
@@ -158,12 +187,68 @@ window.renderReady = (async () => {
     cx.fillStyle = '#000'; rrp(290, 395, 500, 500, 70); cx.fill();
     cx.shadowColor = 'rgba(0,0,0,0.8)'; cx.shadowBlur = 4; cx.shadowOffsetX = 2; cx.shadowOffsetY = 3;
     cx.fill(); cx.restore();
+    /* CRAFT CYCLE: the flange face takes the key. A spun finish (concentric rings about the
+     * bezel), a broad lit falloff from the upper left into lee at the lower right, and a soft
+     * sheen across its upper-left corner; the four screws are left as the 3D pass drew them */
+    cx.save(); cx.beginPath(); rrPath(291, 396, 498, 498, 69); cx.arc(MC[0], MC[1], 223, 0, Math.PI * 2);
+    [[-196, -196], [196, -196], [-196, 196], [196, 196]].forEach(([dx, dy]) => { cx.moveTo(MC[0] + dx + 15, MC[1] + dy); cx.arc(MC[0] + dx, MC[1] + dy, 15, 0, Math.PI * 2); });
+    cx.clip('evenodd');
+    const fl = cx.createLinearGradient(290, 395, 790, 895);
+    fl.addColorStop(0, 'rgba(196,212,226,0.16)'); fl.addColorStop(0.35, 'rgba(196,212,226,0.05)'); fl.addColorStop(0.6, 'rgba(0,0,0,0.05)'); fl.addColorStop(1, 'rgba(0,0,0,0.34)');
+    cx.fillStyle = fl; cx.fillRect(290, 395, 500, 500);
+    const rs = AK.rng(SEED + 91);
+    for (let r = 224; r < 356; r += 0.9 + rs() * 1.3) {
+      const lit = rs() < 0.5, a = lit ? 0.015 + rs() * 0.03 : 0.04 + rs() * 0.06;
+      cx.strokeStyle = lit ? `rgba(210,224,236,${a.toFixed(3)})` : `rgba(0,0,0,${a.toFixed(3)})`; cx.lineWidth = 0.5 + rs() * 0.6;
+      cx.beginPath(); cx.arc(MC[0], MC[1], r, 0, Math.PI * 2); cx.stroke();
+    }
+    cx.save(); cx.translate(380, 480); cx.rotate(-Math.PI / 4); cx.scale(1, 0.38);
+    const sh = cx.createRadialGradient(0, 0, 0, 0, 0, 170); sh.addColorStop(0, 'rgba(214,226,236,0.13)'); sh.addColorStop(1, 'rgba(214,226,236,0)');
+    cx.fillStyle = sh; cx.beginPath(); cx.arc(0, 0, 170, 0, Math.PI * 2); cx.fill(); cx.restore();
+    cx.restore();
     /* the flange's fillet in two tones: a lit rim along its upper-left edges, lee along its lower right */
     cx.save(); cx.lineWidth = 4; cx.lineCap = 'round'; cx.filter = 'blur(0.8px)';
     const rimL = cx.createLinearGradient(290, 395, 790, 895); rimL.addColorStop(0, 'rgba(214,226,236,0.36)'); rimL.addColorStop(0.42, 'rgba(214,226,236,0.12)'); rimL.addColorStop(0.55, 'rgba(214,226,236,0)');
     cx.strokeStyle = rimL; cx.beginPath(); cx.moveTo(289, 860); cx.lineTo(289, 465); cx.arcTo(289, 394, 360, 394, 71); cx.lineTo(755, 394); cx.stroke();
     const rimD = cx.createLinearGradient(790, 895, 290, 395); rimD.addColorStop(0, 'rgba(2,5,8,0.75)'); rimD.addColorStop(0.45, 'rgba(2,5,8,0.2)'); rimD.addColorStop(0.6, 'rgba(2,5,8,0)');
     cx.strokeStyle = rimD; cx.beginPath(); cx.moveTo(791, 430); cx.lineTo(791, 825); cx.arcTo(791, 896, 720, 896, 71); cx.lineTo(325, 896); cx.stroke();
+    cx.restore();
+    /* CRAFT CYCLE: the dial face, modelled. A matte grained dial lit from the upper left, the
+     * bezel lip's shadow on its upper-left edge, the drum frame's cast down-right, and an engraved
+     * scale ring: 60 cut ticks, every fifth long, filled pale, each with its shadowed cut wall.
+     * No figure and no word on the dial. Ticks stop short of the drum frame. */
+    cx.save(); cx.beginPath(); cx.arc(MC[0], MC[1], 172, 0, Math.PI * 2); rrPath(376.5, 597.5, 327, 95, 15); cx.clip('evenodd');
+    const dl = cx.createRadialGradient(MC[0] - 70, MC[1] - 80, 10, MC[0], MC[1], 175);
+    dl.addColorStop(0, '#262E35'); dl.addColorStop(0.55, '#171D22'); dl.addColorStop(1, '#0B0F12');
+    cx.fillStyle = dl; cx.fillRect(MC[0] - 175, MC[1] - 175, 350, 350);
+    const dr = AK.rng(SEED + 33);
+    for (let k = 0; k < 9000; k++) {
+      const a = dr() * Math.PI * 2, r = Math.sqrt(dr()) * 172, lit = dr() < 0.5;
+      cx.fillStyle = lit ? `rgba(200,214,226,${(0.03 + dr() * 0.06).toFixed(3)})` : `rgba(0,0,0,${(0.12 + dr() * 0.2).toFixed(3)})`;
+      cx.fillRect(MC[0] + Math.cos(a) * r, MC[1] + Math.sin(a) * r, 0.5 + dr() * 0.6, 0.5 + dr() * 0.6);
+    }
+    /* the scale: two engraved rules bounding it, then the ticks */
+    const frameHit = (x, y) => x > 372 && x < 708 && y > 593 && y < 697;
+    const cut = (x1, y1, x2, y2, w, fill) => {
+      cx.lineCap = 'round';
+      cx.strokeStyle = 'rgba(0,0,0,0.85)'; cx.lineWidth = w + 0.9; cx.beginPath(); cx.moveTo(x1 - 0.5, y1 - 0.5); cx.lineTo(x2 - 0.5, y2 - 0.5); cx.stroke();
+      cx.strokeStyle = fill; cx.lineWidth = w; cx.beginPath(); cx.moveTo(x1 + 0.3, y1 + 0.3); cx.lineTo(x2 + 0.3, y2 + 0.3); cx.stroke(); };
+    for (let i = 0; i < 60; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 30, major = i % 5 === 0, r0 = major ? 143 : 151, r1 = 164;
+      const x1 = MC[0] + Math.cos(a) * r0, y1 = MC[1] + Math.sin(a) * r0, x2 = MC[0] + Math.cos(a) * r1, y2 = MC[1] + Math.sin(a) * r1;
+      if (frameHit(x1, y1) || frameHit(x2, y2)) continue;
+      if (i === 0) continue;                                  // the gold index tick owns the top
+      cut(x1, y1, x2, y2, major ? 2.2 : 1.1, major ? '#A9B4BC' : '#6F7B85');
+    }
+    cx.lineWidth = 0.9;
+    [[140, 'rgba(0,0,0,0.8)', -0.5], [140, 'rgba(160,176,188,0.28)', 0.5], [167, 'rgba(0,0,0,0.8)', -0.5], [167, 'rgba(160,176,188,0.28)', 0.5]].forEach(([r, c, o]) => {
+      cx.strokeStyle = c; cx.beginPath(); cx.arc(MC[0] + o, MC[1] + o, r, 0, Math.PI * 2); cx.stroke(); });
+    /* the drum frame stands proud: its cast down-right on the dial */
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,0.8)'; cx.shadowBlur = 14; cx.shadowOffsetX = 5; cx.shadowOffsetY = 7;
+    cx.fillStyle = '#000'; rrp(376.5, 597.5, 327, 95, 15); cx.fill(); cx.restore();
+    /* the bezel lip's shadow on the dial's upper-left edge: an inner shadow off the lit side */
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,0.85)'; cx.shadowBlur = 18; cx.shadowOffsetX = 7; cx.shadowOffsetY = 9;
+    cx.beginPath(); cx.rect(MC[0] - 400, MC[1] - 400, 800, 800); cx.arc(MC[0], MC[1], 172, 0, Math.PI * 2, true); cx.fillStyle = '#000'; cx.fill(); cx.restore();
     cx.restore();
     /* the drum window: ambient occlusion into the well, heaviest under the frame's upper-left lip */
     cx.save(); rrp(388, 608, 304, 74, 6); cx.clip();
@@ -202,13 +287,38 @@ window.renderReady = (async () => {
     cx.strokeStyle = 'rgba(2,5,8,0.9)'; cx.beginPath(); cx.moveTo(388.6, 676); cx.lineTo(388.6, 614); cx.arcTo(388.6, 608.6, 394, 608.6, 5.4); cx.lineTo(686, 608.6); cx.stroke();
     cx.strokeStyle = 'rgba(200,214,226,0.42)'; cx.beginPath(); cx.moveTo(394, 681.4); cx.lineTo(686, 681.4); cx.arcTo(691.4, 681.4, 691.4, 676, 5.4); cx.lineTo(691.4, 614); cx.stroke();
     cx.restore();
-    /* the seam: a 2 px groove with a lit lower lip, four domed screws on the lower panel */
-    cx.fillStyle = '#05090D'; cx.fillRect(0, 1209, 1080, 2);
-    cx.fillStyle = '#4A5864'; cx.fillRect(0, 1211, 1080, 1);
+    /* the seam and the lower cover (craft cycle: real relief). A 3 px groove, a lit 45 degree
+     * chamfer on the cover's top edge, the cover's own orbital finish (a different region from the
+     * brushed panel above), and two banks of pressed louvres between the screws: each a hood lit
+     * on top, a dark slot, a pale lower lip and a soft cast. Nothing written. */
+    cx.fillStyle = '#04070A'; cx.fillRect(0, 1208, 1080, 3);
+    const ch = cx.createLinearGradient(0, 1211, 0, 1215); ch.addColorStop(0, '#6A7884'); ch.addColorStop(1, 'rgba(74,88,100,0)');
+    cx.fillStyle = ch; cx.fillRect(0, 1211, 1080, 4);
     const low = cx.createLinearGradient(0, 1212, 0, 1350); low.addColorStop(0, 'rgba(6,10,14,0.06)'); low.addColorStop(1, 'rgba(6,10,14,0.36)');
     cx.fillStyle = low; cx.fillRect(0, 1212, 1080, 138);
     const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(190,206,220,0.06)'); lee.addColorStop(0.45, 'rgba(0,0,0,0)'); lee.addColorStop(1, 'rgba(0,0,0,0.16)');
     cx.fillStyle = lee; cx.fillRect(0, 1212, 1080, 138);
+    cx.save(); cx.beginPath(); cx.rect(0, 1215, 1080, 135); cx.clip();
+    const orb = AK.rng(SEED + 55);
+    for (let k = 0; k < 1500; k++) {
+      const x = orb() * 1080, y = 1215 + orb() * 140, r = 5 + orb() * 16, a0 = orb() * Math.PI * 2, lit = orb() < 0.5;
+      cx.strokeStyle = lit ? `rgba(200,214,226,${(0.015 + orb() * 0.03).toFixed(3)})` : `rgba(0,0,0,${(0.05 + orb() * 0.08).toFixed(3)})`;
+      cx.lineWidth = 0.5; cx.beginPath(); cx.arc(x, y, r, a0, a0 + 1 + orb() * 2.2); cx.stroke();
+    }
+    cx.restore();
+    [[442, 638], [722, 918]].forEach(([xa, xb]) => {
+      for (let row = 0; row < 4; row++) {
+        const y = 1250 + row * 19, w = xb - xa;
+        cx.save(); cx.shadowColor = 'rgba(0,0,0,0.6)'; cx.shadowBlur = 5; cx.shadowOffsetX = 2; cx.shadowOffsetY = 3;
+        cx.fillStyle = '#1A242D'; rrp(xa, y, w, 9, 4.5); cx.fill(); cx.restore();
+        const hood = cx.createLinearGradient(0, y, 0, y + 9); hood.addColorStop(0, '#5C6A75'); hood.addColorStop(0.3, '#33404B'); hood.addColorStop(1, '#1A242D');
+        cx.fillStyle = hood; rrp(xa, y, w, 9, 4.5); cx.fill();
+        const hl = cx.createLinearGradient(xa, 0, xb, 0); hl.addColorStop(0, 'rgba(226,234,240,0.55)'); hl.addColorStop(1, 'rgba(226,234,240,0.12)');
+        cx.strokeStyle = hl; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(xa + 4.5, y + 0.6); cx.lineTo(xb - 4.5, y + 0.6); cx.stroke();
+        cx.fillStyle = '#020406'; rrp(xa + 3, y + 5, w - 6, 5, 2.5); cx.fill();
+        cx.strokeStyle = 'rgba(170,186,198,0.30)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(xa + 6, y + 10.6); cx.lineTo(xb - 6, y + 10.6); cx.stroke();
+      }
+    });
     [130, 400, 680, 950].forEach((x, i) => screw2d(x, 1240, 9, 0.4 + i * 0.7));
     /* the plates: 420 x 150 two-ply lamacoid, proud 2, a two-part cast down-right, a two-tone
      * bevel (lit top and left, lee bottom and right); the type is cut through the face (DOM above,
@@ -241,12 +351,15 @@ window.renderReady = (async () => {
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.05, lift: [0.006, 0.01, 0.016],
       gain: [1.0, 1.0, 1.01], vignette: 0.2, bloom: { threshold: 0.85, strength: 0.14, radius: 5 },
       grain: { amount: 0.035, size: 1, seed: SEED }, dither: true });
-    /* a soft reflection of the key on the glass, upper left of the cover */
-    cx.save(); cx.beginPath(); cx.arc(MC[0], MC[1], 174, 0, Math.PI * 2); cx.clip();
-    cx.translate(MC[0] - 70, MC[1] - 95); cx.rotate(-0.7); cx.scale(1, 0.32);
-    const gl = cx.createRadialGradient(0, 0, 0, 0, 0, 150);
-    gl.addColorStop(0, 'rgba(255,255,255,0.13)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
-    cx.fillStyle = gl; cx.beginPath(); cx.arc(0, 0, 150, 0, Math.PI * 2); cx.fill(); cx.restore();
+    /* the cover glass (craft cycle): a broad key-lit reflection band across it from the upper
+     * left, crisp at its upper edge and soft below, clear of the drum window, so the dial reads glazed */
+    cx.save(); cx.beginPath(); cx.arc(MC[0], MC[1], 173, 0, Math.PI * 2); cx.clip();
+    cx.translate(MC[0], MC[1]); cx.rotate(-0.62);
+    const band = cx.createLinearGradient(0, -158, 0, -52);
+    band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(0.06, 'rgba(235,243,250,0.24)'); band.addColorStop(0.3, 'rgba(235,243,250,0.30)');
+    band.addColorStop(0.7, 'rgba(235,243,250,0.12)'); band.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = band; cx.fillRect(-200, -158, 400, 106);
+    cx.restore();
     /* the index tick, re-stamped flat after the grade so it prints the deck's exact gold */
     cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.moveTo(531, 585); cx.lineTo(549, 585); cx.lineTo(540, 598); cx.closePath(); cx.fill();
     AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [520, 578, 40, 30] });
