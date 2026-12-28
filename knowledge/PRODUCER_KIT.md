@@ -58,7 +58,10 @@ Edition ids for velocity are `<Alaska date>-velocity-1`, `-2`, `-3`. An id must 
 
 - `python3 scripts/deck_reel.py --film <any path> --measure --copy out/velocity/<edition>/copy.json --out <any path>`. `--out` is required even with `--measure` (argparse error, exit 2, without it). Nothing is written. narration.json must sit beside copy.json. It lints first (SystemExit with the problem), then voices each line (cached takes free) and prints `{"lines":[{"line","seconds","heard"}]}`.
 - Exit 5 with `GEMINI BUDGET SPENT`, exit 3 with `NO VOICE`.
-- `--music-plan SECONDS --edition E [--lane velocity] [--no-log]` prints the chosen track's beat grid. `video_kit.py music` calls this for you.
+- `--music-plan SECONDS --edition E --lane L [--no-log]` prints the chosen track's beat grid. `video_kit.py music` calls this for you. `--lane` is required here, in a `--film` mix and in `video_kit.py music` and `voice` (2026-12-28; it defaulted to velocity, so deck Reels logged under velocity). `--no-log` reads the post's logged track and writes nothing.
+- `--square-of TALL.mp4 --square-out SQ.mp4 [--square-window Y:H]` cuts the LinkedIn square from a film deck_reel already voiced and sealed, in any window (default 70:1220, at least 1080 rows inside the film), and writes `SQ.mp4.reel.json` from the film's facts. It pays no voice and logs no music. `--square-window` also works with `--film --square-out` and `video_kit.py voice --square-out`. Never cut a square by hand: a square with no sidecar of its own is refused on LinkedIn, X and Telegram.
+- A plan `music.fade_s` of 0 means no fade (a 20 ms declick); only a missing fade_s takes the 2.2 s default.
+- A wrong play in the music log is corrected, never pushed by hand: `python3 scripts/music_log.py replace --lane L --edition E --track T` (the post played T) or `music_log.py drop --lane L --edition E` (a play filed under the wrong post).
 - `--voice-only-out V.mp4` with `--film` writes the Pinterest cut in the same run (2026-12-27): the silent film under the voice stem `<out>.voice.flac`, no music, sfx or credit, sound and motion checked, `<V>.reel.json` on a pass. Before that it wrote nothing in film mode. Never run `--film` a second time to get a cut: every run without `--no-log` picks a track and logs a music play (December 27th logged a stray play that way, and the log has no correction). `video_kit.py voice` passes `--voice-only-out` through.
 
 ### The takes result.json for `submit voice`
@@ -398,7 +401,7 @@ Notes only. H4 generic hook (big news, breaking, here's what, you won't believe,
 
 ### video_kit.py music and snap
 
-`music` sets `track_id`, `in_at_frame: 0`, `bpm`, `skip_s`, `real_ending`, `beats`, `downbeats`, and `ending` to "The track's real ending lands on the last frame." or a bed-to-last-frame text. It sets `edits_on_downbeats` false only if absent. With `--voice` it snaps. Snap moves each cut to a downbeat within 0.25 s, else a beat within 0.15 s, keeps every shot at least 0.5 s with its peaks inside, never adds a hard fail, and sets `edits_on_downbeats` true when on-beat cuts are at least half the cuts. Validate again after it.
+`music` (with `--lane`, required) sets `track_id`, `title` (rewritten on every pick; a `credit` written for an older track is dropped), `in_at_frame: 0`, `bpm`, `skip_s`, `real_ending`, `beats`, `downbeats`, and `ending` to "The track's real ending lands on the last frame." or a bed-to-last-frame text. It sets `edits_on_downbeats` false only if absent. With `--voice` it snaps. Snap moves each cut to a downbeat within 0.25 s, else a beat within 0.15 s, keeps every shot at least 0.5 s with its peaks inside, never adds a hard fail, and sets `edits_on_downbeats` true when on-beat cuts are at least half the cuts. Validate again after it.
 
 ### TEST_TAKES
 

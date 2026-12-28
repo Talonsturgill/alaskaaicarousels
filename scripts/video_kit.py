@@ -572,7 +572,7 @@ def render(engine: Path, film: Path, out: Path, concurrency: int = 4) -> Path:
 
 
 def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: str, no_log: bool, square: Path | None,
-          voice_only: Path | None = None) -> int:
+          voice_only: Path | None = None, square_window: str | None = None) -> int:
     data = json.loads(film.read_text())
     starts = ",".join(f"{s:.3f}" for s in data["starts"])
     cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--film", str(silent), "--starts", starts,
@@ -589,10 +589,12 @@ def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: s
     if music_.get("skip_s") is not None:
         # The mix plays the exact cut the plan was timed to: the drop on the story's line.
         cmd += ["--music-skip", f"{float(music_['skip_s']):.3f}"]
-        if music_.get("fade_s"):
+        if music_.get("fade_s") is not None:        # a fade of 0 is no fade, never the default (2026-12-28)
             cmd += ["--music-fade", f"{float(music_['fade_s']):.3f}"]
     if square:
         cmd += ["--square-out", str(square)]
+        if square_window:
+            cmd += ["--square-window", square_window]
     if voice_only:
         # The Pinterest cut in the same mix (2026-12-27), so no second --film run logs a music play.
         cmd += ["--voice-only-out", str(voice_only)]
@@ -617,6 +619,13 @@ def music(plan_path: Path, edition: str, lane: str, voice: list[Path] | None, no
         raise SystemExit(f"video_kit: the music pick failed: {r.stderr.strip()[-400:]}")
     m = json.loads(r.stdout.strip().splitlines()[-1])
     music_ = dict(plan.get("music") or {})
+    if music_.get("track_id") != m["track_id"]:
+        music_.pop("credit", None)        # a hand-written credit belongs to the old track
+    # The title follows every pick (2026-12-28 weekly pass: it stayed stale after a swap).
+    if m.get("title"):
+        music_["title"] = m["title"]
+    else:
+        music_.pop("title", None)
     music_.update(track_id=m["track_id"], in_at_frame=0, bpm=m["bpm"] or 0, skip_s=m["skip_s"],
                   fade_s=m.get("fade_s"), drop_at_s=m.get("drop_at_s"),
                   real_ending=bool(m["real_ending"]), beats=m["beats"], downbeats=m["downbeats"],
@@ -749,6 +758,35 @@ def selftest() -> int:
            "a still carries the words under it, and none when the voice is silent")
         (d / "f0900.png").write_bytes(png)
         ok(json.loads(stills_index(d).read_text())["count"] == 4, "the index is rebuilt for a folder with no film.json")
+        # music (2026-12-28 weekly pass): the title follows a swap, a stale credit goes, fade 0 reaches the mix
+        pl = d / "scene_plan.json"
+        pl.write_text(json.dumps({"length_s": 30, "music": {"track_id": "old", "title": "Old Song", "credit": "Old Song by X",
+                                                         "fade_s": 0, "skip_s": 1.0}}))
+        real_run, seen = subprocess.run, []
+
+        class _R:
+            returncode, stderr = 0, ""
+            stdout = json.dumps({"track_id": "new", "title": "New Song", "bpm": 100, "skip_s": 2.0, "fade_s": 0,
+                                 "drop_at_s": None, "real_ending": False, "beats": [], "downbeats": []})
+        subprocess.run = lambda cmd, **k: seen.append(cmd) or _R()
+        try:
+            music(pl, "2026-12-27", "deck", None, True)
+            got = json.loads(pl.read_text())["music"]
+            (d / "film.json").write_text(json.dumps({"starts": [0.5], "plan": json.loads(pl.read_text())}))
+            voice(d / "film.json", d / "s.mp4", d / "copy.json", d / "o.mp4", "deck", "2026-12-27", True, d / "sq.mp4",
+                  None, "120:1180")
+        finally:
+            subprocess.run = real_run
+        ok(got["title"] == "New Song" and "credit" not in got and got["track_id"] == "new",
+           "music rewrites music.title on every pick and drops a credit written for the old track")
+        vc = seen[-1]
+        ok("--lane" in seen[0] and seen[0][seen[0].index("--lane") + 1] == "deck"
+           and vc[vc.index("--music-fade") + 1] == "0.000" and vc[vc.index("--square-window") + 1] == "120:1180",
+           "voice passes a music fade of 0 and the square window through to deck_reel")
+        for sub_ in (["music", "--plan", str(pl), "--edition", "e"],
+                     ["voice", "--film", "f", "--silent", "s", "--copy", "c", "--out", "o", "--edition", "e"]):
+            r = real_run([sys.executable, str(Path(__file__).resolve()), *sub_], capture_output=True, text=True)
+            ok(r.returncode == 2 and "--lane" in r.stderr, f"video_kit {sub_[0]} refuses to run with no --lane")
     bad = [m for good, m in results if not good]
     for good, m in results:
         print(("ok   " if good else "FAIL ") + m)
@@ -777,13 +815,16 @@ def main() -> int:
     p = sub.add_parser("voice")
     p.add_argument("--film", type=Path, required=True); p.add_argument("--silent", type=Path, required=True)
     p.add_argument("--copy", type=Path, required=True); p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--lane", default="velocity"); p.add_argument("--edition", required=True)
-    p.add_argument("--no-log", action="store_true"); p.add_argument("--square-out", type=Path)
+    # --lane has no default (2026-12-28 weekly pass): a velocity default filed deck Reels' plays under velocity.
+    p.add_argument("--lane", required=True, choices=["deck", "agency", "roundup", "velocity", "oneoff"]); p.add_argument("--edition", required=True)
+    p.add_argument("--no-log", action="store_true", help="previews: reads the post's logged track, writes nothing")
+    p.add_argument("--square-out", type=Path)
+    p.add_argument("--square-window", metavar="Y:H", help="with --square-out: the film rows the square shows (default 70:1220)")
     p.add_argument("--voice-only-out", type=Path, help="also write the music-free Pinterest cut")
     p = sub.add_parser("music", help="pick and log the post's track, write its beat grid into the plan, snap cuts")
     p.add_argument("--plan", type=Path, required=True); p.add_argument("--edition", required=True)
-    p.add_argument("--lane", default="velocity"); p.add_argument("--voice", type=Path, nargs="+")
-    p.add_argument("--no-log", action="store_true", help="previews only")
+    p.add_argument("--lane", required=True, choices=["deck", "agency", "roundup", "velocity", "oneoff"]); p.add_argument("--voice", type=Path, nargs="+")
+    p.add_argument("--no-log", action="store_true", help="previews only: reads the post's logged track, writes nothing")
     a = ap.parse_args()
     if a.self_test:
         return selftest()
@@ -807,7 +848,8 @@ def main() -> int:
     elif a.cmd == "music":
         print(json.dumps(music(a.plan, a.edition, a.lane, a.voice, a.no_log)))
     elif a.cmd == "voice":
-        return voice(a.film, a.silent, a.copy, a.out, a.lane, a.edition, a.no_log, a.square_out, a.voice_only_out)
+        return voice(a.film, a.silent, a.copy, a.out, a.lane, a.edition, a.no_log, a.square_out, a.voice_only_out,
+                     a.square_window)
     else:
         ap.print_help()
     return 0

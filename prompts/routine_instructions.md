@@ -599,7 +599,8 @@ AND THE EDIT LOOP, at the top). Open its room right after PHASE 4 picks the stor
 released claims and copy, render the approved plan with the kit in `video-kit/` (see its
 `README.md`) or, until the kit is on main, the illustrated film engine as `prompts/velocity_routine.md`
 Phase 3 makes it, and voice and mix it with `scripts/deck_reel.py --film <film_silent.mp4> --starts
-<seconds> --copy runs/<edition>/copy.json --edition <edition> --out <edition-scratch>/deck_reel.mp4`,
+<seconds> --copy runs/<edition>/copy.json --lane deck --edition <edition> --out <edition-scratch>/deck_reel.mp4`
+(`--lane` is required for a mix since the 2026-12-28 weekly pass; it defaulted to velocity),
 which keeps the Gemini voice, the music rotation, the MacLeod credit and the end card below. Then
 `scripts/director_room.py cut` until it passes. The slide render below stays only as the art
 source and for the Pinterest pin, since a slide Reel no longer passes the motion check. The older slide
@@ -3412,7 +3413,14 @@ JSON in its final message, which YOU persist to
    slide-NN.png (renders), carousel.pdf, contact_sheet.png, thumbs/,
    storyboard.md, claims.json, copy.json, caption.txt + caption_report.json,
    score_report.json, machine_qa.json, assemble_report.json, selection.md,
-   plan.md, run_state.json.
+   plan.md, run_state.json, and `out/<date>/flow_review.json` to
+   `runs/<date>/reviews/flow_review.json` when the flow critic ran.
+
+   The flow review goes in because out/ is not tracked (2026-12-28 weekly
+   pass): `scripts/week_digest.py` read it from runs/ only, found it on no
+   run, and counted every flow critic cause at zero for the week to
+   December 27th while the art was the top stale offender. The digest now
+   says how many runs it found a review for.
 
    Copy the FRAMES only, `render/slide-NN.png`, never the
    `slide-NN.canvas.png` art layers render.py writes beside them (a glob of

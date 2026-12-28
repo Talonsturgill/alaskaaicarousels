@@ -68,7 +68,7 @@ the beats. `scripts/film_preflight.py` measures most of it; the room refuses a v
    screen in small type, and never let a label imply the drawing is data.
 8. **Effects: four to eight per 45 seconds**, each on a visual event with a why (pin drop, stamp, rupture
    rumble, counter tick, chime on the payoff). `scripts/sfx_kit.py kinds` lists them; the kit mixes them.
-9. **Cut on the music.** After the plan validates: `video_kit.py music --plan P --edition E --voice
+9. **Cut on the music.** After the plan validates: `video_kit.py music --plan P --lane velocity --edition E --voice
    voice_timing.json` picks and logs the track, writes its beats and downbeats and snaps the cuts.
 10. **J cuts at scene changes**: start the new scene 0.15 to 0.3s after its line begins.
 11. **Vary shot lengths** (longest at least twice the shortest in every 10 seconds) and name one payoff

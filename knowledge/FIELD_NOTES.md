@@ -9951,3 +9951,23 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - One shared world module (akseasmoke.js: conic in km, stacked DEMs, one northwest key) kept nine different frames on one ground. It holds the world only; every slide composes its own picture.
 - The five-frame craft cycle (08, 04, 07, 09, 03) visibly fixed 08 and lifted 04 and 07, yet artwork held at 8.0 for the second night running. The scorer still named 03's hachure as confetti and 09's Canada seam. Spend the next cycle deep on the one flattest frame.
 - Weakest criterion was insight density (7): 04 and 05 leaned on the headline alone; each could have carried one more verified specific in body copy (C13's "unless authorized", C11's "applying proposed rule differently").
+
+## 2026-12-28 (weekly machine pass for No.146, frontier candidate, PARKED)
+- PARKED, UPHILL FLOW LINES SEEDED ON CONTOURS FOR SCRIBED RELIEF (focus (b), editorial cartography). The
+  week's flow reviews, once the digest could read them, put cause d (a texture artifact) on both reviewed
+  runs and five frames, and No.146's scorer named 03's hachure as "scattered radial bursts of equal short
+  dashes" that read as confetti, twice. Andy Woodruff's flow-line method (Axis Maps, "Go with the flow",
+  2018-12-31, https://axismaps.com/blog/go-with-the-flow) is the readable recipe: compute contours from the
+  DEM, seed points at an even spacing ALONG each contour, and trace each line step by step in the aspect
+  direction, about 5 px a step, UPHILL, stopping at a maximum segment count, a maximum rise of about three
+  contour intervals, or when it has travelled too little (a line that bounces in place makes a bright spot).
+  Traced downhill, the lines converge into the valleys and the land reads inverted; traced uphill they start
+  evenly spaced low and converge on ridges and summits, which is the structure a reader needs. Flat ground
+  gives the lines no direction (leave it unscribed or use the plain tint) and jumbled ground breaks them.
+  Even spacing between lines is Jobard and Lefer's separation test (the 2026-08 park, gugray's
+  adaptive-streamlines, https://github.com/gugray/adaptive-streamlines).
+- WHY PARKED: it is a new placement mode for akhachure with its own verifier, not a bounded fix, and it
+  would change the look of every future scribed frame. UNBLOCKS on the next deck that plans scribed or
+  hachured relief: build it as an opt-in `flow` mode in akhachure (contour seeds, uphill RK2 at 5 px, the
+  three stops, a separation mask at the line spacing), verify it on No.146's 03 DEM window against tonight's
+  render, and keep the cell mode byte-identical for every slide that does not ask for it.

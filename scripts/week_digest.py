@@ -76,6 +76,21 @@ def _load(p):
         return None
 
 
+# WHERE THE FLOW REVIEW LIVES (2026-12-28 weekly pass). The routine persists the critic's JSON to
+# out/<date>/flow_review.json, out/ is not tracked, and Phase 11 never copied it to runs/, so a
+# digest in a fresh checkout read nothing and printed zero for every cause on every run: the week
+# to 2026-12-27 showed 0 of 6 while the art was the top stale offender. A few runs had it copied by
+# hand to runs/<date>/ or runs/<date>/reviews/. All three places are read, and the tables say how
+# many runs had a review at all, so a missing review never reads as a clean week.
+def flow_review(run, out_root=None):
+    out_root = out_root or (REPO / "out")
+    for p in (run / "reviews" / "flow_review.json", run / "flow_review.json", out_root / run.name / "flow_review.json"):
+        got = _load(p)
+        if isinstance(got, dict):
+            return got
+    return None
+
+
 def run_dirs(root, date, days):
     end = dt.date.fromisoformat(date)
     start = end - dt.timedelta(days=days - 1)
@@ -95,8 +110,9 @@ def art_text(score):
     return " ".join(parts)
 
 
-def digest(root, date, days, queue_text, trend_text):
+def digest(root, date, days, queue_text, trend_text, out_root=None):
     runs = run_dirs(root, date, days)
+    reviewed, unreviewed = [], []
     causes = {k: {} for k in CAUSES}
     # THE DECK-LEVEL CAUSES WERE NOT COUNTED (2026-10-04, the first weekly pass).
     # The flow critic files a cause in TWO places: `weakest_frames` (one frame
@@ -111,7 +127,9 @@ def digest(root, date, days, queue_text, trend_text):
     evidence = []
     for run in runs:
         score = _load(run / "score_report.json") or {}
-        flow = _load(run / "flow_review.json") or {}
+        flow = flow_review(run, out_root)
+        (reviewed if flow is not None else unreviewed).append(run.name)
+        flow = flow or {}
         for w in ((flow.get("craft") or {}).get("weakest_frames") or []):
             if isinstance(w, dict) and str(w.get("cause", "")).strip().lower() in causes:
                 causes[str(w["cause"]).strip().lower()].setdefault(run.name, []).append(w.get("slide"))
@@ -131,7 +149,10 @@ def digest(root, date, days, queue_text, trend_text):
          "Computed by `scripts/week_digest.py` from `runs/`. Every number here is counted, never typed.", "",
          "## The trend (trend_check.py, same window)", "", "```", trend_text.rstrip(), "```", "",
          "## The flow critic's causes, by its own label", "",
-         f"| cause | runs (of {n}) | frames | runs and frames |", "|---|---|---|---|"]
+         f"Flow reviews read: {len(reviewed)} of {n} run(s)."
+         + (f" NO REVIEW FOUND for {', '.join(unreviewed)} (runs/<date>/reviews/, runs/<date>/ or out/<date>/), "
+            "so a zero below is missing data for those runs, not a clean frame." if unreviewed else ""), "",
+         f"| cause | runs (of {len(reviewed)} reviewed) | frames | runs and frames |", "|---|---|---|---|"]
     for k in sorted(causes, key=lambda k: (-len(causes[k]), k)):
         hits = causes[k]
         frames = sum(len(v) for v in hits.values())
@@ -139,7 +160,7 @@ def digest(root, date, days, queue_text, trend_text):
         L.append(f"| {k}, {CAUSES[k]} | {len(hits)} | {frames} | {detail} |")
     L += ["", "## The flow critic's cross-frame causes, deck level", "",
           "Its `craft.cross_frame` list: one defect spanning several frames. Causes a and e live here.", "",
-          f"| cause | runs (of {n}) | frames named | runs, slides and problem |", "|---|---|---|---|"]
+          f"| cause | runs (of {len(reviewed)} reviewed) | frames named | runs, slides and problem |", "|---|---|---|---|"]
     for k in sorted(cross, key=lambda k: (-len(cross[k]), k)):
         hits = cross[k]
         frames = sum(len(sl) for v in hits.values() for sl, _ in v)
@@ -168,7 +189,7 @@ def digest(root, date, days, queue_text, trend_text):
         L.append("")
     open_q = [ln for ln in queue_text.splitlines() if ln.startswith("- [ ] ")]
     L += ["## The queue, open items", ""] + (open_q or ["- none"]) + [""]
-    data = {"runs": n,
+    data = {"runs": n, "flow_reviewed": len(reviewed), "flow_missing": unreviewed,
             "causes": {k: len(v) for k, v in causes.items()},
             "cross_frame": {k: len(v) for k, v in cross.items()},
             "themes": [{"theme": t, "runs": len(r)} for t, r in ranked]}
@@ -207,7 +228,8 @@ def self_test():
                 {"slide": 4, "cause": "b"}, {"slide": 8, "cause": "C"}, {"slide": 9, "cause": "z"}],
                 "cross_frame": [{"cause": "E", "slides": [3, 4, 6], "problem": "the arc | does not read"},
                                 {"cause": "a", "slides": [1, 2]}, {"cause": "q", "slides": [5]}, "junk"]}}))
-        text, data = digest(root, "2026-10-02", 7, "## Open\n- [ ] 2026-10-01 | repeat: 1 | x\n", "TREND x")
+        text, data = digest(root, "2026-10-02", 7, "## Open\n- [ ] 2026-10-01 | repeat: 1 | x\n", "TREND x",
+                            out_root=root / "no-out")
         th = {t["theme"]: t["runs"] for t in data["themes"]}
         ok("a run outside the window is not read", data["runs"] == 2, str(data))
         ok("the flow critic's causes are counted by its own label, any case",
@@ -226,6 +248,19 @@ def self_test():
            and th.get("no contact shadow, or an object that floats") == 2, str(th))
         ok("the trend, the craft cycle, the fix and the queue reach the digest verbatim",
            "TREND x" in text and "6.5 to 7.0" in text and "restage 04" in text and "repeat: 1" in text)
+        # 2026-12-28: the review lives in runs/<date>/reviews/ or out/<date>/, and a run with none is named.
+        for name, where in (("2026-10-03", "reviews"), ("2026-10-04", "out"), ("2026-10-05", None)):
+            d = root / name
+            d.mkdir()
+            (d / "score_report.json").write_text("{}")
+            tgt = {"reviews": d / "reviews", "out": root / "o" / name, None: None}[where]
+            if tgt:
+                tgt.mkdir(parents=True)
+                (tgt / "flow_review.json").write_text(json.dumps({"craft": {"weakest_frames": [{"slide": 3, "cause": "d"}]}}))
+        t2, d2 = digest(root, "2026-10-05", 3, "", "", out_root=root / "o")
+        ok("a review under runs/<date>/reviews/ or out/<date>/ is read, and a run with none is named",
+           d2["causes"]["d"] == 2 and d2["flow_reviewed"] == 2 and d2["flow_missing"] == ["2026-10-05"]
+           and "NO REVIEW FOUND for 2026-10-05" in t2 and "Flow reviews read: 2 of 3" in t2, str(d2))
         e, _ = digest(root, "2026-08-01", 7, "", "")
         ok("an empty week says so rather than failing", "0 shipped run(s)" in e and "none matched" in e)
     live, _ = digest(RUNS, "2026-10-02", 7, "", "")

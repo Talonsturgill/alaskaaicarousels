@@ -446,7 +446,7 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    only at 160 to 185 words a minute, 35 seconds at most, with the who and the stake said by 3.0
    seconds, unless the Gemini budget can't pay another voicing, when it locks what it has and the
    score carries the miss. Never stretch the audio. Then the director writes `scene_plan.json`
-   against `voice_timing.json`, runs `video_kit.py music --plan scene_plan.json --edition <edition>
+   against `voice_timing.json`, runs `video_kit.py music --plan scene_plan.json --lane velocity --edition <edition>
    --voice voice_timing.json` (picks and logs the track, writes its beats, snaps the cuts) and
    `scripts/film_preflight.py` until it reaches 92, and the animatic clears the preflight and the
    motion check (a velocity animatic gets no room look, owner December 17th, 2026).

@@ -4448,6 +4448,56 @@
    "trigger": "No.146 deck Reel released at the cap with T1 (captions false) and T4 (grant card above the safe line in the 34.8 to 35.4 s loop move), both n/a at the plan and unchecked before the cut.",
    "verification": "Documentation; every refusal text quoted is copied from out/2026-12-27/room/handoff.md and room/cut_score_1.json.",
    "rollback": "git revert 2c5c4b0a7"
+  },
+  {
+   "run_date": "2026-12-27",
+   "kind": "fix",
+   "commit": "",
+   "area": "scripts",
+   "files": [
+    "scripts/video_kit.py",
+    "scripts/deck_reel.py",
+    "scripts/music_log.py",
+    "prompts/routine_instructions.md",
+    "prompts/velocity_routine.md",
+    ".claude/agents/velocity-producer.md",
+    "knowledge/VELOCITY_FILM_CRAFT.md",
+    "knowledge/PRODUCER_KIT.md"
+   ],
+   "change": "The music log records only the post's own lane and can be corrected: --lane is required in video_kit music and voice, deck_reel --music-plan and a --film mix (the velocity default is gone and the deck runbook line passes --lane deck); --no-log reads the post's logged track and writes nothing; video_kit music rewrites music.title on every pick and drops a stale credit; music_log.py gains replace and drop, compare-and-swap commits that put the corrected play where the post's last play stood.",
+   "trigger": "Queue 'video_kit music' at repeat 2 over 3 runs: No.143 stray deck play of cattails and a stale music.title; No.144 deck Reel logged under velocity, a --no-log animatic mixed a track other than the logged one, an entry swapped through the private _push; No.146 lyvo_vice logged under velocity and a stray deck play of cool_hard_facts nothing could correct.",
+   "verification": "music_log --selftest PASS (4 new checks in a local bare repo: No.146's misfiled and stray plays replaced and dropped, the corrected play keeps its rotation place, the next deck reads lyvo_vice as previous, a no-op drop changes nothing); video_kit --self-test 30/30 (new: title follows a swap and a stale credit goes, fade 0 and the square window pass through, music and voice exit 2 with no --lane); deck_reel --selftest clean 32 checks (new: --no-log plays the logged track and records nothing, --film and --music-plan with no --lane refused); corrected() on the live log offline gives deck 2026-12-27 lyvo_vice and drops velocity 2026-12-27, nothing pushed; runbook_split --check current; tests/test_owner_rules.py 37 passed; agent_guard 44/44; model_guard --check clean. render.py + qa.py on out/2026-12-27/slides (9 OK, qa WARN 0 fails, same verdict as runs/2026-12-27/machine_qa.json) and examples/demo-deck (4 OK, qa WARN 0 fails), rendered to scratch",
+   "rollback": "git revert the upgrade(2026-12-27) weekly pass commit, or restore the three scripts from its parent"
+  },
+  {
+   "run_date": "2026-12-27",
+   "kind": "fix",
+   "commit": "",
+   "area": "scripts",
+   "files": [
+    "scripts/deck_reel.py",
+    "scripts/video_kit.py",
+    "scripts/upload_post_rest.py",
+    "knowledge/PRODUCER_KIT.md"
+   ],
+   "change": "deck_reel --square-of TALL --square-out SQ [--square-window Y:H] cuts the LinkedIn square from a voiced, sealed film in any window and writes its own sidecar from the film's facts with no voice paid and no music logged; --square-window also works with --film --square-out and video_kit voice; upload_post_rest's sidecar-mismatch refusal names that command; a plan music fade_s of 0 is a 20 ms declick, never the 2.2 s default (deck_reel fade_tail and video_kit voice).",
+   "trigger": "Queue 'deck_reel square' at repeat 2: No.145 velocity-1 side-made square refused on LinkedIn, X and Telegram for a stale sidecar; No.145 deck Reel the same missing window flag and fade 0 read as 2.2 s; No.146 a second --film run (for a cut deck_reel couldn't make) logged a stray music play. Its voice-only part was fixed in-run by 2c5c4b0a7.",
+   "verification": "deck_reel --selftest clean (new: --square-of 200:1180 square passes upload_post_rest.reel_voice_problem with window [200,1180] and the film's voice in its sidecar; windows 900:1100 and 70:900 refused; an unsealed film refused with no square written; fade_tail(0) d=0.020, None d=2.200, 1.5 d=1.500 and a fade-0 film renders 9.0 s with audio); the existing square, voice-only and film checks still pass; video_kit --self-test 30/30. render.py + qa.py on out/2026-12-27/slides (9 OK, qa WARN 0 fails, same verdict as runs/2026-12-27/machine_qa.json) and examples/demo-deck (4 OK, qa WARN 0 fails), rendered to scratch",
+   "rollback": "git revert the upgrade(2026-12-27) weekly pass commit"
+  },
+  {
+   "run_date": "2026-12-27",
+   "kind": "fix",
+   "commit": "",
+   "area": "scripts",
+   "files": [
+    "scripts/week_digest.py",
+    "prompts/routine_instructions.md"
+   ],
+   "change": "week_digest reads the flow review from runs/<date>/reviews/, runs/<date>/ or out/<date>/ and prints how many runs had one, naming the runs with none, so missing data never reads as a clean week; Phase 11 step 1 copies out/<date>/flow_review.json to runs/<date>/reviews/flow_review.json.",
+   "trigger": "Week digest to 2026-12-27 printed 0 runs for every flow critic cause, weakest-frame and cross-frame, while Artwork craft was trend_check's top stale offender (3 of 7, mean 7.5): the review is persisted to untracked out/<date>/ and never copied to runs/. With the fix the same week reads 2 of 6 reviewed, cause d 2 runs 5 frames, b and c 2 runs each, cross-frame a and e 2 runs 8 frames each.",
+   "verification": "week_digest --self-test all passed (new: a review in runs/<d>/reviews/ and one in out/<d>/ are counted, a run with none is named and 'Flow reviews read: 2 of 3' printed; the old reader has no such path and counts 0 for both); live digest for 2026-12-27 shows 2 of 6 reviewed and names 2026-12-22, 23, 24 and 26; runbook_split --check current; tests/test_owner_rules.py 37 passed. render.py + qa.py on out/2026-12-27/slides (9 OK, qa WARN 0 fails, same verdict as runs/2026-12-27/machine_qa.json) and examples/demo-deck (4 OK, qa WARN 0 fails), rendered to scratch",
+   "rollback": "git revert the upgrade(2026-12-27) weekly pass commit"
   }
  ],
  "scan_log": [
@@ -5059,6 +5109,13 @@
    "searches": "1 search, 1 fetch (three.js examples/webgl_shadow_contact.html from the repo); time went to the week's themes",
    "found": "The three.js contact shadow recipe (ortho camera from below, depth alpha (1-z) x darkness, two separable blur passes at blur and 0.4 x blur, 512 px targets); WebGPU/TSL ContactOcclusion and screen-space contact shadow plugins exist but need WebGPU or addons.",
    "outcome": "applied (AKT.contactShadow, vanilla, no addon); parked: SSAO/GTAO and TSL ContactOcclusion (WebGPU only, not in the offline r170 bench)"
+  },
+  {
+   "run_date": "2026-12-27",
+   "focus": "(b) editorial dataviz and cartography, narrowed to scribed relief strokes that follow the fall line. Legal and distinct from the last three logged foci: 2026-12-24 (c), 2026-12-23 (e), 2026-12-15 (a). Chosen on relevance: the week's flow reviews put cause d (texture artifact) on both reviewed runs, and No.146's scorer named 03's hachure confetti twice.",
+   "searches": "4 searches, 1 fetch (Axis Maps 'Go with the flow', Andy Woodruff, 2018-12-31)",
+   "found": "Woodruff's flow-line recipe (https://axismaps.com/blog/go-with-the-flow): seeds evenly spaced along DEM contours, traced about 5 px a step UPHILL (downhill reads inverted), stopped by a segment cap, a rise of about three contour intervals or too little travel; flat and jumbled ground break it. Nothing dated 2025 or 2026 surfaced; Jobard and Lefer and gugray's adaptive-streamlines are already parked (2026-08).",
+   "outcome": "parked (knowledge/FIELD_NOTES.md 2026-12-28, an opt-in akhachure flow mode, unblocks on the next deck that plans scribed relief); nothing applied"
   }
  ]
 }
