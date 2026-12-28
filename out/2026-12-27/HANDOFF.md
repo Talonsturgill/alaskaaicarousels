@@ -23,3 +23,11 @@
 - 3.6 0a/0b DONE: dispatched gaswatch.yml for CINGSA late post (run 52237528966), Dec 27 reading 7.53 Bcf/57.9% committed and live. Run exits 5 because CINGSA prints "0]" in injection Available Capacity (upstream, same as Dec 16 to 18). out/2026-12-27/gaswatch_incident.json + cron_incidents.json written; gate rows gas_watch_live WARN, cron_health WARN. CRON HEALTH: FAIL (gaswatch.yml only, upstream), all other 15+ workflows PASS. Live page checked at 1280 and 390 px, clean. Re-copy audit_checked_utc if the audits are re-run.
 - Branch lacks main's newest cron ledgers (gas_watch row says latest 2026-12-26); merge origin/main before the 3.6 site build. Committed 6672e7b29 and pushed. run_cost phase marks not set for side phases (scouts were out; would misattribute).
 - Lines for draft: GAS WATCH LIVE: FAIL, checked 2026-12-28T06:17:03Z, upstream CINGSA "0]" capacity cell, storage verified. CRON HEALTH: FAIL, gaswatch.yml exit 5 upstream, incident recorded.
+
+## Phase 2 gate
+- freshness_gate.py scouts: PASS, exit 0. community FULL 3/3; field, maritime, policy, power, science EMPTY_DECLARED (nothing_new statements). No THIN scout, so no re-brief.
+- Only ONE lead-eligible event (on or after 2026-12-22) across all beats: field (S13, OIRA concluded review of FAA Part 108 BVLOS final rule, dated 2026-12-22). Phase 4 must check it; if it dies in claims, Phase 3's starvation path applies (rerun ladder for events inside 5 days, maritime and science feeds first, never widen windows).
+- Merged findings: out/2026-12-27/findings_merged.json (S01 to S18, beat-tagged). Duplicates across beats: Petersburg Ord 2026-24A = S08/S11/S16, FNSB Ord 2026-42 = S09/S12/S17, AOOS Ocean Tech Day = S02/S07. S03 to S05, S10, S15 carry no primary_event (background).
+- run_state: research done, claims in_progress. run_cost phase 3 marked. Checkpoint saved. out/ is untracked, nothing to commit.
+- Phase 3 brief: out/2026-12-27/briefs/3-1-fact-checker-1.md (schema in briefs/inputs/claims_schema.txt). Fact-checker returns JSON; save verbatim to out/2026-12-27/claims.json.
+- Next runner: Phase 3 after the fact-checker (persist claims.json, claims_check.py --date 2026-12-27, survivors >= 2 check, then Phase 3.5 step 1).

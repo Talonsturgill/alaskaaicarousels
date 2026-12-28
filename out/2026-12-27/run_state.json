@@ -33,8 +33,31 @@
       "status": "in_progress",
       "brief": "out/2026-12-27/briefs/3-1-fact-checker-1.md"
     },
-    "docket": "pending",
-    "gas_watch": "pending",
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "steps 0 to 6 done; step 1 added no item (Petersburg and FNSB 2026-42 already current; Part 108, DIIG, NOAA UxS contracts carry no AI decision; S18 bill not filed); docket unchanged so step 5 not re-run"
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/gaswatch_health.json",
+        "out/2026-12-27/gaswatch_incident.json",
+        "out/2026-12-27/cron_health.json",
+        "out/2026-12-27/cron_incidents.json",
+        "out/2026-12-27/site_signoff.txt",
+        "out/2026-12-27/gaswatch_pagecheck.txt"
+      ],
+      "lines": [
+        "SITE SIGN-OFF: PASS, 369 pages, 18 checks",
+        "GAS WATCH: PASS, read 2026-12-27, 145 days on record, chart present",
+        "GAS WATCH LIVE: FAIL, checked 2026-12-28T06:17:03Z, upstream CINGSA capacity cell prints 0], storage verified, incident recorded",
+        "CRON HEALTH: FAIL, gaswatch.yml exit 5 upstream CINGSA capacity cell, all other scheduled workflows PASS, incident recorded",
+        "SITE FIXES: none needed, rebuild after merging main's cron ledgers"
+      ]
+    },
     "selection": "pending",
     "directors_room": "pending",
     "copy": "pending",
