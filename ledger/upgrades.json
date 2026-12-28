@@ -4421,6 +4421,33 @@
    "area": "prompts/routine_instructions Phase 3.56",
    "change": "The governor check reads gov.alaska.gov/newsroom/ and notes the old press-releases category path is dead.",
    "trigger": "No.145 Phase 3.56: /newsroom/category/press-releases/ returned 404."
+  },
+  {
+   "run_date": "2026-12-27",
+   "kind": "fix",
+   "commit": "",
+   "files": [
+    "scripts/deck_reel.py",
+    "scripts/video_kit.py"
+   ],
+   "area": "deck_reel --film voice-only cut",
+   "change": "--voice-only-out with --film writes the music-free Pinterest cut from the mix's voice stem over the silent film, sound and motion checks it and writes its reel.json on a pass; video_kit.py voice passes the flag through.",
+   "trigger": "No.146 deck Reel: the flag wrote nothing in film mode, so the producer ran --film a second time and that run logged a stray cool_hard_facts music play (queued 2026-12-26, bit again).",
+   "verification": "deck_reel.py --selftest clean, 28 checks (new: a film is mixed, its voice-only cut written, checked, length and audio confirmed); replay on out/2026-12-27/reel/final film_silent.mp4 under reel.mp4's voice stem passes sound and motion.",
+   "rollback": "git revert <commit>"
+  },
+  {
+   "run_date": "2026-12-27",
+   "kind": "fix",
+   "commit": "",
+   "files": [
+    "knowledge/PRODUCER_KIT.md"
+   ],
+   "area": "producer kit: render-only hard fails",
+   "change": "A before-the-first-cut checklist for T1 (kit captions on, a still per line) and T4 (text inside x 120 to 900, y 240 to 1248 on every frame of every move, stills inside each move); the cut brief is the orchestrator's; an accepted note needs a changed plan sha before submit score; the film voice-only flag.",
+   "trigger": "No.146 deck Reel released at the cap with T1 (captions false) and T4 (grant card above the safe line in the 34.8 to 35.4 s loop move), both n/a at the plan and unchecked before the cut.",
+   "verification": "Documentation; every refusal text quoted is copied from out/2026-12-27/room/handoff.md and room/cut_score_1.json.",
+   "rollback": "git revert <commit>"
   }
  ],
  "scan_log": [

@@ -1301,6 +1301,13 @@ def selftest() -> int:
             refused = "motion:" in str(exc) and not Path(str(t / "still_out.mp4") + ".reel.json").exists()
         results.append((refused, "a still picture with a voice and music is refused as a film and gets no reel.json"))
         ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
+        # The voice-only cut keeps the voice's own pauses, so its fixture's lines sit 0.3 s apart.
+        vo_film = build_film(silent, t / "film_vo_src.mp4", [0.5, 3.0], local, lines)
+        vo_check = film_voice_only(silent, t / "film_vo_src.mp4", t / "film_vo.mp4")
+        vo_streams = probe(t / "film_vo.mp4")["streams"] if (t / "film_vo.mp4").is_file() else []
+        results.append((vo_check == "pass" and any(x["codec_type"] == "audio" for x in vo_streams)
+                        and abs(float(probe(t / "film_vo.mp4")["format"]["duration"]) - vo_film["seconds"]) < 0.3,
+                        f"--voice-only-out with --film writes the music-free cut from the voice stem and checks it ({vo_check})"))
         square_cut(t / "film_out.mp4", t / "film_sq.mp4")
         sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
         tag_top, cap_bottom = kit_bands()
@@ -1467,6 +1474,26 @@ def square_filter(y: int = SQUARE_Y, h: int = SQUARE_H) -> str:
             f"[bg][fg]overlay={(1080 - fw) // 2}:0,format=yuv420p[v]")
 
 
+def film_voice_only(film: Path, out: Path, dst: Path) -> str:
+    """--voice-only-out with --film (2026-12-27): the Pinterest cut, the silent film under the voice
+    stem the mix kept (<out>.voice.flac), no music, no sound effects and no credit. Before this the
+    flag wrote nothing in --film mode, so a producer ran --film a second time to get the cut and that
+    run logged a music play the shipped film never used. Returns "pass" or "fail: <why>"; a failure
+    refuses this cut, never the Reel."""
+    stem = Path(str(out) + STEM_SUFFIX)
+    if not stem.is_file():
+        return f"fail: no voice stem at {stem.name}"
+    dur = float(probe(out)["format"]["duration"])
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(stem), "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(dst)])
+    try:
+        sound_and_motion(dst, "film", voice_only=True)
+        return "pass"
+    except SystemExit as exc:
+        print(f"deck_reel: the music-free cut {dst.name} may not post\n{exc}", file=sys.stderr)
+        return "fail: " + str(exc).split("\n", 1)[-1].strip()
+
+
 def square_cut(src: Path, dst: Path, y: int = SQUARE_Y, h: int = SQUARE_H) -> None:
     """LinkedIn routes any video taller than square into its Video tab; square lands in the home
     feed (alaska-ai-weekly dispatch_routine.md, PLATFORMS). The square shows the film's window
@@ -1525,6 +1552,13 @@ def film_main(a) -> int:
             shutil.copyfile(str(a.out) + STEM_SUFFIX, str(a.square_out) + STEM_SUFFIX)
         write_facts(a.square_out, dict(facts, path=str(a.square_out), width=1080, height=1080))
         facts["square_path"] = str(a.square_out)
+    if a.voice_only_out:
+        Path(str(a.voice_only_out) + ".reel.json").unlink(missing_ok=True)
+        facts["voice_only_check"] = film_voice_only(a.film, a.out, a.voice_only_out)
+        facts["voice_only_path"] = str(a.voice_only_out)
+        if facts["voice_only_check"] == "pass":
+            write_facts(a.voice_only_out, dict(facts, path=str(a.voice_only_out), music="", track_id="",
+                                               credit="", credit_drawn=False))
     print(json.dumps(facts))
     return 0
 

@@ -571,7 +571,8 @@ def render(engine: Path, film: Path, out: Path, concurrency: int = 4) -> Path:
     return out
 
 
-def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: str, no_log: bool, square: Path | None) -> int:
+def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: str, no_log: bool, square: Path | None,
+          voice_only: Path | None = None) -> int:
     data = json.loads(film.read_text())
     starts = ",".join(f"{s:.3f}" for s in data["starts"])
     cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--film", str(silent), "--starts", starts,
@@ -592,6 +593,9 @@ def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: s
             cmd += ["--music-fade", f"{float(music_['fade_s']):.3f}"]
     if square:
         cmd += ["--square-out", str(square)]
+    if voice_only:
+        # The Pinterest cut in the same mix (2026-12-27), so no second --film run logs a music play.
+        cmd += ["--voice-only-out", str(voice_only)]
     return subprocess.run(cmd).returncode
 
 
@@ -775,6 +779,7 @@ def main() -> int:
     p.add_argument("--copy", type=Path, required=True); p.add_argument("--out", type=Path, required=True)
     p.add_argument("--lane", default="velocity"); p.add_argument("--edition", required=True)
     p.add_argument("--no-log", action="store_true"); p.add_argument("--square-out", type=Path)
+    p.add_argument("--voice-only-out", type=Path, help="also write the music-free Pinterest cut")
     p = sub.add_parser("music", help="pick and log the post's track, write its beat grid into the plan, snap cuts")
     p.add_argument("--plan", type=Path, required=True); p.add_argument("--edition", required=True)
     p.add_argument("--lane", default="velocity"); p.add_argument("--voice", type=Path, nargs="+")
@@ -802,7 +807,7 @@ def main() -> int:
     elif a.cmd == "music":
         print(json.dumps(music(a.plan, a.edition, a.lane, a.voice, a.no_log)))
     elif a.cmd == "voice":
-        return voice(a.film, a.silent, a.copy, a.out, a.lane, a.edition, a.no_log, a.square_out)
+        return voice(a.film, a.silent, a.copy, a.out, a.lane, a.edition, a.no_log, a.square_out, a.voice_only_out)
     else:
         ap.print_help()
     return 0
