@@ -40,7 +40,7 @@
   ],
   "chosen": "The gold Alaska page as the one character, because it is the clause the hook names, it can want something (to get into the final rule) and be blocked by something (the sealed cover), and it reads at phone size. The ruler and the grid sheet stay as its props, never as rival subjects."
  },
- "notes": "Replan v2 after the first-look room. One space: a dark desk with Alaska's map, the open 2025 draft on the left and the sealed final rule on the right. Every shot is a new angle in that space, so there are no card-to-card scene jumps. The gold Alaska page is on screen from frame 0 to the last frame except the two eligibility inserts and the lens pov. A dashed empty box always means a date nobody has. A solid gold box always means a fixed date. No per-shot header. One ILLUSTRATION chip at 48px. All text inside x 120 to 900, y 240 to 1248, at least 48px. The lower frame carries the map, the documents and the ruler, never text. Cue times are the midpoint of the syllable estimate and the real take where the two differ by more than 0.3s, so each cue sits within 0.3s of both (one exception noted on s6-b/gov).",
+ "notes": "Replan v2 after the first-look room. One space: a dark desk with Alaska's map, the open 2025 draft on the left and the sealed final rule on the right. Every shot is a new angle in that space, so there are no card-to-card scene jumps. The gold Alaska page is on screen from frame 0 to the last frame except the two eligibility inserts and the lens pov. A dashed empty box always means a date nobody has. A solid gold box always means a fixed date. No per-shot header. One ILLUSTRATION chip at 48px. All text inside x 120 to 900, y 240 to 1248, at least 48px. The lower frame carries the map, the documents and the ruler, never text. Cue times are the midpoint of the syllable estimate and the real take where the two differ by more than 0.3s, so each cue sits within 0.3s of both (one exception noted on s6-b/gov). Music credit, burned in by video_kit.py voice at the mix from 33.95 s to the last frame, two lines on a dark plate at x 120 to 900, y 1136 to 1248: Music \"Vice\" by Lyvo / Lyvo, CC BY 3.0, trimmed. It matches lyvo_vice in assets/reel/music/tracks.json (title Vice, artist Lyvo, source Lyvo, licence CC BY 3.0) word for word (fact-checker f1, room/credit_check.json).",
  "music": {
   "track_id": "lyvo_vice",
   "in_at_frame": 0,
@@ -145,7 +145,9 @@
    28.81,
    30.69,
    32.57
-  ]
+  ],
+  "title": "Vice",
+  "credit": "Music \"Vice\" by Lyvo / Lyvo, CC BY 3.0, trimmed"
  },
  "beats": [
   {

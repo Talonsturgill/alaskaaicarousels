@@ -1,0 +1,13 @@
+{"answers": "fact-checker:f1",
+ "video": "out/2026-12-27/reel/animatic.mp4",
+ "video_sha256": "21dd4f926573b580729b988956a886da48be9054cf84fc06e808f1f5ae2ff1fa",
+ "why_the_stills_missed_it": "reel/stills/ are renders of the silent picture (video_kit.py still); the credit is burned in by video_kit.py voice at the mix, so it exists only in the muxed file.",
+ "frames": {"mix_34.2.png": "out/2026-12-27/reel/stills/credit/mix_34.2.png", "mix_35.2.png": "out/2026-12-27/reel/stills/credit/mix_35.2.png", "strip": "out/2026-12-27/reel/stills/credit/strip_33.85_to_last.png (credit band at 33.85, 33.95, 34.05, 34.80 and the last frame)"},
+ "credit_text": ["Music \"Vice\" by Lyvo", "Lyvo, CC BY 3.0, trimmed"],
+ "library_entry": {"file": "assets/reel/music/tracks.json", "id": "lyvo_vice", "title": "Vice", "artist": "Lyvo", "source": "Lyvo", "licence": "CC BY 3.0", "licence_url": "https://creativecommons.org/licenses/by/3.0/"},
+ "music_log_play": {"branch": "claude/music-log-v1", "file": "plays.json", "entry": {"at": "2026-12-28T07:55:06Z", "lane": "velocity", "edition": "2026-12-27", "track": "lyvo_vice"}},
+ "word_for_word": "title Vice, artist Lyvo, source Lyvo and licence CC BY 3.0 all match the library entry; 'trimmed' marks the change CC BY 3.0 asks a user to note.",
+ "timing": "absent at 33.85 s, on at 33.95 s (hard on), held to the last frame 35.4 s, 1.45 s on screen",
+ "legibility": "two centred lines, about 44 px cap height, white on a near-black rounded plate x 120 to 900, y 1136 to 1248, inside the safe zone; readable on every sampled frame",
+ "clear_of_loop_move": "the plate covers no string and no moving label: 165, the ruler, the ILLUSTRATION chip, the dated card and the two documents stay clear through 34.8 to 35.4 s. It sits over the map and the gold page's landing spot, so the last frame differs from frame 0 by the credit band only (the mixer places it; no plan field controls it).",
+ "change": "none to the picture or the plan; the evidence above is the answer the note asked for."}

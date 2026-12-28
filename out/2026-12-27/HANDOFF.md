@@ -165,3 +165,11 @@
 - Phase 9 done: final/ re-assembled, 9 slides, vector, 11.64 MB. run_state: pixel_review, flow_review, assemble done. Checkpoint saved. run_cost phase 10 marked; gate_status synced (ship_gate FAIL only for missing score_report.json).
 - Second flow round not briefed (phase file allows up to 2 but does not require a re-review); scorer brief written: briefs/10-1-scorer-1.md. Main session saves its JSON to out/2026-12-27/score_report.json.
 - Backups of pre-flow sources: scratchpad orig/ slides, copy.before-flow.json, storyboard.before-flow.md.
+
+## Phase 10 craft cycle
+- Round 1 card archived: out/2026-12-27/score_report_round1.json (8.75, art 8.0); score_report.json still holds it until scorer 2 replaces it. run_state revision_rounds 4, scoring in_progress.
+- Craft cycle on 08, 04, 07, 09, 03 (slides/ + render/): 08 struck plate no blur, keys #A9B6C0, counter feather; 04 raised section + 10x loupe at Bethel (MAGNIFIED 10 TIMES, design aggregate); 07 Fairbanks (gazetteer), Tanana engraved unlabelled (no gazetteer entry), refraction/caustic, footer, exposure -0.72; 09 Canada feathered + graded lift; 03 hachure re-ranked, counter calm, exposure -0.08. Reconciliation rows appended to storyboard.md.
+- Copy: caption + copy.json post_copy/deck_summary_line now "the draft's height of mostly under 400 feet" and "A lead applicant may request..." (caption_check PASS, 895 chars); copy.json labels gain MAGNIFIED 10 TIMES (S4) and Fairbanks (S7); storyboard line 6 PDF title = shipped title.
+- Gates: qa WARN 0 fails, copy_sync/aggregate/plan_drift/dossier/bespoke PASS, tonal_arc PASS (brightest 05). final/ reassembled (9, vector, 11.84 MB). gate_status synced; only FAIL is ship_gate CRAFT FLOOR (needs the re-score). Checkpoint saved.
+- Brief: briefs/10-2-scorer-2.md. Next runner: save scorer JSON to score_report.json, add "craft_cycle": {"frames": [8,4,7,9,3], "art_before": 8.0, "art_after": <new art>}; if new art < 8.0 keep the better version per phase file (backups of pre-cycle slides/renders in scratchpad craft/before only, not durable: originals also in checkpoint history), then gate_status --sync, ship_gate, Phase 11.
+- Backups of pre-cycle sources: /tmp/claude-0/-home-user-alaskaaicarousels/2b5c8150-2b3a-5fcc-8069-b462e0acf617/scratchpad/craft/before/

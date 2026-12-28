@@ -1,0 +1,14 @@
+{
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "response": "accept",
+   "change": "Checked on the muxed animatic: the credit reads 'Music \"Vice\" by Lyvo / Lyvo, CC BY 3.0, trimmed' from 33.95 s to the last frame, word for word with lyvo_vice in assets/reel/music/tracks.json and the music_log play for 2026-12-27; frames and text in room/credit_check.json and reel/stills/credit/. No picture change."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "FACT f1 answered with evidence from the mixed file (room/credit_check.json); the stills were silent renders, the credit is burned in at the mix."
+}

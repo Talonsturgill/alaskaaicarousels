@@ -53,12 +53,11 @@
       "fails": [],
       "warns": [
         "busy art under text (bg edge density 0.04) beneath 'Bethel' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.03) beneath 'McGrath' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'Kuskokwim River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath 'Kuskokwim River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "outside safe zone: '03' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the gold phantom scribe on the delta coastline': canvas 99.9 dE, page 102.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold phantom scribe on the delta coastline': canvas 100.5 dE, page 102.6 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "quote '\"the extent to which Alaskais not served by ' fits 3/5 lines at 49.5px"
@@ -127,10 +126,10 @@
         "outside safe zone: '07' at 882,70 34x31 (margin 80px)"
       ],
       "contacts": [
-        "'the cost strip on the Interior relief': shadow L* 12.0 vs ground L* 47.5, dL 35.5 at 432w"
+        "'the cost strip on the Interior relief': shadow L* 9.5 vs ground L* 39.8, dL 30.3 at 432w"
       ],
       "motifs": [
-        "'the clear cost strip exiting right': canvas 37.2 dE, page 42.2 dE, 100% of its rect is clear of opaque DOM"
+        "'the clear cost strip exiting right': canvas 39.4 dE, page 43.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the cost strip, share of total project cost' runs 0 percent of total project cost at 120 to 100 percent of total project cost at 1000; 3 declared mark(s), and the band's census finds no others"
@@ -197,7 +196,7 @@
     }
   ],
   "fails": 0,
-  "warns": 15,
+  "warns": 14,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

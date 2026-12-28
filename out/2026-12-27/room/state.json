@@ -3,14 +3,26 @@
  "version": 1,
  "edition": "2026-12-27",
  "lane": "deck",
- "round": "room",
+ "round": "render",
  "attempt": 1,
  "debate_round": 1,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
+ "plan_sha": "50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f",
  "voice_sha": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 98,
+  "bar": 85,
+  "hard_fails": [],
+  "pass": true,
+  "plan_sha": "50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f",
+  "voice_sha": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
+  "judge": "video-judge",
+  "debate_round": 1,
+  "review_round": 2,
+  "at": "2026-12-28T10:39:13Z"
+ },
  "final": {},
  "history": [
   {
@@ -125,17 +137,56 @@
    "at": "2026-12-28T10:32:28Z",
    "round": "room",
    "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-28T10:36:41Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 1
+  },
+  {
+   "at": "2026-12-28T10:38:13Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 1
+  },
+  {
+   "at": "2026-12-28T10:38:19Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-28T10:38:59Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-28T10:39:08Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-28T10:39:13Z",
+   "round": "render",
+   "event": "plan passed",
+   "total": 98
   }
  ],
- "review_round": 1,
+ "review_round": 2,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
- "animatic_plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
+ "animatic_plan_sha": "50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f",
  "needs_replan": true,
  "panel_done": true,
  "director": "director",
- "debate_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
+ "debate_plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
  "best_plan_total": 92
 }
