@@ -1,0 +1,148 @@
+{
+  "beat": "science",
+  "stories": [
+    {
+      "story_title": "A permafrost landslide is due at the Dalton Highway around 2036 and the trans-Alaska pipeline around 2049, and UAF and Alyeska modeled what would delay it",
+      "summary_2_sentences": "Two ASME papers from IPC2026 went online December 17th. In them, UAF's Margaret Darrow and Matthew Bray, Oregon State's Ben Leshchinsky and Alyeska's Frank Wuttig and Charles Schulz project that frozen debris lobe FDL-A in the Brooks Range reaches the realigned Dalton Highway around 2036 and the buried 48-inch pipeline around 2049. Their 2D temperature-dependent viscoplastic model forecasts the lobe's velocity, thickness and position through 2090: a warmer shear zone speeds it up, and cooling or digging out key material delays it.",
+      "why_it_matters_to_alaskans": "TAPS carries North Slope oil, and oil revenue funds the state budget and the PFD. The Dalton is the only road to Prudhoe Bay, and DOT&PF already moved one stretch of it in 2018, which the lobe reached in 2022. The stake is concrete: a dated threat to the state's main revenue artery, with mitigation choices that have to be made and paid for before the 2030s. THE AI LINK IS ABSENT. This is a physics-based computational model, not machine learning, so it fits the beat only as compute-driven forecasting. Say so plainly if it is used.",
+      "the_numbers": [
+        {"value": "2036", "what": "projected year FDL-A reaches the realigned Dalton Highway at its current rate", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"},
+        {"value": "2049", "what": "projected year FDL-A reaches the buried trans-Alaska pipeline", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"},
+        {"value": "2090", "what": "horizon of the model's forecasts of velocity, thickness and location under warming and mitigation scenarios", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"},
+        {"value": "48-inch", "what": "diameter of the trans-Alaska pipeline exposed to the frozen debris lobes", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"},
+        {"value": "2018 / 2022", "what": "DOT&PF realigned the Dalton to avoid FDL-A in 2018, and the lobe reached the abandoned embankment in 2022", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"},
+        {"value": "since 2021", "what": "Alyeska and collaborators have studied FDL-A with surface monitoring, geophysics, drilling, lab creep testing and thermal and geomechanical modeling", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"}
+      ],
+      "visual_potential": "Timeline and geography. A slow lobe moves down a Brooks Range slope toward three parallel lines: the abandoned road embankment, reached in 2022, the realigned Dalton, due around 2036, and the pipeline, due around 2049. The model's scenario fan to 2090 (warmer shear zone, cooling, excavation) can be drawn as diverging arrival dates. Any map label must come from the gazetteer.",
+      "primary_event": {"kind": "publication", "date": "2026-12-17", "url": "https://doi.org/10.1115/ipc2026-185819", "what": "ASME published online 'Forecasting the Behavior of a Landslide in Permafrost Threatening the Trans-Alaska Pipeline' (IPC2026-185819) and its companion 'Assessing the Threat of a Landslide in Permafrost to the Trans-Alaska Pipeline' (IPC2026-184805), Crossref published-online 2026-12-17"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-185819", "outlet": "Crossref metadata of ASME IPC2026 proceedings, Volume 4 (abstract, authors, affiliations, dates)", "pub_date": "2026-12-17", "author": "Leshchinsky, Darrow, Bray, Wuttig, Schulz", "primary_source": true},
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-184805", "outlet": "Crossref metadata of ASME IPC2026 proceedings, Volume 4 (abstract, authors, affiliations, dates)", "pub_date": "2026-12-17", "author": "Darrow, Bray, Leshchinsky, Wuttig, Schulz", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "90 Anchorage students flew mini ROVs and met an ocean glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "On December 16th the Alaska Ocean Observing System posted its account of its second annual Ocean Technology Day at the Bartlett High School pool. About 90 students from Bartlett, Eagle River and West high schools each piloted a mini ROV on a simulated ocean trash pickup, and also saw an autonomous underwater glider, Imaging FlowCytobots for harmful algal blooms, drifters, wave buoys and a mock mooring. Partners included UAF's College of Fisheries and Ocean Sciences and Seward Marine Center, JOA Surveys, the Prince William Sound Science Center and Alaska Sea Grant.",
+      "why_it_matters_to_alaskans": "The stake is thin and I'm stating it as thin: this is workforce outreach, not a deployment or a decision. The angle is the people who will run Alaska's ocean robots and harmful algal bloom sensors. AI is not mentioned. The robotics link is the glider and the ROVs. The post gives no event date, only its own publication date. It overlaps the homeschool sensor dashboard post of December 23rd in kind but not in subject.",
+      "the_numbers": [
+        {"value": "about 90", "what": "students who attended", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
+        {"value": "3", "what": "high schools (Bartlett, Eagle River, West)", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
+        {"value": "2nd", "what": "annual Ocean Technology Day", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"}
+      ],
+      "visual_potential": "An inventory of ocean instruments arranged by depth, from wave buoys and drifters at the surface through the glider to the mooring and acoustic release. Quantity: 90 students, each with an ROV.",
+      "primary_event": {"kind": "publication", "date": "2026-12-16", "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "what": "AOOS published its account of the second annual Ocean Technology Day at Bartlett High School, Anchorage. The event date is not stated."},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-16", "author": "not listed", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://api.crossref.org/works?query.affiliation=University+of+Alaska&filter=from-online-pub-date:2026-12-13,until-online-pub-date:2026-12-28&rows=60&select=DOI,title,published-online,container-title", "why": "A keyless sweep of every paper with a University of Alaska affiliation published online in the window. It surfaced the TAPS landslide papers, the IARC wildfire indicators paper and the already-covered jova.70011 and ACM 10.1145/3828544 papers, none of which appeared in WebSearch. Worth adding to keyless_primary_routes in config/sources.yaml."},
+    {"url": "https://asmedigitalcollection.asme.org/IPC/proceedings-pdf/doi/10.1115/IPC2026-185819/7660160/v004t06a026-ipc2026-185819.pdf", "why": "PDF, read with python3 scripts/fetch_pdf_text.py <url> --pages 1-6. Full paper behind the FDL-A forecast. The ASME HTML landing page answered 403."},
+    {"url": "https://asmedigitalcollection.asme.org/IPC/proceedings-pdf/doi/10.1115/IPC2026-184805/7660174/v004t06a004-ipc2026-184805.pdf", "why": "PDF, read with python3 scripts/fetch_pdf_text.py <url> --pages 1-6. Companion FDL-A threat assessment."},
+    {"url": "https://api.crossref.org/works/10.1088/2752-5295/aecaf2", "why": "IARC (Lader, Coffey, Bhatt, Bieniek, Waigl) in Environmental Research: Climate, online December 16th. Alaska's fire season is drying earliest in April to June across five predictive service area groups, 1959 to 2025. Fresh and Alaskan, but statistical with no ML, so it is off-beat for AI. Usable as context."},
+    {"url": "https://www.usgs.gov/data/data-summaries-and-visualizations-projected-canadian-forest-fire-danger-rating-system-cffdrs-0", "why": "USGS National CASC data release, December 16th (DOI 10.5066/P13MECEO). Projected fire danger metrics for 16 Alaska Fire Danger Rating Areas from 1980 to 2099, processed in Python and R. Fresh, but no ML."},
+    {"url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/01/2026&dateEnd=12/28/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText", "why": "The only NSF award to Alaska in December: 2628482, UAF, PI Mark Conde, upper-atmosphere ion-neutral coupling, $459,185 obligated, dated 2026-12-21, starting 2027-01-15. No AI content."},
+    {"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "why": "Not my beat, flagged for the energy/data center scout. SEAPA's board voted unanimously on December 2nd not to sell power to Mazzella Alaska LLC's 2 MW Petersburg data center (outside the 14-day window), and Petersburg's moratorium passed December 14th. The Petersburg story is covered (No.102, No.123)."}
+  ],
+  "searches_used": 27,
+  "queries": [
+    "new online tool tracks sea surface temperatures Alaska marine heatwave December 2026",
+    "University of Alaska Fairbanks machine learning study December 2026",
+    "Geophysical Institute UAF December 2026 release",
+    "Alaska Volcano Observatory December 2026",
+    "USGS Alaska earthquake model December 2026",
+    "Alaska permafrost AI study December 2026",
+    "Alaska sea ice forecast model December 2026",
+    "ACUASI drone UAF December 2026",
+    "UAA research artificial intelligence December 2026",
+    "Alaska Native language AI model December 2026",
+    "NOAA Arctic Alaska machine learning December 2026",
+    "Alaska wildfire science model December 2026",
+    "Alaska glacier satellite study December 2026",
+    "NSF \"Super Intelligence\" Alaska award December 2026",
+    "site:alaska.edu \"machine learning\" OR \"artificial intelligence\" December 2026",
+    "site:usgs.gov Alaska \"machine learning\" OR \"deep learning\" 2026 December",
+    "site:fisheries.noaa.gov Alaska artificial intelligence December 2026",
+    "eurekalert Alaska study artificial intelligence published December 2026",
+    "\"Alaska\" deep learning sea ice OR permafrost OR glacier paper published December 22 2026",
+    "Alaska Earthquake Center machine learning December 2026",
+    "Alaska Satellite Facility December 2026 announcement",
+    "Alaska researchers drone OR robot OR \"uncrewed\" study December 2026",
+    "Indigenous data sovereignty Alaska AI tribe December 2026",
+    "National Weather Service Alaska AI forecast model December 2026",
+    "\"University of Alaska\" AI research grant awarded December 2026",
+    "Alaska scientists AI tool salmon OR walrus OR whale OR caribou December 2026",
+    "frozen debris lobe FDL-A Dalton Highway trans-Alaska pipeline 2049 Darrow"
+  ],
+  "feeds_read": [
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://alaska-native-news.com/category/science/feed/",
+    "https://www.uaf.edu/news/",
+    "https://www.uaf.edu/research/news.php",
+    "https://gi.alaska.edu/news",
+    "https://aoos.org/",
+    "https://aoos.org/news/",
+    "https://www.uaa.alaska.edu/news/",
+    "https://www.sealaskaheritage.org/news",
+    "https://api.nsf.gov/services/v1/awards.json (three queries: AK 12/10 to 12/28, AK 12/01 to 12/28, keyword Alaska 12/13 to 12/28)",
+    "https://www.federalregister.gov/api/v1/documents.json (term Alaska, published on or after 2026-12-13, 46 documents; the AI, SI, drone and unmanned term query returned 0)",
+    "http://export.arxiv.org/api/query (Alaska plus learning, neural or deep, newest 25)",
+    "https://api.crossref.org/works (ML query, and University of Alaska affiliation, online 2026-12-13 to 2026-12-28)"
+  ],
+  "nothing_new": {
+    "searched": 27,
+    "queries": [
+      "new online tool tracks sea surface temperatures Alaska marine heatwave December 2026",
+      "University of Alaska Fairbanks machine learning study December 2026",
+      "Geophysical Institute UAF December 2026 release",
+      "Alaska Volcano Observatory December 2026",
+      "USGS Alaska earthquake model December 2026",
+      "Alaska permafrost AI study December 2026",
+      "Alaska sea ice forecast model December 2026",
+      "ACUASI drone UAF December 2026",
+      "UAA research artificial intelligence December 2026",
+      "Alaska Native language AI model December 2026",
+      "NOAA Arctic Alaska machine learning December 2026",
+      "Alaska wildfire science model December 2026",
+      "Alaska glacier satellite study December 2026",
+      "NSF \"Super Intelligence\" Alaska award December 2026",
+      "site:alaska.edu \"machine learning\" OR \"artificial intelligence\" December 2026",
+      "site:usgs.gov Alaska \"machine learning\" OR \"deep learning\" 2026 December",
+      "site:fisheries.noaa.gov Alaska artificial intelligence December 2026",
+      "eurekalert Alaska study artificial intelligence published December 2026",
+      "\"Alaska\" deep learning sea ice OR permafrost OR glacier paper published December 22 2026",
+      "Alaska Earthquake Center machine learning December 2026",
+      "Alaska Satellite Facility December 2026 announcement",
+      "Alaska researchers drone OR robot OR \"uncrewed\" study December 2026",
+      "Indigenous data sovereignty Alaska AI tribe December 2026",
+      "National Weather Service Alaska AI forecast model December 2026",
+      "\"University of Alaska\" AI research grant awarded December 2026",
+      "Alaska scientists AI tool salmon OR walrus OR whale OR caribou December 2026",
+      "frozen debris lobe FDL-A Dalton Highway trans-Alaska pipeline 2049 Darrow"
+    ],
+    "statement": "searched 27 queries, found nothing new. I ran the whole ladder (feeds, all 14 primary queries, site: queries, feed-entity queries, and the NSF, Federal Register, arXiv and Crossref keyless routes) and found no fresh Alaska science story with a real AI or ML element dated 2026-12-13 or later that is not already covered. The jova.70011 seismic permafrost paper, the Nome thaw ponds detector, the ACM environmental event reports paper, the AFSC seabed model and the NMFS drone seal rule are all already covered. I'm returning 2 fresh items against a minimum of 4, and neither is AI. The TAPS landslide forecast (December 17th) is strong science with numbers and a real Alaska stake, but its model is physics, not ML. The AOOS Ocean Technology Day item is low-stakes outreach with ROVs and a glider. Nothing has a primary event on or after 2026-12-22, so this beat offers no lead candidate. The holiday lull explains most of it: UAF's newest research posts are an Alaska Science Forum column (December 18th) and 'Why is snow white?' (December 24th)."
+  },
+  "dead_ends": [
+    "https://asmedigitalcollection.asme.org/IPC/proceedings/IPC2026/89930/V004T06A026/1240116 answered HTTP 403. I read the abstracts, authors and dates from the Crossref records instead. The full papers are PDFs (URLs in new_sources_to_consider): PDF, no HTML rendering found.",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ answered 403. I followed the lead to AOOS instead, which dates the Marine Heatwave Tracker announcement December 7th. That is outside the 14-day window and has no AI element, so I dropped it.",
+    "https://uaf.edu/iarc/news/ answered 404. IARC work reached me through the Crossref affiliation sweep instead (the Lader et al. wildfire indicators paper).",
+    "The KTOO newscast's 'unmanned boat recovered in Sitka Sound' (December 23rd) is an overturned boat with nobody aboard, not an uncrewed vehicle. Dropped.",
+    "The UAF Chena River prospecting corridor column (December 17th to 18th) used drone LiDAR and satellite imagery for history, with no ML and no current stake. Dropped.",
+    "UAA sleeper shark and sea lion story (December 14th): satellite tags and a distribution model, no AI. Dropped.",
+    "Federal Register API: the boolean query with AI, SI, machine learning, drone and unmanned terms returned 0. The plain 'Alaska' sweep returned 46 documents since December 13th, none on AI, drones, NSF or USGS. The NMFS drone ice-road seal rule 2026-26056 and BSEE 2026-26076 are already covered.",
+    "AVO, ACUASI, ASF, the Alaska Earthquake Center, Sealaska Heritage and the NWS Alaska AI queries all returned nothing dated December 2026.",
+    "I stopped at 27 of the 30 WebSearch calls the brief allows, after the ladder was exhausted, to leave room for later phases."
+  ]
+}

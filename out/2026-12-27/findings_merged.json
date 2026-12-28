@@ -1,0 +1,1085 @@
+{
+  "run_date": "2026-12-27",
+  "lead_window_from": "2026-12-22",
+  "any_window_from": "2026-12-13",
+  "stories": [
+    {
+      "story_title": "NOAA awards seven ocean-drone data contracts sharing a $74.9 million ceiling, Saildrone among them",
+      "summary_2_sentences": "On December 21st NOAA's Office of Marine and Aviation Operations posted seven award notices on SAM.gov under solicitation 1305M226R0029, 'OMAO/UxSOC, UMS Support Services'. The awardees are Saildrone, Seasats, Jaia Robotics, @Orchard, XOCEAN USA, Deep Exploration Solutions and Chance Technologies, and NOAA will buy the data the drones collect rather than own and pilot the drones, under a $74.9 million ceiling the awardees share (Saildrone award 1305M227D0001).",
+      "why_it_matters_to_alaskans": "The Alaska stake is THIN and you should say so. Neither the SAM.gov notices nor the DroneXL article names Alaska. DroneXL reports that the solicitation's scope includes the Arctic and fish and marine mammal surveys, and Saildrone is the company that has run NOAA uncrewed missions out of Dutch Harbor before. So this is the federal vehicle that future uncrewed Bering, Chukchi or Gulf of Alaska survey and mapping work could be ordered through. No Alaska order exists yet.",
+      "the_numbers": [
+        {
+          "value": "$74,900,000",
+          "what": "award amount on Saildrone's notice 1305M227D0001; DroneXL says the ceiling is shared by all seven awardees",
+          "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56"
+        },
+        {
+          "value": "7",
+          "what": "award notices posted 2026-12-21 under solicitation 1305M226R0029",
+          "source_url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search"
+        },
+        {
+          "value": "$2,000",
+          "what": "minimum order guaranteed per contract (DroneXL, citing the solicitation)",
+          "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+        },
+        {
+          "value": "September 25th, 2026 to September 24th, 2031",
+          "what": "ordering period (DroneXL, citing the solicitation)",
+          "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+        },
+        {
+          "value": "10 percent",
+          "what": "share of each order NOAA holds back until it accepts the high-resolution onboard recordings (DroneXL)",
+          "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+        }
+      ],
+      "visual_potential": "Seven vendor hulls in a row against one shared bar of $74.9M. A five-year ordering timeline from 2026 to 2031. A map showing where these vehicles could work (global, Arctic named) with Dutch Harbor marked as a past Saildrone launch point, labeled as history and not as an order.",
+      "primary_event": {
+        "kind": "contract",
+        "date": "2026-12-21",
+        "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+        "what": "NOAA OMAO posts award notices for UMS Support Services (solicitation 1305M226R0029) to seven uncrewed maritime system vendors, Saildrone award 1305M227D0001 at $74,900,000"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+          "outlet": "SAM.gov (NOAA OMAO award notice)",
+          "pub_date": "2026-12-21",
+          "author": "NOAA Eastern Acquisition Division",
+          "primary_source": true
+        },
+        {
+          "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
+          "outlet": "SAM.gov search (all 8 notices on 1305M226R0029)",
+          "pub_date": "2026-12-21",
+          "author": "NOAA",
+          "primary_source": true
+        },
+        {
+          "url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/",
+          "outlet": "DroneXL",
+          "pub_date": "2026-12-22",
+          "author": "Haye Kesteloo",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "maritime",
+      "merged_id": "S01"
+    },
+    {
+      "story_title": "About 90 Anchorage high schoolers flew mini ROVs and launched an ocean glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "The Alaska Ocean Observing System posted on December 16th about its second annual Ocean Technology Day, held at the Bartlett High School pool, where about 90 students from Bartlett, Eagle River and West high schools each piloted a mini ROV and practiced deploying and recovering an autonomous underwater glider. Partners were UAF's College of Fisheries and Ocean Sciences, JOA Surveys and the Prince William Sound Science Center, and the stations also covered hydrophones, Imaging FlowCytobots for harmful algal blooms, wave buoys, drifters and a mock mooring.",
+      "why_it_matters_to_alaskans": "It is a local workforce pipeline for the ocean robotics that Alaska's fisheries and coastal monitoring depend on, run by Alaska institutions. Salience is LOW: this is an education event, no AI is mentioned, and it carries no dollars or policy action. At most it is a supporting slide.",
+      "the_numbers": [
+        {
+          "value": "about 90",
+          "what": "students taking part",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "3",
+          "what": "high schools (Bartlett, Eagle River, West)",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "2nd",
+          "what": "annual Ocean Technology Day",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        }
+      ],
+      "visual_potential": "A pool cross-section with an ROV, a glider and a mock mooring. Station icons sized by student count.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+        "what": "AOOS publishes its account of the second annual Ocean Technology Day (event day not stated on the page)"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-16",
+          "author": "AOOS",
+          "primary_source": true
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "maritime",
+      "merged_id": "S02"
+    },
+    {
+      "story_title": "BACKGROUND: AOOS Alaska Marine Heatwave Tracker (no AI)",
+      "summary_2_sentences": "AOOS posted a marine heatwave resource page on December 7th, built with UAF's ACCAP, NOAA PMEL and AFSC, and it shows weekly sea surface temperatures on a color-coded map. The Alaska Beacon (Yereth Rosen) reported it on December 22nd and ADN republished it on December 23rd: as of December 18th the eastern Gulf was somewhat warmer than normal, the southeastern Bering somewhat cooler, and Darcy Dugan said 'We are currently not experiencing a marine heat wave or El Ni\u00f1o influence.'",
+      "why_it_matters_to_alaskans": "It is a fisheries early-warning tool (the 2013 Blob was followed by the Gulf cod collapse and about 4 million murre deaths). But no AI or ML is mentioned, and the primary event (December 7th) falls before the 14 day window.",
+      "the_numbers": [
+        {
+          "value": "about 4 million",
+          "what": "murres killed in the Blob die-off (ADN/Beacon)",
+          "source_url": "https://www.adn.com/alaska-news/science/2026/12/23/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/"
+        }
+      ],
+      "visual_potential": "A weekly SST anomaly map of the Gulf and Bering.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/",
+          "outlet": "AOOS",
+          "pub_date": "2026-12-07",
+          "author": "AOOS",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.adn.com/alaska-news/science/2026/12/23/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/",
+          "outlet": "Anchorage Daily News (Alaska Beacon republication)",
+          "pub_date": "2026-12-23",
+          "author": "Yereth Rosen",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true,
+      "beat": "maritime",
+      "merged_id": "S03"
+    },
+    {
+      "story_title": "BACKGROUND: Saildrone Voyager's three-month Arctic mission out of Dutch Harbor",
+      "summary_2_sentences": "Robotics and Automation News reported on December 6th that a 10-meter Saildrone Voyager completed a three-month NOAA collaboration mission from Dutch Harbor of about 3,600 nautical miles, crossing the Bering Strait twice and, for the first time for a Voyager, the Arctic Circle. No primary Saildrone or NOAA release was found: Saildrone's media room lists nothing after November 4th.",
+      "why_it_matters_to_alaskans": "It is context for the NOAA drone-data contract above, showing uncrewed Arctic sampling staged from an Alaska port. It is outside the window and has no primary source.",
+      "the_numbers": [
+        {
+          "value": "about 3,600 nmi",
+          "what": "Voyager mission distance",
+          "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"
+        }
+      ],
+      "visual_potential": "A track line from Dutch Harbor through the Bering Strait and back.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/",
+          "outlet": "Robotics and Automation News",
+          "pub_date": "2026-12-06",
+          "author": "Sam Francis",
+          "primary_source": false
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": false,
+      "background_context": true,
+      "beat": "maritime",
+      "merged_id": "S04"
+    },
+    {
+      "story_title": "BACKGROUND (off-beat, no AI): WRDA 2026 raises the Port of Nome ceiling to $1.4 billion",
+      "summary_2_sentences": "The Nome Nugget (Anna Lionas, December 22nd) reports that the Water Resources Development Act of 2026 raises the Port of Nome expansion's statutory limit from $505 million to $1.4 billion and recognizes it as serving a federal interest in national security, pending the President's signature. WorkBoat (Frank McCormack, December 22nd) reports the House passed it 416 to 4 on December 16th and the Senate by unanimous consent on December 19th.",
+      "why_it_matters_to_alaskans": "It is a fresh Arctic port story with real dollars for Nome, but it has NO AI, robotics or compute link, so it is off-beat for this brand. It is listed for the showrunner only. Congress.gov actions were not fetched.",
+      "the_numbers": [
+        {
+          "value": "$505 million to $1.4 billion",
+          "what": "Port of Nome statutory spending limit",
+          "source_url": "https://www.nomenugget.net/news/congress-increases-budget-port-nome-expansion"
+        },
+        {
+          "value": "416-4",
+          "what": "House vote, December 16th",
+          "source_url": "https://www.workboat.com/wrda-bill-passes-both-house-and-senate-by-wide-margins"
+        }
+      ],
+      "visual_potential": "A cost-ceiling bar jumping from $505M to $1.4B.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.nomenugget.net/news/congress-increases-budget-port-nome-expansion",
+          "outlet": "The Nome Nugget",
+          "pub_date": "2026-12-22",
+          "author": "Anna Lionas",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.workboat.com/wrda-bill-passes-both-house-and-senate-by-wide-margins",
+          "outlet": "WorkBoat",
+          "pub_date": "2026-12-22",
+          "author": "Frank McCormack",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true,
+      "beat": "maritime",
+      "merged_id": "S05"
+    },
+    {
+      "story_title": "A permafrost landslide is due at the Dalton Highway around 2036 and the trans-Alaska pipeline around 2049, and UAF and Alyeska modeled what would delay it",
+      "summary_2_sentences": "Two ASME papers from IPC2026 went online December 17th. In them, UAF's Margaret Darrow and Matthew Bray, Oregon State's Ben Leshchinsky and Alyeska's Frank Wuttig and Charles Schulz project that frozen debris lobe FDL-A in the Brooks Range reaches the realigned Dalton Highway around 2036 and the buried 48-inch pipeline around 2049. Their 2D temperature-dependent viscoplastic model forecasts the lobe's velocity, thickness and position through 2090: a warmer shear zone speeds it up, and cooling or digging out key material delays it.",
+      "why_it_matters_to_alaskans": "TAPS carries North Slope oil, and oil revenue funds the state budget and the PFD. The Dalton is the only road to Prudhoe Bay, and DOT&PF already moved one stretch of it in 2018, which the lobe reached in 2022. The stake is concrete: a dated threat to the state's main revenue artery, with mitigation choices that have to be made and paid for before the 2030s. THE AI LINK IS ABSENT. This is a physics-based computational model, not machine learning, so it fits the beat only as compute-driven forecasting. Say so plainly if it is used.",
+      "the_numbers": [
+        {
+          "value": "2036",
+          "what": "projected year FDL-A reaches the realigned Dalton Highway at its current rate",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+        },
+        {
+          "value": "2049",
+          "what": "projected year FDL-A reaches the buried trans-Alaska pipeline",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"
+        },
+        {
+          "value": "2090",
+          "what": "horizon of the model's forecasts of velocity, thickness and location under warming and mitigation scenarios",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"
+        },
+        {
+          "value": "48-inch",
+          "what": "diameter of the trans-Alaska pipeline exposed to the frozen debris lobes",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+        },
+        {
+          "value": "2018 / 2022",
+          "what": "DOT&PF realigned the Dalton to avoid FDL-A in 2018, and the lobe reached the abandoned embankment in 2022",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+        },
+        {
+          "value": "since 2021",
+          "what": "Alyeska and collaborators have studied FDL-A with surface monitoring, geophysics, drilling, lab creep testing and thermal and geomechanical modeling",
+          "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+        }
+      ],
+      "visual_potential": "Timeline and geography. A slow lobe moves down a Brooks Range slope toward three parallel lines: the abandoned road embankment, reached in 2022, the realigned Dalton, due around 2036, and the pipeline, due around 2049. The model's scenario fan to 2090 (warmer shear zone, cooling, excavation) can be drawn as diverging arrival dates. Any map label must come from the gazetteer.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-17",
+        "url": "https://doi.org/10.1115/ipc2026-185819",
+        "what": "ASME published online 'Forecasting the Behavior of a Landslide in Permafrost Threatening the Trans-Alaska Pipeline' (IPC2026-185819) and its companion 'Assessing the Threat of a Landslide in Permafrost to the Trans-Alaska Pipeline' (IPC2026-184805), Crossref published-online 2026-12-17"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1115/ipc2026-185819",
+          "outlet": "Crossref metadata of ASME IPC2026 proceedings, Volume 4 (abstract, authors, affiliations, dates)",
+          "pub_date": "2026-12-17",
+          "author": "Leshchinsky, Darrow, Bray, Wuttig, Schulz",
+          "primary_source": true
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1115/ipc2026-184805",
+          "outlet": "Crossref metadata of ASME IPC2026 proceedings, Volume 4 (abstract, authors, affiliations, dates)",
+          "pub_date": "2026-12-17",
+          "author": "Darrow, Bray, Leshchinsky, Wuttig, Schulz",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "science",
+      "merged_id": "S06"
+    },
+    {
+      "story_title": "90 Anchorage students flew mini ROVs and met an ocean glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "On December 16th the Alaska Ocean Observing System posted its account of its second annual Ocean Technology Day at the Bartlett High School pool. About 90 students from Bartlett, Eagle River and West high schools each piloted a mini ROV on a simulated ocean trash pickup, and also saw an autonomous underwater glider, Imaging FlowCytobots for harmful algal blooms, drifters, wave buoys and a mock mooring. Partners included UAF's College of Fisheries and Ocean Sciences and Seward Marine Center, JOA Surveys, the Prince William Sound Science Center and Alaska Sea Grant.",
+      "why_it_matters_to_alaskans": "The stake is thin and I'm stating it as thin: this is workforce outreach, not a deployment or a decision. The angle is the people who will run Alaska's ocean robots and harmful algal bloom sensors. AI is not mentioned. The robotics link is the glider and the ROVs. The post gives no event date, only its own publication date. It overlaps the homeschool sensor dashboard post of December 23rd in kind but not in subject.",
+      "the_numbers": [
+        {
+          "value": "about 90",
+          "what": "students who attended",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "3",
+          "what": "high schools (Bartlett, Eagle River, West)",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "2nd",
+          "what": "annual Ocean Technology Day",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        }
+      ],
+      "visual_potential": "An inventory of ocean instruments arranged by depth, from wave buoys and drifters at the surface through the glider to the mooring and acoustic release. Quantity: 90 students, each with an ROV.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+        "what": "AOOS published its account of the second annual Ocean Technology Day at Bartlett High School, Anchorage. The event date is not stated."
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-16",
+          "author": "not listed",
+          "primary_source": true
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "science",
+      "merged_id": "S07"
+    },
+    {
+      "story_title": "Petersburg adopts a nine-month freeze on every data center permit, through September 30th, 2027",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance 2026-24A on final reading, 5 to 2. The ordinance pauses building, electrical, plumbing and land use permits for new or expanded data centers, on grid or off, including applications already pending, and it expires at 11:59 p.m. on September 30th, 2027. The vote came after a move to return to the original off-grid-only version failed 4 to 3. The only known applicant is Mazzella Alaska LLC, which plans a 2-megawatt facility on the former Ocean Beauty Seafoods cannery site.",
+      "why_it_matters_to_alaskans": "Petersburg is the first Alaska borough to finish a data center moratorium that covers everything, not just off-grid projects, and it applies to a real pending applicant on a 2 MW waterfront grid feed in a town served by a small municipal utility (PMPL) on SEAPA hydro. The local stake is a named project and the town's power supply. It also means a Southeast town finished its rules before Fairbanks, the borough where the large-load fight is bigger. Caveat: this is an UPDATE of covered No.102 and No.123 (November 24th, 'widened the freeze'). The new material action is the final adoption on December 14th. That date falls inside the 14-day window but not the 5-day lead window.",
+      "the_numbers": [
+        {
+          "value": "5 to 2",
+          "what": "final reading vote on December 14th (Donna Marsh and Mayor Bob Lynn voted no)",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "4 to 3",
+          "what": "failed vote to revert to the narrower off-grid-only version",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "September 30th, 2027, 11:59 p.m.",
+          "what": "automatic expiry of the moratorium",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+        },
+        {
+          "value": "June 21st, 2027",
+          "what": "deadline for the Manager to return findings and recommendations",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+        },
+        {
+          "value": "2 MW",
+          "what": "Mazzella Alaska's proposed facility at the former Ocean Beauty cannery, on the site's existing grid feed",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+        },
+        {
+          "value": "5-1, 7-0, 4-3",
+          "what": "the earlier readings: November 2nd, November 16th (as amended) and November 30th",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+        }
+      ],
+      "visual_potential": "A vote timeline with four readings from November 2nd to December 14th, each tally shown as a bar. A scope comparison: the off-grid-only version against the all-data-center version that passed. A countdown bar from December 14th to September 30th, 2027, marked with the June 21st, 2027 staff report. A Southeast map dot at Petersburg next to the Fairbanks and Mat-Su moratorium efforts.",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+        "what": "The Petersburg Borough Assembly adopted Ordinance 2026-24A on final reading (agenda item 14.A of the December 14th regular meeting), a moratorium on all data center permits through September 30th, 2027."
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+          "outlet": "Petersburg Borough (CivicClerk), December 14th, 2026 Assembly meeting packet",
+          "pub_date": "2026-12-14",
+          "author": "Petersburg Borough Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+          "outlet": "KFSK via Alaska Public Media",
+          "pub_date": "2026-12-24",
+          "author": "Olivia Rose",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+          "outlet": "KTOO newscast",
+          "pub_date": "2026-12-23",
+          "author": "KTOO",
+          "primary_source": false
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "power",
+      "merged_id": "S08"
+    },
+    {
+      "story_title": "Fairbanks introduces its data center moratorium: 5 MW or 40,000 square feet, through June 30th, 2028, hearing January 14th",
+      "summary_2_sentences": "The revised Ordinance 2026-42 went on the Fairbanks North Star Borough Assembly's December 17th agenda as consent item 18.c for introduction. It goes to the Committee of the Whole on January 7th, 2027 and a public hearing on January 14th, 2027. The revised text defines a large-scale data center as any facility at 5 MW or more of peak demand, more than 40,000 gross square feet, or 5 MW or more of onsite generation. It bars the borough from accepting or approving land use permits for one through June 30th, 2028, and requires a planning study within ten months.",
+      "why_it_matters_to_alaskans": "Interior Alaska is where GVEA has said it can't serve a large data center, and where the Air Force has offered Eielson parcels for AI data centers. The 5 MW line is small enough to catch most real projects. Fairbanks voters and GVEA members get a dated public hearing on January 14th. Caveat: this is an UPDATE of covered No.108 and No.125 (November 26th, which already reported the June 30th, 2028 end). The new dated action is the December 17th introduction and the fixed hearing date. December 17th is inside the 14-day window, not the 5-day lead window. The action memo (fileId 13556) came back empty, so the agenda and packet establish that the item was placed for introduction, not a recorded tally.",
+      "the_numbers": [
+        {
+          "value": "5 MW",
+          "what": "peak electrical demand or onsite generation threshold that makes a facility a large-scale data center",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "40,000 sq ft",
+          "what": "gross floor area threshold, cut by staff from 50,000 in the referred version",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "June 30th, 2028",
+          "what": "moratorium end date (18 months, extended by the Planning Commission from 12)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "11-0",
+          "what": "Planning Commission vote on November 10th recommending approval as amended",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "10 months",
+          "what": "deadline for the Community Planning Department study of energy, air, water and noise impacts (up from 6)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "January 14th, 2027",
+          "what": "scheduled public hearing, after Committee of the Whole on January 7th, 2027",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+        }
+      ],
+      "visual_potential": "Three threshold gauges (5 MW demand, 40,000 sq ft, 5 MW onsite generation), any one of which trips the definition. A before and after strip from the referred version (50,000 sq ft, 12 months, 6-month report) to the introduced version (40,000, 18 months, 10 months). A calendar line from October 22nd referral to the January 14th hearing to the June 30th, 2028 sunset. The GU-1 and GU-5 districts, the only zones where data centers are allowed now, could be mapped from the FNSB zoning REST layer.",
+      "primary_event": {
+        "kind": "notice",
+        "date": "2026-12-17",
+        "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+        "what": "The FNSB Assembly's December 17th regular meeting agenda (item 18.c, consent) introduced the revised Ordinance 2026-42, transmitted by a December 17th memo from Community Planning Director Kellen Spillman. Referred to the Committee of the Whole January 7th and set for public hearing January 14th, 2027."
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (CivicClerk), December 17th, 2026 Regular Assembly agenda",
+          "pub_date": "2026-12-17",
+          "author": "FNSB Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (CivicClerk), December 17th, 2026 Assembly agenda packet (ordinance text near offset 1,640,000)",
+          "pub_date": "2026-12-17",
+          "author": "FNSB Community Planning Department",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.alaskasnewssource.com/2026/11/17/fnsb-planning-commission-recommends-data-center-moratorium/",
+          "outlet": "Alaska's News Source (KTUU)",
+          "pub_date": "2026-11-17",
+          "author": "unknown (not fetched, search snippet only; context only)",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "power",
+      "merged_id": "S09"
+    },
+    {
+      "story_title": "BACKGROUND: Homer Electric's board authorizes a 3% base rate filing for April 1st, its third increase since April 2025",
+      "summary_2_sentences": "Homer News (December 26th) reports that a resolution in HEA's December 8th board packet authorizes a 3% across-the-board base rate filing for April 1st, about $3 a month for an average home. The same article reports a 117-day grid separation forecast and the October Cost of Power Adjustment rise from 10.32 to 11.76 cents per kWh. The board action is dated December 8th, outside the 14-day window. There is no RCA filing date or docket, and the article does not mention AI or data centers.",
+      "why_it_matters_to_alaskans": "A Kenai Peninsula power bill story with real numbers, but there is no AI or data center link and no in-window primary event. It is context only, for example if the deck needs a Railbelt bill baseline.",
+      "the_numbers": [
+        {
+          "value": "3%",
+          "what": "proposed base rate increase, about $3 a month for an average residence",
+          "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+        },
+        {
+          "value": "10.32 to 11.76 cents/kWh",
+          "what": "October Cost of Power Adjustment change, about $7.92 a month",
+          "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+        },
+        {
+          "value": "117 days",
+          "what": "anticipated separation from the Railbelt grid over 12 months, plus a 65-day Nikiski Combined Cycle shutdown",
+          "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+        }
+      ],
+      "visual_potential": "Stacked bill bars from April 2025 to April 2026 to April 2027, and a 365-day ring with 117 islanded days shaded.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/",
+          "outlet": "Homer News",
+          "pub_date": "2026-12-26",
+          "author": "Jeffrey Kennett",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true,
+      "beat": "power",
+      "merged_id": "S10"
+    },
+    {
+      "story_title": "UPDATE of No.123: Petersburg adopts a nine-month freeze on all data center permits, 5 to 2",
+      "summary_2_sentences": "At final reading on December 14th the Petersburg Borough Assembly voted 5 to 2 for a nine-month moratorium on data center permits. The version it passed is the broadened one, covering on-grid and off-grid projects and permits already pending, and it runs through the end of September 2027. A motion to go back to the narrower off-grid-only version failed 4 to 3 at the same meeting. Mayor Bob Lynn and Donna Marsh voted no.",
+      "why_it_matters_to_alaskans": "The only project caught by it is local: Mazzella Alaska LLC's small data center on the former Ocean Beauty Seafoods waterfront downtown, which already has a 2 MW grid feed. The borough's utility director says Alaska has no permanent data center ordinance anywhere for Petersburg to copy, so the rules it writes by next fall could become the template for other small hydro-powered towns. The stake is concrete but small and Southeast-only. The new dated action is final adoption; No.123 (November 24th) covered the widening.",
+      "the_numbers": [
+        {
+          "value": "5 to 2",
+          "what": "final reading vote, December 14th (Marsh and Mayor Lynn no)",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "4 to 3",
+          "what": "failed vote to restore the original off-grid-only version",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "9 months",
+          "what": "length of the moratorium, through the end of September 2027",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "2 MW",
+          "what": "existing grid feed at the Mazzella Alaska former-cannery site, the only project affected",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "0",
+          "what": "data center development permits the borough has issued to date",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        }
+      ],
+      "visual_potential": "Timeline: November 2nd proposal (off-grid only), November broadening, December 14th adoption, late-February town hall, end of September 2027 expiry. Seven Assembly seats as a vote grid (5 yes, 2 no), plus a second grid for the failed 4 to 3 reversion. One waterfront dot in Petersburg carrying a 2 MW label.",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+        "what": "Petersburg Borough Assembly adopted the broadened data center moratorium (filename Ord-2026-24A) at final reading, 5 to 2. The borough's own record could not be read (petersburgak.gov 403), so this date comes from the KFSK/Alaska Public report."
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+          "outlet": "Alaska Public Media (KFSK)",
+          "pub_date": "2026-12-24",
+          "author": "Olivia Rose",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+          "outlet": "KTOO newscast",
+          "pub_date": "2026-12-23",
+          "author": "KTOO",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "policy",
+      "merged_id": "S11"
+    },
+    {
+      "story_title": "UPDATE of No.125: Fairbanks introduces its data center moratorium, with a public hearing set for January 14th",
+      "summary_2_sentences": "On December 17th the FNSB Assembly took up Ordinance No. 2026-42, sponsored by Mayor Hopkins and Assemblymember Armstrong, on its consent agenda for introduction. It is a temporary moratorium on land use permits for large-scale data centers. The agenda refers it to the Committee of the Whole on January 7th, 2027 and advances it to a public hearing on January 14th, 2027. In the version revised for introduction (December 17th memo), a large-scale data center means 5 MW or more of aggregate peak demand or 40,000 square feet (down from 50,000), the moratorium runs through June 30th, 2028, and a study is due within ten months.",
+      "why_it_matters_to_alaskans": "Interior residents get a fixed date, January 14th, to testify before the borough's data center freeze can take effect. The Planning Commission recommended it 11 to 0. The thresholds are defined, and under current zoning large data centers are allowed only in the GU-1 and GU-5 general use districts. The material new item is the dated introduction and the hearing date ahead. The June 30th, 2028 end date already ran in No.125.",
+      "the_numbers": [
+        {
+          "value": "5 MW",
+          "what": "aggregate peak electrical demand that makes a facility a large-scale data center (revised for introduction)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "40,000 sq ft",
+          "what": "gross floor area threshold in the revised version (50,000 in the November 10th Planning Commission version)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "June 30th, 2028",
+          "what": "moratorium end date in the revised version (December 31st, 2027 in the November version)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "10 months",
+          "what": "deadline for the study report after the effective date (six months in the November version)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "11 to 0",
+          "what": "Planning Commission vote recommending the ordinance",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "January 14th, 2027",
+          "what": "public hearing date set on the December 17th agenda",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+        }
+      ],
+      "visual_potential": "A before-and-after comparison of the November and December versions: 50,000 to 40,000 sq ft, December 31st, 2027 to June 30th, 2028, six to ten months. A timeline running December 17th introduction, January 7th Committee of the Whole, January 14th hearing. The FNSB zoning map with GU-1 and GU-5 highlighted (keyless ArcGIS route in config/sources.yaml).",
+      "primary_event": {
+        "kind": "notice",
+        "date": "2026-12-17",
+        "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+        "what": "FNSB Regular Assembly agenda item 18.c: Ordinance 2026-42 introduced, referred to the Committee of the Whole on January 7th, 2027 and advanced to a public hearing on January 14th, 2027"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (CivicClerk agenda, December 17th Regular Assembly)",
+          "pub_date": "2026-12-17",
+          "author": "FNSB Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (CivicClerk agenda packet, ordinance text and Community Planning memo dated December 17th)",
+          "pub_date": "2026-12-17",
+          "author": "FNSB Community Planning Department",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "policy",
+      "merged_id": "S12"
+    },
+    {
+      "story_title": "The federal BVLOS drone rule (Part 108) cleared White House review on December 22nd. Its draft carried an Alaska clause.",
+      "summary_2_sentences": "OIRA concluded its EO 12866 review of the FAA's final rule 'Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight Operations' (RIN 2120-AL82) on December 22nd, marked 'Consistent with Change', 165 days after receiving it on July 10th. The rule is not yet published or in force. The August 7th, 2025 proposal (FR Doc. 2025-14992) had a section 'Regulations Affecting Intrastate Aviation in Alaska' that asked whether intrastate operations in Alaska should be treated differently.",
+      "why_it_matters_to_alaskans": "The document shows the Alaska stake. Section 1205 of the FAA Reauthorization Act of 1996 makes the FAA weigh 'the extent to which Alaska is not served by transportation modes other than aviation', and the proposal said the rule 'could, if adopted, affect intrastate aviation in Alaska' and asked for comment on Alaska-specific distinctions. Alaska drone work (the UAF ACUASI test site, DOT&PF, police and public safety programs) runs today on case-by-case FAA waivers, and Part 108 is meant to replace that system with permits and certificates. The stake is still thin: nobody can say whether the final rule draws any Alaska distinction until it is published, and OIRA did not say what changed. That open question is the honest angle.",
+      "the_numbers": [
+        {
+          "value": "December 22nd",
+          "what": "OIRA concluded review of the final rule, decision 'Consistent with Change'",
+          "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211"
+        },
+        {
+          "value": "July 10th",
+          "what": "OIRA received the final rule (165 days in review)",
+          "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211"
+        },
+        {
+          "value": "400 feet AGL",
+          "what": "proposed rule: operations 'primarily below 400 feet AGL' unless the Administrator authorizes higher",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt"
+        },
+        {
+          "value": "1,320 pounds",
+          "what": "proposed maximum weight of the unmanned aircraft, including anything it carries",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt"
+        },
+        {
+          "value": "December 7th",
+          "what": "statutory publication deadline under the FAA Reauthorization Act of 2024, already missed (DRONELIFE)",
+          "source_url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/"
+        }
+      ],
+      "visual_potential": "A timeline from the August 2025 proposal through two comment reopenings (January 28th and February 10th), OIRA receipt on July 10th, the missed December 7th deadline and the December 22nd conclusion, with an empty slot for publication. Alternatively a 400 ft ceiling with a 1,320 lb aircraft drawn over a roadless Alaska map, where aviation is the only mode.",
+      "primary_event": {
+        "kind": "decision",
+        "date": "2026-12-22",
+        "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+        "what": "OIRA concluded EO 12866 review of FAA final rule RIN 2120-AL82 (Part 108 BVLOS), Consistent with Change"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+          "outlet": "OIRA / reginfo.gov",
+          "pub_date": "2026-12-22",
+          "author": "Office of Information and Regulatory Affairs",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+          "outlet": "Federal Register (FAA NPRM, Notice No. 25-07, docket FAA-2025-1908)",
+          "pub_date": "2025-08-07",
+          "author": "FAA / TSA",
+          "primary_source": true
+        },
+        {
+          "url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/",
+          "outlet": "DRONELIFE",
+          "pub_date": "2026-12-24",
+          "author": "Miriam McNabb",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "field",
+      "merged_id": "S13"
+    },
+    {
+      "story_title": "$9 million for drone inspections of bridges, airports, ports and pipelines. Alaska's state and tribal governments can apply.",
+      "summary_2_sentences": "USDOT posted the FY26 Drone Infrastructure Inspection Grant (DIIG) program on December 21st (DOT-HASS-FY26-DIIG, Assistance Listing 20.765): $9,000,000 for about 15 awards of $250,000 to $4,500,000, with applications due February 19th, 2027. Only governments can apply (state, local, Tribal, MPOs, consortia), and the federal share is capped at 50 percent, or up to 75 percent on a written showing of need.",
+      "why_it_matters_to_alaskans": "The State of Alaska, its boroughs and cities, and federally recognized tribal governments are all eligible applicants, and the NOFO's infrastructure list (bridges, airports, roadways, rail lines, port facilities, pipelines) covers what Alaska inspects at high cost and over long distances. The 75 percent federal share for demonstrated hardship is the line a small rural or tribal applicant would use. The Alaska stake is thin, and the deck should say so: the NOFO never mentions Alaska, the Arctic or cold, and it names rural and Tribal communities only once, as a priority to spread awards 'across urban, suburban, rural, Tribal' communities. It also bars covered foreign (DJI-class) drones. The angle is the money on offer and the deadline, not something that has happened in Alaska.",
+      "the_numbers": [
+        {
+          "value": "$9,000,000",
+          "what": "total expected DIIG funding",
+          "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"
+        },
+        {
+          "value": "15",
+          "what": "expected number of awards",
+          "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"
+        },
+        {
+          "value": "$250,000 to $4,500,000",
+          "what": "award floor and ceiling",
+          "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"
+        },
+        {
+          "value": "50% / 75%",
+          "what": "maximum federal share, and the share available on a written showing of need",
+          "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"
+        },
+        {
+          "value": "February 19th, 2027",
+          "what": "application close date (questions due February 12th, awards anticipated April 5th, per DRONELIFE)",
+          "source_url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/"
+        },
+        {
+          "value": "$12 million a year",
+          "what": "authorized by Section 912 of the FAA Reauthorization Act of 2024 for FY2025 to FY2028 (DRONELIFE)",
+          "source_url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/"
+        }
+      ],
+      "visual_potential": "15 award tiles sized $250K to $4.5M filling a $9M bar. Six infrastructure types as icons (bridge, airport, road, rail, port, pipeline) over Alaska's road-poor map. A 50/75 split bar for the cost share.",
+      "primary_event": {
+        "kind": "notice",
+        "date": "2026-12-21",
+        "url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365",
+        "what": "USDOT posted NOFO DOT-HASS-FY26-DIIG, $9M drone infrastructure inspection grants, closes February 19th, 2027"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365",
+          "outlet": "Simpler.Grants.gov (USDOT Office of the Under Secretary for Policy)",
+          "pub_date": "2026-12-21",
+          "author": "USDOT",
+          "primary_source": true
+        },
+        {
+          "url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+          "outlet": "USDOT DIIG NOFO (PDF, read through r.jina.ai)",
+          "pub_date": "2026-12-21",
+          "author": "USDOT",
+          "primary_source": true
+        },
+        {
+          "url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/",
+          "outlet": "DRONELIFE",
+          "pub_date": "2026-12-23",
+          "author": "Miriam McNabb",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "field",
+      "merged_id": "S14"
+    },
+    {
+      "story_title": "BACKGROUND: Doyon 26 rig rollover report posted December 16th; no AI element",
+      "summary_2_sentences": "Doyon's incident hub says on December 16th that the third-party investigation findings into the January 23rd rollover of the Doyon 26 rig near Nuiqsut are available at doyon.com/rig-move-incident-report, and news coverage on December 18th named weather and fatigue among the causes. The hub records about 5,565 gallons recovered against a 4,735 gallon spill estimate, and one area under an acre still above state cleanup levels as of November 3rd.",
+      "why_it_matters_to_alaskans": "This is a real North Slope oil and gas event inside the 14 day window, but it has no AI, robotics or compute element. Drones appear only as response footage. It is listed so the showrunner knows it was checked, and it is not offered as a candidate.",
+      "the_numbers": [
+        {
+          "value": "5,565 gallons",
+          "what": "recovered as of April 29th, above the 4,735 gallon estimate",
+          "source_url": "https://www.doyon.com/2026-western-north-slope-rig-move-incident-information-hub/"
+        }
+      ],
+      "visual_potential": "none needed",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.doyon.com/2026-western-north-slope-rig-move-incident-information-hub/",
+          "outlet": "Doyon Drilling",
+          "pub_date": "2026-12-16",
+          "author": "Doyon",
+          "primary_source": true
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true,
+      "beat": "field",
+      "merged_id": "S15"
+    },
+    {
+      "story_title": "Petersburg adopts a nine-month freeze on every data center permit, 5 to 2, through September 30th, 2027",
+      "summary_2_sentences": "At its December 14th regular meeting the Petersburg Borough Assembly took up Ordinance #2026-24A on final reading (agenda item 14.A, item 2026-322). The ordinance bars the borough from issuing any permit or development approval for data center development and expires automatically on September 30th, 2027. KFSK reports it passed 5 to 2, with Donna Marsh and Mayor Bob Lynn voting no, and that a move back to the original version, which covered only large off-grid centers, failed 4 to 3. It also applies to pending applications, including Mazzella Alaska's planned small data center on the former Ocean Beauty cannery site.",
+      "why_it_matters_to_alaskans": "This is the first Alaska borough to finish adopting a data center moratorium. It covers every data center rather than only the large ones, and it stops a real local project: Mazzella's waterfront site already has a 2 MW grid feed. Petersburg Municipal Power and Light runs on Southeast Alaska Power Agency hydropower, so the local stake is who gets a share of a small, fixed hydro supply. It is also the town-level version of the statewide moratorium Governor Kreiss-Tomkins pledged on December 7th. Lead caveat: this is an UPDATE of No.102 and No.123 (November 24th), and its event falls before the December 22nd lead window.",
+      "the_numbers": [
+        {
+          "value": "5 to 2",
+          "what": "final vote on December 14th (Marsh and Lynn opposed)",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "September 30th, 2027",
+          "what": "automatic expiry of Ordinance #2026-24A unless extended by resolution or repealed",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"
+        },
+        {
+          "value": "5-1, 7-0, 4-3",
+          "what": "votes at earlier readings: first reading November 2nd, second reading as amended November 16th, second public hearing November 30th (agenda history)",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"
+        },
+        {
+          "value": "4 to 3",
+          "what": "failed vote to return to the original large, off-grid-only scope at the final December meeting",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "2 MW",
+          "what": "grid feed already at Mazzella Alaska's former Ocean Beauty cannery site, where it plans a small data center",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        },
+        {
+          "value": "0",
+          "what": "data center development permits the borough has ever issued",
+          "source_url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium"
+        }
+      ],
+      "visual_potential": "A reading timeline of four votes (Nov 2nd 5-1, Nov 16th 7-0, Nov 30th 4-3, Dec 14th 5-2) narrowing toward a nine-month bar that ends September 30th, 2027. Scope encoded as off-grid-only widening to all data centers. A Southeast map dot for Petersburg beside Fairbanks (story 2).",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858",
+        "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, the temporary data center permit moratorium (agenda item 14.A, item 2026-322), adopted 5 to 2 per KFSK"
+      },
+      "new_development": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858",
+        "what": "Final adoption of the broadened moratorium after No.123 (November 24th) covered the widening; it now binds through September 30th, 2027 and reaches pending applications"
+      },
+      "sources": [
+        {
+          "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858",
+          "outlet": "Petersburg Borough (CivicClerk agenda, December 14th Regular Assembly Meeting)",
+          "pub_date": "2026-12-14",
+          "author": "Petersburg Borough Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+          "outlet": "KFSK via Alaska Public Media",
+          "pub_date": "2026-12-24",
+          "author": "Olivia Rose",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+          "outlet": "KTOO newscast",
+          "pub_date": "2026-12-23",
+          "author": "KTOO",
+          "primary_source": false
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "community",
+      "merged_id": "S16"
+    },
+    {
+      "story_title": "Fairbanks introduces its data center moratorium: 5 MW or 40,000 square feet, through June 30th, 2028, hearing January 14th",
+      "summary_2_sentences": "At its December 17th regular meeting the Fairbanks North Star Borough Assembly introduced Ordinance 2026-42, 'Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers' (sponsors Mayor Hopkins and Assemblymember Armstrong, consent item 18.c). It goes to the Committee of the Whole on January 7th and to public hearing on January 14th. The version revised for introduction bars accepting or approving land use permits for any facility with 5 MW or more of peak demand, more than 40,000 square feet of data center floor area, or 5 MW or more of onsite generation, through June 30th, 2028. It also gives the Planning Department ten months to recommend regulations, after the Planning Commission voted 11 to 0 on November 10th to stretch the term from 12 months to 18.",
+      "why_it_matters_to_alaskans": "Fairbanks is the borough where data centers became an election issue (No.76, No.83). This sets the date residents can testify, January 14th, and the thresholds they will be testifying about. At 5 MW the bar sits well below the 15 MW GVEA said it had to spare (No.87), so it reaches mid-size projects too. A real discrepancy for the claims phase: the ordinance text says 40,000 square feet, while the November 10th staff report said 50,000. Lead caveat: this is an UPDATE of No.108 and No.125, and December 17th falls before the lead window.",
+      "the_numbers": [
+        {
+          "value": "5 MW",
+          "what": "aggregate peak electrical demand, or onsite generation, that makes a facility a large-scale data center",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "40,000 sq ft",
+          "what": "gross floor area threshold in the ordinance text (the November 10th staff report said 50,000)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "June 30th, 2028",
+          "what": "end of the moratorium unless the Assembly ends or extends it by ordinance",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "11 to 0",
+          "what": "Planning Commission vote on November 10th adopting amendments, including 12 to 18 months and a report deadline of 6 to 10 months",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+        },
+        {
+          "value": "January 14th, 2027",
+          "what": "Assembly public hearing date (Committee of the Whole January 7th)",
+          "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+        }
+      ],
+      "visual_potential": "A threshold gate with three ways in (5 MW demand, 40,000 sq ft, 5 MW onsite generation). The 40,000 versus 50,000 square foot discrepancy as two bars. A calendar showing December 17th introduction, January 7th committee and January 14th hearing, then a bar running to June 30th, 2028. Pairs with Petersburg on one Alaska map.",
+      "primary_event": {
+        "kind": "notice",
+        "date": "2026-12-17",
+        "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+        "what": "FNSB Assembly introduced Ordinance 2026-42 (large-scale data center land use moratorium) on its December 17th consent agenda and advanced it to a January 14th public hearing; the packet memo from Kellen Spillman is dated December 17th"
+      },
+      "new_development": {
+        "kind": "notice",
+        "date": "2026-12-17",
+        "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+        "what": "Introduction at the Assembly with a set hearing date, carrying the Planning Commission's 18 month term and the 5 MW and 40,000 square foot thresholds, after No.125 (November 26th) said the start waited on the Assembly"
+      },
+      "sources": [
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (CivicClerk agenda, December 17th Regular Assembly Meeting)",
+          "pub_date": "2026-12-17",
+          "author": "FNSB Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+          "outlet": "Fairbanks North Star Borough (agenda packet, Ordinance 2026-42 text and Community Planning memo)",
+          "pub_date": "2026-12-17",
+          "author": "Kellen Spillman, Community Planning Department",
+          "primary_source": true
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "community",
+      "merged_id": "S17"
+    },
+    {
+      "story_title": "Two Anchorage legislators say they will file a bill against AI-driven 'surveillance pricing'",
+      "summary_2_sentences": "In an ADN op-ed, Reps. Alyse Galvin (House District 14) and Carolyn Hall (House District 16) say they will pursue legislation 'in the coming session' on two things: prices tailored to a shopper's personal information, and unjustified price increases during emergencies. They frame it under Article I, Section 22 of the Alaska Constitution, the privacy right. The piece gives no bill number, no prefile status and no bill text.",
+      "why_it_matters_to_alaskans": "This is an announced AI consumer protection bill for the 35th Legislature, which convenes January 19th, and the bill would be the dated event once it is prefiled in early January. The stake is grocery and online prices in a state that already pays high freight costs. The stake is thin right now: the only primary event is the op-ed itself, there is no bill yet, and there is no Alaska-specific data in the piece.",
+      "the_numbers": [
+        {
+          "value": "2",
+          "what": "areas the promised bill would cover: prices tailored to personal information, and unjustified emergency price increases",
+          "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/"
+        },
+        {
+          "value": "Article I, Section 22",
+          "what": "the Alaska Constitution's privacy clause the authors cite",
+          "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/"
+        }
+      ],
+      "visual_potential": "One cart with two price tags drawn from different data trails (location, browsing, purchase history). Weak on numbers, so it suits a supporting slide more than a cover.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+        "what": "Reps. Galvin and Hall publish their intent to file surveillance pricing legislation in the coming session (URL dated December 16th; the page displays December 17th)"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+          "outlet": "Anchorage Daily News (opinion)",
+          "pub_date": "2026-12-16",
+          "author": "Alyse Galvin and Carolyn Hall",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "beat": "community",
+      "merged_id": "S18"
+    }
+  ],
+  "nothing_new": {
+    "maritime": "Searched 29 queries plus 17 feed and API routes and found 2 fresh maritime stories against a minimum of 4. Neither is a lead: the NOAA drone-data contract (December 21st) has a thin Alaska stake, and the AOOS student ROV day (December 16th) has low salience. No maritime primary event dated December 22nd or later involves AI, ML, robotics or compute in Alaska. The holiday lull is real: the Nome Nugget is on break until January 7th, the Arctic District newsroom is unreachable, and every December Federal Register Alaska fisheries document is a routine inseason action or is already covered (2026-26056 as No.142, 2026-26076 as No.145).",
+    "science": "searched 27 queries, found nothing new. I ran the whole ladder (feeds, all 14 primary queries, site: queries, feed-entity queries, and the NSF, Federal Register, arXiv and Crossref keyless routes) and found no fresh Alaska science story with a real AI or ML element dated 2026-12-13 or later that is not already covered. The jova.70011 seismic permafrost paper, the Nome thaw ponds detector, the ACM environmental event reports paper, the AFSC seabed model and the NMFS drone seal rule are all already covered. I'm returning 2 fresh items against a minimum of 4, and neither is AI. The TAPS landslide forecast (December 17th) is strong science with numbers and a real Alaska stake, but its model is physics, not ML. The AOOS Ocean Technology Day item is low-stakes outreach with ROVs and a glider. Nothing has a primary event on or after 2026-12-22, so this beat offers no lead candidate. The holiday lull explains most of it: UAF's newest research posts are an Alaska Science Forum column (December 18th) and 'Why is snow white?' (December 24th).",
+    "power": "Searched 20 queries (19 distinct strings are logged; the 20th call was not recorded, so the count stays at 20 and is not padded), plus the keyless routes: Federal Register API, FNSB and Petersburg CivicClerk, and the GVEA homepage. Found 2 fresh stories against a minimum of 3. Both are dated December 14th and December 17th, so neither reaches the December 22nd lead window, and both are updates of covered stories (Petersburg No.102/No.123, Fairbanks No.108/No.125). Found nothing new in the lead window on this beat: no Chugach, Enstar, MEA, GVEA, AIDEA, RCA, BEAD, GCI, Starlink or Alaska LNG action dated December 22nd or later. The Federal Register for December 18th to 28th holds only the already covered Cook Inlet LNG scoping notice (No.143) and the already covered BSEE rule (No.145) on this beat.",
+    "policy": "Searched 20 queries and found 2 fresh stories, short of the minimum of 3. Both are local data center moratorium votes (Petersburg December 14th, Fairbanks introduction December 17th). Neither has a primary event on or after December 22nd, so neither qualifies as a lead. Nothing new and uncovered on state or federal AI policy surfaced in the window: no prefiled AI bill, no governor's order, no Department of Administration award, no delegation AI action and no Alaska AI contract.",
+    "field": "searched 20 queries and the whole fallback ladder and found 2 fresh stories, one short of the minimum of 3. Both are federal drone actions whose Alaska stake is real but thin (a one-paragraph Section 1205 clause in the Part 108 proposal, and grant eligibility). No in-window Alaska-specific AI, robotics or drone deployment was found on this beat, which fits the December 24th to January 1st holiday lull."
+  },
+  "dead_ends": {
+    "maritime": [
+      "thecordovatimes.com/feed/ and www.thecordovatimes.com/feed/ returned an empty body twice. No Cordova items were read.",
+      "alaskabeacon.com article page returned 403 and newsfromthestates.com/node/443651 returned 403. The adn.com republication of the heatwave tracker story DID fetch (contrary to the sources.yaml adn.com entry, measured 2026-12-28).",
+      "news.uscg.mil/Press-Releases/Category/23537/ and pacificarea.uscg.mil Arctic District News both returned 403, so there was no direct read of Coast Guard Alaska releases. Search snippets show the newest Alaska items from September 2026.",
+      "federalregister.gov HTML document page for 2026-25891 (observer program information collection, comments due 2027-02-19) 302s to unblock. The JSON API answered. Its raw_text_url was not read because the notice looks like a national paperwork renewal: https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25891.txt",
+      "FedConnect solicitation 1305M226R0029 (https://www.fedconnect.net/FedConnect/?doc=1305M226R0029&agency=DOC) was not fetched. The SAM.gov solicitation description is one line and lists no attachments, so the Arctic and fish-survey scope rests on DroneXL until someone reads FedConnect.",
+      "No primary source was found for the Saildrone Voyager Arctic mission: Saildrone's media room lists nothing after November 4th, 2026.",
+      "NPFMC December 2026 motions are PDFs at meetings.npfmc.org/CommentReview/DownloadFile (PDF, no HTML rendering found). They were not needed because the newsletter has no EM or AI content, and the actions are dated before the window.",
+      "Searches stopped at 29 of the 30 cap. The rest of the work was done by WebFetch against URLs already in hand."
+    ],
+    "science": [
+      "https://asmedigitalcollection.asme.org/IPC/proceedings/IPC2026/89930/V004T06A026/1240116 answered HTTP 403. I read the abstracts, authors and dates from the Crossref records instead. The full papers are PDFs (URLs in new_sources_to_consider): PDF, no HTML rendering found.",
+      "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ answered 403. I followed the lead to AOOS instead, which dates the Marine Heatwave Tracker announcement December 7th. That is outside the 14-day window and has no AI element, so I dropped it.",
+      "https://uaf.edu/iarc/news/ answered 404. IARC work reached me through the Crossref affiliation sweep instead (the Lader et al. wildfire indicators paper).",
+      "The KTOO newscast's 'unmanned boat recovered in Sitka Sound' (December 23rd) is an overturned boat with nobody aboard, not an uncrewed vehicle. Dropped.",
+      "The UAF Chena River prospecting corridor column (December 17th to 18th) used drone LiDAR and satellite imagery for history, with no ML and no current stake. Dropped.",
+      "UAA sleeper shark and sea lion story (December 14th): satellite tags and a distribution model, no AI. Dropped.",
+      "Federal Register API: the boolean query with AI, SI, machine learning, drone and unmanned terms returned 0. The plain 'Alaska' sweep returned 46 documents since December 13th, none on AI, drones, NSF or USGS. The NMFS drone ice-road seal rule 2026-26056 and BSEE 2026-26076 are already covered.",
+      "AVO, ACUASI, ASF, the Alaska Earthquake Center, Sealaska Heritage and the NWS Alaska AI queries all returned nothing dated December 2026.",
+      "I stopped at 27 of the 30 WebSearch calls the brief allows, after the ladder was exhausted, to leave room for later phases."
+    ],
+    "power": [
+      "Search cap of 20 reached. After that I worked by WebFetch only (Beacon feed offsets, Petersburg CivicClerk).",
+      "rca.alaska.gov What's New: HTTP 403, as config/sources.yaml records. No RCA order or filing could be dated from the primary host, including any HEA 3% rate filing.",
+      "FNSB December 17th action memo (fileId 13556, plainText): returned empty, so the Assembly's recorded action on consent item 18.c is not confirmed from a primary source. The agenda (13528) and packet (13545) were read instead.",
+      "af.mil and afrc.af.mil article 4456660 'DAF takes steps for potential Alaskan AI data centers': HTTP 403 on both hosts. Undated in hand, and probably from spring 2026 judging by the article ID sequence, so it was not pursued.",
+      "Petersburg Borough letter PDF https://mccmeetingspublic.blob.core.usgovcloudapi.net/petersbgak-meet-7de0099f69164d39b63ee48c257a1e41/ITEM-Attachment-001-1c0fa3a6833044baaa07a2b769ab07e1.pdf : PDF, no HTML rendering found. The metadata shows a May 4th, 2026 letter from B. Knight, so it is background only.",
+      "Federal Register API: a compound OR term query returned 0 results. A plain term=Alaska query for December 18th to 28th worked (34 documents) and was used instead.",
+      "KTOO December 23rd newscast carried only a one-line teaser on Petersburg. The KFSK story on alaskapublic.org fetched fine this time, although sources.yaml records alaskapublic.org as refusing.",
+      "No Bash tool, so scripts/fetch_pdf_text.py could not be run, as the scout brief anticipated."
+    ],
+    "policy": [
+      "Search cap of 20 reached. All later work was by WebFetch.",
+      "Federal Register API, Alaska plus 'Super Intelligence', 'artificial intelligence', 'intelligence' and 'data center' from 2026-12-13: 0 results each. Term=Alaska from 2026-12-21 returned 28 documents. None is AI, apart from those already covered (2026-26056, 2026-25940, 2026-26076, 2026-26242).",
+      "NSF awards API, AK, 12/13 to 12/28/2026: one award (2628482, UAF ion-neutral coupling, $459,185, December 21st), not AI.",
+      "petersburgak.gov/node/19173 returned 403, so the Petersburg ordinance and minutes were not read. The attachment PDF is listed in new_sources_to_consider.",
+      "Petersburg ordinance attachment at mccmeetingspublic.blob.core.usgovcloudapi.net: PDF, no HTML rendering found, not fetched.",
+      "FNSB December 17th action memo (fileId 13556) came back empty in plaintext. The agenda (13528) and packet (13545, offset 1638000) were used instead, so the outcome of the introduction vote itself is not confirmed.",
+      "aws.state.ak.us Online Public Notices search page rendered no results without a query. It is a known 403/reject host, so no notice was read.",
+      "akleg.gov BASIS (35th Legislature SB250 detail) returned 403. Prefiled bills for the 35th Legislature were not reachable and are expected in early January.",
+      "law.alaska.gov press page returned 403. war.gov contracts page returned 403. murkowski.senate.gov/press/releases returned 404.",
+      "sam.gov keyword search API returned 25 mostly irrelevant notices ranked by modified date. None was an Alaska AI opportunity in the window.",
+      "OIT news page: no item after October 16th, 2026, so no new dated action on the uncovered Copilot, myAlaska agentic AI or Sourcewell leads.",
+      "Governor's newsroom from December 13th (transition working groups, FY2028 budget, holiday card): no AI content apart from the already covered holiday card. The December 7th inaugural data center moratorium pledge is outside the window, and no implementing order was found.",
+      "Sullivan December 14th and December 22nd releases: FY2027 MilCon of $2.114B for Alaska, but no AI or computing content. The FY2027 NDAA has not been enacted (filibustered, per Sullivan).",
+      "Four-state AI lawsuit (December 16th, Rhode Island federal court) checked: Alaska is not a party."
+    ],
+    "field": [
+      "Search cap of 20 reached after query 20. Everything after that was done by WebFetch against URLs already in hand (dronelife date pages, simpler.grants.gov, reginfo.gov, Federal Register API and raw text, NSF API, Waymo blog, gi.alaska.edu/news, Doyon hub, kfsk.org feed).",
+      "https://www.faa.gov/news/press_releases/?selectPrRegion=22 (FAA Alaskan Region press releases) returned HTTP 403 to WebFetch. No Alaska FAA release could be checked this way.",
+      "https://www.transportation.gov/hasscoe/diig returned HTTP 403. The simpler.grants.gov opportunity page and the NOFO PDF through r.jina.ai were used instead.",
+      "Federal Register API sweep (term Alaska, published from December 13th, 46 documents): no in-window Alaska AI, robotics or drone action that is not already covered. The BLM OHV proposed rule (2026-26242, published December 28th) is already in story_guard_recent from December 24th and 25th, and the publication is not a material new development. The NMFS observer information collection (2026-25891) has no EM or AI language. The USCG M/V REMOTE SUPPLIER permit (2026-25856) has no automation element.",
+      "Federal Register API sweep (terms Super Intelligence, artificial intelligence, unmanned, autonomous, from December 18th, 14 documents): the FCC drone spectrum rule FCC 26-72 (2026-25770, December 18th, effective January 19th, 2027, 800 MHz cellular for UAS) has no Alaska mention and mentions rural areas once, so it was not returned as a story.",
+      "NSF Award API (awardeeStateCode=AK, December 10th to 28th): one award, 2628482 to UAF on December 21st, $459,185, an upper-atmosphere study with no AI element.",
+      "Waymo blog checked for an update to No.114 (Fairbanks winter testing): the December posts (8th to 22nd) never mention Alaska.",
+      "UAF Geophysical Institute / ACUASI news page: newest item November 24th, nothing in window.",
+      "Petersburg data center moratorium (Assembly approved December 14th, nine months, per KFSK/KTOO) and the SEAPA board's denial of Mazzella Alaska's 2 MW data center power request (December 2nd, outside the window) are off this beat and extend covered stories No.102 and No.123. Neither has an action dated December 22nd or later. Left for the energy and compute beat.",
+      "The Part 108 proposal (2025-14992) is 1.38 million characters. The Alaska section sits between offsets 1,100,000 and 1,200,000 of the raw text and was read there verbatim."
+    ],
+    "community": [
+      "NO LEAD-WINDOW STORY FROM THIS BEAT: all three stories are dated December 14th to 17th, inside the 14 day window but before the December 22nd lead cutoff. The holiday lull held: no AI letter, op-ed or testimony item dated December 22nd or later turned up in any feed or query.",
+      "The searches list holds 14 queries, but the count is 15: one more search ran and its query text was not recorded.",
+      "Search cap of 15 reached; everything after that was done by WebFetch against URLs already in hand.",
+      "The governor's statewide data center moratorium pledge (inaugural address, December 7th, per the Beacon via KTOO on December 23rd) is outside the 14 day window and is not returned.",
+      "The Kenai Peninsula Borough School District screen-time rules (8 to 0 vote, December 7th) are outside the window and have no AI content.",
+      "The Fairbanks school district AI policy community conversation (KTUU, December 14th to 15th) was already posted per story_guard_recent (12-26, '2 rules for AI in Fairbanks classrooms'), so it is skipped.",
+      "Judith Eckert's op-ed on the $16.7M Meta settlement (Homer News December 22nd, Must Read Alaska December 18th) is about youth social media, has no AI content and is not returned.",
+      "Hacker News, one query: the only Alaska compute mention is a passing comment on December 22nd ('data centers ... in the Alaskan tundra'), and the only real thread is the ProPublica GCI story (6 points). It works as signal only.",
+      "Alaska Landmine feed: no items December 13th to 22nd, and the items from December 23rd on are donation placeholders, so no route there.",
+      "https://alaskabeacon.com/section/commentary/ answered 403; the Beacon feed answered but carried no AI commentary.",
+      "https://meetings.municode.com/PublishPage/index?cid=PETERSBGAK answered 403; the Petersburg CivicClerk API worked instead.",
+      "FNSB action memo fileId 13556 (December 17th) came back empty with plainText=true, so the outcome of the consent agenda is not confirmed from the memo. The introduction was confirmed from the agenda (13528) and the packet (13545, offset 1600000).",
+      "Petersburg December 14th minutes are not published yet (the January 4th meeting has no files). The 5 to 2 tally rests on KFSK, and the agenda confirms the final reading and the earlier tallies.",
+      "https://mccmeetingspublic.blob.core.usgovcloudapi.net/petersbgak-meet-7de0099f69164d39b63ee48c257a1e41/ITEM-Attachment-001-1c0fa3a6833044baaa07a2b769ab07e1.pdf : PDF, no HTML rendering found (not fetched; the ordinance terms were taken from the CivicClerk agenda summary).",
+      "The ADN December 21st GCI law story (adn.com/alaska-news/2026/12/21/how-politically-connected-gci-shaped-an-alaska-law-boosting-telecom-subsidies-by-65/) was not fetched after the cap, and the 65% figure is unverified."
+    ]
+  }
+}

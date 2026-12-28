@@ -1,0 +1,23 @@
+Pin claims.json to this shape. Extra fields are welcome; these are read:
+
+{
+  "run_date": "YYYY-MM-DD",
+  "story": "one line naming the story these claims belong to",
+  "claims": [{
+    "id": "C01",
+    "claim": "one atomic factual sentence, no colon, no em dash",
+    "value": "the number or date the claim turns on, e.g. 1,566 customers",
+    "verbatim": "the exact string on the page that proves it",
+    "source_url": "https://...",
+    "source_outlet": "who published it",
+    "source_is_primary": true,
+    "date_of_source": "YYYY-MM-DD",
+    "fetched": true,
+    "confidence": 0.97
+  }],
+  "killed": [{"claim": "...", "why": "..."}]
+}
+
+source_url, source_outlet and source_is_primary are what the public source
+archive and the per-deck verification record are built from. A claim with no
+source_url is dropped from the page, because that section IS the sourcing.
