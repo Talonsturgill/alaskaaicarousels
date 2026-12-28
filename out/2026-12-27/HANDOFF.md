@@ -190,3 +190,10 @@
 - SPAWN upgrade-engineer: out/2026-12-27/briefs/12-1-upgrade-engineer-1.md; main session saves its JSON verbatim to out/2026-12-27/upgrade_engineer.json.
 - Next runner: Phase 12 step 2/3 close (rerun every `verify` the engineer returns, revert failures, ledger entries, queue marks, config/machine_pass.json), step 4 commit upgrade(2026-12-27) + SHA follow-up, 4b run_cost report + cost(2026-12-27) commit, push, step 5 one blocking CI wait, ledger_guard, merge PR #744, step 6 spot URLs + Pages deploy check, run_state upgrade done.
 - CI on 69033d560 was in progress at hand-off; aadc1bb3e was all green. run_state upgrade in_progress; checkpoint saved (upgrade_briefed).
+## Phase 12 close
+- Diff read: no gate, threshold, review cap or model setting moved (velocity-producer.md command lines only, upload_post_rest.py refusal wording only). Every engineer `verify` reran green (music_log, video_kit 30/30, deck_reel clean, sound_check, week_digest + "2 of 6", runbook_split --check, owner_rules 37 passed, agent_guard 44/44, model_guard, demo render+qa WARN 0 fails). Nothing reverted.
+- Music log: both wrong plays were this run's (2026-12-28T07:55:06Z velocity/2026-12-27 lyvo_vice, 10:44:38Z deck/2026-12-27 cool_hard_facts). Corrected: replace deck 2026-12-27 -> lyvo_vice, drop velocity 2026-12-27. Last run's similar velocity/2026-12-26 lyvo_unreal entry was left untouched (not this run's).
+- Commits: upgrade(2026-12-27) d00bc10d3, SHA follow-up 195930764 (3 ledger entries stamped), cost(2026-12-27) a5d1b0291 (runs/2026-12-27/cost.json, $138.24 transcripts, review 10 percent vs cap 10).
+- CI on a5d1b0291: 13 of 13 check runs success; ledger_guard PASS; PR #744 merged to main as 19a53c289.
+- Step 6: raw main slide-01.webp 200 and carousel.pdf 200; Publish docket site on 19a53c289 success; alaskaaihq.com 200. run_state upgrade done, checkpoint saved.
+- Next: Phase 13 (Gmail draft); email_lines in out/2026-12-27/upgrade_engineer.json, except line 2: the two music plays ARE now corrected.
