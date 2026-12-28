@@ -1,0 +1,36 @@
+{
+ "run_date": "2026-12-27",
+ "carousel_no": 146,
+ "effort": "medium",
+ "branch": "tsturg/amazing-newton-rrakdm",
+ "date_note": "Firing woke 2026-12-28 06:05 UTC = 2026-12-27 21:05 Anchorage. run_guard --run-date 2026-12-27 reads CLEAR. The UTC-date call listed 2026-12-27 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-26, so no night is truly missed.",
+ "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+ "model_note": "model_guard.py exit 0: every agent and settings already on Opus 5.5 medium, nothing put back.",
+ "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-27/plan.md",
+    "out/2026-12-27/run_state.json"
+   ]
+  },
+  "craft_refresh": "pending",
+  "research": "pending",
+  "claims": "pending",
+  "docket": "pending",
+  "gas_watch": "pending",
+  "selection": "pending",
+  "directors_room": "pending",
+  "copy": "pending",
+  "art_build": "pending",
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ }
+}
