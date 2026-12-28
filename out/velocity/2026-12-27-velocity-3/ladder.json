@@ -7,6 +7,13 @@
    "platform": null,
    "detail": "Phase 1 sweep plus extended sweep found no story with a primary event dated 2026-12-22 to 2026-12-28 that has an AI element, an Alaska stake and no repeat inside 7 days (out/velocity/sweep_2026-12-27.md)",
    "next": "replace_story"
+  },
+  {
+   "at": "2026-12-28T12:05:48Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "Sweep 2 (2026-12-28 12:30 UTC, by hand): replace_story found no verified candidate dated 2026-12-22 to 2026-12-28 with an AI element, Alaska stake and no 7-day repeat (out/velocity/sweep_2026-12-27.md, Sweep 2)",
+   "next": "replace_story"
   }
  ]
 }
