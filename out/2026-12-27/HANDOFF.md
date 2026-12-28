@@ -157,3 +157,11 @@
 - run_cost review-room: pixel room AT CAP, no pixel round 2; flow room open. Brief written: briefs/8-4-flow-critic-1.md (rounds used 2 of 5). Tonal census: briefs/8-4-tonal-census.txt.
 - Residuals: 01 foreground soft, 08 lower-left open sea, 09 sea-smoke busy, 01 milk-shell WARN at 0.035. ship_gate FAIL only because score_report.json is missing (expected).
 - Checkpoint saved to claude/checkpoint-2026-12-27 (note pixel_round1_repairs).
+
+## Phase 8 flow repairs
+- flow_review.json applied (revision round 3 of 5, `revision_rounds: 3` in run_state): 04 bail point + mirrored section (margins 80/30, line 5.5 px), 05 lifted to peak (L* 27) with a quote reserve, weakest frames 03/06/07/08/09 rebuilt, edge teases 02>03, 05>06, 07>08, 02 LIFT NOT TO SCALE stamp.
+- 08: rr() no longer opens its own path (the SE cast now sits outside the sheet); cartouche is frosted glass (2.5 px blur, 0.70 dim), tick keys on dark plates. 01 untouched.
+- Slides 02 to 09 re-rendered into render/; qa.py WARN 0 fails; tonal_arc PASS (05 2nd, 06 darkest); copy.json slides 2/4/5 synced; caption_check --copy, copy_sync, aggregate, plan_drift, dossier, bespoke PASS. Storyboard dossiers 02/04/05 updated, 9 flow-round reconciliation rows added.
+- Phase 9 done: final/ re-assembled, 9 slides, vector, 11.64 MB. run_state: pixel_review, flow_review, assemble done. Checkpoint saved. run_cost phase 10 marked; gate_status synced (ship_gate FAIL only for missing score_report.json).
+- Second flow round not briefed (phase file allows up to 2 but does not require a re-review); scorer brief written: briefs/10-1-scorer-1.md. Main session saves its JSON to out/2026-12-27/score_report.json.
+- Backups of pre-flow sources: scratchpad orig/ slides, copy.before-flow.json, storyboard.before-flow.md.
