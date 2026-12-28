@@ -175,11 +175,19 @@
    "note": "Phase 11: runs/ copied, webp, PDF left (shrink declined, safe), site rebuilt at 2026-12-28 UTC (main cron built today), all site checks PASS, completion gate PASS, No.145 caption ledger entry backfilled. Merge is Phase 12 step 5."
   },
   "upgrade": {
-   "status": "in_progress",
+   "status": "done",
    "automation_retro": "out/2026-12-27/automation_retro.md",
    "in_run_commit": "2c5c4b0a7",
    "sha_followup": "69033d560",
-   "weekly_pass": "due (2 repeat offenders), upgrade-engineer briefed: out/2026-12-27/briefs/12-1-upgrade-engineer-1.md"
+   "weekly_pass": "ran: 3 fixes, 1 deferred, 2 escalated (out/2026-12-27/upgrade_engineer.json)",
+   "weekly_commit": "d00bc10d3",
+   "weekly_sha_followup": "195930764",
+   "cost_commit": "a5d1b0291",
+   "cost": "runs/2026-12-27/cost.json",
+   "music_log_corrected": "deck 2026-12-27 -> lyvo_vice; velocity 2026-12-27 dropped",
+   "merged": "PR #744 -> main 19a53c289",
+   "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main",
+   "pages": "Publish docket site success, alaskaaihq.com 200"
   },
   "gmail": "pending",
   "retro": "pending"

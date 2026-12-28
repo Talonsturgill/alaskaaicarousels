@@ -182,3 +182,11 @@
 - Reel: `director_room.py cut` with room/cut_score_1.json ran (log room/cut_1.log): RELEASED AT CAP (review_round 3, total 94, hard fails T1 no captions, T4 safe-zone grant card in 34.8 to 35.4 s), next "passed". Verdict recorded for reel.mp4 sha b667b487...; released files reel/final/reel.mp4, reel_square.mp4, reel_voice_only.mp4. No fix owed; nothing posted.
 - For the retro: music_log.py has no correction command (show/record only), so the stray play 2026-12-28T10:44:38Z deck 2026-12-27 cool_hard_facts stays; a re-mix may keep cool_hard_facts and the next Reel sees it as previous. Also: the producer hook blocked the cut brief (orchestrator must write it), and an accepted director note needs a plan sha change before `submit score`.
 - run_cost phase 11 was marked late (after the work). Next: Phase 12 step 1.
+
+## Phase 12
+- Step 1 done: trend_check (top offender Artwork craft, 3 of 10, STALE: goes to the weekly pass), out/2026-12-27/automation_retro.md written; run_cost phase 12 marked.
+- In-run fixes committed upgrade(2026-12-27) 2c5c4b0a7 + SHA follow-up 69033d560, pushed: deck_reel --film --voice-only-out writes and checks the Pinterest cut (selftest 28 clean, replay on tonight's reel passes), video_kit voice passes it; PRODUCER_KIT "Before the first cut" T1/T4 checklist, cut brief is the orchestrator's, accepted note needs a new plan sha. ledger/upgrades.json has both entries with the SHA.
+- MACHINE_QUEUE: 4 new items; "deck_reel square" and "video_kit music" raised to repeat 2, so machine_due now exits 0: WEEKLY PASS DUE today (the main session's "not due" predates this). Week digest out/2026-12-27/week_digest.md.
+- SPAWN upgrade-engineer: out/2026-12-27/briefs/12-1-upgrade-engineer-1.md; main session saves its JSON verbatim to out/2026-12-27/upgrade_engineer.json.
+- Next runner: Phase 12 step 2/3 close (rerun every `verify` the engineer returns, revert failures, ledger entries, queue marks, config/machine_pass.json), step 4 commit upgrade(2026-12-27) + SHA follow-up, 4b run_cost report + cost(2026-12-27) commit, push, step 5 one blocking CI wait, ledger_guard, merge PR #744, step 6 spot URLs + Pages deploy check, run_state upgrade done.
+- CI on 69033d560 was in progress at hand-off; aadc1bb3e was all green. run_state upgrade in_progress; checkpoint saved (upgrade_briefed).
