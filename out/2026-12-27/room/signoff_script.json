@@ -1,0 +1,45 @@
+{"by": "fact-checker",
+ "signed": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "C19", "C20", "C21", "C22"],
+ "open_flags": [],
+ "claims": [
+  {"id": "C01", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals claims.json verbatim \"Concluded Date: 12/22/2026\", same reginfo.gov URL, text equals the claim."},
+  {"id": "C02", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim \"Concluded Action: Consistent with Change\", same URL. Label only, no change described."},
+  {"id": "C03", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim \"Received Date: 07/10/2026\", same URL."},
+  {"id": "C04", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals the two-date verbatim, same URL. Recomputed July 10th to December 22nd as 21+31+30+31+30+22 = 165. Derived, the page does not state the count."},
+  {"id": "C05", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim (RIN, Title, Stage), same URL."},
+  {"id": "C06", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim \"Completion of White House review does not mean that Part 108 has taken effect.\", same DRONELIFE URL. Not published rests on the blank reginfo.gov Publication Date noted in claims.json."},
+  {"id": "C07", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same URL, text carries the DRONELIFE credit. Not used in narration."},
+  {"id": "C08", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim (date, docket, notice), same Federal Register URL. Year kept, different calendar year."},
+  {"id": "C09", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim Section 1205 passage, same URL. Proposal language."},
+  {"id": "C10", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same URL. Proposal language, survival unknown."},
+  {"id": "C11", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim comment request, same URL."},
+  {"id": "C12", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same URL, text says the proposal. Draft figure only, not in narration."},
+  {"id": "C13", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same URL, text says the proposal. Draft figure only, not in narration."},
+  {"id": "C14", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim \"NOFO Release date: Monday, 12/21/2026\", same NOFO PDF URL."},
+  {"id": "C15", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim \"Total Amount Available for awards: up to $9,000,000.\", same URL."},
+  {"id": "C19", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim due date sentence, same URL."},
+  {"id": "C20", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same URL, up to 50 percent unless waived."},
+  {"id": "C21", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim, same simpler.grants.gov opportunity URL as claims.json."},
+  {"id": "C22", "verdict": "ok", "fix_quote": "", "fix_text": "", "why": "Quote equals verbatim eligibility passage, same URL. Says nothing about Alaska."}
+ ],
+ "lines": [
+  {"i": 0, "verdict": "fix", "replace_with": "One hundred sixty five days in review, Alaska's clause from the draft drone rule faces an unknown fate.", "why": "\"Alaska's clause in the federal drone rule\" presupposes the final rule contains an Alaska clause. C09 to C11 are 2025 proposal language and survival is unknown. Fix places the clause in the draft, 18 words, number in words 1 to 4, Alaska's word 8, clause word 9, 165 matches C04."},
+  {"i": 1, "verdict": "ok", "replace_with": "", "why": "C01 \"Concluded Date: 12/22/2026\" and C05 FAA final rule. December twenty second matches. White House review is DRONELIFE's own framing in C06."},
+  {"i": 2, "verdict": "fix", "replace_with": "Still, the final text isn't published or in effect, so the public can't read it yet.", "why": "C06 supports not published and not in effect. \"Nobody can read it\" overreaches, since OIRA reviewed the text and the FAA wrote it. 16 words."},
+  {"i": 3, "verdict": "ok", "replace_with": "", "why": "C08 August 7th, 2025 proposal, C10 \"it could, if adopted, affect intrastate aviation in Alaska\". Twenty twenty five matches."},
+  {"i": 4, "verdict": "ok", "replace_with": "", "why": "C11 \"FAA, therefore, specifically requests comments on whether there is justification for applying proposed rule differently in intrastate operations in Alaska.\" Inside Alaska renders intrastate, and That's why renders the source's therefore."},
+  {"i": 5, "verdict": "ok", "replace_with": "", "why": "C22 governmental entities with \"A Tribal government\", C19 due 02/19/2027. February nineteenth, twenty twenty seven matches. No Alaska claim for the grants."}
+ ],
+ "hook_options": [
+  {"i": 0, "verdict": "fix", "replace_with": "One hundred sixty five days in review, Alaska's clause from the draft drone rule faces an unknown fate.", "why": "Same as line 0. The clause is the 2025 draft's (C09 to C11), not a known part of the final rule."},
+  {"i": 1, "verdict": "fix", "replace_with": "One hundred sixty five days in review, and Alaska still can't read whether its draft clause survived.", "why": "\"its clause in the drone rule\" presupposes the clause survived into the final rule. Survival is unknown (C09 to C11), and the text is unpublished (C06). 17 words."},
+  {"i": 2, "verdict": "ok", "replace_with": "", "why": "C03 and C01 give 165 days (C04), ending December 22nd. FAA rule per C05. 18 words."}
+ ],
+ "beats": [
+  {"i": 0, "verdict": "fix", "replace_with": "The federal drone rule spent one hundred sixty five days in White House review, and whether the 2025 draft's Alaska clause survived is unknown.", "why": "\"Alaska's clause in it\" presupposes the clause is in the final rule. C09 to C11 are proposal language."},
+  {"i": 1, "verdict": "ok", "replace_with": "", "why": "C01 date, C02 label only with no change described, C05 BVLOS final rule."},
+  {"i": 2, "verdict": "fix", "replace_with": "The final text isn't published or in effect, so the public can't read it yet.", "why": "Same as line 2. Nobody overreaches C06."},
+  {"i": 3, "verdict": "fix", "replace_with": "The only public text is the August 7th, 2025 draft, which said the rule could affect intrastate aviation in Alaska.", "why": "\"The only text to read\" goes past the sources, since the final text exists but is unpublished. C08 and C10 support the rest."},
+  {"i": 4, "verdict": "ok", "replace_with": "", "why": "C11 comment request, with therefore from the source."},
+  {"i": 5, "verdict": "ok", "replace_with": "", "why": "C22 eligibility including Tribal governments, C19 February 19th, 2027, C14 the notice. No Alaska claim."}
+ ]}

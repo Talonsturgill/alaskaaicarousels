@@ -89,3 +89,12 @@
 - The critic's one fix is mechanical (fix_find/fix_replace, ig_fix_*), the copywriter applies it literally, so post_copy stays byte-for-byte. Copywriter returns {"status":"neither"} on a neither verdict (then step 3 neither path: rerun ONE director, cap one round, review-room check first).
 - Copywriter also writes search_title, search_description, instagram_caption, media_credits null, voice false. Slide corrections marked "MUST FIX" go to the art runner building out/2026-12-27/slides (not touched here).
 - Next runner: Phase 6 step 5 (caption.txt from post_copy, caption_check with --deck-summary, copy.json, style_lint first_comment, search_title uniqueness vs runs/*/copy.json, caption_check --copy last).
+
+## Phase 6 close
+- copywriter-1.json and critic-1.json parse. Winner A + critic fix. out/2026-12-27/caption.txt = post_copy byte for byte; caption_check --deck-summary PASS (874 chars, hook 105), style_lint clean on first_comment, document_title, search_title, search_description, instagram_caption; caption_check --copy LAST PASS, 0 fails 0 warns, 92 fields -> caption_report.json.
+- LOCKED out/2026-12-27/copy.json (copywriter keys + slides[] built from storyboard WITH the 3 corrections, voice false, IG 50 words, search_title 58 chars and unique). run_state copy done; checkpoint saved (note copy).
+- out/2026-12-27/slide_copy_corrections.json: 07 strip label UP TO 50 PERCENT, 07 body drops its first sentence, 09 line break; advisory 08 Federal Register row last or set off as pending. copy_sync_check fails until the slides take them.
+- Soft point left (caption is the room's): "The grant has a deadline." names the grant before introducing it.
+- Deck Reel room still round brief. Briefs: briefs/6-7-velocity-producer-1.md (SCRIPT: drafts room/brief_draft.json, room/beats_draft.json, out/2026-12-27/narration.json, lint, room/handoff.md; submits nothing, 0 Gemini) then briefs/6-8-fact-checker-1.md (writes room/signoff_script.json). Run them in order, no runner between.
+- Next runner: apply signoff (fixes into narration/brief/beats, relint --film, fact_check {by, signed, open_flags} on brief, {by, lines_sha256=scene_plan.sha_of(lines)} on narration), submit brief then beats, then brief the BUILD producer (step 3).
+- OPEN from earlier: No.145 ledger/captions.json entry missing (Phase 11 check).

@@ -1,0 +1,159 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "The FAA drone rule cleared one hundred sixty five days of White House review on December 22nd, but its text isn't published, so whether it keeps the 2025 draft's Alaska clause is unknown while the drone inspection grants, open to governments including Tribal governments, have a fixed date of February 19th, 2027.",
+ "viewer": "An Alaskan on LinkedIn or a phone who flies, works with or lives off aviation in a place roads don't reach, and who has not heard that the federal drone rule cleared review.",
+ "payoff_frame": "The rule's timeline with every step dated and the Federal Register publication box still blank, held beside the grant clock reading February 19th, 2027.",
+ "mandatories": [
+  "165 days said as the review's length, derived from July 10th and December 22nd (C03, C01, C04), never as a quote",
+  "The rule is not published and not in effect (C06); never final law, never takes effect",
+  "Consistent with Change is the label only; no change described (C02)",
+  "The Alaska clause is 2025 proposal language (C09 to C11); whether the final keeps it is unknown",
+  "1,320 pounds and 400 feet, if shown, are the 2025 draft's figures (C12, C13)",
+  "The December 7th deadline, if shown, is credited to DRONELIFE (C07)",
+  "The grants never mention Alaska; the Alaska stake is eligibility (C22) and the up to 75 percent request (C21); federal share up to 50 percent unless waived (C20)",
+  "No jobs, money or power stake claimed for the rule; Petersburg not in the film",
+  "Alaska map labels only from assets/geo/ak-gazetteer.json"
+ ],
+ "target_runtime_s": 34,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "OIRA concluded its review of the FAA final rule on beyond visual line of sight drone operations on December 22nd.",
+   "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+   "quote": "Concluded Date: 12/22/2026"
+  },
+  {
+   "id": "C02",
+   "text": "OIRA recorded its decision on the rule as \"Consistent with Change\".",
+   "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+   "quote": "Concluded Action: Consistent with Change"
+  },
+  {
+   "id": "C03",
+   "text": "OIRA received the final rule for review on July 10th.",
+   "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+   "quote": "Received Date: 07/10/2026"
+  },
+  {
+   "id": "C04",
+   "text": "The rule spent 165 days in OIRA review.",
+   "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+   "quote": "Received Date: 07/10/2026 ... Concluded Date: 12/22/2026"
+  },
+  {
+   "id": "C05",
+   "text": "The reviewed action is the final rule stage of FAA RIN 2120-AL82, titled Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight Operations.",
+   "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211",
+   "quote": "RIN: 2120-AL82 ... Title: Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight Operations ... Stage: Final Rule"
+  },
+  {
+   "id": "C06",
+   "text": "The final rule has not yet been published and is not in effect.",
+   "source_url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/",
+   "quote": "Completion of White House review does not mean that Part 108 has taken effect."
+  },
+  {
+   "id": "C07",
+   "text": "According to DRONELIFE, the statutory deadline for publishing the rule passed on December 7th.",
+   "source_url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/",
+   "quote": "December 7 marked the passing of the statutory deadline for publication"
+  },
+  {
+   "id": "C08",
+   "text": "The FAA published the proposed rule on August 7th, 2025 as Notice No. 25-07 in docket FAA-2025-1908.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "Thursday, August 7, 2025 ... Docket No. FAA-2025-1908 ... Notice No. 25-07"
+  },
+  {
+   "id": "C09",
+   "text": "The proposal cited Section 1205 of the FAA Reauthorization Act of 1996, which requires the FAA to weigh how far Alaska is not served by transportation modes other than aviation.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "Section 1205 of FAA Reauthorization Act of 1996 (110 Stat. 3213) requires the Administrator, when modifying 14 CFR regulations in a manner affecting intrastate aviation in Alaska, to consider the extent to which Alaska is not served by transportation modes other than aviation"
+  },
+  {
+   "id": "C10",
+   "text": "The FAA wrote that the proposed rule could, if adopted, affect intrastate aviation in Alaska.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "Because this proposed rule would apply to UAS operations for various applications expected in Alaska (e.g., aerial surveying, civic interest, etc.), it could, if adopted, affect intrastate aviation in Alaska."
+  },
+  {
+   "id": "C11",
+   "text": "The FAA asked for comments on whether the rule should apply differently to intrastate operations in Alaska.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "FAA, therefore, specifically requests comments on whether there is justification for applying proposed rule differently in intrastate operations in Alaska."
+  },
+  {
+   "id": "C12",
+   "text": "The proposal covered unmanned aircraft weighing up to 1,320 pounds including anything attached or carried.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "where the UA weighs not greater than 1,320 pounds (including anything attached to, or carried by the UA)"
+  },
+  {
+   "id": "C13",
+   "text": "The proposal said operations would be conducted primarily below 400 feet above ground level unless the Administrator authorized higher.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt",
+   "quote": "operations would be conducted primarily below 400 feet AGL (unless authorized by the Administrator to go higher)"
+  },
+  {
+   "id": "C14",
+   "text": "USDOT released the FY2026 Drone Infrastructure Inspection Grant funding notice on December 21st.",
+   "source_url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+   "quote": "NOFO Release date: Monday, 12/21/2026"
+  },
+  {
+   "id": "C15",
+   "text": "Up to $9 million is available for the grants.",
+   "source_url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+   "quote": "Total Amount Available for awards: up to $9,000,000."
+  },
+  {
+   "id": "C19",
+   "text": "Applications are due February 19th, 2027 at 5 p.m. Eastern Time.",
+   "source_url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+   "quote": "Application submission due date: Friday, 02/19/2027 at 5:00 p.m. Eastern Time."
+  },
+  {
+   "id": "C20",
+   "text": "The federal share may not exceed 50 percent of total project cost unless the Secretary grants a waiver.",
+   "source_url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+   "quote": "The Federal share may not exceed 50 percent of total project cost unless the Secretary grants a waiver"
+  },
+  {
+   "id": "C21",
+   "text": "A lead applicant may request a federal share of up to 75 percent.",
+   "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365",
+   "quote": "A lead applicant may request an increase in the Federal share up to 75 percent."
+  },
+  {
+   "id": "C22",
+   "text": "Only governmental entities can apply, and Tribal governments are among the eligible applicants.",
+   "source_url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf",
+   "quote": "Eligible applicants are limited to governmental entities as defined in Section 912(h)(3) of Pub. L. No. 118-63. ... A Tribal government."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C19",
+   "C20",
+   "C21",
+   "C22"
+  ],
+  "open_flags": []
+ }
+}

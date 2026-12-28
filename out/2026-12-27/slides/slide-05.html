@@ -75,12 +75,30 @@ window.renderReady = (async () => {
   const f = 675 / Math.tan(VFOV / 2 * Math.PI / 180);
   const worldH = (x, z) => { const p = proj.invert([x, z]); if (!p) return NaN; return Hm(p[0], p[1]); };
   const landY = (x, z) => { const h = worldH(x, z); return h > 0 ? h / 1000 * EXAG : -0.04; };
-  /* the sheet rides over the land: 3 km [design] over a wide, dilated reading of the relief */
-  const sheetY = (x, z) => {
-    let m = 0;
-    for (let a = 0; a < 8; a++) { const r = 9, h = landY(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r); if (h > m) m = h; }
-    return LIFT + Math.max(m, landY(x, z)) * 0.9;
-  };
+  /* the sheet rides over the land: 3 km [design] over a wide, dilated and then smoothed reading
+   * of the relief, held on a 6 km grid so the surface stays a calm sheet and never a tent */
+  const sheetY = (() => {
+    const C = 6, R0 = 480, N = Math.ceil(2 * R0 / C) + 1, x0 = cam0[0] - R0, z0 = cam0[1] - R0;
+    let g = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      let m = 0; const x = x0 + i * C, z = z0 + j * C;
+      for (const [a, b] of [[0, 0], [-2, -2], [2, -2], [-2, 2], [2, 2]]) { const h = landY(x + a, z + b); if (h > m) m = h; }
+      g[j * N + i] = m;
+    }
+    const pass = (src, r, op) => { const out = new Float32Array(N * N);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let acc = op === 'max' ? 0 : 0, n = 0;
+        for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { const jj = j + dj, ii = i + di; if (jj < 0 || ii < 0 || jj >= N || ii >= N) continue;
+          const v = src[jj * N + ii]; if (op === 'max') { if (v > acc) acc = v; } else { acc += v; n++; } }
+        out[j * N + i] = op === 'max' ? acc : acc / n; }
+      return out; };
+    g = pass(g, 3, 'max'); g = pass(g, 3, 'avg'); g = pass(g, 3, 'avg'); g = pass(g, 2, 'avg');
+    return (x, z) => {
+      const fx = Math.max(0, Math.min(N - 1.001, (x - x0) / C)), fz = Math.max(0, Math.min(N - 1.001, (z - z0) / C));
+      const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j;
+      const a = g[j * N + i], b = g[j * N + i + 1], c = g[(j + 1) * N + i], d = g[(j + 1) * N + i + 1];
+      return LIFT + 0.95 * ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v);
+    };
+  })();
   /* the sheet's cast: the light runs to the southeast, so a point is shaded when the point
    * up-light of it, by the lift over tan(26), lies under the sheet */
   const KW = AKSM.keyWorld(), castRun = LIFT / Math.tan(AKSM.KEY.el * Math.PI / 180);
@@ -118,7 +136,7 @@ window.renderReady = (async () => {
       dc[i * 3] = c.r; dc[i * 3 + 1] = c.g; dc[i * 3 + 2] = c.b;
     }
     dome.geometry.setAttribute('color', new THREE.BufferAttribute(dc, 3)); env.add(dome);
-    const strip = new THREE.Mesh(new THREE.PlaneGeometry(60, 3.2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFF1DC').multiplyScalar(2.4), side: THREE.DoubleSide }));
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(26, 0.7), new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFF1DC').multiplyScalar(1.6), side: THREE.DoubleSide }));
     const sa = hr + 0.05, se = 12 * Math.PI / 180;
     strip.position.set(Math.sin(sa) * 40 * Math.cos(se), Math.sin(se) * 40, -Math.cos(sa) * 40 * Math.cos(se));
     strip.lookAt(0, 0, 0); env.add(strip);
@@ -131,11 +149,11 @@ window.renderReady = (async () => {
   const tgt = [cam0[0] + fwd[0] * 120, 0, cam0[1] + fwd[1] * 120];
   key.position.set(tgt[0] + KW[0] * 600, KW[1] * 600, tgt[2] + KW[2] * 600);
   key.target.position.set(tgt[0], 0, tgt[2]);
-  key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  key.castShadow = false;
   Object.assign(key.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, near: 10, far: 1400 });
   key.shadow.bias = -0.0006; key.shadow.normalBias = 0.4;
   R.scene.add(key); R.scene.add(key.target);
-  R.scene.add(new THREE.HemisphereLight(new THREE.Color(0.42, 0.56, 0.72), new THREE.Color('#0B1622'), 0.55));
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color(0.50, 0.58, 0.66), new THREE.Color("#0B1622"), 0.5));
 
   /* terrain: the camera fan from 14 km to the horizon, snow on the relief, tundra showing on the
    * lowest ground, shaded only by the key and the sky */
@@ -153,7 +171,7 @@ window.renderReady = (async () => {
       return base.map(v => v * sh);
     } });
   const landM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.35 });
-  const landMesh = new THREE.Mesh(land, landM); landMesh.castShadow = true; landMesh.receiveShadow = true; R.scene.add(landMesh);
+  const landMesh = new THREE.Mesh(land, landM); landMesh.castShadow = false; landMesh.receiveShadow = false; R.scene.add(landMesh);
 
   /* water: one plane at sea level, dark and a little glossy, so the low streak lies on it */
   const water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0B2033'), roughness: 0.55, metalness: 0, envMapIntensity: 0.18 }));
@@ -215,10 +233,14 @@ window.renderReady = (async () => {
 
   /* THE SHEET: one clear surface lifted 3 km [design] over the bay, its front lip at 40 km */
   const sheetGeo = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 22, d0: LIP_D, d1: 460, rows: 220, cols: 240, height: (x, z) => sheetY(x, z) });
-  const sheetM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), metalness: 0, roughness: 0.05,
-    transmission: 0.9, thickness: 0.4, ior: 1.57, clearcoat: 1, clearcoatRoughness: 0.04,
-    envMapIntensity: 1.5, transparent: true, opacity: 1, side: THREE.DoubleSide, depthWrite: false });
+  /* glass in two passes: a faint body that tints what is under it, and a specular-only skin
+   * (black albedo, additive) so the reflection is not scaled down by the body's opacity */
+  const sheetM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.9, metalness: 0,
+    transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0 });
   const sheet = new THREE.Mesh(sheetGeo, sheetM); sheet.renderOrder = 80; R.scene.add(sheet);
+  const skinM = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.06,
+    ior: 1.57, envMapIntensity: 0.12, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide });
+  const skin = new THREE.Mesh(sheetGeo, skinM); skin.renderOrder = 82; R.scene.add(skin);
   /* the lip: a bevelled edge 0.5 km deep and 0.18 km thick that catches the key */
   const lipPts = [], LIPN = 160, lhalf = 22 * Math.PI / 180;
   for (let i = 0; i <= LIPN; i++) { const b = hr - lhalf + 2 * lhalf * i / LIPN; const x = cam0[0] + Math.sin(b) * LIP_D, z = cam0[1] - Math.cos(b) * LIP_D; lipPts.push([x, sheetY(x, z), z, b]); }
@@ -233,8 +255,8 @@ window.renderReady = (async () => {
       idx.push(a + 2, b + 2, a, a, b + 2, b);      // front face toward the camera
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-    const lipM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.12, metalness: 0, transmission: 0.55, thickness: 0.2, ior: 1.57,
-      clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.2, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    const lipM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
+      envMapIntensity: 1.8, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
     const lip = new THREE.Mesh(g, lipM); lip.renderOrder = 81; R.scene.add(lip);
   }
 
@@ -281,11 +303,11 @@ window.renderReady = (async () => {
     const bs = project(bbW[0], 0, bbW[1]);
     const lb = document.getElementById('lBB'); lb.style.left = (bs[0] - 60).toFixed(1) + 'px'; lb.style.top = (bs[1] - 16).toFixed(1) + 'px';
 
-    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.06,
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.15, saturation: 0.72, contrast: 1.08,
       lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.16,
       bloom: { threshold: 0.82, strength: 0.16, radius: 6 }, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
 
-    /* THE TRIM: the coast as it lies under the sheet, drawn on the sheet. Where the sheet first
+    /* THE TRIM: the coast as it lies under the sheet, traced at the waterline it describes. Where the sheet first
      * covers the Nushagak shore the phantom dash brightens to full gold for three dashes; the
      * dashes ahead of it stay at 40 percent. Never solid. */
     const runs = [];
@@ -294,8 +316,8 @@ window.renderReady = (async () => {
       ring.forEach(([lon, lat]) => {
         const w = proj([lon, lat]), d = distOf(w[0], w[1]);
         const b = Math.atan2(w[0] - cam0[0], -(w[1] - cam0[1])) - hr;
-        const ok = d > LIP_D + 2 && d < 260 && Math.abs(b) < 0.33;
-        if (ok) { const s = project(w[0], sheetY(w[0], w[1]) + 0.05, w[1]); if (!s[2] && s[0] > -20 && s[0] < 1100) { cur.push([s[0], s[1]]); return; } }
+        const ok = d > LIP_D + 16 && d < 260 && Math.abs(b) < 0.33;
+        if (ok) { const s = project(w[0], 0.05, w[1]); if (!s[2] && s[0] > -20 && s[0] < 1100) { cur.push([s[0], s[1]]); return; } }
         if (cur.length > 3) runs.push(cur); cur = [];
       });
       if (cur.length > 3) runs.push(cur);

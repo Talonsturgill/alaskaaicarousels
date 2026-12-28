@@ -1,0 +1,56 @@
+{
+ "beats": [
+  {
+   "summary": "The federal drone rule spent one hundred sixty five days in White House review, and whether the 2025 draft's Alaska clause survived is unknown.",
+   "traces_to": [
+    "C03",
+    "C01",
+    "C04",
+    "C09",
+    "C10"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The White House finished reviewing the FAA beyond visual line of sight rule on December 22nd, marked Consistent with Change.",
+   "traces_to": [
+    "C01",
+    "C02",
+    "C05"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The final text isn't published or in effect, so the public can't read it yet.",
+   "traces_to": [
+    "C06"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The only public text is the August 7th, 2025 draft, which said the rule could affect intrastate aviation in Alaska.",
+   "traces_to": [
+    "C08",
+    "C09",
+    "C10"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The FAA therefore asked for comments on whether the rule should apply differently inside Alaska.",
+   "traces_to": [
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The drone inspection grants do have a date, open to governments with Tribal governments among them, due February 19th, 2027.",
+   "traces_to": [
+    "C14",
+    "C19",
+    "C22"
+   ]
+  }
+ ],
+ "payoff_frame": "The rule's timeline with every step dated and the Federal Register publication box still blank, held beside the grant clock reading February 19th, 2027."
+}
