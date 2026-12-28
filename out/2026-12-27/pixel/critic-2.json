@@ -1,0 +1,105 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a in this dossier",
+    "transcription": [
+      "SECTION 1205, FAA REAUTHORIZATION ACT OF 1996",
+      "\"the extent to which Alaska is not served by transportation modes other than aviation\"",
+      "The FAA's 2025 proposal cited it. The law has the FAA weigh that whenever it changes rules that affect flying within Alaska.",
+      "GALENA",
+      "MCGRATH",
+      "BETHEL",
+      "Yukon River",
+      "Kuskokwim River",
+      "Bering Sea",
+      "03 / 09",
+      "alaskaaihq.com",
+      "60°48'N 161°45'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "quote set on five lines at 48 px (dossier field 10)", "rendered": "three lines at about 56 px, line 1 ends on 'not' (\"...Alaska is not / served by...\"). Words verbatim, layout only", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the westcoast land mass (delta lowland plus the uplands east of it), hachure over soft hillshade", "where": "x 110-1080, y 0-1350; delta plate x 110-560, y 680-1200", "why": "Of the four things the plan names, only the river casings rendered as planned. (1) The delta lowland, the largest single shape near the focal point, is a flat #4A5A66 plate with almost no strokes (r2c1, r3c1). (2) Over the uplands the 'ranked hachure' reads as scattered short dashes. The white lit dashes curl into rings around minima (r2c2, x 760-1000, y 460-620) and the dark dashes run in rows along the ridge trend rather than down the fall line, so the modelling comes from the blurred hillshade beneath and not from the strokes. (3) The planned sea-smoke graded over the Bering side is not there: the sea is uniform dark mottle with no lit tops (r3c1, x 0-400, y 900-1350)."},
+      "c": {"ok": false, "where": "x 0-400, y 1150-1350 (sea), and x 110-560, y 680-1200 (delta plate)", "why": "4a promised quiet ranked strokes on the flats, the Kuskokwim running off the bottom edge, and sea-smoke graded over the Kuskokwim Bay shore. What rendered: the river stops at y 1225, short of the bottom edge (r3c1, x 357). The delta is a flat plate. The bay and sea below the coast are an eventless dark field more than 200 px tall that the dossier does not reserve as a quiet zone. The right half (x 540-1080, y 900-1350) is modelled, so the band is half delivered."},
+      "d": {"ok": false, "where": "r1c1 x 180-540, y 330-365; r1c2 x 540-1005, y 50-130; r3c2 x 775-1040, y 1245-1335", "why": "Three reserve edges show at 100 percent. (1) A horizontal stripe of hachure, one row deep, is pinched between the quote rect and the body rect (r1c1, y 330-365): a seam cut by the two rect reserves. (2) A soft dark rectangle is punched around the kicker and counter over the land (r1c2). (3) A dark smudged rectangle is punched around the coordinates footer (r3c2), and it reads as a hole in the terrain."}
+    },
+    "checklist_results": [
+      {"item": "the quote is verbatim C09 and in straight quotes", "pass": true},
+      {"item": "no hachure stroke under the quote or body (reserve visible as calm fog)", "pass": true},
+      {"item": "Bethel, McGrath, Galena placed where geo_check puts them", "pass": false},
+      {"item": "Kuskokwim cased and exiting the bottom edge", "pass": false},
+      {"item": "gold only on the coastline scribe and the counter tick", "pass": true},
+      {"item": "no number about roads, communities or air travel anywhere", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "Kuskokwim River, x 357, y 1040-1225 (r3c1)", "problem": "The river stops at y 1225, about 125 px above the bottom edge, so the dossier's grid violation ('the Kuskokwim exits the bottom edge') and checklist item 4 both fail. The line just ends in the bay.", "fix": "In slide-03.html, extend the least-cost trace past Bethel to a gazetteer-free exit point below the frame (for example, add a terminal node at design (330, 1380) or carry the polyline on to y 1370) and let the SVG clip it, so the cased river runs off the bottom edge."},
+      {"severity": "major", "where": "delta lowland plate, x 110-560, y 680-1200", "problem": "The largest shape near the focal point is a flat #4A5A66 fill. Ranked hachure has dropped every stroke on the flats, so the delta reads as a plate, which 4a says it must never be.", "fix": "Lower the hachure flat threshold and keep a minimum density on low slope: AK.rankHachure minLen 2 with a floor of about 15 percent stroke probability on the flats in #5E6C72, or lay a fine engraved tone (thaw-lake stipple or 0.8 px contour lines from the 2 m DEM contour) over the land film inside the delta. Add a 1 to 2 L* tonal grade from coast to interior."},
+      {"severity": "major", "where": "hachure field over the uplands, x 540-1080, y 0-1350 (r1c2, r2c2, r3c2)", "problem": "The strokes read as scattered fur. White lit dashes form rings around depressions, and dark dashes run in rows along the ridge trend instead of down the fall line, so the marks cross the form rather than follow it, and the modelling comes from the blurred hillshade beneath.", "fix": "Orient every stroke on the smoothed DEM's gradient (fall line), not on a jittered angle, and rank length and weight by slope times shade: lit strokes only on NW-facing slopes (shade > 0.6), lee strokes 1.4 to 1.8 px on SE faces. Drop the ring-forming lit dashes on near-zero slope. Halve the blurred hillshade's opacity so the strokes carry the relief."},
+      {"severity": "major", "where": "Bering Sea and Kuskokwim Bay, x 0-640, y 600-1350", "problem": "There is no sea-smoke: the depth plan's graded fog with lit tops toward the key is not visible. The sea is a uniform dark mottle, and the 'atmosphere' depth cue is missing.", "fix": "Add the sea-smoke layer as planned: #2C4C5E fog with alpha graded from 0.55 at the coast to 0.15 offshore, an exp2 falloff from the shoreline distance field, and a 6 to 10 px lit rim (#4F7184) on the NW side of each fog lobe, drawn under the coast scribe."},
+      {"severity": "major", "where": "reserve rectangles: kicker and counter x 540-1005, y 50-130; coordinates x 775-1040, y 1245-1335; stroke stripe x 180-540, y 330-365", "problem": "Hard-edged rect reserves show as dark punched boxes and as a lone one-row stripe of hachure between the quote and the body.", "fix": "Replace the rect reserves with one feathered mask (blur 24 px) around the union of the quote and body rects, and widen it so it reaches from y 120 to y 580 with no gap. For the kicker, counter and coordinates, drop the reserve and rely on F.calmFixtures ink, or feather the mask to 30 px so it fades without a visible box."},
+      {"severity": "major", "where": "'Bering Sea' label, x 50-155, y 1180-1225 (r3c1)", "problem": "The water label sits on top of the hachured island at the lower left (Nunivak, unlabelled). A sea name lettered over land is a cartographic error, and the label also sits on busy strokes.", "fix": "Move the 'Bering Sea' label onto open water, for example design (150, 1290) left-aligned at x 80 below the island, or into the clear sea at (90, 1000), and set it along a gentle curve."},
+      {"severity": "major", "where": "'Yukon River' label, x 590-650, y 680-790 (r2c2)", "problem": "The rotated italic label is struck through by the river line itself at 'Yukon' ('Yukon River' collides with the casing at about design (620, 740)).", "fix": "Offset the label 18 to 24 px perpendicular to the tangent on the east side of the river, with startOffset moved downstream to a straight reach (around design y 820-900), so no glyph overlaps the casing."},
+      {"severity": "polish", "where": "place dots: Bethel (430, 1040), McGrath (926, 719), Galena (840, 425)", "problem": "All three render 160 to 200 px below the dossier's positions ((430, 880), (930, 520), (790, 250)), and the focal point has moved from the third point (360, 900) to (430, 1040). Relative geography looks right, so either the projection extent moved or the dossier numbers were wrong.", "fix": "Run geo_check.py plot on the built map.json. If it is correct, record the new positions in BUILD RECONCILIATION. If the extent drifted, shift the conic translate up about 170 px so Bethel sits near y 880."},
+      {"severity": "polish", "where": "Yukon and Kuskokwim ends at the Galena and McGrath dots", "problem": "Both traces end at the town dots and the Yukon has a sharp hook at about (585, 735). Uniform-width lines that end at towns read as routes or cables (the reason 07 cut its rivers).", "fix": "Carry both traces past the towns and off the north and east edges (or fade them out over 40 px), smooth with window 15 to remove the hook, and taper the casing width downstream (white line 2.0 to 2.8 px)."}
+    ],
+    "strengths": [
+      "The quote is verbatim, straight-quoted, Instrument Serif, and reads cleanly at 432 px over dark ground.",
+      "The gold phantom scribe is fine and dashed, and it hugs the delta coastline only. The gold budget is respected.",
+      "The cased rivers (dark bed, white line) are crisp, and Bethel at the river mouth is a clear destination for the eye.",
+      "The place lettering (Archivo wide caps) is legible over the terrain at both sizes."
+    ],
+    "score_0_10": 5.5
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a in this dossier",
+    "transcription": [
+      "THE 2025 DRAFT, NOT THE FINAL",
+      "The draft's ceiling",
+      "followed the ground.",
+      "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
+      "400 FT ABOVE GROUND, THE DRAFT'S LINE",
+      "BETHEL",
+      "MCGRATH",
+      "DENALI",
+      "ANCHORAGE",
+      "VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS",
+      "04 / 09",
+      "alaskaaihq.com",
+      "62°57'N 155°36'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the engraved cut face from Bethel to Anchorage with the Denali spike", "where": "x 0-1080, y 835-1350", "why": "The lit NW face and dense lee read well, and so do the lit lip and the cyan hairline. But three plan items did not survive the build. The swell by tone is missing: the lines are a near-uniform thin weight and thin out and dim with depth instead of thickening (r3c1, r3c2). The lay runs parallel to the profile, not at the 28 deg lay angle. There is no bedrock grain. The result reads as a ridgeline plot, not a cut solid."},
+      "c": {"ok": false, "where": "x 0-720, y 540-990 (sky band between body and ground line)", "why": "The lower third itself is modelled: lay, lit lip, lee under the range, running off three edges. But about 450 px of empty sky gradient sits between the body text and the ground line, outside the dossier's calm zone (y 80-600). The depth plan's far range silhouette band in aerial haze (#1E3550, DEM sampled 60 km north) was meant to sit there, and it rendered only as one isolated ghost bump at (855, 890) and a faint one near McGrath."},
+      "d": {"ok": false, "where": "r3c2 x 786-792, y 840-1350; r3c1 x 240-260 and x 425-500, y 640-760; r3c1 and r3c2 y 1300-1350", "why": "(1) A hard vertical seam runs from Denali's crest straight to the bottom edge, where the lit lay and the lee lay meet in a crease. It cuts across the form of a solid that should be continuous below the surface. (2) Faint dark vertical ghost streaks run through the lay under the profile's minor bumps (r3c1). (3) In the deepest rows the white lines break into dashes and a faint diagonal moire shows (r3c1 bottom left, r3c2 bottom)."}
+    },
+    "checklist_results": [
+      {"item": "the hairline is visible over the whole profile at 432 px and is the same thickness everywhere", "pass": true},
+      {"item": "labels in order Bethel, McGrath, Denali, Anchorage, positions from the sampled polyline", "pass": true},
+      {"item": "the cut face runs off left, right and bottom", "pass": true},
+      {"item": "400 FT and 1,320 pounds both say the draft's", "pass": true},
+      {"item": "the scale stamp is present", "pass": true},
+      {"item": "gold only on the west-end tick and the counter tick", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "'BETHEL' label x 26-165, y 960-980; 'ANCHORAGE' label x 820-1051, y 958-980", "problem": "Both labels break the 80 px side margins (machine QA WARN confirmed at the crops). The 'A' of ANCHORAGE also sits against Denali's lee profile line at about (825, 975).", "fix": "Keep the ticks at their true profile x. Set the BETHEL label at x 80, left-aligned, with a 1.2 px #A9B6C0 dogleg leader to its tick at x 35. Set the ANCHORAGE label text-anchor end at x 1000, at y 945 (above the ghost peak), with a leader to its tick at x 1044. That clears the lee slope."},
+      {"severity": "major", "where": "cut face, x 0-1080, y 1005-1350", "problem": "The lay has no swell: lines are about 1 px everywhere, thin out and dim toward the bottom (the dossier asks for them to thicken with depth), run parallel to the ground rather than at 28 deg, and carry no bedrock grain. It reads as a ridgeline plot, not an engraved solid.", "fix": "In the slide's engraving loop, set stroke width = 0.6 + 1.8 * (1 - shade) * depthT (depthT 0 at the lip to 1 at y 1350), so lines swell to 2.4 px in lee and at depth. Rotate the lay field by 28 deg below a 40 px lip band. Add a second, finer bedrock grain pass (pitch 6 px, 0.5 px, alpha 0.25, angle -12 deg) under the main lay."},
+      {"severity": "major", "where": "vertical seam under Denali, x 786-792, y 840-1350", "problem": "The lit and lee halves meet in a hard vertical crease that runs from the crest to the bottom edge, reading as a fold or a stitch rather than continuous rock.", "fix": "Decay the lee/lit split with depth: blend the shade term toward 0.5 over the first 120 px below the profile (shadeAtDepth = mix(shade, 0.5, smoothstep(0, 120, depthBelowSurface))), so the seam dissolves below the mountain."},
+      {"severity": "major", "where": "sky band x 0-720, y 540-990", "problem": "About 450 px of empty gradient sits outside the declared calm zone. The planned far range haze band behind the cut did not render (only one ghost bump at (855, 890)).", "fix": "Draw the far range silhouette as planned: sample the state DEM along the same polyline offset 60 km north, at the same 40x scale, and fill it #1E3550 at alpha 0.55 with a 0.8 px lit top edge (#4F7184) from x 0 to 1080, sitting 20 to 90 px above the ground line, so the whole width has a receding plane behind the cut."},
+      {"severity": "polish", "where": "dark ghost streaks in the lay, r3c1 x 240-260 and x 425-500, y 640-760; dashed or moire deep rows, y 1300-1350", "problem": "Faint vertical dark streaks and broken, dashed lines with a diagonal moire show in the deep rows at 100 percent.", "fix": "Raise the minimum line alpha at depth to 0.35 and draw with continuous paths (no dasharray from the fade), and snap the line pitch to 3.0 device px or above at 2x so the rows don't alias against the grain tile."},
+      {"severity": "polish", "where": "scale stamp, x 80-773, y 1225-1245", "problem": "The stamp was moved from the dossier's (80, 990) into the cut face, and the white lay lines run through its letters. It is readable at 100 percent but fussy at 432 px, and it carries the honesty statement.", "fix": "Give the stamp a feathered #0B2033 knockout (12 px pad, blur 8), or move it to the sky at (80, 940) as the dossier placed it."},
+      {"severity": "polish", "where": "Denali crest (788, 837)", "problem": "The crest is about 165 px above the base, not the planned about 265 px. At the stamped 40x that implies about 3.5 km of smoothed relief. The stamp is honest only if 40x is the factor actually applied.", "fix": "Confirm the vertical factor in the slide script equals 40 after smoothing. If the two smoothing passes cut the peak, keep 40x and note in BUILD RECONCILIATION that the profile is smoothed, or reduce to one pass."}
+    ],
+    "strengths": [
+      "A very clear headline and body hierarchy. The headline is top third, the mass bottom third, and the eye goes headline, body, crest, off right.",
+      "The lit NW face of Denali against the dense lee is a striking focal point, and the cyan hairline hugging the profile makes the thesis ('the ceiling follows the ground') visible at 432 px.",
+      "The annotation leader drops straight to the crest and is legible. The gold is spent only on the west-end tick and the counter.",
+      "The cut face runs off left, right and bottom as planned."
+    ],
+    "score_0_10": 6.8
+  }
+]

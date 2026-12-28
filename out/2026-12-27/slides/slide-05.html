@@ -17,8 +17,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #lKS{text-shadow:0 0 14px rgba(5,14,26,0.85),0 0 6px #0B2033,0 0 3px #0B2033,0 0 1px #0B2033}
 .wl{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:32px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #0B2033,0 0 3px #0B2033}
 #stamp{right:80px;top:1226px;font-size:18px;line-height:22px;color:#A9B6C0}
-#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right}
-#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-shadow:0 0 6px #0B2033,0 0 12px #0B2033,0 0 2px #0B2033;text-align:right}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-shadow:0 0 6px #0B2033,0 0 12px #0B2033,0 0 2px #0B2033;text-transform:none}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the phantom Alaska trim line and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -75,7 +75,8 @@ window.renderReady = (async () => {
   const hr = HEAD * Math.PI / 180, fwd = [Math.sin(hr), -Math.cos(hr)];
   const f = 675 / Math.tan(VFOV / 2 * Math.PI / 180);
   const worldH = (x, z) => { const p = proj.invert([x, z]); if (!p) return NaN; return Hm(p[0], p[1]); };
-  const landY = (x, z) => { const h = worldH(x, z); return h > 0 ? h / 1000 * EXAG : -0.04; };
+  const landY = (x, z) => { const h = worldH(x, z); if (!(h > 0)) return -0.04;
+    const e = EXAG * (1 - 0.5 * AKSM.smooth(110, 170, Math.hypot(x - cam0[0], z - cam0[1]))); return h / 1000 * e; };
   /* the sheet rides over the land: 3 km [design] over a wide, dilated and then smoothed reading
    * of the relief, held on a 6 km grid so the surface stays a calm sheet and never a tent */
   const sheetY = (() => {
@@ -102,16 +103,16 @@ window.renderReady = (async () => {
   })();
   /* the sheet's cast: the light runs to the southeast, so a point is shaded when the point
    * up-light of it, by the lift over tan(26), lies under the sheet */
-  const KW = AKSM.keyWorld(), castRun = LIFT / Math.tan(AKSM.KEY.el * Math.PI / 180);
+  const KW = AKSM.keyWorld(), castRun = LIFT * 2.6 / Math.tan(AKSM.KEY.el * Math.PI / 180);
   const kh = Math.hypot(KW[0], KW[2]), toKey = [KW[0] / kh, KW[2] / kh];
   const distOf = (x, z) => Math.hypot(x - cam0[0], z - cam0[1]);
-  const underSheet = (x, z) => AKSM.smooth(LIP_D - 0.6, LIP_D + 0.6, distOf(x, z));
+  const underSheet = (x, z) => AKSM.smooth(LIP_D - 1.2, LIP_D + 1.2, distOf(x, z));
   const inCast = (x, z) => underSheet(x + toKey[0] * castRun, z + toKey[1] * castRun);
 
   if (!AKT.webglOK()) { flat(); return finish(null); }
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 2 });
   const cam = R.camera;
-  cam.fov = VFOV; cam.near = 0.5; cam.far = 1400; cam.updateProjectionMatrix();
+  cam.fov = VFOV; cam.near = 0.5; cam.far = 3400; cam.updateProjectionMatrix();
   cam.position.set(cam0[0], CAMH, cam0[1]);
   const pr = PITCH * Math.PI / 180;
   cam.lookAt(cam0[0] + fwd[0] * Math.cos(pr) * 100, CAMH - Math.sin(pr) * 100, cam0[1] + fwd[1] * Math.cos(pr) * 100);
@@ -121,9 +122,21 @@ window.renderReady = (async () => {
   const sg = sky.getContext('2d'), sgr = sg.createLinearGradient(0, 0, 0, 1350);
   sgr.addColorStop(0, '#08162A'); sgr.addColorStop(0.22, '#0C1C33'); sgr.addColorStop(0.281, '#1E3550'); sgr.addColorStop(1, '#1E3550');
   sg.fillStyle = sgr; sg.fillRect(0, 0, 8, 1350);
-  const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
-  R.scene.background = skyTex;
-  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0042);
+  {
+    /* a world dome centred on the camera, so the horizon is continuous with the fogged land */
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(2000, 96, 192), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true, fog: false, depthWrite: false }));
+    const dp = dome.geometry.attributes.position, dc = new Float32Array(dp.count * 3);
+    const zen = new THREE.Color('#08162A'), mid = new THREE.Color('#0B1A31'), hor = new THREE.Color('#283E58');
+    for (let i = 0; i < dp.count; i++) {
+      const e = Math.asin(Math.max(-1, Math.min(1, dp.getY(i) / 2000))) * 180 / Math.PI;
+      const t = Math.pow(Math.max(0, Math.min(1, e / 18)), 0.75), c = (t < 0.35 ? hor.clone().lerp(mid, t / 0.35) : mid.clone().lerp(zen, (t - 0.35) / 0.65));
+      dc[i * 3] = c.r; dc[i * 3 + 1] = c.g; dc[i * 3 + 2] = c.b;
+    }
+    dome.geometry.setAttribute('color', new THREE.BufferAttribute(dc, 3));
+    dome.position.set(cam0[0], CAMH, cam0[1]); dome.renderOrder = -10; R.scene.add(dome);
+  }
+  R.scene.background = new THREE.Color('#1E3550');
+  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0030);
 
   /* environment: the same twilight dome with one long low softbox ahead of the camera, which
    * is what the sheet and the water reflect as a streak */
@@ -159,30 +172,30 @@ window.renderReady = (async () => {
   /* terrain: the camera fan from 14 km to the horizon, snow on the relief, tundra showing on the
    * lowest ground, shaded only by the key and the sky */
   const lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
-  const cSnow = lin('#DCE4E9'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72');
+  const cSnow = lin('#E4EBEF'), cMid = lin('#9EAEB8'), cTun = lin('#74848C');
   AK.reseed(SEED);
-  const land = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 22, d0: 14, d1: 460, rows: 430, cols: 470,
+  const land = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 22, d0: 14, d1: 1500, rows: 760, cols: 620,
     height: (x, z) => landY(x, z),
     colour: (x, z, y) => {
       if (y <= 0) return lin('#0B2033');
       const h = y / EXAG * 1000, n = AK.fbm2(x * 0.08, z * 0.08, { octaves: 3 });
       const t = AKSM.smooth(20, 260, h + n * 60);
       const base = t < 0.5 ? cTun.map((v, i) => v + (cMid[i] - v) * t * 2) : cMid.map((v, i) => v + (cSnow[i] - v) * (t - 0.5) * 2);
-      const sh = 1 - 0.16 * inCast(x, z);
+      const sh = 1 - 0.45 * inCast(x, z);
       return base.map(v => v * sh);
     } });
   const landM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.35 });
   const landMesh = new THREE.Mesh(land, landM); landMesh.castShadow = false; landMesh.receiveShadow = false; R.scene.add(landMesh);
 
   /* water: one plane at sea level, dark and a little glossy, so the low streak lies on it */
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0B2033'), roughness: 0.55, metalness: 0, envMapIntensity: 0.18 }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(3600, 3600), new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0B2033'), roughness: 0.55, metalness: 0, envMapIntensity: 0.18 }));
   water.rotation.x = -Math.PI / 2; water.position.set(cam0[0], 0, cam0[1]); water.receiveShadow = true; R.scene.add(water);
 
   /* the fog: three banks, each a heightfield of sea-smoke built as stacked layers that the land
    * rises out of. Bank one near (off the bottom edge), bank two in the middle with the lit top
    * the quote sits on, bank three thin against the coast. Heights 0.7, 1.1, 0.4 km [design]. */
   const BANKS = [
-    { d0: 14, d1: 34, top: 0.7, layers: 9, alpha: 0.30, freq: 0.10 },
+    { d0: 14, d1: 36, top: 0.7, layers: 9, alpha: 0.34, freq: 0.10 },
     { d0: 27, d1: 78, top: 1.1, layers: 10, alpha: 0.24, freq: 0.06 },
     { d0: 66, d1: 118, top: 0.4, layers: 7, alpha: 0.22, freq: 0.05 } ];
   const cBody = AKSM.hex('#2C4C5E'), cTop = AKSM.hex('#4F7184'), cLit = AKSM.hex('#7E9DB0');
@@ -196,7 +209,9 @@ window.renderReady = (async () => {
       for (let i = 0; i < TW; i++) {
         const b = hr - half + 2 * half * i / (TW - 1), x = cam0[0] + Math.sin(b) * d, z = cam0[1] - Math.cos(b) * d;
         const n = 0.5 + 0.5 * AK.warp2(x * B.freq + bi * 17.3, z * B.freq - bi * 9.1, 0.8, { octaves: 4 });
-        dens[j * TW + i] = Math.max(0, Math.min(1, (n - 0.18) * 1.5)) * band;
+        /* open water breaks: long leads in the smoke where the sea shows through */
+        const lead = AKSM.smooth(0.03, 0.09, Math.abs(AK.fbm2(x * B.freq * 0.18 + 3.1 * bi, z * B.freq * 0.5, { octaves: 1 })));
+        dens[j * TW + i] = Math.max(0, Math.min(1, (n - 0.18) * 1.5)) * band * (bi === 0 ? lead : 1);
         wx[j * TW + i] = x; wz[j * TW + i] = z;
       }
     }
@@ -213,10 +228,10 @@ window.renderReady = (async () => {
         const gx = (dens[Math.min(TW * TH - 1, k + 1)] - dens[Math.max(0, k - 1)]);
         const gz = (dens[Math.min(TW * TH - 1, k + TW)] - dens[Math.max(0, k - TW)]);
         const face = Math.max(0, -(gx * 0.8 + gz * 0.6) * 6);
-        const topness = AKSM.smooth(0.45, 1, lt);
+        const topness = AKSM.smooth(0.3, 1, lt);
         let col = AKSM.mix(cBody, cTop, topness);
-        col = AKSM.mix(col, cLit, Math.min(1, face) * topness * 0.8);
-        const sh = 1 - 0.38 * inCast(wx[k], wz[k]);
+        col = AKSM.mix(col, cLit, Math.min(1, 0.25 + face) * topness * 0.9);
+        const sh = 1 - 0.5 * inCast(wx[k], wz[k]);
         /* a thin bright caustic just outside the cast's edge, where the sheet's lip focuses */
         const edge = inCast(wx[k] - toKey[0] * 0.9, wz[k] - toKey[1] * 0.9) - inCast(wx[k], wz[k]);
         col = col.map(v => Math.min(255, v * sh + Math.max(0, edge) * 70 * topness));
@@ -233,15 +248,15 @@ window.renderReady = (async () => {
   });
 
   /* THE SHEET: one clear surface lifted 3 km [design] over the bay, its front lip at 40 km */
-  const sheetGeo = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 22, d0: LIP_D, d1: 460, rows: 220, cols: 240, height: (x, z) => sheetY(x, z) });
+  const sheetGeo = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 22, d0: LIP_D, d1: 1500, rows: 320, cols: 240, height: (x, z) => sheetY(x, z) });
   /* glass in two passes: a faint body that tints what is under it, and a specular-only skin
    * (black albedo, additive) so the reflection is not scaled down by the body's opacity */
-  const sheetM = new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.9, metalness: 0,
-    transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0 });
+  /* glass: a near-black albedo, the read carried by what it reflects (no pale diffuse shell) */
+  const sheetM = AKT.mat.glass({ opacity: 0.08, roughness: 0.1, envMapIntensity: 1.1 });
   const sheet = new THREE.Mesh(sheetGeo, sheetM); sheet.renderOrder = 80; R.scene.add(sheet);
   const skinM = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.06,
     ior: 1.57, envMapIntensity: 0.12, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide });
-  const skin = new THREE.Mesh(sheetGeo, skinM); skin.renderOrder = 82; R.scene.add(skin);
+  /* no additive skin: fog on an additive layer adds the haze colour twice and milks the far bay */
   /* the lip: a bevelled edge 0.5 km deep and 0.18 km thick that catches the key */
   const lipPts = [], LIPN = 160, lhalf = 22 * Math.PI / 180;
   for (let i = 0; i <= LIPN; i++) { const b = hr - lhalf + 2 * lhalf * i / LIPN; const x = cam0[0] + Math.sin(b) * LIP_D, z = cam0[1] - Math.cos(b) * LIP_D; lipPts.push([x, sheetY(x, z), z, b]); }
@@ -304,24 +319,45 @@ window.renderReady = (async () => {
     const bs = project(bbW[0], 0, bbW[1]);
     const lb = document.getElementById('lBB'); lb.style.left = (bs[0] - 60).toFixed(1) + 'px'; lb.style.top = (bs[1] + 10).toFixed(1) + 'px';
 
-    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.15, saturation: 0.72, contrast: 1.08,
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.12, saturation: 0.72, contrast: 1.08,
       lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.16,
       bloom: { threshold: 0.82, strength: 0.16, radius: 6 }, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+
+    /* the sheet's face: a faint cool sheen only beyond the lip, strongest just behind it, so the
+     * clear layer reads as a surface without washing the bay under it; then the lip's lee and rim */
+    { const lipS = []; lipPts.forEach(([x, y, z]) => { const q = project(x, y + 0.02, z); if (!q[2]) lipS.push(q); });
+      const lee = []; lipPts.forEach(([x, y, z]) => { const q = project(x, y - 0.18, z); if (!q[2]) lee.push(q); });
+      if (lipS.length > 2) {
+        cx.save(); cx.beginPath(); cx.moveTo(lipS[0][0], lipS[0][1]); lipS.forEach(q => cx.lineTo(q[0], q[1]));
+        cx.lineTo(1100, 360); cx.lineTo(-20, 360); cx.closePath(); cx.clip();
+        cx.globalCompositeOperation = 'screen';
+        const ly = lipS[lipS.length >> 1][1];
+        const gs = cx.createLinearGradient(0, ly, 0, 380); gs.addColorStop(0, 'rgba(143,200,220,0.13)'); gs.addColorStop(0.2, 'rgba(143,200,220,0.045)'); gs.addColorStop(0.75, 'rgba(143,200,220,0.018)'); gs.addColorStop(1, 'rgba(143,200,220,0)');
+        cx.fillStyle = gs; cx.fillRect(0, 360, 1080, ly - 340);
+        cx.filter = 'blur(12px)'; cx.strokeStyle = 'rgba(207,230,238,0.06)'; cx.lineWidth = 30;
+        cx.beginPath(); cx.moveTo(-20, ly - 150); cx.quadraticCurveTo(540, ly - 200, 1100, ly - 250); cx.stroke();
+        cx.restore();
+        const line = (P, w, col, blur) => { cx.save(); cx.lineWidth = w; cx.strokeStyle = col; cx.lineCap = 'round'; if (blur) cx.filter = 'blur(' + blur + 'px)';
+          cx.beginPath(); P.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke(); cx.restore(); };
+        line(lee.map(q => [q[0], q[1] + 3]), 4, 'rgba(5,14,26,0.5)', 2);
+        cx.save(); cx.globalCompositeOperation = 'screen'; line(lipS, 10, 'rgba(143,227,240,0.10)', 5); line(lipS, 1.5, 'rgba(143,227,240,0.8)', 0); cx.restore();
+      } }
 
     /* THE TRIM: the coast as it lies under the sheet, traced at the waterline it describes. Where the sheet first
      * covers the Nushagak shore the phantom dash brightens to full gold for three dashes; the
      * dashes ahead of it stay at 40 percent. Never solid. */
     const runs = [];
+    const keep = r => { if (r.length < 4) return false; const xs = r.map(p => p[0]), ys = r.map(p => p[1]); return Math.max(...xs) - Math.min(...xs) > 90 || Math.max(...ys) - Math.min(...ys) > 60; };
     ak.features.forEach(ft => (ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates).forEach(poly => poly.forEach(ring => {
       let cur = [];
       ring.forEach(([lon, lat]) => {
         const w = proj([lon, lat]), d = distOf(w[0], w[1]);
         const b = Math.atan2(w[0] - cam0[0], -(w[1] - cam0[1])) - hr;
-        const ok = d > LIP_D + 16 && d < 260 && Math.abs(b) < 0.33;
+        const ok = d > 100 && d < 260 && Math.abs(b) < 0.33;
         if (ok) { const s = project(w[0], 0.05, w[1]); if (!s[2] && s[0] > -20 && s[0] < 1100) { cur.push([s[0], s[1]]); return; } }
-        if (cur.length > 3) runs.push(cur); cur = [];
+        if (keep(cur)) runs.push(cur); cur = [];
       });
-      if (cur.length > 3) runs.push(cur);
+      if (keep(cur)) runs.push(cur);
     })));
     const focus = DOTS['Dillingham'];
     cx.save(); cx.lineCap = 'butt'; cx.lineWidth = 2.2; cx.setLineDash(AKSM.TRIM_DASH);

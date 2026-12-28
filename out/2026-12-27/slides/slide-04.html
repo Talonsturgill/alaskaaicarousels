@@ -15,8 +15,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #ann{font-size:24px;line-height:28px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A,0 0 1px #08162A}
 #stamp{left:80px;top:1226px;font-size:16px;line-height:20px;color:#A9B6C0;text-shadow:0 0 6px #050E1A,0 0 2px #050E1A}
-#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#6A7A86;text-align:right;text-shadow:0 0 6px #050E1A}
-#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#6A7A86;text-transform:none;text-shadow:0 0 6px #050E1A}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-align:right;text-shadow:0 0 6px #050E1A}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-transform:none;text-shadow:0 0 6px #050E1A}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"one tick where the hairline meets the coast at the west end and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -71,13 +71,15 @@ window.renderReady = (async () => {
     const L = legs[2]; return L.ip(1 + (km - L.d0 - L.d) / L.d);
   };
   const xOfKm = km => (km + MARGIN) / KMPX;
-  const N = 1081, prof = new Float32Array(N), farP = new Float32Array(N);
+  const N = 1081, prof = new Float32Array(N), farP = new Float32Array(N), farQ = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     const km = i * KMPX - MARGIN, ll = lonlatAt(km), h = dem.sampleCubic(ll[0], ll[1]);
     prof[i] = Math.max(0, isNaN(h) ? 0 : h);
     const f = d3.geoDestination ? null : null;
-    const lln = [ll[0], ll[1] + 60 / 111.2];                                     // the same line 60 km north, for the far band
-    const hf = dem.sampleCubic(lln[0], lln[1]); farP[i] = Math.max(0, isNaN(hf) ? 0 : hf);
+    let hm = 0, hm2 = 0;                                                            // the ranges behind the cut: highest ground 30 to 160 km off the line
+    for (const o of [30, 50, 70, 90, 110]) for (const sg of [1, -1]) { const hf = dem.sampleCubic(ll[0], ll[1] + sg * o / 111.2); if (hf > hm) hm = hf; }
+    for (const o of [130, 160, 190]) for (const sg of [1, -1]) { const hf = dem.sampleCubic(ll[0], ll[1] + sg * o / 111.2); if (hf > hm2) hm2 = hf; }
+    farP[i] = hm; farQ[i] = hm2;
   }
   const gy = i => BASE - prof[Math.max(0, Math.min(N - 1, i))] / MPX;
   const gyx = x => { const i = Math.max(0, Math.min(N - 2, Math.floor(x))), u = x - i; return gy(i) * (1 - u) + gy(i + 1) * u; };
@@ -86,11 +88,14 @@ window.renderReady = (async () => {
   const sk = cx.createLinearGradient(0, 0, 0, BASE);
   sk.addColorStop(0, '#08162A'); sk.addColorStop(0.55, '#0D1D35'); sk.addColorStop(1, '#1E3550');
   cx.fillStyle = sk; cx.fillRect(0, 0, 1080, 1350);
-  cx.beginPath(); cx.moveTo(0, BASE);
-  for (let i = 0; i < N; i++) cx.lineTo(i, BASE - 6 - farP[i] / MPX * 0.92);
-  cx.lineTo(1080, BASE); cx.closePath();
-  const fb = cx.createLinearGradient(0, 760, 0, BASE); fb.addColorStop(0, '#2A4562'); fb.addColorStop(1, '#1E3550');
-  cx.fillStyle = fb; cx.fill();
+  const sm = (A, r) => { const o = new Float32Array(N); for (let i = 0; i < N; i++) { let a = 0, n = 0; for (let k = -r; k <= r; k++) { const j = i + k; if (j >= 0 && j < N) { a += A[j]; n++; } } o[i] = a / n; } return o; };
+  const fP = sm(farP, 6), fQ = sm(farQ, 9);
+  const band = (A, lift, sc, fill, alpha, rim) => {
+    cx.beginPath(); cx.moveTo(0, BASE); for (let i = 0; i < N; i++) cx.lineTo(i, BASE - lift - A[i] / MPX * sc); cx.lineTo(1080, BASE); cx.closePath();
+    cx.globalAlpha = alpha; cx.fillStyle = fill; cx.fill(); cx.globalAlpha = 1;
+    cx.strokeStyle = rim; cx.lineWidth = 0.8; cx.beginPath(); for (let i = 0; i < N; i++) i ? cx.lineTo(i, BASE - lift - A[i] / MPX * sc) : cx.moveTo(i, BASE - lift - A[i] / MPX * sc); cx.stroke(); };
+  band(fQ, 34, 0.62, '#1B3352', 0.9, 'rgba(79,113,132,0.4)');
+  band(fP, 14, 0.8, '#24405F', 0.95, 'rgba(110,145,165,0.75)');
 
   /* the cut face: a dark inked solid under the ground line */
   cx.beginPath(); cx.moveTo(0, 1350); for (let i = 0; i < N; i++) cx.lineTo(i, gy(i)); cx.lineTo(1080, 1350); cx.closePath();
@@ -99,24 +104,51 @@ window.renderReady = (async () => {
   /* the lay: white lines that follow the ground, spaced 3.2 px [design] at the lip and opening with
    * depth, each line swelled by the light it carries: the lit lip, the slope facing the key, and
    * a long dense lee under the range east of Denali */
-  const slopeAt = x => (gyx(x + 4) - gyx(x - 4)) / 8;                            // screen dy/dx; negative rises to the right
+  const slopeAt = x => (gyx(x + 4) - gyx(x - 4)) / 8;
+  const BL = [0, 6, 14, 28, 50, 80].map(r => { const o = new Float32Array(N); for (let i = 0; i < N; i++) { let a = 0, n = 0; for (let k = -r; k <= r; k++) { a += gy(Math.max(0, Math.min(N - 1, i + k))); n++; } o[i] = a / n; } return o; });
+  const gyd = (x, dep) => { const t = Math.min(4.999, dep / 45), k = Math.floor(t), u = t - k, i = Math.max(0, Math.min(N - 1, Math.round(x)));
+    return BL[k][i] * (1 - u) + BL[k + 1][i] * u; };                            // screen dy/dx; negative rises to the right
   AK.reseed(SEED);
   let depth = 0, k = 0;
-  while (depth < 360) {
-    const pitch = 3.2 + depth * 0.012;
+  while (depth < 230) {
+    const pitch = 3.2 + depth * 0.008;
     depth += pitch; k++;
     let prev = null;
     for (let x = -4; x <= 1084; x += 3) {
-      const g = gyx(x), y = g + depth * (1 + 0.0009 * (BASE - g)) + 1.8 * AK.fbm2(x * 0.01, k * 0.37, { octaves: 2 });
+      const g = gyd(x, depth), y = g + depth * (1 + 0.0009 * (BASE - g)) + 1.8 * AK.fbm2(x * 0.01, k * 0.37, { octaves: 2 });
       const s = slopeAt(x), facing = Math.max(-1, Math.min(1, -s * 3));             // rises to the right: faces west, toward the key
       const lip = Math.exp(-depth / 46), deep = Math.min(1, depth / 300);
       const lee = Math.max(0, -facing) * Math.exp(-depth / 160);
       const light = Math.max(0, Math.min(1, 0.22 + 0.62 * lip + 0.22 * facing * Math.exp(-depth / 120) - 0.18 * lee - 0.12 * deep));
-      const w = 0.35 + 2.1 * light;
-      if (prev) { cx.strokeStyle = 'rgba(230,236,239,' + (0.35 + 0.6 * light).toFixed(3) + ')'; cx.lineWidth = w; cx.beginPath(); cx.moveTo(prev[0], prev[1]); cx.lineTo(x, y); cx.stroke(); }
+      const fadeA = 1 - AKSM.smooth(90, 230, depth), dT = Math.min(1, depth / 230);
+      const w = 0.6 + 1.8 * Math.max(lip, (1 - light) * dT * 0.7, light * 0.6);
+      if (prev) { cx.strokeStyle = 'rgba(230,236,239,' + ((0.38 + 0.55 * light) * fadeA).toFixed(3) + ')'; cx.lineWidth = w; cx.beginPath(); cx.moveTo(prev[0], prev[1]); cx.lineTo(x, y); cx.stroke(); }
       prev = [x, y];
     }
   }
+  /* the deep lay at 28 degrees [design], below the lip band: white lines that swell with depth and in
+   * lee, continuous paths so no row breaks into dashes */
+  { const a = -28 * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+    for (let o = -900; o < 1800; o += 3.6) {
+      let path = [];
+      const flush = () => { for (let i = 1; i < path.length; i++) { const [x0, y0, w0, a0] = path[i - 1], [x1, y1] = path[i];
+          cx.strokeStyle = 'rgba(230,236,239,' + a0.toFixed(3) + ')'; cx.lineWidth = w0; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke(); } path = []; };
+      for (let t = -200; t < 1700; t += 3) {
+        const x = nx * o + ux * t, y = 1350 + ny * o + uy * t + 1.2 * AK.fbm2(t * 0.02, o * 0.05, { octaves: 2 });
+        if (x < -6 || x > 1086 || y > 1356) { flush(); continue; }
+        const dep = y - gyx(x); if (dep < 40) { flush(); continue; }
+        const s = slopeAt(x), lee = Math.max(0, Math.min(1, s * 3)), dT = Math.min(1, dep / 320), fin = AKSM.smooth(40, 150, dep);
+        path.push([x, y, 0.6 + 1.8 * dT * (0.55 + 0.45 * lee) * 0.8, Math.max(0.0, (0.22 + 0.2 * dT - 0.12 * lee) * fin)]);
+      }
+      flush();
+    }
+    /* bedrock grain, -12 deg, fine */
+    const b = 12 * Math.PI / 180, bx = Math.cos(b), by = Math.sin(b);
+    cx.lineWidth = 0.5;
+    for (let o = -200; o < 1600; o += 6) { cx.beginPath(); let on = false;
+      for (let t = -100; t < 1300; t += 6) { const x = t * bx, y = o + t * by; const dep = y - gyx(x);
+        if (dep > 60 && y < 1356 && x > -6 && x < 1086) { on ? cx.lineTo(x, y) : cx.moveTo(x, y); on = true; } else on = false; }
+      cx.strokeStyle = 'rgba(207,222,230,0.12)'; cx.stroke(); } }
   /* the crossing lay at 28 degrees [design], only in the deep and the lee, so the dark there carries lozenges */
   const ca = 28 * Math.PI / 180, cdx = Math.cos(ca), cdy = Math.sin(ca);
   for (let o = -800; o < 1500; o += 4.4) {
@@ -125,8 +157,8 @@ window.renderReady = (async () => {
       const x = o + t * cdx, y = 1350 - t * cdy * 2.2; if (x < -4 || x > 1084 || y < 600) { prev = null; continue; }
       const dep = y - gyx(x); if (dep < 30) { prev = null; continue; }
       const s = slopeAt(x), lee = Math.max(0, s * 3);
-      const dark = Math.min(1, dep / 260) * 0.6 + Math.min(1, lee) * 0.5;
-      if (dark < 0.35) { prev = null; continue; }
+      const dark = Math.min(1, lee) * 0.6 * Math.exp(-dep / 260);
+      if (dark < 0.3) { prev = null; continue; }
       if (prev) { cx.strokeStyle = 'rgba(5,14,26,' + Math.min(0.85, dark * 0.8).toFixed(3) + ')'; cx.lineWidth = 0.6 + dark * 0.9; cx.beginPath(); cx.moveTo(prev[0], prev[1]); cx.lineTo(x, y); cx.stroke(); }
       prev = [x, y];
     }
@@ -147,14 +179,17 @@ window.renderReady = (async () => {
 
   /* labels at each point's own position on the cut */
   const proj = AKSM.frameProj([-153, 62], 2.6, [540, 675]);
-  const labs = {};
+  const labs = {}, LL = [];
   PTS.forEach(([name, ll], i) => {
     const km = i === 0 ? 0 : legs[i - 1].d0 + legs[i - 1].d, x = xOfKm(km), y = gyx(x);
     AKGeo.place(proj, gaz, name, name.toUpperCase());
     const el = document.getElementById('l' + name), w = el.getBoundingClientRect().width;
-    let lx = x - w / 2; lx = Math.max(24, Math.min(1056 - w, lx));
-    el.style.left = lx.toFixed(1) + 'px'; el.style.top = (y - OFF - 48).toFixed(1) + 'px';
-    cx.strokeStyle = 'rgba(169,182,192,0.9)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x, y - OFF - 16); cx.lineTo(x, y - OFF - 4); cx.stroke();
+    let lx = x - w / 2, ly = y - OFF - 48;
+    cx.strokeStyle = 'rgba(169,182,192,0.9)'; cx.lineWidth = 1.2; cx.lineCap = 'butt';
+    if (lx < 80) { lx = 80; ly = y - OFF - 74; cx.beginPath(); cx.moveTo(x, y - OFF - 4); cx.lineTo(x, ly + 14); cx.lineTo(lx - 6, ly + 14); cx.stroke(); LL.push({ target: name + ' on the cut', at: [x, y], to: [x, y - OFF - 4], from: [lx - 6, ly + 14], label: name.toUpperCase() }); }
+    else if (lx + w > 1000) { lx = 1000 - w; ly = 742; cx.beginPath(); cx.moveTo(x, y - OFF - 4); cx.lineTo(x, ly + 14); cx.lineTo(1006, ly + 14); cx.stroke(); LL.push({ target: name + ' on the cut', at: [x, y], to: [x, y - OFF - 4], from: [1006, ly + 14], label: name.toUpperCase() }); }
+    else { cx.beginPath(); cx.moveTo(x, y - OFF - 16); cx.lineTo(x, y - OFF - 4); cx.stroke(); }
+    el.style.left = lx.toFixed(1) + 'px'; el.style.top = ly.toFixed(1) + 'px';
     labs[name] = [x, y];
   });
 
@@ -162,12 +197,12 @@ window.renderReady = (async () => {
   let ci = 0; for (let i = 0; i < N; i++) if (prof[i] > prof[ci]) ci = i;
   const crest = [ci, gy(ci) - OFF];
   const ann = document.getElementById('ann'), aw = ann.getBoundingClientRect().width;
-  const ax = Math.min(1000 - aw, crest[0] - aw + 40), ay = crest[1] - 150;
+  const ax = Math.max(80, crest[0] - aw - 50), ay = crest[1] - 150;
   ann.style.left = ax + 'px'; ann.style.top = ay + 'px';
-  const from = [ax + aw - 40, ay + 34], to = [crest[0] - 2, crest[1] - 4];
+  const from = [ax + aw - 70, ay + 34], to = [crest[0] - 2, crest[1] - 4];
   cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1.2; cx.lineCap = 'butt';
   cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
-  window.__akLeaders = [{ target: 'the hairline over Denali crest', at: crest, to: to, from: from, label: ann.textContent }];
+  window.__akLeaders = [{ target: 'the hairline over Denali crest', at: crest, to: to, from: from, label: ann.textContent }].concat(LL);
   /* the label for Denali sits above the crest; keep it clear of the leader */
   const dl = document.getElementById('lDenali'); dl.style.left = (crest[0] + 14) + 'px'; dl.style.top = (crest[1] - 40) + 'px';
 
@@ -176,6 +211,8 @@ window.renderReady = (async () => {
   cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1;
   cx.beginPath(); cx.moveTo(dx0 - 8, gw0 - OFF); cx.lineTo(dx0 + 8, gw0 - OFF); cx.moveTo(dx0 - 8, gw0); cx.lineTo(dx0 + 8, gw0); cx.stroke();
 
+  { const r = document.getElementById('stamp').getBoundingClientRect(); AKPOST.reserve(cx, [[r.left - 6, r.top - 4, r.width + 12, r.height + 8]], { color: '#071726', feather: 22, strength: 0.6 });
+    for (const id of ['site', 'coord']) { const q = document.getElementById(id).getBoundingClientRect(); AKPOST.reserve(cx, [[q.left - 4, q.top - 3, q.width + 8, q.height + 6]], { color: '#071726', feather: 18, strength: 0.55 }); } }
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.12, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
   /* the one gold tick: where the hairline meets the coast at the section's west end */
   const gx = 14, gyy = gyx(gx) - OFF;

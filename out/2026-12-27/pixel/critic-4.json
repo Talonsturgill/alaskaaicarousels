@@ -1,0 +1,223 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a is not stated in this dossier",
+    "transcription": [
+      "USDOT, DECEMBER 21ST, THE DAY BEFORE",
+      "07 / 09",
+      "The rule's Alaska answer has no",
+      "date. $9 million in drone grants",
+      "does.",
+      "Up to 15 projects at $250,000 to $4.5 million each.",
+      "Only governments can apply, and Tribal governments",
+      "are among them. Applications are due February 19th,",
+      "2027 at 5 p.m. Eastern.",
+      "TOTAL PROJECT COST",
+      "FEDERAL SHARE UP TO 50 PERCENT",
+      "UP TO 75 PERCENT ON REQUEST",
+      "DRONES MUST MEET SECTION 1825, FY2024 NDAA",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [
+      {
+        "expected": "line 1 'The rule's Alaska answer has no date.' / line 2 '$9 million in drone grants does.' (copy.json lines[1], lines[2])",
+        "rendered": "'The rule's Alaska answer has no' / 'date. $9 million in drone grants' / 'does.'",
+        "severity": "minor"
+      },
+      {
+        "expected": "storyboard strip label 'FEDERAL SHARE 50 PERCENT'",
+        "rendered": "'FEDERAL SHARE UP TO 50 PERCENT' (matches copy.json and the copy chamber correction, so not a defect)",
+        "severity": "minor"
+      }
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the cost strip, a pale grey bar x 121-1080, y 871-987",
+        "where": "x 121-1080, y 871-987 (crops r2c1, r2c2, r3c1, r3c2)",
+        "why": "It has a thin lit top rim, a dark contact line and a soft cast, but the CRAFT PLAN material is a CLEAR strip (alpha 0.28, specular 0.6) and it renders as an opaque matte grey slab. No relief shows through it, there is no specular streak and no refraction offset, and at the 432 thumb it reads as a plain flat bar. The material is a plan item that did not survive the build. The bevel is also inconsistent: an inner lower band runs inside the 0 to 50 segment only (r3c1, y 960-985) and stops at the score."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 1060-1350",
+        "why": "4a promised the Yukon engraved across lit uplands below the strip. The rivers were cut (reconciliation row), and nothing replaced them. What is left under the strip note is about 290 px of soft generic snow mottling with no event: no river, no ridge line, no place-specific form. It is modelled tone but eventless, and it doesn't read as the Interior."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 120-1080, y 1000-1020 (crops r3c1 y 200-240, r3c2 y 190-230); x 120-170, y 987-1015 (r3c1 x 240-330)",
+        "why": "At 100 percent the cast has a hard terminator. About 45 px below the strip's lower edge, the shadow ends on a sharp horizontal seam with a lit shelf of snow beyond it, running the full width parallel to the strip. It reads as a mask or reserve edge in the relief, not a soft offset cast. The left-end cast corner is a hard-edged diagonal wedge with the same problem. The type and the paper tooth up top are clean (r1c1, r1c2), with no banding."
+      }
+    },
+    "checklist_results": [
+      {"item": "the 50 percent score at exactly 440 px and the 75 percent end at exactly 660 px from the strip's start (measured about 438 and 659 from a strip start near x 121)", "pass": true},
+      {"item": "the strip's cast is two-part and lands on lit relief", "pass": false},
+      {"item": "body in six lines, clear of the strip labels (4 lines, ends near y 580, labels start near y 810)", "pass": true},
+      {"item": "no gold on the frame except the counter tick", "pass": true},
+      {"item": "no slide string says the grant names Alaska", "pass": true},
+      {"item": "February 19th, 2027 keeps its year; December 21st has none", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "headline, x 80-1000, y 130-380",
+        "problem": "The headline wraps 'The rule's Alaska answer has no / date. $9 million in drone grants / does.' This splits the 'no date' / 'does' antithesis that is the slide's whole turn, leaves 'does.' as a one-word orphan, and runs line 1 to the right margin (the machine QA WARN). The authored lines are one sentence per line.",
+        "fix": "Force the authored break: put a <br> after 'date.' and set AK.fitText to maxLines 2, font-size 74 px (75 at most). At 81 px 'The rule's Alaska answer has no date.' measures about 977 px, so 74 px puts it near 895 px, inside the 920 max width. Keep leading 1.04. Each sentence then holds one line."
+      },
+      {
+        "severity": "major",
+        "where": "cost strip, x 121-1080, y 871-987",
+        "problem": "The clear PETG strip renders opaque matte grey. No relief transmits, there is no specular, and the inner lower bevel band appears only in the 0 to 50 segment. Cause b fails.",
+        "fix": "In the akbench clear material, drop the strip albedo opacity to the dossier's alpha 0.28 over the relief sample, so the snow relief shows through at reduced contrast. Add a 0.6 specular streak along the top bevel from the az 315 key (a 6 px lit rim plus a 2 px #8FE3F0 glint), offset the transmitted relief 2 px toward the southeast for refraction, and run the 6 px lee bevel on the bottom edge across the full length so it doesn't stop at the 440 px score."
+      },
+      {
+        "severity": "major",
+        "where": "cast under the strip, x 120-1080, y 987-1020",
+        "problem": "The cast ends on a hard horizontal seam with a lit shelf beyond it, and the left end shows a hard diagonal wedge. It isn't the soft offset cast 4a names. Cause d fails.",
+        "fix": "Feather the offset cast mask with a Gaussian blur of at least 18 px (design) and let it fall off to zero instead of clipping. Remove any height-field reserve or flattening under the strip footprint plus its cast offset, so the relief stays continuous under the shadow. Keep the 2 px contact seam tight at the strip edge only."
+      },
+      {
+        "severity": "major",
+        "where": "lower third, x 0-1080, y 1060-1350",
+        "problem": "With the Yukon cut, the band under the strip note is generic mottled snow with no event. Cause c fails.",
+        "fix": "Restore an event that doesn't read as a cable. Re-trace the Yukon by #130 as an engraved casing, a lit north bank and lee south bank 1.5 px each in #E6ECEF / #39444D at 0.5, with no stroke on the water body. Or raise the uplands' relief exaggeration in y 1060-1350 so one lit northwest-facing ridge line crosses the band. Either way it should run off the left and right edges."
+      },
+      {
+        "severity": "polish",
+        "where": "upper calm zone, x 0-1080, y 0-600, and the dark diffuse band x 600-1080, y 590-700",
+        "problem": "The calm zone reads as textured navy paper, not the low-passed Interior relief, and a broad dark diagonal shadow cuts across the right side above the strip with no visible caster.",
+        "fix": "Lower the #0B2033 multiply from 0.55 to about 0.45 so the smoothed relief reads faintly as land, and clamp the low-pass relief's lee so no single shadow exceeds about 0.15 L* swing in y 560-760."
+      },
+      {
+        "severity": "polish",
+        "where": "thumb, body line 3",
+        "problem": "The takeaway's date, February 19th, 2027, lives only in 32 px body text, which is about 10 px at 432. The thumb carries 'grants have a date' but not the date.",
+        "fix": "Optional: set 'February 19th, 2027' in the body at wght 600 so it survives the thumb."
+      }
+    ],
+    "strengths": [
+      "The share encoding is exact: the score sits at 440 px and the phantom run ends at 660 px, with the far quarter exiting right as the tease.",
+      "The phantom 50 to 75 dash is gold-free #F4F8FF, which respects the trim-line budget.",
+      "The label knockouts are crisp and well above 7:1, and the leaders land on the score lines.",
+      "Gold is only the counter tick. Kicker, counter and footer fixtures are correct.",
+      "The paper tooth in the top half is clean at 100 percent, with no banding."
+    ],
+    "score_0_10": 6.3
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a is not stated in this dossier",
+    "transcription": [
+      "08 / 09",
+      "Every step has a date",
+      "except publication.",
+      "1  AUGUST 7TH, 2025  Proposal published",
+      "2  JULY 10TH  OIRA received the final rule",
+      "3  DECEMBER 7TH  Statutory deadline passed, per DRONELIFE",
+      "4  DECEMBER 21ST  Drone inspection grant notice",
+      "5  DECEMBER 22ND  OIRA review concluded",
+      "6  FEBRUARY 19TH, 2027  Grant applications due, 5 p.m. Eastern",
+      "7  APRIL 5TH, 2027  Grant awards expected",
+      "8  FEDERAL REGISTER  Not yet published",
+      "1  2  3  4  5  6  7 (scale keys)",
+      "TIME SCALE, ONE TICK EVERY 30 DAYS",
+      "GOLD DASH, AN ALASKA DISTINCTION,",
+      "UNKNOWN UNTIL PUBLISHED",
+      "alaskaaihq.com",
+      "58°18'N 134°25'W"
+    ],
+    "transcription_diffs": [
+      {
+        "expected": "row text 'Statutory deadline passed, per DRONELIFE' at the row-text size (Archivo 30 px)",
+        "rendered": "the same words at a visibly smaller size (about 25 px), a fourth type size on a frame capped at three",
+        "severity": "minor"
+      }
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the legend cartouche, x 62-1018, y 121-1178",
+        "where": "x 62-1018, y 121-1178 (rim in crops r1c1 x 120-140, r1c2 x 940-960, r3c1 y 540-560, r3c2 y 540-560)",
+        "why": "It renders as a flat #0E2238 rectangle with a uniform thin blue rim on all four sides and a soft drop shadow outside the bottom and right edges. A drop shadow says raised panel, not a plate struck INTO the sheet. There is no lit top and left rim against a lee bottom and right rim, no inset depth, and no Lambert or Blinn shading on the edge radius. It reads as the raw default rectangle with box-shadow that the zoom test forbids."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-540, y 1180-1350 (r3c1 y 560-900); x 100-980, y 940-1000 (scale bar)",
+        "why": "4a promised a struck foot with the time scale bar engraved into it (lit upper rim, lee lower rim). The bar renders as flat white ticks on a 1 px rule on the flat field, with no rim and no engraving. Below the cartouche, the left half is a 170 px band of uniform horizontal sea hatch with only the site fixture in it, so 4a's relief does not run off the left and bottom edges there. The right half, x 540-1080, has real engraved relief."
+      },
+      "d": {
+        "ok": false,
+        "where": "r1c2 x 480-570, y 0-230 (design x 780-825, y 0-115); r2c1 x 0-120, y 340-700 (design x 0-60, y 620-800); r2c2 x 960-1080, y 350-900 (design x 1020-1080, y 625-900); r3c2 x 0-130, y 600-900 (design x 540-605, y 1200-1350)",
+        "why": "At 100 percent the white-line engraving has stair-step aliasing. Line ends terminate in pixel blocks along every land and sea boundary, and the coast against the flat sea at the top right is a hard stepped reserve edge. In r2c1 the lay breaks into blocky square cells. The lay is near horizontal everywhere instead of the declared 28 deg, so it runs across the coastal ridges rather than with them, and the swelled highlights read as noise blobs, not mountains and fjords."
+      }
+    },
+    "checklist_results": [
+      {"item": "seven dated rows in date order, then the Federal Register row last with no tick", "pass": true},
+      {"item": "seven ticks at the x positions in field 8 (measured about 100, 589, 807, 828 shared, 915, 980)", "pass": true},
+      {"item": "December 7th row names DRONELIFE", "pass": true},
+      {"item": "2025 and 2027 keep their years, 2026 dates have none", "pass": true},
+      {"item": "the cartouche reads as struck, with its seam onto the relief", "pass": false},
+      {"item": "gold only on the legend swatch and the counter tick", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "row 8 phantom dash, x 500-970, y 880-885 (r2c2 y 860-870)",
+        "problem": "The caller asked whether the grey dash under 'Not yet published' reads as the legend's gold dash or contradicts it. It contradicts it. It uses the swatch's own long-short-short rhythm in #A9B6C0, so it reads as the legend symbol with the gold drained out. That leaves the reader asking whether this row IS the Alaska distinction and why it isn't gold. At 432 it reads as a dotted hyperlink underline under the text, not as an empty date slot.",
+        "fix": "Give it its own grammar and put it where a date would sit. Delete the full-width underline under the row text. In the scale bar, draw a short phantom run past tick 7 (x 980-1000, y 960), an even 4 on 4 dash in #A9B6C0 at 0.6 with no tick and no key, or else draw an empty 2.4 px tick-sized outline box at the row's key position in the date column. Keep the legend swatch's long-short-short pattern unique to gold. If the row must keep a mark, use an even 6 on 6 dash, 1 px #A9B6C0 at 0.5, spanning the date column only (x 160-460) where the date would print."
+      },
+      {
+        "severity": "major",
+        "where": "cartouche rim and shadow, x 62-1018, y 121-1178",
+        "problem": "The cartouche is a flat panel with a uniform rim and an outer drop shadow, so it reads as raised and as a default box. Cause b fails.",
+        "fix": "Replace the outer box-shadow with the #129 struck shading: a height field inset 6 px with edge radius 10, Lambert plus Blinn 32 from az 315 el 26. That gives a lit 3 px rim of about #3A5A80 on the inner top and left edges, a lee 3 px rim of about #050E1A on the inner bottom and right edges, and the #94a seam pair (1 px dark plus 1 px lit) on the OUTER edge where the plate meets the relief. Drop the outer offset blur entirely."
+      },
+      {
+        "severity": "major",
+        "where": "scale bar and lower band, x 100-980, y 940-1000; x 0-540, y 1180-1350",
+        "problem": "The scale bar is not engraved into a struck foot, and the bottom left is uniform sea hatch with nothing in it. Cause c fails.",
+        "fix": "Cut the bar as a struck channel: a 6 px recessed band y 952-964 with a lee upper rim (#050E1A, 1 px) and a lit lower rim (#3A5A80, 1 px), with ticks cut into it. Reframe the engraved DEM window west by about 1.5 deg, or extend it to include Baranof and Chichagof, so engraved land crosses x 0-540, y 1180-1350 and runs off the left and bottom edges."
+      },
+      {
+        "severity": "major",
+        "where": "engraved surround, all edges (see frame_causes.d regions)",
+        "problem": "The engraving shows stair-stepped line ends and a stepped reserve edge, the lay runs at about 0 deg instead of 28 deg, and the highlights read as noise blobs. Cause d fails.",
+        "fix": "Draw the lay as anti-aliased vector strokes at device pixel ratio 2, not as a thresholded raster. Set the lay angle to 28 deg as declared and swell the line width by shade (0.4 to 1.6 px) instead of breaking lines into blocks. Clip land against sea with a smoothed coastline path (sampleCubic, then a 1 px feather), not the DEM cell mask."
+      },
+      {
+        "severity": "major",
+        "where": "scale keys, design y 985-1000, x 780-900",
+        "problem": "Key '5' sits at x about 872, which is 44 px right of its shared tick at 828 and nearer the 30-day minor tick at about 883, so a reader matching labels to ticks reads December 22nd as January. '3' and '7' are offset about 12 px left of their ticks. Minor 30-day ticks also sit 6 to 10 px beside dated ticks 2, 3 and 7, making double ticks.",
+        "fix": "Set '4 5' as one centred key '4 5' (or '4,5') at x 828 directly under the shared tick, centre every key on its tick x, and suppress any 30-day minor tick within 12 px of a dated tick."
+      },
+      {
+        "severity": "polish",
+        "where": "row 6, y 690-720",
+        "problem": "The dossier's focal point is the February 19th, 2027 row, but nothing distinguishes it: all eight rows have equal weight, and the leaders that would have carried the eye were replaced by keys.",
+        "fix": "Lift row 6's date to #F4F8FF and its row text to wght 560, and make tick 6 3.2 px wide. No gold."
+      },
+      {
+        "severity": "polish",
+        "where": "row 3 text, x 500-970, y 490-515",
+        "problem": "'Statutory deadline passed, per DRONELIFE' is shrunk to about 25 px against 30 px for the other rows, a fourth type size.",
+        "fix": "Keep 30 px and reclaim width: move the text column start from x 500 to x 470 (the date column's longest string, 'FEBRUARY 19TH, 2027', ends near 456), or set this row's tracking to -1 percent. Every row text should then share one size."
+      },
+      {
+        "severity": "polish",
+        "where": "coordinates footer, x 810-1000, y 1290-1305 (r3c2 y 770-800)",
+        "problem": "'58°18'N 134°25'W' sits on bright engraved strokes and nearly disappears.",
+        "fix": "Let F.calmFixtures lay a feathered #0B2033 knockout at 0.7 behind the footer, or reserve the engraving out of a 220 by 30 px box there."
+      }
+    ],
+    "strengths": [
+      "Moving the undated row to last place works: dated rows 1 to 7 run in date order and the row has no tick, so no date is predicted.",
+      "The tick x positions match field 8, and the shared December 21st and 22nd tick is honest.",
+      "The title is legible at 432 and carries the takeaway on its own.",
+      "Gold is held to the legend swatch and the counter tick.",
+      "Row rhythm, rules and the JBM tnum dates are clean and keepable."
+    ],
+    "score_0_10": 6.2
+  }
+]

@@ -10,8 +10,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #kicker{left:80px;top:88px;font-size:24px;line-height:28px;color:#C2CDD5}
 #count{right:80px;top:72px;font-size:24px;line-height:28px;color:#C2CDD5;text-align:right}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
-#head{left:80px;top:128px;width:940px;font-family:"Instrument Serif",serif;font-weight:400;font-size:80px;line-height:1.04;letter-spacing:-0.015em;color:#F4F8FF;text-shadow:0 0 20px rgba(11,22,34,.6)}
-#body{left:80px;top:420px;width:760px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF;text-shadow:0 0 14px rgba(11,22,34,.8)}
+#head{left:80px;top:128px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:74px;line-height:1.04;letter-spacing:-0.015em;color:#F4F8FF;text-shadow:0 0 20px rgba(11,22,34,.6)}
+#body{left:80px;top:350px;width:760px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF;text-shadow:0 0 14px rgba(11,22,34,.8)}
 .sl{font-size:24px;line-height:28px;color:#F4F8FF;white-space:nowrap;background:rgba(11,32,51,0.82);padding:3px 8px;margin:-3px -8px;border-radius:2px;text-shadow:0 0 8px #0B2033,0 0 4px #0B2033,0 0 2px #0B2033}
 #note{left:120px;top:1084px;font-size:24px;line-height:28px;color:#DCE4E9;white-space:nowrap;background:rgba(11,32,51,0.82);padding:3px 8px;margin:-3px -8px;border-radius:2px;text-shadow:0 0 8px #0B2033,0 0 3px #0B2033}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A9BA6;text-align:right;text-shadow:0 0 6px #0B2033}
@@ -21,8 +21,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t jb" id="kicker">USDOT, DECEMBER 21ST, THE DAY BEFORE</div>
-<div class="t" id="head">The rule's Alaska answer has no date. $9 million in drone grants does.</div>
-<div class="t" id="body">Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.</div>
+<div class="t" id="head">The rule's Alaska answer has no date.<br>$9 million in drone grants does.</div>
+<div class="t" id="body">Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due <span style="font-weight:600">February 19th, 2027</span> at 5 p.m. Eastern.</div>
 <div class="t jb sl" id="lTot">TOTAL PROJECT COST</div>
 <div class="t jb sl" id="lFed">FEDERAL SHARE UP TO 50 PERCENT</div>
 <div class="t jb sl" id="l75">UP TO 75 PERCENT ON REQUEST</div>
@@ -48,10 +48,10 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 const SEED = AKSM.SEED + 7, SX0 = 120, SLEN = 880, SY0 = 872, SY1 = 988, BEV = 6;
 const P50 = SX0 + SLEN * 0.5, P75 = SX0 + SLEN * 0.75;
 const YUKON = [[-152.08, 65.17], [-150.17, 65.50], [-149.10, 66.00], [-147.40, 66.36], [-145.27, 66.56], [-143.9, 66.3]];
-const TANANA = [[-152.08, 65.17], [-150.63, 65.00], [-149.09, 64.56], [-148.2, 64.72], [-147.72, 64.80], [-146.9, 64.55], [-145.8, 64.2]];
+const TANANA = [[-154.2, 64.92], [-152.9, 65.0], [-152.08, 65.17], [-150.63, 65.00], [-149.09, 64.56], [-148.2, 64.72], [-147.72, 64.80], [-146.9, 64.55], [-145.8, 64.2], [-144.6, 63.85], [-143.5, 63.45], [-142.5, 63.3]];
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText(document.getElementById('head'), { min: 76, max: 84, maxLines: 3 });
+  AK.fitText(document.getElementById('head'), { min: 64, max: 76, maxLines: 2, authored: true });
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
   placeTick();
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
@@ -90,8 +90,8 @@ window.renderReady = (async () => {
   AK.reseed(SEED);
   const snow = [0.56, 0.62, 0.67], snowHi = [0.78, 0.82, 0.86], tun = [0.30, 0.34, 0.36], clear = [0.80, 0.90, 0.93];
   AKBENCH.relief(cx, { x: 0, y: 0, w: 1080, h: 1350, scale: 2,
-    height: (X, Y) => { const s = inStrip(X, Y) ? stripH(X, Y) : -1; const g = hAt(X, Y) * ZM + 0.25 * AK.fbm2(X * 0.08, Y * 0.08, { octaves: 2 }); return s > g ? s : g; },
-    material: (X, Y) => (inStrip(X, Y) && stripH(X, Y) > hAt(X, Y) * ZM) ? 1 : 0,
+    height: (X, Y) => hAt(X, Y) * ZM + 0.25 * AK.fbm2(X * 0.08, Y * 0.08, { octaves: 2 }),
+    material: () => 0,
     albedo: (X, Y, m) => {
       const h = hAt(X, Y), t = AKSM.smooth(150, 900, h);
       const base = [0, 1, 2].map(c => tun[c] + (snow[c] - tun[c]) * AKSM.smooth(80, 260, h) + (snowHi[c] - snow[c]) * t);
@@ -103,20 +103,62 @@ window.renderReady = (async () => {
   cx.setTransform(2, 0, 0, 2, 0, 0);
   /* the engraved river casings */
   /* the upper half under the type: a #0B2033 multiply at 0.55, falling off above the strip labels */
-  const mg = cx.createLinearGradient(0, 0, 0, 800); mg.addColorStop(0, 'rgba(11,32,51,0.62)'); mg.addColorStop(0.8, 'rgba(11,32,51,0.5)'); mg.addColorStop(1, 'rgba(11,32,51,0)');
+  const mg = cx.createLinearGradient(0, 0, 0, 800); mg.addColorStop(0, 'rgba(11,32,51,0.64)'); mg.addColorStop(0.3, 'rgba(11,32,51,0.5)'); mg.addColorStop(0.8, 'rgba(11,32,51,0.42)'); mg.addColorStop(1, 'rgba(11,32,51,0)');
   cx.save(); cx.globalCompositeOperation = 'multiply'; cx.fillStyle = mg; cx.fillRect(0, 0, 1080, 800);
   const bg = cx.createLinearGradient(0, 1150, 0, 1350); bg.addColorStop(0, 'rgba(11,32,51,0)'); bg.addColorStop(1, 'rgba(11,32,51,0.5)'); cx.fillStyle = bg; cx.fillRect(0, 1150, 1080, 200);
   cx.restore();
-  /* the strip's lit top bevel and its lee lower edge, drawn crisp over the relief render */
-  cx.fillStyle = 'rgba(143,227,240,0.55)'; cx.fillRect(SX0 + 2, SY0, 1080, 1.4); cx.fillRect(SX0, SY0 + 2, 1.4, SY1 - SY0 - 4);
-  cx.fillStyle = 'rgba(5,14,26,0.45)'; cx.fillRect(SX0 + 2, SY1 - 1.5, 1080, 2);
+  /* the Tanana and the Yukon below it, engraved: a lit north bank and a lee south bank, no stroke
+   * on the water, with a small meander so the trace reads as a river and not a cable */
+  { const pts = riv[1], dense = [];
+    const c = d3.line().curve(d3.curveCatmullRom.alpha(0.5));
+    const path = new Path2D(c(pts)), tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); tmp.setAttribute('d', c(pts));
+    const len = tmp.getTotalLength();
+    for (let t = 0; t <= len; t += 3) { const a = tmp.getPointAtLength(t), b = tmp.getPointAtLength(Math.min(len, t + 2));
+      const nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1, w = 5 * AK.fbm2(t * 0.025, 3.7, { octaves: 2 });
+      dense.push([a.x + nx / nl * w, a.y + ny / nl * w]); }
+    const ec = document.createElement('canvas'); ec.width = 2160; ec.height = 2700; const eg = ec.getContext('2d'); eg.setTransform(2, 0, 0, 2, 0, 0);
+    const stroke = (dx, dy, col, w) => { eg.strokeStyle = col; eg.lineWidth = w; eg.lineJoin = eg.lineCap = 'round'; eg.beginPath();
+      dense.forEach((q, i) => i ? eg.lineTo(q[0] + dx, q[1] + dy) : eg.moveTo(q[0] + dx, q[1] + dy)); eg.stroke(); };
+    stroke(0.6, 0.6, 'rgba(30,42,53,0.35)', 5);
+    stroke(-2.2, -2.2, 'rgba(230,236,239,0.5)', 1.5);
+    stroke(2.2, 2.2, 'rgba(57,68,77,0.5)', 1.5);
+    /* the engraving fades out above the footer fixtures and below the strip labels */
+    eg.globalCompositeOperation = 'destination-in';
+    const fm = eg.createLinearGradient(0, 1000, 0, 1350); fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.08, 'rgba(0,0,0,1)'); fm.addColorStop(0.62, 'rgba(0,0,0,1)'); fm.addColorStop(0.77, 'rgba(0,0,0,0)'); fm.addColorStop(1, 'rgba(0,0,0,0)');
+    eg.fillStyle = fm; eg.fillRect(0, 0, 1080, 1350);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(ec, 0, 0); cx.restore(); }
+
+  /* the strip's cast: a contact seam tight at the edge and a soft offset cast to the southeast,
+   * feathered to nothing, with the relief continuous under it */
+  { const sc = document.createElement('canvas'); sc.width = 1080; sc.height = 1350; const sg = sc.getContext('2d');
+    sg.filter = 'blur(18px)'; sg.fillStyle = 'rgba(5,14,26,0.5)'; sg.fillRect(SX0 + 14, SY0 + 18, 1200, SY1 - SY0);
+    sg.filter = 'blur(3px)'; sg.fillStyle = 'rgba(5,14,26,0.45)'; sg.fillRect(SX0 + 2, SY1 - 2, 1200, 5); sg.fillRect(SX0 - 1, SY0 + 3, 4, SY1 - SY0);
+    cx.save(); cx.globalCompositeOperation = 'multiply'; cx.drawImage(sc, 0, 0); cx.restore(); }
+  /* THE CLEAR STRIP: the relief seen through it, offset 2 px southeast for refraction and at
+   * reduced contrast, then the lit top bevel with its glint and the lee bevel the full length */
+  { const SW = 1080 - SX0, SH = SY1 - SY0;
+    const snap = document.createElement('canvas'); snap.width = SW * 2; snap.height = SH * 2;
+    snap.getContext('2d').drawImage(cv, SX0 * 2, SY0 * 2, SW * 2, SH * 2, 0, 0, SW * 2, SH * 2);
+    cx.save(); cx.beginPath(); cx.rect(SX0, SY0, SW, SH); cx.clip();
+    cx.drawImage(snap, SX0 + 2, SY0 + 2, SW, SH);
+    cx.fillStyle = 'rgba(207,230,238,0.2)'; cx.fillRect(SX0, SY0, SW, SH);
+    const sp = cx.createLinearGradient(0, SY0, 0, SY1); sp.addColorStop(0, 'rgba(230,244,250,0.28)'); sp.addColorStop(0.12, 'rgba(230,244,250,0.06)'); sp.addColorStop(0.5, 'rgba(230,244,250,0)'); sp.addColorStop(0.9, 'rgba(5,14,26,0)'); sp.addColorStop(1, 'rgba(5,14,26,0.28)');
+    cx.fillStyle = sp; cx.fillRect(SX0, SY0, SW, SH);
+    /* one soft diagonal streak from the key */
+    cx.globalCompositeOperation = 'screen'; cx.filter = 'blur(10px)'; cx.fillStyle = 'rgba(207,230,238,0.10)';
+    cx.beginPath(); cx.moveTo(SX0 + 180, SY0); cx.lineTo(SX0 + 300, SY0); cx.lineTo(SX0 + 240, SY1); cx.lineTo(SX0 + 120, SY1); cx.fill();
+    cx.restore();
+    cx.fillStyle = 'rgba(230,240,246,0.32)'; cx.fillRect(SX0 + 1, SY0, SW, BEV);
+    cx.fillStyle = 'rgba(143,227,240,0.85)'; cx.fillRect(SX0 + 2, SY0, SW, 2); cx.fillRect(SX0, SY0 + 2, 2, SH - 4);
+    cx.fillStyle = 'rgba(5,14,26,0.3)'; cx.fillRect(SX0 + 2, SY1 - BEV, SW, BEV);
+    cx.fillStyle = 'rgba(5,14,26,0.55)'; cx.fillRect(SX0 + 2, SY1 - 1.5, SW, 1.5); }
   /* the phantom run from 50 to 75 percent, a gold-free dash along the strip's midline, and the 75 percent end */
   cx.save(); cx.setLineDash([30, 5, 6, 5, 6, 5]); cx.strokeStyle = '#F4F8FF'; cx.lineWidth = 2.2;
   cx.beginPath(); cx.moveTo(P50 + 3, (SY0 + SY1) / 2); cx.lineTo(P75, (SY0 + SY1) / 2); cx.stroke(); cx.restore();
   cx.fillStyle = '#F4F8FF'; cx.fillRect(P75 - 1.2, SY0 + 4, 2.4, SY1 - SY0 - 8);
   cx.fillStyle = 'rgba(244,248,255,0.85)'; cx.fillRect(P50 - 0.8, SY0 + 4, 1.6, SY1 - SY0 - 8);
   /* the solid federal share, a faint fill from the start to the score */
-  cx.fillStyle = 'rgba(207,230,238,0.16)'; cx.fillRect(SX0 + 8, SY0 + 8, P50 - SX0 - 10, SY1 - SY0 - 32);
+  cx.fillStyle = 'rgba(207,230,238,0.12)'; cx.fillRect(SX0 + 2, SY0 + BEV, P50 - SX0 - 3, SY1 - SY0 - 2 * BEV);
 
   /* labels and leaders */
   const L = [];

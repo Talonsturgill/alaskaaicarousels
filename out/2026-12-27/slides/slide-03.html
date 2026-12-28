@@ -14,14 +14,14 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #body{left:80px;top:384px;width:540px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF;text-shadow:0 0 14px rgba(11,32,51,.9)}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 7px #0B2033,0 0 3px #0B2033,0 0 1px #0B2033}
 .wl{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:32px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #0B2033,0 0 3px #0B2033;transform-origin:0 50%}
-#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right}
-#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-shadow:0 0 6px #0B2033,0 0 12px #0B2033,0 0 2px #0B2033;text-align:right}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-shadow:0 0 6px #0B2033,0 0 12px #0B2033,0 0 2px #0B2033;text-transform:none}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the phantom Alaska trim scribed on the delta coast and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t jb" id="kicker">SECTION 1205, FAA REAUTHORIZATION ACT OF 1996</div>
-<div class="t" id="quote">"the extent to which Alaska is not<br>served by transportation modes other than aviation"</div>
+<div class="t" id="quote">"the extent to which Alaska<br>is not served by transportation<br>modes other than aviation"</div>
 <div class="t" id="body">The FAA's 2025 proposal cited it. The law has the FAA weigh that whenever it changes rules that affect flying within Alaska.</div>
 <div class="t pl" id="lBethel">Bethel</div>
 <div class="t pl" id="lMcGrath">McGrath</div>
@@ -48,8 +48,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
  * coast, and the gold trim dropped to the ground as a fine phantom scribe on the delta shore. */
 const SEED = AKSM.SEED + 3, KMPP = 0.68;
 /* river villages the channels pass, west-bank approximations, for the least-cost trace only (none is labelled) */
-const KUSKO = [[-155.5958, 62.9564], [-156.58, 61.78], [-157.17, 61.70], [-158.11, 61.53], [-159.53, 61.58], [-160.31, 61.54], [-160.96, 61.10], [-161.21, 60.91], [-161.7558, 60.7922], [-161.98, 60.69], [-162.02, 60.22], [-162.2, 59.9], [-162.35, 59.6]];
-const YUKON = [[-156.9275, 64.7333], [-158.10, 64.73], [-158.72, 64.33], [-159.75, 63.60], [-160.20, 62.66], [-159.77, 62.20], [-161.32, 61.79], [-162.88, 61.94], [-163.72, 62.09], [-164.53, 62.78], [-165.05, 62.80]];
+const KUSKO = [[-153.0, 63.05], [-154.37, 63.01], [-155.5958, 62.9564], [-156.58, 61.78], [-157.17, 61.70], [-158.11, 61.53], [-159.53, 61.58], [-160.31, 61.54], [-160.96, 61.10], [-161.21, 60.91], [-161.7558, 60.7922], [-161.98, 60.69], [-162.02, 60.22], [-162.2, 59.9], [-162.35, 59.6], [-162.42, 59.25], [-162.5, 58.85]];
+const YUKON = [[-152.3, 65.17], [-154.2, 64.92], [-155.48, 64.74], [-156.9275, 64.7333], [-158.10, 64.73], [-158.72, 64.33], [-159.75, 63.60], [-160.20, 62.66], [-159.77, 62.20], [-161.32, 61.79], [-162.88, 61.94], [-163.72, 62.09], [-164.53, 62.78], [-165.05, 62.80]];
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('quote'), { min: 46, max: 50, maxLines: 5 });
@@ -68,6 +68,7 @@ window.renderReady = (async () => {
   const Hd = (x, y) => { const i = Math.max(0, Math.min(DW - 2, x * dpr)), j = Math.max(0, Math.min(DH - 2, y * dpr)), i0 = i | 0, j0 = j | 0, u = i - i0, v = j - j0, k = j0 * DW + i0;
     const g = q => { const h = F.h[q]; return h > 0 ? h : 0; };
     return (g(k) * (1 - u) + g(k + 1) * u) * (1 - v) + (g(k + DW) * (1 - u) + g(k + DW + 1) * u) * v; };
+  const Hs = (x, y) => (2 * Hd(x, y) + Hd(x - 5, y) + Hd(x + 5, y) + Hd(x, y - 5) + Hd(x, y + 5)) / 6;
   const land = (x, y) => { const v = F.h[Math.min(DH - 1, Math.max(0, Math.round(y * dpr))) * DW + Math.min(DW - 1, Math.max(0, Math.round(x * dpr)))]; return v > 0.5; };
 
   /* base: elevated sea, the land film shaded quietly under the key, tundra on the flats */
@@ -78,7 +79,7 @@ window.renderReady = (async () => {
     const h = F.h[q], x = (q % DW) / dpr, y = ((q / DW) | 0) / dpr;
     let c;
     if (!(h > 0.5)) c = AKSM.mix(deep, sea, 0.6 + 0.4 * AK.fbm2(x * 0.005, y * 0.005, { octaves: 3 }));
-    else { const t = AKSM.smooth(0, 1, S.lam[q] / 0.438 * 0.82); c = AKSM.mix(leeC, AKSM.mix(flat, up, AKSM.smooth(30, 600, h)), t); }
+    else { const t = 0.5 + 0.5 * (AKSM.smooth(0, 1, S.lam[q] / 0.438 * 0.82) - 0.5); c = AKSM.mix(leeC, AKSM.mix(flat, up, AKSM.smooth(30, 600, h)), t); }
     d[q * 4] = c[0]; d[q * 4 + 1] = c[1]; d[q * 4 + 2] = c[2]; d[q * 4 + 3] = 255;
   }
   cx.putImageData(img, 0, 0);
@@ -87,16 +88,41 @@ window.renderReady = (async () => {
   /* the type's reserve rects, padded */
   const rects = ['kicker', 'quote', 'body', 'coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left - 24, r.top - 18, r.width + 48, r.height + 36]; });
   const inRects = (x, y) => rects.some(r => x > r[0] && x < r[0] + r[2] && y > r[1] && y < r[1] + r[3]);
+  /* the calm zone: the union of the quote and body boxes as one shape, feathered 40 px */
+  const qb = ['quote', 'body'].map(id => document.getElementById(id).getBoundingClientRect());
+  const CZ = [Math.min(...qb.map(r => r.left)) - 30, Math.min(...qb.map(r => r.top)) - 24, Math.max(...qb.map(r => r.right)) + 30, Math.max(...qb.map(r => r.bottom)) + 24];
+  const FX = ['kicker', 'count', 'coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left - 8, r.top - 6, r.right + 8, r.bottom + 6]; });
+  const boxCalm = (B, f, x, y) => { const dx = Math.max(B[0] - x, 0, x - B[2]), dy = Math.max(B[1] - y, 0, y - B[3]); return 1 - AKSM.smooth(0, f, Math.hypot(dx, dy)); };
+  const calm = (x, y) => Math.max(boxCalm(CZ, 44, x, y), ...FX.map(B => 0.85 * boxCalm(B, 26, x, y)));
+  const hsh = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };
 
   /* ranked hachure: lit strokes on slopes that face the northwest key, heavier dark strokes in lee */
-  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hd, interval: 22, sep: 5.5, minLen: 3, maxLen: 15, seed: SEED,
-    skip: (x, y) => !land(x, y) || inRects(x, y),
+  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hs, interval: 22, sep: 5.5, minLen: 3, maxLen: 15, seed: SEED,
+    skip: (x, y) => !land(x, y) || hsh(x, y) < calm(x, y),
     style: (k, x, y, gx, gy) => {
       const gl = Math.hypot(gx, gy) || 1, face = (-gx * -0.7071 + -gy * -0.7071) / gl;   // downhill toward the key: lit
-      return face > 0 ? { color: 'rgba(230,236,239,' + (0.25 + 0.55 * k * face).toFixed(3) + ')', width: 0.5 + 0.7 * k }
-                      : { color: 'rgba(8,20,32,' + (0.35 + 0.5 * k).toFixed(3) + ')', width: 0.6 + 1.1 * k };
+      if (face > 0 && (k < 0.3 || face < 0.35)) return { color: 'rgba(0,0,0,0)', width: 0.1 };      // no lit dashes on the flats
+      return face > 0 ? { color: 'rgba(230,236,239,' + (0.3 + 0.55 * k * face).toFixed(3) + ')', width: 0.5 + 0.7 * k }
+                      : { color: 'rgba(8,20,32,' + (0.4 + 0.5 * k).toFixed(3) + ')', width: 0.9 + 0.9 * k };
     } });
 
+  /* THE DELTA'S OWN TEXTURE: thaw lakes on the flats, oriented, dark water with a lit south-east
+   * bank (the lake is a hollow, so its far bank faces the key), denser toward the coast */
+  { const rl = AK.rng(SEED + 31); let nL = 0;
+    for (let n = 0; n < 9000; n++) {
+      const x = rl() * W, y = rl() * H; if (!land(x, y) || hsh(x, y) < calm(x, y)) continue;
+      const h = Hd(x, y); if (h > 45) continue;
+      const g = [Hd(x + 3, y) - Hd(x - 3, y), Hd(x, y + 3) - Hd(x, y - 3)]; if (Math.hypot(g[0], g[1]) > 6) continue;
+      if (rl() > 1 - h / 60) continue;
+      const rx = 1.4 + Math.pow(rl(), 2.2) * 5.5, ry = rx * (0.5 + rl() * 0.25), an = -0.35 + (rl() - 0.5) * 0.5;
+      if (!land(x + rx, y) || !land(x - rx, y)) continue;
+      cx.save(); cx.translate(x, y); cx.rotate(an);
+      cx.fillStyle = 'rgba(11,32,51,0.72)'; cx.beginPath(); cx.ellipse(0, 0, rx, ry, 0, 0, 7); cx.fill();
+      cx.strokeStyle = 'rgba(207,222,230,0.28)'; cx.lineWidth = 0.7; cx.beginPath(); cx.ellipse(0, 0, rx, ry, 0, 0.2, 2.2); cx.stroke();
+      cx.restore(); nL++;
+    }
+    window.__akLakes = nL; }
+  /* a 2 L* grade from the coast inland on the flats */
   /* the rivers: least-cost traces between consecutive villages, then engraved as a cased channel */
   function trace(pts) {
     const out = [];
@@ -118,8 +144,8 @@ window.renderReady = (async () => {
       const seg = []; for (let q = tj * gw + ti; q >= 0; q = prev[q]) seg.push([x0 + (q % gw) * G, y0 + ((q / gw) | 0) * G]);
       seg.reverse(); seg.forEach((p, k) => { if (s === 0 || k > 0) out.push(p); });
     }
-    /* window-9 smoothing */
-    return out.map((p, i) => { let sx = 0, sy = 0, n = 0; for (let k = -4; k <= 4; k++) { const q = out[Math.max(0, Math.min(out.length - 1, i + k))]; sx += q[0]; sy += q[1]; n++; } return [sx / n, sy / n]; });
+    /* window-15 smoothing */
+    return out.map((p, i) => { let sx = 0, sy = 0, n = 0; for (let k = -7; k <= 7; k++) { const q = out[Math.max(0, Math.min(out.length - 1, i + k))]; sx += q[0]; sy += q[1]; n++; } return [sx / n, sy / n]; });
   }
   const kus = trace(KUSKO), yuk = trace(YUKON);
   const casing = (pts, w) => {
@@ -129,7 +155,12 @@ window.renderReady = (async () => {
     cx.strokeStyle = 'rgba(207,230,238,0.9)'; cx.lineWidth = 2.6 * w / 7; line(); cx.stroke();
     cx.restore();
   };
-  casing(kus, 7); casing(yuk, 7);
+  const taper = (pts, w0, w1) => { const N = pts.length, seg = 24;
+    for (let pass = 0; pass < 2; pass++) for (let a = 0; a < N - 1; a += seg) { const b = Math.min(N - 1, a + seg + 1), t = a / (N - 1), w = w0 + (w1 - w0) * t;
+      cx.save(); cx.lineJoin = 'round'; cx.lineCap = 'round'; cx.beginPath(); for (let i = a; i <= b; i++) i === a ? cx.moveTo(pts[i][0], pts[i][1]) : cx.lineTo(pts[i][0], pts[i][1]);
+      if (pass === 0) { cx.strokeStyle = 'rgba(5,14,26,0.9)'; cx.lineWidth = w + 4.4; } else { cx.strokeStyle = 'rgba(207,230,238,0.9)'; cx.lineWidth = w; }
+      cx.stroke(); cx.restore(); } };
+  taper(kus, 1.6, 2.8); taper(yuk, 1.6, 2.8);
 
   /* Bering sea-smoke: graded alpha over the water, lit tops toward the key, thickest at the coast */
   const fog = document.createElement('canvas'); fog.width = 540; fog.height = 675;
@@ -138,15 +169,16 @@ window.renderReady = (async () => {
       const x = i * 2, y = j * 2; if (land(x, y)) continue;
       let nearL = 0; for (const r of [10, 22, 40]) for (let a = 0; a < 8; a++) if (land(x + Math.cos(a * 0.785) * r, y + Math.sin(a * 0.785) * r)) { nearL += 1 / 24; }
       const n = 0.5 + 0.5 * AK.warp2(x * 0.008, y * 0.008, 0.9, { octaves: 4 });
-      const a = AKSM.smooth(0.35, 0.8, n) * (0.35 + 0.65 * Math.min(1, nearL * 2.5)) * (inRects(x, y) ? 0.35 : 1);
-      const c = AKSM.mix(AKSM.hex('#2C4C5E'), AKSM.hex('#4F7184'), AKSM.smooth(0.65, 0.95, n));
-      const k = (j * 540 + i) * 4; fi.data[k] = c[0]; fi.data[k + 1] = c[1]; fi.data[k + 2] = c[2]; fi.data[k + 3] = Math.round(255 * a * 0.7);
+      const a = AKSM.smooth(0.3, 0.78, n) * (0.3 + 0.7 * Math.min(1, nearL * 2.5)) * (1 - 0.6 * calm(x, y));
+      const nn = 0.5 + 0.5 * AK.warp2((x - 4) * 0.008, (y - 4) * 0.008, 0.9, { octaves: 4 }), lit = Math.max(0, n - nn) * 14;
+      const c = AKSM.mix(AKSM.mix(AKSM.hex('#2C4C5E'), AKSM.hex('#4F7184'), AKSM.smooth(0.6, 0.9, n)), AKSM.hex('#7E9DB0'), Math.min(1, lit));
+      const k = (j * 540 + i) * 4; fi.data[k] = c[0]; fi.data[k + 1] = c[1]; fi.data[k + 2] = c[2]; fi.data[k + 3] = Math.round(255 * Math.min(1, a * 0.95));
     }
     fg.putImageData(fi, 0, 0); }
-  cx.save(); cx.filter = 'blur(6px)'; cx.drawImage(fog, 0, 0, 1080, 1350); cx.restore(); cx.filter = 'none';
+  cx.save(); cx.filter = 'blur(3px)'; cx.drawImage(fog, 0, 0, 1080, 1350); cx.restore(); cx.filter = 'none';
 
   /* calm under type */
-  AKPOST.reserve(cx, rects.map(r => [r[0] + 24, r[1] + 18, r[2] - 48, r[3] - 36]), { color: '#0B2033', feather: 20, strength: 0.55 });
+  AKPOST.reserve(cx, [[CZ[0] + 20, CZ[1] + 14, CZ[2] - CZ[0] - 40, CZ[3] - CZ[1] - 28]], { color: '#0B2033', feather: 40, strength: 0.5 });
 
   /* places, labels and water names */
   const dot = (s) => { cx.fillStyle = 'rgba(5,14,26,0.55)'; cx.beginPath(); cx.arc(s[0], s[1] + 1, 8, 0, 7); cx.fill();
@@ -164,8 +196,8 @@ window.renderReady = (async () => {
     AKGeo.place(proj, gaz, name, el.textContent, { at: [p[0] - Math.sin(ang) * dy, p[1] + Math.cos(ang) * dy] });
   };
   along('lKus', kus, 0.42, 'Kuskokwim River', -32);
-  along('lYuk', yuk, 0.48, 'Yukon River', -32);
-  { const at = proj([-165.6, 60.1]); AKGeo.place(proj, gaz, 'Bering Sea', 'Bering Sea', { at }); lab('lBer', at, -60, -16); }
+  along('lYuk', yuk, 0.2, 'Yukon River', 30);
+  { const at = proj([-165.4, 62.95]); AKGeo.place(proj, gaz, 'Bering Sea', 'Bering Sea', { at }); lab('lBer', [Math.max(140, at[0]), at[1]], -60, -46); }
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.85, contrast: 1.06, lift: [0.004, 0.008, 0.014], vignette: 0.16, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
 
@@ -175,7 +207,7 @@ window.renderReady = (async () => {
   const scribe = []; let run = [];
   cx.save(); cx.setLineDash(AKSM.TRIM_DASH); cx.lineWidth = 1.4; cx.strokeStyle = '#FFC72C'; cx.lineCap = 'butt';
   const flush = () => { if (run.length > 3) { cx.beginPath(); run.forEach((p, k) => k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); run.forEach(p => scribe.push(p)); } run = []; };
-  main.forEach(([lon, lat]) => { if (lon > -166.2 && lon < -161.4 && lat > 59.5 && lat < 62.9) { const p = proj([lon, lat]); if (!inRects(p[0], p[1])) { run.push(p); return; } } flush(); });
+  main.forEach(([lon, lat]) => { if (lon > -166.2 && lon < -161.4 && lat > 59.5 && lat < 62.9) { const p = proj([lon, lat]); if (calm(p[0], p[1]) < 0.5) { run.push(p); return; } } flush(); });
   flush(); cx.restore();
   const xs = scribe.map(p => p[0]), ys = scribe.map(p => p[1]);
   const sb = scribe.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)].map(Math.round) : [0, 0, 0, 0];

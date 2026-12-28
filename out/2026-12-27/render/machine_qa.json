@@ -4,12 +4,12 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "transparent shell washes what is behind it: mesh 52 has a pale albedo #cfe6ee (linear luminance 0.76, over 0.2) at opacity 0.12, and its lit diffuse term is blended over the contents as milk (No.82: region mean 107 with the shells, 52 without). Use AKT.mat.glass(): a near-black albedo, with the read carried by envMapIntensity",
+        "transparent shell washes what is behind it: mesh 53 has a pale albedo #cfe6ee (linear luminance 0.76, over 0.2) at opacity 0.04, and its lit diffuse term is blended over the contents as milk (No.82: region mean 107 with the shells, 52 without). Use AKT.mat.glass(): a near-black albedo, with the read carried by envMapIntensity",
         "outside safe zone: '01' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the sheet flange crossing the lower third and exiting right': canvas 68.6 dE, page 58.2 dE, 100% of its rect is clear of opaque DOM",
-        "'the phantom gold trim on the sheet's coastal edge': canvas 102.5 dE, page 102.4 dE, 100% of its rect is clear of opaque DOM"
+        "'the sheet flange crossing the lower third and exiting right': canvas 65.8 dE, page 64.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the phantom gold trim on the sheet's coastal edge': canvas 101.0 dE, page 101.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Drone rule clearedWhite House review.Did Ala' fits 3/3 lines at 107.5px"
@@ -19,33 +19,31 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "axis census: 'the day ruler on the sheet edge': 24 of this axis's 60 declared mark(s) carry no more ink than the band's own texture (4.4), while the strongest declared mark reads 45.1. Per mark: 160 (0 days): ink 28.6, 164 (1 days): ink 28.6, 168 (2 days): ink 1.6, 172 (3 days): ink 1.3, 176 (4 days): ink 44.1, 180 (5 days): ink 44.1, 184 (6 days): ink 44.1, 188 (7 days): ink 1.3, 192 (8 days): ink 1.3, 196 (9 days): ink 44.2, 200 (10 days): ink 44.2, 204 (11 days): ink 44.1, 208 (12 days): ink 1.3, 212 (13 days): ink 1.6, 216 (14 days): ink 44.3, 220 (15 days): ink 44.3, 224 (16 days): ink 44.3, 228 (17 days): ink 2.0, 232 (18 days): ink 2.0, 236 (19 days): ink 44.5, 240 (20 days): ink 44.5, 244 (21 days): ink 44.4, 248 (22 days): ink 2.3, 252 (23 days): ink 2.3, 256 (24 days): ink 44.5, 260 (25 days): ink 44.5, 264 (26 days): ink 44.5, 268 (27 days): ink 2.1, 272 (28 days): ink 2.1, 276 (29 days): ink 44.7, 280 (30 days): ink 44.7, 284 (31 days): ink 44.6, 288 (32 days): ink 2.2, 292 (33 days): ink 2.3, 296 (34 days): ink 44.9, 300 (35 days): ink 44.9, 304 (36 days): ink 44.8, 308 (37 days): ink 2.3, 312 (38 days): ink 2.3, 316 (39 days): ink 44.9, 320 (40 days): ink 44.9, 324 (41 days): ink 44.8, 328 (42 days): ink 2.3, 332 (43 days): ink 2.3, 336 (44 days): ink 44.9, 340 (45 days): ink 44.9, 344 (46 days): ink 44.8, 348 (47 days): ink 2.7, 352 (48 days): ink 2.8, 356 (49 days): ink 45.1, 360 (50 days): ink 45.1, 364 (51 days): ink 45.0, 368 (52 days): ink 2.8, 372 (53 days): ink 3.3, 376 (54 days): ink 45.1, 380 (55 days): ink 45.1, 384 (56 days): ink 45.1, 388 (57 days): ink 3.3, 392 (58 days): ink 3.3, 396 (59 days): ink 45.1. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 168 is at 161, 7 px away (ink 28.6, and that position reads as 0.25 days). The nearest mark-strength ink to the mark declared at 172 is at 179, 7 px away (ink 44.1, and that position reads as 4.75 days). The nearest mark-strength ink to the mark declared at 188 is at 180, 8 px away (ink 44.1, and that position reads as 5 days). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight.",
+        "a layer of light ends in mid-air: the light an additive (screen) drawImage painted stops at y 1050 (its top edge) within a pixel (up to 0.440 of full just inside, nothing just outside), and the final picture shows a straight 61.7-level step for 716 design px (x 108 to 824); 56.0-level step for 255 design px (x 825 to 1080). Light has no edge of its own. Make the layer span the frame, or feather its border to zero (multiply the ramp by a smoothstep over the last 150 px or more on every side that lands inside the frame), and re-render.",
+        "axis census: 'the day ruler on the sheet edge': 24 of this axis's 60 declared mark(s) carry no more ink than the band's own texture (14.5), while the strongest declared mark reads 41.2. Per mark: 160 (0 days): ink 31.7, 164 (1 days): ink 31.7, 168 (2 days): ink 15.2, 172 (3 days): ink 15.2, 176 (4 days): ink 40.2, 180 (5 days): ink 40.2, 184 (6 days): ink 40.0, 188 (7 days): ink 15.3, 192 (8 days): ink 15.3, 196 (9 days): ink 40.2, 200 (10 days): ink 40.2, 204 (11 days): ink 40.1, 208 (12 days): ink 14.9, 212 (13 days): ink 15.0, 216 (14 days): ink 40.4, 220 (15 days): ink 40.4, 224 (16 days): ink 40.3, 228 (17 days): ink 15.1, 232 (18 days): ink 15.1, 236 (19 days): ink 40.6, 240 (20 days): ink 40.6, 244 (21 days): ink 40.4, 248 (22 days): ink 15.0, 252 (23 days): ink 15.1, 256 (24 days): ink 40.6, 260 (25 days): ink 40.6, 264 (26 days): ink 40.6, 268 (27 days): ink 14.9, 272 (28 days): ink 14.6, 276 (29 days): ink 40.8, 280 (30 days): ink 40.8, 284 (31 days): ink 40.6, 288 (32 days): ink 14.4, 292 (33 days): ink 14.4, 296 (34 days): ink 40.9, 300 (35 days): ink 40.9, 304 (36 days): ink 40.7, 308 (37 days): ink 14.0, 312 (38 days): ink 14.0, 316 (39 days): ink 40.9, 320 (40 days): ink 40.9, 324 (41 days): ink 40.9, 328 (42 days): ink 13.6, 332 (43 days): ink 13.6, 336 (44 days): ink 40.7, 340 (45 days): ink 40.7, 344 (46 days): ink 40.7, 348 (47 days): ink 13.8, 352 (48 days): ink 13.9, 356 (49 days): ink 41.0, 360 (50 days): ink 41.0, 364 (51 days): ink 41.0, 368 (52 days): ink 14.2, 372 (53 days): ink 14.5, 376 (54 days): ink 41.1, 380 (55 days): ink 41.1, 384 (56 days): ink 41.0, 388 (57 days): ink 14.4, 392 (58 days): ink 14.4, 396 (59 days): ink 41.2. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 168 is at 161, 7 px away (ink 31.7, and that position reads as 0.25 days). The nearest mark-strength ink to the mark declared at 172 is at 179, 7 px away (ink 40.2, and that position reads as 4.75 days). The nearest mark-strength ink to the mark declared at 188 is at 180, 8 px away (ink 40.0, and that position reads as 5 days). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight.",
         "outside safe zone: '02' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the lifted sheet with its day ruler edge': canvas 85.2 dE, page 85.0 dE, 95% of its rect is clear of opaque DOM (div#lDec7.t stands on the rest)",
-        "'the phantom gold trim lifted with the sheet': canvas 76.0 dE, page 75.4 dE, 88% of its rect is clear of opaque DOM (div#lDec7.t stands on the rest)"
+        "'the lifted sheet with its day ruler edge': canvas 76.3 dE, page 84.3 dE, 91% of its rect is clear of opaque DOM (div#body.t stands on the rest)",
+        "'the phantom gold trim lifted with the sheet': canvas 66.0 dE, page 67.4 dE, 74% of its rect is clear of opaque DOM (div#lDec7.t stands on the rest)"
       ],
       "leaders": [
         "leader 'july 10th tick' lands 0.0px from its target",
         "leader 'december 7th, per dronelife tick' lands 0.0px from its target",
         "leader 'december 22nd tick' lands 0.0px from its target",
-        "leader 'federal register, not yet tick' lands 0.0px from its target",
         "leader 'july 10th tick' meets its label 0.0px away",
         "leader 'december 7th, per dronelife tick' meets its label 12.0px away",
         "leader 'december 22nd tick' meets its label 0.0px away",
-        "leader 'federal register, not yet tick' meets its label 0.0px away",
         "leader 'july 10th tick' is drawn 25 px at 90 degrees, inside the pointer band",
         "leader 'december 7th, per dronelife tick' is drawn 40 px at 49 degrees, inside the pointer band",
-        "leader 'december 22nd tick' is drawn 63 px at 73 degrees, inside the pointer band",
-        "leader 'federal register, not yet tick' is drawn 28 px at 90 degrees, inside the pointer band"
+        "leader 'december 22nd tick' is drawn 63 px at 73 degrees, inside the pointer band"
       ],
       "fits": [
         "head 'Nobody can say yet.The text isn't out.' fits 2/2 lines at 99.5px"
       ],
       "asserts": [
         "'165 day ticks, July 10th to December 22nd, one per day' holds: 165 vs 165 marks, counted over 165 declared marks (within 0)",
-        "'165 day ticks, July 10th to December 22nd, one per day': 165 mark centres probed at r=4px, cohort median 40.3 dE, all present (weakest 26.8 dE)",
+        "'165 day ticks, July 10th to December 22nd, one per day': 165 mark centres probed at r=4px, cohort median 46.4 dE, all present (weakest 21.8 dE)",
         "'the December 22nd tick at x 820' holds: 820 vs 820 px (within 0.5)",
         "'the December 7th phantom tick at x 760' holds: 760 vs 760 px (within 0.5)"
       ]
@@ -54,39 +52,40 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "wrap drift: '\"the extent to which Alaska is not served by' declares 2 line(s) (<br> or preserved newline) and rendered 3. Anything positioned by counting rows off this block (canvas markers, struck fields, a leader's row) is now one or more rows out. Fix by giving the block the width its longest line needs, or white-space:nowrap, and read mark positions off getBoundingClientRect rather than a fixed pitch. A headline sized by AK.fitText takes `authored: true`, which sets it nowrap and shrinks until the longest authored line fits",
-        "ragged display line: line 1 of 3 in '\"the extent to which Alaska is not served by' ends 'not' -- an article, conjunction or preposition left hanging at the line end. It reads at 49.5px, so the break is the first thing a feed sees. Author the break with <br> before 'served' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "busy art under text (bg edge density 0.04) beneath 'Bethel' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'McGrath' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.05) beneath 'Galena' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.06) beneath 'Bethel' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.05) beneath 'McGrath' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath 'Galena' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.05) beneath 'Kuskokwim River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'Yukon River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "outside safe zone: 'Bering Sea' at 48,1092 107x32 (margin 80px)",
+        "busy art under text (bg edge density 0.05) beneath 'Yukon River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "worst-point contrast 4.4 on '03 / 09' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: '03' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the gold phantom scribe on the delta coastline': canvas 97.2 dE, page 99.3 dE, 99% of its rect is clear of opaque DOM (div#lBer.t stands on the rest)"
+        "'the gold phantom scribe on the delta coastline': canvas 100.4 dE, page 102.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "quote '\"the extent to which Alaska is notserved by ' fits 3/5 lines at 49.5px"
+        "quote '\"the extent to which Alaskais not served by ' fits 3/5 lines at 49.5px"
       ]
     },
     {
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "outside safe zone: 'Bethel' at 24,956 146x28 (margin 80px)",
-        "outside safe zone: 'Anchorage' at 819,954 237x28 (margin 80px)",
-        "busy art under text (bg edge density 0.04) beneath 'Anchorage' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "outside safe zone: '04' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the lit hairline riding the section at true offset': canvas 76.1 dE, page 85.9 dE, 89% of its rect is clear of opaque DOM (div#lAnchorage.t stands on the rest)"
+        "'the lit hairline riding the section at true offset': canvas 75.4 dE, page 84.6 dE, 95% of its rect is clear of opaque DOM (div#lBethel.t stands on the rest)"
       ],
       "leaders": [
         "leader 'the hairline over Denali crest' lands 4.5px from its target",
+        "leader 'Bethel on the cut' lands 9.8px from its target",
+        "leader 'Anchorage on the cut' lands 9.8px from its target",
         "leader 'the hairline over Denali crest' meets its label 6.3px away",
-        "leader 'the hairline over Denali crest' is drawn 112 px at 89 degrees, inside the pointer band"
+        "leader 'Bethel on the cut' meets its label 6.0px away",
+        "leader 'Anchorage on the cut' meets its label 6.0px away",
+        "leader 'the hairline over Denali crest' is drawn 163 px at 44 degrees, inside the pointer band",
+        "leader 'Bethel on the cut' is drawn 68 px at 56 degrees, inside the pointer band",
+        "leader 'Anchorage on the cut' is drawn 245 px at 81 degrees, inside the pointer band"
       ],
       "fits": [
         "head 'The draft's ceilingfollowed the ground.' fits 2/2 lines at 99.5px"
@@ -99,12 +98,11 @@
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "transparent shell washes what is behind it: mesh 71 has a pale albedo #cfe6ee (linear luminance 0.76, over 0.2) at opacity 0.1, and its lit diffuse term is blended over the contents as milk (No.82: region mean 107 with the shells, 52 without). Use AKT.mat.glass(): a near-black albedo, with the read carried by envMapIntensity",
         "outside safe zone: '05' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the sheet front lip crossing the bay': canvas 72.4 dE, page 74.4 dE, 95% of its rect is clear of opaque DOM (div#lBB.t stands on the rest)",
-        "'the phantom trim on the Bristol Bay coast': canvas 62.7 dE, page 67.2 dE, 97% of its rect is clear of opaque DOM (div#lDil.t stands on the rest)"
+        "'the sheet front lip crossing the bay': canvas 75.2 dE, page 77.2 dE, 95% of its rect is clear of opaque DOM (div#lBB.t stands on the rest)",
+        "'the phantom trim on the Bristol Bay coast': canvas 55.8 dE, page 75.6 dE, 92% of its rect is clear of opaque DOM (div#lDil.t stands on the rest)"
       ],
       "fits": [
         "head 'The draft named Alaskaand asked about it.' fits 2/2 lines at 95.5px",
@@ -118,25 +116,23 @@
         "outside safe zone: '06' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the one gold glint at Utqiagvik': canvas 78.2 dE, page 78.9 dE, 100% of its rect is clear of opaque DOM"
+        "'the one gold glint at Utqiagvik': canvas 78.3 dE, page 79.1 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "line 'Whether the final keeps an Alaska distinctio' fits 3/3 lines at 65.5px"
+        "line 'Whether the final keeps an Alaska distinctio' fits 2/2 lines at 62.5px"
       ]
     },
     {
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "ragged display line: line 1 of 3 in 'The rule's Alaska answer has no date. $9 mil' ends 'no' -- an article, conjunction or preposition left hanging at the line end. It reads at 83.5px, so the break is the first thing a feed sees. Author the break with <br> before 'date.' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "outside safe zone: 'The rule's Alaska answer has no date. $9' at 80,128 940x260 (margin 80px)",
         "outside safe zone: '07' at 882,70 34x31 (margin 80px)"
       ],
       "contacts": [
-        "'the cost strip on the Interior relief': shadow L* 39.1 vs ground L* 66.0, dL 26.9 at 432w"
+        "'the cost strip on the Interior relief': shadow L* 19.0 vs ground L* 65.7, dL 46.6 at 432w"
       ],
       "motifs": [
-        "'the clear cost strip exiting right': canvas 22.2 dE, page 40.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the clear cost strip exiting right': canvas 37.5 dE, page 49.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the cost strip, share of total project cost' runs 0 percent of total project cost at 120 to 100 percent of total project cost at 1000; 3 declared mark(s), and the band's census finds no others"
@@ -153,7 +149,7 @@
         "leader 'up to 75 percent on request' is drawn 28 px at 90 degrees, inside the pointer band"
       ],
       "fits": [
-        "head 'The rule's Alaska answer has no date. $9 mil' fits 3/3 lines at 83.5px"
+        "head 'The rule's Alaska answer has no date.$9 mill' fits 2/2 lines at 75.5px"
       ],
       "asserts": [
         "'the 50 percent score 440 px from the strip start' holds: 440 vs 440 px (within 0.5)",
@@ -164,24 +160,22 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
+        "contact shadow: 'the struck cartouche on the engraved Southeast relief': shadow L* 2.7 vs ground L* 8.2, dL 5.5 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "outside safe zone: '08' at 889,70 32x31 (margin 80px)"
       ],
-      "contacts": [
-        "'the struck cartouche on the engraved Southeast relief': shadow L* 3.3 vs ground L* 12.0, dL 8.7 at 432w"
-      ],
       "motifs": [
-        "'the struck cartouche': canvas 2.9 dE, page 90.5 dE, 80% of its rect is clear of opaque DOM (div#title.t stands on the rest)",
-        "'the gold dash legend swatch': canvas 95.8 dE, page 120.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the struck cartouche': canvas 4.8 dE, page 90.5 dE, 80% of its rect is clear of opaque DOM (div#title.t stands on the rest)",
+        "'the gold dash legend swatch': canvas 96.1 dE, page 120.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
-        "'the time scale in the cartouche foot' runs 0 days from August 7th, 2025 at 100 to 606 days from August 7th, 2025 at 980; 27 declared mark(s), and the band's census finds no others"
+        "'the time scale in the cartouche foot' runs 0 days from August 7th, 2025 at 100 to 606 days from August 7th, 2025 at 980; 23 declared mark(s), and the band's census finds no others"
       ],
       "fits": [
         "title 'Every step has a dateexcept publication.' fits 2/2 lines at 77.5px"
       ],
       "asserts": [
         "'seven dated ticks at their day positions' holds: 7 vs 7 marks, counted over 7 declared marks (within 0)",
-        "'seven dated ticks at their day positions': 7 mark centres probed at r=14px, cohort median 83.5 dE, all present (weakest 82.3 dE)",
+        "'seven dated ticks at their day positions': 7 mark centres probed at r=14px, cohort median 83.0 dE, all present (weakest 81.5 dE)",
         "'July 10th tick at x 589' holds: 589.4 vs 589.37 px (within 1)",
         "'February 19th, 2027 tick at x 915' holds: 914.6 vs 914.65 px (within 1)",
         "'April 5th, 2027 tick at x 980' holds: 980 vs 980 px (within 0.5)"
@@ -191,22 +185,19 @@
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "transparent shell washes what is behind it: mesh 45 has a pale albedo #cfe6ee (linear luminance 0.76, over 0.2) at opacity 0.12, and its lit diffuse term is blended over the contents as milk (No.82: region mean 107 with the shells, 52 without). Use AKT.mat.glass(): a near-black albedo, with the read carried by envMapIntensity",
-        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 30% / mid 60% / bottom 30% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "ragged display line: line 1 of 2 in 'Where in Alaska would one national drone rul' ends 'one' -- a two or three letter word left at the line end. It reads at 79.5px, so the break is the first thing a feed sees. Author the break with <br> before 'national' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
         "outside safe zone: '09' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the full phantom trim loop on the coast': canvas 106.0 dE, page 107.4 dE, 100% of its rect is clear of opaque DOM",
-        "'the gold Polaris beside the wordmark': canvas 114.2 dE, page 114.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the full phantom trim loop on the coast': canvas 101.3 dE, page 102.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold Polaris beside the wordmark': canvas 115.6 dE, page 115.6 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "head 'Where in Alaska would onenational drone rule' fits 2/2 lines at 79.5px"
+        "head 'Where in Alaska wouldone national drone rule' fits 2/2 lines at 76.5px"
       ]
     }
   ],
   "fails": 0,
-  "warns": 28,
+  "warns": 19,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,
@@ -242,6 +233,7 @@
         "slides": [
           2,
           3,
+          4,
           6,
           8,
           9
@@ -281,7 +273,6 @@
           3,
           5,
           6,
-          8,
           9
         ]
       },
@@ -302,6 +293,7 @@
           1,
           2,
           3,
+          4,
           5,
           6,
           7,

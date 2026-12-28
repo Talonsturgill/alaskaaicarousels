@@ -9,16 +9,16 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .jb{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.10em;font-variant-numeric:tabular-nums}
 #count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
-#line{left:80px;top:330px;width:900px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.12;letter-spacing:-0.01em;color:#F4F8FF}
+#line{left:80px;top:400px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:60px;line-height:1.12;letter-spacing:-0.01em;color:#F4F8FF}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 8px #050E1A,0 0 3px #050E1A}
 .wl{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:32px;color:#B8C6D0;white-space:nowrap;text-shadow:0 0 8px #050E1A}
-#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right;text-shadow:0 0 6px #050E1A}
-#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none;text-shadow:0 0 6px #050E1A}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#A9B6C0;text-align:right;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#A9B6C0;text-transform:none;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
 </style></head>
 <body data-breather data-ink='[{"hex":"#FFC72C","means":"one far glint where the trim would meet the Arctic coast and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
-<div class="t" id="line">Whether the final keeps an Alaska distinction is unknown until it's published.</div>
+<div class="t" id="line">Whether the final keeps an Alaska distinction<br>is unknown until it's published.</div>
 <div class="t pl" id="lUtq">Utqiaġvik</div>
 <div class="t wl" id="lChuk">Chukchi Sea</div>
 <div class="t wl" id="lBeau">Beaufort Sea</div>
@@ -42,7 +42,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 const SEED = AKSM.SEED + 6, KMPP = 0.6, G = 2.5;
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText(document.getElementById('line'), { min: 60, max: 66, maxLines: 3 });
+  AK.fitText(document.getElementById('line'), { min: 50, max: 64, maxLines: 2, authored: true });
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
   placeTick();
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
@@ -80,22 +80,31 @@ window.renderReady = (async () => {
     for (let j = 0; j < 338; j++) for (let i = 0; i < 270; i++) { const x = i * 4, y = j * 4; const h = hAt(x, y); if (h > 2) continue;
       let near = 0; for (const r of [14, 30, 60]) for (let k = 0; k < 8; k++) if (hAt(x + Math.cos(k * 0.785) * r, y + Math.sin(k * 0.785) * r) > 2) near += 1 / 24;
       const n = 0.5 + 0.5 * AK.warp2(x * 0.006, y * 0.006, 0.8, { octaves: 4 });
-      const a = Math.min(1, near * 2.2) * AKSM.smooth(0.3, 0.8, n) * 0.5;
-      const q = (j * 270 + i) * 4; im.data[q] = 58; im.data[q + 1] = 78; im.data[q + 2] = 92; im.data[q + 3] = Math.round(255 * a); }
+      const a = Math.min(1, near * 2.2) * AKSM.smooth(0.3, 0.8, n) * 0.16;
+      const q = (j * 270 + i) * 4; im.data[q] = 138; im.data[q + 1] = 155; im.data[q + 2] = 166; im.data[q + 3] = Math.round(255 * a); }
     fg.putImageData(im, 0, 0); }
   cx.save(); cx.filter = 'blur(10px)'; cx.drawImage(fog, 0, 0, 1080, 1352); cx.restore(); cx.filter = 'none';
 
+  /* the contour grid: two further 5x5 passes over the height grid, so the foothill contours
+   * run as lines and not as fur; the film and the fog keep the finer grid */
+  let hc = Float64Array.from(hg);
+  for (let pass = 0; pass < 2; pass++) { const o = new Float64Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let s = 0, n = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue; s += hc[jj * gw + ii]; n++; } o[j * gw + i] = s / n; }
+    hc = o; }
+  const hcAt = (x, y) => { const fx = Math.max(0, Math.min(gw - 1.001, x / G)), fy = Math.max(0, Math.min(gh - 1.001, y / G)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
+    return (hc[j * gw + i] * (1 - u) + hc[j * gw + i + 1] * u) * (1 - v) + (hc[(j + 1) * gw + i] * (1 - u) + hc[(j + 1) * gw + i + 1] * u) * v; };
   /* TANAKA: contours at 25, 50, 75 m then every 100 m to 400 and every 200 m above */
   const levels = [25, 50, 75, 100, 200, 300, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200];
-  const cons = d3.contours().size([gw, gh]).thresholds(levels)(Array.from(hg));
+  const cons = d3.contours().size([gw, gh]).thresholds(levels)(Array.from(hc));
   const L = [-0.7071, -0.7071];                                                   // toward the key on the page
   const BINS = 24, lit = Array.from({ length: BINS }, () => []), lee = Array.from({ length: BINS }, () => []);
   cons.forEach(c => c.coordinates.forEach(poly => poly.forEach(ring => {
+    if (ring.length < 14) return;                                                 // no specks
     for (let k = 1; k < ring.length; k++) {
       const x0 = ring[k - 1][0] * G, y0 = ring[k - 1][1] * G, x1 = ring[k][0] * G, y1 = ring[k][1] * G;
       if (x0 < -4 || x0 > W + 4 || y0 < -4 || y0 > H + 4) continue;
       const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-      const gx = hAt(mx + 2, my) - hAt(mx - 2, my), gyv = hAt(mx, my + 2) - hAt(mx, my - 2), gl = Math.hypot(gx, gyv) || 1;
+      const gx = hcAt(mx + 3, my) - hcAt(mx - 3, my), gyv = hcAt(mx, my + 3) - hcAt(mx, my - 3), gl = Math.hypot(gx, gyv) || 1;
       const f = -(gx * L[0] + gyv * L[1]) / gl;                                    // downhill toward the key: lit
       const b = Math.min(BINS - 1, Math.floor(Math.abs(f) * BINS));
       (f >= 0 ? lit : lee)[b].push(x0, y0, x1, y1);
@@ -116,8 +125,9 @@ window.renderReady = (async () => {
   /* calm under the line */
   const lr = document.getElementById('line').getBoundingClientRect();
   AKPOST.reserve(cx, [[lr.left, lr.top, lr.width, lr.height]], { color: '#050E1A', feather: 24, strength: 0.8 });
-  const fx = ['coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
-  AKPOST.reserve(cx, fx, { color: '#050E1A', feather: 14, strength: 0.75 });
+  /* the footer band: the relief fades out under the fixtures across the full width, no knockouts */
+  { const fb = cx.createLinearGradient(0, 1190, 0, 1300); fb.addColorStop(0, 'rgba(5,14,26,0)'); fb.addColorStop(0.65, 'rgba(5,14,26,0.72)'); fb.addColorStop(1, 'rgba(5,14,26,0.86)');
+    cx.fillStyle = fb; cx.fillRect(0, 1190, W, H - 1190); }
 
   /* places */
   const pU = AKGeo.place(proj, gaz, 'Utqiaġvik', 'Utqiaġvik');
@@ -131,11 +141,11 @@ window.renderReady = (async () => {
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, saturation: 0.85, contrast: 1.05, lift: [0, 0, 0], gain: [0.92, 0.92, 0.92], vignette: 0.2, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
   /* the one far glint: a single 4 px gold dash where the trim would meet the coast */
-  cx.fillStyle = '#FFC72C'; cx.fillRect(pU[0] - 12, pU[1] - 2.5, 4, 4);
-  cx.save(); cx.globalCompositeOperation = 'screen'; const gr = cx.createRadialGradient(pU[0] - 10, pU[1] - 0.5, 0, pU[0] - 10, pU[1] - 0.5, 9);
-  gr.addColorStop(0, 'rgba(255,199,44,0.5)'); gr.addColorStop(1, 'rgba(255,199,44,0)'); cx.fillStyle = gr; cx.fillRect(pU[0] - 20, pU[1] - 10, 20, 20); cx.restore();
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [pU[0] - 14, pU[1] - 5, 8, 8] });
-  window.__akMotifs = [{ what: 'the one gold glint at Utqiagvik', rect: [Math.round(pU[0] - 14), Math.round(pU[1] - 6), 10, 10] }];
+  cx.fillStyle = '#FFC72C'; cx.fillRect(pU[0] - 22, pU[1] - 2.5, 4, 4);
+  cx.save(); cx.globalCompositeOperation = 'screen'; const gr = cx.createRadialGradient(pU[0] - 20, pU[1] - 0.5, 0, pU[0] - 20, pU[1] - 0.5, 9);
+  gr.addColorStop(0, 'rgba(255,199,44,0.5)'); gr.addColorStop(1, 'rgba(255,199,44,0)'); cx.fillStyle = gr; cx.fillRect(pU[0] - 30, pU[1] - 10, 20, 20); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [pU[0] - 24, pU[1] - 5, 8, 8] });
+  window.__akMotifs = [{ what: 'the one gold glint at Utqiagvik', rect: [Math.round(pU[0] - 24), Math.round(pU[1] - 6), 10, 10] }];
   return true;
 })();
 function placeTick() {

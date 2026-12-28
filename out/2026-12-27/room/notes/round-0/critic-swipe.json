@@ -1,0 +1,84 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "It flopped because frame 0 gives a thumb nothing to stop for. It is a thin dim ruler at mid-height with small 'JULY 10TH RECEIVED' type, a ghosted grant date and an empty dark lower half, and the 165 only lands at 1.45s. The first words count days in a government review, which is an abstraction. 'Alaska's clause' is named at 2.4s but never explained: what it does and who it touches (intrastate aviation, Bethel, Nome) waits until 19s. Then the film answers its own hook at 5.0s with 'Kept or cut, not known', so a viewer who stayed is told there is no answer, and the next 30 seconds are paperwork: a review record, a Federal Register page twice, a draft quote, a grant notice. It ends on a grant deadline from a notice that, by the film's own label, 'never names Alaska'. Nobody loses anything on screen, so nobody stays to find out.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s, frame 0 (f0000.png), hook-test question 4",
+   "evidence": "/home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0000.png: a ruler about 30 px tall at y about 740 to 790, 'JULY 10TH / RECEIVED' and a dashed empty box. The '165 DAYS' number is absent (it first shows in f0054.png at 1.8s). Everything from y about 1100 down to 1920 is dark sky and snow. No face, no big object, no number.",
+   "note": "Sound off, frame 0 shows none of the four thumb-stoppers the hook test names. The film's one big object, the 165, isn't there yet, and more than half the frame is empty backdrop."
+  },
+  {
+   "id": "s2",
+   "rubric": "H3",
+   "where": "0.0s to 3.0s, l1, shots s1-a and s1-b",
+   "evidence": "Words by 3.0s per transcript.json: 'One hundred sixty five days in review, Alaska's' (clause starts 3.05). Plan stake: {\"words\": \"days in review\"}. On screen by 3.0s: '165 DAYS', 'DECEMBER 22ND REVIEW ENDS', then an untitled Alaska map. 'Intrastate aviation' first arrives at 19.26s.",
+   "note": "The stake is a duration, not a consequence. By 3s a cold Alaskan can't say who gains or loses or what the clause does, so hook-test question 2 (why would an Alaskan care) gets a no."
+  },
+  {
+   "id": "s3",
+   "rubric": "nothing_off_hook",
+   "where": "0.0s to 2.5s, shot s1-a",
+   "evidence": "f0000.png and f0054.png both show a clock and 'DRONE GRANTS DUE / February 19th, 2027' ghosted below the ruler (y about 930 to 1100). The hook line ('One hundred sixty five days in review, Alaska's clause...') says nothing about grants. Grants enter the voice at 27.45s.",
+   "note": "A second, unrelated subject (the grant deadline) is drawn in the first three seconds. It competes with the 165 for the eye, and it is exactly the detail the playbook says harms most at the start."
+  },
+  {
+   "id": "s4",
+   "rubric": "H5",
+   "where": "4.9s to 5.45s, s1-b ('in limbo'); plan hook_answered_at_s 5.017",
+   "evidence": "hook_question: 'Did Alaska's clause survive the drone rule?' f0159.png at 5.3s: 'Kept or cut, not known'. Nothing later in the film answers it. The final beat moves to grants, and f0912.png reads 'THE NOTICE NEVER NAMES ALASKA'.",
+   "note": "The hook question is closed by a non-answer at 5s. From 5.4s to 35.4s the viewer has nothing left to wait for, and the payoff doesn't come back to the question the open asked."
+  },
+  {
+   "id": "s5",
+   "rubric": "links_but_therefore",
+   "where": "26.4s to 27.5s, link b5 to b6 (BUT)",
+   "evidence": "l5: 'That's why the FAA asked if the rule should apply differently inside Alaska.' l6: 'But drone grants have a date...' The grant notice in f0912.png is a USDOT funding notice, and the film itself labels it 'THE NOTICE NEVER NAMES ALASKA'.",
+   "note": "The last BUT is a topic change dressed as a turn. Grants don't push back on the clause or the FAA's question, so the film's climax comes from a different story than its spine."
+  },
+  {
+   "id": "s6",
+   "rubric": "S4",
+   "where": "5.75s to 10.47s, l2, shots s2-a and s2-b",
+   "evidence": "f0054.png at 1.8s already reads 'DECEMBER 22ND / REVIEW ENDS' beside the empty Federal Register box. l2 then says 'finished reviewing ... December twenty second'. f0246.png at 8.2s shows 'CONCLUDED DECEMBER 22ND' and f0306.png at 10.2s shows 'DECEMBER 22ND / REVIEW ENDS' beside the same empty box again.",
+   "note": "Beat 2 repeats beat 1. The review's end date is on screen three times in the first 10.5s, and s2-b is the opening composition pushed in, so its 'adds beyond the words' (last day beside the empty box) was already shown at 1.8s."
+  },
+  {
+   "id": "s7",
+   "rubric": "P7",
+   "where": "27.4s to 30.7s, shot s6-a, f0912.png",
+   "evidence": "/home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0912.png at 30.4s: 'APPLICATIONS DUE' over an empty dashed box. The voice said 'drone grants have a date' at 27.9 to 28.7s. Through the film the empty dashed box is the code for 'not published' (f0000.png, f0405.png).",
+   "note": "Muted, the grants look like they have no date, drawn in the same empty-box language as the unpublished rule. The film's one contrast, fixed date against blank box, is blurred on the shot meant to set it up."
+  },
+  {
+   "id": "s8",
+   "rubric": "R3",
+   "where": "30.7s to 35.4s, shot s6-b payoff hold",
+   "evidence": "f1050.png at 35.0s is the f0054.png composition (165 DAYS, ruler, DECEMBER 22ND, empty Federal Register box) with the grant clock brightened and '5 P.M. EASTERN' added. The date it brightens was readable, ghosted, in f0000.png. The voice ends at 33.89s, so about 1.5s of the hold has no words and no new element.",
+   "note": "The payoff hold mostly replays a picture the viewer saw at 1.8s and again at 10.2s. Its one new event, the clock lighting, was trailed from frame 0, so the 3.6s spends its seconds on recognition rather than reveal."
+  },
+  {
+   "id": "s9",
+   "rubric": "L3",
+   "where": "whole film, length_s 35.4",
+   "evidence": "scene_plan.json length_s 35.4. sound_check measurements.seconds 35.41. The brief gives a 35.0s cap. The voice ends at 33.89s (transcript.json).",
+   "note": "The film runs 0.4s past the L3 default ceiling, and the overrun sits in the wordless tail of the payoff hold."
+  },
+  {
+   "id": "s10",
+   "rubric": "T4",
+   "where": "10.2s s2-b (f0306.png); 25.3s s5-a (f0759.png); 21.667s s4-c (f0650.png)",
+   "evidence": "/home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0306.png: 'DECEMBER 22ND' runs off the left edge (the D is cut at x 0) and the Federal Register box reaches x about 1010. /home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0759.png: 'ALASKA' starts at x about 32 and 'LOWER 48' ends near x 955. /home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0650.png: 'ANCHORAGE' runs to x about 1025.",
+   "note": "Text sits outside the x 120 to 900 safe band on three frames, and on s2-b the frame edge visibly clips the key date."
+  },
+  {
+   "id": "s11",
+   "rubric": "T6",
+   "where": "16.07s to 19.13s, shot s4-a (f0560.png)",
+   "evidence": "/home/user/alaskaaicarousels/out/2026-12-27/reel/stills/f0560.png at 18.667s: a six-line serif quote of about 35 words ('Because this proposed rule would apply to UAS operations ... it could, if adopted, affect intrastate aviation in Alaska.') plus a title and a date box, all on screen for about 3s while the voice speaks different words.",
+   "note": "A paragraph to read in the middle of a fast vertical film. It splits attention from the voice and invites the swipe where the film most needs momentum."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a is not stated in this dossier",
+  "transcription": [
+    "09 / 09",
+    "Where in Alaska would one",
+    "national drone rule fit least well?",
+    "Name the place in the comments.",
+    "ALASKA.AI",
+    "alaskaaihq.com",
+    "63°04'N 151°00'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the Alaska state relief (snow-lit DEM mesh) with its gold coastal trim",
+      "where": "x 160-1080, y 390-1010",
+      "why": "The relief itself is well lit: northwest faces catch the key and the Alaska Range and Brooks Range throw lee to the southeast (r2c1, r2c2). But the CRAFT PLAN's second half did not survive the build. No laid-down sheet reads anywhere: no transmission tint, no specular, no lit flange, no contact seam where it meets the coast (r2c2 x 540-1000, y 820-900, the Gulf coast shows only the gold line and a soft dark drop shadow). The 30 degree tilted ortho also reads as a flat plan view, with no foreshortening and no side faces on the ranges. The west half (Y-K delta, Seward Peninsula, x 170-450, y 600-900) is close to a flat #6E7E88 fill with only faint bumps."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 0-1080, y 1010-1350 (worst x 540-1080, y 1010-1300); also Canada x 700-1000, y 450-830",
+      "why": "4a promised Gulf sea-smoke with lit tops, Kenai and Kodiak relief with lit NW faces, the sheet's lit flange with a contact seam, and the trim along that coast. As rendered (r3c1, r3c2), the band below the state is the same mottled dark navy noise as the top calm zone. No fog body, no lit fog tops, no tonal event. Kodiak (r3c1 x 420-490, y 930-1010) is a small, flat, stair-stepped grey blob with no gold trim and no modelled relief. Only the wordmark sits in a field of about 540 x 290 px that has nothing else in it. Separately, Canada is a flat near-black block of about 300 x 380 px (r2c2) with no event, and the dossier does not reserve it as a quiet zone."
+    },
+    "d": {
+      "ok": false,
+      "where": "r3c1 x 420-490 y 930-1010 and x 0-180 y 1060-1130; r2c1 x 60-125 y 670-710 and x 120-165 y 830-855; r3c2 x 880-1080 y 900-1015; r2c2 x 880-1080 y 450-900",
+      "why": "Stair-step aliasing on every island and on the Southeast archipelago outside the main mesh: Kodiak, the Aleutian tail, St Lawrence and Nunivak render as blocky pixel-staircase silhouettes. St Lawrence and Nunivak are also flat unlit grey with no relief. The Southeast islands show jagged per-texel lee shading (r3c2 top right), which looks like a low-res sea mask or DEM upsampled without filtering. A diagonal tonal seam also runs through the background in the top right (r2c2, from about x 880 y 450 to x 1080 y 850, continuing up to about x 1000 y 330 in the full view): a lighter navy wedge meets the darker field along a straight edge. It reads as a mis-registered fog or grade plane, not as geography."
+    }
+  },
+  "checklist_results": [
+    {"item": "one ask only, no source note, no \"sources in comments\"", "pass": true},
+    {"item": "the trim loop is dashed all the way round", "pass": false},
+    {"item": "the Gulf band below the state carries lit relief and fog", "pass": false},
+    {"item": "the sheet's flange contact visible along the Gulf coast", "pass": false},
+    {"item": "wordmark and Polaris present; gold only on trim, Polaris, counter tick", "pass": true},
+    {"item": "site fixture present at the bottom, low contrast", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "lower third, x 0-1080, y 1010-1350",
+      "problem": "4a's Gulf of Alaska sea-smoke with lit tops is absent. The band is the same dark mottled navy as the headline calm zone, so the close ends in the void the CRAFT PLAN's per-frame check (2) forbids. Machine QA's 'top-loaded' warn agrees.",
+      "fix": "In slide-09.html, build the akthree fog volume from the sea mask over the Gulf basin (fog color #2C4C5E body, #4F7184 lit tops, exp2 density about 0.004 per km as on 05 after its reconciliation, layered at 2 to 3 heights so the tops catch the az 315 key). Then extend the camera or ortho frustum south, or move the state up about 60 px, so the Gulf fog fills y 1010-1300 with visible lit-top undulation behind the wordmark."
+    },
+    {
+      "severity": "major",
+      "where": "the sheet, the whole state, Gulf coast x 540-1000, y 820-900",
+      "problem": "No laid-down sheet is visible: no transmission tint, no specular glint #8FE3F0, no lit flange and no contact seam. Checklist item 'sheet's flange contact visible along the Gulf coast' fails, and the deck's hero structure is missing from its own close.",
+      "fix": "Add the sheet mesh (MeshPhysicalMaterial, transmission 0.6, color #CFE6EE, opacity 0.14, clearcoat 1) at 0.3 km [design] lift, with a 4 to 6 px bevelled flange whose edge normal faces the key, so it catches a thin #8FE3F0 rim along the Gulf coast. Run AKT.contactShadow along the flange-to-land contact at about 0.35 opacity, 3 px. Confirm a visible specular streak across the Interior at 432 px."
+    },
+    {
+      "severity": "major",
+      "where": "islands and Southeast: Kodiak x 420-490 y 930-1010, Aleutians x 0-180 y 1060-1130, St Lawrence x 60-125 y 670-710, Nunivak x 120-165 y 830-855, Southeast x 880-1080 y 900-1015",
+      "problem": "Stair-step aliasing and blocky per-texel shading on every island outside the main mesh. St Lawrence and Nunivak are flat unlit grey stamps, and Kodiak has no gold trim even though it is coast.",
+      "fix": "Raise the land-mask and DEM sampling for the island tiles (the 384 mesh is too coarse here; use 768 or the coast polygon as an alpha with linear filtering and 2x MSAA or a supersampled snapshot). Light the islands through the same PBR material as the mainland. Draw the gold phantom trim around Kodiak, Nunivak and St Lawrence too, since the loop is meant to follow the whole coast."
+    },
+    {
+      "severity": "major",
+      "where": "background, top right, about x 880-1080 from y 330 to 900",
+      "problem": "A straight diagonal seam where a lighter navy wedge meets the darker field. It reads as a mis-registered fog or grade plane edge, not geography.",
+      "fix": "Find the fog or background plane whose edge falls inside the frustum (likely the sea-mask fog quad or a grain or vignette layer) and enlarge it past the camera bounds, or feather its edge with a 200 px falloff, so the field is continuous."
+    },
+    {
+      "severity": "major",
+      "where": "Canada block, x 700-1000, y 450-830",
+      "problem": "Canada renders as a flat near-black #050E1A-ish block, about 300 x 380 px with nothing in it, reading as a cut-out hole beside the state rather than land. It isn't a declared quiet zone.",
+      "fix": "Keep Canada unlit (the 02 reconciliation made it flat on purpose), but give it the twilight relief at low value: #1A2633 to #2A3845 with the same key and no lift, at about 20 percent of Alaska's contrast. That makes the land continuous across the border while the sheet and trim stay Alaska-only."
+    },
+    {
+      "severity": "major",
+      "where": "gold trim loop, all coasts (r2c1, r2c2, r3c1)",
+      "problem": "At 100 percent the trim is dashed, but the dashes are long and the gaps short and tinted teal, so at full view and at 432 px it reads as a solid gold border. That is risk flag 13 ('the trim loop reads as a border, not a question') come true, and it breaks the deck rule 'the gold trim is never solid'. It also runs down the 141st meridian (x 650-740, y 445-830), which is a border and not the coast where an Alaska distinction would be cut.",
+      "fix": "Set the trim stroke-dasharray to about 6 on, 7 off (design px) with fully transparent gaps, stroke width 2.5 px, and drop the gap tint. Stop the loop at the coast: do not draw it along the Canada boundary (draw the boundary as a #46545F hairline if needed)."
+    },
+    {
+      "severity": "polish",
+      "where": "camera",
+      "problem": "The dossier promised a 30 degree tilted orthographic view ('seen from standing height'), but the render reads as straight top-down plan. No north-south foreshortening or relief side faces are evident.",
+      "fix": "Pitch the OrthographicCamera to -60 deg as field 5 states and re-fit the frustum so the state spans y 400-1006. The ranges will then show their lit north-west faces in elevation."
+    },
+    {
+      "severity": "polish",
+      "where": "focal point (430, 880), Bristol Bay coast",
+      "problem": "The eye goes to the bright Alaska Range (x 450-750, y 700-820), not to the declared focal point where the trim meets the Bristol Bay coast.",
+      "fix": "Give the trim a slightly brighter phantom dash run (holdInk gold, 3 px) on the Bristol Bay arc only, as on 05, and pull the Alaska Range highlight down about 8 percent so the brightest point sits near (430, 880)."
+    }
+  ],
+  "strengths": [
+    "Headline in Instrument Serif is crisp, well set and clears the calm zone with strong contrast; the break after 'one' is deliberate and reads fine.",
+    "The ask 'Name the place in the comments.' is one line in Archivo #A9B6C0, and it's the single action. Keep it.",
+    "The mainland relief lighting from the northwest is coherent (Alaska Range, Brooks Range, Wrangells lee to the SE) and reads as December snow.",
+    "Gold budget is disciplined: the trim, the Polaris and the counter tick only.",
+    "The thumb reads at 432 px: the question, the ask and the state shape are all legible.",
+    "The fixtures (counter 09 / 09 with tick, coordinates, site) are placed and toned per spec."
+  ],
+  "score_0_10": 6.0
+}

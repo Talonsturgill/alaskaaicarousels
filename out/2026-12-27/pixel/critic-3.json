@@ -1,0 +1,99 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a is not stated for this dossier",
+    "transcription": [
+      "THE 2025 PROPOSAL, IN THE FAA'S WORDS",
+      "05 / 09",
+      "The draft named Alaska",
+      "and asked about it.",
+      "KING SALMON",
+      "DILLINGHAM",
+      "Bristol Bay",
+      "\"it could, if adopted, affect intrastate aviation in Alaska\"",
+      "The FAA asked for comment on whether the rule should apply differently inside Alaska. That was 2025 proposal language.",
+      "LIFT NOT TO SCALE",
+      "alaskaaihq.com",
+      "59°02'N 158°27'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "body set in two lines, max width 700 (field 10)", "rendered": "three lines: 'The FAA asked for comment on whether the rule / should apply differently inside Alaska. That was / 2025 proposal language.'", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the defocused near fog field under the sheet's lip, x 0-1080, y 760-1350 (about 44 percent of the frame)", "where": "x 0-1080, y 760-1350", "why": "The largest object is a blurred low-frequency noise field in one mid-dark navy (roughly #12263A to #1E3A55). The plan promised lit tops #4F7184 from the NW key, a body falling to #2C4C5E, dark water #0B2033 showing through breaks and the sheet's soft cast lying across it. None of that reads in tiles r3c1/r3c2: no lit top, no break, no cast beyond a hard dark strip directly under the lip (y 735-800). The bright middle-bank fog (x 0-1080, y 600-720) is better modelled but smaller, and the land under the sheet is milked out: in r2c1 the snow relief at y 450-560 reads as blurred cloud, not relief lit on its NW faces."},
+      "c": {"ok": false, "where": "x 0-1080, y 1080-1350 (below the body, around LIFT NOT TO SCALE and the footer)", "why": "Field 4a promised a lit, modelled foreground fog plane with water breaks and the sheet's cast. What rendered is uniform defocused blob texture at one value, about 270 px tall, with nothing happening in it (tiles r3c1, r3c2). Under 4a's own terms that is a uniform-texture band with no event, and no breather was declared."},
+      "d": {"ok": false, "where": "r2c1/r2c2 (x 0-1080, y 450-900): gold trace over fog at x 190-380, y 620-655 and along the fog-top edge x 540-1040, y 655; r1c2 (x 540-1080, y 0-450): terrain tile edge at y 385-405; r2c2: stair-stepped land/water edge at the peninsula tip x 840-875, y 560-575", "why": "At 100 percent: (1) the gold coastline dashes run over the white fog bank, including a closed loop at x 190-380, y 620-655 and a line along the fog's top edge. They are drawn after the grade with no occlusion, so they float on the fog and no longer register to any visible coast. (2) The horizon is a hard smooth curve where the terrain/sheet mesh ends against the sky (r1c2, y about 385-405, with a thin bright seam line under it), not a hazed horizon. That is a reserve/tile edge. (3) The water/land boundary at the King Salmon peninsula tip is stair-stepped (r2c2, device x 600-665, y 200-250). (4) The 6x-exaggerated Nushagak hills render as spiky white shards at y 400-450 (r1c2 bottom)."}
+    },
+    "checklist_results": [
+      {"item": "three distinct fog depths read at 432 px, the near one defocused", "pass": false},
+      {"item": "the coast at Dillingham is the sharpest thing on the frame", "pass": false},
+      {"item": "the sheet's cast is visible on the fog", "pass": false},
+      {"item": "quote verbatim C10, straight quotes, two lines on calm fog", "pass": true},
+      {"item": "trim brightens at the coast and stays dashed beyond it", "pass": true},
+      {"item": "LIFT NOT TO SCALE present; gold only on the trim and the counter tick", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "near fog plane, x 0-1080, y 760-1350 (frame cause b and c)", "problem": "The foreground bank is uniform blurred navy noise. It has no lit top (#4F7184), no water breaks (#0B2033), and no visible cast from the sheet except a hard dark strip at y 735-800. 4a's 'modelled, lit foreground plane' did not survive.", "fix": "In slide-05.html's akthree scene, give fog bank one a lit-top ramp keyed to the NW light (top colour #4F7184, body #2C4C5E) and lower its noise coverage so the water plane shows through in 3 to 5 breaks. Move the sheet's shadow catcher (#153) onto bank one so a soft-edged cast lies diagonally SE across it at y about 820-1000, instead of the current flat strip right under the lip. Keep the thin-lens CoC ramp to 16 px at the bottom."},
+      {"severity": "major", "where": "gold trim dashes over fog, x 0-1040, y 600-660 (cause d)", "problem": "The 40 percent gold coast dashes are drawn over the white fog bank, including a closed loop at x 190-380, y 620-655. The motif turns into a gold coastline map floating on fog and breaks depth: fog should occlude the coast.", "fix": "Mask the trim polyline with the fog bank's density pass (draw it only where the fog alpha is under 0.3), or depth-test it inside the akthree scene before AKPOST.grade. Keep only the coast segment the sheet crosses (the Dillingham run, x 75-180, y 575-610) at full gold and the run ahead of it at 40 percent. Cut the trace on every other shoreline."},
+      {"severity": "major", "where": "land under the sheet, x 0-1080, y 400-720", "problem": "Milk shell. The sheet body washes the snow relief into a pale, low-contrast blue, so the coast at Dillingham is not the sharpest thing on the frame (the sheet's lip at y 720-765 is) and the relief reads as cloud in r2c1.", "fix": "Drop the sheet body opacity from 0.10 to 0.05 (or set its transmission tint to #CFE6EE at alpha 0.05 with clearcoat kept), and tighten the depth-pass focus band to 105 to 120 km so Dillingham's coast is crisp. Raise snow material contrast so lit NW faces reach #E6ECEF and lee drops to #39444D."},
+      {"severity": "major", "where": "horizon, x 0-1080, y 375-410 (r1c1, r1c2)", "problem": "The terrain/sheet tile ends against the sky in a hard smooth curve with a bright seam line under it, which reads as the edge of a mesh rather than a hazed horizon. The Nushagak hills render as white shards.", "fix": "Extend the terrain mesh past the far clip (or add a far-plane haze card) and raise exp2 fog only on the far 30 km so the horizon dissolves into #1E3550. Cut the hills' exaggeration from 6x to 3x beyond 150 km."},
+      {"severity": "major", "where": "whole frame tonal key", "problem": "The plan's brightest frame measures 4th of 9 (L* 24.0). The lower 45 percent is mid-dark navy, so the 'lit fog tops fill the middle band' peak never arrives.", "fix": "The lit-top ramp on banks one and two (above) and the thinner sheet body should lift mean L*. Re-measure with the tonal census and target above 07's 43.8, or record the re-key in BUILD RECONCILIATION."},
+      {"severity": "polish", "where": "body, x 80-756, y 955-1080", "problem": "The body sets in three lines against the two lines and 32 px planned.", "fix": "Set the body to 32 px with max-width 700 as specified, or accept three lines and note it in the reconciliation."},
+      {"severity": "polish", "where": "land/water edge at the King Salmon peninsula tip, x 840-875, y 555-580", "problem": "Stair-stepped silhouette at 100 percent.", "fix": "Raise the water/land mask resolution or enable MSAA (antialias true, or render at 2x and downsample) for the coast mask."}
+    ],
+    "strengths": [
+      "The headline in Instrument Serif over clean twilight sky, x 80-820, y 130-305: crisp, well set, high contrast",
+      "The quote is verbatim with straight quotes and reads at 432 px",
+      "The sheet's specular lip as a single bright curved edge at y 720-765, exiting right: the edge-tease works",
+      "The King Salmon label now clears the margin and reads cleanly",
+      "Gold is held to the trim and the counter tick; the counter is correct, 05 / 09"
+    ],
+    "score_0_10": 5.8
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a is not stated for this dossier",
+    "transcription": [
+      "06 / 09",
+      "Whether the final keeps an Alaska",
+      "distinction is unknown until it's",
+      "published.",
+      "Chukchi Sea",
+      "UTQIAĠVIK",
+      "Beaufort Sea",
+      "alaskaaihq.com",
+      "71°17'N 156°47'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "two lines: 'Whether the final keeps an Alaska distinction' / 'is unknown until it's published.' at 64 px", "rendered": "three lines, ending on the one-word orphan 'published.', set larger than 64 px (line pitch about 74 design px)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the North Slope Tanaka contour field, x 0-1080, y 700-1350", "where": "x 0-1080, y 700-1350", "why": "Lit pale strokes and near-black lee strokes are both present (r3c1, r3c2), with the lee consistently to the SE of the lit strokes, matching the NW key, and the field reads as relief at 432 px. Stroke widths are close to uniform rather than swelling 0.6 to 1.6 px with f, and the coastal fog renders navy rather than ice-grey, but the planned modelling survived."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "The breather is declared in 4a, and the bottom band still carries modelled tone: contours tightening into the foothills, lit and lee strokes, a graded snow film. Something happens in it."},
+      "d": {"ok": false, "where": "r3c1 x 60-260, y 1250-1300 and r3c2 x 750-1000, y 1255-1330 (footer knockout smudges); r3c2 x 900-1080, y 1050-1250 (contour fur)", "why": "At 100 percent the feathered dark knockouts behind 'alaskaaihq.com' and '71°17'N 156°47'W' show as soft black blotches over the contours, a visible reserve. Contours still run through the coordinates glyphs. The foothill contours at the lower right cluster into dense tiny loops that read as noise fur."}
+    },
+    "checklist_results": [
+      {"item": "two lines only, nothing else in the upper half", "pass": false},
+      {"item": "contours read as lit and lee at 432 px", "pass": true},
+      {"item": "one gold glint at Utqiaġvik, no other gold but the counter tick", "pass": true},
+      {"item": "data-breather on the body", "pass": true},
+      {"item": "Utqiaġvik spelled as the gazetteer spells it", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "line, x 80-802, y 341-540", "problem": "The line sets in three lines and leaves the orphan 'published.' alone on the third, which fails the dossier's 'two lines only' at 64 px. The type is set larger than spec.", "fix": "Set the line's font-size to 64px (leading 1.12) with max-width 820px as field 10 specifies, and insert a manual break after 'distinction' so it reads 'Whether the final keeps an Alaska distinction' / 'is unknown until it's published.' If AK.fitText is upsizing it, pass maxLines 2 and maxSize 64."},
+      {"severity": "major", "where": "footer fixtures, x 60-260, y 1250-1300 and x 750-1000, y 1255-1330 (cause d)", "problem": "Feathered dark knockouts show as black smudges over the contour field. The coordinates '71°17'N 156°47'W' still have contours crossing the glyphs, at an estimated contrast of 1.5:1.", "fix": "Remove the feathered knockouts and instead clip the contour paths out of a 1080x90 footer band (y 1260-1350) with a gradient fade to the snow film. Alternatively, raise the contour knockout to a clean rectangle mask with a 24 px feather that matches the film colour #2A333C rather than black, and set the coordinates ink to #A9B6C0."},
+      {"severity": "polish", "where": "lower-right foothills, x 900-1080, y 1050-1250", "problem": "The contours fur into dense small loops.", "fix": "Raise the low-pass to 5x5 for the foothill band or drop the 25 m and 50 m levels south of the 200 m contour."},
+      {"severity": "polish", "where": "coastal fog, x 0-1080, y 720-880", "problem": "The fog along the coast renders navy-blue blur, not the ice-grey 4a names.", "fix": "Tint the fog band toward #8A9BA6 at alpha 0.15 along the coastline."},
+      {"severity": "polish", "where": "glint at x 405-420, y 695-702", "problem": "The gold glint and the white place dot sit side by side and read as a pair of dots at 432 px.", "fix": "Offset the 4 px gold dash 10 px further west along the coast, or drop the white dot and let the glint be the place mark."}
+    ],
+    "strengths": [
+      "The darkest key in the deck holds a clean calm field behind the line: a real breather",
+      "Tanaka lit/lee strokes with a coherent NW key: the North Slope reads as relief at thumb size",
+      "The Utqiaġvik label renders the Ġ correctly in Archivo caps, and the gold glint sits at the planned point (409, 699)",
+      "Gold is confined to the glint and the counter tick; the counter is correct, 06 / 09"
+    ],
+    "score_0_10": 6.8
+  }
+]

@@ -1,0 +1,121 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It looked like a slideshow with a voice on it because five of the thirteen shots are the same object: a pale paper card centered on the same snowy navy field, with the same mono header at top left and the same ILLUSTRATION chip at top right. In each card the only thing that moves is a row lighting, a stamp or a check. The labelled angles (insert, medium, pov) render as one frontal card at one scale, so the eye reads a run of documents and the cuts feel like page turns. The bottom 40 percent of every frame is empty fog. The protagonist, the Alaska clause, is a gold hairline. It is off screen from 5.9 s to 21.9 s and missing from the payoff, so the hook question ('did the clause survive?') has no body to follow. The payoff frame is the 1.8 s frame again with one row brightened. Several labels are hung on whatever word happens to be spoken at their time ('included', 'apply', 'reviewing'), not on words they carry. The grant notice shows a blank due box under 'have a date', the same blank-box sign the film used three times for 'unknown'. So the closing turn reads as more limbo, not as the contrast it is meant to be.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "D10",
+   "where": "s2-a 5.93s to 9.07s, s3-a 10.47s to 14.47s, s3-b 14.47s to 16.07s, s4-a 16.07s to 19.13s, s6-a 27.4s to 30.7s",
+   "evidence": "f0246.png, f0405.png, f0465.png, f0560.png, f0912.png are each one light paper card about 870 to 945 px wide, top edge at y 255 to 310, on the same navy snow field. The planned actions are a stamp, rows lighting, a border drawing, a highlighter and checkmarks, all marks on text. That is 5 of 13 shots and 15.7 s of 35.4 s",
+   "note": "For almost half the film the only thing that changes is marks on printed text. That is the detector's 'text is the only thing changing' sign"
+  },
+  {
+   "id": "c2",
+   "rubric": "R4",
+   "where": "s3-a (medium), s3-b (pov), s4-a (insert), 10.47s to 19.13s",
+   "evidence": "f0405.png card spans x 101 to 978, y 302 to 1117. f0465.png card spans x 97 to 982, y 298 to 1121. f0560.png card spans x 76 to 983, y 255 to 1077. All three are frontal, untilted by more than a degree or two, at the same scale. s2-a's 'insert' (f0246.png) is also the whole card, x 68 to 1012, not a close on the stamp",
+   "note": "Three shots in a row render at one angle and one scale, whatever the plan's camera.angle field says. Insert, medium and pov don't exist on screen",
+   "rubric_original": "camera_angle_variety"
+  },
+  {
+   "id": "c3",
+   "rubric": "P8",
+   "where": "s6-a 27.4s to 30.7s against s1-a, s3-a, s3-b",
+   "evidence": "f0912.png at 30.4s shows APPLICATIONS DUE over an empty dashed box. The voice said 'drone grants have a date' from 27.45s to 28.72s. The same empty dashed box means NOT YET and NOT YET PUBLISHED in f0054.png and f0405.png",
+   "note": "Under the line that says the grants have a fixed date, the picture repeats the film's own sign for 'unknown'. Next to the Federal Register shots, the pair reads as sameness where the words turn on contrast"
+  },
+  {
+   "id": "c4",
+   "rubric": "P4",
+   "where": "s6-a prop 'share', s6-b prop 'blank', s5-a prop 'scale', s2-a props 'decision' and 'nochange'",
+   "evidence": "Plan carries_words: 'UP TO 50 PERCENT UNLESS WAIVED' carries 'included'. 'FEDERAL REGISTER' carries 'apply by'. 'LIFT NOT TO SCALE' carries 'apply'. 'CONSISTENT WITH CHANGE' carries 'reviewing'. 'NO CHANGE DESCRIBED' carries 'the FAA drone rule'. The voice never mentions a federal share, a scale, a decision label or a missing change",
+   "note": "These labels name words they don't carry. Each one is tied to whatever word is spoken when it lands, so the coherence check passes on paper and fails in meaning"
+  },
+  {
+   "id": "c5",
+   "rubric": "P4",
+   "where": "s1-a 0.0s to 2.5s",
+   "evidence": "f0000.png and f0054.png show 'DRONE GRANTS DUE February 19th, 2027' and a clock under the ruler, ghosted at low contrast, from frame 0. The voice first says grants at 27.45s and February at 31.82s. No prop in s1-a lists those words",
+   "note": "An element sits on screen 27 s before its words, in the first 3 s, with no line it carries"
+  },
+  {
+   "id": "c6",
+   "rubric": "P8",
+   "where": "s1-a label 'ends' at 1.881s against l2 (s2-a, s2-b) 5.75s to 10.47s",
+   "evidence": "f0054.png at 1.8s already shows DECEMBER 22ND, REVIEW ENDS, and the ruler scanned to its last tick. f0246.png shows CONCLUDED DECEMBER 22ND on the record. f0306.png at 10.2s shows the same tick and the same DECEMBER 22ND label from s1-a, cropped closer. The beat link into l2 is BUT",
+   "note": "The 'But the White House finished' turn has no visual turn. The ending was shown at 1.8 s, then shown twice more, so s2-b adds nothing to its words or to s1-a"
+  },
+  {
+   "id": "c7",
+   "rubric": "C1",
+   "where": "cast 'clause', s1-b 2.5s to 5.93s, s5-a 21.93s to 25.7s, s5-b 25.7s to 27.4s, absent s2-a to s4-c and s6-a to s6-b",
+   "evidence": "The protagonist's objective is 'Stay in the final drone rule' in s1-b and s5-b but 'Fit the rule to Alaska' in s5-a, with no line marking the change. It is off screen from 5.93s to 21.93s. Its obstacle, the unpublished text (the blank Federal Register box), is never in a frame with it. The payoff s6-b lists characters: []",
+   "note": "The clause never meets its obstacle on screen. Its want changes between shots, and it's missing from the payoff that should answer whether it survived. It doesn't act toward anything across the film"
+  },
+  {
+   "id": "c8",
+   "rubric": "C10",
+   "where": "s1-b 5.3s, s5-a 25.3s",
+   "evidence": "f0159.png: the clause is a gold coastline stroke about 3 to 5 px wide that reads as map edging, with no visible dashes or lifted sheet. The 'clear lifted sheet' renders as a rounded rectangle panel x 30 to 1050, y 403 to 1048. f0759.png: the clause is a gold dashed tick at x 530 from y 570 to 648, 78 px or about 4 percent of frame height",
+   "note": "The protagonist never reads as a figure at phone size. In s1-b the sheet metaphor reads as a UI frame, so s5-b's lift pays off an image the viewer never got"
+  },
+  {
+   "id": "c9",
+   "rubric": "M5",
+   "where": "s4-c 20.83s to 21.93s against s4-b",
+   "evidence": "f0615.png (20.5s, s4-b) shows the cyan arrowhead already at x 400, y 762, beside the Bethel pin. f0650.png (21.667s, s4-c) is the same map, same orientation, scaled about 1.3x, with the arrowhead at the Bethel label. The plan's 'close on Southwest Alaska, the Kuskokwim coast' is not on screen",
+   "note": "s4-c is a zoom of s4-b after its action has already happened in the shot before. The pair carries no new meaning, and s4-c is ambient-only motion"
+  },
+  {
+   "id": "c10",
+   "rubric": "adds_beyond_words",
+   "where": "s4-b 19.13s to 20.83s",
+   "evidence": "Plan what_it_adds: 'Places roads don't reach, Bethel, Nome and Kotzebue, tied to Anchorage by air.' f0615.png draws no roads anywhere. Fairbanks gets the same cyan air route as Bethel",
+   "note": "The added fact (no roads) isn't in the picture. What remains is 'aviation in Alaska' shown as routes on Alaska, so the picture restates the words"
+  },
+  {
+   "id": "c11",
+   "rubric": "T6",
+   "where": "s4-a 16.07s to 19.13s, s3-b 14.47s to 16.07s",
+   "evidence": "f0560.png prints a six-line, roughly 30-word serif quote ending 'it could, if adopted, affect intrastate aviation in Alaska.' while the voice says 'could affect intrastate aviation in Alaska'. f0465.png shows NOT YET PUBLISHED magnified, plus a band reading FEDERAL REGISTER, NOT YET, under the line 'can't read it yet'",
+   "note": "A text block of over 6 words repeats the voice, and it asks the viewer to read a paragraph while listening. The lens finds words, not the blank the plan says it finds"
+  },
+  {
+   "id": "c12",
+   "rubric": "P2",
+   "where": "s6-a peak 29.235s, prop 'gov' 28.495s, s6-b peak 31.456s",
+   "evidence": "transcript.json: 'Tribal' starts at 29.653s, 0.418s after the planned peak. 'governments' starts at 29.12s, 0.625s after the planned check. 'February' starts at 31.82s, 0.364s after the planned peak. The plan's fields come from the syllable estimate",
+   "note": "Measured against the locked voice, the last line's action and label times are off by more than the 0.3 s tolerance, and one is over 0.5 s. If the cut follows these plan fields, the grant beat lands early on the wrong words"
+  },
+  {
+   "id": "c13",
+   "rubric": "R3",
+   "where": "s6-b 30.7s to 35.4s, payoff",
+   "evidence": "f1050.png against f0054.png: same header, same 165 DAYS, same ruler, same DECEMBER 22ND label, same empty Federal Register box at the same coordinates. The only differences are the clock and date row brightening and 5 P.M. EASTERN. Camera move: hold. The date lands at 31.82s, then nothing else happens for about 3.6 s. The clause is absent",
+   "note": "The payoff hold is the 1.8 s frame again with one row lit. The longest shot in the film adds the least, and nothing in it answers the hook"
+  },
+  {
+   "id": "c14",
+   "rubric": "LAW3",
+   "where": "all 13 shots",
+   "evidence": "In all 14 frames in index.json (f0000.png to f1050.png), y 1150 to 1920 holds only snow and fog. The header sits at x 100, y 157 and the ILLUSTRATION chip at x 713 to 900, y 253 to 287 in every frame",
+   "note": "Every shot uses one layout with the lower 40 percent empty. That fixed template is what makes 8 compositions read as one slide repeated",
+   "rubric_original": "composition_variety"
+  },
+  {
+   "id": "c15",
+   "rubric": "T4",
+   "where": "s2-b 10.2s, s4-c 21.667s, s5-a 25.3s, all shots' header",
+   "evidence": "f0306.png: DECEMBER 22ND is cut by the left frame edge at x 0, and the FEDERAL REGISTER box runs to x 1010. f0650.png: ANCHORAGE runs x 690 to 1025. f0759.png: LOWER 48 runs to about x 955, ALASKA starts at about x 32. Every frame's header and in-frame labels start at x 100, left of x 120",
+   "note": "Text sits outside the x 120 to 900 safe zone in several shots, and one label is clipped by the frame edge"
+  },
+  {
+   "id": "c16",
+   "rubric": "T5",
+   "where": "every shot's header and small labels",
+   "evidence": "Read from full frames: the header 'THE FAA DRONE RULE, WHITE HOUSE REVIEW' in f0000.png has a cap height of about 25 px (type about 35 px). RECEIVED and NOT YET in f0054.png have caps of about 22 px. ILLUSTRATION in f0000.png has caps of about 16 px. NO CHANGE DESCRIBED in f0246.png, THE NOTICE NEVER NAMES ALASKA in f0912.png and ILLUSTRATIVE ROUTES, NOT FLIGHT DATA in f0615.png have caps of about 20 to 22 px. The ghosted 'DRONE GRANTS DUE February 19th, 2027' in f0000.png and f0054.png is dark grey on navy, well under 4.5 to 1",
+   "note": "Most labels, including ones the plan relies on to add meaning (NO CHANGE DESCRIBED, THE NOTICE NEVER NAMES ALASKA), are under 48 px, and one element is below the contrast floor"
+  }
+ ]
+}

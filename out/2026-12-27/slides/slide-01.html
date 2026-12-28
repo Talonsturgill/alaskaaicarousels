@@ -11,9 +11,9 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
 #head{left:80px;top:140px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:104px;line-height:1.0;letter-spacing:-0.015em;color:#F4F8FF}
-#stamp{left:80px;top:1232px;font-size:18px;line-height:22px;color:#A9B6C0;text-shadow:0 0 10px rgba(11,32,51,.8)}
-#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right}
-#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none}
+#stamp{left:80px;top:1232px;font-size:18px;line-height:22px;color:#C4CED6;text-shadow:0 0 6px rgba(11,32,51,.95),0 0 16px rgba(11,32,51,.8),0 0 28px rgba(11,32,51,.6)}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#7A8894;text-shadow:0 0 8px rgba(11,32,51,.9);text-align:right}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#7A8894;text-transform:none;text-shadow:0 0 8px rgba(11,32,51,.9)}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the phantom Alaska trim line and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -47,7 +47,7 @@ window.renderReady = (async () => {
   placeTick();
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
   const proj = AKSM.projKm();
-  const D = await AKSM.dems('@@ASSETS@@', ['npacific', 'state'], { npacific: [1, 1] });
+  const D = await AKSM.dems('@@ASSETS@@', ['npacific', 'state'], { npacific: [2, 1] });
   const Hm = AKSM.heightAt([D.npacific, D.state]);
   const ak = await (await fetch('@@ASSETS@@/geo/alaska-state.geo.json')).json();
   const THREE = await import('@@ASSETS@@/js/three.module.min.js');
@@ -60,7 +60,9 @@ window.renderReady = (async () => {
   const HEAD = 350 + gridNorth, hr = HEAD * Math.PI / 180, fwd = [Math.sin(hr), -Math.cos(hr)];
   const f = 675 / Math.tan(VFOV / 2 * Math.PI / 180);
   const worldH = (x, z) => { const p = proj.invert([x, z]); if (!p) return NaN; return Hm(p[0], p[1]); };
-  const landY = (x, z) => { const h = worldH(x, z); return h > 0 ? h / 1000 * EXAG : -0.04; };
+  const landY = (x, z) => { const h = worldH(x, z); if (!(h > 0)) return -0.04;
+    const e = EXAG * (0.45 + 0.55 * AKSM.smooth(60, 200, Math.hypot(x - cam0[0], z - cam0[1])));
+    const y = h / 1000 * e; return y < 6 ? y : 6 + 4 * Math.tanh((y - 6) / 4); };
   const distOf = (x, z) => Math.hypot(x - cam0[0], z - cam0[1]);
   const at = (b, d) => [cam0[0] + Math.sin(hr + b * Math.PI / 180) * d, cam0[1] - Math.cos(hr + b * Math.PI / 180) * d];
 
@@ -86,23 +88,28 @@ window.renderReady = (async () => {
           const v = src[jj * N + ii]; if (op === 'max') { if (v > acc) acc = v; } else { acc += v; n++; } }
         out[j * N + i] = op === 'max' ? acc : acc / n; }
       return out; };
-    g = pass(g, 4, 'max'); g = pass(g, 3, 'avg'); g = pass(g, 3, 'avg'); g = pass(g, 2, 'avg');
+    const g1 = pass(g, 1, 'max');
+    g = pass(g, 6, 'max'); g = pass(g, 3, 'avg'); g = pass(g, 3, 'avg'); g = pass(g, 2, 'avg');
+    for (let k = 0; k < g.length; k++) g[k] = Math.max(g[k] * 1.05, g1[k]);
+    g = pass(g, 1, 'avg');
     return (x, z) => {
       const fx = Math.max(0, Math.min(N - 1.001, (x - x0) / C)), fz = Math.max(0, Math.min(N - 1.001, (z - z0) / C));
       const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j;
       const a = g[j * N + i], b = g[j * N + i + 1], c = g[(j + 1) * N + i], d = g[(j + 1) * N + i + 1];
-      return LIFT + Math.min(9, 1.05 * ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v));
+      return LIFT + ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v);
     };
   })();
   /* the cast: offset to the southeast, away from the key, by the lift over tan(26) */
-  const KW = AKSM.keyWorld(), castRun = (LIFT * 2.2) / Math.tan(AKSM.KEY.el * Math.PI / 180);
+  const KW = AKSM.keyWorld(), castRun = (LIFT * 1.6) / Math.tan(AKSM.KEY.el * Math.PI / 180);
   const kh = Math.hypot(KW[0], KW[2]), toKey = [KW[0] / kh, KW[2] / kh];
-  const inCast = (x, z) => AKSM.smooth(-1.5, 1.5, beyond(x + toKey[0] * castRun, z + toKey[1] * castRun));
+  const castD = (x, z) => beyond(x + toKey[0] * castRun, z + toKey[1] * castRun);
+  /* 0 lit, about 0.5 under the sheet, 1 in the flange's own band at the cast edge */
+  const inCast = (x, z) => { const d = castD(x, z); return 0.45 * AKSM.smooth(-0.6, 0.6, d) + 0.55 * AKSM.smooth(-0.6, 0.3, d) * (1 - AKSM.smooth(6, 12, d)); };
 
   if (!AKT.webglOK()) { flat(); return finish(null); }
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 2 });
   const cam = R.camera;
-  cam.fov = VFOV; cam.near = 1; cam.far = 2200; cam.updateProjectionMatrix();
+  cam.fov = VFOV; cam.near = 1; cam.far = 3200; cam.updateProjectionMatrix();
   cam.position.set(cam0[0], CAMH, cam0[1]);
   const pr = PITCH * Math.PI / 180;
   cam.lookAt(cam0[0] + fwd[0] * Math.cos(pr) * 100, CAMH - Math.sin(pr) * 100, cam0[1] + fwd[1] * Math.cos(pr) * 100);
@@ -113,8 +120,20 @@ window.renderReady = (async () => {
   sgr.addColorStop(0, '#08162A'); sgr.addColorStop(0.25, '#0B1A31'); sgr.addColorStop(0.355, '#1E3550'); sgr.addColorStop(1, '#1E3550');
   sg.fillStyle = sgr; sg.fillRect(0, 0, 8, 1350);
   const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
-  R.scene.background = skyTex;
-  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0026);
+  {
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(2000, 96, 192), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true, fog: false, depthWrite: false }));
+    const dp = dome.geometry.attributes.position, dc = new Float32Array(dp.count * 3);
+    const zen = new THREE.Color('#08162A'), mid = new THREE.Color('#0B1A31'), hor = new THREE.Color('#283E58');
+    for (let i = 0; i < dp.count; i++) {
+      const e = Math.asin(Math.max(-1, Math.min(1, dp.getY(i) / 2000))) * 180 / Math.PI;
+      const t = Math.pow(Math.max(0, Math.min(1, e / 18)), 0.75), c = (t < 0.35 ? hor.clone().lerp(mid, t / 0.35) : mid.clone().lerp(zen, (t - 0.35) / 0.65));
+      dc[i * 3] = c.r; dc[i * 3 + 1] = c.g; dc[i * 3 + 2] = c.b;
+    }
+    dome.geometry.setAttribute('color', new THREE.BufferAttribute(dc, 3));
+    dome.position.set(cam0[0], CAMH, cam0[1]); dome.renderOrder = -10; R.scene.add(dome);
+  }
+  R.scene.background = new THREE.Color('#1E3550');
+  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0021);
 
   /* environment: the twilight dome with one long low softbox, the source of the sheet's streak */
   {
@@ -141,15 +160,15 @@ window.renderReady = (async () => {
   const lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
   const cSnow = lin('#DCE4E9'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72');
   AK.reseed(SEED);
-  const land = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 30, d0: 40, d1: 900, rows: 520, cols: 520,
+  const land = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 30, d0: 40, d1: 1600, rows: 700, cols: 560,
     height: (x, z) => landY(x, z),
     colour: (x, z, y) => {
-      if (y <= 0) return lin('#0B2033');
+      if (y <= 0) { const s0 = 1 - 0.6 * inCast(x, z); return lin('#0B2033').map(v => v * s0); }
       const h = y / EXAG * 1000, n = AK.fbm2(x * 0.06, z * 0.06, { octaves: 3 });
       const t = AKSM.smooth(10, 700, h + n * 80);
       const base = t < 0.5 ? cTun.map((v, i) => v + (cMid[i] - v) * t * 2) : cMid.map((v, i) => v + (cSnow[i] - v) * (t - 0.5) * 2);
-      const sh = 1 - 0.32 * inCast(x, z);
-      return base.map(v => v * sh);
+      const sh = 1 - 0.85 * inCast(x, z), tint = beyond(x, z) > 0 ? [0.9, 1.0, 1.05] : [1, 1, 1];
+      return base.map((v, i) => v * sh * tint[i]);
     } });
   R.scene.add(new THREE.Mesh(land, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.35 })));
   const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0B2033'), roughness: 0.6, metalness: 0, envMapIntensity: 0.15 }));
@@ -180,7 +199,7 @@ window.renderReady = (async () => {
         const gx = dens[Math.min(TW * TH - 1, k + 1)] - dens[Math.max(0, k - 1)], gz = dens[Math.min(TW * TH - 1, k + TW)] - dens[Math.max(0, k - TW)];
         const topness = AKSM.smooth(0.45, 1, lt), face = Math.max(0, -(gx * 0.8 + gz * 0.6) * 6);
         let col = AKSM.mix(AKSM.mix(cBody, cTop, topness), cLit, Math.min(1, face) * topness * 0.8);
-        const sh = 1 - 0.4 * inCast(wx[k], wz[k]);
+        const sh = 1 - 0.6 * inCast(wx[k], wz[k]);
         im.data[k * 4] = col[0] * sh; im.data[k * 4 + 1] = col[1] * sh; im.data[k * 4 + 2] = col[2] * sh;
         im.data[k * 4 + 3] = Math.round(255 * a * 0.26);
       }
@@ -205,23 +224,23 @@ window.renderReady = (async () => {
     for (let j = 0; j < NV - 1; j++) for (let i = 0; i < NU - 1; i++) { const a = j * NU + i, b = a + 1, c = a + NU, d = c + 1; idx.push(a, c, b, b, c, d); }
     sheetGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sheetGeo.setIndex(idx); sheetGeo.computeVertexNormals();
   }
-  const sheet = new THREE.Mesh(sheetGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.9, metalness: 0,
-    transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0 }));
+  const sheet = new THREE.Mesh(sheetGeo, new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.12, metalness: 0,
+    transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0.25 }));
   sheet.renderOrder = 80; R.scene.add(sheet);
   const skin = new THREE.Mesh(sheetGeo, new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.06,
     ior: 1.57, envMapIntensity: 0.12, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-  skin.renderOrder = 82; R.scene.add(skin);
+  /* no additive skin: fog on an additive layer adds the haze colour twice and milks the far land */
   /* the flange: a bevel 1.2 km wide [design] along the front edge, top face and front face */
   const FL = [];
   for (let i = 0; i <= 240; i++) { const u = SU0 + (SU1 - SU0) * i / 240; const x = EA[0] + eu[0] * u, z = EA[1] + eu[1] * u; FL.push([x, sheetY(x, z), z]); }
   {
     const pos = [], idx = [];
-    FL.forEach(([x, y, z]) => { pos.push(x - ev[0] * 0.2, y - 0.25, z - ev[1] * 0.2, x, y + 0.05, z, x + ev[0] * 1.2, y + 0.05, z + ev[1] * 1.2, x - ev[0] * 0.2, y - 0.55, z - ev[1] * 0.2); });
+    FL.forEach(([x, y, z]) => { pos.push(x - ev[0] * 0.3, y - 0.6, z - ev[1] * 0.3, x, y + 0.08, z, x + ev[0] * 3.5, y + 0.08, z + ev[1] * 3.5, x - ev[0] * 0.3, y - 1.2, z - ev[1] * 0.3); });
     for (let i = 0; i < FL.length - 1; i++) { const a = i * 4, b = a + 4;
       idx.push(a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2, a + 3, b + 3, a, a, b + 3, b); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
     const fm = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.25, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
-      envMapIntensity: 2.4, emissive: new THREE.Color('#4F7184'), emissiveIntensity: 0.5, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false });
+      envMapIntensity: 1.6, emissive: new THREE.Color('#4F7184'), emissiveIntensity: 0.25, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
     const fl = new THREE.Mesh(g, fm); fl.renderOrder = 81; R.scene.add(fl);
   }
 
@@ -254,7 +273,7 @@ window.renderReady = (async () => {
     /* the streak: the low softbox reflected in the sheet, a long soft line across the middle band */
     const sA = [180, 700], sB = [1080, 610];
     cx.save(); cx.globalCompositeOperation = 'screen';
-    for (const [w, a] of [[34, 0.05], [14, 0.10], [5, 0.22], [1.6, 0.42]]) {
+    for (const [w, a] of [[70, 0.06], [30, 0.08], [12, 0.16], [5, 0.34], [3, 0.7]]) {
       const gr = cx.createLinearGradient(sA[0], sA[1], sB[0], sB[1]);
       gr.addColorStop(0, 'rgba(207,230,238,0)'); gr.addColorStop(0.35, 'rgba(207,230,238,' + a * 0.6 + ')'); gr.addColorStop(0.6, 'rgba(240,248,255,' + a + ')'); gr.addColorStop(1, 'rgba(207,230,238,' + a * 0.5 + ')');
       cx.strokeStyle = gr; cx.lineWidth = w; cx.lineCap = 'round'; cx.filter = 'blur(' + (w * 0.35) + 'px)';
@@ -263,12 +282,31 @@ window.renderReady = (async () => {
     cx.filter = 'none'; cx.restore();
 
     /* a low dark band under the fixtures: the foreground falls into the shadow of the near ridge */
-    { const gb = cx.createLinearGradient(0, 1150, 0, 1350); gb.addColorStop(0, 'rgba(5,14,26,0)'); gb.addColorStop(0.55, 'rgba(5,14,26,0.55)'); gb.addColorStop(1, 'rgba(5,14,26,0.78)');
+    { const gb = cx.createLinearGradient(0, 1150, 0, 1350); gb.addColorStop(0, 'rgba(5,14,26,0)'); gb.addColorStop(0.55, 'rgba(5,14,26,0.3)'); gb.addColorStop(1, 'rgba(5,14,26,0.5)');
       cx.fillStyle = gb; cx.fillRect(0, 1150, 1080, 200); }
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.1, saturation: 0.72, contrast: 1.08,
       lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.18,
       bloom: { threshold: 0.82, strength: 0.14, radius: 6 }, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
 
+    /* the sheet's face: a faint cool sheen only over the sheet, strongest along the flange, so the
+     * clear layer reads as a surface without washing the land under it */
+    { const lipS = []; FL.forEach(([x, y, z]) => { const s = project(x, y + 0.08, z); if (!s[2]) lipS.push(s); });
+      if (lipS.length > 2) { cx.save(); cx.beginPath(); cx.moveTo(lipS[0][0], lipS[0][1]); lipS.forEach(p => cx.lineTo(p[0], p[1]));
+        cx.lineTo(1100, 520); cx.lineTo(-20, 520); cx.closePath(); cx.clip();
+        cx.globalCompositeOperation = 'screen';
+        const gs = cx.createLinearGradient(0, 1160, 0, 540); gs.addColorStop(0, 'rgba(143,200,220,0.10)'); gs.addColorStop(0.18, 'rgba(143,200,220,0.035)'); gs.addColorStop(0.7, 'rgba(143,200,220,0.015)'); gs.addColorStop(1, 'rgba(143,200,220,0)');
+        cx.fillStyle = gs; cx.fillRect(0, 520, 1080, 660);
+        cx.filter = 'blur(10px)'; cx.strokeStyle = 'rgba(207,230,238,0.05)'; cx.lineWidth = 26;
+        cx.beginPath(); cx.moveTo(-20, 820); cx.quadraticCurveTo(540, 770, 1100, 700); cx.stroke();
+        cx.restore(); } }
+    /* the flange's lit lip and its lee edge, drawn on its own screen track */
+    { const pts = []; FL.forEach(([x, y, z]) => { const s = project(x + ev[0] * 3.5, y + 0.08, z + ev[1] * 3.5); if (!s[2]) pts.push(s); });
+      const lee = []; FL.forEach(([x, y, z]) => { const s = project(x - ev[0] * 0.3, y - 1.2, z - ev[1] * 0.3); if (!s[2]) lee.push(s); });
+      const lip = []; FL.forEach(([x, y, z]) => { const s = project(x, y + 0.08, z); if (!s[2]) lip.push(s); });
+      const line = (P, w, col, blur) => { cx.save(); cx.lineWidth = w; cx.strokeStyle = col; cx.lineCap = 'round'; if (blur) cx.filter = 'blur(' + blur + 'px)';
+        cx.beginPath(); P.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); cx.restore(); };
+      line(lee, 3, 'rgba(5,14,26,0.55)', 1.2);
+      cx.save(); cx.globalCompositeOperation = 'screen'; line(lip, 8, 'rgba(143,227,240,0.12)', 4); line(lip, 1.5, 'rgba(143,227,240,0.85)', 0); line(pts, 1, 'rgba(207,230,238,0.35)', 0); cx.restore(); }
     /* THE TRIM: the coast where the sheet covers it, traced at the waterline, phantom-dashed gold
      * at 70 percent, and it leaves the frame at the right edge */
     const runs = [];
