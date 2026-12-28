@@ -220,5 +220,13 @@
     "cron_health": "CRON HEALTH: FAIL, gaswatch.yml exit 5 upstream CINGSA capacity cell, all other scheduled workflows PASS, incident recorded",
     "site_fixes": "SITE FIXES: none needed, rebuild after merging main's cron ledgers",
     "note": "copied verbatim from phases.gas_watch.lines in Phase 13 so gmail_draft.py reads it"
+  },
+  "social_delivery": {
+    "status": "done",
+    "record": "runs/2026-12-27/social_delivery.json",
+    "telegram": "PUBLISHED post 165",
+    "scheduled": "linkedin facebook instagram tiktok youtube x x1 x2 threads bluesky pinterest",
+    "blocked": "x3 still allowance",
+    "gmail_receipt": "appended to r-6416731912344066342"
   }
 }

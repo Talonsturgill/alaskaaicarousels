@@ -197,3 +197,9 @@
 - CI on a5d1b0291: 13 of 13 check runs success; ledger_guard PASS; PR #744 merged to main as 19a53c289.
 - Step 6: raw main slide-01.webp 200 and carousel.pdf 200; Publish docket site on 19a53c289 success; alaskaaihq.com 200. run_state upgrade done, checkpoint saved.
 - Next: Phase 13 (Gmail draft); email_lines in out/2026-12-27/upgrade_engineer.json, except line 2: the two music plays ARE now corrected.
+
+## Phase 13 and social
+- Phase 13 DONE: payload out/2026-12-27/gmail_payload.json (remote previews); sign-off table first printed UNREPORTED (verdicts only in run_state phases.gas_watch.lines), fixed by copying them verbatim into run_state phase_3_6, rebuilt, table names verdicts. Draft r-6416731912344066342 (to docket@alaskaaihq.com; connector reports talon.sturgill@gmail.com), id committed to main 18dfd8918. Retro: gmail_draft.py should read phases.gas_watch.lines.
+- Social (no claims or history rows before; pins match; all 10 brand accounts connected; alert deadline 2027-02-19, Telegram first): Telegram PUBLISHED post 165 (no permalink returned). SCHEDULED (job, UTC): YouTube 7556106b 12-28 12:39, X1 dd0098f7 16:45, Threads e9951e0e 17:00, X2 956b95a1 19:30, LinkedIn square fb068c92 20:30 (first comment ?c=li checked next run), X anchor ddc5ca7c 21:00, Instagram 3dbf7897 12-29 02:00, Pinterest 6ecd2c4c 03:00, Facebook 53c60724 04:00, TikTok f1fc7c67 04:00, Bluesky 59f6e4d7 05:00. X3 BLOCKED by format_mix (still 2 of last 5 X posts), recorded not worked around. Discord NOT_CONNECTED, Stories NOT_APPLICABLE. platform_coverage 10/10.
+- Files: runs/2026-12-27/social_delivery.json, runs/2026-12-27/pinterest/pin-01.jpg, out/2026-12-27/social/{captions,manifests,receipts}. Gmail draft carries the delivery receipt plus the Reel (cap release, T1/T4 fails) and art 8.0 shortfall lines.
+- Next: Phase 13.4 (weekly roundup check). Live checks of the scheduled jobs belong to the next run's startup.
