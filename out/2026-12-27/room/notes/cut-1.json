@@ -1,0 +1,52 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/2026-12-27/reel/final/reel.mp4",
+ "sha256": "b667b487a9fb89b9c1d94412a31fa793b8ca4c5e979f82c09a80915a967c1e0c",
+ "voice_only_sha256": "6fc26a88d081f39051566794a9baab6690335158fd85b0ba38eab46e1b0fb01f",
+ "voice_only": "out/2026-12-27/reel/final/reel_voice_only.mp4",
+ "square_sha256": "465eb546aeeac4a5dc67daf9a4f2fc1920ae19cd929d8b0d5986457038a13c48",
+ "square": "out/2026-12-27/reel/final/reel_square.mp4",
+ "plan_sha": "50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f",
+ "voice_sha": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
+ "total": 94,
+ "bar": 85,
+ "hard_fails": [
+  "T1",
+  "T4"
+ ],
+ "transcript_match": 0.946,
+ "fixes": [
+  {
+   "rule": "T1",
+   "problem": "judge hard fail T1: There are no captions at all (kit.json captions false), so nothing runs from the first word to the last or matches the voice. The plan gives every shot a caption_chunk (s1-a '165 days in review', s2-b 'December 22nd' and the rest), and none of them reaches the cut. On every indexed still the caption rect (y 1130 to 1234) is empty. Render with captions on and keep them clear of the map labels.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: During the 34.8 to 35.4s move the grant card's line '2027, 5 P.M. EASTERN' sits whole and legible at about y 100 to 150 on f1050, above the y 240 safe line, with the FEBRUARY 19TH box at y 0 to 40. Fade the card's text, or move it out of frame before it crosses y 240. Also noted, not counted: the ILLUSTRATION chip plate starts at about y 222 on every frame (f0000).",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 3,
+ "at": "2026-12-28T11:02:57Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/2026-12-27/reel/final/reel.mp4",
+  "sha256": "b667b487a9fb89b9c1d94412a31fa793b8ca4c5e979f82c09a80915a967c1e0c",
+  "voice_only": "out/2026-12-27/reel/final/reel_voice_only.mp4",
+  "voice_only_sha256": "6fc26a88d081f39051566794a9baab6690335158fd85b0ba38eab46e1b0fb01f",
+  "square": "out/2026-12-27/reel/final/reel_square.mp4",
+  "square_sha256": "465eb546aeeac4a5dc67daf9a4f2fc1920ae19cd929d8b0d5986457038a13c48",
+  "total": 94,
+  "hard_fails": [
+   "T1",
+   "T4"
+  ]
+ },
+ "next": "passed"
+}
