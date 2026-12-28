@@ -151,7 +151,14 @@
       ],
       "note": "9 slides, vector, 11.64 MB"
     },
-    "scoring": "pending",
+    "scoring": {
+      "status": "in_progress",
+      "round": 1,
+      "artifacts": [
+        "out/2026-12-27/score_report_round1.json"
+      ],
+      "note": "scorer round 1: 8.75, art 8.0 (craft floor owed). Craft cycle applied (revision round 4 of 5) to 08, 04, 07, 09, 03; re-score is scoring round 2 (briefs/10-2-scorer-2.md). Record craft_cycle {frames:[8,4,7,9,3], art_before:8.0, art_after:<round 2 art>} in score_report.json after it."
+    },
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
@@ -169,5 +176,5 @@
     "reason": "unavailable",
     "archive": "runs/2026-12-27/social_feedback.json = []"
   },
-  "revision_rounds": 3
+  "revision_rounds": 4
 }

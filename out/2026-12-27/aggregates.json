@@ -1,54 +1,61 @@
 {
-  "run_date": "2026-12-27",
-  "aggregates": [
-    {
-      "kind": "duration",
-      "slide": 2,
-      "text": "OIRA closed its review of the FAA's beyond visual line of sight rule on December 22nd, marked Consistent with Change, 165 days after it arrived July 10th. It isn't published or in effect, and the record doesn't say what changed.",
-      "fragment": "165 days",
-      "from": {
-        "claim": "C03",
-        "date": "2026-07-10"
-      },
-      "to": {
-        "claim": "C01",
-        "date": "2026-12-22"
-      }
-    },
-    {
-      "kind": "design",
-      "slide": 2,
-      "text": "ONE TICK, ONE DAY",
-      "fragment": "ONE DAY",
-      "note": "the day ruler's printed scale constant, one tick per day, a property of the artwork"
-    },
-    {
-      "kind": "from_claim",
-      "slide": 4,
-      "text": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
-      "fragment": "1,320 pounds",
-      "member": "C12"
-    },
-    {
-      "kind": "design",
-      "slide": 4,
-      "text": "VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS",
-      "fragment": "40 TIMES",
-      "note": "the section's vertical exaggeration, a property of the artwork"
-    },
-    {
-      "kind": "from_claim",
-      "slide": 7,
-      "text": "Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.",
-      "fragment": "15 projects",
-      "member": "C16"
-    },
-    {
-      "kind": "design",
-      "slide": 8,
-      "text": "TIME SCALE, ONE TICK EVERY 30 DAYS",
-      "fragment": "30 DAYS",
-      "note": "the scale bar's tick interval, a property of the artwork"
-    }
-  ]
+ "run_date": "2026-12-27",
+ "aggregates": [
+  {
+   "kind": "duration",
+   "slide": 2,
+   "text": "OIRA closed its review of the FAA's beyond visual line of sight rule on December 22nd, marked Consistent with Change, 165 days after it arrived July 10th. It isn't published or in effect, and the record doesn't say what changed.",
+   "fragment": "165 days",
+   "from": {
+    "claim": "C03",
+    "date": "2026-07-10"
+   },
+   "to": {
+    "claim": "C01",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "kind": "design",
+   "slide": 2,
+   "text": "ONE TICK, ONE DAY",
+   "fragment": "ONE DAY",
+   "note": "the day ruler's printed scale constant, one tick per day, a property of the artwork"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
+   "fragment": "1,320 pounds",
+   "member": "C12"
+  },
+  {
+   "kind": "design",
+   "slide": 4,
+   "text": "VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS",
+   "fragment": "40 TIMES",
+   "note": "the section's vertical exaggeration, a property of the artwork"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 7,
+   "text": "Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.",
+   "fragment": "15 projects",
+   "member": "C16"
+  },
+  {
+   "kind": "design",
+   "slide": 8,
+   "text": "TIME SCALE, ONE TICK EVERY 30 DAYS",
+   "fragment": "30 DAYS",
+   "note": "the scale bar's tick interval, a property of the artwork"
+  },
+  {
+   "kind": "design",
+   "slide": 4,
+   "text": "MAGNIFIED 10 TIMES",
+   "fragment": "10 TIMES",
+   "note": "the loupe's magnification of the section at Bethel, a property of the artwork (craft cycle)"
+  }
+ ]
 }

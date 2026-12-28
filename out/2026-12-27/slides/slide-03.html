@@ -73,7 +73,7 @@ window.renderReady = (async () => {
   const HG = 4, hgw = Math.ceil(W / HG) + 1, hgh = Math.ceil(H / HG) + 1;
   let hgr = new Float32Array(hgw * hgh);
   for (let j = 0; j < hgh; j++) for (let i = 0; i < hgw; i++) hgr[j * hgw + i] = Hd(i * HG, j * HG);
-  for (let pass = 0; pass < 2; pass++) { const o = new Float32Array(hgw * hgh), r = 3;
+  for (let pass = 0; pass < 1; pass++) { const o = new Float32Array(hgw * hgh), r = 2;   // craft cycle: one lighter pass, so ridges keep their fall lines and small knobs no longer swell into domes
     for (let j = 0; j < hgh; j++) for (let i = 0; i < hgw; i++) { let sm = 0, n = 0; for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= hgw || jj >= hgh) continue; sm += hgr[jj * hgw + ii]; n++; } o[j * hgw + i] = sm / n; }
     hgr = o; }
   const Hs = (x, y) => { const fx = Math.max(0, Math.min(hgw - 1.001, x / HG)), fy = Math.max(0, Math.min(hgh - 1.001, y / HG)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
@@ -103,19 +103,22 @@ window.renderReady = (async () => {
   const CZ = [Math.min(...qb.map(r => r.left)) - 30, Math.min(...qb.map(r => r.top)) - 24, Math.max(...qb.map(r => r.right)) + 30, Math.max(...qb.map(r => r.bottom)) + 24];
   const FX = ['kicker', 'count', 'coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left - 8, r.top - 6, r.right + 8, r.bottom + 6]; });
   const boxCalm = (B, f, x, y) => { const dx = Math.max(B[0] - x, 0, x - B[2]), dy = Math.max(B[1] - y, 0, y - B[3]); return 1 - AKSM.smooth(0, f, Math.hypot(dx, dy)); };
-  const calm = (x, y) => Math.max(boxCalm(CZ, 44, x, y), ...FX.map(B => 0.85 * boxCalm(B, 26, x, y)));
+  const calm = (x, y) => Math.max(boxCalm(CZ, 44, x, y), ...FX.map((B, i) => (i === 1 ? 1 : 0.85) * boxCalm(B, i === 1 ? 44 : 26, x, y)));   // craft cycle: the counter's field fully calm
   const hsh = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };
 
   /* ranked hachure: lit strokes on slopes that face the northwest key, heavier dark strokes in lee */
   /* every stroke runs down the fall line, its length and weight ranked by slope; the flat delta
    * (under 1.6 m a px, or under 40 m) takes no hachure and is left to the thaw lakes */
-  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hs, interval: 30, sep: 5, minLen: 5, maxLen: 24, turn: 0.96, seed: SEED,
-    skip: (x, y) => !land(x, y) || hsh(x, y) < calm(x, y) || Hs(x, y) < 40 || slopeHs(x, y) < 1.6,
+  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hs, interval: 40, sep: 5.5, minLen: 4, maxLen: 30, turn: 0.975, seed: SEED,
+    skip: (x, y) => { if (!land(x, y) || hsh(x, y) < calm(x, y) || Hs(x, y) < 40) return true; const sl = slopeHs(x, y); return sl < 2 || hsh(x + 7.1, y - 3.3) < 0.6 * (1 - AKSM.smooth(2, 6, sl)); },   // craft cycle: gentle ground thins out
     style: (k, x, y, gx, gy) => {
       const gl = Math.hypot(gx, gy) || 1, face = (-gx * -0.7071 + -gy * -0.7071) / gl;   // downhill toward the key: lit
       if (face > -0.15 && face < 0.25) return { color: 'rgba(0,0,0,0)', width: 0.1 };            // the terminator stays clean ground
-      return face > 0 ? { color: 'rgba(230,236,239,' + (0.32 + 0.5 * k * face).toFixed(3) + ')', width: 0.6 + 0.9 * k }
-                      : { color: 'rgba(8,20,32,' + (0.45 + 0.45 * k).toFixed(3) + ')', width: 0.9 + 1.2 * k };
+      /* craft cycle: weight ranked by slope (k, 1 steep) far harder than before: fine and faint on gentle lit
+       * faces, heavy in steep lee, so the strokes rank as landform and not as equal confetti */
+      const sl = Math.min(1, slopeHs(x, y) / 14), r = Math.max(k, sl);
+      return face > 0 ? { color: 'rgba(230,236,239,' + (0.18 + 0.62 * r * face).toFixed(3) + ')', width: 0.4 + 1.1 * Math.pow(r, 1.4) }
+                      : { color: 'rgba(8,20,32,' + (0.3 + 0.6 * r).toFixed(3) + ')', width: 0.55 + 2.0 * Math.pow(r, 1.3) };
     } });
 
   /* THE DELTA'S OWN TEXTURE: thaw lakes on the flats, oriented, dark water with a lit south-east
@@ -202,6 +205,7 @@ window.renderReady = (async () => {
     cx.fillStyle = lg; cx.fillRect(0, RY - 30, 240, 30); cx.fillStyle = 'rgba(244,248,255,0.35)'; cx.fillRect(0, RY - 30, 120, 1); }
 
   /* calm under type */
+  { const q = document.getElementById('count').getBoundingClientRect(); AKPOST.reserve(cx, [[q.left - 10, q.top - 8, q.width + 20, q.height + 18]], { color: '#0B2033', feather: 22, strength: 0.6 }); }   // craft cycle: counter contrast
   AKPOST.reserve(cx, [[CZ[0] + 20, CZ[1] + 14, CZ[2] - CZ[0] - 40, CZ[3] - CZ[1] - 28]], { color: '#0B2033', feather: 40, strength: 0.5 });
 
   /* places, labels and water names */

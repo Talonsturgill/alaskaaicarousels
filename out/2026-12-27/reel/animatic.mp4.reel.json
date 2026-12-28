@@ -86,9 +86,9 @@
   "motion": {
     "seconds_sampled": 35.5,
     "samples": 71,
-    "mean_frame_change": 13.54,
-    "mean_change_after_pan_zoom": 13.01,
-    "cuts": 16,
+    "mean_frame_change": 13.86,
+    "mean_change_after_pan_zoom": 13.54,
+    "cuts": 17,
     "compositions": 13,
     "composition_seconds": [
       2.5,
@@ -103,11 +103,11 @@
       4.0,
       2.0,
       2.0,
-      4.5
+      4.0
     ],
     "dominant_share": 0.127,
-    "live_motion_median": 0.0452,
-    "live_motion_mean": 0.0662,
+    "live_motion_median": 0.046,
+    "live_motion_mean": 0.0648,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
     "opening_first_second_motion": 0.0917,
@@ -122,5 +122,5 @@
     "voice_over_music_db": 21.1
   },
   "lufs": -16.0,
-  "sha256": "95ed18cf3c1e7041e6892724a0d444d212523435e7c863b1fc489174c64331f5"
+  "sha256": "21dd4f926573b580729b988956a886da48be9054cf84fc06e808f1f5ae2ff1fa"
 }

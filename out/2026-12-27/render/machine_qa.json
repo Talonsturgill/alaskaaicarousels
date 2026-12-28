@@ -52,12 +52,9 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "busy art under text (bg edge density 0.07) beneath 'Bethel' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.05) beneath 'McGrath' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'Galena' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.04) beneath 'Bethel' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath 'McGrath' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.04) beneath 'Kuskokwim River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'Yukon River' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "worst-point contrast 4.4 on '03 / 09' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: '03' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
@@ -74,15 +71,19 @@
         "outside safe zone: '04' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the lit hairline riding the section at true offset': canvas 85.0 dE, page 84.0 dE, 96% of its rect is clear of opaque DOM (div#lBethel.t stands on the rest)"
+        "'the lit hairline riding the section at true offset': canvas 85.7 dE, page 84.0 dE, 96% of its rect is clear of opaque DOM (div#lBethel.t stands on the rest)",
+        "'the 10 times loupe at Bethel': canvas 72.1 dE, page 75.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'the hairline over Denali crest' lands 6.3px from its target",
         "leader 'Anchorage on the cut' lands 9.5px from its target",
+        "leader 'the magnified field at the Bethel tick' lands 13.0px from its target",
         "leader 'the hairline over Denali crest' meets its label 7.6px away",
         "leader 'Anchorage on the cut' meets its label 6.0px away",
+        "leader 'the magnified field at the Bethel tick' meets its label 21.0px away",
         "leader 'the hairline over Denali crest' is drawn 135 px at 46 degrees, inside the pointer band",
-        "leader 'Anchorage on the cut' is drawn 234 px at 80 degrees, inside the pointer band"
+        "leader 'Anchorage on the cut' is drawn 234 px at 80 degrees, inside the pointer band",
+        "leader 'the magnified field at the Bethel tick' is drawn 178 px at 50 degrees, inside the pointer band"
       ],
       "fits": [
         "head 'The draft's ceilingfollowed the ground.' fits 2/2 lines at 99.5px"
@@ -126,10 +127,10 @@
         "outside safe zone: '07' at 882,70 34x31 (margin 80px)"
       ],
       "contacts": [
-        "'the cost strip on the Interior relief': shadow L* 11.5 vs ground L* 47.5, dL 36.0 at 432w"
+        "'the cost strip on the Interior relief': shadow L* 12.0 vs ground L* 47.5, dL 35.5 at 432w"
       ],
       "motifs": [
-        "'the clear cost strip exiting right': canvas 35.7 dE, page 42.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the clear cost strip exiting right': canvas 37.2 dE, page 42.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the cost strip, share of total project cost' runs 0 percent of total project cost at 120 to 100 percent of total project cost at 1000; 3 declared mark(s), and the band's census finds no others"
@@ -157,28 +158,14 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "low contrast ~2.7 on '1' (est.)",
-        "worst-point contrast 2.5 on '1' (box mean 2.7) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "low contrast ~2.5 on '2' (est.)",
-        "worst-point contrast 2.4 on '2' (box mean 2.5) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "low contrast ~2.5 on '3' (est.)",
-        "low contrast ~3.1 on '4' (est.)",
-        "worst-point contrast 2.8 on '4' (box mean 3.1) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "low contrast ~3.3 on '5' (est.)",
-        "worst-point contrast 3.0 on '5' (box mean 3.3) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "low contrast ~2.7 on '6' (est.)",
-        "busy art under text (bg edge density 0.17) beneath '08 / 09' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "art touching glyphs (2% of the ring around '08 / 09', spanning 43%) -- pixel critic verify the label is not crossed",
-        "outside safe zone: '08' at 889,70 32x31 (margin 80px)",
-        "busy art under text (bg edge density 0.21) beneath '08' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "art touching glyphs (6% of the ring around '08', spanning 54%) -- pixel critic verify the label is not crossed"
+        "outside safe zone: '08' at 889,70 32x31 (margin 80px)"
       ],
       "contacts": [
         "'the clear cartouche sheet on the engraved Southeast relief': shadow L* 5.8 vs ground L* 15.6, dL 9.8 at 432w"
       ],
       "motifs": [
-        "'the clear cartouche sheet': canvas 21.4 dE, page 84.7 dE, 80% of its rect is clear of opaque DOM (div#title.t stands on the rest)",
-        "'the gold dash legend swatch': canvas 92.4 dE, page 116.2 dE, 100% of its rect is clear of opaque DOM"
+        "'the clear cartouche sheet': canvas 16.6 dE, page 86.2 dE, 80% of its rect is clear of opaque DOM (div#title.t stands on the rest)",
+        "'the gold dash legend swatch': canvas 93.0 dE, page 117.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the time scale in the cartouche foot' runs 0 days from August 7th, 2025 at 100 to 606 days from August 7th, 2025 at 980; 23 declared mark(s), and the band's census finds no others"
@@ -188,7 +175,7 @@
       ],
       "asserts": [
         "'seven dated ticks at their day positions' holds: 7 vs 7 marks, counted over 7 declared marks (within 0)",
-        "'seven dated ticks at their day positions': 7 mark centres probed at r=14px, cohort median 80.0 dE, all present (weakest 77.7 dE)",
+        "'seven dated ticks at their day positions': 7 mark centres probed at r=14px, cohort median 83.2 dE, all present (weakest 74.9 dE)",
         "'July 10th tick at x 589' holds: 589.4 vs 589.37 px (within 1)",
         "'February 19th, 2027 tick at x 915' holds: 914.6 vs 914.65 px (within 1)",
         "'April 5th, 2027 tick at x 980' holds: 980 vs 980 px (within 0.5)"
@@ -201,7 +188,7 @@
         "outside safe zone: '09' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
-        "'the full phantom trim loop on the coast': canvas 93.3 dE, page 101.4 dE, 99% of its rect is clear of opaque DOM (div#mark.t stands on the rest)",
+        "'the full phantom trim loop on the coast': canvas 92.8 dE, page 100.9 dE, 99% of its rect is clear of opaque DOM (div#mark.t stands on the rest)",
         "'the gold Polaris beside the wordmark': canvas 115.0 dE, page 115.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
@@ -210,7 +197,7 @@
     }
   ],
   "fails": 0,
-  "warns": 32,
+  "warns": 15,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,
@@ -247,6 +234,7 @@
           4,
           5,
           6,
+          7,
           8,
           9
         ]

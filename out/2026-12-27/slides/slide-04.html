@@ -14,6 +14,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #body{left:80px;top:350px;width:920px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF}
 #ann,#ann2{font-size:24px;line-height:28px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A,0 0 1px #08162A}
+#loupeL{font-size:24px;line-height:28px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A,0 0 1px #08162A}
 #stamp{left:80px;top:1226px;font-size:16px;line-height:20px;color:#A9B6C0;text-shadow:0 0 6px #050E1A,0 0 2px #050E1A}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-align:right;text-shadow:0 0 6px #050E1A}
 #site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-transform:none;text-shadow:0 0 6px #050E1A}
@@ -30,6 +31,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <div class="t pl" id="lMcGrath">McGrath</div>
 <div class="t pl" id="lDenali">Denali</div>
 <div class="t pl" id="lAnchorage">Anchorage</div>
+<div class="t jb" id="loupeL">MAGNIFIED 10 TIMES</div>
 <div class="t jb" id="stamp" data-decorative>VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS</div>
 <div class="t jb" id="count"><span id="cur">04</span> / 09</div>
 <div id="tick"></div>
@@ -49,7 +51,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
  * gap between the ground and the lit hairline above it, the same everywhere. The cut face is a
  * white-line intaglio whose lay follows the ground, swells near the lit lip and thins into the
  * deep and the lee under the Alaska Range. */
-const SEED = AKSM.SEED + 4, BASE = 1010, MW = 80, ME = 30, VX = 40, FT400 = 121.92;
+const SEED = AKSM.SEED + 4, BASE = 860, MW = 80, ME = 30, VX = 40, FT400 = 121.92;
 const PTS = [['Bethel', [-161.7558, 60.7922]], ['McGrath', [-155.5958, 62.9564]], ['Denali', [-151.0063, 63.0691]], ['Anchorage', [-149.9003, 61.2181]]];
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -95,8 +97,8 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.moveTo(0, BASE); for (let i = 0; i < N; i++) cx.lineTo(i, BASE - lift - A[i] / MPX * sc); cx.lineTo(1080, BASE); cx.closePath();
     cx.globalAlpha = alpha; cx.fillStyle = fill; cx.fill(); cx.globalAlpha = 1;
     cx.strokeStyle = rim; cx.lineWidth = 0.8; cx.beginPath(); for (let i = 0; i < N; i++) i ? cx.lineTo(i, BASE - lift - A[i] / MPX * sc) : cx.moveTo(i, BASE - lift - A[i] / MPX * sc); cx.stroke(); };
-  band(fQ, 34, 0.62, '#1B3352', 0.9, 'rgba(79,113,132,0.4)');
-  band(fP, 14, 0.8, '#24405F', 0.95, 'rgba(110,145,165,0.75)');
+  band(fQ, 34, 0.95, '#1B3352', 0.9, 'rgba(79,113,132,0.45)');          // craft cycle: the far Alaska Range stands taller into the band
+  band(fP, 14, 1.0, '#24405F', 0.95, 'rgba(110,145,165,0.75)');
 
   /* the cut face: a dark inked solid under the ground line */
   cx.beginPath(); cx.moveTo(0, 1350); for (let i = 0; i < N; i++) cx.lineTo(i, gy(i)); cx.lineTo(1080, 1350); cx.closePath();
@@ -221,6 +223,45 @@ window.renderReady = (async () => {
   cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1;
   cx.beginPath(); cx.moveTo(dx0 - 8, gw0 - OFF); cx.lineTo(dx0 + 8, gw0 - OFF); cx.moveTo(dx0 - 8, gw0); cx.lineTo(dx0 + 8, gw0); cx.stroke();
 
+  /* craft cycle: A LOUPE AT BETHEL. The section's own ground and hairline under the gold tick, magnified
+   * 10 times in both axes, so the draft's 400 ft reads as a 55 px gap instead of 5.5. A small ring on the
+   * cut marks the magnified field and a short leader joins it to the loupe. */
+  const LUP = (() => {
+    const M = 10, R = 100, C = [800, 1082];
+    const u0 = xOfKm(0), sx0 = 1080 - u0, P0 = [sx0, gyx(u0) - OFF / 2];
+    const map = (sx, y) => [C[0] + M * (sx - sx0), C[1] + M * (y - P0[1])];
+    const grd = []; for (let X = C[0] - R - 4; X <= C[0] + R + 4; X += 1) { const sx = sx0 + (X - C[0]) / M; grd.push(map(sx, gyx(1080 - sx))); }
+    cx.save();
+    cx.filter = 'blur(12px)'; cx.fillStyle = 'rgba(2,6,12,0.6)'; cx.beginPath(); cx.arc(C[0] + 8, C[1] + 12, R + 2, 0, 7); cx.fill(); cx.filter = 'none';
+    cx.beginPath(); cx.arc(C[0], C[1], R, 0, 7); cx.clip();
+    const sk2 = cx.createLinearGradient(0, C[1] - R, 0, C[1] + R); sk2.addColorStop(0, '#13284A'); sk2.addColorStop(1, '#22405F');
+    cx.fillStyle = sk2; cx.fillRect(C[0] - R, C[1] - R, 2 * R, 2 * R);
+    cx.beginPath(); cx.moveTo(grd[0][0], C[1] + R + 4); grd.forEach(p => cx.lineTo(p[0], p[1])); cx.lineTo(grd[grd.length - 1][0], C[1] + R + 4); cx.closePath();
+    cx.fillStyle = '#0B2033'; cx.fill();
+    for (let d = 7; d < 2 * R; d += 6 + d * 0.04) { cx.strokeStyle = 'rgba(230,236,239,' + (0.5 * Math.exp(-d / 70) + 0.08).toFixed(3) + ')'; cx.lineWidth = 0.6 + 1.2 * Math.exp(-d / 50);
+      cx.beginPath(); grd.forEach((p, i) => i ? cx.lineTo(p[0], p[1] + d) : cx.moveTo(p[0], p[1] + d)); cx.stroke(); }
+    cx.strokeStyle = 'rgba(236,242,246,0.95)'; cx.lineWidth = 2.6; cx.beginPath(); grd.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+    cx.strokeStyle = '#8FE3F0'; cx.lineWidth = 2.4; cx.shadowColor = 'rgba(143,227,240,0.7)'; cx.shadowBlur = 8;
+    cx.beginPath(); grd.forEach((p, i) => i ? cx.lineTo(p[0], p[1] - M * OFF) : cx.moveTo(p[0], p[1] - M * OFF)); cx.stroke(); cx.shadowBlur = 0;
+    /* the dimension: arrowless ticks on ground and hairline, joined, left of centre */
+    const dxL = C[0] - 46, gL = grd[Math.round(dxL - (C[0] - R - 4))][1];
+    cx.strokeStyle = '#DCE6EE'; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(dxL - 9, gL); cx.lineTo(dxL + 9, gL); cx.moveTo(dxL - 9, gL - M * OFF); cx.lineTo(dxL + 9, gL - M * OFF); cx.moveTo(dxL, gL - 2); cx.lineTo(dxL, gL - M * OFF + 2); cx.stroke();
+    cx.restore();
+    cx.strokeStyle = 'rgba(220,230,238,0.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(C[0], C[1], R, 0, 7); cx.stroke();
+    cx.strokeStyle = 'rgba(2,6,12,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.arc(C[0], C[1], R + 1.8, 0, 7); cx.stroke();
+    /* the field ring on the cut and the leader to it */
+    const rf = R / M + 3;
+    cx.strokeStyle = 'rgba(220,230,238,0.9)'; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(P0[0], P0[1], rf, 0, 7); cx.stroke();
+    const vx = P0[0] - C[0], vy = P0[1] - C[1], vl = Math.hypot(vx, vy), ex = vx / vl, ey = vy / vl;
+    const from = [C[0] + ex * (R + 3), C[1] + ey * (R + 3)], to = [P0[0] - ex * rf, P0[1] - ey * rf];
+    cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
+    const lb = document.getElementById('loupeL'), lw = lb.getBoundingClientRect().width;
+    lb.style.left = (from[0] - 10 - lw).toFixed(1) + 'px'; lb.style.top = (from[1] - 46).toFixed(1) + 'px';   // the label rides the leader's loupe end
+    return { C, R, leader: { target: 'the magnified field at the Bethel tick', at: P0, to: to, from: from, label: 'MAGNIFIED 10 TIMES' } };
+  })();
+  { const q = document.getElementById('loupeL').getBoundingClientRect(); AKPOST.reserve(cx, [[q.left - 6, q.top - 4, q.width + 12, q.height + 8]], { color: "#071726", feather: 24, strength: 0.85 }); }
+  window.__akLeaders.push(LUP.leader);
   { const r = document.getElementById('stamp').getBoundingClientRect(); AKPOST.reserve(cx, [[r.left - 6, r.top - 4, r.width + 12, r.height + 8]], { color: '#071726', feather: 22, strength: 0.6 });
     for (const id of ['site', 'coord']) { const q = document.getElementById(id).getBoundingClientRect(); AKPOST.reserve(cx, [[q.left - 4, q.top - 3, q.width + 8, q.height + 6]], { color: '#071726', feather: 18, strength: 0.55 }); } }
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.12, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
@@ -229,7 +270,7 @@ window.renderReady = (async () => {
   cx.fillStyle = '#FFC72C'; cx.fillRect(gx - 2, gyy - 14, 4, 14);
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [gx - 6, gyy - 18, 12, 22] });
   window.__akAssert = [{ what: 'the draft 400 ft as the gap between ground and hairline, px', expect: 5.5, actual: +(FT400 / MPX).toFixed(3), tol: 0.15, unit: 'px' }];
-  window.__akMotifs = [{ what: 'the lit hairline riding the section at true offset', rect: [0, Math.round(crest[1] - 8), 1080, Math.round(BASE - crest[1] + 20)] }];
+  window.__akMotifs = [{ what: 'the lit hairline riding the section at true offset', rect: [0, Math.round(crest[1] - 8), 1080, Math.round(BASE - crest[1] + 20)] }, { what: 'the 10 times loupe at Bethel', rect: [LUP.C[0] - LUP.R, LUP.C[1] - LUP.R, 2 * LUP.R, 2 * LUP.R] }];
   return true;
 })();
 function placeTick() {

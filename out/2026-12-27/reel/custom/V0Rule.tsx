@@ -174,8 +174,8 @@ const Draft: React.FC<{x: number; y: number; w: number; h: number; hole: [number
 const FW = 920;
 const Folder: React.FC<{
   x: number; y: number; s?: number; rot?: number; title?: boolean; stamp?: number; stampBlock?: number;
-  pubLabel?: boolean; effLabel?: boolean; effDraw?: number; slot?: boolean; strapK?: number;
-}> = ({x, y, s = 1, rot = 0, title = true, stamp = 0, stampBlock = 0, pubLabel = true, effLabel = true, effDraw = 1, slot = true, strapK = 0}) => {
+  pubLabel?: boolean; effLabel?: boolean; effDraw?: number; slot?: boolean; strapK?: number; labelOp?: number;
+}> = ({x, y, s = 1, rot = 0, title = true, stamp = 0, stampBlock = 0, pubLabel = true, effLabel = true, effDraw = 1, slot = true, strapK = 0, labelOp = 1}) => {
   const boxPath = (bx: number, by: number, bw: number, bh: number) => `M${bx} ${by} H${bx + bw} V${by + bh} H${bx} Z`;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
@@ -183,8 +183,8 @@ const Folder: React.FC<{
       <rect x={0} y={0} width={FW} height={1900} rx={10} fill={C.cover} />
       <rect x={0} y={0} width={FW} height={14} rx={6} fill="#4A6276" />
       <rect x={24} y={24} width={FW - 48} height={1852} rx={6} fill="none" stroke="#6E8698" strokeOpacity={0.35} strokeWidth={2} />
-      {title && (
-        <g fontFamily={SANS} fontWeight={700} fontSize={64} fill={C.coverInk} style={{fontStretch: '75%'}} letterSpacing={1}>
+      {title && labelOp > 0 && (
+        <g opacity={labelOp} fontFamily={SANS} fontWeight={700} fontSize={64} fill={C.coverInk} style={{fontStretch: '75%'}} letterSpacing={1}>
           <text x={90} y={110}>FAA DRONE RULE</text>
           <text x={90} y={185}>FINAL</text>
         </g>
@@ -202,13 +202,13 @@ const Folder: React.FC<{
           <rect x={-60} y={-250} width={120} height={190} rx={22} fill="#5A3A2A" />
         </g>
       )}
-      {pubLabel && (
-        <text x={90} y={330} fontFamily={SANS} fontWeight={700} fontSize={52} fill={C.coverInk} style={{fontStretch: '75%'}}
+      {pubLabel && labelOp > 0 && (
+        <text opacity={labelOp} x={90} y={330} fontFamily={SANS} fontWeight={700} fontSize={52} fill={C.coverInk} style={{fontStretch: '75%'}}
           letterSpacing={1}>PUBLISHED</text>
       )}
       <path d={boxPath(90, 350, 360, 120)} fill="none" stroke={C.coverInk} strokeWidth={4} strokeDasharray="16 11" />
-      {effLabel && (
-        <text x={500} y={330} fontFamily={SANS} fontWeight={700} fontSize={52} fill={C.coverInk} style={{fontStretch: '75%'}}
+      {effLabel && labelOp > 0 && (
+        <text opacity={labelOp} x={500} y={330} fontFamily={SANS} fontWeight={700} fontSize={52} fill={C.coverInk} style={{fontStretch: '75%'}}
           letterSpacing={1}>IN EFFECT</text>
       )}
       <mask id={`v0effm${Math.round(x)}${Math.round(y)}`}>
@@ -483,9 +483,11 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
     cam = {s: 1, fx: 540, fy: 960, sx: 570, sy: 960};
     const lc = arc([760, 520], [440, 1000], slide, 60);
     const r = 250;
+    // the cover's type fades out while the dark overlay comes in, so no text ever sits under it (T5)
+    const dim = mov(t, t0, 0.3);
     world = (
       <>
-        <Folder x={80} y={260} stamp={0} />
+        <Folder x={80} y={260} stamp={0} labelOp={1 - clamp01(dim * 2.5)} />
       </>
     );
     text = (
@@ -497,7 +499,7 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
           </mask>
           <clipPath id="v0lensc"><circle cx={lc[0]} cy={lc[1]} r={r} /></clipPath>
         </defs>
-        <rect x={0} y={0} width={W} height={H} fill="#030A12" opacity={0.72} mask="url(#v0lensm)" />
+        <rect x={0} y={0} width={W} height={H} fill="#030A12" opacity={0.72 * dim} mask="url(#v0lensm)" />
         {/* what the lens shows: the dashed outline magnified, then frosted white, nothing to read */}
         <g clipPath="url(#v0lensc)">
           <g transform={`translate(${lc[0]} ${lc[1]}) scale(1.5) translate(${-(lc[0] - 30)} ${-lc[1]})`}>
@@ -552,7 +554,6 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
     const dests = ['BETHEL', 'NOME', 'KOTZEBUE'];
     world = (
       <>
-        <Draft x={20} y={1520} w={500} h={900} rot={2} hole={[80, 1640, 360]} />
         <Folder x={590} y={1500} s={0.5} rot={-2} title={false} pubLabel={false} effLabel={false} />
         <Land x={RMX} y={RMY} w={RMW} />
         <g clipPath="url(#v0akclip4)">
@@ -594,7 +595,6 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
     const cp = arc([700, 300], [540, 1000], pinK, 60);
     world = (
       <>
-        <Draft x={20} y={1600} w={500} h={900} rot={2} hole={[80, 1720, 360]} />
         <Land x={40} y={800} w={1000} />
         <Page cx={540} cy={800 + AKH(1000) / 2} w={1000} t={t} />
         {/* the clear national sheet, running off the right edge */}
@@ -620,6 +620,10 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
     const push = mov(t, t0, t1 - t0);
     cam = {s: 1 + 0.08 * push, fx: 560, fy: 1000, sx: 540, sy: 1000};
     const MX5 = -280, MY5 = 640, MW5 = 1500;
+    const lf = mov(t, t1 - 0.68, 0.68 - 1 / FPS);
+    const pEnd: [number, number] = [(680 - cam.sx) / cam.s + cam.fx, (1440 - cam.sy) / cam.s + cam.fy];
+    const xf = clamp01(lf * 4);
+    const pg = arc([MX5 + MW5 / 2, MY5 + AKH(MW5) / 2], pEnd, lf, 90);
     const step = lerp(60, 104, re);
     world = (
       <>
@@ -631,7 +635,7 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
           </mask>
         </defs>
         <Land x={MX5} y={MY5} w={MW5} />
-        <Page cx={MX5 + MW5 / 2} cy={MY5 + AKH(MW5) / 2} w={MW5} t={t} breath={false} op={0.75} />
+        <Page cx={MX5 + MW5 / 2} cy={MY5 + AKH(MW5) / 2} w={MW5} t={t} breath={false} op={0.75 * (1 - xf)} />
         <rect x={-200} y={200} width={1500} height={1900} fill="#CFE6EE" opacity={0.08} mask="url(#v0ak5out)" />
         <g mask="url(#v0ak5out)"><Grid x={-220} y={200} w={1500} h={1900} step={60} color="#BFE3EE" op={0.45} /></g>
         {/* Alaska's piece of the sheet lifts, re-spaces to its own gold grid, and settles back */}
@@ -644,6 +648,11 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
           </g>
           <path d={AK_GEO_PATH} transform={akTf(MX5, MY5, MW5)} fill="none" stroke={C.gold} strokeWidth={6} vectorEffect="non-scaling-stroke" />
         </g>
+        {/* the gold page lifts off the map and is carried, on an arc, to the spot s6-a holds it (screen 680, 1440, 380 wide) */}
+        {lf > 0 && (
+          <Page cx={pg[0]} cy={pg[1]} w={lerp(MW5, 380 / cam.s, lf)} t={t} breath={false} op={lerp(0.75, 1, lf) * xf}
+            rot={0} lift={0.25 * lf} />
+        )}
       </>
     );
     const k = ent(t, tIns - 0.12, 0.32);
@@ -683,6 +692,7 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
       world = (
         <>
           <Folder x={80} y={760} rot={1} stamp={0} />
+          <g transform="translate(0 64)">
           <Paper x={110} y={260} w={860} h={720} rot={-1.2}>
             <text x={170} y={360} fontFamily={SANS} fontWeight={700} fontSize={56} fill={C.paperInk} style={{fontStretch: '75%'}}
               letterSpacing={1} opacity={k} transform={`translate(0 ${(1 - k) * 24})`}>USDOT DRONE GRANTS</text>
@@ -696,11 +706,12 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
               </g>
             ))}
           </Paper>
+          </g>
           <Page cx={680} cy={1440} w={380} t={t} rot={lerp(0, -14, tilt)} lift={0.25 + 0.3 * tilt} />
         </>
       );
     } else if (id === 's6-b') {
-      cam = {s: 1, fx: 540, fy: 960, sx: 540, sy: 960 - 40 * mov(t, t0, t1 - t0)};
+      cam = {s: 1, fx: 540, fy: 960, sx: 540, sy: 1030 - 40 * mov(t, t0, t1 - t0)};
       const c1 = ent(t, tGov - 0.1, 0.25);
       const c2 = ent(t, tTr - 0.1, 0.25);
       const Row: React.FC<{y: number; text: string; check: number}> = ({y, text: s, check}) => (
@@ -727,28 +738,47 @@ const V0Rule: React.FC<Props> = ({film, shot, frame}) => {
         </>
       );
     } else {
-      // payoff hold: the solid gold due box where the 165 was, the closed ruler, the sealed rule with PUBLISHED still dashed
+      // payoff hold: the solid gold due box, the closed ruler, the sealed rule with PUBLISHED still dashed.
+      // Then the loop: in the last 0.6 s the grant card slides off the top, the rule shrinks back to its corner,
+      // the page settles back on the map, the draft slides in, and the ruler rewinds to frame 0's open count,
+      // so the last frame is frame 0 (s1-a at t = 0).
       const back = mov(t, tTw - 0.13, t1 - (tTw - 0.13));
-      cam = {s: lerp(1.03, 1, back), fx: 540, fy: 760, sx: 540, sy: 760};
+      const L = mov(t, t1 - 0.62, 0.62 - 1 / FPS);
+      cam = {s: lerp(lerp(1.03, 1, back), 1, L), fx: 540, fy: lerp(760, 1100, L), sx: lerp(540, 510, L), sy: lerp(820, 1100, L)};
       const land = ent(t, tFeb - 0.1, 0.3);
       const turn = ent(t, tAp - 0.1, 0.45);
       const ky = ent(t, tTw - 0.25, 0.32);
+      const pc = arc([410, 1080 + AKH(520) / 2], [548, 1092], L, 70);
       world = (
         <>
-          <Folder x={80} y={460} stamp={0} />
-          <Page cx={410} cy={1080 + AKH(520) / 2} w={520} t={t} rot={lerp(8, -6, turn)} lift={0.35 * (1 - turn) + 0.15} />
-          <Paper x={100} y={292} w={880} h={366} rot={-0.6}>
-            <rect x={140} y={316} width={800} height={170} rx={10} fill={C.gold} />
-            <rect x={140} y={316} width={800} height={170} rx={10} fill="none" stroke={C.paperInk} strokeWidth={4} />
-            {t < tFeb && <Calendar x={170} y={324} s={0.9} />}
-            <g opacity={land} transform={`translate(0 ${(1 - land) * -40})`}>
-              <text x={540} y={442} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={110} fill={C.paperInk}
-                style={{fontStretch: '62%'}} letterSpacing={1}>FEBRUARY 19TH</text>
-            </g>
-            <text x={540} y={590} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={56} fill={C.paperInk}
-              style={{fontStretch: '75%'}} letterSpacing={1} opacity={ky} transform={`translate(0 ${(1 - ky) * 24})`}>2027, 5 P.M. EASTERN</text>
-          </Paper>
-          <Ruler x0={140} x1={900} y={680} scan={1} lit={1} cap={1} />
+          <Land x={40} y={820} w={1000} op={L} />
+          <Draft x={40} y={1440 + 700 * (1 - L)} w={470} h={900} rot={3} hole={[90, 1560 + 700 * (1 - L), 360]} />
+          <Folder x={lerp(80, 570, L)} y={lerp(460, 1420, L)} s={lerp(1, 0.5, L)} rot={lerp(0, -2, L)} stamp={0}
+            labelOp={1 - clamp01(L * 3)} />
+          <Page cx={pc[0]} cy={pc[1]} w={lerp(520, 940, L)} t={t} breath={L < 0.5} rot={lerp(lerp(8, -6, turn), -4.5, L)}
+            lift={lerp(0.35 * (1 - turn) + 0.15, 0, L)} curl={0.05 * L} />
+          <g transform={`translate(0 ${-760 * L * L})`}>
+            <Paper x={100} y={292} w={880} h={366} rot={-0.6}>
+              <rect x={140} y={316} width={800} height={170} rx={10} fill={C.gold} />
+              <rect x={140} y={316} width={800} height={170} rx={10} fill="none" stroke={C.paperInk} strokeWidth={4} />
+              {t < tFeb && <Calendar x={170} y={324} s={0.9} />}
+              <g opacity={land} transform={`translate(0 ${(1 - land) * -40})`}>
+                <text x={540} y={442} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={110} fill={C.paperInk}
+                  style={{fontStretch: '62%'}} letterSpacing={1}>FEBRUARY 19TH</text>
+              </g>
+              <text x={540} y={590} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={56} fill={C.paperInk}
+                style={{fontStretch: '75%'}} letterSpacing={1} opacity={ky} transform={`translate(0 ${(1 - ky) * 24})`}>2027, 5 P.M. EASTERN</text>
+            </Paper>
+          </g>
+        </>
+      );
+      text = (
+        <>
+          <Ruler x0={140} x1={900} y={lerp(820 - 80 * lerp(1.03, 1, back), 680, L)}
+            scan={lerp(1, 0.34, L)} lit={1 - L} cap={1 - L} />
+          {L > 0 && (
+            <text x={130} y={540} fontFamily={SERIF} fontSize={300} fill={C.ink} letterSpacing={-4} opacity={L}>165</text>
+          )}
         </>
       );
     }

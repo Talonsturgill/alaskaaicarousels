@@ -10,7 +10,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
 #title{left:110px;top:150px;width:860px;font-family:"Instrument Serif",serif;font-weight:400;font-size:76px;line-height:1.04;letter-spacing:-0.012em;color:#F4F8FF}
-.rn{left:110px;font-size:24px;line-height:28px;color:#6F8293}
+.rn{left:110px;font-size:24px;line-height:28px;color:#A9B6C0}
 .rd{left:160px;font-size:24px;line-height:28px;color:#A9B6C0;white-space:nowrap}
 .rt{left:484px;width:492px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:460;font-size:28px;line-height:32px;color:#F4F8FF;white-space:nowrap}
 .tn{font-size:24px;line-height:28px;color:#A9B6C0;background:rgba(9,20,34,0.92);padding:2px 7px;border-radius:3px}
@@ -103,9 +103,14 @@ window.renderReady = (async () => {
   cx.strokeStyle = 'rgba(143,170,190,0.16)'; cx.lineWidth = 0.7;
   for (let y = 0; y < 1350; y += 6.4) { cx.beginPath(); let on = false; for (let x = 0; x <= 1080; x += 6) { const sea = lamAt(x, y) < 0; if (sea && !on) { cx.moveTo(x, y); on = true; } else if (!sea && on) { cx.lineTo(x, y); on = false; } } if (on) cx.lineTo(1080, y); cx.stroke(); }
 
+  /* craft cycle: the hatching feathers to zero over 60 px around the page counter */
+  { const r = document.getElementById('count').getBoundingClientRect(), x0 = r.left, y0 = r.top, x1 = r.right, y1 = r.bottom + 6, F0 = 60;
+    for (let k = 0; k < 30; k++) { const g = k / 29, pad = F0 * (1 - g) - 6; cx.fillStyle = 'rgba(16,40,63,' + (0.10 + 0.06 * g).toFixed(3) + ')';
+      cx.beginPath(); rr(cx, x0 - pad - 8, y0 - pad - 8, x1 - x0 + 2 * pad + 16, y1 - y0 + 2 * pad + 16, Math.max(4, 14 + pad * 0.8)); cx.fill(); }
+  }
   { const fx = ['coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     AKPOST.reserve(cx, fx, { color: '#0B2033', feather: 14, strength: 0.8 }); }
-  /* THE CARTOUCHE IS THE CLEAR SHEET (flow round): frosted glass laid on the engraving, so the
+  /* THE CARTOUCHE IS THE CLEAR SHEET, STRUCK (craft cycle): a near-solid plate over the engraving, the
    * Southeast relief reads softly through and under the eight rows. A soft cast to the southeast outside
    * it, a dimming inside so the rows hold their contrast, a cool sheen, then a lit northwest rim and
    * a lee southeast bevel, from the az 315 key */
@@ -113,8 +118,8 @@ window.renderReady = (async () => {
     cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1350); rr(cx, CX0, CY0, W0, H0, 12); cx.clip('evenodd');
     cx.filter = 'blur(10px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; cx.beginPath(); rr(cx, CX0 + 10, CY0 + 14, W0, H0, 12); cx.fill(); cx.restore(); cx.filter = 'none';
     cx.save(); cx.beginPath(); rr(cx, CX0, CY0, W0, H0, 12); cx.clip();
-    cx.filter = 'blur(2.5px)'; cx.drawImage(cx.canvas, 0, 0, 1080, 1350); cx.filter = 'none';
-    cx.fillStyle = 'rgba(8,20,36,0.7)'; cx.fillRect(CX0, CY0, W0, H0);
+    /* craft cycle: no blur. A near-solid struck plate at 0.92; the relief reads through it only as a faint lay */
+    cx.fillStyle = 'rgba(11,32,51,0.92)'; cx.fillRect(CX0, CY0, W0, H0);
     const sh = cx.createLinearGradient(CX0, CY0, CX0 + W0 * 0.6, CY0 + H0); sh.addColorStop(0, 'rgba(207,230,238,0.08)'); sh.addColorStop(0.45, 'rgba(207,230,238,0.03)'); sh.addColorStop(1, 'rgba(207,230,238,0.0)');
     cx.fillStyle = sh; cx.fillRect(CX0, CY0, W0, H0);
     cx.globalCompositeOperation = 'screen'; cx.filter = 'blur(14px)'; cx.fillStyle = 'rgba(207,230,238,0.07)';

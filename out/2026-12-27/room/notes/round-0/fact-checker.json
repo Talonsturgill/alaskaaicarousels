@@ -1,27 +1,5 @@
 {
  "agent": "fact-checker",
- "premortem": "a viewer wrote in to say the number was wrong, because the grant card said the notice never names Alaska and the federal share tops out at 50 percent, when we had only read six pages of the notice and the same program lets a lead applicant ask for up to 75 percent.",
- "notes": [
-  {
-   "id": "f1",
-   "rubric": "FACT",
-   "where": "shot s6-a, 27.4s to 30.7s, plan label noak, frame f0912 (30.4s), on-screen 'THE NOTICE NEVER NAMES ALASKA'",
-   "evidence": "claims.json killed list says 'The DIIG NOFO never mentions Alaska, the Arctic or cold (S14).' was killed because 'Only pages 1 to 6 of the NOFO were read, so absence across the whole document is unproven.' C22 notes only say 'The NOFO pages read do not mention Alaska.' No signed claim supports the absolute 'never'.",
-   "note": "The film puts a killed claim on screen. Cut the label, or reword it to something the source supports, such as 'NO ALASKA SET-ASIDE IN THE PAGES WE READ'. Cutting it is cleaner."
-  },
-  {
-   "id": "f2",
-   "rubric": "FACT",
-   "where": "shot s1-b, 2.5s to 5.9s, plan label draft, frame f0159 (5.3s), on-screen '2025 DRAFT, SECTION 1205'. Also plan field what_it_adds_beyond_the_words 'Section 1205 of the 2025 draft is the clause'",
-   "evidence": "C09 verbatim says 'Section 1205 of FAA Reauthorization Act of 1996 (110 Stat. 3213) requires the Administrator, when modifying 14 CFR regulations in a manner affecting intrastate aviation in Alaska, to consider...'. Section 1205 is a section of the 1996 Act that the draft cites. It isn't a section of the 2025 draft. C09 notes put the draft's own Alaska text in 'Section H, Regulations Affecting Intrastate Aviation in Alaska'.",
-   "note": "The label reads as if the clause were section 1205 of the draft, which is wrong. Change it to something like '2025 DRAFT, ALASKA SECTION' or 'DRAFT CITES 1996 LAW, SEC. 1205', and fix the plan sentence to match."
-  },
-  {
-   "id": "f3",
-   "rubric": "FACT",
-   "where": "shot s6-a, plan label share at 30.081s, frame f0912 (30.4s), on-screen 'Federal share up to 50 percent'",
-   "evidence": "C20 verbatim says 'The Federal share may not exceed 50 percent of total project cost unless the Secretary grants a waiver', and C21 verbatim says 'A lead applicant may request an increase in the Federal share up to 75 percent.' The plan string is 'UP TO 50 PERCENT UNLESS WAIVED', but the rendered row at 30.4s, after its 30.081s cue, shows only 'Federal share up to 50 percent' with no waiver words. The shot ends at 30.7s.",
-   "note": "Without 'unless waived' the row says 50 percent is a hard cap, and C21 contradicts that. Render the waiver words on the row itself, legible before the shot cuts at 30.7s, as the plan and the brief mandatory ('federal share up to 50 percent unless waived (C20)') require."
-  }
- ]
+ "premortem": "a viewer wrote in to say the number was wrong, because they read 'WHITE HOUSE REVIEW DONE' and the DECEMBER 22ND stamp on a cover reading FINAL as meaning the rule is now law. The frames guard against that: the PUBLISHED and IN EFFECT boxes stay dashed and empty beside the stamp (f0275) and in the payoff (f1010, f1061), which matches C06, 'Completion of White House review does not mean that Part 108 has taken effect.' On this look every on-screen string traces to a signed claim, so no flag is raised.",
+ "notes": []
 }

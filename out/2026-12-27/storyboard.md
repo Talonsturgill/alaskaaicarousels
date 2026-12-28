@@ -3,7 +3,7 @@
 ## Deck header
 
 - **Thesis.** The FAA's Part 108 drone rule cleared White House review on December 22nd and is still unpublished, so the one thing an Alaskan should look for, whether the 2025 draft's Alaska clause (Section 1205, "could, if adopted, affect intrastate aviation in Alaska", the request for Alaska comment) survived, has no date; the $9 million in drone inspection grants that opened the day before does, February 19th, 2027. The rule speaks to Alaska in "if"; the grant speaks in "by".
-- **PDF title (51 chars).** `Part 108 Cleared Review. Did Alaska's Clause Survive?`
+- **PDF title (58 chars).** `FAA Part 108 Clears White House Review and Alaska's Clause` (craft cycle: reconciled to copy.json document_title, the title assemble.py ships).
 - **Arc.** 01 hook, the named question over the land (cover carries the stake: "Alaska's clause"). 02 pays at once: nobody can say yet, the text isn't out, 165 days of review. 03 the land's own law, Section 1205 word for word over the Kuskokwim delta. 04 what the draft set, the 400 ft line drawn at true thickness over a section of Alaska. 05 the FAA's own words about Alaska, the masterful depth frame over Bristol Bay. 06 the breather, the Arctic coast in polar dark, one line of what is unknown. 07 the turn, the dated thing: $9 million, who can apply, the cost share. 08 the keepable legend, every step dated but publication. 09 the close, the whole state with the sheet laid down, one ask: name the place. Temperature: cold and quiet 01 to 03, sharpens on 04 and 05, rests darkest on 06, turns practical and warmer on 07 and 08, calm on 09.
 - **Slide count rationale.** 9. Two tightly coupled primary records (reginfo.gov plus the 2025 Federal Register text for S13, the NOFO for S14) and 25 claims. Each frame carries its own claim family (status C01 to C07, the clause C09 to C11, the draft figures C12 and C13, the grant C14 to C25); a tenth would repeat the dates, an eighth would crowd the clause and the draft figures onto one frame.
 - **Synthesis.** Winner treatment 1 (cartographer). Organs from treatment 3 (editorial essayist): the "if, then by" thesis and 07's headline. From treatment 2 (historian of the future): 08's day-scaled scale bar with the unticked Federal Register row, and 02's DRONELIFE phantom tick. Cut: the craft knife on 05, the plaster buck (the land is December snow cover on real relief), 07's offcut reading. Reasoning in selection.md, "Phase 5 synthesis".
@@ -437,24 +437,30 @@ Every dossier number the build changed, measured off the renders (Phase 7 build,
 | 09 | ortho at 2.3 km per px | 1.95 km per px, reframed 40 px left and 110 px up, Canada at 0.6 lift with a muted ramp, banked sea smoke, specular streak clipped to the main ring, wordmark at x 600, y 1176 | flow round: weakest frame and Canada polish |
 | 02 | no scale stamp | `LIFT NOT TO SCALE` stamp at x 80, y 1252; Canada ramp to #4A5661 | flow round polish, matches 01 and 05 |
 | 05, 07 | measured peak 07 (L* 45) | peak back on 05 among the planned frames: 05 L* 27 (2nd of 9), 07 L* 31, 06 darkest at 10; tonal_arc_check PASS | flow round tonal arc |
+| 05, 07 | tonal peak on 05 (line 84) | measured brightest frame is 07 (L* 31), 05 second (L* 27), 06 darkest; the gate row reads "brightest 07" and is right; 05 is the peak only of the planned light band | craft cycle: reconciles the scorer's tonal_arc mismatch |
+| 08 | frosted clear cartouche (2.5 px blur, 0.70 dimming) | no blur: a near-solid #0B2033 struck plate at 0.92, the relief reading through only as a faint lay; row keys 1 to 8 lifted #6F8293 to #A9B6C0; the hatching feathers to zero over 60 px around the 08 / 09 counter | craft cycle, artwork_weakest_frames 1 |
+| 04 | section base at y 1010, far ranges at 0.62 and 0.8 | base at y 860 (section raised 150 px), far ranges at 0.95 and 1.0 so the Alaska Range stands into the band; a 10 times loupe (r 100 at 800, 1082) of the ground and hairline at the Bethel tick, field ring and leader, label MAGNIFIED 10 TIMES (24 px) at the leader's loupe end, declared as a design aggregate | craft cycle, artwork_weakest_frames 2 |
+| 07 | no place lettered, river cut, 2 px refraction | Fairbanks lettered from the gazetteer (AKGeo.place, dot and label); the Tanana engraved again as a banked valley from Fairbanks on under the strip (unlabelled: the gazetteer has no Tanana River); refraction 7 px east with a 7 percent lens stretch; a caustic line on the relief past the lee edge and an inner glint; footer band darkened to 0.8 with reserves under the fixtures | craft cycle, artwork_weakest_frames 3 |
+| 09 | Canada at 0.6 lift, ramp #12283C to #4A5661 | a 10 km mask blurred twice over 480 km feathers Canada's outer edge into the sea over about 200 px; lift grades from 1.0 at the boundary to 0.6 over 150 km so the meridian cast grades; muted twilight snow ramp #26394A to #7D8B95 blended toward Alaska's ramp near the line | craft cycle, artwork_weakest_frames 4 |
+| 03 | hachure height low-passed twice at r 3, interval 30 m | one pass at r 2, interval 40 m, maxLen 30, turn 0.975; gentle ground (slope under 6 m a px) thinned; stroke weight and alpha ranked by slope (fine and faint on gentle lit faces, heavy in steep lee); the counter's field fully calm with a reserve under it | craft cycle, artwork_weakest_frames 5, counter contrast |
 
-Planned elements that did not ship: 07's Yukon (the Tanana ships engraved below the strip). Everything else in the dossiers shipped as planned.
+Planned elements that did not ship: 07's Yukon (the Tanana ships engraved below the strip, and from the craft cycle on it is visible again). Everything else in the dossiers shipped as planned.
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
 
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-27. Do not hand-write these lines.
 [PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 32 warns
+[WARN] qa.py          WARN, 0 fails, 15 warns
 [PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 30 table row(s), 7796 chars
-[PASS] caption_check  PASS, 874 chars, hook 105, 3 hashtags
+[PASS] reconciled     BUILD RECONCILIATION present, 36 table row(s), 10044 chars
+[PASS] caption_check  PASS, 895 chars, hook 105, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-27 and the docket
-[PASS] copy_sync      copy_sync_check: PASS -- 90 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
-[PASS] aggregate      aggregate_check: PASS -- 5 aggregate assertion(s) detected, 6 declared -> out/2026-12-27/aggregate_report.json
+[PASS] copy_sync      copy_sync_check: PASS -- 92 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 7 declared -> out/2026-12-27/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 25 claims indexed, 0 declared counts checked, 5 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
-[PASS] tonal_arc      brightest 07, darkest 06, span 20.2 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.092 (fail at 0.60), max pair 0.248, drawn share 66% (115 drawn vs 59 block
+[WARN] tonal_arc      the peak ties: 07 (L* 28.3), 03 (L* 24.4) within 3 L* of the declared peak 05 (L* 27.1), so no one frame reads as the lit one. Lift 05 or lo
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.087 (fail at 0.60), max pair 0.248, drawn share 66% (125 drawn vs 63 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead faa-part108-bvlos-oira, primary event 5 day(s) old; 0 rejected
@@ -463,9 +469,9 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard prints the injection Available Capacity cell as "0]" again (read directly at https://cingsa.com/operations/PublicDashBoard.html at 2026-12-28T06:16Z, reading stamped 12/27/2026 16:00, with Injection Compressor B down for maintenance). The collector correctly refuses the malformed value and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable rather than inferring a number, so the collection exits 5 after verifying storage independently. Inventory for December 27th, 7.53 Bcf, is verified, committed and live.
 [WARN] cron_health    UNRESOLVED external blockers: gaswatch.yml:completion, gaswatch.yml:steps
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-27 (540 generated files)
-[PASS] assemble       9 slides, pdf vector 11.64 MB, 9 thumbs, sources verified
-[n/a ] score          score_report.json missing
-[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[PASS] assemble       9 slides, pdf vector 11.88 MB, 9 thumbs, sources verified
+[PASS] score          8.75 / 10 vs threshold 8.0, scorer says passes=True
+[FAIL] ship_gate      CRAFT FLOOR: the total passes but artwork craft is 8.0, under the 8.5 craft floor, with 4 of 5 rounds used. Run ONE craft cycle on the frames the scorer named ([8, 4, 7, 9, 3]), re-render, re-gate, re-score, and record score_report.craft_cycle {frames, art_before, art_after}.
 [PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
 >> 1 FAIL row(s). Fix the artifact, not the sentence.
 ```

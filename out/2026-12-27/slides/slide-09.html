@@ -68,8 +68,25 @@ window.renderReady = (async () => {
   const inAK = (x, z) => { const i = Math.floor((x - B.x0) / MK), j = Math.floor((z - B.z0) / MK); if (i < 0 || j < 0 || i >= mw || j >= mh) return 0; return mdat[(j * mw + i) * 4 + 3] / 255; };
   /* Canada: east of the 141st meridian and northeast of the panhandle boundary, read from the lon/lat */
   const caAt = (x, z) => { const p = proj.invert([x, z]); if (!p) return false; return p[0] > -141 && p[1] > 60.3 - 0.436 * (p[0] + 141); };
+  /* craft cycle: CANADA AS LOW TWILIGHT RELIEF, NOT A SLAB. A coarse 10 km mask of the land we draw (Alaska,
+   * plus Canada where the DEM has ground) is box-blurred twice over 480 km, so Canada's outer edge (the DEM's and
+   * the grid's own limits) feathers down into the sea over about 200 px. Its lift grades from Alaska's full
+   * relief at the boundary to 0.6 over 150 km, so the 141st meridian casts a graded shadow, not a step. */
+  const CG = 10, cw = Math.ceil((B.x1 - B.x0) / CG), ch = Math.ceil((B.z1 - B.z0) / CG), vm = new Float32Array(cw * ch);
+  for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const x = B.x0 + (i + 0.5) * CG, z = B.z0 + (j + 0.5) * CG;
+    vm[j * cw + i] = inAK(x, z) > 0.5 || (caAt(x, z) && hAt(x, z) > 1) ? 1 : 0; }
+  const boxB = (A, r) => { const o = new Float32Array(cw * ch), t = new Float32Array(cw * ch);
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let a = 0, n = 0; for (let k = -r; k <= r; k++) { const q = i + k; a += (q >= 0 && q < cw) ? A[j * cw + q] : 0; n++; } t[j * cw + i] = a / n; }
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let a = 0, n = 0; for (let k = -r; k <= r; k++) { const q = j + k; a += (q >= 0 && q < ch) ? t[q * cw + i] : 0; n++; } o[j * cw + i] = a / n; } return o; };
+  const vb = boxB(boxB(vm, 24), 24);
+  const vAt = (x, z) => { const fx = Math.max(0, Math.min(cw - 1.001, (x - B.x0) / CG - 0.5)), fz = Math.max(0, Math.min(ch - 1.001, (z - B.z0) / CG - 0.5)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j;
+    return (vb[j * cw + i] * (1 - u) + vb[j * cw + i + 1] * u) * (1 - v) + (vb[(j + 1) * cw + i] * (1 - u) + vb[(j + 1) * cw + i + 1] * u) * v; };
+  const caInfo = (x, z) => { const p = proj.invert([x, z]); if (!p) return null;
+    const dM = (p[0] + 141) * 111.2 * Math.cos(p[1] * Math.PI / 180), dP = (p[1] - (60.3 - 0.436 * (p[0] + 141))) * 111.2 * 0.9;
+    const d = Math.max(0, p[1] > 60.3 ? Math.min(dM, dP) : dP);
+    return { f: AKSM.smooth(0.5, 1.0, vAt(x, z)), lift: 0.6 + 0.4 * (1 - AKSM.smooth(0, 150, d)), d }; };
   const landY = (x, z) => { const h = hAt(x, z); const a = inAK(x, z); if (a > 0.5) return h > 0 ? h / 1000 * EXAG : 0.02;
-    if (caAt(x, z) && h > 1) return 0.02 + h / 1000 * EXAG * 0.6; return -0.05; };   // the Beaufort off the Yukon coast stays sea
+    if (caAt(x, z) && h > 1) { const c = caInfo(x, z); return -0.05 + (0.07 + h / 1000 * EXAG * c.lift) * c.f; } return -0.05; };   // the Beaufort off the Yukon coast stays sea
 
   if (!AKT.webglOK()) { flat(); return finish(null); }
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 2 });
@@ -96,7 +113,7 @@ window.renderReady = (async () => {
 
   /* the land: a world grid over the state, snow on relief, tundra low, Canada dropped to sea */
   const NX = 1100, NZ = 1300, lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
-  const cSnow = lin('#D2DBE1'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72'), cSea = lin('#0B2033'), cCa0 = lin('#12283C'), cCa1 = lin('#4A5661');
+  const cSnow = lin('#D2DBE1'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72'), cSea = lin('#0B2033'), cCa0 = lin('#26394A'), cCa1 = lin('#7D8B95');                                    // craft cycle: a muted twilight snow ramp
   const pos = new Float32Array(NX * NZ * 3), col = new Float32Array(NX * NZ * 3), idx = [], sIdx = [], land = new Uint8Array(NX * NZ);
   const sPos = new Float32Array(NX * NZ * 3);
   AK.reseed(SEED);
@@ -104,7 +121,10 @@ window.renderReady = (async () => {
     const x = B.x0 + (B.x1 - B.x0) * i / (NX - 1), z = B.z0 + (B.z1 - B.z0) * j / (NZ - 1), k = j * NX + i;
     const y = landY(x, z); pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
     let c = cSea;
-    if (y > 0 && inAK(x, z) <= 0.5) { c = cCa0.map((v, q) => v + (cCa1[q] - v) * AKSM.smooth(100, 1800, y / EXAG / 0.6 * 1000)); }
+    if (inAK(x, z) <= 0.5 && caAt(x, z) && hAt(x, z) > 1) { const ci = caInfo(x, z), h = hAt(x, z), n = AK.fbm2(x * 0.02, z * 0.02, { octaves: 3 });
+      const t = AKSM.smooth(150, 2200, h + n * 120), near = 1 - AKSM.smooth(0, 200, ci.d);
+      const tw = cCa0.map((v, q) => v + (cCa1[q] - v) * t), ak2 = (t < 0.5 ? cTun.map((v, q) => v + (cMid[q] - v) * t * 2) : cMid.map((v, q) => v + (cSnow[q] - v) * (t - 0.5) * 2));
+      c = tw.map((v, q) => { const w = v + (ak2[q] - v) * near * 0.6; return cSea[q] + (w - cSea[q]) * ci.f; }); }
     else if (y > 0) { land[k] = 1; const h = y / EXAG * 1000, n = AK.fbm2(x * 0.02, z * 0.02, { octaves: 3 }); const t = AKSM.smooth(20, 1400, h + n * 120);
       c = t < 0.5 ? cTun.map((v, q) => v + (cMid[q] - v) * t * 2) : cMid.map((v, q) => v + (cSnow[q] - v) * (t - 0.5) * 2); }
     col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];

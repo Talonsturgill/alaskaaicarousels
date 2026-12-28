@@ -5,10 +5,10 @@
  "lane": "deck",
  "round": "room",
  "attempt": 1,
- "debate_round": 0,
+ "debate_round": 1,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
+ "plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
  "voice_sha": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
  "plan_verdict": null,
  "final": {},
@@ -85,16 +85,57 @@
    "event": "debated",
    "accepted": true,
    "notes": 41
+  },
+  {
+   "at": "2026-12-28T10:13:43Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "88ac8250982f1fb0bfa5a0c42bd93db46ef7449ea767a344931be29bfc06bf51",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-28T10:13:53Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-28T10:21:49Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 0
+  },
+  {
+   "at": "2026-12-28T10:21:50Z",
+   "round": "room",
+   "event": "plan below the bar",
+   "total": 92,
+   "hard": [
+    "T5"
+   ]
+  },
+  {
+   "at": "2026-12-28T10:32:21Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-28T10:32:28Z",
+   "round": "room",
+   "event": "animatic measured"
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
- "animatic_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
+ "animatic_plan_sha": "44b05e4292d82a46cbb53d4072702e1f7b9303617bf7d1e39df59ca4bf790ea6",
  "needs_replan": true,
  "panel_done": true,
  "director": "director",
- "debate_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334"
+ "debate_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
+ "best_plan_total": 92
 }
