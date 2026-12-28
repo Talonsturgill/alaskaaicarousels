@@ -30,8 +30,11 @@
       "freshness_gate": "PASS (1 FULL, 5 EMPTY_DECLARED, 1 lead-eligible: field)"
     },
     "claims": {
-      "status": "in_progress",
-      "brief": "out/2026-12-27/briefs/3-1-fact-checker-1.md"
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/claims.json"
+      ],
+      "claims_check": "PASS 84/84 usable, 75 primary"
     },
     "docket": {
       "status": "done",
@@ -58,7 +61,20 @@
         "SITE FIXES: none needed, rebuild after merging main's cron ledgers"
       ]
     },
-    "selection": "pending",
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/candidates.json",
+        "out/2026-12-27/freshness.json",
+        "out/2026-12-27/story_guard.json",
+        "out/2026-12-27/selection.md",
+        "runs/2026-12-27/view_choices.json"
+      ],
+      "lead": "faa-part108-bvlos-oira",
+      "secondary": [
+        "usdot-drone-inspection-grants"
+      ]
+    },
     "directors_room": "pending",
     "copy": "pending",
     "art_build": "pending",
@@ -70,5 +86,11 @@
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending"
+  },
+  "deck_room": {
+    "status": "open",
+    "dir": "out/2026-12-27/room",
+    "round": "brief",
+    "round_cap": 3
   }
 }

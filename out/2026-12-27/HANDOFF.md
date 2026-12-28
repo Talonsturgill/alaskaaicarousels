@@ -31,3 +31,9 @@
 - run_state: research done, claims in_progress. run_cost phase 3 marked. Checkpoint saved. out/ is untracked, nothing to commit.
 - Phase 3 brief: out/2026-12-27/briefs/3-1-fact-checker-1.md (schema in briefs/inputs/claims_schema.txt). Fact-checker returns JSON; save verbatim to out/2026-12-27/claims.json.
 - Next runner: Phase 3 after the fact-checker (persist claims.json, claims_check.py --date 2026-12-27, survivors >= 2 check, then Phase 3.5 step 1).
+
+## Phase 3.5 close and 3.6
+- claims_check.py --date 2026-12-27 PASS (84/84 usable, 75 primary). 3.5 step 1 added NO docket item: Petersburg (decided Dec 14) and FNSB Ord 2026-42 (Jan 7 COW, Jan 14 hearing) already carry tonight's claims; Part 108 BVLOS, USDOT DIIG grant and NOAA UxS contracts name no AI decision (federal items need the document's own AI link, as doe-bulk-power-rfi); S18 bill not filed. Docket unchanged, so step 5 not re-run. run_state docket done.
+- Merged origin/main (gaswatch Dec 27 row + page). site_build --date 2026-12-27 OK (369 pages, 49 decisions). site_signoff PASS 18/18, gaswatch_pagecheck PASS. Looked at home, docket, gas watch at 1280 and 390 px: no overflow, nothing cut off (bar label mid-animation only). No fixes needed. Browser suites not re-run (no docket/ask/site_build edits).
+- 0a/0b kept from 06:17Z (FAIL upstream CINGSA "0]", incidents in out/2026-12-27/); re-copy audit_checked_utc if re-run.
+- Lines for draft are in run_state.json phases.gas_watch.lines. Committed 9ee9d9bad (docs), pushed. Checkpoint saved.
