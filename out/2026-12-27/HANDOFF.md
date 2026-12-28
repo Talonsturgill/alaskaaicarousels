@@ -106,3 +106,30 @@
 - DECISION: deck lane is not room-free, so the build stage ends at `submit animatic` (round room), not a finished cut. Square cut and cut come after the panel (4), director debate and the plan judge pass; deck Pinterest pin comes from the slides later.
 - Pace risk: 94 words needs length_s at most about 35.4 s for 160 wpm. If long, the producer stops with proposed trims and the fact-checker re-signs (no line edits unsigned).
 - SPAWN: velocity-producer out/2026-12-27/briefs/6-9-velocity-producer-1.md. Next runner: Reel room after the producer (panel briefs, or fact-checker re-sign if pace failed), per room/handoff.md.
+
+## Phase 7 art build
+- DONE: 9 slides in out/2026-12-27/slides, full render in out/2026-12-27/render (errors 0, warnings 0). qa.py exit 0 (0 fails), bespoke_check PASS (median 0.131, drawn 72%), copy_sync_check PASS (88 strings), contact_probe --verify reads on 07 and 08. run_state art_build done; checkpoint saved; akseasmoke.js committed (830d8f15e).
+- Copy: the 3 must_fix corrections in slide_copy_corrections.json are on the slides (07 UP TO 50 PERCENT, 07 body cut, 09 break after "one"). The 08 advisory (move the Federal Register row last) was NOT applied; that would mean renumbering rows and scale keys. Flagged for the critics.
+- New asset assets/js/akseasmoke.js (AKSM: projKm, frameProj, heights, shadeField, dems, fan, TRIM_DASH). 3D frames declare __akMap in conic km; the 04 section labels are declared through a dummy frameProj conic.
+- Deviations from the storyboard:
+  - 05 fog density 0.0042, not 0.018/km.
+  - 02 Canada is drawn flat and dark, with no lift.
+  - 07 rivers cut because they read as cables.
+  - 07 and 02 labels sit on dark knockout plates for contrast.
+  - 08 legend is 24 px on two lines; its scale note stays at 16 px, marked decorative.
+  - 09 is an ortho close at 2.3 km/px, centred at 64.6N 149.2W.
+- Open QA warns for Phase 8:
+  - akthree "milk shell" warns on 01, 05 and 09: a pale sheet body at opacity 0.10 to 0.12, by design per the storyboard recipe.
+  - 02 day ruler census: 4 px pitch aliasing at 432.
+  - 03 busy art under the place labels.
+  - 05 King Salmon worst-point contrast is 4.1.
+  - 07 headline ends a line on "no".
+  - 09 bottom third is quiet.
+  - Safe-zone warns on the edge labels on 02, 04 and 05.
+
+## Reel panel briefs
+- Deck Reel room, round `room`, first look (debate_round 0). Briefs: out/2026-12-27/briefs/room-1-{naive-viewer,critic-swipe,critic-craft,fact-checker}-1.md; each names out/2026-12-27/reel/stills/index.json (14 frames) and its own output path.
+- Outputs (agents write them): out/2026-12-27/room/panel/{naive-viewer,critic-swipe,critic-craft,fact-checker}.json.
+- Wrote out/2026-12-27/room/panel/transcript.json (real word times from reel/film.json, words only); the naive viewer gets only that, the stills index and the contact sheet.
+- Critics were told: 35.4 s film vs 35.0 cap (voice 34.10 s plus 0.3 s breath and 1.0 s tail), and that voice_timing.json is a syllable estimate.
+- Next runner: `director_room.py submit 2026-12-27 notes ROLE out/2026-12-27/room/panel/ROLE.json` for all four (fix rubric ids if refused), then brief room-moderator (only if flags) and director for `submit debate`. Never touched slides/ or render/.

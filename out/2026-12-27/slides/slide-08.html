@@ -39,7 +39,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script>
 /* SLIDE 08, the keepable legend. A struck cartouche, inset 6 px [design] with a lit rim on the top
  * and left and lee on the bottom and right, pressed onto Southeast Alaska engraved in white line
- * from the state DEM. Eight dated rows; the Federal Register row has no date and no tick. A time
+ * from the state DEM. Seven dated rows in date order, then the Federal Register row last, with no date and no tick, so it never reads as dated between two rows. A time
  * scale of 880 px over 606 days [design] (1.452 px a day) carries a tick every 30 days and a
  * strong tick for each dated row, keyed to the row by its number. */
 const SEED = AKSM.SEED + 8, CX0 = 60, CY0 = 118, CX1 = 1020, CY1 = 1180, BX0 = 100, BX1 = 980, SPAN = 606, BY = 972;
@@ -50,9 +50,9 @@ const ROWS = [
   ['DECEMBER 7TH', 'Statutory deadline passed, per DRONELIFE', 487],
   ['DECEMBER 21ST', 'Drone inspection grant notice', 501],
   ['DECEMBER 22ND', 'OIRA review concluded', 502],
-  ['FEDERAL REGISTER', 'Not yet published', null],
   ['FEBRUARY 19TH, 2027', 'Grant applications due, 5 p.m. Eastern', 561],
-  ['APRIL 5TH, 2027', 'Grant awards expected', 606] ];
+  ['APRIL 5TH, 2027', 'Grant awards expected', 606],
+  ['FEDERAL REGISTER', 'Not yet published', null] ];
 window.renderReady = (async () => {
   /* rows as DOM text */
   const host = document.getElementById('rows');
@@ -140,7 +140,7 @@ window.renderReady = (async () => {
   dated.forEach(([r, i], k) => { const x = tickX[k]; cx.fillStyle = '#F4F8FF'; cx.fillRect(x - 1.2, BY - 22, 2.4, 22); });
   /* tick keys: the row number under each dated tick; December 21st and 22nd share one mark */
   const keyHost = document.body;
-  const keys = [[0, '1', 'c'], [1, '2', 'c'], [2, '3', 'r'], [3, '4 5', 'l'], [5, '7', 'c'], [6, '8', 'r']];
+  const keys = [[0, '1', 'c'], [1, '2', 'c'], [2, '3', 'r'], [3, '4 5', 'l'], [5, '6', 'c'], [6, '7', 'r']];
   keys.forEach(([k, txt, al]) => { const x = tickX[k];
     keyHost.insertAdjacentHTML('beforeend', '<div class="t jb tn" id="tk' + k + '" style="top:' + (BY + 8) + 'px">' + txt + '</div>');
     const el = document.getElementById('tk' + k), w = el.getBoundingClientRect().width;

@@ -14,6 +14,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #quote{left:80px;top:812px;width:760px;font-family:"Instrument Serif",serif;font-weight:400;font-size:46px;line-height:1.18;color:#F4F8FF;text-shadow:0 0 18px rgba(11,32,51,.55)}
 #body{left:80px;top:952px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF;text-shadow:0 0 16px rgba(11,32,51,.6)}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 6px #0B2033,0 0 3px #0B2033,0 0 1px #0B2033}
+#lKS{text-shadow:0 0 14px rgba(5,14,26,0.85),0 0 6px #0B2033,0 0 3px #0B2033,0 0 1px #0B2033}
 .wl{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:32px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #0B2033,0 0 3px #0B2033}
 #stamp{right:80px;top:1226px;font-size:18px;line-height:22px;color:#A9B6C0}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right}
@@ -288,7 +289,7 @@ window.renderReady = (async () => {
     cx.globalAlpha = 1;
     cx.setTransform(2, 0, 0, 2, 0, 0);
     /* place dots for the two towns, drawn on the land where they stand */
-    const dots = [['Dillingham', 'lDil', [10, -30]], ['King Salmon', 'lKS', [-150, -32]]];
+    const dots = [['Dillingham', 'lDil', [10, -30]], ['King Salmon', 'lKS', [-205, -34]]];
     dots.forEach(([name, id, off]) => {
       const w = AKGeo.place(proj, gaz, name);
       const s = project(w[0], Math.max(0, landY(w[0], w[1])), w[1]);

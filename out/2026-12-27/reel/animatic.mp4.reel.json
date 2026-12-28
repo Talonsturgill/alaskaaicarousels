@@ -1,0 +1,123 @@
+{
+  "path": "out/2026-12-27/reel/animatic.mp4",
+  "seconds": 35.4,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/2026-12-27/reel/animatic_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.75,
+    10.37,
+    15.83,
+    21.79,
+    27.12
+  ],
+  "audio": true,
+  "music": "Vice",
+  "track_id": "lyvo_vice",
+  "music_log": "off",
+  "credit": "Music \"Vice\" by Lyvo (Lyvo) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.95,
+  "credit_drawn_text": "Music \"Vice\" by Lyvo / Lyvo, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-27/narration.json",
+  "narration": [
+    "One hundred sixty five days in review, Alaska's clause from the draft drone rule is in limbo.",
+    "But the White House finished reviewing the FAA drone rule December twenty second.",
+    "Still, the final text isn't published or in effect, so the public can't read it yet.",
+    "So we read the twenty twenty five draft, which said it could affect intrastate aviation in Alaska.",
+    "That's why the FAA asked if the rule should apply differently inside Alaska.",
+    "But drone grants have a date, governments, Tribal ones included, apply by February nineteenth, twenty twenty seven."
+  ],
+  "heard": [
+    "165 days in review, Alaska's clause from the draft drone rule is in limbo.",
+    "but the White House finished reviewing the FAA drone rule December 22.",
+    "Still, the final text isn't published or in effect, so the public can't read it yet.",
+    "So we read the 2025 draft which said it could affect interest state aviation in Alaska.",
+    "That's why the FAA asked if the rule should apply differently inside Alaska.",
+    "but drone grants have a date. Governments, tribal ones included, apply by February 19th, 2027."
+  ],
+  "voice_seconds": 32.15,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -30.8,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 227.3,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 8.0,
+  "pause_under_voice_db": 15.0,
+  "voiced": [
+    [
+      0.18,
+      5.4
+    ],
+    [
+      5.76,
+      10.02
+    ],
+    [
+      10.4,
+      15.48
+    ],
+    [
+      15.84,
+      21.44
+    ],
+    [
+      21.8,
+      26.46
+    ],
+    [
+      27.14,
+      28.74
+    ],
+    [
+      29.14,
+      34.0
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-27/reel/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 8.82,
+    "mean_change_after_pan_zoom": 9.48,
+    "cuts": 9,
+    "compositions": 10,
+    "composition_seconds": [
+      6.0,
+      3.0,
+      1.5,
+      5.5,
+      3.0,
+      3.0,
+      3.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "dominant_share": 0.169,
+    "live_motion_median": 0.0542,
+    "live_motion_mean": 0.0676,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1377,
+    "opening_live_motion_median": 0.0786
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.5,
+    "first_second_lufs": -14.8,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.2,
+    "voice_over_music_db": 21.2
+  },
+  "lufs": -16.0,
+  "sha256": "349648268074383bedb2890bdc05548d2d7c2ca79fb11d855d9c7b9e71025cd4"
+}

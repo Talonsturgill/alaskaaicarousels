@@ -1,0 +1,67 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1572.2850165550922,
+  "translate": [
+   533.0034296814839,
+   586.3729014359624
+  ]
+ },
+ "labels": [
+  {
+   "place": "Anchorage",
+   "text": "ANCHORAGE",
+   "x": 586.94,
+   "y": 276.97
+  },
+  {
+   "place": "Bethel",
+   "text": "BETHEL",
+   "x": 429.77,
+   "y": 284.33
+  },
+  {
+   "place": "Nome",
+   "text": "NOME",
+   "x": 399.03,
+   "y": 176.77
+  },
+  {
+   "place": "Kotzebue",
+   "text": "KOTZEBUE",
+   "x": 440.29,
+   "y": 116.62
+  },
+  {
+   "place": "Fairbanks",
+   "text": "FAIRBANKS",
+   "x": 606.19,
+   "y": 175.6
+  },
+  {
+   "place": "Dillingham",
+   "text": "DILLINGHAM",
+   "x": 470.35,
+   "y": 336.53
+  },
+  {
+   "place": "Kodiak",
+   "text": "KODIAK",
+   "x": 556.23,
+   "y": 372.76
+  }
+ ],
+ "note": "V0Rule.tsx map drawn at x 90, y 470, w 900 (akProject); label anchors are the pins, text offsets are typographic only."
+}

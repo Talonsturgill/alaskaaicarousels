@@ -1,59 +1,57 @@
-# Handoff, 2026-12-27 deck Reel, BUILD stage stopped at PACE (velocity-producer, build)
+# Handoff, 2026-12-27 deck Reel, BUILD stage stopped at `submit animatic` (velocity-producer, build)
 
-## Done
-- Voiced the signed lines ONCE: `deck_reel.py --film x --measure --copy out/2026-12-27/copy.json --out <scratch>/x.mp4`.
-  6 paid takes spent (post 6 of 18, run 6 of 60). 12 takes left for this post. Takes cached in .tmp/reel-voice/
-  (0eac47de63a6eaf5a958, c0b515375f2816d4eb04, 05f7ac98f814d46aa4ef, 81640f0d8a000e30522a, d4a62eb0ae735f07e144,
-  a476727a92c072ac1bcd), so any line left unchanged re-voices free.
-- Takes result built: out/2026-12-27/reel/takes_result.json (shape `{ok, voice, takes[{line,file,seconds,model}]}`).
-- Dry lock (scratch only, room untouched): `scene_plan.py lock` gives length_s 35.44, 94 words,
-  wpm = 60*94/35.29 = 159.8. FAILS L3 (length over 35.0) AND A11 (under 160 wpm). NOT submitted. Room still at `voice`.
-- No plan, stills, music or animatic yet (nothing to plan against before the voice locks).
+## Done and locked
+- Signed fix from room/signoff_script_2.json applied to out/2026-12-27/narration.json: line 0 is now
+  "One hundred sixty five days in review, Alaska's clause from the draft drone rule is in limbo.", hook_options[0]
+  matches, pause_before_s[5] = 0.6, fact_check.lines_sha256 = 5a374035f3a71908a908b220a22488d2dfb4c01982c29fe1ea41d86672ad6d59
+  (scene_plan.sha_of). `reel_voice.py --lint --film` clean, 93 words.
+- Re-voiced line 1 only (1 paid take; lines 2 to 6 cached). Whisper heard "draft drone rule is in limbo": RULE, not role.
+  Take .tmp/reel-voice/d0c5df70ef05697bf298.wav, 5.30 s. reel/takes_result.json updated.
+- VOICE LOCKED (`submit voice` accepted): length_s 34.10, 93 words, 164.4 wpm. voice_sha 6a58b318...7c782.
+  room/voice_timing.json is the syllable estimate (no --words), so word times there run up to 0.6 s off the real
+  take; the renderer animates to film.json's real word times, so every action lands on the heard word.
+- PLAN: out/2026-12-27/reel/scene_plan.json, 6 beats (BUT, BUT, THEREFORE, THEREFORE, BUT, END), 13 shots, 8 compositions
+  (ruler timeline, Alaska map under the lifted sheet with the gold dashed clause, OIRA review record with stamp,
+  Federal Register page with blank box, reading lens, 2025 draft with the C10 sentence highlighted verbatim, air-route
+  map from Anchorage, cross-section where the Alaska part of the sheet hinges, grant notice with eligibility checks,
+  payoff = the dated ruler with the blank Federal Register box beside the grant clock at February 19th, 2027, held 3.6 s,
+  loops to frame 0's ruler). `scene_plan.py validate` PASS (2 notes, R1). `film_preflight` 98 with the animatic
+  (only miss: length_l3, see open notes). Plan submitted (plan_sha e6ee15f2...e2334).
+- Custom shot: out/2026-12-27/reel/custom/V0Rule.tsx (one component draws every shot; kit.json scene "film" carries one
+  chip cue event per shot; captions off). Installed into the engine; fonts Instrument Serif + Archivo copied into
+  engine public/fonts (loaded by @font-face, no delayRender: delayRender timed out in the render).
+  Rebuild: `python3 out/2026-12-27/reel/build_plan.py out/2026-12-27/reel/snapped.json` rewrites scene_plan.json and kit.json
+  (keeps plan.music), then validate, `video_kit.py prep`, render.
+- Track: lyvo_vice ("Vice" by Lyvo, CC BY 3.0), 127.7 bpm, real ending, picked and logged by `video_kit.py music`.
+- ANIMATIC: out/2026-12-27/reel/animatic.mp4 (35.4 s, voice stem animatic.mp4.voice.flac, `--no-log`), sound_check pass
+  (voice 21.2 dB over music; sfx at gain_db -26), motion_check pass (live motion median 5.4%, opening 7.9%).
+  `submit animatic` ACCEPTED, room is at round `room`.
+- Map declaration for geo_check: out/2026-12-27/reel/map.json (`geo_check.py check` OK; Anchorage, Bethel, Nome,
+  Kotzebue, Fairbanks, Dillingham, Kodiak, all from the gazetteer via akProject, map at x 90, y 470, w 900).
+- Stills for reviewers: out/2026-12-27/reel/stills/index.json (14 frames, one per shot plus frame 0 and the payoff),
+  contact sheet out/2026-12-27/reel/animatic.mp4.sheet.jpg.
 
-## Measured seconds per line (start to end in the dry lock)
-1. 6.54 s (0.15 to 6.69)  heard "165 days in review, Alaska's clause from the draft drone role faces an unknown fate."
-2. 4.32 s (6.99 to 11.31)
-3. 5.16 s (11.61 to 16.77)
-4. 5.66 s (17.07 to 22.73)  heard "interest state" for intrastate (whisper; the take sounds right per heard_match 0.88)
-5. 4.73 s (23.03 to 27.76)
-6. 6.98 s (28.46 to 35.44, after the 0.7 pause)
+## Next (`director_room.py status 2026-12-27`)
+Round `room`: first look. naive-viewer, critic-swipe, critic-craft and fact-checker each write notes alone
+(`submit notes ROLE`), room-moderator merges, the director answers (`submit debate`), then the video-judge scores
+(`submit score`). Nothing renders before `director_room.py approved` exits 0. Then the final render, `video_kit.py voice
+... --edition 2026-12-27 --square-out ...` (no --no-log, no --lane velocity) and `director_room.py cut` without --score.
 
-## Why simple trims barely help (arithmetic for the signer)
-Sulafat reads these lines at about 169 wpm inside the takes (0.355 s a word); the five 0.30 s gaps, the 0.15 lead and the
-last pause cost 1.9 s more. Removing an average word cuts length but also lowers wpm, because the gaps stay. With the last
-pause at 0.6, any trim of average words lands near 160.2 wpm, a margin of a fraction of a wpm. A trim must therefore cut
-syllables faster than it cuts words, and the last pause should drop from 0.7 to 0.6 (pause_before_s is not part of
-lines_sha256, so that alone needs no new signature, but it can't fix length alone: 35.34 s).
-
-## Proposed trims (one per long line; pick one, re-sign, then a build producer voices it)
-- RECOMMENDED, line 1 (18 to 16 words): "One hundred sixty five days in review, Alaska's clause from the draft drone rule is unknown."
-  Cuts about 3 syllables (about 0.75 s) for 2 words. Estimate with last pause 0.6: length about 34.6 s, about 160.3 wpm.
-  Keeps the number first and "Alaska's" and "clause" in the first 9 words. hook_options[0] must be updated to match.
-- Alternative, line 3 (16 to 15 words): drop "final" ("Still, the text isn't published or in effect, so the public can't read it yet.").
-  Estimate about 35.0 s at pause 0.6 (marginal on L3); it fits only with the last pause at 0.55 (preflight allows 0.53,
-  the agent file asks 0.6 to 0.8). Not recommended alone.
-- Alternative, line 6 (17 words, 6.98 s, the longest take): no trim found that keeps the date, governments and Tribal.
-- Do NOT cut words from both line 1 and line 3: three removed words drop wpm under 160 again (needs about 1.07 s saved, gets about 1.05).
-Risk: a new take of the changed line varies a few percent. If the re-voiced lock still misses by a hair, the room's
-`revoice` (2 left) is the lever; when no re-voice is left the room drops A11 and L3 and locks anyway.
-
-## Next
-`director_room.py status 2026-12-27` prints round `voice`: narration.json voiced at 160 to 185 wpm, then
-`submit EDITION voice narration.json result.json`. Order: fact-checker re-signs the trimmed lines (new lines_sha256),
-set pause_before_s[5] to 0.6, lint `--film`, then a build producer runs `deck_reel.py --measure` again (1 paid take for
-the changed line; the other five are cached), rebuilds reel/takes_result.json, checks the pace, `submit voice`, and plans.
-Panel after `submit animatic`: naive-viewer, critic-swipe, critic-craft, fact-checker.
-
-## Open notes still holding (from the script stage)
-- Line 1 "Alaska's clause ... draft drone rule" is the 2025 proposal's Alaska section (C09, C10); line 4 names it as the draft's.
-- Line 5 "That's why" follows the FAA's own "FAA, therefore, specifically requests comments" (C11).
-- Line 6: the grants never mention Alaska; the stake is eligibility only (C22). On screen: federal share UP TO 50 percent
-  unless waived (C20), request up to 75 percent (C21).
-- FAA was read as F A A in the takes (heard "FAA").
-- Never touched out/2026-12-27/slides/.
-
-## Track, stills
-None yet (no plan). Stills index will be out/2026-12-27/reel/stills/index.json.
+## Open notes
+- Length: deck_reel's mixer needs the film to run 0.3 s breath plus a 1.0 s tail past the last line
+  ("line 6 needs 7.3s, its scene gives 6.0s" at 34.1 s), so the film is 35.4 s while the locked voice is 34.10 s
+  (under the 35.0 cap). film_preflight drops length_l3 (2 points) for it. If a gate refuses 35.4 s, that refusal text
+  belongs here: the kit sheet says nothing about this tail.
+- Line 1 "Alaska's clause ... draft drone rule" is the 2025 proposal's Alaska section (C09, C10); on screen "2025 DRAFT,
+  SECTION 1205" and "Kept or cut, not known". Nothing describes what OIRA changed: the record shows CONSISTENT WITH
+  CHANGE with "NO CHANGE DESCRIBED" (C02).
+- Line 4 take is heard as "interest state" for intrastate (unchanged from the first voicing).
+- Grants: on screen "Governments only", "Tribal governments eligible", "Federal share up to 50 percent / UNLESS WAIVED"
+  (C20, C22) and "THE NOTICE NEVER NAMES ALASKA". The 75 percent request (C21) is not shown. A caption writer must not
+  claim the grants name Alaska, that the rule is final law or in effect, or any jobs, money or power stake.
+- Air routes on the map are labelled "ILLUSTRATIVE ROUTES, NOT FLIGHT DATA". The cross-section is schematic
+  ("LIFT NOT TO SCALE"). Snow drifts over every frame for atmosphere.
+- FAA read as F A A. Never touched out/2026-12-27/slides/.
 
 ## Gemini takes
-6 of 18 spent for this post (6 of 60 for the run); 12 left.
+7 of 18 spent for this post (7 of 60 for the run); 11 left.

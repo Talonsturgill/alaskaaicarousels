@@ -100,8 +100,6 @@
       "fails": [],
       "warns": [
         "transparent shell washes what is behind it: mesh 71 has a pale albedo #cfe6ee (linear luminance 0.76, over 0.2) at opacity 0.1, and its lit diffuse term is blended over the contents as milk (No.82: region mean 107 with the shells, 52 without). Use AKT.mat.glass(): a near-black albedo, with the read carried by envMapIntensity",
-        "outside safe zone: 'King Salmon' at 781,455 260x28 (margin 80px)",
-        "worst-point contrast 4.1 on 'King Salmon' (box mean 6.2) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: '05' at 882,70 34x31 (margin 80px)"
       ],
       "motifs": [
@@ -208,7 +206,7 @@
     }
   ],
   "fails": 0,
-  "warns": 30,
+  "warns": 28,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

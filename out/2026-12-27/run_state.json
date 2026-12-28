@@ -123,7 +123,16 @@
         "09 break after one"
       ]
     },
-    "pixel_review": "pending",
+    "pixel_review": {
+      "status": "in_progress",
+      "round": 1,
+      "artifacts": [
+        "out/2026-12-27/final/",
+        "out/2026-12-27/aggregates.json",
+        "out/2026-12-27/briefs/8-2-pixel-critic-1.md"
+      ],
+      "note": "pre-critic fixes 05 King Salmon label, 08 Federal Register row last; critics round 1 briefed"
+    },
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",

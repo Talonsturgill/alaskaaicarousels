@@ -1,0 +1,84 @@
+{
+  "run_dir": "out/2026-12-27",
+  "render_report": "out/2026-12-27/render/render_report.json",
+  "aggregates_file": "out/2026-12-27/aggregates.json",
+  "detected": 6,
+  "declared": 6,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "165 days",
+      "at": 118,
+      "text": "OIRA closed its review of the FAA's beyond visual line of sight rule on December 22nd, marked Consistent with Change, 165 days after it arrived July 10th. It isn't published or in effect, and the record doesn't say what changed.",
+      "n": 165,
+      "unit": "days"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "ONE DAY",
+      "at": 10,
+      "text": "ONE TICK, ONE DAY",
+      "n": 1,
+      "unit": "day"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "1,320 pounds",
+      "at": 103,
+      "text": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
+      "n": 1320,
+      "subject": "pounds"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "40 TIMES",
+      "at": 15,
+      "text": "VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS",
+      "n": 40,
+      "subject": "times"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "15 projects",
+      "at": 6,
+      "text": "Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.",
+      "n": 15,
+      "subject": "projects"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "30 DAYS",
+      "at": 27,
+      "text": "TIME SCALE, ONE TICK EVERY 30 DAYS",
+      "n": 30,
+      "unit": "days"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 2,
+      "text": "ONE TICK, ONE DAY",
+      "note": "the day ruler's printed scale constant, one tick per day, a property of the artwork"
+    },
+    {
+      "slide": 4,
+      "text": "VERTICAL SCALE 40 TIMES HORIZONTAL, THE LINE AT TRUE THICKNESS",
+      "note": "the section's vertical exaggeration, a property of the artwork"
+    },
+    {
+      "slide": 8,
+      "text": "TIME SCALE, ONE TICK EVERY 30 DAYS",
+      "note": "the scale bar's tick interval, a property of the artwork"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

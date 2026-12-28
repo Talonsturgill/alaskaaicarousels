@@ -40,16 +40,16 @@
 
 | claim | slides |
 |---|---|
-| C01 OIRA concluded review December 22nd | 01, 02, 08 |
+| C01 OIRA concluded review December 22nd | 01, 02, 07, 08 |
 | C02 "Consistent with Change", changes not described | 02 |
 | C03 received July 10th | 02, 08 |
 | C04 165 days in review (derived from C01 and C03) | 02 |
-| C05 RIN 2120-AL82, final rule stage, BVLOS title | 02 |
-| C06 not yet published, not in effect | 01, 02, 06, 08, 09 |
+| C05 RIN 2120-AL82, final rule stage, BVLOS title | 01, 02 |
+| C06 not yet published, not in effect | 01, 02, 06, 07, 08 |
 | C07 statutory deadline passed December 7th, per DRONELIFE | 02, 08 |
-| C08 proposal published August 7th, 2025 | 04, 08 |
+| C08 proposal published August 7th, 2025 | 03, 04, 08 |
 | C09 Section 1205, FAA Reauthorization Act of 1996 | 01, 03 |
-| C10 "could, if adopted, affect intrastate aviation in Alaska" | 01, 05, 06 |
+| C10 "could, if adopted, affect intrastate aviation in Alaska" | 01, 05, 06, 07, 08, 09 |
 | C11 FAA asked for Alaska comment | 01, 05, 09 |
 | C12 up to 1,320 pounds (draft) | 04 |
 | C13 primarily below 400 feet above ground (draft) | 04 |
@@ -64,7 +64,7 @@
 | C22 governments only, Tribal governments eligible | 07 |
 | C23 $12 million a year authorized | not printed (would invite a comparison the deck doesn't need) |
 | C24 awards expected April 5th, 2027 | 08 |
-| C25 Section 1825 drone compliance | 07 (one row) |
+| C25 Section 1825 drone compliance | 07 |
 
 ## CRAFT PLAN
 
@@ -211,7 +211,7 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 4a. **Lower-third treatment.** The bottom band carries the engraved cut face of Alaska's relief below the ground line, a swelled white-line lay that thickens with depth and turns dense in lee under the Alaska Range, with an engraved bedrock grain and a lit upper lip along the cut, the deepest-toned mass on the frame, running off the left, right and bottom edges, so the lowest third is a modelled solid and never a band of flat colour.
 5. **Depth plan.** Layers: night sky with grain; a far range silhouette band in aerial haze (#1E3550, from the same DEM sampled 60 km north, for depth behind the cut); the cut face (akengrave intaglio, the lay modelled by a synthetic depth so it reads as a solid cut with a lit upper lip); the ground surface line (snow, lit #E6ECEF on northwest-facing slopes of the profile); the sheet hairline 1.6 px #8FE3F0 at true offset; annotation leaders; DOM type; grain. Cues: light (lit lip and slopes), shadow (dense lee lay), atmosphere (haze band behind), occlusion (cut face over the far band), scale (the hairline against Denali). Section math: the profile is sampled along the polyline Bethel (60.79N 161.76W) to McGrath (62.96N 155.60W) to Denali (63.07N 151.01W) to Anchorage (61.22N 149.90W) with d3.geoInterpolate, about 850 km total; 1080 px across at x 0 to 1080 for the 850 km plus 30 km either side gives 1 px about 0.84 km; vertical 40x [design] gives 1 px about 21 m; the state DEM's cell peak near Denali (up to 5563 m in the resampled grid) lands about 265 px above the base, at y about 745 to 770; 400 ft (122 m) is 5.8 px at the same vertical scale. Smoothed two passes so the exaggeration doesn't spike.
 6. **Continuity device state.** Camera: into the ground, a cut along Bethel to Anchorage, the same DEM and key. Trim line: one gold tick where the sheet's hairline meets the coast at the section's west end, the only gold besides the counter. Tease: the ground line exits right toward Anchorage; 05 picks up the coast at Bristol Bay.
-7. **Technique stack.** Rendering mode: engraved section, because a profile is the honest way to show "above ground level" and intaglio gives the cut a solid's weight. `akengrave.js` white-line intaglio, key el 26, lay angle 28 deg [design], line pitch 3.2 px, swell 0.6 to 2.4 px by tone, seed 20261227, `AKENGRAVE.reserve` over the type rects. Profile from `assets/geo/ak-state-dem.json` (sampleCubic) along d3.geoInterpolate, 900 samples. Annotation: leader 30 deg, 1.2 px #A9B6C0, butt caps (#72) from the hairline at Denali's crest to the annotation at (560, 650); a dimension call (#83) at the west end showing the hairline's offset. `AKPOST.grade`, the gold tick, holdInk last; grain tile.
+7. **Technique stack.** Rendering mode: engraved section, because a profile is the honest way to show "above ground level" and intaglio gives the cut a solid's weight. white-line intaglio drawn in the slide from `AKSM.heights` and `AKSM.shadeField`, key el 26, lay angle 28 deg [design], line pitch 3.2 px, swell 0.6 to 2.4 px by tone, seed 20261227, a reserve left clear over the type rects. Profile from `assets/geo/ak-state-dem.json` (sampleCubic) along d3.geoInterpolate, 900 samples. Annotation: leader 30 deg, 1.2 px #A9B6C0, butt caps (#72) from the hairline at Denali's crest to the annotation at (560, 650); a dimension call (#83) at the west end showing the hairline's offset. `AKPOST.grade`, the gold tick, holdInk last; grain tile.
 8. **Data-in-art mapping.** The sheet's offset above the profile = 400 ft (C13) at the section's own vertical scale (40x [design]), so its thickness is true relative to the drawn ground. Vertical exaggeration 40x and the lay angle are [design] and the scale stamp says so. 1,320 pounds (C12) is type only; no object is sized by it.
 9. **Palette.** Headline #F4F8FF on #08162A about 17:1. Body #F4F8FF on #0B1A30 about 15:1. Annotation #A9B6C0 20 px on sky about 7:1. Section labels #F4F8FF over the cut's lit lip on feathered #0B2033 knockouts. Engraving ink #E6ECEF on #0B2033. Gold only on the west-end tick and the counter tick.
 10. **Type spec.** Kicker JBM 500 20 px caps. Headline Instrument Serif 92 to 100 px, two lines, max width 820. Body Archivo wdth 100 wght 420 34 px, leading 1.36, max width 720, four lines. Annotation JBM 500 18 px caps. Section labels Archivo wdth 125 wght 560 caps 20 px +18%, set above the ground line at each point. Scale stamp JBM 500 16 px caps, #A9B6C0, at (80, 990) data-decorative.
@@ -300,7 +300,7 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 - kicker `USDOT, DECEMBER 21ST, THE DAY BEFORE` (C14, C01)
 - headline line 1 `The rule's Alaska answer has no date.` (C06, C10)
 - headline line 2 `$9 million in drone grants does.` (C15, C19)
-- body `USDOT opened Drone Infrastructure Inspection Grants on December 21st. Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.` (C14, C16, C17, C18, C22, C19), 39 words
+- body `Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.` (C16, C17, C18, C22, C19), 30 words (the December 21st sentence cut by the copy chamber's correction)
 - strip label `TOTAL PROJECT COST` (C20)
 - strip label `FEDERAL SHARE 50 PERCENT` (C20)
 - strip label `UP TO 75 PERCENT ON REQUEST` (C21)
@@ -348,11 +348,11 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 - coordinates footer `58°18'N 134°25'W` (Juneau, gazetteer)
 - site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Eight steps, every one dated except the one that makes the rule real, and the grant deadline is February 19th, 2027.
-4. **Layout map.** The cartouche, a struck plate pressed into the sheet margin, x 60 to 1020, y 80 to 1180. Title inside it, columns 1 to 10 (x 110 to 970), y 130 to 300, two lines at 76 px. Rows y 340 to 860, eight rows at 64 px pitch: date column x 110 to 460 (JBM caps), text column x 480 to 970 (Archivo). The Federal Register row is drawn as an empty ruled line with a phantom dash in place of a date tick. The scale bar inside the cartouche foot, x 100 to 980, y 940 to 1000, each dated row's leader descending to its day tick; legend line at y 1060 to 1100 with the gold dash swatch. Calm zone under all type: the cartouche's flat struck field #0E2238, smooth. Outside the cartouche: engraved Southeast relief around three sides, and below it from y 1180 to 1350. Focal point the February 19th, 2027 row (row 7, y 724) and its tick near the lower-right third point (720, 900) by its leader. Eye path: title, down the rows, along the leaders to the bar, the empty row, the legend. Grid violation: none.
+4. **Layout map.** The cartouche, a struck plate pressed into the sheet margin, x 60 to 1020, y 80 to 1180. Title inside it, columns 1 to 10 (x 110 to 970), y 130 to 300, two lines at 76 px. Rows y 340 to 860, eight rows at 64 px pitch: date column x 110 to 460 (JBM caps), text column x 480 to 970 (Archivo). The Federal Register row is drawn as an empty ruled line with a phantom dash in place of a date tick. The scale bar inside the cartouche foot, x 100 to 980, y 940 to 1000, each dated row's leader descending to its day tick; legend line at y 1060 to 1100 with the gold dash swatch. Calm zone under all type: the cartouche's flat struck field #0E2238, smooth. Outside the cartouche: engraved Southeast relief around three sides, and below it from y 1180 to 1350. Focal point the February 19th, 2027 row (row 6) and its tick near the lower-right third point (720, 900) by its leader. Eye path: title, down the rows, along the leaders to the bar, the empty row, the legend. Grid violation: none.
 4a. **Lower-third treatment.** The bottom band carries the cartouche's struck foot with the time scale bar engraved into it (lit upper rim, lee lower rim) and its contact seam onto the engraved Southeast relief below, a swelled white-line lay over the coastal mountains and fjords lit from the northwest and dense in lee, running off the left, right and bottom edges, so the keepable frame sits on a modelled surround and never on a void.
 5. **Depth plan.** Layers: elevated sea #0B2033; engraved Southeast relief (akengrave on the state DEM, 54N to 60N, 141W to 130W); the cartouche struck relief (an inset plate 6 px deep [design], lit rim on the top and left, lee on the bottom and right, struck relief shading as the #129 recipe); its contact seam (#94a pair, side by side); rows, leaders and scale bar engraved into the plate; DOM type; grain. Cues: shadow (plate lee and seam), light (lit rim), occlusion (plate over relief), texture (engraved lay), scale (fjord engraving against the plate).
 6. **Continuity device state.** Camera: out to the sheet margin over Southeast. Trim line: the legend symbol, a 60 px gold phantom dash swatch beside its legend text. Tease: none; the reader's question closes the deck next.
-7. **Technique stack.** Rendering mode: engraving with a struck cartouche, because a legend is a printed object and its surround must be modelled. `akengrave.js` on `assets/geo/ak-state-dem.json` (sampleCubic), lay 28 deg [design], pitch 3.2 px, seed 20261227, `AKENGRAVE.reserve` over the cartouche rect. Cartouche: height field (a rounded rect inset 6 px, edge radius 10) shaded by the one key (Lambert plus Blinn exponent 32), struck field #0E2238. Scale bar 880 px, ticks every 30 days [design] at 43.6 px, dated ticks 2.4 px #F4F8FF, leaders 1.2 px #A9B6C0 at 30 to 60 deg snapped to 15 (#72), `__akLeaders` declared. `AKPOST.grade`, the gold swatch and counter tick, holdInk last; grain tile.
+7. **Technique stack.** Rendering mode: engraving with a struck cartouche, because a legend is a printed object and its surround must be modelled. white-line engraving drawn in the slide from `AKSM.heights` on `assets/geo/ak-state-dem.json` (sampleCubic), lay 28 deg [design], pitch 3.2 px, seed 20261227, `AKPOST.reserve` over the cartouche rect. Cartouche: height field (a rounded rect inset 6 px, edge radius 10) shaded by the one key (Lambert plus Blinn exponent 32), struck field #0E2238. Scale bar 880 px, ticks every 30 days [design] at 43.6 px, dated ticks 2.4 px #F4F8FF, leaders 1.2 px #A9B6C0 at 30 to 60 deg snapped to 15 (#72), `__akLeaders` declared. `AKPOST.grade`, the gold swatch and counter tick, holdInk last; grain tile.
 8. **Data-in-art mapping.** One day = 880 / 606 = 1.452 px [design], the span August 7th, 2025 (C08) to April 5th, 2027 (C24) = 606 days. Ticks: August 7th, 2025 at x 100; July 10th (C03) day 337, x 589; December 7th (C07) day 487, x 807; December 21st (C14) day 501, x 827; December 22nd (C01) day 502, x 829; February 19th, 2027 (C19) day 561, x 915; April 5th, 2027 (C24) day 606, x 980. The Federal Register row has no tick (C06), because placing it would be a prediction. `__akAssert` checks the seven tick x positions.
 9. **Palette.** Title #F4F8FF on #0E2238 about 15:1. Row dates #A9B6C0 on #0E2238 about 7.4:1. Row text #F4F8FF. Empty row's phantom dash #A9B6C0. Gold only on the legend swatch and the counter tick.
 10. **Type spec.** Title Instrument Serif 72 to 76 px, leading 1.04, max width 860, two lines. Row dates JBM 500 22 px caps +6%, `tnum`. Row text Archivo wdth 100 wght 460 30 px, max width 490, one line each (verify-body-line-count against the 64 px pitch). Legend JBM 500 16 px caps. Scale note JBM 500 14 px caps, data-decorative.
@@ -360,7 +360,7 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 12. **Reference intent.** A 19th-century Coast Survey chart's title cartouche, with a modern ruled timetable struck inside it.
 13. **Risk flags.** December 21st and 22nd ticks 1.5 px apart (leaders fan from separate rows; the ticks share one 4 px mark with two leaders, declared). Row text overruns (one line each at 30 px, checked). The empty row reads as a rendering error (phantom dash plus "Not yet published" in full). The plate reads flat (lit rim and lee rim at 6 px, seam pair).
 14. **Acceptance checklist.**
-- [ ] eight rows in date order, the Federal Register row with no tick
+- [ ] seven dated rows in date order, then the Federal Register row last with no tick
 - [ ] seven ticks at the x positions in field 8
 - [ ] December 7th row names DRONELIFE
 - [ ] 2025 and 2027 keep their years, 2026 dates have none
@@ -398,3 +398,54 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 - [ ] the sheet's flange contact visible along the Gulf coast
 - [ ] wordmark and Polaris present; gold only on trim, Polaris, counter tick
 - [ ] site fixture present at the bottom, low contrast
+
+## BUILD RECONCILIATION
+
+Every dossier number the build changed, measured off the renders (Phase 7 build, Phase 8 pre-critic fixes).
+
+| Slide | Dossier said | Build shipped | Why |
+| --- | --- | --- | --- |
+| 02 | Canada drawn with lift | Canada flat and dark, no lift | keeps the lifted sheet the only raised object |
+| 02, 07 | labels straight on the art | labels on dark knockout plates | contrast over relief |
+| 05 | fog density 0.018 per km | 0.0042 per km | 0.018 buried Bristol Bay |
+| 05 | King Salmon label offset [-150, -32] | offset [-205, -34] with a deeper halo | worst-point contrast was 4.1 and the label ran past the 80 px margin; it now clears both |
+| 07 | rivers drawn | rivers cut | they read as cables |
+| 08 | Federal Register row 6 of 8, between December 22nd and February 19th, 2027 | Federal Register row 8, last; dated rows 1 to 7 in date order; scale keys 1, 2, 3, 4 5, 6, 7 | in sixth place the undated row read as dated between its neighbours; still no tick |
+| 08 | legend one line | legend 24 px on two lines, scale note 16 px marked decorative | width |
+| 09 | close framing | ortho close at 2.3 km per px, centred 64.6N 149.2W | whole state with the Gulf band in frame |
+| 07 | body opens with the December 21st sentence (39 words) | body starts at "Up to 15 projects" (30 words) | copy chamber correction, slide_copy_corrections.json |
+| 04, 08 | field 7 named `AKENGRAVE.reserve` | white-line engraving drawn in the slide from AKSM; 08 reserves the cartouche with `AKPOST.reserve` | akengrave.js is not loaded on either frame |
+| index | claims index from the plan | rewritten from copy.json per slide (C01 and C06 now on 07, C05 on 01, C08 on 03, C10 on 07 to 09, C06 off 09) | the build's claim ids are the record |
+
+Planned elements that did not ship: 07's rivers. Everything else in the dossiers shipped as planned.
+
+## GATE STATUS, generated by scripts/gate_status.py --sync
+
+```
+GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-27. Do not hand-write these lines.
+[PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 28 warns
+[PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
+[PASS] reconciled     BUILD RECONCILIATION present, 11 table row(s), 1814 chars
+[PASS] caption_check  PASS, 874 chars, hook 105, 3 hashtags
+[PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-27 and the docket
+[PASS] copy_sync      copy_sync_check: PASS -- 88 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 6 declared -> out/2026-12-27/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 25 claims indexed, 0 declared counts checked, 5 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[WARN] tonal_arc      peak: the plan puts it on 05, and 05 measures L* 24.0, 4th of 9 by lightness; 07 holds that place at L* 43.8. Re-key 05 or say in the reconc
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.131 (fail at 0.60), max pair 0.553, drawn share 72% (84 drawn vs 33 blocky
+[PASS] scanner_sync   the live scan page still matches the routine contract
+[PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
+[PASS] freshness      lead faa-part108-bvlos-oira, primary event 5 day(s) old; 0 rejected
+[PASS] docket_dates   docket dates clean at 2026-12-27: 445 assertions over 6 fixtures and 49 ledger items
+[PASS] gas_watch      145 day(s) on record, 131 verified, no gaps, latest 2026-12-27, EIA through 202609 over 132 months, model misses by 6.82%
+[WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard prints the injection Available Capacity cell as "0]" again (read directly at https://cingsa.com/operations/PublicDashBoard.html at 2026-12-28T06:16Z, reading stamped 12/27/2026 16:00, with Injection Compressor B down for maintenance). The collector correctly refuses the malformed value and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable rather than inferring a number, so the collection exits 5 after verifying storage independently. Inventory for December 27th, 7.53 Bcf, is verified, committed and live.
+[WARN] cron_health    UNRESOLVED external blockers: gaswatch.yml:completion, gaswatch.yml:steps
+[PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-27 (540 generated files)
+[PASS] assemble       9 slides, pdf vector 10.88 MB, 9 thumbs, sources verified
+[n/a ] score          score_report.json missing
+[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
+>> 1 FAIL row(s). Fix the artifact, not the sentence.
+```
+
