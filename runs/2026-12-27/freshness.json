@@ -1,0 +1,77 @@
+{
+ "run_date": "2026-12-27",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "faa-part108-bvlos-oira",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 5
+  },
+  {
+   "id": "usdot-drone-inspection-grants",
+   "role": "secondary",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  },
+  {
+   "id": "noaa-ocean-drone-contracts",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  },
+  {
+   "id": "petersburg-data-center-moratorium",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  },
+  {
+   "id": "fnsb-data-center-moratorium-intro",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 10
+  },
+  {
+   "id": "taps-permafrost-landslide-forecast",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 10
+  },
+  {
+   "id": "aoos-ocean-tech-day",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11
+  },
+  {
+   "id": "surveillance-pricing-bill-intent",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "faa-part108-bvlos-oira",
+  "usdot-drone-inspection-grants",
+  "noaa-ocean-drone-contracts",
+  "petersburg-data-center-moratorium",
+  "fnsb-data-center-moratorium-intro",
+  "taps-permafrost-landslide-forecast",
+  "aoos-ocean-tech-day",
+  "surveillance-pricing-bill-intent"
+ ],
+ "lead": "faa-part108-bvlos-oira"
+}

@@ -1,0 +1,194 @@
+{
+  "run_date": "2026-12-27",
+  "carousel_no": 146,
+  "effort": "medium",
+  "branch": "tsturg/amazing-newton-rrakdm",
+  "date_note": "Firing woke 2026-12-28 06:05 UTC = 2026-12-27 21:05 Anchorage. run_guard --run-date 2026-12-27 reads CLEAR. The UTC-date call listed 2026-12-27 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-26, so no night is truly missed.",
+  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+  "model_note": "model_guard.py exit 0: every agent and settings already on Opus 5.5 medium, nothing put back.",
+  "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/plan.md",
+        "out/2026-12-27/run_state.json"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md"
+      ]
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/scouts/",
+        "out/2026-12-27/findings_merged.json"
+      ],
+      "freshness_gate": "PASS (1 FULL, 5 EMPTY_DECLARED, 1 lead-eligible: field)"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/claims.json"
+      ],
+      "claims_check": "PASS 84/84 usable, 75 primary"
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "steps 0 to 6 done; step 1 added no item (Petersburg and FNSB 2026-42 already current; Part 108, DIIG, NOAA UxS contracts carry no AI decision; S18 bill not filed); docket unchanged so step 5 not re-run"
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/gaswatch_health.json",
+        "out/2026-12-27/gaswatch_incident.json",
+        "out/2026-12-27/cron_health.json",
+        "out/2026-12-27/cron_incidents.json",
+        "out/2026-12-27/site_signoff.txt",
+        "out/2026-12-27/gaswatch_pagecheck.txt"
+      ],
+      "lines": [
+        "SITE SIGN-OFF: PASS, 369 pages, 18 checks",
+        "GAS WATCH: PASS, read 2026-12-27, 145 days on record, chart present",
+        "GAS WATCH LIVE: FAIL, checked 2026-12-28T06:17:03Z, upstream CINGSA capacity cell prints 0], storage verified, incident recorded",
+        "CRON HEALTH: FAIL, gaswatch.yml exit 5 upstream CINGSA capacity cell, all other scheduled workflows PASS, incident recorded",
+        "SITE FIXES: none needed, rebuild after merging main's cron ledgers"
+      ]
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/candidates.json",
+        "out/2026-12-27/freshness.json",
+        "out/2026-12-27/story_guard.json",
+        "out/2026-12-27/selection.md",
+        "runs/2026-12-27/view_choices.json"
+      ],
+      "lead": "faa-part108-bvlos-oira",
+      "secondary": [
+        "usdot-drone-inspection-grants"
+      ]
+    },
+    "directors_room": {
+      "status": "done",
+      "lenses": [
+        "cartographer",
+        "historian-of-the-future",
+        "editorial-essayist"
+      ],
+      "briefs": [
+        "out/2026-12-27/briefs/5-1-treatment-director-1.md",
+        "out/2026-12-27/briefs/5-1-treatment-director-2.md",
+        "out/2026-12-27/briefs/5-1-treatment-director-3.md"
+      ],
+      "winner": "treatment-1-cartographer (synthesized with organs of 2 and 3)",
+      "artifacts": [
+        "out/2026-12-27/storyboard.md",
+        "out/2026-12-27/selection.md",
+        "out/2026-12-27/treatments/"
+      ],
+      "dossier_check": "PASS 9/9, 0 fails, 0 warns"
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/caption.txt",
+        "out/2026-12-27/copy.json",
+        "out/2026-12-27/caption_report.json",
+        "out/2026-12-27/slide_copy_corrections.json"
+      ],
+      "caption_check": "PASS 874 chars, hook 105, 0 fails 0 warns, 92 copy fields (--copy last)",
+      "winner": "A (director-1) with critic fix, copywriter-1.json",
+      "voice": false
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/slides/",
+        "out/2026-12-27/render/",
+        "assets/js/akseasmoke.js"
+      ],
+      "qa": "exit 0, 0 fails (warns left for pixel critics)",
+      "bespoke": "PASS median 0.131, drawn 72%",
+      "copy_sync": "PASS 88 strings",
+      "copy_corrections_applied": [
+        "07 UP TO 50 PERCENT",
+        "07 body first sentence cut",
+        "09 break after one"
+      ]
+    },
+    "pixel_review": {
+      "status": "done",
+      "round": 1,
+      "artifacts": [
+        "out/2026-12-27/final/",
+        "out/2026-12-27/aggregates.json",
+        "out/2026-12-27/briefs/8-2-pixel-critic-1.md"
+      ],
+      "note": "pre-critic fixes 05 King Salmon label, 08 Federal Register row last; critics round 1 briefed",
+      "round1_repairs": "done: all 9 slides repaired, re-rendered, qa WARN 0 fails, gates synced; pixel room AT CAP, next flow critic (briefs/8-4-flow-critic-1.md)"
+    },
+    "flow_review": {
+      "status": "done",
+      "round": 1,
+      "artifacts": [
+        "out/2026-12-27/flow_review.json"
+      ],
+      "note": "flow round 1 applied (revision round 3 of 5): 04 bail point and mirrored section, 05 tonal lift, 03/06/07/08/09 weakest-frame repairs, edge teases, tonal arc PASS"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/final/carousel.pdf",
+        "out/2026-12-27/final/contact_sheet.png",
+        "out/2026-12-27/final/assemble_report.json"
+      ],
+      "note": "9 slides, vector, 11.64 MB"
+    },
+    "scoring": {
+      "status": "done",
+      "round": 2,
+      "artifacts": [
+        "out/2026-12-27/score_report.json",
+        "out/2026-12-27/score_report_round1.json"
+      ],
+      "note": "scorer round 2: 8.82, art 8.0; craft_cycle recorded (art 8.0 -> 8.0); round 2 version kept (higher total)"
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-27/",
+        "docs/ (site_build --date 2026-12-28)",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/captions.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "note": "Phase 11: runs/ copied, webp, PDF left (shrink declined, safe), site rebuilt at 2026-12-28 UTC (main cron built today), all site checks PASS, completion gate PASS, No.145 caption ledger entry backfilled. Merge is Phase 12 step 5."
+    },
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending"
+  },
+  "deck_room": {
+    "status": "open",
+    "dir": "out/2026-12-27/room",
+    "round": "brief",
+    "round_cap": 3
+  },
+  "social_feedback": {
+    "action": null,
+    "reader_output": "[]",
+    "reason": "unavailable",
+    "archive": "runs/2026-12-27/social_feedback.json = []"
+  },
+  "revision_rounds": 4
+}

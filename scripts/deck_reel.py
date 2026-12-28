@@ -226,19 +226,29 @@ def fetch(track: dict, cache: Path) -> Path | None:
     return None
 
 
+def _read_log() -> list[dict]:
+    import music_log
+    return music_log.read()[1]
+
+
 def pick_track(tracks: list[dict], edition: str | None, track_id: str | None,
                lane: str = "oneoff", log: bool = True, cache: Path | None = None) -> dict:
     """The track for this post, with its audio on disk at track['path'] and the log outcome at
-    track['logged']. Never the previous Reel's track."""
+    track['logged']. Never the previous Reel's track.
+
+    --no-log READS the log and never writes it (2026-12-28 weekly pass). Before, a preview skipped
+    the log, so No.144's --no-log animatic mixed Funk City instead of the track the plan had logged
+    and its cuts were snapped to. A preview now plays the post's logged track, or the one a real
+    pick would choose, and records nothing."""
     import music_log
     edition = edition or "undated"
     cache = cache or REPO / ".tmp" / "reel-music"
     plays, why = [], ""
-    if log:
-        try:
-            _, plays = music_log.read()
-        except music_log.LogUnavailable as e:
-            why = str(e)
+    try:
+        plays = _read_log()
+    except music_log.LogUnavailable as e:
+        why = str(e)
+        if log:
             print(f"deck_reel: music log unreadable ({e}); rotating without it", file=sys.stderr)
     mine = music_log.already(plays, lane, edition) if plays else None
     if mine and mine.startswith("lyria-") and not track_id:
@@ -633,6 +643,13 @@ def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
          "-c:a", "pcm_s16le", str(dst)])
 
 
+def fade_tail(total: float, fade_s) -> str:
+    """The bed's closing fade. None is the 2.2 s default; a plan fade of 0 means no fade (2026-12-28
+    weekly pass: it read as the default). The bed still gets a 20 ms declick so the cut never clicks."""
+    fade = max(2.2 if fade_s is None else float(fade_s), 0.02)
+    return f"afade=t=out:st={max(total - fade, 0):.3f}:d={fade:.3f}"
+
+
 def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: list[dict],
                narration_source: str = "", sfx: list[dict] | None = None, cut: dict | None = None) -> dict:
     """An illustrated film (rendered silent by the Remotion engine, see the velocity lane) with the
@@ -928,8 +945,7 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     if cut is not None:
         # The beat cut (beat_cut): open on a beat, the drop on the story's line, the close on the last frame.
         skip = float(cut["skip_s"])
-        fade = float(cut.get("fade_s") or 2.2)
-        tail = f"afade=t=out:st={max(total - fade, 0):.3f}:d={fade:.3f}"
+        tail = fade_tail(total, cut.get("fade_s"))
     elif real_ending:
         end_skip = ending_offset(bed, total)
         if end_skip is not None:
@@ -1257,10 +1273,30 @@ def selftest() -> int:
         results.append((lyria_track([], "velocity", "2026-12-07-velocity-1", t / "cache", cfg={"lyria": True, "every": 2},
                                     maker=lambda *a, **k: {"source": "lyria"}) is None,
                         "a velocity post never gets a generated beat"))
+        # --no-log reads the log, never writes it (2026-12-28 weekly pass).
+        global _read_log
+        real_read, wrote = _read_log, []
+        pre = next(tr for tr in tracks if tr.get("file"))["id"]
+        _read_log = lambda: [{"lane": "deck", "edition": "2026-12-27", "track": pre}]
+        real_record, music_log.record = music_log.record, lambda *a_, **k_: wrote.append(a_) or "recorded"
+        try:
+            peek = pick_track(tracks, "2026-12-27", None, lane="deck", log=False, cache=t / "cache")
+        finally:
+            music_log.record = real_record
+        results.append((peek["id"] == pre and peek["logged"] == "off" and not wrote,
+                        f"a --no-log preview plays the post's logged track ({pre}) and records nothing"))
+        _read_log = lambda: (_ for _ in ()).throw(music_log.LogUnavailable("offline test"))
+        nolane = [subprocess.run([sys.executable, str(Path(__file__).resolve()), *args], env=env,
+                                 capture_output=True, text=True)
+                  for args in (["--film", "x.mp4", "--starts", "0.5", "--copy", str(t / "copy.json"), "--out", str(t / "nl.mp4")],
+                               ["--music-plan", "30", "--edition", "2026-12-27"])]
+        results.append((all(r.returncode and "--lane" in r.stderr for r in nolane) and not (t / "nl.mp4").exists(),
+                        "a --film mix and a --music-plan pick with no --lane are refused, never logged under velocity"))
         offline = pick_track([dict(tr, url="https://invalid.invalid/x.mp3", mirror="https://invalid.invalid/y.mp3")
                               if not tr.get("file") else tr for tr in tracks],
                              "2026-12-05", None, log=False, cache=t / "cache")
         results.append((bool(offline.get("fallback")), f"with no network a local fallback plays ({offline['title']})"))
+        _read_log = real_read
         # No lane composes a Lyria beat, and a render refuses a generated or uncredited track (owner,
         # December 17th, 2026: real tracks, the attribution in the end credits).
         on = {"lyria": True, "every": 1}
@@ -1301,6 +1337,13 @@ def selftest() -> int:
             refused = "motion:" in str(exc) and not Path(str(t / "still_out.mp4") + ".reel.json").exists()
         results.append((refused, "a still picture with a voice and music is refused as a film and gets no reel.json"))
         ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
+        # The voice-only cut keeps the voice's own pauses, so its fixture's lines sit 0.3 s apart.
+        vo_film = build_film(silent, t / "film_vo_src.mp4", [0.5, 3.0], local, lines)
+        vo_check = film_voice_only(silent, t / "film_vo_src.mp4", t / "film_vo.mp4")
+        vo_streams = probe(t / "film_vo.mp4")["streams"] if (t / "film_vo.mp4").is_file() else []
+        results.append((vo_check == "pass" and any(x["codec_type"] == "audio" for x in vo_streams)
+                        and abs(float(probe(t / "film_vo.mp4")["format"]["duration"]) - vo_film["seconds"]) < 0.3,
+                        f"--voice-only-out with --film writes the music-free cut from the voice stem and checks it ({vo_check})"))
         square_cut(t / "film_out.mp4", t / "film_sq.mp4")
         sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
         tag_top, cap_bottom = kit_bands()
@@ -1309,6 +1352,38 @@ def selftest() -> int:
                         and any(x["codec_type"] == "audio" for x in probe(t / "film_sq.mp4")["streams"]),
                         f"the LinkedIn square (y {SQUARE_Y} to {SQUARE_Y + SQUARE_H}) keeps its sound and holds the kit's tag from y {tag_top} "
                         f"and its captions to y {cap_bottom}"))
+        # --square-of (2026-12-28 weekly pass): a square in a custom window, cut from the sealed film.
+        write_facts(t / "film_out.mp4", ff)
+        import contextlib, io as _io
+        with contextlib.redirect_stdout(_io.StringIO()):
+            square_of(t / "film_out.mp4", t / "film_sq2.mp4", "200:1180")
+        import upload_post_rest
+        sq2 = t / "film_sq2.mp4"
+        sq2_facts = json.loads(Path(str(sq2) + ".reel.json").read_text())
+        h2 = hashlib.sha256(sq2.read_bytes()).hexdigest()
+        bad_window = [False, False]
+        for i, spec in enumerate(("900:1100", "70:900")):
+            try:
+                square_window(spec)
+            except SystemExit:
+                bad_window[i] = True
+        (t / "film_bare.mp4").write_bytes((t / "film_out.mp4").read_bytes() + b"x")
+        try:
+            square_of(t / "film_bare.mp4", t / "film_sq3.mp4", None)
+            unsealed = False
+        except SystemExit as exc:
+            unsealed = "sealed" in str(exc) and not (t / "film_sq3.mp4").exists()
+        results.append((upload_post_rest.reel_voice_problem({"path": str(sq2), "sha256": h2}) is None
+                        and sq2_facts.get("square_window") == [200, 1180] and sq2_facts.get("voice") == ff.get("voice")
+                        and all(bad_window) and unsealed,
+                        "--square-of cuts a custom-window square the publish helper accepts, refuses a window outside "
+                        "the film or under 1080 rows, and refuses a film deck_reel never sealed"))
+        # A plan fade of 0 is a 20 ms declick, not the 2.2 s default.
+        f0 = build_film(silent, t / "film_f0.mp4", [0.5, 4.0], local, lines,
+                        cut={"skip_s": 0.0, "fade_s": 0, "drop_at_s": None, "real_ending": True})
+        results.append((f0["audio"] and abs(f0["seconds"] - 9.0) < 0.3 and fade_tail(9.0, 0).endswith("d=0.020")
+                        and fade_tail(9.0, None).endswith("d=2.200") and fade_tail(9.0, 1.5).endswith("d=1.500"),
+                        "a plan music fade of 0 renders with a 20 ms declick, not the 2.2 s default"))
         results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
                         and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat")
                         and ff["lufs"] is not None and abs(ff["lufs"] - NARRATED_LUFS) < 1.0,
@@ -1361,6 +1436,10 @@ def main() -> int:
                     "print its seconds so the scenes can be timed to it; renders nothing")
     ap.add_argument("--square-out", type=Path, help="with --film: also write the 1080x1080 LinkedIn cut, "
                     "the window y 70 to 1290 scaled into a square, which holds the kit's labels, tag and captions (the daily film's LinkedIn deliverable)")
+    ap.add_argument("--square-window", metavar="Y:H", help="with --square-out or --square-of: the film rows "
+                    "the square shows, e.g. 120:1180 (default 70:1220); at least 1080 tall and inside the film")
+    ap.add_argument("--square-of", type=Path, metavar="TALL", help="cut --square-out from a film deck_reel already "
+                    "voiced and sealed (TALL.reel.json), in --square-window; pays no voice and logs no music")
     ap.add_argument("--sfx", type=Path, help="with --film: a JSON list of sound effects [{at_s, what|kind, gain_db}] "
                     "(scripts/sfx_kit.py) mixed under the voice")
     ap.add_argument("--music-plan", type=float, metavar="SECONDS",
@@ -1376,11 +1455,16 @@ def main() -> int:
     if a.selftest:
         return selftest()
     if a.music_plan:
-        if not a.edition:
-            raise SystemExit("deck_reel: --music-plan needs --edition")
-        print(json.dumps(music_plan(a.edition, a.lane or "velocity", a.music_plan, log=not a.no_log,
+        if not a.edition or not a.lane:
+            # No lane default (2026-12-28 weekly pass): a velocity default logged deck plays under velocity.
+            raise SystemExit("deck_reel: --music-plan needs --edition and --lane")
+        print(json.dumps(music_plan(a.edition, a.lane, a.music_plan, log=not a.no_log,
                                     key_at=a.key_at)))
         return 0
+    if a.square_of:
+        if not a.square_out:
+            ap.error("--square-of needs --square-out")
+        return square_of(a.square_of, a.square_out, a.square_window)
     if not a.out:
         ap.error("--out is required")
     if a.film or a.measure:
@@ -1467,6 +1551,64 @@ def square_filter(y: int = SQUARE_Y, h: int = SQUARE_H) -> str:
             f"[bg][fg]overlay={(1080 - fw) // 2}:0,format=yuv420p[v]")
 
 
+def square_window(spec: str | None) -> tuple[int, int]:
+    """'Y:H' (the film rows the square shows) or None for the default window y 70 to 1290."""
+    if not spec:
+        return SQUARE_Y, SQUARE_H
+    m = re.fullmatch(r"\s*(\d+)\s*:\s*(\d+)\s*", spec)
+    if not m:
+        raise SystemExit(f"deck_reel: --square-window wants Y:H in film pixels, e.g. 120:1180, not {spec!r}")
+    y, h = int(m.group(1)), int(m.group(2))
+    square_filter(y, h)            # refuses a window outside the 1080x1920 film or shorter than 1080
+    return y, h
+
+
+def square_of(tall: Path, dst: Path, spec: str | None) -> int:
+    """--square-of (2026-12-28 weekly pass): cut the LinkedIn square from a film deck_reel already
+    voiced, in any window, and seal it with that film's facts. No voice is paid and no music play is
+    logged. Before this a custom window meant a square made beside deck_reel with no sidecar of its
+    own (No.145 velocity-1: refused on LinkedIn, X and Telegram until it was re-rendered), or a
+    second --film run that logged a stray play (No.146)."""
+    import upload_post_rest
+    h = hashlib.sha256()
+    with open(tall, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+    why = upload_post_rest.reel_voice_problem({"path": str(tall), "sha256": h.hexdigest()})
+    if why:
+        raise SystemExit(f"deck_reel: --square-of needs a voiced film deck_reel sealed: {why}")
+    facts = json.loads(Path(str(tall) + ".reel.json").read_text())
+    facts.pop("sha256", None)
+    win = square_window(spec)
+    square_cut(tall, dst, *win)
+    if Path(str(tall) + STEM_SUFFIX).is_file():
+        shutil.copyfile(str(tall) + STEM_SUFFIX, str(dst) + STEM_SUFFIX)
+    write_facts(dst, dict(facts, path=str(dst), width=1080, height=1080, square_window=list(win),
+                          square_of=str(tall)))
+    print(json.dumps({"square": str(dst), "of": str(tall), "window": list(win)}))
+    return 0
+
+
+def film_voice_only(film: Path, out: Path, dst: Path) -> str:
+    """--voice-only-out with --film (2026-12-27): the Pinterest cut, the silent film under the voice
+    stem the mix kept (<out>.voice.flac), no music, no sound effects and no credit. Before this the
+    flag wrote nothing in --film mode, so a producer ran --film a second time to get the cut and that
+    run logged a music play the shipped film never used. Returns "pass" or "fail: <why>"; a failure
+    refuses this cut, never the Reel."""
+    stem = Path(str(out) + STEM_SUFFIX)
+    if not stem.is_file():
+        return f"fail: no voice stem at {stem.name}"
+    dur = float(probe(out)["format"]["duration"])
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(stem), "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(dst)])
+    try:
+        sound_and_motion(dst, "film", voice_only=True)
+        return "pass"
+    except SystemExit as exc:
+        print(f"deck_reel: the music-free cut {dst.name} may not post\n{exc}", file=sys.stderr)
+        return "fail: " + str(exc).split("\n", 1)[-1].strip()
+
+
 def square_cut(src: Path, dst: Path, y: int = SQUARE_Y, h: int = SQUARE_H) -> None:
     """LinkedIn routes any video taller than square into its Video tab; square lands in the home
     feed (alaska-ai-weekly dispatch_routine.md, PLATFORMS). The square shows the film's window
@@ -1482,6 +1624,12 @@ def square_cut(src: Path, dst: Path, y: int = SQUARE_Y, h: int = SQUARE_H) -> No
 def film_main(a) -> int:
     """--film and --measure: an illustrated film's voice and music. Never a silent film."""
     import reel_voice
+    if not a.measure and not a.lane:
+        # No lane default for a mix (2026-12-28 weekly pass). It defaulted to velocity, and the deck
+        # runbook's --film line passed none, so No.144's and No.146's deck Reels logged their tracks
+        # under lane velocity and the next Reel's rotation read the wrong previous play.
+        raise SystemExit("deck_reel: --film needs --lane (deck, agency, roundup, velocity or oneoff), the lane "
+                         "the plan-time pick (video_kit.py music) logged this post under")
     if not a.copy:
         raise SystemExit("deck_reel: --film needs --copy (narration.json sits beside it)")
     narration = a.copy.parent / "narration.json"
@@ -1508,11 +1656,11 @@ def film_main(a) -> int:
         raise SystemExit("deck_reel: --film needs --starts, one second mark per narration line")
     starts = [float(x) for x in a.starts.split(",") if x.strip()]
     edition = a.edition or a.copy.parent.name
-    track = pick_track(load_tracks(), edition, a.track, lane=a.lane or "velocity", log=not a.no_log)
+    track = pick_track(load_tracks(), edition, a.track, lane=a.lane, log=not a.no_log)
     sfx = json.loads(a.sfx.read_text()) if a.sfx else None
     cut = None
     if a.music_skip is not None:
-        cut = {"skip_s": a.music_skip, "fade_s": a.music_fade or 2.2, "drop_at_s": None,
+        cut = {"skip_s": a.music_skip, "fade_s": 2.2 if a.music_fade is None else a.music_fade, "drop_at_s": None,
                "real_ending": bool(a.music_fade is not None and a.music_fade <= 0.2)}
     elif a.key_at is not None:
         bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
@@ -1520,11 +1668,20 @@ def film_main(a) -> int:
     facts = build_film(a.film, a.out, starts, track, voice, plan["source"], sfx=sfx, cut=cut)
     write_facts(a.out, facts)
     if a.square_out:
-        square_cut(a.out, a.square_out)
+        win = square_window(a.square_window)
+        square_cut(a.out, a.square_out, *win)
         if Path(str(a.out) + STEM_SUFFIX).is_file():
             shutil.copyfile(str(a.out) + STEM_SUFFIX, str(a.square_out) + STEM_SUFFIX)
-        write_facts(a.square_out, dict(facts, path=str(a.square_out), width=1080, height=1080))
+        write_facts(a.square_out, dict(facts, path=str(a.square_out), width=1080, height=1080,
+                                       square_window=list(win)))
         facts["square_path"] = str(a.square_out)
+    if a.voice_only_out:
+        Path(str(a.voice_only_out) + ".reel.json").unlink(missing_ok=True)
+        facts["voice_only_check"] = film_voice_only(a.film, a.out, a.voice_only_out)
+        facts["voice_only_path"] = str(a.voice_only_out)
+        if facts["voice_only_check"] == "pass":
+            write_facts(a.voice_only_out, dict(facts, path=str(a.voice_only_out), music="", track_id="",
+                                               credit="", credit_drawn=False))
     print(json.dumps(facts))
     return 0
 

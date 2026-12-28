@@ -1,4 +1,4 @@
-Generated from source on 2026-12-17. If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
+Generated from source on 2026-12-17, with the refusals producers met since added by each run's Phase 12. If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
 
 # PRODUCER_KIT
 
@@ -58,7 +58,11 @@ Edition ids for velocity are `<Alaska date>-velocity-1`, `-2`, `-3`. An id must 
 
 - `python3 scripts/deck_reel.py --film <any path> --measure --copy out/velocity/<edition>/copy.json --out <any path>`. `--out` is required even with `--measure` (argparse error, exit 2, without it). Nothing is written. narration.json must sit beside copy.json. It lints first (SystemExit with the problem), then voices each line (cached takes free) and prints `{"lines":[{"line","seconds","heard"}]}`.
 - Exit 5 with `GEMINI BUDGET SPENT`, exit 3 with `NO VOICE`.
-- `--music-plan SECONDS --edition E [--lane velocity] [--no-log]` prints the chosen track's beat grid. `video_kit.py music` calls this for you.
+- `--music-plan SECONDS --edition E --lane L [--no-log]` prints the chosen track's beat grid. `video_kit.py music` calls this for you. `--lane` is required here, in a `--film` mix and in `video_kit.py music` and `voice` (2026-12-28; it defaulted to velocity, so deck Reels logged under velocity). `--no-log` reads the post's logged track and writes nothing.
+- `--square-of TALL.mp4 --square-out SQ.mp4 [--square-window Y:H]` cuts the LinkedIn square from a film deck_reel already voiced and sealed, in any window (default 70:1220, at least 1080 rows inside the film), and writes `SQ.mp4.reel.json` from the film's facts. It pays no voice and logs no music. `--square-window` also works with `--film --square-out` and `video_kit.py voice --square-out`. Never cut a square by hand: a square with no sidecar of its own is refused on LinkedIn, X and Telegram.
+- A plan `music.fade_s` of 0 means no fade (a 20 ms declick); only a missing fade_s takes the 2.2 s default.
+- A wrong play in the music log is corrected, never pushed by hand: `python3 scripts/music_log.py replace --lane L --edition E --track T` (the post played T) or `music_log.py drop --lane L --edition E` (a play filed under the wrong post).
+- `--voice-only-out V.mp4` with `--film` writes the Pinterest cut in the same run (2026-12-27): the silent film under the voice stem `<out>.voice.flac`, no music, sfx or credit, sound and motion checked, `<V>.reel.json` on a pass. Before that it wrote nothing in film mode. Never run `--film` a second time to get a cut: every run without `--no-log` picks a track and logs a music play (December 27th logged a stray play that way, and the log has no correction). `video_kit.py voice` passes `--voice-only-out` through.
 
 ### The takes result.json for `submit voice`
 
@@ -89,7 +93,7 @@ FPS 30. | Subcommand | Args | Does |
 | `still` | `--engine E --film F --frames 0,90 --out DIR` | Writes `fNNNN.png` and `index.json`. |
 | `index` | `--dir DIR [--film F]` | Indexes stills. |
 | `render` | `--engine E --film F --out V.mp4 [--concurrency 4]` | Muted h264, crf 18. |
-| `voice` | `--film V.mp4 --silent --copy C --out OUT [--lane velocity] --edition E [--no-log] [--square-out SQ.mp4]` | Runs deck_reel `--film` with the plan's line starts and sfx (`sfx_kit.events_from_plan`). `--no-log` only for animatics. |
+| `voice` | `--film V.mp4 --silent --copy C --out OUT [--lane velocity] --edition E [--no-log] [--square-out SQ.mp4] [--voice-only-out VO.mp4]` | Runs deck_reel `--film` with the plan's line starts and sfx (`sfx_kit.events_from_plan`). `--no-log` only for animatics. |
 | `music` | `--plan P --edition E [--lane velocity] [--voice voice_timing.json] [--no-log]` | Picks and logs a track, rewrites plan.music, snaps cuts with `--voice`. |
 
 `prep` refuses when any of these hold.
@@ -193,6 +197,7 @@ Each note has `premortem`, `agent`, rubric ids, `where` and `evidence`. The fact
 - Every note is answered in `merged` or `dropped`. `reject` needs `reason`, `accept` and `counter` need `change`.
 - FACT notes cannot be rejected or dropped. `decision_log` is required.
 - When the debate says the plan changes (`needs_replan`), submit the changed plan, then its animatic, before the score.
+- An accepted or countered note always needs a changed plan before `submit score` (2026-12-27): the room refuses the score with "the director accepted notes; resubmit the changed plan (submit plan) before the judge scores", an unchanged plan resubmitted does not clear it (same `plan_sha`), and `submit animatic` on an unchanged plan says the animatic is already measured. Write the accepted change into scene_plan.json (a shot, a plan note, the music credit text) so its sha moves, then `submit plan` and `submit animatic`.
 
 ### submit score
 
@@ -239,6 +244,15 @@ Allowed from plan, animatic, room, render or cut. Needs `--why`, fewer than 2 re
 - `--square S` checks the square cut (sound, motion, within 0.3 s of the length) and records its verdict with the film's. Pass it on every velocity cut: LinkedIn, X and Telegram post the square cut and the helper refuses a file with no verdict of its own (December 16th, 2026).
 - Passes, or at the round cap releases the best cut (fewest hard fails, then fewest fixes, then most points, then latest).
 - Writes `<video>.room.json`. Exit 0 on pass or cap release.
+- The producer never writes the judge's brief or score for the cut: the PreToolUse hook refuses it ("Only the video-judge writes a score or film_review.json, and only the orchestrator starts it"). Stop after the render, put the stills index, the cut paths and their sha256s and the exact `cut` command in handoff.md, and return. The orchestrator writes the cut brief and runs `cut` with the judge's file.
+
+### Before the first cut: the render-only hard fails (2026-12-27)
+
+T1, T4, T5, A1, A3, M1 and D4 are n/a at the plan and are scored for the first time on the cut, so the plan's 98 says nothing about them. On December 27th the deck Reel's plan scored 98 and its only cut carried two hard fails nobody had looked for, and at the round cap it shipped with both. Check these on full-size frames of the final render before you return it.
+
+- T1 captions. kit.json `captions` must be `true` on every lane's film (it is the default, and the example in section 6 sets it). With `captions: false` no `caption_chunk` reaches the cut, the caption rect y 1130 to 1234 is empty on every frame, and the judge fails T1 for the whole narration. Look at a still in each line: the card is there, it matches the voice, the first card shows within 2 frames of the first word and the last runs to the last word, and no map label or prop sits under the rect.
+- T4 text inside x 120 to 900, y 240 to 1248 on EVERY frame, moves included. A hold that is in bounds can still carry text out of them: the loop back to frame 0, an exit off the top, a card lifted to its next spot, a camera push. On December 27th the grant card's '2027, 5 P.M. EASTERN' line crossed above y 240 during the 34.8 to 35.4 s loop move (f1050). Any text that leaves the frame fades out before it crosses the safe line, or moves out sideways under a cut. Take stills inside every move (at least its middle frame and the last frame of the film), not only on the holds, and read each text box's top and side edges off them.
+- The tag chip's plate starts at about y 222 even though the chip's letters sit at y 252; the judge noted it on December 27th without counting it. Keep other text clear of it.
 
 ---
 
@@ -387,7 +401,7 @@ Notes only. H4 generic hook (big news, breaking, here's what, you won't believe,
 
 ### video_kit.py music and snap
 
-`music` sets `track_id`, `in_at_frame: 0`, `bpm`, `skip_s`, `real_ending`, `beats`, `downbeats`, and `ending` to "The track's real ending lands on the last frame." or a bed-to-last-frame text. It sets `edits_on_downbeats` false only if absent. With `--voice` it snaps. Snap moves each cut to a downbeat within 0.25 s, else a beat within 0.15 s, keeps every shot at least 0.5 s with its peaks inside, never adds a hard fail, and sets `edits_on_downbeats` true when on-beat cuts are at least half the cuts. Validate again after it.
+`music` (with `--lane`, required) sets `track_id`, `title` (rewritten on every pick; a `credit` written for an older track is dropped), `in_at_frame: 0`, `bpm`, `skip_s`, `real_ending`, `beats`, `downbeats`, and `ending` to "The track's real ending lands on the last frame." or a bed-to-last-frame text. It sets `edits_on_downbeats` false only if absent. With `--voice` it snaps. Snap moves each cut to a downbeat within 0.25 s, else a beat within 0.15 s, keeps every shot at least 0.5 s with its peaks inside, never adds a hard fail, and sets `edits_on_downbeats` true when on-beat cuts are at least half the cuts. Validate again after it.
 
 ### TEST_TAKES
 

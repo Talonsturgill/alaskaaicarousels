@@ -5451,6 +5451,46 @@
         "weighted_total": 8.13,
         "artwork": 8
       }
+    },
+    {
+      "run_date": "2026-12-27",
+      "carousel_no": 146,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE SHEET OVER THE LAND, one registered Alaska (one conic, one DEM family, one light) under a thin clear lifted sheet that stands for the national rule, casting its own offset shadow on December snow relief, stamped LIFT NOT TO SCALE",
+      "atmosphere": "NEW: BERING SEA-SMOKE, Arctic steam fog lying only in the sea basins as exp2 fog in the sea's own navy with lit tops, the land clear above it, deep-December twilight, one northwest key (az 315, el 26)",
+      "depth_technique": "lit PBR camera-fan terrain mesh over real DEMs (01, 02, 05, 09); hachure and Tanaka relief in Canvas 2D (03, 07); a raised cut-face section Bethel to Anchorage with a 10x loupe (04); polar-dark Arctic coast (06); struck plate legend with lee contact band (08)",
+      "line_voice": "drafting",
+      "continuity_device": "camera",
+      "continuity_devices": [
+        "camera move through one Alaska",
+        "motif:the gold phantom trim line (the Section 1205 distinction, never drawn solid)",
+        "edge-tease on 01, 02, 04, 05 and 07"
+      ],
+      "hook_archetype": "NEW: THE NAMED QUESTION (a cover that asks whether one named clause survived, answered honestly on 02)",
+      "palette_family": "NEW: SEA-SMOKE NAVY AND SNOW RELIEF, ONE GOLD TRIM",
+      "type_pairing": "Instrument Serif Regular display and quotes (Italic for hydrography) + Archivo variable (wdth 125 caps region lettering, wdth 100 body) + JetBrains Mono furniture",
+      "narrative_structure": "named question and honest answer: the question over the land, nobody can say yet, the land's own law word for word, what the draft set, the FAA's own words about Alaska, a polar-dark breather, the dated grant as the turn, the keepable legend, the whole state back under the sheet with one ask",
+      "variance_dials": {
+        "design_variance": 5,
+        "visual_density": 2,
+        "type_temperature": 3
+      },
+      "techniques": [
+        "akseasmoke.js deck world helpers (projKm conic in km, frameProj, heightAt over stacked DEMs, keyWorld, shadeField)",
+        "lifted clear sheet with offset cast on relief",
+        "gold phantom trim line along the coast",
+        "exp2 sea-smoke fog confined to sea basins with lit tops",
+        "raised cut-face section with a 10x loupe at Bethel",
+        "day-scaled scale bar with an unticked Federal Register row",
+        "frosted glass cartouche over a struck plate"
+      ],
+      "new_techniques_logged": [
+        "one registered Alaska world module (TECHNIQUE_LIBRARY, NEW 2026-12-27)"
+      ],
+      "scores": {
+        "weighted_total": 8.82,
+        "artwork": 8
+      }
     }
   ]
 }

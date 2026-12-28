@@ -3377,9 +3377,25 @@
       "id": "craft-cycle-spread-holds-art-score",
       "learned": "2026-12-26",
       "instinct": "A CRAFT CYCLE SPREAD THIN OVER FOUR FRAMES LIFTS EACH ONE BUT DOES NOT MOVE THE ARTWORK SCORE; spend it on the frame the scorer names as flat until that frame is no longer a flat grid.",
-      "evidence": "No.145 round 5: visible repairs on 04, 07, 06 and 05 left artwork at 8 to 8, and the scorer still named 07's flat halftone grid, 06's flat 8x8 plate and 04's identical cards.",
-      "confidence": 0.45,
-      "last_confirmed": "2026-12-26"
+      "evidence": "No.145 round 5: visible repairs on 04, 07, 06 and 05 left artwork at 8 to 8, and the scorer still named 07's flat halftone grid, 06's flat 8x8 plate and 04's identical cards. Confirmed by No.146: a five-frame cycle (08, 04, 07, 09, 03) visibly fixed 08 and lifted 04 and 07, and artwork stayed at 8.0; the scorer still named 03's hachure confetti and 09's Canada seam.",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-27"
+    },
+    {
+      "id": "named-question-cover-pays-on-two",
+      "learned": "2026-12-27",
+      "instinct": "WHEN THE ALASKA TIE IS A CLAUSE WHOSE FATE IS UNKNOWN, ASK THE CLAUSE BY NAME ON THE COVER AND ANSWER 'NOBODY CAN SAY YET' ON 02; the honest non-answer carries the stake and Alaska authenticity holds.",
+      "evidence": "No.146 put \"Did Alaska's clause?\" on the cover of an unpublished federal drone rule and paid it on 02; Alaska authenticity scored 9, against 5 on No.145's thin-tie federal rule.",
+      "confidence": 0.4,
+      "last_confirmed": "2026-12-27"
+    },
+    {
+      "id": "one-world-module-many-frames",
+      "learned": "2026-12-27",
+      "instinct": "A DECK BUILT ON ONE SHARED WORLD MODULE (PROJECTION, DEMS, KEY LIGHT) KEEPS NINE DIFFERENT FRAMES READING AS ONE PLACE; keep the module to the world only and let each slide compose its own picture.",
+      "evidence": "No.146 akseasmoke.js held the conic, DEM samplers and one northwest key; bespoke_check median pairwise similarity 0.087 with the camera-through-one-Alaska continuity intact, tonal arc as declared.",
+      "confidence": 0.35,
+      "last_confirmed": "2026-12-27"
     }
   ]
 }

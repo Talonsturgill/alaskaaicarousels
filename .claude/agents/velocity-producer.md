@@ -59,11 +59,11 @@ nobody resumes you.
    words, one signal per word, the protagonist acting, exact numbers, effects with a why, J cuts, a
    payoff hold, a loop. Custom shot components are named `V<n><Name>.tsx` (only your edition's files);
    `video_kit.py install --engine <clone> --custom <your dir>` keeps every other edition's files.
-   `scene_plan.py validate` clean, then `video_kit.py music --plan scene_plan.json --edition <edition>
+   `scene_plan.py validate` clean, then `video_kit.py music --plan scene_plan.json --lane <lane> --edition <edition>
    --voice voice_timing.json` (picks and logs the track, writes beats, snaps cuts), validate again.
 4. `python3 scripts/film_preflight.py --plan ... --timing ... --narration ... --claims ...` until it
    passes (92). Render stills of every shot, look at each against the craft list and THE AI TELLS, fix,
-   then the animatic (`video_kit.py render` + `video_kit.py voice --no-log`), `submit plan`, `submit
+   then the animatic (`video_kit.py render` + `video_kit.py voice --lane <lane> --no-log`; `--lane` is required, and `--no-log` plays the logged track and writes nothing), `submit plan`, `submit
    animatic` (it runs the preflight and the motion check on the animatic again). A velocity film has no
    room look on its animatic (owner, December 17th, 2026: "Skip it"): once the animatic clears those
    checks the room moves to render, and the judge's first look is your finished cut. Your preflight and

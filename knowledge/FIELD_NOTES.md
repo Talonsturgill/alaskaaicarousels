@@ -9940,3 +9940,34 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - The "not AI" line held because 03 said it on the frame, sourced to the rule's own OT definition (C12). Every frame said "would" through the PROPOSED tag.
 - Five revision rounds, the cap. The round 5 craft cycle visibly repaired 04, 07, 06 and 05, yet artwork stayed at 8: the scorer still named 07's flat halftone grid, 06's flat 8x8 plate and 04's identical cards. One deep repair on the flattest frame would have bought more than four light ones.
 - 03's body ships at 27 px over seven lines, under the 32 px floor, because 32 px did not fit the closing sentence; the scorer charged it under legibility.
+
+## 2026-12-27 (No.146, craft refresh)
+- CALM THE ART UNDER THE WORDS BY DEFOCUS FIRST, SCRIM SECOND. Busy art under text has shipped as a warn on 4 of the last 10 decks. A legibility study of type over complex backgrounds found a Gaussian blur of the area behind the text and a semi-transparent scrim scored best, with letter-localized shadows next (https://www.pubmed.gov/32425139/); NN/g lists the same moves and notes that a partial blur works because it makes the field behind the text read as one tone (https://www.nngroup.com/articles/text-over-images/). In our scenes that is a depth choice planned in the dossier: put the text over the defocused plane or the fog falloff, not over the sharp hero detail, and reach for a scrim only when no plane is calm.
+- LINKEDIN, NOTHING NEW. No December feed change found. Vendor benchmarks still rank document posts first on engagement (Socialinsider 2026, about 7 percent, https://www.socialinsider.io/blog/linkedin-carousel/), while Taplio's June benchmark puts images ahead on median reach and says documents win reach mainly for Pages and larger followings (https://taplio.com/blog/linkedin-post-formats). No figure worth a change.
+
+## 2026-12-27 (No.146, retro)
+- An unpublished federal drone rule with a named Alaska clause shipped at 8.82 against 7.7, Alaska authenticity 9. The cover asked the clause by name ("Did Alaska's clause?") and 02 answered "nobody can say yet", so the stake held without claiming what OIRA changed.
+- The grant gave the deck its dated turn: the rule speaks to Alaska in "if", the grant in "by". The caption and slides kept 1,320 lb and 400 ft as the 2025 draft's figures and never said the grant names Alaska.
+- One shared world module (akseasmoke.js: conic in km, stacked DEMs, one northwest key) kept nine different frames on one ground. It holds the world only; every slide composes its own picture.
+- The five-frame craft cycle (08, 04, 07, 09, 03) visibly fixed 08 and lifted 04 and 07, yet artwork held at 8.0 for the second night running. The scorer still named 03's hachure as confetti and 09's Canada seam. Spend the next cycle deep on the one flattest frame.
+- Weakest criterion was insight density (7): 04 and 05 leaned on the headline alone; each could have carried one more verified specific in body copy (C13's "unless authorized", C11's "applying proposed rule differently").
+
+## 2026-12-28 (weekly machine pass for No.146, frontier candidate, PARKED)
+- PARKED, UPHILL FLOW LINES SEEDED ON CONTOURS FOR SCRIBED RELIEF (focus (b), editorial cartography). The
+  week's flow reviews, once the digest could read them, put cause d (a texture artifact) on both reviewed
+  runs and five frames, and No.146's scorer named 03's hachure as "scattered radial bursts of equal short
+  dashes" that read as confetti, twice. Andy Woodruff's flow-line method (Axis Maps, "Go with the flow",
+  2018-12-31, https://axismaps.com/blog/go-with-the-flow) is the readable recipe: compute contours from the
+  DEM, seed points at an even spacing ALONG each contour, and trace each line step by step in the aspect
+  direction, about 5 px a step, UPHILL, stopping at a maximum segment count, a maximum rise of about three
+  contour intervals, or when it has travelled too little (a line that bounces in place makes a bright spot).
+  Traced downhill, the lines converge into the valleys and the land reads inverted; traced uphill they start
+  evenly spaced low and converge on ridges and summits, which is the structure a reader needs. Flat ground
+  gives the lines no direction (leave it unscribed or use the plain tint) and jumbled ground breaks them.
+  Even spacing between lines is Jobard and Lefer's separation test (the 2026-08 park, gugray's
+  adaptive-streamlines, https://github.com/gugray/adaptive-streamlines).
+- WHY PARKED: it is a new placement mode for akhachure with its own verifier, not a bounded fix, and it
+  would change the look of every future scribed frame. UNBLOCKS on the next deck that plans scribed or
+  hachured relief: build it as an opt-in `flow` mode in akhachure (contour seeds, uphill RK2 at 5 px, the
+  three stops, a separation mask at the line spacing), verify it on No.146's 03 DEM window against tonight's
+  render, and keep the cell mode byte-identical for every slide that does not ask for it.

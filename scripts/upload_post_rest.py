@@ -228,7 +228,9 @@ def reel_voice_problem(item):
         return ('no %s beside the Reel; render it with scripts/deck_reel.py, which records the voice'
                 % facts_path.name)
     if not isinstance(facts, dict) or facts.get('sha256') != item['sha256']:
-        return '%s belongs to another render of this Reel; render it again' % facts_path.name
+        return ('%s belongs to another render of this Reel; render it again (a square cut beside the '
+                'voiced film: python3 scripts/deck_reel.py --square-of <tall.mp4> --square-out %s '
+                '[--square-window Y:H])' % (facts_path.name, Path(item['path']).name))
     voice = facts.get('voice')
     if not isinstance(voice, str) or not voice.strip() or voice.startswith('none'):
         return 'the Reel has no Gemini voice (%s)' % (voice or 'none recorded')

@@ -21,7 +21,18 @@ Reel lanes apart from each other.
 
 Usage:
   python3 scripts/music_log.py show                # the last plays, newest last
+  python3 scripts/music_log.py replace --lane deck --edition 2026-12-27 --track lyvo_vice
+                                                   # this post played TRACK: its plays become one
+  python3 scripts/music_log.py drop --lane velocity --edition 2026-12-27
+                                                   # a play filed under the wrong post is removed
   python3 scripts/music_log.py --selftest          # local Git only, no network
+
+CORRECTIONS (2026-12-28 weekly pass). Until then the log had no way to correct itself: No.144's
+producer swapped an entry through the private _push, and No.146 left a stray deck play of
+cool_hard_facts and its real track filed under lane velocity, so the next Reel's rotation read the
+wrong previous track. `replace` puts one play for the post where its last play stood (so the
+rotation order holds) and `drop` removes a misfiled post. Both are compare-and-swap commits like
+record(), never a force, and both print what they changed.
 """
 from __future__ import annotations
 
@@ -84,12 +95,12 @@ def read(repo: Path = REPO) -> tuple[str | None, list[dict]]:
     return commit or tip, state["plays"]
 
 
-def _push(repo: Path, parent: str | None, plays: list[dict]) -> bool:
+def _push(repo: Path, parent: str | None, plays: list[dict], message: str | None = None) -> bool:
     """True when pushed, False on a compare-and-swap loss. Never forces."""
     body = json.dumps({"schema": SCHEMA, "plays": plays[-KEEP:]}, indent=1, ensure_ascii=False) + "\n"
     blob = _git(repo, "hash-object", "-w", "--stdin", data=body.encode()).stdout.decode().strip()
     tree = _git(repo, "mktree", data=f"100644 blob {blob}\t{FILE}\n".encode()).stdout.decode().strip()
-    args = ["commit-tree", tree, "-m", f"music: {plays[-1]['lane']} {plays[-1]['edition']} {plays[-1]['track']}"]
+    args = ["commit-tree", tree, "-m", message or f"music: {plays[-1]['lane']} {plays[-1]['edition']} {plays[-1]['track']}"]
     if parent:
         args += ["-p", parent]
     commit = _git(repo, *args).stdout.decode().strip()
@@ -184,6 +195,37 @@ class StaleChoice(RuntimeError):
     """Another post recorded this track as the newest play between read and write."""
 
 
+def corrected(plays: list[dict], lane: str, edition: str, track: str | None) -> tuple[list[dict], int]:
+    """(plays with every play of this post removed and, when track is given, one play of track put
+    where the post's last play stood, or appended when the post had none; the count removed)."""
+    post = (lane, edition)
+    idx = [i for i, p in enumerate(plays) if (p.get("lane"), p.get("edition")) == post]
+    kept = [p for i, p in enumerate(plays) if i not in set(idx)]
+    if track is None:
+        return kept, len(idx)
+    at = (idx[-1] - (len(idx) - 1)) if idx else len(kept)
+    entry = {"at": plays[idx[-1]]["at"] if idx and plays[idx[-1]].get("at") else
+             datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "lane": lane, "edition": edition, "track": track, "corrected":
+             datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    return kept[:at] + [entry] + kept[at:], len(idx)
+
+
+def correct(lane: str, edition: str, track: str | None, repo: Path = REPO, tries: int = 5) -> dict:
+    """replace (track given) or drop (track None) this post's plays, compare-and-swap."""
+    for _ in range(tries):
+        parent, plays = read(repo)
+        new, removed = corrected(plays, lane, edition, track)
+        if new == plays or (track is None and not removed):
+            return {"lane": lane, "edition": edition, "track": track, "removed": removed, "changed": False}
+        if not new:
+            raise LogUnavailable("a correction may not empty the log")
+        tag = f"music: correct {lane} {edition} -> {track or 'dropped'}"
+        if _push(repo, parent, new, message=tag):
+            return {"lane": lane, "edition": edition, "track": track, "removed": removed, "changed": True}
+    raise LogUnavailable("lost the compare-and-swap five times")
+
+
 def selftest() -> int:
     ok = True
 
@@ -255,6 +297,24 @@ def selftest() -> int:
         check(record("agency", "2026-12-05", "b", repo=d / "two") == "recorded", "a clone that never read the log still appends")
         _, got = read(d / "one")
         check([p["track"] for p in got] == ["a", "b"], "both clones see both plays in order")
+        # No.146: the real track filed under the wrong lane, a stray play under the right one.
+        record("velocity", "2026-12-27", "lyvo", repo=d / "one")
+        record("deck", "2026-12-27", "cool", repo=d / "one")
+        record("velocity", "2026-12-27-velocity-1", "v1", repo=d / "one")
+        r1 = correct("deck", "2026-12-27", "lyvo", repo=d / "two")
+        r2 = correct("velocity", "2026-12-27", None, repo=d / "two")
+        _, got = read(d / "one")
+        check(r1["changed"] and r1["removed"] == 1 and r2["changed"] and r2["removed"] == 1,
+              "replace and drop report what they removed")
+        check([(p["lane"], p["edition"], p["track"]) for p in got] ==
+              [("deck", "2026-12-05", "a"), ("agency", "2026-12-05", "b"), ("deck", "2026-12-27", "lyvo"),
+               ("velocity", "2026-12-27-velocity-1", "v1")],
+              "the corrected play keeps its place in the rotation and the misfiled play is gone")
+        check(already(got, "deck", "2026-12-27") == "lyvo" and previous(got, "deck", "2026-12-28") == "v1"
+              and "lyvo" in recent(got, "deck", "2026-12-28"),
+              "after the correction the next post reads the real track")
+        check(correct("velocity", "2026-12-27", None, repo=d / "two")["changed"] is False,
+              "dropping a post with no plays changes nothing")
     print("music_log selftest: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -262,6 +322,20 @@ def selftest() -> int:
 def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
+    if sys.argv[1:2] in (["replace"], ["drop"]):
+        import argparse
+        ap = argparse.ArgumentParser(prog=f"music_log.py {sys.argv[1]}")
+        ap.add_argument("--lane", required=True, choices=["deck", "agency", "roundup", "velocity", "oneoff"])
+        ap.add_argument("--edition", required=True)
+        if sys.argv[1] == "replace":
+            ap.add_argument("--track", required=True, help="the track the post really played")
+        a = ap.parse_args(sys.argv[2:])
+        try:
+            print(json.dumps(correct(a.lane, a.edition, getattr(a, "track", None))))
+        except LogUnavailable as e:
+            print(f"music_log: {e}", file=sys.stderr)
+            return 1
+        return 0
     if sys.argv[1:2] == ["show"]:
         _, plays = read()
         for p in plays[-20:]:
