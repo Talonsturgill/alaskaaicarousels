@@ -3,6 +3,29 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/alaska-ai-weekly/dispatch-media/media/",
   "videos": [
     {
+      "id": "2026-12-27-which-way-it-leans",
+      "date": "2026-12-27",
+      "title": "Which Way It Leans",
+      "caption": "A public sonar fish counting benchmark with four of its 11 sites on Alaska's Kenai and Nushagak rivers adds two scores that show which way an AI count leans, something the usual error score hides. The models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+      "video": "https://raw.githubusercontent.com/Talonsturgill/alaska-ai-weekly/dispatch-media/media/dispatch-2026-12-27-dispatch_master_hosted.mp4",
+      "poster": "https://raw.githubusercontent.com/Talonsturgill/alaska-ai-weekly/dispatch-media/media/dispatch-2026-12-27-poster.png",
+      "video_mobile": "https://raw.githubusercontent.com/Talonsturgill/alaska-ai-weekly/dispatch-media/media/dispatch-2026-12-27-dispatch_master_720.mp4",
+      "poster_thumb": "https://raw.githubusercontent.com/Talonsturgill/alaska-ai-weekly/dispatch-media/media/dispatch-2026-12-27-poster_thumb.jpg",
+      "topic": "CFC26, the Caltech Fish Counting 2026 sonar benchmark (arXiv 2610.22549, NeurIPS poster December 11th), 11 sites with four in Alaska (three Kenai River, one Nushagak), adds two direction scores (nMNE, nMANE) that show AI fish counts leaning short in the main direction of the run where the usual nMAE hides it. Same preprint as the 10-28 film, new angle (direction, not held-out rivers).",
+      "entities": [
+        "CFC26",
+        "Caltech Fish Counting",
+        "sonar fish counting",
+        "Kenai River",
+        "Nushagak",
+        "salmon sonar",
+        "NeurIPS",
+        "nMANE",
+        "directional bias",
+        "Alaska Department of Fish and Game"
+      ]
+    },
+    {
       "id": "2026-12-26-still-in-the-box",
       "date": "2026-12-26",
       "title": "Still in the Box",
