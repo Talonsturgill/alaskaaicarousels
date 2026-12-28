@@ -96,20 +96,16 @@
       "dossier_check": "PASS 9/9, 0 fails, 0 warns"
     },
     "copy": {
-      "status": "in_progress",
-      "voice_mode": {
-        "voice": false,
-        "platforms": []
-      },
-      "briefs": [
-        "out/2026-12-27/briefs/ctx/caption_room_common.md",
-        "out/2026-12-27/briefs/6-2-caption-director-1.md",
-        "out/2026-12-27/briefs/6-2-caption-director-2.md"
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/caption.txt",
+        "out/2026-12-27/copy.json",
+        "out/2026-12-27/caption_report.json",
+        "out/2026-12-27/slide_copy_corrections.json"
       ],
-      "assignments": {
-        "1": "QUOTE FIRST / Q AND A / PREDICTION",
-        "2": "LETTER FRAME / COUNTDOWN / FORK"
-      }
+      "caption_check": "PASS 874 chars, hook 105, 0 fails 0 warns, 92 copy fields (--copy last)",
+      "winner": "A (director-1) with critic fix, copywriter-1.json",
+      "voice": false
     },
     "art_build": "pending",
     "pixel_review": "pending",

@@ -1,0 +1,18 @@
+{
+  "run_date": "2026-12-27",
+  "source": "out/2026-12-27/caption_room/copywriter-1.json (slide_copy_corrections and notes item 5)",
+  "for": "whoever takes out/2026-12-27/slides next (art build or pixel review). copy.json slides[] already carries the corrected strings, so copy_sync_check fails until these land on the slides.",
+  "corrections": [
+    {"slide": 7, "field": "strip label", "was": "FEDERAL SHARE 50 PERCENT", "now": "FEDERAL SHARE UP TO 50 PERCENT", "must_fix": true,
+     "why": "C20: the federal share may not exceed 50 percent unless the Secretary grants a waiver. A bare 50 PERCENT reads as a fixed share. Etched score position (440 px) unchanged. Claim C20."},
+    {"slide": 7, "field": "body", "was": "USDOT opened Drone Infrastructure Inspection Grants on December 21st. Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.",
+     "now": "Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.", "must_fix": true,
+     "why": "Word budget: 13 word headline plus 39 word body was 52, over the 50 cap. The cut sentence repeats the kicker (C14 stays on the kicker). Body is 31 words. Claims C16, C17, C18, C19, C22."},
+    {"slide": 9, "field": "headline line break", "was": "Where in Alaska would one national / drone rule fit least well?", "now": "Where in Alaska would one / national drone rule fit least well?", "must_fix": true,
+     "why": "Sense break: the old line 1 splits the noun phrase 'national drone rule'. Same words. Claims C10, C11."}
+  ],
+  "advisory": [
+    {"slide": 8, "field": "row order", "must_fix": false,
+     "note": "Copywriter note 5 (honesty, not a correction): the Federal Register row sits between December 22nd and February 19th, 2027. With no tick it predicts no date, but a reader who takes the order as a date could read it as before February 19th. Safer to put the row last or set it off as pending (outside the dated sequence). Slide 08 running over 50 words is the declared keepable exception."}
+  ]
+}

@@ -71,3 +71,21 @@
 - velocity.py ladder story_failed logged for 2026-12-27-velocity-1..3 (replace_story: widen the pool). owed still 3 (exit 1).
 - Path left: Dec 28 dated actions count (velocity FUTURE_DAYS 1, freshness_gate FUTURE_TOLERANCE_DAYS 1). Re-sweep after about 17:00 UTC Dec 28 (Alaska Monday 8 AM): state newsrooms, agency_watch cron output, whitehouse.gov "Signed into Law" (a Weather Act signing would be a fresh national-move candidate: 41 AI mentions, Alaska tsunami clauses), FR Dec 29 public inspection, journal feeds. Editions then post would_post_now, paced.
 - Worktree /home/user/velocity-worktree kept (detached, clean apart from out/). Deck Phase 5 is not blocked by the lane.
+
+## Phase 5 storyboard
+- Step 2 DONE: winner treatment 1 (cartographer, THE SHEET OVER THE LAND) with 3's "if, then by" turn (07 headline) and 2's day-scaled scale bar with the unticked Federal Register row (08). Cut: craft knife, plaster buck, offcut reading. Reasoning appended to out/2026-12-27/selection.md ("Phase 5 synthesis").
+- Steps 3 and 4 DONE: out/2026-12-27/storyboard.md, 9 slides, CRAFT PLAN first (PBR x3 on 01/05/09, engraved x2 on 04/08, plan oblique 02, rankHachure 03, Tanaka 06, akbench 07). Masterful depth 05 (Bristol Bay fogscape, built first). dossier_check.py PASS 9/9, 0 fails, 0 warns. House-rule scan of strings clean.
+- LOCKED for build: cover 12 words ("FAA PART 108" + "Drone rule cleared / White House review. / Did Alaska's clause?"); gold only on the trim line, counter tick, Polaris; trim never solid; type Instrument Serif + Archivo wdth 125/100 + JBM; DEMs npacific (01), state (02, 04, 07, 08, 09), westcoast (03), bristolbay (05), northslope (06). If a craft cycle is owed, 07 first.
+- Phase 6 started: run_cost phase 6 marked. voice_mode voice false. caption_burns saved to out/2026-12-27/caption_burns.txt.
+- OPEN: ledger/captions.json has no No.145 (2026-12-26) entry (COLD NUMBER / BRAID / WHO DECIDES); briefs forbid them by hand. Phase 11 should check No.145's entry got appended on main.
+- Briefs: out/2026-12-27/briefs/ctx/caption_room_common.md + 6-2-caption-director-1.md (QUOTE FIRST / Q AND A / PREDICTION) and -2.md (LETTER FRAME / COUNTDOWN / FORK). Results saved verbatim to out/2026-12-27/caption_room/director-{1,2}.md (folder exists).
+- run_state: directors_room done, copy in_progress. Checkpoint saved (note directors_room). out/ untracked, nothing to commit.
+- Next runner: Phase 6 step 3 (caption-critic brief with both candidates, the ledger, the claims).
+
+## Phase 6 critic brief
+- Step 3: both candidates linted with caption_check.py (--ledger, own --deck-summary): A (director-1) PASS 865 chars hook 105, B (director-2) PASS 866 chars hook 86, 0.84 commas/100 chars each, 0 fails 0 warns. IG words A 50, B 45. Reports: caption_room/check-{1,2}/caption_report.json (candidate text in caption_room/candidate-{1,2}.txt).
+- brand.yaml has NO canonical hashtag list (only hashtags_exactly 3, niche); both directors' niche tags accepted in the brief.
+- Briefs: briefs/6-3-caption-critic-1.md (result saved verbatim to caption_room/critic-1.json) and briefs/6-4-copywriter-1.md (reads critic-1.json; result saved verbatim to caption_room/copywriter-1.json). Run critic first, then copywriter, no runner between.
+- The critic's one fix is mechanical (fix_find/fix_replace, ig_fix_*), the copywriter applies it literally, so post_copy stays byte-for-byte. Copywriter returns {"status":"neither"} on a neither verdict (then step 3 neither path: rerun ONE director, cap one round, review-room check first).
+- Copywriter also writes search_title, search_description, instagram_caption, media_credits null, voice false. Slide corrections marked "MUST FIX" go to the art runner building out/2026-12-27/slides (not touched here).
+- Next runner: Phase 6 step 5 (caption.txt from post_copy, caption_check with --deck-summary, copy.json, style_lint first_comment, search_title uniqueness vs runs/*/copy.json, caption_check --copy last).
