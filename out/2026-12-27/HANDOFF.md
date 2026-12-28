@@ -37,3 +37,21 @@
 - Merged origin/main (gaswatch Dec 27 row + page). site_build --date 2026-12-27 OK (369 pages, 49 decisions). site_signoff PASS 18/18, gaswatch_pagecheck PASS. Looked at home, docket, gas watch at 1280 and 390 px: no overflow, nothing cut off (bar label mid-animation only). No fixes needed. Browser suites not re-run (no docket/ask/site_build edits).
 - 0a/0b kept from 06:17Z (FAIL upstream CINGSA "0]", incidents in out/2026-12-27/); re-copy audit_checked_utc if re-run.
 - Lines for draft are in run_state.json phases.gas_watch.lines. Committed 9ee9d9bad (docs), pushed. Checkpoint saved.
+
+## Phase 3 close and 4
+- Phase 3 closed: claims.json (84 claims, fact-checker) claims_check PASS 84/84 usable, 75 primary. 8 stories survive. run_state claims done.
+- Phase 4 DONE: LEAD faa-part108-bvlos-oira (S13, C01 to C13, OIRA concluded Dec 22, 5 days, only LEAD-OK). SECONDARY usdot-drone-inspection-grants (S14, C14 to C25, Dec 21, $9M, due Feb 19th, 2027). Files: out/2026-12-27/{candidates,freshness,story_guard}.json, selection.md; copies + view_choices.json (exploit, number hook) in runs/2026-12-27/. Commit 5813e46b3 pushed.
+- freshness PASS, story_guard CLEAR all 8 on every platform. dedupe S13 exit 1 vs No.95 (Kenai cloud seeding, read: distinct); Part 108 never covered (No.92 runner-up). S14 dedupe exit 0. beat_weight put Petersburg/Fairbanks top but both are stale for lead (in selection.md).
+- LOCKED for room/copy (selection.md): rule unpublished and not in effect; OIRA changes unknown; 1,320 lb and 400 ft are proposal figures; Dec 7th deadline is DRONELIFE's (credit it); 165 days derived; S14 never names Alaska. No jobs/money/power stake claimed for S13; the Alaska clause is the cover's local stake.
+- Mazella/Mazzella not settled: Petersburg not in the deck (left for velocity if it uses it).
+- Deck Reel room OPEN: director_room.py init 2026-12-27 --lane deck -> out/2026-12-27/room, round brief, cap 3. Producer brief.json after Phase 6 copy, fact-checker signs.
+- Velocity pool for 4.6: Petersburg, Fairbanks, TAPS landslide, NOAA ocean drones, surveillance pricing, AOOS (all in candidates.json). Checkpoint saved (note selection).
+- Next: Phase 4.6 velocity lane, then Phase 5.
+
+## Phase 5 briefs
+- run_cost.py phase 5 marked. Feedback step: add_repo social-content-feedback OK, cloned; read_social_feedback.py printed [] (unavailable): no experiment this week's run, archive runs/2026-12-27/social_feedback.json as [] (recorded in run_state.social_feedback).
+- Lenses: cartographer, historian-of-the-future, editorial-essayist (differs from every trio 12-22 to 12-26; No.145 was cinematographer/data-journalist/systems-illustrator).
+- Briefs: out/2026-12-27/briefs/5-1-treatment-common.md (shared: claims C01 to C25, locked notes, plan.md bans/dials/standing weakness, deck shape) + 5-1-treatment-director-1..3.md.
+- Treatment-directors have Read only: save each final message verbatim to out/2026-12-27/treatments/treatment-1-cartographer.md, treatment-2-historian-of-the-future.md, treatment-3-editorial-essayist.md (folder exists).
+- run_state directors_room in_progress. Nothing committed (out/ untracked; velocity runner is in its own worktree).
+- Next runner: Phase 5 step 2 (judge treatments, synthesize into selection.md), then steps 3 and 4 (storyboard.md, CRAFT PLAN, dossier_check.py).

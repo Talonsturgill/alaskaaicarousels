@@ -75,7 +75,19 @@
         "usdot-drone-inspection-grants"
       ]
     },
-    "directors_room": "pending",
+    "directors_room": {
+      "status": "in_progress",
+      "lenses": [
+        "cartographer",
+        "historian-of-the-future",
+        "editorial-essayist"
+      ],
+      "briefs": [
+        "out/2026-12-27/briefs/5-1-treatment-director-1.md",
+        "out/2026-12-27/briefs/5-1-treatment-director-2.md",
+        "out/2026-12-27/briefs/5-1-treatment-director-3.md"
+      ]
+    },
     "copy": "pending",
     "art_build": "pending",
     "pixel_review": "pending",
@@ -92,5 +104,11 @@
     "dir": "out/2026-12-27/room",
     "round": "brief",
     "round_cap": 3
+  },
+  "social_feedback": {
+    "action": null,
+    "reader_output": "[]",
+    "reason": "unavailable",
+    "archive": "runs/2026-12-27/social_feedback.json = []"
   }
 }
