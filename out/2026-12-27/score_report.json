@@ -1,43 +1,171 @@
 {
   "hard_fails": [
-    {"rule": "em dash or en dash anywhere (slides, post copy, comment block)", "status": "pass", "evidence": "I read post_copy, first_comment, instagram_caption and all 90 slide strings in copy.json, and transcribed all nine renders. The only dash-like marks are ASCII hyphens: '2120-AL82', 'FAA-2025-1908', 'FR Doc. 2025-14992' and the hyphens inside URLs. caption_report has 0 fails and copy_sync passes."},
-    {"rule": "emoji anywhere", "status": "pass", "evidence": "No emoji in the caption, first comment, Instagram caption or any render. The only pictorial marks are the drawn gold Polaris on 09 and the counter ticks."},
-    {"rule": "factual claim without a claim-id resolving to a verified source", "status": "pass", "evidence": "Every factual slide line in copy.json carries claim_ids. Only design notes ('ONE TICK, ONE DAY', 'LIFT NOT TO SCALE', 'TIME SCALE, ONE TICK EVERY 30 DAYS', the vertical-scale note), gazetteer place names, counters and coordinates carry none. C01 to C25 in claims.json are all fetched:true and most cite primary sources. C06 rests on DRONELIFE but is corroborated by the blank reginfo Publication Date. C07 keeps its softening 'per DRONELIFE' on 02 and 08. C12 and C13 always say 'the draft's'. C20 prints as 'UP TO 50 PERCENT'. The caption's '165 days' is C04, '$9 million' is C15, '75 percent' is C21 and the Tribal eligibility is C22."},
-    {"rule": "typo or misspelling in any rendered slide (critics transcribe and diff)", "status": "pass", "evidence": "I transcribed all nine renders at full size. 01 'Drone rule cleared / White House review. / Did Alaska's clause?' 02 headline, body, ruler labels and 'ONE TICK, ONE DAY' match. 03's quote matches C09's verbatim ('the extent to which Alaska is not served by transportation modes other than aviation'). 04 'AIRCRAFT UP TO 1,320 LB', '400 FT ABOVE GROUND, THE DRAFT'S LINE'. 05's quote matches C10. 06 'UTQIAĠVIK' has the dotted G, matching the gazetteer. 07's body is the corrected 31-word version and the strip label reads 'FEDERAL SHARE UP TO 50 PERCENT'. 08 has all eight rows, legend and scale note. 09 has the corrected line break 'Where in Alaska would / one national drone rule fit least well?'. No mismatches."},
-    {"rule": "clipped, overlapping, or cut-off text in any render", "status": "pass", "evidence": "qa.py reports 0 overflow warnings and every fitText passes. Visually, no glyph is clipped or overlapped. Tight spots: on 03 the kicker ends at x~1235 (display px) against the counter at x~1305, about 70 px clear. On 04 ANCHORAGE and DENALI are stacked about 50 px apart. On 08 the hatching touches the ring of the '08 / 09' counter (qa: 2% of the ring, spanning 43%), but the counter still reads. None of these is a clip."},
-    {"rule": "primary text contrast below 4.5:1 at worst point (critic-verified)", "status": "pass", "evidence": "Headlines, bodies and quotes are #F4F8FF on navy or knockout reserves on every frame. qa flags only secondary furniture: 08's row ordinal keys 1 to 6 at worst point 2.4 to 3.0, and the 03 counter at 4.4. Neither is primary text. Both go in Legibility and in the email."},
-    {"rule": "slide count outside 6-12", "status": "pass", "evidence": "assemble_report.json slides: 9."},
-    {"rule": "machine_qa verdict FAIL, or pdf_mode != vector", "status": "pass", "evidence": "machine_qa.json: verdict WARN, 0 fails, 32 warns. assemble_report.json: pdf_mode 'vector', 11.64 MB, title present."},
-    {"rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update", "status": "pass", "evidence": "I read every ledger/topics.json entry from November 28th to December 26th (No.128 to No.145). No entry covers Part 108, BVLOS rulemaking, OIRA review or the DIIG grants. The nearest is No.142 (December 22nd, NMFS ringed-seal drone survey rule, Hilcorp), which has a different agency, rule and decision."},
-    {"rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)", "status": "pass", "evidence": "The storyboard variety check names the last four: CRANE SHOT ON ONE ROAD (142), STUDY MODEL ON A SECTION PLINTH (143), FIELD YEAR TIME-SLICE (144), ANNUNCIATOR LEDGER (145). This deck is THE SHEET OVER THE LAND, a registered Alaska relief under a lifted clear sheet with a gold phantom trim. The renders confirm no plinth, room or annunciator. bespoke_check passes (median similarity 0.092)."},
-    {"rule": "banned phrase from brand.yaml in copy or slides", "status": "pass", "evidence": "word_ban gate: 0 banned words. caption_check loaded 74 brand phrases with 0 fails. I found no 'gap', 'matters', 'pattern' or 'cannot' in reader-facing copy ('gap' appears only in an internal qa assert name, which readers never see). Contractions are 'isn't', 'doesn't' and 'it's'. Quotes are straight by codepoint: copy.json uses U+0022 and U+0027 throughout. The faces are Instrument Serif, Archivo and JetBrains Mono, none of them the flagged slanted faces, and the renders show straight marks on 03, 05 and in every apostrophe. Dates are ordinal and month first. Years print only where a different year (2025, 2027) or a citation stamp needs them."},
-    {"rule": "hashtag count != 3, or link in post body", "status": "pass", "evidence": "Hashtags are exactly #BVLOS #Part108 #AlaskaAviation. post_copy contains no URL. All URLs live in first_comment."},
-    {"rule": "any placeholder, lorem, TODO, or unfinished element in any artifact", "status": "pass", "evidence": "No placeholder text in copy.json, caption.txt or the renders. The 'FEDERAL REGISTER, NOT YET' blank and the undated row 8 are deliberate content (C06), not unfinished elements. Two artifact mismatches, not hard fails: storyboard line 6 lists the PDF title 'Part 108 Cleared Review. Did Alaska's Clause Survive?' while the shipped title is copy.json's 'FAA Part 108 Clears White House Review and Alaska's Clause'; and the generated tonal_arc row says 'brightest 07' against the BUILD RECONCILIATION's peak on 05."}
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "I read caption.txt, post_copy, first_comment and instagram_caption in copy.json, and transcribed all nine full renders. The only dash-like marks are ASCII hyphen-minus: '2120-AL82' on 02, 'FAA-2025-1908' and 'FR Doc. 2025-14992' in the first comment, and the hyphens inside URLs. caption_report.json has 0 fails over 96 copy fields."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "There is no emoji in the caption, first comment, Instagram caption or any render. The only pictorial marks are drawn: the gold Polaris beside ALASKA.AI on 09 and the counter ticks."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "Every factual line in copy.json slides[].lines carries claim_ids. The only lines without one are design notes, gazetteer names, counters, coordinates and the ask. C01 to C25 in claims.json are all fetched:true. C06 is DRONELIFE plus the blank Publication Date in the primary reginfo record. C07 keeps 'per DRONELIFE' on 02 and 08. The craft-cycle caption edits now match their sources: 'the draft's height of mostly under 400 feet' follows C13's 'primarily below 400 feet AGL', and 'A lead applicant may request up to a 75 percent federal share' follows C21 word for word. 07's strip label reads 'FEDERAL SHARE UP TO 50 PERCENT' (C20). The caption's 165 days is C04, $9 million is C15, February 19th, 2027 is C19 and the Tribal eligibility is C22."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "I transcribed every render at full size. 01 'FAA PART 108 / Drone rule cleared / White House review. / Did Alaska's clause?'. 02 headline and body match copy.json; the ruler labels read 'DECEMBER 7TH, PER DRONELIFE', 'DECEMBER 22ND', 'JULY 10TH', 'FEDERAL REGISTER, NOT YET' and 'ONE TICK, ONE DAY'. 03's quote matches C09 verbatim, with GALENA, MCGRATH, BETHEL, Yukon River, Kuskokwim River and Bering Sea. 04 adds the new 'MAGNIFIED 10 TIMES', which matches copy.json. 05's quote matches C10. 06 shows 'UTQIA\u0120VIK', the gazetteer's \u0121 set in caps. 07 adds the new 'FAIRBANKS', and its body is the corrected 30-word version. 08 has all eight rows, the legend and the scale note. 09 is 'Where in Alaska would / one national drone rule fit least well?'. copy_sync passes 92 of 92 authored strings. I found no mismatches."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "qa.py reports 0 overflow warnings, and every fitText row fits (for example, 04's head fits 2 of 2 lines at 99.5 px and 08's title 2 of 2 at 77.5 px). On the renders, no glyph is clipped or overlapped. The tight spots still read: 03's kicker ends about 70 display px before the counter; 04 stacks ANCHORAGE and DENALI about 75 px apart; 08's 'Statutory deadline passed, per DRONELIFE' row ends just inside the plate's right rule. The craft cycle cleared the hatching off the 08 counter."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "Headlines, bodies and quotes are #F4F8FF on navy sky, calm fog reserves or, on 08, the now near-solid #0B2033 plate. machine_qa raises no contrast warning this round. Round 1's secondary squeakers are fixed: 08's row keys were lifted to #A9B6C0 and 03's counter field is calmed."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "assemble_report.json reports slides: 9, and there are nine renders."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "machine_qa.json: verdict WARN, fails 0, warns 14. assemble_report.json: pdf_mode 'vector', 11.84 MB, title 'FAA Part 108 Clears White House Review and Alaska's Clause' taken from copy.json."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "The lead is faa-part108-bvlos-oira, and the freshness gate reads 'primary event 5 day(s) old'. The topic ledger review from No.128 to No.145 found no Part 108, BVLOS, OIRA or DIIG entry. The closest is No.142, a NMFS ringed-seal drone survey rule, which is a different agency, rule and decision. Nothing in this round changed the topic."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "The last four heroes are CRANE SHOT ON ONE ROAD (142), STUDY MODEL ON A SECTION PLINTH (143), FIELD YEAR TIME-SLICE (144) and ANNUNCIATOR LEDGER (145). This deck is THE SHEET OVER THE LAND. The renders have no plinth, room, time-slice spine or annunciator grid. bespoke_check passes: median pairwise similarity 0.087, max pair 0.248."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "word_ban: 0 banned words. caption_check loaded 74 brand phrases and found 0 fails. Reading it fresh, I find no 'gap', 'matters', 'pattern' or 'cannot' in the caption, first comment or slides; the contractions are isn't, doesn't and it's. Quotes are straight by codepoint: copy.json uses U+0022 and U+0027 throughout. The faces are Instrument Serif, Archivo and JetBrains Mono, none of which the census flags as drawn slanted, and the renders show straight marks on 03's and 05's quotes and in every apostrophe. Dates are ordinal and month first, and 2025 and 2027 keep their years because they are different years. Captions run 7 commas in about 150 words, roughly 4.7 per 100 words, under 6.2."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "The hashtags are exactly #BVLOS #Part108 #AlaskaAviation. caption.txt has no URL; every URL is in first_comment."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "There is no placeholder text in copy.json, caption.txt, the storyboard or the renders. 02's 'FEDERAL REGISTER, NOT YET' and 08's undated row 8 are deliberate C06 content. Round 1's two artifact mismatches are closed: storyboard line 6 now carries the shipped PDF title, and the tonal_arc gate reads 'brightest 05, darkest 06', which matches the CRAFT PLAN (census 05 L* 27.1, 06 L* 10.4)."
+    }
   ],
   "criteria": [
-    {"name": "Thumb-stop cover", "score": 8, "weight": 0.14, "notes": "A named tension in 9 words of very large Instrument Serif that reads at the 432 px thumb. Single focal line, and the Kodiak/Gulf aerial under sea-smoke is plainly Alaskan without cliche. It falls short of 9 because there is no number or concrete stake on the face, 'Did Alaska's clause?' is elliptical and asks the reader to supply 'survive', and the soft blurred foreground fills the lower 40% at thumb size."},
-    {"name": "Story arc & swipe momentum", "score": 8, "weight": 0.14, "notes": "Clear beats: cover question, 02 pays at once ('Nobody can say yet'), law, draft, FAA's words, breather, turn to the dated grant, keepable timeline, place-naming close. Edge-teases connect 01-02, 02-03 (ruler enters 03 from the left), 05-06 and 07-08, and the contact sheet reads as one camera move. Held below 9 because 03, 04 and 05 are three evidence frames about the 2025 proposal that can be reordered with little loss, and 06 restates 02's answer."},
-    {"name": "Artwork craft & genuine detail", "score": 8, "weight": 0.16, "notes": "The hero climbs the rendered ladder: 01 and 05 are lit PBR with real fog depth and thin-lens DOF (05 is the masterful depth frame), 04 is a convincing white-line engraved section, 06 has clean Tanaka contours, and 09 has lit relief with a dashed gold trim on every ring. Points come off for: 08's frosted cartouche, where the 2.5 px blur turns the Southeast engraving into muddy hatch noise, the row keys sink, and the outer hatching crowds the counter; 04's empty sky band from about y 800 to 1350 (design px), roughly 20% of the frame with nothing in it; 07's Interior relief, an anonymous embossed texture with no place lettered and a strip that reads as a UI slider more than glass; 09's Canada block, a flat dark slab with a hard straight top-right edge; and 03's hachure, which clumps into radial confetti bursts in the uplands instead of following fall lines."},
-    {"name": "Story-art fusion", "score": 8, "weight": 0.14, "notes": "The art encodes the story's numbers: 165 day ticks on 02 (asserted 165 of 165), the 400 ft line at true 5.5 px thickness on 04, the cost strip scored at 50 and 75 percent on 07, the day-scaled timeline with an unticked Federal Register row on 08, and the never-solid gold phantom trim as the unknown Alaska clause throughout. A stranger could guess 'national rule laid over Alaska'. 07's relief is interchangeable with any Interior story, and the sheet metaphor needs the copy to explain itself on 01."},
-    {"name": "Alaska authenticity & local relevance", "score": 9, "weight": 0.12, "notes": "Section 1205 quoted word for word. Bethel, McGrath, Galena, Kuskokwim and Yukon rivers, Bristol Bay, Dillingham, King Salmon, Utqiaġvik with the correct dotted G, Chukchi and Beaufort seas. Geography reads correctly: Yukon past Galena, Kuskokwim from McGrath to Bethel, the 04 section seen from the north with Anchorage on the left. Tribal governments named as eligible, and the close asks Alaskans to name the place. The one imported beat is the grant, which is national and never names Alaska, and the deck says so honestly."},
-    {"name": "Insight density & factual weight", "score": 7, "weight": 0.10, "notes": "02, 03, 07 and 08 are dense with new verified specifics: RIN, 165 days, Consistent with Change, Section 1205, $250,000 to $4.5 million, 15 projects, the 50/75 shares, Section 1825, April 5th, 2027. 04's body is 9 words, with the facts moved into small annotations. 06 restates 02. 05 adds only the comment request, so several frames sit well under 25 words of new substance."},
-    {"name": "Variety vs ledger", "score": 8, "weight": 0.08, "notes": "Hero, atmosphere, hook archetype (THE NAMED QUESTION), type pairing (Instrument Serif, Archivo, JBM) and continuity devices are all new against 142 to 145, with the dials justified in the dossier. But it is again a navy cartographic deck four days after No.141's dark-water Gulf map descent, so the palette family and the map-as-chart register repeat a recent cousin."},
-    {"name": "Legibility & platform fitness", "score": 7, "weight": 0.07, "notes": "Primary text is large and readable at 432 px. Vector PDF is 11.64 MB with a title, and counters are present on all nine. Several squeakers: 08's row ordinal keys at 2.4 to 3.0 contrast, the 03 counter at 4.4 over hachure, the 07 footer and site fixture faint over bright relief, the 08 counter crossed by hatching, and the 16 px decorative scale note on 08."},
-    {"name": "Copy: voice & hook", "score": 8, "weight": 0.05, "notes": "Hook lands at 105 chars and the total is 874 (inside 300 to 900). The Q and A structure is analytical and honest. The deck-summary line is present. The closing question ('own distinction or one national rule?') is genuinely debatable. Soft spots: 'The grant has a deadline.' arrives before any grant is introduced, and 'the draft's 400 foot ceiling' is firmer than C13's 'primarily below'."},
-    {"name": "Deliverable completeness", "score": 8, "weight": 0.10, "notes": "Post copy, exactly 3 hashtags, a five-source first-comment block with raw URLs, document title, search title and description, Instagram caption, aftercare checklist, 9 thumbs, contact sheet and a vector PDF are all present. Image and PDF URL resolution can't be verified until the merge lands. The storyboard header's PDF title differs from the shipped one."}
+    {
+      "name": "Thumb-stop cover",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "This slide is unchanged. A named tension in 9 headline words of very large Instrument Serif reads cleanly at 432 px. The gold dashed coast and the lit sheet flange over the Kodiak and Gulf relief are clearly Alaskan without cliche. It stays below 9 because the face carries no number or concrete stake, 'Did Alaska's clause?' asks the reader to supply 'survive', and the defocused foreground fills about the lower 40 percent with soft grey at thumb size."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The beat structure is clear: a cover question, then 02 pays at once ('Nobody can say yet'), then the law (03), the draft (04), the FAA's own words (05), a dark breather (06), the dated turn (07), a keepable timeline (08) and a place-naming close (09). The contact sheet reads as one camera move through one Alaska, and the edge-teases hold (02's ruler enters 03, 05's lip enters 06). Held at 8 because 03, 04 and 05 are three 2025-proposal evidence frames that can be reordered with little loss, and 06 restates 02's answer."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 8,
+      "weight": 0.16,
+      "notes": "The craft cycle landed real gains. 08 is now a clean struck plate with legible keys and a cleared counter. 04's raised section and the 10 times loupe give the 400 ft line a visual moment and fill most of the dead band. 07 now has Fairbanks, a visible engraved valley and a strip that reads more as glass. The hero still climbs the rendered ladder: 01 and 05 are lit PBR with layered fog and thin-lens DOF, 05 is the masterful depth frame, and 06's Tanaka contours are clean. It is not yet 8.5 or more. 03's upland hachure still reads as scattered radial dash confetti rather than fall-line strokes, and the delta lowland is a flat field of dots. 09's Canada is still a dark slab, with a straight diagonal shadow edge at top right and a hard lit-to-dark step down the 141st meridian. 04's Denali is a single symmetric cone that reads as a spike more than a range. 02's lifted sheet reads as a hard-edged rectangular block, and qa flags a 56 to 62 level straight light step at y 1050 under the ruler."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The art encodes the story's numbers: 165 day ticks on 02 (asserted 165 of 165), the 400 ft line at a true 5.5 px on 04 now magnified 10 times, the 50 and 75 percent scores on 07's strip (asserted at 440 and 660 px), 08's day-scaled bar with no tick for the Federal Register, and the never-solid gold trim standing for the unknown Alaska clause throughout. 07 is less generic now that Fairbanks is lettered. Still, the sheet metaphor needs the copy to explain it on 01, and 07's relief would serve any Interior story."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 9,
+      "weight": 0.12,
+      "notes": "Section 1205 is quoted word for word. The deck names Bethel, McGrath, Galena, Fairbanks, the Yukon and Kuskokwim rivers, Bristol Bay, Dillingham, King Salmon, Utqia\u0121vik with its gazetteer diacritic, and the Chukchi and Beaufort seas. The geography reads correctly: Galena on the Yukon, the Kuskokwim running from McGrath to Bethel, and 04 seen from the north with Anchorage on the left. The Tanana was rightly left unlabelled because the gazetteer has no entry. Tribal governments are named as eligible, and the close asks Alaskans to name the place. The one imported beat is the national grant, and the deck honestly never says it names Alaska."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 7,
+      "weight": 0.1,
+      "notes": "02, 03, 07 and 08 are dense with new verified specifics: the RIN, 165 days, Consistent with Change, Section 1205, $250,000 to $4.5 million, 15 projects, the 50 and 75 percent shares, Section 1825 and April 5th, 2027. 04's body is still 9 words, with the figures in small annotations. 05 adds only the comment request, and 06 restates 02, so several frames sit well under 25 words of new substance."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 8,
+      "weight": 0.08,
+      "notes": "The hero, atmosphere (Bering sea-smoke), hook archetype (THE NAMED QUESTION), type pairing (Instrument Serif, Archivo and JetBrains Mono) and continuity devices are all new against 142 to 145, and the dossier justifies the dials. It is still a navy cartographic deck, a register that No.141's dark-water Gulf map shared recently, so the palette family and the map-as-chart mode repeat a cousin."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 8,
+      "weight": 0.07,
+      "notes": "Primary text is large and reads at 432 px. The vector PDF is 11.84 MB with a title, and every frame has a counter. The craft cycle fixed round 1's worst squeakers: 08's row keys are lifted, the hatching is off 08's counter, 03's counter field is calm and 07's footer band is darker. What remains is small furniture: 08's 'TIME SCALE' note and 04's vertical-scale stamp in small mono caps, 02's 'ONE TICK, ONE DAY', and the counter numerals sitting just outside the 80 px safe margin on every frame (qa warn)."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 8,
+      "weight": 0.05,
+      "notes": "The hook lands at 105 chars and the caption is 895 chars, inside 900. The Q and A voice is analytical and honest, the deck-summary line is present, and the closing question ('its own distinction or one national rule?') is genuinely debatable. The caption's C13 and C21 phrasing now matches the sources. One soft line remains: 'The grant has a deadline.' arrives before any grant has been introduced. On the slides, 04's 'ceiling' is firmer than 'primarily below', though it is framed as the draft's."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Present: post copy, exactly 3 hashtags, a five-source first comment with raw URLs, the document title (now matching the storyboard), search title and description, Instagram caption, aftercare checklist, 9 thumbs, contact sheet and a vector PDF. Image and PDF URL resolution can't be verified until the merge to main lands, and I could not inspect the Gmail draft itself."
+    }
   ],
-  "calculation": "(8x0.14)+(8x0.14)+(8x0.16)+(8x0.14)+(9x0.12)+(7x0.10)+(8x0.08)+(7x0.07)+(8x0.05)+(8x0.10) = 1.12+1.12+1.28+1.12+1.08+0.70+0.64+0.49+0.40+0.80 = 8.75",
-  "weighted_total": 8.75,
-  "threshold": 8.0,
+  "calculation": "(8x0.14)+(8x0.14)+(8x0.16)+(8x0.14)+(9x0.12)+(7x0.10)+(8x0.08)+(8x0.07)+(8x0.05)+(8x0.10) = 1.12+1.12+1.28+1.12+1.08+0.70+0.64+0.56+0.40+0.80 = 8.82",
+  "weighted_total": 8.82,
+  "threshold": 7.7,
   "ship": true,
   "weakest_criterion": "Insight density & factual weight",
-  "one_sentence_fix": "Rebuild slide 08's cartouche so the timeline sits on a clean, legible plate (no blur over the hatching, row keys lifted to 4.5:1, counter cleared of the engraving), because it is the keepable frame and today its craft and legibility are the deck's softest point.",
+  "one_sentence_fix": "Give 04 and 05 each one new verified specific in body copy (for example 04 naming C13's 'unless authorized by the Administrator to go higher' and 05 quoting C11's 'justification for applying proposed rule differently'), so the three evidence frames stop leaning on the headline alone.",
   "artwork_weakest_frames": [
-    {"slide": 8, "problem": "The frosted cartouche's 2.5 px blur and 0.70 dimming turn the Southeast engraving behind the rows into muddy hatch noise. The ordinal keys 1 to 8 sink to 2.4 to 3.0 contrast, and the outer diagonal hatching crowds and touches the '08 / 09' counter, so the keepable frame reads as murky rather than struck.", "fix": "Drop the blur and set the cartouche body as a near-solid #0B2033 plate at about 0.9 opacity with only a faint engraved lay inside it. Keep the Southeast relief crisp outside the plate, lift the row keys to #A9B6C0, and feather the hatching to zero for 60 px around the counter."},
-    {"slide": 4, "problem": "Between the body line and the section crest (about y 800 to 1350 in design px) is a dead navy band, roughly a fifth of the frame with nothing in it. The engraved section sits in the bottom third and the 400 ft line has no visual moment.", "fix": "Raise the section and the far haze ranges about 250 design px, or bring one taller far range (the Alaska Range silhouette behind Denali) into the band. Then add a magnified inset loupe at the Bethel gold tick that shows the 400 ft hairline against the ground at 10x, labelled as a magnification."},
-    {"slide": 7, "problem": "The Interior relief is an anonymous embossed texture with no lettered place, so the frame could be any mountain range. The clear cost strip reads as a UI slider, and the faint footer sinks into the bright relief.", "fix": "Letter Fairbanks and the Tanana River from the gazetteer on the relief, engrave the Tanana visibly below the strip, give the strip a real refraction offset and a caustic edge highlight so it reads as glass, and darken the relief under the footer band."},
-    {"slide": 9, "problem": "Canada renders as a flat dark slab with a hard straight top-right edge and a hard shadow boundary along the 141st meridian, so it reads as a cut-out block rather than low twilight relief.", "fix": "Feather Canada's outer edge to the sea plane over 150 px or more, give it the muted snow ramp with visible relief at about 0.6 lift, and soften the meridian cast so the shadow grades instead of stepping."},
-    {"slide": 3, "problem": "In the Kilbuck uplands the ranked hachure breaks into radial confetti bursts of equal-weight dashes instead of strokes following the fall line, so the relief reads as pattern rather than landform.", "fix": "Orient the hachure strictly to the DEM gradient, vary stroke length and weight by slope rank (long and heavy on steep lee faces, short and fine on gentle lit faces), and thin the density on flat ground."}
+    {
+      "slide": 3,
+      "problem": "The craft-cycle re-rank did not change the read. The Kilbuck and Interior uplands are still scattered radial bursts of equal short dashes, light and dark, that read as confetti rather than strokes following the fall line. The delta lowland is a flat field of uniform dark dots with no tonal modelling.",
+      "fix": "Draw the hachure as continuous fall-line strokes traced down the DEM gradient (streamline integration from seeded ridge points), weighted by slope and lit or lee facing, with no strokes on the flats. Let the delta read through a graded snow film and the thaw lakes alone."
+    },
+    {
+      "slide": 9,
+      "problem": "Canada still reads as a dark cut-out. A straight diagonal shadow edge runs across the top right, from about (1330, 570) to (1600, 1100) in display px, and the 141st meridian is a hard lit-to-dark step, so the close's largest mass has a seam the eye catches at once.",
+      "fix": "Light Canada with the same key as Alaska at a lowered albedo instead of a shadow wash. Remove the frustum or plane edge behind the top right so the sea runs uninterrupted, and blend the meridian with a 100 px or wider tonal ramp."
+    },
+    {
+      "slide": 4,
+      "problem": "Denali renders as one symmetric cone, a spike with the engraved lay radiating from it like a waveform, and the rest of the Alaska Range barely rises. The section reads as a signal plot more than terrain, and the ANCHORAGE leader drops to x of about 50 display px, outside the 80 px margin.",
+      "fix": "Sample a corridor of profiles and take the maximum, so the Alaska Range shows several summits with Denali as the highest, and let the lay follow the real cut. Bring the Anchorage leader inside the margin."
+    },
+    {
+      "slide": 2,
+      "problem": "The lifted Alaska slab reads as a hard-edged rectangular block, and machine_qa measures a straight 56 to 62 level light step at y 1050 across x 108 to 1080, where a screened layer ends in mid-air under the ruler.",
+      "fix": "Feather the screen layer's top edge to zero over 150 px or more, and soften the slab's straight meridian and southern edges with a lit bevel and graded cast, so the sheet reads as clear material and not a cut card."
+    }
   ],
-  "editor_notes_for_email": "This deck scores 8.75 against the 8.0 threshold for round 3, so it clears the gate. Artwork craft is 8, under the 8.5 craft floor, so one craft cycle is owed on 08, 04, 07, 09 and 03 before posting. Honesty points the human should know: the rule is not published or in effect, nothing on record says what OIRA changed, December 7th rests on DRONELIFE alone, and the grant never names Alaska. The deck says all of this. The caption line 'the draft's 400 foot ceiling' is firmer than the source's 'primarily below 400 feet', and the caption's 'Applicants may request' is broader than C21's 'A lead applicant may request'. Both are defensible but soft. Two artifact mismatches to tidy: storyboard line 6 lists a different PDF title from the shipped one ('FAA Part 108 Clears White House Review and Alaska's Clause'), and the gate_status tonal_arc row says 'brightest 07' while the reconciliation puts the peak on 05. Secondary contrast squeakers sit on 08 (row keys) and 03 (counter). Files: /home/user/alaskaaicarousels/out/2026-12-27/final/carousel.pdf, /home/user/alaskaaicarousels/out/2026-12-27/final/contact_sheet.png, /home/user/alaskaaicarousels/out/2026-12-27/copy.json, /home/user/alaskaaicarousels/out/2026-12-27/storyboard.md"
+  "editor_notes_for_email": "Scoring cycle 2 of 2, revision rounds 4 of 5. The deck scores 8.82 against the 7.7 threshold, so it ships. Artwork craft scores 8, still under the 8.5 craft floor, and this round's craft cycle was the one allowed, so ship_gate may still show a craft shortfall. Record craft_cycle {frames [8, 4, 7, 9, 3], art_before 8, art_after 8}. The cycle visibly fixed 08 (a clean struck plate with legible keys), lifted 04 (raised section and a 10 times loupe on the 400 ft line) and 07 (Fairbanks and the valley). 03's hachure and 09's Canada seam remain the softest art, and the email should state that shortfall plainly. Honesty points for the human: the rule is not published or in effect; nothing on record says what OIRA changed; December 7th rests on DRONELIFE alone; the grant never names Alaska; and 1,320 lb and 400 ft are the 2025 draft's figures. The caption now follows C13 and C21 closely. 04's headline word 'ceiling' is a little firmer than 'primarily below'. Image and PDF URLs resolve only after the merge to main. Files: /home/user/alaskaaicarousels/out/2026-12-27/final/carousel.pdf, /home/user/alaskaaicarousels/out/2026-12-27/final/contact_sheet.png, /home/user/alaskaaicarousels/out/2026-12-27/copy.json, /home/user/alaskaaicarousels/out/2026-12-27/caption.txt, /home/user/alaskaaicarousels/out/2026-12-27/storyboard.md",
+  "craft_cycle": {
+    "frames": [
+      8,
+      4,
+      7,
+      9,
+      3
+    ],
+    "art_before": 8.0,
+    "art_after": 8.0
+  }
 }

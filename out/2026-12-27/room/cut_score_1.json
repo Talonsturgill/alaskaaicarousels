@@ -1,0 +1,43 @@
+{"judge": "video-judge",
+ "video_sha256": "b667b487a9fb89b9c1d94412a31fa793b8ca4c5e979f82c09a80915a967c1e0c",
+ "items": {
+  "hook_test": {"pass": true, "evidence": "f0000 (0.0s): frame 0 already holds the 165, the day ruler and the gold Alaska page, and the voice says 'One hundred sixty five' from 0.18s. 'Alaska's clause' (2.42 to 3.25s) names who and what, and 'in limbo' opens the question before 5.3s."},
+  "hook_concrete_noun": {"pass": true, "evidence": "Line 1 opens 'One hundred sixty five days', a number run in the first 6 words, drawn as the 165 on f0000 and f0045."},
+  "hook_answered": {"pass": true, "evidence": "hook_answered_at_s 14.832 ('can't read it yet', 14.64 to 15.44s): the lens frosts over the cover on f0456 (15.2s), so the answer has a picture."},
+  "first_change_1_5s": {"pass": true, "evidence": "f0045 (1.5s) against f0000: DAYS IN REVIEW has landed under the 165 and the scan head has run to the ruler's end."},
+  "nothing_off_hook": {"pass": true, "evidence": "0 to 3s (f0000, f0045): only the 165, the ruler, the gold Alaska page, the draft and the sealed folder, all of them named by line 1."},
+  "links_but_therefore": {"pass": true, "evidence": "Links are BUT, BUT, THEREFORE, THEREFORE, BUT, and the lines turn on 'But' 5.75s, 'Still' 10.40s, 'So' 15.86s, 'That's why' 21.79s and 'But' 27.12s."},
+  "stake_line": {"pass": true, "evidence": "hook_who 'Alaska's' starts at 2.42s and hook_stake 'clause' at 3.05s, both inside the 3.15s window. stake.words end at 2.25s."},
+  "one_fact_per_sentence": {"pass": true, "evidence": "Every line is 17 words or fewer with at most 2 number runs. Line 6 (27.1 to 33.9s) carries both who can apply and the deadline, the heaviest line, but it stays under the bar."},
+  "three_metaphors": {"pass": true, "evidence": "plan.key_idea_metaphors has 3 candidates (gold page, ruler with end cap, grid sheet) and names the chosen one and why."},
+  "adds_beyond_words": {"pass": true, "evidence": "The pictures add what the words leave out. Empty dashed PUBLISHED and IN EFFECT boxes under the DECEMBER 22ND stamp (f0270). STARTS AND ENDS IN ALASKA with Anchorage routes for 'intrastate' (f0621). The grid sheet asking SAME RULE IN ALASKA? (f0684). The solid gold date over the still-dashed boxes (f1011)."},
+  "no_static_line_over_3s": {"pass": true, "evidence": "The longest composition is 4.5s (motion_check composition_seconds), and events land inside it. On the final hold, FEBRUARY 19TH lands at about 32.0s (f0960) and the 2027 line at about 33.1s (f1011), so no gap runs over 3s."},
+  "one_signal_per_word": {"pass": true, "evidence": "Each key word gets one event. Cap slam on 'finished' 6.5s (f0210), stamp on 'December' 8.6s (f0270), page bounce on 'published' 11.9s (f0363), date on 'February' (f0960). The credit plate comes on at 33.95s, after 'seven' ends at 33.89s."},
+  "pairs_mean": {"pass": true, "evidence": "Neighbouring shots mean something together. Stamp on the sealed cover (f0270), then the page refused at the clasp (f0363). The 2025 draft (f0534), then the intrastate routes it described (f0621). The national grid question (f0771), then the grant card that does have a date (f0855)."},
+  "sound_off_ease": {"pass": true, "evidence": "On labels alone, with no captions: 165 DAYS IN REVIEW (f0045), WHITE HOUSE REVIEW DONE (f0210), DECEMBER 22ND over empty PUBLISHED and IN EFFECT boxes (f0270), SAME RULE IN ALASKA? (f0684), GOVERNMENTS ONLY and TRIBAL GOVERNMENTS ELIGIBLE (f0906), FEBRUARY 19TH (f0960). One weak spot: the frosted lens at 13.8 to 15.5s (f0417, f0456) shows nothing a muted viewer can read."},
+  "verb_objective_obstacle": {"pass": true, "evidence": "The gold page wants into the final rule and the clasp stops it. It peels off the map (f0114), hangs between draft and folder (f0156), presses the cover (f0270) and bounces off the clasp on 'published' (f0363)."},
+  "entrances_fit": {"pass": true, "evidence": "The page is on screen from frame 0 (E1) and carries across cuts. Its 26.9s lift on an arc (f0807) lands where s6-a holds it (f0855)."},
+  "recurring_job": {"pass": true, "evidence": "The gold page is only ever the clause: lifted out of the draft (f0114, f0534) and kept outside the sealed cover (f0270, f0960). The ruler and the grid stay props."},
+  "moving_holds_one_focal": {"pass": false, "evidence": "f1050 (35.0s), the 0.6s loop move from 34.8s: the grant card leaves off the top, the 165 fades in, the ruler rewinds, the gold end cap floats loose at x 905, y 450, the gold page drops onto the map, and the draft and the folder slide in, all at once under the credit plate. That is six motions with no focus. Stagger them or cut the move down to one carried object."},
+  "lengths_vary_payoff_hold": {"pass": true, "evidence": "Compositions run 1.5 to 4.5s (motion_check). The payoff hold (s6-c, FEBRUARY 19TH solid over the dashed PUBLISHED box) is clean from about 32.0 to 33.95s (f0960, f1011). After that the credit plate covers the page and clasp (f1026)."},
+  "half_cuts_carry": {"pass": true, "evidence": "Most cuts carry something. Scan head into the gold page (f0045 to f0114). Cap line up the spine to the cover (f0210 to f0270). The page lifting into the s6-a spot (f0807 to f0855). The same folder anchors 2.6 to 13.8s and 28.5 to 34.8s."},
+  "ambient_quarter": {"pass": true, "evidence": "No ambient-only shot. Every composition on the stills has an acting prop or the page."},
+  "j_l_cuts": {"pass": true, "evidence": "The voice's 'But' at 5.75s starts under s1-c before the ruler insert (s2-a at 5.77s). 'Still' at 10.40s leads the s3-a cut at 10.47s. New pictures start under words."},
+  "effects_count_reason": {"pass": true, "evidence": "5 effects in 35.4s (reel.json effects 5, 3.1 to 6.3 allowed at this length), each with a why in the plan (tick 1.83s, stamp 6.53s, paper 11.90s and the rest), at gain -26."},
+  "downbeats_real_ending": {"pass": true, "evidence": "plan.music real_ending true, edits_on_downbeats true, and reel.json real_ending true for lyvo_vice. No fade."},
+  "pace_pause": {"pass": true, "evidence": "93 words over 33.95s is 164 wpm, and there is a 0.60s gap before line 6 (26.52 to 27.12s). Note: 'intrastate' at 19.26s still reads as 'interest state' in the heard text (reel.json heard line 4)."},
+  "loops_to_frame_0": {"pass": true, "evidence": "f1060 (35.33s) against f0000: same 165, ruler at the same scan point, page on the map, draft and folder in place. It differs by the credit band (y 1136 to 1248) and the gold cap still at x 905, y 390 to 488."},
+  "length_l3": {"pass": false, "evidence": "The film runs 35.4s (reel.json seconds 35.4), over the 35.0s cap."}
+ },
+ "hard_checked": {
+  "H1": "clear", "H2": "clear", "H3": "clear", "S2": "clear", "P1": "clear", "P2": "clear", "P4": "clear", "P7": "clear",
+  "C1": "clear", "C2": "clear", "C4": "clear", "M1": "clear",
+  "A1": "clear", "A2": "clear", "A3": "clear", "A5": "clear", "A7": "clear", "A9": "clear",
+  "T1": "fail", "T2": "clear", "T4": "fail", "T5": "clear",
+  "L1": "clear", "D1": "clear", "D2": "clear", "D4": "clear", "D9": "clear", "FACT": "clear"
+ },
+ "hard_fails": [
+  {"id": "T1", "where": "0.18s to 33.89s, the whole narration (f0045, f0270, f0570, f0906, f0960)", "evidence": "There are no captions at all (kit.json captions false), so nothing runs from the first word to the last or matches the voice. The plan gives every shot a caption_chunk (s1-a '165 days in review', s2-b 'December 22nd' and the rest), and none of them reaches the cut. On every indexed still the caption rect (y 1130 to 1234) is empty. Render with captions on and keep them clear of the map labels."},
+  {"id": "T4", "where": "35.0s, loop move, f1050", "evidence": "During the 34.8 to 35.4s move the grant card's line '2027, 5 P.M. EASTERN' sits whole and legible at about y 100 to 150 on f1050, above the y 240 safe line, with the FEBRUARY 19TH box at y 0 to 40. Fade the card's text, or move it out of frame before it crosses y 240. Also noted, not counted: the ILLUSTRATION chip plate starts at about y 222 on every frame (f0000)."}
+ ]
+}

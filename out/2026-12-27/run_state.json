@@ -152,14 +152,28 @@
       "note": "9 slides, vector, 11.64 MB"
     },
     "scoring": {
-      "status": "in_progress",
-      "round": 1,
+      "status": "done",
+      "round": 2,
       "artifacts": [
+        "out/2026-12-27/score_report.json",
         "out/2026-12-27/score_report_round1.json"
       ],
-      "note": "scorer round 1: 8.75, art 8.0 (craft floor owed). Craft cycle applied (revision round 4 of 5) to 08, 04, 07, 09, 03; re-score is scoring round 2 (briefs/10-2-scorer-2.md). Record craft_cycle {frames:[8,4,7,9,3], art_before:8.0, art_after:<round 2 art>} in score_report.json after it."
+      "note": "scorer round 2: 8.82, art 8.0; craft_cycle recorded (art 8.0 -> 8.0); round 2 version kept (higher total)"
     },
-    "ship": "pending",
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-27/",
+        "docs/ (site_build --date 2026-12-28)",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/captions.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "note": "Phase 11: runs/ copied, webp, PDF left (shrink declined, safe), site rebuilt at 2026-12-28 UTC (main cron built today), all site checks PASS, completion gate PASS, No.145 caption ledger entry backfilled. Merge is Phase 12 step 5."
+    },
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending"

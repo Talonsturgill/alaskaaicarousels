@@ -1,3 +1,66 @@
+# Handoff, 2026-12-27 deck Reel, SCORE, RENDER, FIRST CUT stopped before `cut` (velocity-producer)
+
+## This stage (2026-12-28)
+- `submit notes fact-checker room/panel/fact-checker-4.json` as written (1 FACT flag, f1: credit not on the stills, wording not in the plan).
+- f1 checked on the mixed animatic (frames at 33.85, 33.95, 34.05, 34.2, 34.8, 35.2 s and the last frame): the credit reads
+  'Music "Vice" by Lyvo' / 'Lyvo, CC BY 3.0, trimmed' from 33.95 s to the last frame, on a dark plate x 120 to 900, y 1136 to 1248,
+  about 44 px, legible. It matches lyvo_vice in assets/reel/music/tracks.json (title Vice, artist Lyvo, source Lyvo, CC BY 3.0) and the
+  music_log play (2026-12-28T07:55:06Z, lyvo_vice). It covers no string; it sits over the map and gold page through the loop move.
+  The stills missed it because `video_kit.py still` renders the silent picture; the mixer burns the credit in.
+  Evidence: room/credit_check.json, reel/stills/credit/ (mix_34.2.png, mix_35.2.png, strip_33.85_to_last.png).
+- Answered through the room: `submit debate room/debate_4_director_only.json` (director only, accept, no moderator needed: ACCEPTED).
+  REFUSAL (for the kit sheet): `submit score` then said "the director accepted notes; resubmit the changed plan (submit plan) before
+  the judge scores", and resubmitting the unchanged plan did not clear it; `submit animatic` on an unchanged plan says "this plan's
+  animatic is already measured; a new animatic follows a changed plan (submit plan)". So an accepted note needs a plan whose sha changes.
+  Done: scene_plan.json gained `music.title` "Vice", `music.credit` (the drawn text) and a plan note with the credit wording, which is
+  also what f1 asked for. validate PASS 0 notes, preflight 98. `submit plan` (plan_sha 50ffe429f070a93c24ba35dab5be5d923963f66f4d3a5cd4db8cd139d2895f0f),
+  `submit animatic --stem` with the same animatic (picture unchanged): "animatic measured".
+- `submit score room/score_plan_4.json` as written: total 98, pass, review_round 2. `approved` exits 0. Room round: render.
+- Re-prepped reel/film.json (cached takes, none paid), rendered at concurrency 2:
+  - reel/final/film_silent.mp4 (silent picture)
+  - reel/final/reel.mp4, sha256 b667b487a9fb89b9c1d94412a31fa793b8ca4c5e979f82c09a80915a967c1e0c (voice, lyvo_vice, 5 sfx, credit)
+  - reel/final/reel_square.mp4, sha256 465eb546aeeac4a5dc67daf9a4f2fc1920ae19cd929d8b0d5986457038a13c48
+  - reel/final/reel_voice_only.mp4, sha256 6fc26a88d081f39051566794a9baab6690335158fd85b0ba38eab46e1b0fb01f (Pinterest: silent picture
+    muxed with reel.mp4.voice.flac by ffmpeg, no music, no sfx, no credit; it has no reel.json of its own)
+  - sound_check pass on all three (full: -16.0 LUFS, -1.5 dBTP, voice 21.1 dB over music); motion_check film v3 pass on all three
+    (live median 4.6 percent, opening 9.2 percent, 17 cuts); geo_check OK on reel/map.json.
+  - Full-size frames of the final: reel/final/stills/index.json (22 frames) plus sq_f0621.png, sq_f1026.png. Map labels ANCHORAGE,
+    BETHEL, NOME clean (f0621); credit legible in the vertical and square cuts; no caption cards (kit.json `captions: false`).
+
+## BLOCKED: the cut brief
+Writing briefs/room-5-video-judge-cut-1.md was refused by the PreToolUse hook: "Only the video-judge writes a score or
+film_review.json, and only the orchestrator starts it. A producer never writes or edits a judge's file. If no judge has scored this
+cut, run `director_room.py cut` without --score ...". The orchestrator writes the brief; `cut` was NOT run (the caller said not to
+without the judge's score). Brief contents for it: the stills index above, the three cut paths and sha256s, the plan score schema
+plus `video_sha256` (reel.mp4's), no "n/a" at the cut, all 27 items and 28 HARD ids, output file chosen by the orchestrator.
+Then: `director_room.py cut 2026-12-27 out/2026-12-27/reel/final/reel.mp4 --score <judge file> --stem
+out/2026-12-27/reel/final/reel.mp4.voice.flac --voice-only out/2026-12-27/reel/final/reel_voice_only.mp4 --square
+out/2026-12-27/reel/final/reel_square.mp4`.
+
+## MY ERROR: a wrong music_log play
+Trying `deck_reel.py --film ... --voice-only-out` for the Pinterest cut (that flag writes nothing in --film mode), deck_reel refused
+`--track lyvo_vice` ("was the previous Reel's track"); without --track it picked and RECORDED a play on claude/music-log-v1:
+2026-12-28T10:44:38Z deck 2026-12-27 cool_hard_facts. The shipped film uses lyvo_vice (logged 07:55:06Z under lane velocity).
+The log is append-only and the hook keeps producers out of music_log.py, so it is not corrected. Any re-mix of this edition must
+check which track deck_reel picks (it may now keep cool_hard_facts), and the next Reel's rotation sees cool_hard_facts as previous.
+The stray scratch mix is in the session scratchpad only.
+
+## Open notes
+- The burned-in credit runs over the 0.6 s loop move, so the last frame differs from frame 0 by the credit band.
+- length_s 35.4 (length_l3 miss, 2 points), locked voice.
+- Line 4 is still heard as "interest state" for intrastate.
+- Full mixer credit text for captions: 'Music "Vice" by Lyvo (Lyvo) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 /
+  Trimmed and mixed for this video'.
+- A caption writer must not claim the grants name Alaska or that the notice never names Alaska, that the rule is final law, published
+  or in effect, what OIRA changed, or any jobs, money or power stake. Routes are illustrative.
+- Never touched out/2026-12-27/slides/.
+
+## Gemini takes
+7 of 18 spent for this post (7 of 60 for the run); 11 left. None spent in this stage.
+
+---
+(previous stage's handoff, still valid where not superseded)
+
 # Handoff, 2026-12-27 deck Reel, PLAN SCORE AND FIX stopped after the second `submit animatic` (velocity-producer)
 
 ## This stage (2026-12-28, look 4)
