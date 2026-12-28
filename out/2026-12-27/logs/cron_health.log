@@ -1,0 +1,50 @@
+[PASS] agency-watch.yml:enabled: workflow state: active
+[PASS] agency-watch.yml:schedule: scheduled run due since 2026-12-27T20:35:00Z; latest 2026-12-28T00:10:16Z
+[PASS] agency-watch.yml:completion: success at 2026-12-28T00:10:16Z
+[PASS] agency-watch.yml:steps: job steps clean
+[PASS] bill-tracker.yml:enabled: workflow state: active
+[PASS] bill-tracker.yml:schedule: scheduled run due since 2026-12-27T20:11:00Z; latest 2026-12-27T23:45:28Z
+[PASS] bill-tracker.yml:completion: success at 2026-12-27T23:45:28Z
+[PASS] bill-tracker.yml:steps: job steps clean
+[PASS] broadband-pipeline.yml:enabled: workflow state: active
+[PASS] broadband-pipeline.yml:schedule: scheduled run due since 2026-12-21T09:17:00Z; latest 2026-12-21T19:06:38Z
+[PASS] broadband-pipeline.yml:completion: success at 2026-12-21T19:06:38Z
+[PASS] broadband-pipeline.yml:steps: job steps clean
+[PASS] docket-watch.yml:enabled: workflow state: active
+[PASS] docket-watch.yml:schedule: scheduled run due since 2026-12-27T14:20:00Z; latest 2026-12-27T18:57:29Z
+[PASS] docket-watch.yml:completion: success at 2026-12-27T18:57:29Z
+[PASS] docket-watch.yml:steps: job steps clean
+[PASS] gaswatch-eia.yml:enabled: workflow state: active
+[PASS] gaswatch-eia.yml:schedule: scheduled run due since 2026-12-18T08:40:00Z; latest 2026-12-18T15:15:24Z
+[PASS] gaswatch-eia.yml:completion: success at 2026-12-18T15:15:24Z
+[PASS] gaswatch-eia.yml:steps: job steps clean
+[PASS] gaswatch.yml:enabled: workflow state: active
+[PASS] gaswatch.yml:schedule: scheduled run due since 2026-12-27T19:20:00Z; latest 2026-12-27T22:57:31Z
+[PASS] gaswatch.yml:completion: success at 2026-12-27T22:57:31Z
+[PASS] gaswatch.yml:steps: job steps clean
+[PASS] news.yml:enabled: workflow state: active
+[PASS] news.yml:schedule: scheduled run due since 2026-12-27T19:23:00Z; latest 2026-12-27T22:56:08Z
+[PASS] news.yml:completion: success at 2026-12-27T22:56:08Z
+[PASS] news.yml:steps: job steps clean
+[PASS] power-utility.yml:enabled: workflow state: active
+[PASS] power-utility.yml:schedule: scheduled run due since 2026-12-12T16:00:00Z; latest 2026-12-13T06:16:05Z
+[PASS] power-utility.yml:completion: success at 2026-12-13T06:16:05Z
+[PASS] power-utility.yml:steps: job steps clean
+[PASS] power.yml:enabled: workflow state: active
+[PASS] power.yml:schedule: scheduled run due since 2026-12-25T15:30:00Z; latest 2026-12-25T20:46:56Z
+[PASS] power.yml:completion: success at 2026-12-25T20:46:56Z
+[PASS] power.yml:steps: job steps clean
+[PASS] pages:enabled: active
+[PASS] pages:completion: success at 2026-12-28T00:14:03Z
+[PASS] pages:steps: job steps clean
+[PASS] pages:revision: deployment 43d2a24ba674 includes latest docs 43d2a24ba674
+[PASS] live:gas-watch/: public bytes match main 43d2a24ba674
+[PASS] live:gas-watch.json: public bytes match main 43d2a24ba674
+[PASS] output:power: household price and month match main: October 2026
+[PASS] output:power-utility: utility year and every household price match main
+[PASS] output:docket-watch: queue generated 2026-12-27T18:58:56Z; failed sources: []
+[PASS] output:bill-tracker: ledger generated 2026-12-27T23:48:45Z; last good read 2026-12-27T23:48:45Z; failed sources: []
+[PASS] output:weather: weather history through 2026-12-17; expected at least 2026-12-16
+[PASS] output:gas-model: published model, EIA month and weather span match main
+CRON HEALTH: PASS
+exit 0

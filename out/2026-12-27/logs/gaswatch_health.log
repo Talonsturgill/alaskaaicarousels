@@ -1,0 +1,20 @@
+[PASS] live dataset: 144 daily records
+[FAIL] recent calendar days: 2026-12-27
+  Next: Run the repaired collector to append explicit missing-day records. Never invent storage. LATE POST, not a stopped collector: CINGSA posted this reading at 2026-12-28T01:00:00Z, after the newest production collection (2026-12-27T22:57:31Z). Dispatch the collector on main (gh workflow run gaswatch.yml --ref main, or the Actions API workflow_dispatch), wait for the run and the Pages deployment, then rerun this audit. An incident is for a dispatch that can't run (403) or a run that fails.
+[PASS] unverified storage stays empty: no carried-forward measurements
+[FAIL] source capacity fields valid: injection_available_mcfd, injection_in_progress_mcfd
+  Next: Inspect CINGSA's archived source. Keep affected rates unavailable; do not infer corrections.
+[PASS] source freshness: source 2026-12-27T16:00:00 Alaska, 5.2 hours old
+[PASS] live headline agrees: last verified 2026-12-26, 58.3 percent
+[FAIL] source reading published: published 2026-12-26; source 2026-12-27T16:00:00
+  Next: Inspect collector logs and source snapshots, repair the parser or rerun collection, then deploy. LATE POST, not a stopped collector: CINGSA posted this reading at 2026-12-28T01:00:00Z, after the newest production collection (2026-12-27T22:57:31Z). Dispatch the collector on main (gh workflow run gaswatch.yml --ref main, or the Actions API workflow_dispatch), wait for the run and the Pages deployment, then rerun this audit. An incident is for a dispatch that can't run (403) or a run that fails.
+[PASS] source gap disclosed: no source notice
+[PASS] history chart present: chart present
+[PASS] weather forecast current: forecast age 25.2 hours
+[PASS] live modeled peak agrees: page 273, computed 273
+[PASS] observations and true-ups: available observations reconciled
+[PASS] cron is running: last run 7.2 hours ago
+[PASS] cron completed successfully: success: https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52184591307
+[DIAGNOSIS] late_post: LATE POST, not a stopped collector: CINGSA posted this reading at 2026-12-28T01:00:00Z, after the newest production collection (2026-12-27T22:57:31Z). Dispatch the collector on main (gh workflow run gaswatch.yml --ref main, or the Actions API workflow_dispatch), wait for the run and the Pages deployment, then rerun this audit. An incident is for a dispatch that can't run (403) or a run that fails.
+GAS WATCH LIVE: FAIL
+exit 2

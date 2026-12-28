@@ -1,0 +1,143 @@
+{
+  "beat": "field",
+  "stories": [
+    {
+      "story_title": "The federal BVLOS drone rule (Part 108) cleared White House review on December 22nd. Its draft carried an Alaska clause.",
+      "summary_2_sentences": "OIRA concluded its EO 12866 review of the FAA's final rule 'Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight Operations' (RIN 2120-AL82) on December 22nd, marked 'Consistent with Change', 165 days after receiving it on July 10th. The rule is not yet published or in force. The August 7th, 2025 proposal (FR Doc. 2025-14992) had a section 'Regulations Affecting Intrastate Aviation in Alaska' that asked whether intrastate operations in Alaska should be treated differently.",
+      "why_it_matters_to_alaskans": "The document shows the Alaska stake. Section 1205 of the FAA Reauthorization Act of 1996 makes the FAA weigh 'the extent to which Alaska is not served by transportation modes other than aviation', and the proposal said the rule 'could, if adopted, affect intrastate aviation in Alaska' and asked for comment on Alaska-specific distinctions. Alaska drone work (the UAF ACUASI test site, DOT&PF, police and public safety programs) runs today on case-by-case FAA waivers, and Part 108 is meant to replace that system with permits and certificates. The stake is still thin: nobody can say whether the final rule draws any Alaska distinction until it is published, and OIRA did not say what changed. That open question is the honest angle.",
+      "the_numbers": [
+        {"value": "December 22nd", "what": "OIRA concluded review of the final rule, decision 'Consistent with Change'", "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211"},
+        {"value": "July 10th", "what": "OIRA received the final rule (165 days in review)", "source_url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211"},
+        {"value": "400 feet AGL", "what": "proposed rule: operations 'primarily below 400 feet AGL' unless the Administrator authorizes higher", "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt"},
+        {"value": "1,320 pounds", "what": "proposed maximum weight of the unmanned aircraft, including anything it carries", "source_url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt"},
+        {"value": "December 7th", "what": "statutory publication deadline under the FAA Reauthorization Act of 2024, already missed (DRONELIFE)", "source_url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/"}
+      ],
+      "visual_potential": "A timeline from the August 2025 proposal through two comment reopenings (January 28th and February 10th), OIRA receipt on July 10th, the missed December 7th deadline and the December 22nd conclusion, with an empty slot for publication. Alternatively a 400 ft ceiling with a 1,320 lb aircraft drawn over a roadless Alaska map, where aviation is the only mode.",
+      "primary_event": {"kind": "decision", "date": "2026-12-22", "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211", "what": "OIRA concluded EO 12866 review of FAA final rule RIN 2120-AL82 (Part 108 BVLOS), Consistent with Change"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211", "outlet": "OIRA / reginfo.gov", "pub_date": "2026-12-22", "author": "Office of Information and Regulatory Affairs", "primary_source": true},
+        {"url": "https://www.federalregister.gov/documents/full_text/text/2025/08/07/2025-14992.txt", "outlet": "Federal Register (FAA NPRM, Notice No. 25-07, docket FAA-2025-1908)", "pub_date": "2025-08-07", "author": "FAA / TSA", "primary_source": true},
+        {"url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/", "outlet": "DRONELIFE", "pub_date": "2026-12-24", "author": "Miriam McNabb", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "$9 million for drone inspections of bridges, airports, ports and pipelines. Alaska's state and tribal governments can apply.",
+      "summary_2_sentences": "USDOT posted the FY26 Drone Infrastructure Inspection Grant (DIIG) program on December 21st (DOT-HASS-FY26-DIIG, Assistance Listing 20.765): $9,000,000 for about 15 awards of $250,000 to $4,500,000, with applications due February 19th, 2027. Only governments can apply (state, local, Tribal, MPOs, consortia), and the federal share is capped at 50 percent, or up to 75 percent on a written showing of need.",
+      "why_it_matters_to_alaskans": "The State of Alaska, its boroughs and cities, and federally recognized tribal governments are all eligible applicants, and the NOFO's infrastructure list (bridges, airports, roadways, rail lines, port facilities, pipelines) covers what Alaska inspects at high cost and over long distances. The 75 percent federal share for demonstrated hardship is the line a small rural or tribal applicant would use. The Alaska stake is thin, and the deck should say so: the NOFO never mentions Alaska, the Arctic or cold, and it names rural and Tribal communities only once, as a priority to spread awards 'across urban, suburban, rural, Tribal' communities. It also bars covered foreign (DJI-class) drones. The angle is the money on offer and the deadline, not something that has happened in Alaska.",
+      "the_numbers": [
+        {"value": "$9,000,000", "what": "total expected DIIG funding", "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"},
+        {"value": "15", "what": "expected number of awards", "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"},
+        {"value": "$250,000 to $4,500,000", "what": "award floor and ceiling", "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"},
+        {"value": "50% / 75%", "what": "maximum federal share, and the share available on a written showing of need", "source_url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365"},
+        {"value": "February 19th, 2027", "what": "application close date (questions due February 12th, awards anticipated April 5th, per DRONELIFE)", "source_url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/"},
+        {"value": "$12 million a year", "what": "authorized by Section 912 of the FAA Reauthorization Act of 2024 for FY2025 to FY2028 (DRONELIFE)", "source_url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/"}
+      ],
+      "visual_potential": "15 award tiles sized $250K to $4.5M filling a $9M bar. Six infrastructure types as icons (bridge, airport, road, rail, port, pipeline) over Alaska's road-poor map. A 50/75 split bar for the cost share.",
+      "primary_event": {"kind": "notice", "date": "2026-12-21", "url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365", "what": "USDOT posted NOFO DOT-HASS-FY26-DIIG, $9M drone infrastructure inspection grants, closes February 19th, 2027"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365", "outlet": "Simpler.Grants.gov (USDOT Office of the Under Secretary for Policy)", "pub_date": "2026-12-21", "author": "USDOT", "primary_source": true},
+        {"url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf", "outlet": "USDOT DIIG NOFO (PDF, read through r.jina.ai)", "pub_date": "2026-12-21", "author": "USDOT", "primary_source": true},
+        {"url": "https://dronelife.com/2026/12/23/drone-infrastructure-inspection-grants/", "outlet": "DRONELIFE", "pub_date": "2026-12-23", "author": "Miriam McNabb", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "BACKGROUND: Doyon 26 rig rollover report posted December 16th; no AI element",
+      "summary_2_sentences": "Doyon's incident hub says on December 16th that the third-party investigation findings into the January 23rd rollover of the Doyon 26 rig near Nuiqsut are available at doyon.com/rig-move-incident-report, and news coverage on December 18th named weather and fatigue among the causes. The hub records about 5,565 gallons recovered against a 4,735 gallon spill estimate, and one area under an acre still above state cleanup levels as of November 3rd.",
+      "why_it_matters_to_alaskans": "This is a real North Slope oil and gas event inside the 14 day window, but it has no AI, robotics or compute element. Drones appear only as response footage. It is listed so the showrunner knows it was checked, and it is not offered as a candidate.",
+      "the_numbers": [
+        {"value": "5,565 gallons", "what": "recovered as of April 29th, above the 4,735 gallon estimate", "source_url": "https://www.doyon.com/2026-western-north-slope-rig-move-incident-information-hub/"}
+      ],
+      "visual_potential": "none needed",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.doyon.com/2026-western-north-slope-rig-move-incident-information-hub/", "outlet": "Doyon Drilling", "pub_date": "2026-12-16", "author": "Doyon", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://dronelife.com/tag/alaska-drone-operations/", "why": "Lists DRONELIFE's newest national drone-policy items with dates (10 items from December 22nd to 26th). It is how this scout found the Part 108 OIRA conclusion and the DIIG NOFO after the search cap. Use it as a lead list, never as a source."},
+    {"url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1460211", "why": "Primary OIRA record for Part 108. Watch for Federal Register publication of the final rule, then read its 'Regulations Affecting Intrastate Aviation in Alaska' section to see whether Alaska got any distinction. That would be a strong follow-up with a document-proven Alaska stake."},
+    {"url": "https://files.simpler.grants.gov/opportunities/528f0601-d652-4708-bc74-3567f288f365/attachments/9f2f3e96-dab1-47a6-9756-67f243e05d3a/DIIG_NOFO_publication_Dec_21_2026.pdf", "why": "PDF, read with python3 scripts/fetch_pdf_text.py <url> --pages 1-6. r.jina.ai returned usable text this run, but quote from a local extraction."},
+    {"url": "https://www.doyon.com/rig-move-incident-report", "why": "The Doyon 26 investigation findings link. Not opened this run, and off the AI brand."},
+    {"url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00110-Alaska-DOT-and-Public-Facilities-CoW.pdf", "why": "PDF, read with python3 scripts/fetch_pdf_text.py <url> --pages 1-6. This is the Alaska DOT&PF FAA waiver that Part 108 would replace with a permit, so it is the concrete Alaska tie for the Part 108 story. Not read this run."}
+  ],
+  "searches_used": 20,
+  "queries": [
+    "Alaska drone delivery December 2026",
+    "FAA Alaska drone BVLOS waiver December 2026",
+    "North Slope oil artificial intelligence automation December 2026",
+    "Alaska mine permit decision December 2026",
+    "Alaska wildlife drone survey December 2026",
+    "Alaska FAA weather camera AI aviation December 2026",
+    "ConocoPhillips Alaska OR Hilcorp Alaska announcement December 2026",
+    "Alaska Railroad technology contract December 2026",
+    "Alaska robot OR robotics deployed December 2026",
+    "federal \"Super Intelligence\" OR \"artificial intelligence\" rule Alaska December 2026",
+    "site:uaf.edu news December 2026 drone OR \"machine learning\" OR \"artificial intelligence\"",
+    "site:faa.gov Alaska December 2026 unmanned OR drone OR automation",
+    "site:alaska.gov December 2026 drone OR \"artificial intelligence\" OR autonomous",
+    "11th Airborne Division drone OR unmanned Alaska December 2026",
+    "Alaska Native corporation AI contract awarded December 2026",
+    "Doyon Drilling rig North Slope crash investigation report December 2026",
+    "Alaska Airlines artificial intelligence Alaska announcement December 2026",
+    "Alaska mineral exploration AI KoBold OR \"Geomorphic AI\" OR \"machine learning\" December 2026",
+    "Alaska DOT&PF drone ARROW program December 2026",
+    "Alaska autonomous OR uncrewed OR \"AI\" pilot project announced week of December 21 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/",
+    "https://www.kfsk.org/feed/"
+  ],
+  "nothing_new": {
+    "searched": 20,
+    "queries": [
+      "Alaska drone delivery December 2026",
+      "FAA Alaska drone BVLOS waiver December 2026",
+      "North Slope oil artificial intelligence automation December 2026",
+      "Alaska mine permit decision December 2026",
+      "Alaska wildlife drone survey December 2026",
+      "Alaska FAA weather camera AI aviation December 2026",
+      "ConocoPhillips Alaska OR Hilcorp Alaska announcement December 2026",
+      "Alaska Railroad technology contract December 2026",
+      "Alaska robot OR robotics deployed December 2026",
+      "federal \"Super Intelligence\" OR \"artificial intelligence\" rule Alaska December 2026",
+      "site:uaf.edu news December 2026 drone OR \"machine learning\" OR \"artificial intelligence\"",
+      "site:faa.gov Alaska December 2026 unmanned OR drone OR automation",
+      "site:alaska.gov December 2026 drone OR \"artificial intelligence\" OR autonomous",
+      "11th Airborne Division drone OR unmanned Alaska December 2026",
+      "Alaska Native corporation AI contract awarded December 2026",
+      "Doyon Drilling rig North Slope crash investigation report December 2026",
+      "Alaska Airlines artificial intelligence Alaska announcement December 2026",
+      "Alaska mineral exploration AI KoBold OR \"Geomorphic AI\" OR \"machine learning\" December 2026",
+      "Alaska DOT&PF drone ARROW program December 2026",
+      "Alaska autonomous OR uncrewed OR \"AI\" pilot project announced week of December 21 2026"
+    ],
+    "statement": "searched 20 queries and the whole fallback ladder and found 2 fresh stories, one short of the minimum of 3. Both are federal drone actions whose Alaska stake is real but thin (a one-paragraph Section 1205 clause in the Part 108 proposal, and grant eligibility). No in-window Alaska-specific AI, robotics or drone deployment was found on this beat, which fits the December 24th to January 1st holiday lull."
+  },
+  "dead_ends": [
+    "Search cap of 20 reached after query 20. Everything after that was done by WebFetch against URLs already in hand (dronelife date pages, simpler.grants.gov, reginfo.gov, Federal Register API and raw text, NSF API, Waymo blog, gi.alaska.edu/news, Doyon hub, kfsk.org feed).",
+    "https://www.faa.gov/news/press_releases/?selectPrRegion=22 (FAA Alaskan Region press releases) returned HTTP 403 to WebFetch. No Alaska FAA release could be checked this way.",
+    "https://www.transportation.gov/hasscoe/diig returned HTTP 403. The simpler.grants.gov opportunity page and the NOFO PDF through r.jina.ai were used instead.",
+    "Federal Register API sweep (term Alaska, published from December 13th, 46 documents): no in-window Alaska AI, robotics or drone action that is not already covered. The BLM OHV proposed rule (2026-26242, published December 28th) is already in story_guard_recent from December 24th and 25th, and the publication is not a material new development. The NMFS observer information collection (2026-25891) has no EM or AI language. The USCG M/V REMOTE SUPPLIER permit (2026-25856) has no automation element.",
+    "Federal Register API sweep (terms Super Intelligence, artificial intelligence, unmanned, autonomous, from December 18th, 14 documents): the FCC drone spectrum rule FCC 26-72 (2026-25770, December 18th, effective January 19th, 2027, 800 MHz cellular for UAS) has no Alaska mention and mentions rural areas once, so it was not returned as a story.",
+    "NSF Award API (awardeeStateCode=AK, December 10th to 28th): one award, 2628482 to UAF on December 21st, $459,185, an upper-atmosphere study with no AI element.",
+    "Waymo blog checked for an update to No.114 (Fairbanks winter testing): the December posts (8th to 22nd) never mention Alaska.",
+    "UAF Geophysical Institute / ACUASI news page: newest item November 24th, nothing in window.",
+    "Petersburg data center moratorium (Assembly approved December 14th, nine months, per KFSK/KTOO) and the SEAPA board's denial of Mazzella Alaska's 2 MW data center power request (December 2nd, outside the window) are off this beat and extend covered stories No.102 and No.123. Neither has an action dated December 22nd or later. Left for the energy and compute beat.",
+    "The Part 108 proposal (2025-14992) is 1.38 million characters. The Alaska section sits between offsets 1,100,000 and 1,200,000 of the raw text and was read there verbatim."
+  ]
+}

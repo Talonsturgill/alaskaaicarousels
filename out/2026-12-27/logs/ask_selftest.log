@@ -1,0 +1,122 @@
+the answer engine
+  PASS  every decision is indexed  49 rows
+  PASS  every row is searchable
+  PASS  ids are unique
+  PASS  every row can answer who decides it
+  PASS  every row can answer what it is
+  PASS  every row can answer how to take part
+  PASS  no handle is too short to name anything  []
+  PASS  no handle is claimed by two decisions  []
+the index agrees with the page beside it
+  PASS  open access matches db.open_count  1 open
+  ..    raw and resolved agree today (1), nothing to distinguish
+entities, because a rule that stops matching is a silent dead end
+  PASS  agency facet is populated  31 groups
+  PASS  agency points only at indexed items  []
+  PASS  place facet is populated  11 groups
+  PASS  place points only at indexed items  []
+  PASS  kind facet is populated  8 groups
+  PASS  kind points only at indexed items  []
+  PASS  topic facet is populated  13 groups
+  PASS  topic points only at indexed items  []
+  PASS  status facet is populated  5 groups
+  PASS  status points only at indexed items  []
+  PASS  access facet is populated  3 groups
+  PASS  access points only at indexed items  []
+  PASS  every decision has a recognised agency  missing []
+  PASS  every decision has a place or is statewide
+  PASS  every decision carries at least one topic  missing []
+  PASS  every facet carries query words  []
+  PASS  no two facets claim the same query word  []
+  PASS  no facet term is too short to discriminate  []
+  PASS  no facet term is also the name of one decision  []
+  PASS  no group was left without a word of its own  []
+the words a reader types resolve to words the record uses
+  PASS  no synonym points at a word the record does not contain  []
+  PASS  the spelling vocabulary is big enough to correct against  1399 words
+the views
+  PASS  every view has a summary and a key  4 views
+  PASS  no view points at an item that is not indexed  []
+  PASS  open says something even when it matches nothing  1 hits
+  PASS  soon says something even when it matches nothing  12 hits
+  PASS  new says something even when it matches nothing  8 hits
+  PASS  done says something even when it matches nothing  17 hits
+the question catalogue
+  PASS  it covers at least five hundred questions  1048 questions
+  PASS  every entry is a question and a route
+  PASS  no question contains the field separator
+  PASS  every route points at something that exists  []
+  PASS  every question expands back to a whole sentence  []
+  PASS  expanded questions are still unique
+  PASS  the empty box offers six starters  6
+  PASS  every starter is a real catalogued question  []
+  PASS  no starter is too long to sit in a chip  []
+  PASS  the catalogue spans every route type  chg=49 cnt=8 fac=144 facopen=55 how=147 kind=49 meta=24 mon=6 near=42 next=49 since=49 src=49 stat=98 sup=8 view=7 what=147 when=24 where=33 who=49 win=11
+  PASS  every decision appears in the catalogue  49 of 49
+the answers written into each decision's own page
+  PASS  adl-422741-stak-north-slope-lease publishes its answers  10
+  PASS  air-force-eul-ai-data-centers publishes its answers  10
+  PASS  gvea-lm6000-turbine-purchase publishes its answers  10
+  PASS  aklng-tax-bill-second-special-sess publishes its answers  10
+  PASS  enstar-cook-inlet-gas-storage publishes its answers  10
+  PASS  aidea-houston-industrial-park publishes its answers  10
+  PASS  anchorage-ao-2026-27-data-center-z publishes its answers  10
+  PASS  hb-259-data-center-utility-standar publishes its answers  10
+  PASS  ratepayer-protection-pledge-alaska publishes its answers  10
+  PASS  alaska-statewide-transcription-rfp publishes its answers  9
+  PASS  dmv-automated-compliance-rfi publishes its answers  9
+  PASS  bradley-lake-dixon-diversion publishes its answers  11
+  PASS  ana-ai3-action-institute publishes its answers  9
+  PASS  eielson-oklo-microreactor publishes its answers  11
+  PASS  army-janus-fort-wainwright publishes its answers  10
+  PASS  cvea-micro-modular-reactor publishes its answers  10
+  PASS  eo-14318-data-center-permitting publishes its answers  9
+  PASS  terra-energy-center-doe-grant publishes its answers  10
+  PASS  ua-port-mackenzie-terra-lease publishes its answers  10
+  PASS  aogcc-class-vi-carbon-storage publishes its answers  9
+  PASS  kpbsd-ai-policy-package publishes its answers  10
+  PASS  deepgreen-cook-inlet-subsea-data-c publishes its answers  10
+  PASS  anchorage-rtcc-surveillance-ordina publishes its answers  10
+  PASS  fcc-usf-ai-administration publishes its answers  9
+  PASS  fnsb-2027-data-center-moratorium-r publishes its answers  11
+  PASS  fnsb-ordinance-2026-42-data-center publishes its answers  11
+  PASS  onr-arctic-iha-year-9 publishes its answers  10
+  PASS  hr-9340-ratepayer-protection-act publishes its answers  9
+  PASS  doe-bulk-power-rfi-2026 publishes its answers  9
+  PASS  dot-great-corridors-rfi-2026 publishes its answers  9
+  PASS  matsu-alpr-prohibition publishes its answers  10
+  PASS  kpb-weather-modification-code publishes its answers  10
+  PASS  ua-regents-ai-policy publishes its answers  11
+  PASS  sb-250-data-center-utility-costs publishes its answers  10
+  PASS  petersburg-data-center-moratorium publishes its answers  11
+  PASS  north-slope-power-borough-gas-plan publishes its answers  10
+  PASS  beluga-healy-transmission-dpa publishes its answers  10
+  PASS  aidea-northstar-fiber-subsidiary publishes its answers  10
+  PASS  aidea-nucube-equity-investment publishes its answers  9
+  PASS  fcc-gci-quintillion-transfer publishes its answers  10
+  PASS  aea-ciplink-submarine-cable-rfi publishes its answers  11
+  PASS  rhtp-year-2-awards publishes its answers  10
+  PASS  noaa-2027-observer-em-deployment publishes its answers  10
+  PASS  aklng-row-lease-conversion publishes its answers  10
+  PASS  hr-2347-senate-energy-bill-alaska- publishes its answers  9
+  PASS  rca-chugach-lng-bru-dockets publishes its answers  9
+  PASS  fnsbsd-ai-policy publishes its answers  10
+  PASS  ferc-cook-inlet-lng-import-termina publishes its answers  11
+  PASS  dmv-knowledge-test-ai-monitoring publishes its answers  10
+  PASS  every published answer says something  486 answers
+  PASS  no published answer carries banned punctuation
+  PASS  no published answer predicts an outcome
+house style, because this ships as visible page copy
+  PASS  no prose colon, dash or curly quote in any shipped sentence  1559 sentences
+dates are resolved, not raw
+  PASS  dated rows carry what the date means  12 dated
+  PASS  every published date is sorted and typed
+size, because this ships inline in the page
+  PASS  the shipped hay rebuilds byte for byte  49 of 49 rows trimmed
+  PASS  the shipped catalogue rebuilds line for line  743 of 1048 routes shortened
+  PASS  the shipped rows rebuild their labels and outlets
+  PASS  no decision id is a bare row number
+  PASS  the payload is small enough to inline  170.3 KB, roughly 51 KB gzipped; 174,430 of 190,000 bytes, 15,570 bytes of headroom
+
+self-test clean
+exit 0
