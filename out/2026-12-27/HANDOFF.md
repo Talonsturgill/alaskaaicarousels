@@ -173,3 +173,12 @@
 - Gates: qa WARN 0 fails, copy_sync/aggregate/plan_drift/dossier/bespoke PASS, tonal_arc PASS (brightest 05). final/ reassembled (9, vector, 11.84 MB). gate_status synced; only FAIL is ship_gate CRAFT FLOOR (needs the re-score). Checkpoint saved.
 - Brief: briefs/10-2-scorer-2.md. Next runner: save scorer JSON to score_report.json, add "craft_cycle": {"frames": [8,4,7,9,3], "art_before": 8.0, "art_after": <new art>}; if new art < 8.0 keep the better version per phase file (backups of pre-cycle slides/renders in scratchpad craft/before only, not durable: originals also in checkpoint history), then gate_status --sync, ship_gate, Phase 11.
 - Backups of pre-cycle sources: /tmp/claude-0/-home-user-alaskaaicarousels/2b5c8150-2b3a-5fcc-8069-b462e0acf617/scratchpad/craft/before/
+
+## Phase 11
+- Phase 10 closed: score_report.json = scorer 2 (8.82, art 8.0) + craft_cycle {frames [8,4,7,9,3], 8.0 -> 8.0}; gate_status synced, ship_gate PASS; run_state scoring done (revision_rounds 4).
+- Phase 11 DONE: runs/2026-12-27/ (9 webp, og.jpg, pdf vector, shrink declined safely), origin/main merged (generated docs conflicts took main), site rebuilt --date 2026-12-28 (main cron built today); parsers/scanner/docket_dates/seo/copy_sync/site_fresh PASS; docket_alerts none due; prune freed runs/2026-11-27; gate_status --require and --verify-pasted exit 0.
+- Ledgers appended: topics, artwork, instincts (+2, craft-cycle instinct confirmed 0.55), captions (+No.146 and the missing No.145 backfill). FIELD_NOTES retro, TECHNIQUE_LIBRARY akseasmoke.js entry. run_state ship done.
+- Branch tsturg/amazing-newton-rrakdm pushed (commits 22b4abf72, aadc1bb3e). PR #744 OPEN, ready, not draft. NOT merged: merge is Phase 12 step 5.
+- Reel: `director_room.py cut` with room/cut_score_1.json ran (log room/cut_1.log): RELEASED AT CAP (review_round 3, total 94, hard fails T1 no captions, T4 safe-zone grant card in 34.8 to 35.4 s), next "passed". Verdict recorded for reel.mp4 sha b667b487...; released files reel/final/reel.mp4, reel_square.mp4, reel_voice_only.mp4. No fix owed; nothing posted.
+- For the retro: music_log.py has no correction command (show/record only), so the stray play 2026-12-28T10:44:38Z deck 2026-12-27 cool_hard_facts stays; a re-mix may keep cool_hard_facts and the next Reel sees it as previous. Also: the producer hook blocked the cut brief (orchestrator must write it), and an accepted director note needs a plan sha change before `submit score`.
+- run_cost phase 11 was marked late (after the work). Next: Phase 12 step 1.
