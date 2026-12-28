@@ -128,6 +128,9 @@ PRONOUNCE = {
     "Iñupiaq": "ih-NOO-pee-ack", "Tlingit": "KLING-kit", "Haida": "HY-duh",
     "Athabascan": "ath-uh-BASS-kun", "JBER": "JAY-ber", "Bcf": "billion cubic feet",
     "Mcf": "thousand cubic feet", "RCA": "R C A", "AIDEA": "eye-DEE-uh",
+    # Nightly check 2026-12-27: the deck Reel's "intrastate aviation in Alaska" was heard back as
+    # "interest state aviation", which flips the clause it is reading.
+    "intrastate": "in-truh-STATE",
 }
 
 FOLLOW = re.compile(r"\b(follow|subscribe)\b[^.!?]*\b(more|daily|every day|each day|weekly|"
