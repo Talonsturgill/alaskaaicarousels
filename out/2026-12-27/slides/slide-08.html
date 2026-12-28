@@ -13,13 +13,13 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .rn{left:110px;font-size:24px;line-height:28px;color:#6F8293}
 .rd{left:160px;font-size:24px;line-height:28px;color:#A9B6C0;white-space:nowrap}
 .rt{left:484px;width:492px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:460;font-size:28px;line-height:32px;color:#F4F8FF;white-space:nowrap}
-.tn{font-size:24px;line-height:28px;color:#A9B6C0}
+.tn{font-size:24px;line-height:28px;color:#A9B6C0;background:rgba(9,20,34,0.92);padding:2px 7px;border-radius:3px}
 #legend{left:180px;top:1096px;font-size:24px;line-height:30px;letter-spacing:0.04em;color:#C2CDD5;white-space:nowrap}
 #scaleNote{left:100px;top:1056px;font-size:14px;line-height:18px;color:#7F909D}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#A9B6C0;text-align:right;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
 #site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#A9B6C0;text-transform:none;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the legend swatch for an Alaska distinction and the page tick","state":"present"}]' data-scale='[{"what":"the time scale in the cartouche foot","axis":"x","unit":"days from August 7th, 2025","from":[100,0],"to":[980,606],"band":[952,970],"marks":[{"at":100.0,"means":"August 7th, 2025, proposal published"},{"at":143.56,"means":"day 30, a 30 day tick"},{"at":187.13,"means":"day 60, a 30 day tick"},{"at":230.69,"means":"day 90, a 30 day tick"},{"at":274.26,"means":"day 120, a 30 day tick"},{"at":317.82,"means":"day 150, a 30 day tick"},{"at":361.39,"means":"day 180, a 30 day tick"},{"at":404.95,"means":"day 210, a 30 day tick"},{"at":448.51,"means":"day 240, a 30 day tick"},{"at":492.08,"means":"day 270, a 30 day tick"},{"at":535.64,"means":"day 300, a 30 day tick"},{"at":589.37,"means":"July 10th, OIRA received the rule"},{"at":622.77,"means":"day 360, a 30 day tick"},{"at":666.34,"means":"day 390, a 30 day tick"},{"at":709.9,"means":"day 420, a 30 day tick"},{"at":753.47,"means":"day 450, a 30 day tick"},{"at":807.19,"means":"December 7th, statutory deadline, per DRONELIFE"},{"at":827.52,"means":"December 21st, grant notice"},{"at":828.98,"means":"December 22nd, review concluded"},{"at":884.16,"means":"day 540, a 30 day tick"},{"at":914.65,"means":"February 19th, 2027, applications due"},{"at":927.72,"means":"day 570, a 30 day tick"},{"at":980.0,"means":"April 5th, 2027, awards expected"}]}]' data-contacts='[{"what":"the struck cartouche on the engraved Southeast relief","shadow":[[120,1181,840,10]],"ground":[[120,1246,840,10]]}]'>
+<body data-ink='[{"hex":"#FFC72C","means":"the legend swatch for an Alaska distinction and the page tick","state":"present"}]' data-scale='[{"what":"the time scale in the cartouche foot","axis":"x","unit":"days from August 7th, 2025","from":[100,0],"to":[980,606],"band":[952,970],"marks":[{"at":100.0,"means":"August 7th, 2025, proposal published"},{"at":143.56,"means":"day 30, a 30 day tick"},{"at":187.13,"means":"day 60, a 30 day tick"},{"at":230.69,"means":"day 90, a 30 day tick"},{"at":274.26,"means":"day 120, a 30 day tick"},{"at":317.82,"means":"day 150, a 30 day tick"},{"at":361.39,"means":"day 180, a 30 day tick"},{"at":404.95,"means":"day 210, a 30 day tick"},{"at":448.51,"means":"day 240, a 30 day tick"},{"at":492.08,"means":"day 270, a 30 day tick"},{"at":535.64,"means":"day 300, a 30 day tick"},{"at":589.37,"means":"July 10th, OIRA received the rule"},{"at":622.77,"means":"day 360, a 30 day tick"},{"at":666.34,"means":"day 390, a 30 day tick"},{"at":709.9,"means":"day 420, a 30 day tick"},{"at":753.47,"means":"day 450, a 30 day tick"},{"at":807.19,"means":"December 7th, statutory deadline, per DRONELIFE"},{"at":827.52,"means":"December 21st, grant notice"},{"at":828.98,"means":"December 22nd, review concluded"},{"at":884.16,"means":"day 540, a 30 day tick"},{"at":914.65,"means":"February 19th, 2027, applications due"},{"at":927.72,"means":"day 570, a 30 day tick"},{"at":980.0,"means":"April 5th, 2027, awards expected"}]}]' data-contacts='[{"what":"the clear cartouche sheet on the engraved Southeast relief","shadow":[[120,1181,840,10]],"ground":[[120,1246,840,10]]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t" id="title">Every step has a date<br>except publication.</div>
@@ -37,8 +37,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akseasmoke.js"></script>
 <script>
-/* SLIDE 08, the keepable legend. A struck cartouche, inset 6 px [design] with a lit rim on the top
- * and left and lee on the bottom and right, pressed onto Southeast Alaska engraved in white line
+/* SLIDE 08, the keepable legend. The cartouche is the deck's clear sheet (glass about 0.08) with a
+ * lit northwest rim and a lee southeast bevel, laid on Southeast Alaska engraved in white line
  * from the state DEM. Seven dated rows in date order, then the Federal Register row last, with no date and no tick, so it never reads as dated between two rows. A time
  * scale of 880 px over 606 days [design] (1.452 px a day) carries a tick every 30 days and a
  * strong tick for each dated row, keyed to the row by its number. */
@@ -67,7 +67,7 @@ window.renderReady = (async () => {
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
   placeTick();
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
-  const proj = AKSM.frameProj([-134.4197, 58.3019], 0.55, [560, 1060]);
+  const proj = AKSM.frameProj([-134.4197, 58.3019], 0.4, [600, 820]);          // closer in, so Admiralty and Chichagof fill the lower left
   const D = await AKSM.dems('@@ASSETS@@', ['state'], { state: [1, 1] });
   const dem = D.state;
   await new Promise(r => setTimeout(r, 0));
@@ -78,7 +78,7 @@ window.renderReady = (async () => {
   const hAt = (x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(1349, y | 0)), v = F.h[j * 1080 + i]; return v > 0 ? v : 0; };
   const lamAt = (x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(1349, y | 0)); return F.h[j * 1080 + i] > 0 ? S.lam[j * 1080 + i] : -1; };
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  cx.fillStyle = '#0B2033'; cx.fillRect(0, 0, 1080, 1350);
+  cx.fillStyle = '#10283F'; cx.fillRect(0, 0, 1080, 1350);
   AK.reseed(SEED);
   { const A = 28 * Math.PI / 180, ux = Math.cos(A), uy = -Math.sin(A), nx = Math.sin(A), ny = Math.cos(A), NB = 10;
     const paths = Array.from({ length: NB }, () => new Path2D());
@@ -91,43 +91,42 @@ window.renderReady = (async () => {
         const lam = lamAt(X, Y);
         if (lam < 0) { prev = null; continue; }
         const light = Math.max(0, Math.min(1, (lam - 0.15) * 1.6)) * coastF(X, Y);
-        const y = Y - hAt(X, Y) * 0.012, b = Math.min(NB - 1, Math.floor(light * NB));
+        const y = Y - hAt(X, Y) * 0.003, b = Math.min(NB - 1, Math.floor(light * NB));
         if (prev) { const bb = Math.max(b, pb); paths[bb].moveTo(prev[0], prev[1]); paths[bb].lineTo(X, y); }
         prev = [X, y]; pb = b;
       }
     }
     cx.lineCap = 'round'; cx.lineJoin = 'round';
-    paths.forEach((P, b) => { const l = (b + 0.5) / NB; cx.strokeStyle = 'rgba(230,236,239,' + (0.16 + 0.6 * l).toFixed(3) + ')'; cx.lineWidth = 0.4 + 1.2 * l; cx.stroke(P); });
+    paths.forEach((P, b) => { const l = (b + 0.5) / NB; cx.strokeStyle = 'rgba(230,236,239,' + (0.2 + 0.7 * l).toFixed(3) + ')'; cx.lineWidth = 0.45 + 1.5 * l; cx.stroke(P); });
     cx.lineCap = 'butt'; }
   /* the sea: a fine horizontal engraved tint, quieter than the land */
-  cx.strokeStyle = 'rgba(143,170,190,0.10)'; cx.lineWidth = 0.6;
+  cx.strokeStyle = 'rgba(143,170,190,0.16)'; cx.lineWidth = 0.7;
   for (let y = 0; y < 1350; y += 6.4) { cx.beginPath(); let on = false; for (let x = 0; x <= 1080; x += 6) { const sea = lamAt(x, y) < 0; if (sea && !on) { cx.moveTo(x, y); on = true; } else if (!sea && on) { cx.lineTo(x, y); on = false; } } if (on) cx.lineTo(1080, y); cx.stroke(); }
 
   { const fx = ['coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     AKPOST.reserve(cx, fx, { color: '#0B2033', feather: 14, strength: 0.8 }); }
-  /* THE CARTOUCHE: the contact seam outside it first (a dark soft cast on the bottom and right,
-   * a thin lit edge on the top and left where the plate meets the relief), then the struck field */
-  /* THE CARTOUCHE, struck into the sheet: no outer cast. A seam pair where the plate meets the
-   * relief (1 px dark, then 1 px lit outside it), a flat field, and inner rims lit on the top and
-   * left and lee on the bottom and right, from the az 315 key */
+  /* THE CARTOUCHE IS THE CLEAR SHEET (flow round): frosted glass laid on the engraving, so the
+   * Southeast relief reads softly through and under the eight rows. A soft cast to the southeast outside
+   * it, a dimming inside so the rows hold their contrast, a cool sheen, then a lit northwest rim and
+   * a lee southeast bevel, from the az 315 key */
   { const W0 = CX1 - CX0, H0 = CY1 - CY0;
-    cx.save(); cx.lineWidth = 1; cx.strokeStyle = 'rgba(143,190,220,0.32)'; rr(cx, CX0 - 1.5, CY0 - 1.5, W0 + 3, H0 + 3, 13.5); cx.stroke();
-    cx.strokeStyle = 'rgba(2,6,12,0.9)'; rr(cx, CX0 - 0.5, CY0 - 0.5, W0 + 1, H0 + 1, 12.5); cx.stroke(); cx.restore();
-    cx.save(); rr(cx, CX0, CY0, W0, H0, 12); cx.fillStyle = '#0E2238'; cx.fill(); cx.clip();
-    const f = cx.createLinearGradient(0, CY0, 0, CY1); f.addColorStop(0, 'rgba(5,14,26,0.18)'); f.addColorStop(0.06, 'rgba(5,14,26,0)'); f.addColorStop(1, 'rgba(58,90,128,0.05)');
-    cx.fillStyle = f; cx.fillRect(CX0, CY0, W0, H0);
-    cx.filter = 'blur(0.8px)';
-    cx.fillStyle = '#3A5A80'; cx.fillRect(CX0, CY0, W0, 3); cx.fillRect(CX0, CY0, 3, H0);
-    cx.fillStyle = '#050E1A'; cx.fillRect(CX0 + 3, CY1 - 3, W0, 3); cx.fillRect(CX1 - 3, CY0 + 3, 3, H0);
-    cx.filter = 'none';
-    cx.fillStyle = 'rgba(143,190,220,0.22)'; cx.fillRect(CX0 + 6, CY0 + 3, W0 - 12, 1);
+    cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1350); rr(cx, CX0, CY0, W0, H0, 12); cx.clip('evenodd');
+    cx.filter = 'blur(10px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; cx.beginPath(); rr(cx, CX0 + 10, CY0 + 14, W0, H0, 12); cx.fill(); cx.restore(); cx.filter = 'none';
+    cx.save(); cx.beginPath(); rr(cx, CX0, CY0, W0, H0, 12); cx.clip();
+    cx.filter = 'blur(2.5px)'; cx.drawImage(cx.canvas, 0, 0, 1080, 1350); cx.filter = 'none';
+    cx.fillStyle = 'rgba(8,20,36,0.7)'; cx.fillRect(CX0, CY0, W0, H0);
+    const sh = cx.createLinearGradient(CX0, CY0, CX0 + W0 * 0.6, CY0 + H0); sh.addColorStop(0, 'rgba(207,230,238,0.08)'); sh.addColorStop(0.45, 'rgba(207,230,238,0.03)'); sh.addColorStop(1, 'rgba(207,230,238,0.0)');
+    cx.fillStyle = sh; cx.fillRect(CX0, CY0, W0, H0);
+    cx.globalCompositeOperation = 'screen'; cx.filter = 'blur(14px)'; cx.fillStyle = 'rgba(207,230,238,0.07)';
+    cx.beginPath(); cx.moveTo(CX0 + 120, CY0); cx.lineTo(CX0 + 300, CY0); cx.lineTo(CX0 + 60, CY1); cx.lineTo(CX0 - 120, CY1); cx.fill();
+    cx.restore(); cx.filter = 'none';
+    cx.save(); cx.lineWidth = 2; cx.strokeStyle = 'rgba(143,227,240,0.55)';
+    cx.beginPath(); cx.moveTo(CX0 + 1, CY1 - 12); cx.lineTo(CX0 + 1, CY0 + 12); cx.arcTo(CX0 + 1, CY0 + 1, CX0 + 12, CY0 + 1, 11); cx.lineTo(CX1 - 12, CY0 + 1); cx.stroke();
+    cx.strokeStyle = 'rgba(230,240,246,0.22)'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(CX0 + 5, CY1 - 14); cx.lineTo(CX0 + 5, CY0 + 5); cx.lineTo(CX1 - 14, CY0 + 5); cx.stroke();
+    cx.strokeStyle = 'rgba(2,6,12,0.7)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(CX1 - 1.5, CY0 + 12); cx.lineTo(CX1 - 1.5, CY1 - 12); cx.arcTo(CX1 - 1.5, CY1 - 1.5, CX1 - 12, CY1 - 1.5, 11); cx.lineTo(CX0 + 12, CY1 - 1.5); cx.stroke();
     cx.restore(); }
-  /* the contact seam on the lee: a tight dark band where the plate's lower and right edges meet
-   * the relief, 12 px and no offset blur */
-  { const gb = cx.createLinearGradient(0, CY1, 0, CY1 + 14); gb.addColorStop(0, 'rgba(2,6,12,0.95)'); gb.addColorStop(0.7, 'rgba(2,6,12,0.75)'); gb.addColorStop(1, 'rgba(2,6,12,0)');
-    cx.fillStyle = gb; cx.fillRect(CX0 + 8, CY1 + 1.5, CX1 - CX0 - 8, 14);
-    const gr = cx.createLinearGradient(CX1, 0, CX1 + 10, 0); gr.addColorStop(0, 'rgba(2,6,12,0.85)'); gr.addColorStop(1, 'rgba(2,6,12,0)');
-    cx.fillStyle = gr; cx.fillRect(CX1 + 1.5, CY0 + 8, 10, CY1 - CY0 + 6); }
+  /* 07's cost strip arriving from the left as the time scale's groove, at the scale's own height */
+  { cx.fillStyle = 'rgba(2,6,12,0.45)'; cx.fillRect(0, BY - 8, BX0, 7); cx.fillStyle = '#050E1A'; cx.fillRect(0, BY - 9, BX0, 1); cx.fillStyle = 'rgba(143,227,240,0.6)'; cx.fillRect(0, BY - 1, BX0, 1); }
 
   /* ruled rows; the Federal Register row an empty rule with a phantom dash where a tick would go */
   ROWS.forEach((r, i) => {
@@ -156,7 +155,7 @@ window.renderReady = (async () => {
     el.style.letterSpacing = '0'; el.style.left = (al === 'c' ? cxk - w / 2 : al === 'l' ? tickX[4] + 6 : cxk - w - 6) + 'px'; });
 
   /* the legend: the gold phantom dash swatch, drawn after the grade */
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.12, grain: { amount: 0.02, size: 1, seed: SEED }, dither: true });
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.2, saturation: 0.9, contrast: 1.05, lift: [0.006, 0.012, 0.02], vignette: 0.1, grain: { amount: 0.02, size: 1, seed: SEED }, dither: true });
   cx.save(); cx.setLineDash(AKSM.TRIM_DASH); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2.4; cx.lineCap = 'butt';
   cx.beginPath(); cx.moveTo(100, 1112); cx.lineTo(162, 1112); cx.stroke(); cx.restore();
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [96, 1104, 70, 16] });
@@ -165,10 +164,10 @@ window.renderReady = (async () => {
     { what: 'July 10th tick at x 589', expect: 589.4, actual: +tickX[1].toFixed(2), tol: 1, unit: 'px' },
     { what: 'February 19th, 2027 tick at x 915', expect: 914.6, actual: +tickX[5].toFixed(2), tol: 1, unit: 'px' },
     { what: 'April 5th, 2027 tick at x 980', expect: 980, actual: +tickX[6].toFixed(2), tol: 0.5, unit: 'px' } ];
-  window.__akMotifs = [{ what: 'the struck cartouche', rect: [CX0, CY0, CX1 - CX0, CY1 - CY0] }, { what: 'the gold dash legend swatch', rect: [96, 1104, 70, 16] }];
+  window.__akMotifs = [{ what: 'the clear cartouche sheet', rect: [CX0, CY0, CX1 - CX0, CY1 - CY0] }, { what: 'the gold dash legend swatch', rect: [96, 1104, 70, 16] }];
   return true;
 })();
-function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function rr(c, x, y, w, h, r) { c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function placeTick() {
   const r = document.getElementById('cur').getBoundingClientRect(), t = document.getElementById('tick');
   t.style.left = r.left + 'px'; t.style.width = r.width + 'px'; t.style.top = (r.bottom + 2) + 'px';

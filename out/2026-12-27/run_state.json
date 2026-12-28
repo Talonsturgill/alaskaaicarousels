@@ -124,7 +124,7 @@
       ]
     },
     "pixel_review": {
-      "status": "in_progress",
+      "status": "done",
       "round": 1,
       "artifacts": [
         "out/2026-12-27/final/",
@@ -134,8 +134,23 @@
       "note": "pre-critic fixes 05 King Salmon label, 08 Federal Register row last; critics round 1 briefed",
       "round1_repairs": "done: all 9 slides repaired, re-rendered, qa WARN 0 fails, gates synced; pixel room AT CAP, next flow critic (briefs/8-4-flow-critic-1.md)"
     },
-    "flow_review": "pending",
-    "assemble": "pending",
+    "flow_review": {
+      "status": "done",
+      "round": 1,
+      "artifacts": [
+        "out/2026-12-27/flow_review.json"
+      ],
+      "note": "flow round 1 applied (revision round 3 of 5): 04 bail point and mirrored section, 05 tonal lift, 03/06/07/08/09 weakest-frame repairs, edge teases, tonal arc PASS"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/final/carousel.pdf",
+        "out/2026-12-27/final/contact_sheet.png",
+        "out/2026-12-27/final/assemble_report.json"
+      ],
+      "note": "9 slides, vector, 11.64 MB"
+    },
     "scoring": "pending",
     "ship": "pending",
     "upgrade": "pending",
@@ -153,5 +168,6 @@
     "reader_output": "[]",
     "reason": "unavailable",
     "archive": "runs/2026-12-27/social_feedback.json = []"
-  }
+  },
+  "revision_rounds": 3
 }

@@ -26,7 +26,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <div class="t jb" id="kicker">THE 2025 PROPOSAL, IN THE FAA'S WORDS</div>
 <div class="t" id="head">The draft named Alaska<br>and asked about it.</div>
 <div class="t" id="quote">"it could, if adopted, affect intrastate<br>aviation in Alaska"</div>
-<div class="t" id="body">The FAA asked for comment on whether the rule should apply differently inside Alaska. That was 2025 proposal language.</div>
+<div class="t" id="body">The FAA asked for comment on whether the rule should apply differently inside Alaska.</div>
 <div class="t pl" id="lDil">Dillingham</div>
 <div class="t pl" id="lKS">King Salmon</div>
 <div class="t wl" id="lBB">Bristol Bay</div>
@@ -126,7 +126,7 @@ window.renderReady = (async () => {
     /* a world dome centred on the camera, so the horizon is continuous with the fogged land */
     const dome = new THREE.Mesh(new THREE.SphereGeometry(2000, 96, 192), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true, fog: false, depthWrite: false }));
     const dp = dome.geometry.attributes.position, dc = new Float32Array(dp.count * 3);
-    const zen = new THREE.Color('#08162A'), mid = new THREE.Color('#0B1A31'), hor = new THREE.Color('#283E58');
+    const zen = new THREE.Color('#0B1C34'), mid = new THREE.Color('#152B4B'), hor = new THREE.Color('#3C5875');
     for (let i = 0; i < dp.count; i++) {
       const e = Math.asin(Math.max(-1, Math.min(1, dp.getY(i) / 2000))) * 180 / Math.PI;
       const t = Math.pow(Math.max(0, Math.min(1, e / 18)), 0.75), c = (t < 0.35 ? hor.clone().lerp(mid, t / 0.35) : mid.clone().lerp(zen, (t - 0.35) / 0.65));
@@ -135,8 +135,8 @@ window.renderReady = (async () => {
     dome.geometry.setAttribute('color', new THREE.BufferAttribute(dc, 3));
     dome.position.set(cam0[0], CAMH, cam0[1]); dome.renderOrder = -10; R.scene.add(dome);
   }
-  R.scene.background = new THREE.Color('#1E3550');
-  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0030);
+  R.scene.background = new THREE.Color('#2A4562');
+  R.scene.fog = new THREE.FogExp2(new THREE.Color('#2A4562'), 0.0030);
 
   /* environment: the same twilight dome with one long low softbox ahead of the camera, which
    * is what the sheet and the water reflect as a streak */
@@ -195,10 +195,10 @@ window.renderReady = (async () => {
    * rises out of. Bank one near (off the bottom edge), bank two in the middle with the lit top
    * the quote sits on, bank three thin against the coast. Heights 0.7, 1.1, 0.4 km [design]. */
   const BANKS = [
-    { d0: 14, d1: 36, top: 0.7, layers: 9, alpha: 0.34, freq: 0.10 },
-    { d0: 27, d1: 78, top: 1.1, layers: 10, alpha: 0.24, freq: 0.06 },
-    { d0: 66, d1: 118, top: 0.4, layers: 7, alpha: 0.22, freq: 0.05 } ];
-  const cBody = AKSM.hex('#2C4C5E'), cTop = AKSM.hex('#4F7184'), cLit = AKSM.hex('#7E9DB0');
+    { d0: 14, d1: 36, top: 0.7, layers: 9, alpha: 0.48, freq: 0.10 },
+    { d0: 27, d1: 78, top: 1.1, layers: 10, alpha: 0.36, freq: 0.06 },
+    { d0: 66, d1: 118, top: 0.4, layers: 7, alpha: 0.30, freq: 0.05 } ];
+  const cBody = AKSM.hex('#34566A'), cTop = AKSM.hex('#62889C'), cLit = AKSM.hex('#A6C2D2');   /* lifted: 05 is the arc's lit peak */
   const fogMeshes = [];
   BANKS.forEach((B, bi) => {
     const TW = 384, TH = 256, dens = new Float32Array(TW * TH), wx = new Float32Array(TW * TH), wz = new Float32Array(TW * TH);
@@ -319,9 +319,10 @@ window.renderReady = (async () => {
     const bs = project(bbW[0], 0, bbW[1]);
     const lb = document.getElementById('lBB'); lb.style.left = (bs[0] - 60).toFixed(1) + 'px'; lb.style.top = (bs[1] + 10).toFixed(1) + 'px';
 
-    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.12, saturation: 0.72, contrast: 1.08,
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.30, saturation: 0.72, contrast: 1.08,
       lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.16,
       bloom: { threshold: 0.82, strength: 0.16, radius: 6 }, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+    { const r = document.getElementById('quote').getBoundingClientRect(); AKPOST.reserve(cx, [[r.left - 10, r.top - 6, r.width + 20, r.height + 12]], { color: '#0E2238', feather: 30, strength: 0.72 }); }
 
     /* the sheet's face: a faint cool sheen only beyond the lip, strongest just behind it, so the
      * clear layer reads as a surface without washing the bay under it; then the lip's lee and rim */
@@ -332,9 +333,9 @@ window.renderReady = (async () => {
         cx.lineTo(1100, 360); cx.lineTo(-20, 360); cx.closePath(); cx.clip();
         cx.globalCompositeOperation = 'screen';
         const ly = lipS[lipS.length >> 1][1];
-        const gs = cx.createLinearGradient(0, ly, 0, 380); gs.addColorStop(0, 'rgba(143,200,220,0.13)'); gs.addColorStop(0.2, 'rgba(143,200,220,0.045)'); gs.addColorStop(0.75, 'rgba(143,200,220,0.018)'); gs.addColorStop(1, 'rgba(143,200,220,0)');
+        const gs = cx.createLinearGradient(0, ly, 0, 380); gs.addColorStop(0, 'rgba(143,200,220,0.2)'); gs.addColorStop(0.2, 'rgba(143,200,220,0.07)'); gs.addColorStop(0.75, 'rgba(143,200,220,0.018)'); gs.addColorStop(1, 'rgba(143,200,220,0)');
         cx.fillStyle = gs; cx.fillRect(0, 360, 1080, ly - 340);
-        cx.filter = 'blur(12px)'; cx.strokeStyle = 'rgba(207,230,238,0.06)'; cx.lineWidth = 30;
+        cx.filter = 'blur(12px)'; cx.strokeStyle = 'rgba(207,230,238,0.12)'; cx.lineWidth = 34;
         cx.beginPath(); cx.moveTo(-20, ly - 150); cx.quadraticCurveTo(540, ly - 200, 1100, ly - 250); cx.stroke();
         cx.restore();
         const line = (P, w, col, blur) => { cx.save(); cx.lineWidth = w; cx.strokeStyle = col; cx.lineCap = 'round'; if (blur) cx.filter = 'blur(' + blur + 'px)';

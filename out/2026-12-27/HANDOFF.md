@@ -147,3 +147,13 @@
 - Binding: fact-checker f1 (cut "THE NOTICE NEVER NAMES ALASKA"), f2 ("SECTION 1205" label and plan sentence wrong), f3 ("unless waived" on the 50 percent row). naive-viewer n5 is also tagged FACT, so it can't be rejected.
 - WARNING: status reads round_cap 1, not 3. review-room is AT CAP (7.7 percent of run, flow-critic reserve), so the next plan score will probably release the plan. The director was told to make the plan pass on its own. Takes left: 11 of 18, revoices 0 of 2.
 - Next runner: `director_room.py submit 2026-12-27 debate out/2026-12-27/room/debate.json`. If a replan is owed: brief the fact-checker to re-sign narration_proposed.json (only if it exists) and revoice, then brief a velocity-producer (build) from room/replan.md to build reel/scene_plan.json and the animatic, `submit plan` and `submit animatic`, then the video-judge (`submit score`). Never touched slides/ or render/.
+
+## Phase 8 round 1 repairs
+- Phase 8 step 3 done: every round 1 critic fix applied to slides 01 to 09 (out/2026-12-27/slides/), all 9 re-rendered into render/, qa.py WARN 0 fails, final/ re-assembled (contact_sheet, pdf, thumbs).
+- Causes repaired: 01/05/09 sheets lost the fogged additive skin (05/09 now AKT.mat.glass at 0.08, 01 clear at 0.035), world sky domes on 01/05, visible casts; 02 sheet cut to the land, FR label has no leader; 07 strip is clear glass over continuous relief, Tanana engraved; 08 struck plate with lee contact band, 28 degree vector lay; 09 trim stops at the Canada boundary, Canada twilight relief, sea floor plane past the frustum.
+- Copy: 06/07/09 line breaks authored; copy.json slide 9 lines updated to "Where in Alaska would" / "one national drone rule fit least well?". copy_sync, aggregate, plan_drift, dossier, bespoke PASS. BUILD RECONCILIATION has 10 new rows for round 1.
+- 08 data-scale: 4 minor ticks within 12 px of dated ticks dropped (23 marks); keys now 1, 2, 3, 4,5, 6, 7.
+- Tonal arc WARN kept and reconciled: measured peak 07 (L* 45), not 05 (L* 18).
+- run_cost review-room: pixel room AT CAP, no pixel round 2; flow room open. Brief written: briefs/8-4-flow-critic-1.md (rounds used 2 of 5). Tonal census: briefs/8-4-tonal-census.txt.
+- Residuals: 01 foreground soft, 08 lower-left open sea, 09 sea-smoke busy, 01 milk-shell WARN at 0.035. ship_gate FAIL only because score_report.json is missing (expected).
+- Checkpoint saved to claude/checkpoint-2026-12-27 (note pixel_round1_repairs).

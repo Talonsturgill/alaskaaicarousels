@@ -2,7 +2,7 @@
   "run_dir": "out/2026-12-27",
   "render_report": "out/2026-12-27/render/render_report.json",
   "aggregates_file": "out/2026-12-27/aggregates.json",
-  "detected": 6,
+  "detected": 5,
   "declared": 6,
   "detections": [
     {
@@ -22,15 +22,6 @@
       "text": "ONE TICK, ONE DAY",
       "n": 1,
       "unit": "day"
-    },
-    {
-      "slide": 4,
-      "kind": "count",
-      "fragment": "1,320 pounds",
-      "at": 103,
-      "text": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
-      "n": 1320,
-      "subject": "pounds"
     },
     {
       "slide": 4,
@@ -79,6 +70,8 @@
   ],
   "subsets": [],
   "fails": [],
-  "warns": [],
+  "warns": [
+    "STALE declaration, no rendered string matches it: S4 'The August 7th, 2025 proposal kept most flights be' [from_claim]"
+  ],
   "verdict": "PASS"
 }

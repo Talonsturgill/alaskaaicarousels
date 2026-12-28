@@ -11,20 +11,21 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
 #head{left:80px;top:128px;width:860px;font-family:"Instrument Serif",serif;font-weight:400;font-size:96px;line-height:1.0;letter-spacing:-0.015em;color:#F4F8FF}
-#body{left:80px;top:350px;width:740px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF}
-#ann{font-size:24px;line-height:28px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A}
+#body{left:80px;top:350px;width:920px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF}
+#ann,#ann2{font-size:24px;line-height:28px;color:#DCE6EE;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A}
 .pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 8px #08162A,0 0 3px #08162A,0 0 1px #08162A}
 #stamp{left:80px;top:1226px;font-size:16px;line-height:20px;color:#A9B6C0;text-shadow:0 0 6px #050E1A,0 0 2px #050E1A}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-align:right;text-shadow:0 0 6px #050E1A}
 #site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-transform:none;text-shadow:0 0 6px #050E1A}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"one tick where the hairline meets the coast at the west end and the page tick","state":"present"}]'>
+<body data-ink='[{"hex":"#FFC72C","means":"one tick where the hairline meets the Bethel end of the cut, west, at the right, and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
-<div class="t jb" id="kicker">THE 2025 DRAFT, NOT THE FINAL</div>
+<div class="t jb" id="kicker">THE AUGUST 7TH, 2025 DRAFT, NOT THE FINAL</div>
 <div class="t" id="head">The draft's ceiling<br>followed the ground.</div>
-<div class="t" id="body">The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.</div>
+<div class="t" id="body">These are the draft's figures. The final may differ.</div>
 <div class="t jb" id="ann">400 FT ABOVE GROUND, THE DRAFT'S LINE</div>
+<div class="t jb" id="ann2">AIRCRAFT UP TO 1,320 LB</div>
 <div class="t pl" id="lBethel">Bethel</div>
 <div class="t pl" id="lMcGrath">McGrath</div>
 <div class="t pl" id="lDenali">Denali</div>
@@ -43,12 +44,12 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script src="@@ASSETS@@/js/akseasmoke.js"></script>
 <script>
 /* SLIDE 04. An engraved section of Alaska cut along Bethel, McGrath, Denali and Anchorage from the
- * state DEM: 30 km [design] of margin either side of 848 km gives 0.84 km a pixel across, the
- * vertical at 40 times [design] gives 21 m a pixel, so the draft's 400 ft (121.92 m) is a 5.8 px
+ * state DEM: 80 km [design] of margin past Bethel and 30 past Anchorage on 848 km gives 0.887 km a pixel, the
+ * vertical at 40 times [design] gives 22.2 m a pixel, so the draft's 400 ft (121.92 m) is a 5.5 px
  * gap between the ground and the lit hairline above it, the same everywhere. The cut face is a
  * white-line intaglio whose lay follows the ground, swells near the lit lip and thins into the
  * deep and the lee under the Alaska Range. */
-const SEED = AKSM.SEED + 4, BASE = 1010, MARGIN = 30, VX = 40, FT400 = 121.92;
+const SEED = AKSM.SEED + 4, BASE = 1010, MW = 80, ME = 30, VX = 40, FT400 = 121.92;
 const PTS = [['Bethel', [-161.7558, 60.7922]], ['McGrath', [-155.5958, 62.9564]], ['Denali', [-151.0063, 63.0691]], ['Anchorage', [-149.9003, 61.2181]]];
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -64,16 +65,16 @@ window.renderReady = (async () => {
   /* the polyline, interpolated on the sphere, km from the west end */
   const legs = []; let total = 0;
   for (let i = 0; i < 3; i++) { const dkm = d3.geoDistance(PTS[i][1], PTS[i + 1][1]) * 6371.0088; legs.push({ a: PTS[i][1], b: PTS[i + 1][1], d0: total, d: dkm, ip: d3.geoInterpolate(PTS[i][1], PTS[i + 1][1]) }); total += dkm; }
-  const KMPX = (total + 2 * MARGIN) / 1080, MPX = KMPX * 1000 / VX;            // km per px across, metres per px up
+  const KMPX = (total + MW + ME) / 1080, MPX = KMPX * 1000 / VX;            // km per px across, metres per px up
   const lonlatAt = km => {
     if (km <= 0) { const L = legs[0], t = km / L.d; return L.ip(t); }
     for (const L of legs) if (km <= L.d0 + L.d) return L.ip((km - L.d0) / L.d);
     const L = legs[2]; return L.ip(1 + (km - L.d0 - L.d) / L.d);
   };
-  const xOfKm = km => (km + MARGIN) / KMPX;
+  const xOfKm = km => (km + MW) / KMPX;
   const N = 1081, prof = new Float32Array(N), farP = new Float32Array(N), farQ = new Float32Array(N);
   for (let i = 0; i < N; i++) {
-    const km = i * KMPX - MARGIN, ll = lonlatAt(km), h = dem.sampleCubic(ll[0], ll[1]);
+    const km = i * KMPX - MW, ll = lonlatAt(km), h = dem.sampleCubic(ll[0], ll[1]);
     prof[i] = Math.max(0, isNaN(h) ? 0 : h);
     const f = d3.geoDestination ? null : null;
     let hm = 0, hm2 = 0;                                                            // the ranges behind the cut: highest ground 30 to 160 km off the line
@@ -177,17 +178,24 @@ window.renderReady = (async () => {
   cx.save(); cx.strokeStyle = '#8FE3F0'; cx.lineWidth = 1.6; cx.shadowColor = 'rgba(143,227,240,0.6)'; cx.shadowBlur = 4;
   cx.beginPath(); for (let x = 0; x <= 1080; x += 1.5) { const y = gyx(x) - OFF; x ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.restore();
 
+  /* THE VIEW FROM THE NORTH: the section is cut west to east and then seen from the north side,
+   * so Anchorage sits at the left and the cut runs out west past Bethel at the right edge, toward
+   * Bristol Bay on 05. The light stays on the west-facing slopes: a mirror, not a relight. */
+  { const tmp = document.createElement('canvas'); tmp.width = 2160; tmp.height = 2700; tmp.getContext('2d').drawImage(cv, 0, 0);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, 2160, 2700); cx.setTransform(-1, 0, 0, 1, 2160, 0); cx.drawImage(tmp, 0, 0); cx.restore(); }
   /* labels at each point's own position on the cut */
   const proj = AKSM.frameProj([-153, 62], 2.6, [540, 675]);
   const labs = {}, LL = [];
+  let ci0 = 0; for (let i = 0; i < N; i++) if (prof[i] > prof[ci0]) ci0 = i;
+  const ANCH_Y = gy(ci0) - OFF - 92;                                               // Anchorage sits above Denali's crest, clear of its slope
   PTS.forEach(([name, ll], i) => {
-    const km = i === 0 ? 0 : legs[i - 1].d0 + legs[i - 1].d, x = xOfKm(km), y = gyx(x);
+    const km = i === 0 ? 0 : legs[i - 1].d0 + legs[i - 1].d, xu = xOfKm(km), x = 1080 - xu, y = gyx(xu);
     AKGeo.place(proj, gaz, name, name.toUpperCase());
     const el = document.getElementById('l' + name), w = el.getBoundingClientRect().width;
     let lx = x - w / 2, ly = y - OFF - 48;
     cx.strokeStyle = 'rgba(169,182,192,0.9)'; cx.lineWidth = 1.2; cx.lineCap = 'butt';
-    if (lx < 80) { lx = 80; ly = y - OFF - 74; cx.beginPath(); cx.moveTo(x, y - OFF - 4); cx.lineTo(x, ly + 14); cx.lineTo(lx - 6, ly + 14); cx.stroke(); LL.push({ target: name + ' on the cut', at: [x, y], to: [x, y - OFF - 4], from: [lx - 6, ly + 14], label: name.toUpperCase() }); }
-    else if (lx + w > 1000) { lx = 1000 - w; ly = 742; cx.beginPath(); cx.moveTo(x, y - OFF - 4); cx.lineTo(x, ly + 14); cx.lineTo(1006, ly + 14); cx.stroke(); LL.push({ target: name + ' on the cut', at: [x, y], to: [x, y - OFF - 4], from: [1006, ly + 14], label: name.toUpperCase() }); }
+    if (lx < 80) { lx = 80; ly = ANCH_Y; cx.beginPath(); cx.moveTo(x, y - OFF - 4); cx.lineTo(x, ly + 14); cx.lineTo(lx - 6, ly + 14); cx.stroke(); LL.push({ target: name + ' on the cut', at: [x, y], to: [x, y - OFF - 4], from: [lx - 6, ly + 14], label: name.toUpperCase() }); }
+    else if (lx + w > 1000) { lx = 1000 - w; cx.beginPath(); cx.moveTo(x, y - OFF - 16); cx.lineTo(x, y - OFF - 4); cx.stroke(); }
     else { cx.beginPath(); cx.moveTo(x, y - OFF - 16); cx.lineTo(x, y - OFF - 4); cx.stroke(); }
     el.style.left = lx.toFixed(1) + 'px'; el.style.top = ly.toFixed(1) + 'px';
     labs[name] = [x, y];
@@ -195,19 +203,21 @@ window.renderReady = (async () => {
 
   /* the annotation and its leader to the hairline at Denali's crest */
   let ci = 0; for (let i = 0; i < N; i++) if (prof[i] > prof[ci]) ci = i;
-  const crest = [ci, gy(ci) - OFF];
+  const crest = [1080 - ci, gy(ci) - OFF];
   const ann = document.getElementById('ann'), aw = ann.getBoundingClientRect().width;
-  const ax = Math.max(80, crest[0] - aw - 50), ay = crest[1] - 150;
+  const a2 = document.getElementById('ann2'), aw2 = a2.getBoundingClientRect().width;
+  const ax = Math.min(1000 - Math.max(aw, aw2), crest[0] + 104), ay = crest[1] - 120;
   ann.style.left = ax + 'px'; ann.style.top = ay + 'px';
-  const from = [ax + aw - 70, ay + 34], to = [crest[0] - 2, crest[1] - 4];
+  a2.style.left = ax + 'px'; a2.style.top = (ay - 40) + 'px';
+  const from = [ax - 8, ay + 16], to = [crest[0] + 2, crest[1] - 6];
   cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1.2; cx.lineCap = 'butt';
   cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
   window.__akLeaders = [{ target: 'the hairline over Denali crest', at: crest, to: to, from: from, label: ann.textContent }].concat(LL);
   /* the label for Denali sits above the crest; keep it clear of the leader */
-  const dl = document.getElementById('lDenali'); dl.style.left = (crest[0] + 14) + 'px'; dl.style.top = (crest[1] - 40) + 'px';
+  const dl = document.getElementById('lDenali'); dl.style.left = (crest[0] - dl.getBoundingClientRect().width - 14) + 'px'; dl.style.top = (crest[1] - 40) + 'px';
 
   /* the dimension call at the west end, ticks on the ground and on the hairline */
-  const dx0 = 60, gw0 = gyx(dx0);
+  const dx0 = 1020, gw0 = gyx(1080 - dx0);
   cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1;
   cx.beginPath(); cx.moveTo(dx0 - 8, gw0 - OFF); cx.lineTo(dx0 + 8, gw0 - OFF); cx.moveTo(dx0 - 8, gw0); cx.lineTo(dx0 + 8, gw0); cx.stroke();
 
@@ -215,10 +225,10 @@ window.renderReady = (async () => {
     for (const id of ['site', 'coord']) { const q = document.getElementById(id).getBoundingClientRect(); AKPOST.reserve(cx, [[q.left - 4, q.top - 3, q.width + 8, q.height + 6]], { color: '#071726', feather: 18, strength: 0.55 }); } }
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.12, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
   /* the one gold tick: where the hairline meets the coast at the section's west end */
-  const gx = 14, gyy = gyx(gx) - OFF;
-  cx.fillStyle = '#FFC72C'; cx.fillRect(gx - 2, gyy - 10, 4, 20);
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [gx - 6, gyy - 14, 12, 28] });
-  window.__akAssert = [{ what: 'the draft 400 ft as the gap between ground and hairline, px', expect: 5.8, actual: +(FT400 / MPX).toFixed(3), tol: 0.15, unit: 'px' }];
+  const gx = 1080 - xOfKm(0), gyy = gyx(xOfKm(0)) - OFF;
+  cx.fillStyle = '#FFC72C'; cx.fillRect(gx - 2, gyy - 14, 4, 14);
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [gx - 6, gyy - 18, 12, 22] });
+  window.__akAssert = [{ what: 'the draft 400 ft as the gap between ground and hairline, px', expect: 5.5, actual: +(FT400 / MPX).toFixed(3), tol: 0.15, unit: 'px' }];
   window.__akMotifs = [{ what: 'the lit hairline riding the section at true offset', rect: [0, Math.round(crest[1] - 8), 1080, Math.round(BASE - crest[1] + 20)] }];
   return true;
 })();

@@ -11,7 +11,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
 #head{left:80px;top:110px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:78px;line-height:1.04;letter-spacing:-0.012em;color:#F4F8FF}
 #ask{left:80px;top:300px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:520;font-size:34px;line-height:40px;color:#A9B6C0;white-space:nowrap}
-#mark{left:120px;top:1180px;font-family:"Instrument Serif",serif;font-weight:400;font-size:52px;line-height:56px;letter-spacing:0.04em;color:#F4F8FF;text-shadow:0 0 14px rgba(5,14,26,.8)}
+#mark{left:600px;top:1176px;font-family:"Instrument Serif",serif;font-weight:400;font-size:52px;line-height:56px;letter-spacing:0.04em;color:#F4F8FF;text-shadow:0 0 14px rgba(5,14,26,.8)}
 #coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-align:right;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
 #site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A98A4;text-transform:none;text-shadow:0 0 6px #050E1A,0 0 12px #050E1A,0 0 2px #050E1A}
 </style></head>
@@ -33,11 +33,11 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script src="@@ASSETS@@/js/akseasmoke.js"></script>
 <script type="module">
 /* SLIDE 09, the close. The whole state's snow relief from the state DEM through an orthographic
- * camera tilted 30 degrees from vertical, looking north, 1 px = 2.3 km [design] across, relief 10x
+ * camera tilted 30 degrees from vertical, looking north, 1 px = 1.95 km [design] across, the state low and large, relief 10x
  * [design]. The clear sheet is laid down on the land only, 0.3 km [design] over a smoothed reading
  * of it, its edge a lit flange along the coast with a dark contact seam on the water. Sea-smoke in
  * the Gulf with lit tops. The gold trim is the full coast loop, still dashed on purpose. */
-const SEED = AKSM.SEED + 9, EXAG = 10, LIFT = 0.3, KPX = 2.3;
+const SEED = AKSM.SEED + 9, EXAG = 10, LIFT = 0.3, KPX = 1.95;
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('head'), { min: 72, max: 80, maxLines: 2 });
@@ -69,12 +69,12 @@ window.renderReady = (async () => {
   /* Canada: east of the 141st meridian and northeast of the panhandle boundary, read from the lon/lat */
   const caAt = (x, z) => { const p = proj.invert([x, z]); if (!p) return false; return p[0] > -141 && p[1] > 60.3 - 0.436 * (p[0] + 141); };
   const landY = (x, z) => { const h = hAt(x, z); const a = inAK(x, z); if (a > 0.5) return h > 0 ? h / 1000 * EXAG : 0.02;
-    if (caAt(x, z)) return h > 1 ? 0.02 + h / 1000 * EXAG * 0.35 : 0.02; return -0.05; };
+    if (caAt(x, z) && h > 1) return 0.02 + h / 1000 * EXAG * 0.6; return -0.05; };   // the Beaufort off the Yukon coast stays sea
 
   if (!AKT.webglOK()) { flat(); return finish(null); }
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 2 });
   const cam = new THREE.OrthographicCamera(-540 * KPX, 540 * KPX, 675 * KPX, -675 * KPX, 1, 8000);
-  const T0 = proj([-149.2, 64.6]), T = [T0[0], T0[1] + 160], tilt = 30 * Math.PI / 180, DIST = 3000;
+  const T0 = proj([-149.2, 64.6]), T = [T0[0] - 40, T0[1] - 110], tilt = 30 * Math.PI / 180, DIST = 3000;
   cam.position.set(T[0], Math.cos(tilt) * DIST, T[1] + Math.sin(tilt) * DIST);
   cam.up.set(0, 0, -1); cam.lookAt(T[0], 0, T[1]); cam.updateProjectionMatrix();
   R.camera = cam;
@@ -96,7 +96,7 @@ window.renderReady = (async () => {
 
   /* the land: a world grid over the state, snow on relief, tundra low, Canada dropped to sea */
   const NX = 1100, NZ = 1300, lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
-  const cSnow = lin('#D2DBE1'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72'), cSea = lin('#0B2033'), cCa0 = lin('#1A2633'), cCa1 = lin('#2A3845');
+  const cSnow = lin('#D2DBE1'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72'), cSea = lin('#0B2033'), cCa0 = lin('#12283C'), cCa1 = lin('#4A5661');
   const pos = new Float32Array(NX * NZ * 3), col = new Float32Array(NX * NZ * 3), idx = [], sIdx = [], land = new Uint8Array(NX * NZ);
   const sPos = new Float32Array(NX * NZ * 3);
   AK.reseed(SEED);
@@ -104,7 +104,7 @@ window.renderReady = (async () => {
     const x = B.x0 + (B.x1 - B.x0) * i / (NX - 1), z = B.z0 + (B.z1 - B.z0) * j / (NZ - 1), k = j * NX + i;
     const y = landY(x, z); pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
     let c = cSea;
-    if (y > 0 && inAK(x, z) <= 0.5) { c = cCa0.map((v, q) => v + (cCa1[q] - v) * AKSM.smooth(100, 2200, y / EXAG * 1000)); }
+    if (y > 0 && inAK(x, z) <= 0.5) { c = cCa0.map((v, q) => v + (cCa1[q] - v) * AKSM.smooth(100, 1800, y / EXAG / 0.6 * 1000)); }
     else if (y > 0) { land[k] = 1; const h = y / EXAG * 1000, n = AK.fbm2(x * 0.02, z * 0.02, { octaves: 3 }); const t = AKSM.smooth(20, 1400, h + n * 120);
       c = t < 0.5 ? cTun.map((v, q) => v + (cMid[q] - v) * t * 2) : cMid.map((v, q) => v + (cSnow[q] - v) * (t - 0.5) * 2); }
     col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
@@ -126,16 +126,18 @@ window.renderReady = (async () => {
   { const TW = 640, TH = 640, dens = new Float32Array(TW * TH), FB = { x0: B.x0 - 900, x1: B.x1 + 900, z0: B.z0 - 600, z1: B.z1 + 1400 };
     const nearLand = (x, z) => { let n = 0; for (const r of [40, 90, 160]) for (let a = 0; a < 8; a++) if (inAK(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r) > 0.5) n++; return n / 24; };
     for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const x = FB.x0 + (FB.x1 - FB.x0) * i / (TW - 1), z = FB.z0 + (FB.z1 - FB.z0) * j / (TH - 1);
-      if (inAK(x, z) > 0.3 || hAt(x, z) > 0 || caAt(x, z)) { dens[j * TW + i] = 0; continue; }
-      const n = 0.5 + 0.5 * AK.warp2(x * 0.004, z * 0.004, 0.9, { octaves: 4 });
+      if (inAK(x, z) > 0.3 || hAt(x, z) > 0) { dens[j * TW + i] = 0; continue; }
+      /* banks: long rolls laid across the wind from the northwest, each with a lit northwest top */
+      const ua = (x * 0.766 + z * 0.643), va = (-x * 0.643 + z * 0.766);
+      const n = 0.5 + 0.5 * (0.75 * AK.fbm2(ua * 0.0016, va * 0.0052, { octaves: 4 }) + 0.25 * AK.warp2(x * 0.004, z * 0.004, 0.9, { octaves: 3 }));
       const south = AKSM.smooth(T0[1] + 300, T0[1] + 1100, z) * 0.7 + 0.3;
       dens[j * TW + i] = Math.max(0, Math.min(1, (n - 0.25) * 1.7)) * (0.55 + 0.45 * Math.min(1, nearLand(x, z) * 3)) * south; }
-    const cBody = AKSM.hex('#2C4C5E'), cTop = AKSM.hex('#4F7184'), cLit = AKSM.hex('#7E9DB0');
+    const cBody = AKSM.hex('#2C4C5E'), cTop = AKSM.hex('#55788C'), cLit = AKSM.hex('#9FBCCD');
     for (let l = 0; l < 8; l++) { const lt = (l + 0.5) / 8, y = 6 * lt;
       const c = document.createElement('canvas'); c.width = TW; c.height = TH; const g = c.getContext('2d'), im = g.createImageData(TW, TH);
       for (let k = 0; k < TW * TH; k++) { const a = AKSM.smooth(lt - 0.12, lt + 0.06, dens[k]); if (a <= 0) continue;
         const gx = dens[Math.min(TW * TH - 1, k + 1)] - dens[Math.max(0, k - 1)], gz = dens[Math.min(TW * TH - 1, k + TW)] - dens[Math.max(0, k - TW)];
-        const topness = AKSM.smooth(0.3, 1, lt), face = Math.max(0, -(gx * 0.8 + gz * 0.6) * 6);
+        const topness = AKSM.smooth(0.3, 1, lt), face = Math.max(0, -(gx * 0.707 + gz * 0.707) * 9);
         const cc = AKSM.mix(AKSM.mix(cBody, cTop, topness), cLit, Math.min(1, 0.2 + face) * topness * 0.85);
         im.data[k * 4] = cc[0]; im.data[k * 4 + 1] = cc[1]; im.data[k * 4 + 2] = cc[2]; im.data[k * 4 + 3] = Math.round(255 * a * 0.36); }
       g.putImageData(im, 0, 0); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = false;
@@ -172,6 +174,13 @@ window.renderReady = (async () => {
     cx.save(); cx.lineJoin = 'round'; cx.globalCompositeOperation = 'screen';
     cx.strokeStyle = 'rgba(143,227,240,0.14)'; cx.lineWidth = 5; cx.filter = 'blur(2px)'; runs.forEach(P => { path(P, -1); cx.stroke(); });
     cx.filter = 'none'; cx.strokeStyle = 'rgba(143,227,240,0.6)'; cx.lineWidth = 1.2; runs.forEach(P => { path(P, -1); cx.stroke(); }); cx.restore();
+    /* the sheet laid down: one long specular streak from the key across the state, clipped to the land */
+    { const ring = main0().map(([lon, lat]) => { const w = proj([lon, lat]); return project(w[0], LIFT * EXAG * 0.5, w[1]); });
+      cx.save(); cx.beginPath(); ring.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.clip();
+      cx.globalCompositeOperation = 'screen'; cx.filter = 'blur(18px)';
+      const g = cx.createLinearGradient(140, 520, 980, 980); g.addColorStop(0, 'rgba(207,230,238,0)'); g.addColorStop(0.35, 'rgba(207,230,238,0.2)'); g.addColorStop(0.55, 'rgba(230,240,246,0.26)'); g.addColorStop(0.8, 'rgba(207,230,238,0.06)'); g.addColorStop(1, 'rgba(207,230,238,0)');
+      cx.strokeStyle = g; cx.lineWidth = 70; cx.beginPath(); cx.moveTo(140, 560); cx.quadraticCurveTo(560, 700, 980, 900); cx.stroke();
+      cx.restore(); cx.filter = 'none'; }
     /* the Canada boundary as a hairline only */
     cx.save(); cx.strokeStyle = '#46545F'; cx.lineWidth = 1; { const bp = []; main0().forEach(([lon, lat]) => { const w = proj([lon, lat]); if (borderAt(w[0], w[1])) bp.push(project(w[0], LIFT * EXAG * 0.5, w[1])); else if (bp.length) { path(bp, 0); cx.stroke(); bp.length = 0; } }); if (bp.length) { path(bp, 0); cx.stroke(); } } cx.restore();
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, saturation: 0.75, contrast: 1.07, lift: [0.004, 0.008, 0.016], vignette: 0.16,

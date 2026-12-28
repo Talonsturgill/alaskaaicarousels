@@ -78,6 +78,13 @@
    "event": "notes",
    "role": "critic-craft",
    "count": 16
+  },
+  {
+   "at": "2026-12-28T09:41:39Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 41
   }
  ],
  "review_round": 0,
@@ -85,5 +92,9 @@
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
- "animatic_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334"
+ "animatic_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334",
+ "needs_replan": true,
+ "panel_done": true,
+ "director": "director",
+ "debate_plan_sha": "e6ee15f23a0c0804d29aeb464ab059d5d301d04d0fdf3cbbcd00ccaec00e2334"
 }

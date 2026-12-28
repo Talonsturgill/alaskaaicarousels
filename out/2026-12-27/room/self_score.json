@@ -1,0 +1,263 @@
+{
+ "plan": "scene_plan_v2.json",
+ "by": "director",
+ "note": "The director's own check against VIDEO_PLAYBOOK section 8. It is not the judge's score.",
+ "hard_fails": {
+  "H1": {
+   "status": "clear",
+   "evidence": "s1-a: frame 0 holds the 165, the ruler mid-run and Alaska's map with the gold page"
+  },
+  "H2": {
+   "status": "clear",
+   "evidence": "voice_timing: first word 0.15s, music in_at_frame 0"
+  },
+  "H3": {
+   "status": "clear",
+   "evidence": "stake.words 'One hundred sixty five days in review' spoken by 2.25s, on screen 0.0s with Alaska and the gold section in picture, 'Alaska's' at 2.42s"
+  },
+  "S2": {
+   "status": "clear",
+   "evidence": "links BUT, BUT, THEREFORE, THEREFORE, BUT, END"
+  },
+  "P1": {
+   "status": "clear",
+   "evidence": "validate: every word in one line, 15 shots end to end 0 to 35.0s"
+  },
+  "P2": {
+   "status": "clear",
+   "evidence": "every action peak within 0.3s of its word on both the estimate and transcript.json (midpoint cues)"
+  },
+  "P4": {
+   "status": "clear",
+   "evidence": "every label names the words it shows. The share row carries 'drone grants' as the card's terms, kept for f3"
+  },
+  "P7": {
+   "status": "clear",
+   "evidence": "muted: open ruler, then cap shut, then page bounced off a sealed cover, then routes inside the border, then dashed box against solid dated box"
+  },
+  "C1": {
+   "status": "clear",
+   "evidence": "clause has verb, objective, obstacle and peak_s in every appearance"
+  },
+  "C2": {
+   "status": "clear",
+   "evidence": "clause named in l1 'Alaska's clause' and acts only on spoken words or reacts to the line's subject (s2-b, s6-a, s6-c)"
+  },
+  "C4": {
+   "status": "clear",
+   "evidence": "no pose timers. Every clause action peaks on a word"
+  },
+  "M1": {
+   "status": "clear (plan), render check owed",
+   "evidence": "every camera easing standard. V0Rule.tsx must use no linear position, scale or rotation"
+  },
+  "A1": {
+   "status": "n/a at plan, render check owed",
+   "evidence": "sound_check at render"
+  },
+  "A2": {
+   "status": "clear",
+   "evidence": "music.in_at_frame 0"
+  },
+  "A3": {
+   "status": "n/a at plan, render check owed",
+   "evidence": "sfx at -26 dB, voice 21.2 dB over music in the animatic"
+  },
+  "A5": {
+   "status": "clear",
+   "evidence": "five effects, none overlapping"
+  },
+  "A7": {
+   "status": "clear",
+   "evidence": "each effect sits on an action peak or label (1.832, 6.526, 11.899, 19.996, 31.638)"
+  },
+  "A9": {
+   "status": "clear",
+   "evidence": "music.real_ending true"
+  },
+  "T1": {
+   "status": "n/a at plan, render check owed",
+   "evidence": "captions off in this kit, caption_chunk per shot word for word"
+  },
+  "T2": {
+   "status": "clear",
+   "evidence": "max 12.8 chars a second (s6-a)"
+  },
+  "T4": {
+   "status": "clear (plan), render check owed",
+   "evidence": "all text inside x 120 to 900, y 240 to 1248 by spec in replan.md"
+  },
+  "T5": {
+   "status": "clear (plan), render check owed",
+   "evidence": "every label 48px or more, the chip 48px, no ghosted text"
+  },
+  "L1": {
+   "status": "clear",
+   "evidence": "last line l6 is the payoff, the film ends 0.9s after its last word, no outro"
+  },
+  "D1": {
+   "status": "clear",
+   "evidence": "every shot names its words and lands within 0.3s"
+  },
+  "D2": {
+   "status": "clear",
+   "evidence": "the only character acts in every shot it is in"
+  },
+  "D4": {
+   "status": "n/a at plan, render check owed",
+   "evidence": "motion_check at render. Every shot has a live action"
+  },
+  "D9": {
+   "status": "clear",
+   "evidence": "no AND THEN links"
+  },
+  "FACT": {
+   "status": "clear",
+   "evidence": "f1 cut, f2 relabelled with the plan sentence fixed, f3 waiver words on the row. Every label traces to C01 to C22"
+  }
+ },
+ "items": {
+  "hook_test": {
+   "pts": 8,
+   "pass": true,
+   "evidence": "Q1 a federal drone rule's Alaska section has waited 165 days. Q2 Alaska's own section (gold page on the map, 'Alaska's' 2.42s). Q3 did it survive (KEPT OR CUT? 4.97s). Q4 the 165, the ruler in motion and the map at 0.0s. Risk: Q2 names who, not a gain or loss, so a strict judge may say no (beats/narration l1)"
+  },
+  "hook_concrete_noun": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "l1 '165 days', 'clause'"
+  },
+  "hook_answered": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "hook_answered_at_s 14.832, s3-c lens frosts over Alaska's slot on 'read', payoff s6-c returns to it"
+  },
+  "first_change_1_5s": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "s1-a DAYS IN REVIEW at 1.399s, scan head moving from frame 0"
+  },
+  "nothing_off_hook": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "s1-a holds only the 165, the ruler, Alaska and the gold page"
+  },
+  "links_but_therefore": {
+   "pts": 5,
+   "pass": true,
+   "evidence": "BUT, BUT, THEREFORE, THEREFORE, BUT"
+  },
+  "stake_line": {
+   "pts": 3,
+   "pass": false,
+   "evidence": "narration l4 'could affect intrastate aviation in Alaska' names who is touched but no gain or loss. The picture (s4-b towns, s6-b Tribal governments) can't add a direction the sources don't give. Fixing it needs new words (beats/voice)"
+  },
+  "one_fact_per_sentence": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "each line adds one fact: length, end date, unpublished, draft said, FAA asked, grant date"
+  },
+  "three_metaphors": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "key_idea_metaphors: three candidates and the reason for the gold page"
+  },
+  "adds_beyond_words": {
+   "pts": 6,
+   "pass": true,
+   "evidence": "every what_it_adds_beyond_the_words names a where, whose or what-it-means the line lacks (e.g. s4-b intrastate as routes inside the border)"
+  },
+  "no_static_line_over_3s": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "longest shot 3.84s (payoff hold) with events at 31.4, 31.64, 32.96 and a pull back. s5-b 3.76s has events at 24.44 and 25.32"
+  },
+  "one_signal_per_word": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "printed labels don't animate on the action's word. Text entrances sit 10 frames or more from action peaks (s4-b 19.31/19.65/19.996, s5-b 24.44/25.32)"
+  },
+  "pairs_mean": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "s1-b/s1-c out of draft vs shut final. s2-a/s2-b review closed vs cover still shut. s3-c/s4-a can't read vs can read. s4-b/s5-a routes inside vs one national sheet. s6-a/s6-c blank vs dated"
+  },
+  "sound_off_ease": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "dashed vs solid box language set in s3-a/s3-b and paid in s6-a/s6-c, the page bouncing off the clasp"
+  },
+  "verb_objective_obstacle": {
+   "pts": 5,
+   "pass": true,
+   "evidence": "one objective and one obstacle across 10 appearances, verbs physical"
+  },
+  "entrances_fit": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "E1 throughout. The page carries across cuts and never re-enters"
+  },
+  "recurring_job": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "the gold page is only ever Alaska's section, wanting into the final rule"
+  },
+  "moving_holds_one_focal": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "page breathes in holds. One focal motion per word, spec in replan.md"
+  },
+  "lengths_vary_payoff_hold": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "1.41 to 3.84s, every 10s window at least 2x, s6-c named hold"
+  },
+  "half_cuts_carry": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "13 of 14 cuts carry a matched shape, a continued move or a held anchor. s5-b to s6-a is a named topic turn with the page held"
+  },
+  "ambient_quarter": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "0 of 15 shots ambient only"
+  },
+  "j_l_cuts": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "J at s1-c to s2-a and s2-b to s3-a, L at s5-b to s6-a, music carries every cut"
+  },
+  "effects_count_reason": {
+   "pts": 4,
+   "pass": true,
+   "evidence": "5 effects in 35s (6.4 per 45s), each with a why"
+  },
+  "downbeats_real_ending": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "all 14 cuts on music beats, real ending"
+  },
+  "pace_pause": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "164.4 wpm, 0.6s pause before the payoff line l6"
+  },
+  "loops_to_frame_0": {
+   "pts": 3,
+   "pass": true,
+   "evidence": "s6-c ends on the closed ruler and gold page in frame 0's place"
+  },
+  "length_l3": {
+   "pts": 2,
+   "pass": true,
+   "evidence": "length_s 35.0"
+  }
+ },
+ "total": 97,
+ "bar": 85,
+ "verdict": "no hard fail, 97 of 100",
+ "risks": [
+  "hook_test Q2 (no gain or loss in the first 3s of words)",
+  "T4/T5/M1/D4 are render checks the producer must meet in V0Rule.tsx"
+ ]
+}

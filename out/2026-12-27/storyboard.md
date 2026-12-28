@@ -130,6 +130,7 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 - ruler label `DECEMBER 22ND` (C01)
 - ruler label `FEDERAL REGISTER, NOT YET` (C06)
 - ruler scale `ONE TICK, ONE DAY` [design]
+- scale stamp `LIFT NOT TO SCALE` [design]
 - counter `02 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage, gazetteer)
 - site fixture `alaskaaihq.com`
@@ -193,11 +194,12 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 
 1. **Beat.** What the draft set, drawn at true thickness over Alaska. Inherits "what did the draft set?", plants "did the FAA see Alaska in it?"
 2. **COPY**
-- kicker `THE 2025 DRAFT, NOT THE FINAL` (C08)
+- kicker `THE AUGUST 7TH, 2025 DRAFT, NOT THE FINAL` (C08)
 - headline line 1 `The draft's ceiling` (C13)
 - headline line 2 `followed the ground.` (C13)
-- body `The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.` (C08, C12, C13), 29 words
+- body `These are the draft's figures. The final may differ.` (C08, C12, C13), 9 words
 - annotation `400 FT ABOVE GROUND, THE DRAFT'S LINE` (C13)
+- annotation `AIRCRAFT UP TO 1,320 LB` (C12)
 - section label `Bethel` (gazetteer)
 - section label `McGrath` (gazetteer)
 - section label `Denali` (gazetteer)
@@ -234,7 +236,7 @@ Per-frame craft checks (plan.md standing weakness): (1) every dossier names its 
 - headline line 1 `The draft named Alaska` (C10, C11)
 - headline line 2 `and asked about it.` (C11)
 - quote `"it could, if adopted, affect intrastate aviation in Alaska"` (C10 verbatim)
-- body `The FAA asked for comment on whether the rule should apply differently inside Alaska. That was 2025 proposal language.` (C11, C10), 19 words
+- body `The FAA asked for comment on whether the rule should apply differently inside Alaska.` (C11, C10), 14 words
 - water label `Bristol Bay` (gazetteer)
 - place label `Dillingham` (gazetteer)
 - place label `King Salmon` (gazetteer)
@@ -426,6 +428,15 @@ Every dossier number the build changed, measured off the renders (Phase 7 build,
 | 07 | headline three lines, strip a raised slab in the relief, rivers cut | headline two authored lines at about 74 px, body at y 350 with the deadline in 600 weight, strip drawn as clear glass over the relief (2 px refraction, rims, soft 18 px cast), the Tanana engraved below the strip | pixel round 1: opaque slab, hard cast terminator, eventless lower third |
 | 08 | struck plate with an outer drop shadow, 0 degree lay, keys 1, 2, 3, 4 5, 6, 7, phantom dash under row 8 | seam pair and inner rims with a 12 px lee contact band, 28 degree vector lay, keys 1, 2, 3, 4,5, 6, 7, minor ticks within 12 px of a dated tick dropped (23 declared marks), row 8 mark a 4 on 4 run past tick 7, text column x 484, frame centre [560, 1060] | pixel round 1: raised panel, row 8 read as a drained legend swatch, aliasing |
 | 09 | sheet body 0.12 with additive skin, trim on the main ring including the Canada boundary, Canada dropped to sea | AKT.mat.glass sheet at 0.08, trim 6 on 7 at 2.5 px on every ring with the boundary as a #46545F hairline, Bristol Bay arc at 3 px full gold, Canada in low twilight relief, sea floor plane past the frustum, state 160 km up the frame, Gulf sea-smoke, headline break before "one" | pixel round 1: milk, island aliasing, the black Canada block and the background seam |
+| 04 | kicker `THE 2025 DRAFT, NOT THE FINAL`, 29 word body, section west to east, margin 0 | kicker names August 7th, 2025, body cut to 9 words with 1,320 lb moved to an annotation at the crest, section mirrored to the view from the north (Anchorage left, Bethel right), margins 80 west and 30 east so the 400 ft line is 5.5 px at 22.2 m per px, gold tick at Bethel | flow round: the bail point, the camera move from 03 and the rhythm |
+| 05 | fog tops dim, L* 18 | fog banks lifted (alphas 0.48, 0.36, 0.30), exposure 0.30, brighter dome, L* 27; body loses "That was 2025 proposal language."; feathered reserve under the quote | flow round: tonal arc peak and rhythm; the reserve fixes worst-point contrast on the brighter fog |
+| 03 | hachure on a coarse grid, warp2 sea smoke | hachure on a 4 px grid low-passed twice, interval 30, fall-line strokes in bands with the terminator left clean; Bering waterlines from a distance transform; 02's day ruler leads in from the left edge | flow round: weakest frame and the warp2 texture shared across frames |
+| 06 | warp2 fog, contours every 40 m | flat graded veil, contours 40 m to 600 m then 120 m, rings under 40 points dropped, glint a gold dash along the coast through the dot; 05's lip enters as a fading cyan hairline | flow round: weakest frame and the 05 to 06 tease |
+| 07 | state DEM, river engraved, L* 45 | corridor149 DEM smoothed, projection centred 64.84N 147.72W at 0.5 km per px, river cut, darker albedo, exposure -0.3, L* 31 | flow round: projection consistency, weakest frame, tonal arc |
+| 08 | struck plate with seam pair | frosted clear cartouche (2.5 px blur, 0.70 dimming, sheen, SE cast outside it, NW rim, SE bevel), projection centred 58.30N 134.42W at 0.4 km per px, groove leads in from the left edge, tick keys on dark plates | flow round: consistency, weakest frame, 07 to 08 tease; the cast now sits outside the sheet |
+| 09 | ortho at 2.3 km per px | 1.95 km per px, reframed 40 px left and 110 px up, Canada at 0.6 lift with a muted ramp, banked sea smoke, specular streak clipped to the main ring, wordmark at x 600, y 1176 | flow round: weakest frame and Canada polish |
+| 02 | no scale stamp | `LIFT NOT TO SCALE` stamp at x 80, y 1252; Canada ramp to #4A5661 | flow round polish, matches 01 and 05 |
+| 05, 07 | measured peak 07 (L* 45) | peak back on 05 among the planned frames: 05 L* 27 (2nd of 9), 07 L* 31, 06 darkest at 10; tonal_arc_check PASS | flow round tonal arc |
 
 Planned elements that did not ship: 07's Yukon (the Tanana ships engraved below the strip). Everything else in the dossiers shipped as planned.
 
@@ -434,16 +445,16 @@ Planned elements that did not ship: 07's Yukon (the Tanana ships engraved below 
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-27. Do not hand-write these lines.
 [PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 19 warns
+[WARN] qa.py          WARN, 0 fails, 32 warns
 [PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 21 table row(s), 5342 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 30 table row(s), 7796 chars
 [PASS] caption_check  PASS, 874 chars, hook 105, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-27 and the docket
-[PASS] copy_sync      copy_sync_check: PASS -- 88 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
-[PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 6 declared -> out/2026-12-27/aggregate_report.json
+[PASS] copy_sync      copy_sync_check: PASS -- 90 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 5 aggregate assertion(s) detected, 6 declared -> out/2026-12-27/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 25 claims indexed, 0 declared counts checked, 5 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
-[WARN] tonal_arc      peak: the plan puts it on 05, and 05 measures L* 18.4, 4th of 9 by lightness; 07 holds that place at L* 44.8. Re-key 05 or say in the reconc
-[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.096 (fail at 0.60), max pair 0.308, drawn share 64% (107 drawn vs 59 block
+[PASS] tonal_arc      brightest 07, darkest 06, span 20.2 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.092 (fail at 0.60), max pair 0.248, drawn share 66% (115 drawn vs 59 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead faa-part108-bvlos-oira, primary event 5 day(s) old; 0 rejected
@@ -452,7 +463,7 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard prints the injection Available Capacity cell as "0]" again (read directly at https://cingsa.com/operations/PublicDashBoard.html at 2026-12-28T06:16Z, reading stamped 12/27/2026 16:00, with Injection Compressor B down for maintenance). The collector correctly refuses the malformed value and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable rather than inferring a number, so the collection exits 5 after verifying storage independently. Inventory for December 27th, 7.53 Bcf, is verified, committed and live.
 [WARN] cron_health    UNRESOLVED external blockers: gaswatch.yml:completion, gaswatch.yml:steps
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-27 (540 generated files)
-[PASS] assemble       9 slides, pdf vector 11.19 MB, 9 thumbs, sources verified
+[PASS] assemble       9 slides, pdf vector 11.64 MB, 9 thumbs, sources verified
 [n/a ] score          score_report.json missing
 [FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
 [PASS] artifacts      every named artifact present, JSON parses, 9 slides valid

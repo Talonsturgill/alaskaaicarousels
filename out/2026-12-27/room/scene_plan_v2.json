@@ -1,0 +1,505 @@
+{
+ "film_id": "deck-reel-2026-12-27",
+ "edition": "2026-12-27",
+ "fps": 30,
+ "planned_utc": "2026-12-28T09:45:00Z",
+ "proposition": "The FAA drone rule cleared 165 days of White House review on December 22nd, but its text isn't published, so whether it keeps the 2025 draft's Alaska section is unknown, while the drone grants open to governments including Tribal ones have a fixed date of February 19th, 2027.",
+ "payoff_frame": "The grant due box solid and dated February 19th, 2027, 5 P.M. Eastern, above the sealed final rule whose PUBLISHED box is still dashed and empty, with Alaska's gold page still waiting outside it and the closed 165 day ruler where frame 0 has it.",
+ "hook_question": "Did Alaska's clause survive 165 days of White House review?",
+ "hook_answered_at_s": 14.832,
+ "voice": {
+  "sha256": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
+  "timing": "out/2026-12-27/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "One hundred sixty five days in review",
+  "on_screen_s": 0.0,
+  "shot_id": "s1-a"
+ },
+ "protagonist": {
+  "cast_id": "clause",
+  "named_in_line": "l1",
+  "objective": "Get into the final drone rule.",
+  "obstacle": "The final text is sealed until it is published."
+ },
+ "cast": [
+  {
+   "cast_id": "clause",
+   "role": "the 2025 draft's Alaska section, drawn as a gold page cut to Alaska's shape, at least 35 percent of frame height in its key shot",
+   "named_in_line": "l1",
+   "named_words": "Alaska's clause"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a gold page cut to Alaska's shape, lifted out of the open 2025 draft and kept outside a sealed final rule",
+   "a ruler of 165 day ticks whose end cap slams shut while the PUBLISHED box beside it stays dashed and empty",
+   "a clear national grid sheet over Alaska whose Alaska piece could be re-cut to its own spacing"
+  ],
+  "chosen": "The gold Alaska page as the one character, because it is the clause the hook names, it can want something (to get into the final rule) and be blocked by something (the sealed cover), and it reads at phone size. The ruler and the grid sheet stay as its props, never as rival subjects."
+ },
+ "notes": "Replan v2 after the first-look room. One space: a dark desk with Alaska's map, the open 2025 draft on the left and the sealed final rule on the right. Every shot is a new angle in that space, so there are no card-to-card scene jumps. The gold Alaska page is on screen from frame 0 to the last frame except the two eligibility inserts and the lens pov. A dashed empty box always means a date nobody has. A solid gold box always means a fixed date. No per-shot header. One ILLUSTRATION chip at 48px. All text inside x 120 to 900, y 240 to 1248, at least 48px. The lower frame carries the map, the documents and the ruler, never text. Cue times are the midpoint of the syllable estimate and the real take where the two differ by more than 0.3s, so each cue sits within 0.3s of both (one exception noted on s6-b/gov).",
+ "music": {
+  "track_id": "lyvo_vice",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "bpm": 127.7,
+  "skip_s": 227.3,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [0.14, 0.61, 1.08, 1.55, 2.02, 2.49, 2.96, 3.43, 3.9, 4.37, 4.84, 5.31, 5.78, 6.25, 6.72, 7.19, 7.66, 8.13, 8.6, 9.07, 9.54, 10.01, 10.48, 10.95, 11.42, 11.89, 12.36, 12.83, 13.3, 13.77, 14.24, 14.71, 15.18, 15.65, 16.12, 16.59, 17.06, 17.53, 18.0, 18.47, 18.94, 19.41, 19.88, 20.35, 20.82, 21.29, 21.76, 22.23, 22.7, 23.17, 23.64, 24.11, 24.58, 25.05, 25.52, 25.99, 26.46, 26.93, 27.4, 27.87, 28.34, 28.81, 29.28, 29.75, 30.22, 30.69, 31.16, 31.63, 32.1, 32.57, 33.04, 33.51, 33.98],
+  "downbeats": [0.61, 2.49, 4.37, 6.25, 8.13, 10.01, 11.89, 13.77, 15.65, 17.53, 19.41, 21.29, 23.17, 25.05, 26.93, 28.81, 30.69, 32.57]
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "The rule spent 165 days in review and the draft's Alaska clause is in limbo.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One hundred sixty five days in review, Alaska's clause from the draft drone rule is in limbo.",
+     "start_s": 0.15,
+     "end_s": 5.45,
+     "accent_word": "clause",
+     "accent_word_s": 3.07,
+     "claim_ids": ["C03", "C01", "C04", "C09", "C10"],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 2.49,
+       "purpose": "Puts the 165 days on a ruler the viewer watches fill, over the state whose section is waiting on them",
+       "what_the_viewer_sees": "Frame 0 already holds a huge serif 165 at the top, a ruler of day ticks under it with a gold scan head mid-run, and below, filling the lower half, Alaska's map with a gold page in the state's shape lying on it. DAYS IN REVIEW lands under the 165 on days, and the scan head lights the last tick on review while the ruler's right end stays open.",
+       "what_it_adds_beyond_the_words": "Whose wait it is: the gold Alaska page under the ruler, already on frame 0, so the count is about a part of the rule cut to the state.",
+       "action": {"who": "gold scan head", "verb": "runs the ruler and lights the 165th tick", "peak_s": 1.832, "peak_word": "review"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "n165", "carries_words": "One hundred sixty five days", "text_on_screen": "165"},
+        {"id": "days", "carries_words": "days in review", "text_on_screen": "DAYS IN REVIEW", "at_s": 1.399},
+        {"id": "page0", "carries_words": "Alaska's clause"}
+       ],
+       "camera": {"angle": "wide", "move": "slow push down toward the map from review", "motivated_by": "The next words name Alaska, so the frame leans toward the state as the count finishes.", "easing": "standard"},
+       "carry_into_next_cut": "The gold scan head drops off the ruler's end into the gold page on the map, a matched gold shape and continued downward motion across the cut.",
+       "transition": "cut on action",
+       "sound": [{"type": "sfx", "kind": "tick", "what": "dry counter click as the 165th tick lights", "at_s": 1.832, "why": "The count completing is the hook's number landing.", "gain_db": -26}],
+       "caption_chunk": "165 days in review",
+       "framing": "wide",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 2.49,
+       "duration_s": 1.88,
+       "purpose": "Makes Alaska's clause a thing you can see: a gold page cut to the state, lifting out of the draft rule",
+       "what_the_viewer_sees": "Close on the gold Alaska page, about 40 percent of frame height, its corner already curling. On clause it peels up off the map with a soft shadow growing under it, and 2025 DRAFT, ALASKA SECTION lands beside it on draft.",
+       "what_it_adds_beyond_the_words": "That the clause is a whole section of the 2025 proposal shaped to one state, the one that cites a 1996 law telling the FAA to weigh how far Alaska isn't served by anything but aviation.",
+       "action": {"who": "gold Alaska page", "verb": "peels up off the map", "peak_s": 3.06, "peak_word": "clause"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "Alaska's clause", "verb": "peels up off the map and lifts toward the sealed final rule", "peak_s": 3.06, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "entrance_why": "It lay on the map from frame 0, so it is already there and already curling when the cut lands.", "eyeline": "Its lifted edge points right, toward the sealed rule it wants."}
+       ],
+       "props_and_labels": [
+        {"id": "draft", "carries_words": "from the draft drone rule", "text_on_screen": "2025 DRAFT, ALASKA SECTION", "at_s": 3.701}
+       ],
+       "camera": {"angle": "close", "move": "rises with the page", "motivated_by": "Following the page as it lifts.", "easing": "standard"},
+       "carry_into_next_cut": "The page is still rising when the cut lands and keeps rising in the wider frame (continued motion).",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "Alaska's clause",
+       "framing": "close",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 4.37,
+       "duration_s": 1.41,
+       "purpose": "Shows limbo as a place between two documents: out of the draft, not let into the final",
+       "what_the_viewer_sees": "Wider: the open 2025 draft on the left with an Alaska-shaped hole in its page, the sealed final rule on the right with a clasp and the same shape dashed on its cover, and the gold page hanging between them. On limbo it swings between the two and KEPT OR CUT? lands above it.",
+       "what_it_adds_beyond_the_words": "Where the section came from and where it is trying to go, and that the door it needs is shut.",
+       "action": {"who": "gold Alaska page", "verb": "swings between the open draft and the sealed final rule", "peak_s": 4.967, "peak_word": "limbo"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "is in limbo", "verb": "swings between the open draft and the sealed final rule", "peak_s": 4.967, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "entrance_why": "Carried across the cut mid-lift from s1-b.", "eyeline": "Faces the sealed rule."}
+       ],
+       "props_and_labels": [
+        {"id": "hole", "carries_words": "draft"},
+        {"id": "folder", "carries_words": "drone rule", "text_on_screen": "FINAL RULE"},
+        {"id": "limbo", "carries_words": "is in limbo", "text_on_screen": "KEPT OR CUT?", "at_s": 4.967}
+       ],
+       "camera": {"angle": "medium", "move": "eases right toward the sealed rule", "motivated_by": "The page wants the rule on the right, and the next line is about that rule.", "easing": "standard"},
+       "carry_into_next_cut": "Held anchor: the sealed rule stays in place and the next shot pushes onto the ruler lying along its spine. The voice's But starts under this shot (J cut).",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "in limbo",
+       "framing": "medium",
+       "scene": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "The White House finished reviewing the FAA drone rule on December 22nd.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But the White House finished reviewing the FAA drone rule December twenty second.",
+     "start_s": 5.75,
+     "end_s": 10.07,
+     "accent_word": "finished",
+     "accent_word_s": 6.535,
+     "claim_ids": ["C01", "C05"],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.78,
+       "duration_s": 1.88,
+       "purpose": "Turns the open count from the hook into a closed one, so the But reads as the review ending",
+       "what_the_viewer_sees": "Insert on the 165 tick ruler lying along the sealed rule's spine, its right end open as in frame 0. On finished a gold end cap slams down on the scan head and WHITE HOUSE REVIEW: DONE lands above it.",
+       "what_it_adds_beyond_the_words": "The first time the ruler has an end: the count from the opening stops here, and it stops against the rule's sealed spine.",
+       "action": {"who": "the ruler's end cap", "verb": "slams shut on the gold scan head", "peak_s": 6.526, "peak_word": "finished"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "done", "carries_words": "the White House finished reviewing", "text_on_screen": "WHITE HOUSE REVIEW: DONE", "at_s": 6.526}
+       ],
+       "camera": {"angle": "insert", "move": "small jolt with the cap, then settles", "motivated_by": "The cap's impact.", "easing": "standard"},
+       "carry_into_next_cut": "The end cap's gold line leads the eye up the same spine to the folder cover (held anchor, same object).",
+       "transition": "cut on action",
+       "sound": [{"type": "sfx", "kind": "stamp", "what": "solid clunk as the end cap shuts", "at_s": 6.526, "why": "The review closing is the line's turn.", "gain_db": -26}],
+       "caption_chunk": "White House finished",
+       "framing": "insert",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 7.66,
+       "duration_s": 2.82,
+       "purpose": "Dates the end of review on a cover that is still shut, with Alaska's page locked outside",
+       "what_the_viewer_sees": "Medium on the sealed final rule's cover, FAA DRONE RULE, FINAL printed across it, the clasp across the middle, the gold Alaska page pressing at the dashed Alaska outline beside the clasp. On December a date stamp strikes the cover and leaves DECEMBER 22ND in ink. The clasp does not move.",
+       "what_it_adds_beyond_the_words": "That finishing review did not open anything: the date lands on a closed cover, and Alaska's page is still outside it.",
+       "action": {"who": "date stamp", "verb": "strikes the sealed cover", "peak_s": 8.656, "peak_word": "December"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "the FAA drone rule", "verb": "presses against the cover at its dashed slot", "peak_s": 8.1, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "eyeline": "Up at the cover title."}
+       ],
+       "props_and_labels": [
+        {"id": "cover", "carries_words": "the FAA drone rule", "text_on_screen": "FAA DRONE RULE, FINAL"},
+        {"id": "dec22", "carries_words": "December twenty second", "text_on_screen": "DECEMBER 22ND", "at_s": 8.656}
+       ],
+       "camera": {"angle": "medium", "move": "rises from the spine to the cover", "motivated_by": "Following the cap's gold line up to the thing it closed.", "easing": "standard"},
+       "carry_into_next_cut": "The camera keeps rising over the same cover and tips to look straight down on it (continued motion). Still starts just before the cut (J cut).",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "December 22nd",
+       "framing": "medium",
+       "scene": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "The final text isn't published or in effect, so nobody can read it.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Still, the final text isn't published or in effect, so the public can't read it yet.",
+     "start_s": 10.37,
+     "end_s": 15.53,
+     "accent_word": "published",
+     "accent_word_s": 11.895,
+     "claim_ids": ["C06"],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 10.48,
+       "duration_s": 1.88,
+       "purpose": "Puts the clause against its obstacle: it tries the sealed cover and can't get in",
+       "what_the_viewer_sees": "Overhead on the cover: a dashed, empty PUBLISHED box beside the clasp. On published the gold page pushes into its slot, hits the clasp and bounces back a hand's width, settling at an angle.",
+       "what_it_adds_beyond_the_words": "Unpublished as a physical block: the page is refused at the clasp, and the PUBLISHED box beside it has no date in it.",
+       "action": {"who": "gold Alaska page", "verb": "pushes into the sealed slot and bounces back", "peak_s": 11.899, "peak_word": "published"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "isn't published", "verb": "pushes into the sealed slot and bounces back off the clasp", "peak_s": 11.899, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "eyeline": "On the clasp."}
+       ],
+       "props_and_labels": [
+        {"id": "pub", "carries_words": "isn't published", "text_on_screen": "PUBLISHED"}
+       ],
+       "camera": {"angle": "overhead", "move": "hold with a slight settle after the bounce", "motivated_by": "Letting the refusal read.", "easing": "standard"},
+       "carry_into_next_cut": "Held anchor: the camera drops to the second box on the same cover.",
+       "transition": "cut",
+       "sound": [{"type": "sfx", "kind": "paper", "what": "soft paper thud as the page bounces off the clasp", "at_s": 11.899, "why": "The clause hitting its obstacle is the line's accent.", "gain_db": -26}],
+       "caption_chunk": "isn't published",
+       "framing": "overhead",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 12.36,
+       "duration_s": 1.41,
+       "purpose": "Shows a second missing date, the day the rule would start to bind",
+       "what_the_viewer_sees": "Insert on the cover's lower box, IN EFFECT printed beside it. On effect its dashed border draws itself around nothing.",
+       "what_it_adds_beyond_the_words": "Two separate dates are missing, the printing and the start, so not one date on the final rule is known.",
+       "action": {"who": "IN EFFECT box", "verb": "draws its dashed border around nothing", "peak_s": 13.035, "peak_word": "effect"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "eff", "carries_words": "in effect", "text_on_screen": "IN EFFECT"}
+       ],
+       "camera": {"angle": "insert", "move": "follows the border's stroke", "motivated_by": "Tracing the box as it draws.", "easing": "standard"},
+       "carry_into_next_cut": "The border's last round corner becomes the lens's ring (matched shape).",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "or in effect",
+       "framing": "insert",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s3-c",
+       "start_s": 13.77,
+       "duration_s": 1.88,
+       "purpose": "Answers the hook honestly: the one part nobody can check is Alaska's slot",
+       "what_the_viewer_sees": "Through a reading lens, the viewer's own view: the lens slides across the cover to the dashed Alaska outline and, on read, frosts over white so nothing behind it shows. No words in the lens.",
+       "what_it_adds_beyond_the_words": "Where the public's view stops: exactly at Alaska's slot, so whether the section survived can't be checked by anyone outside.",
+       "action": {"who": "reading lens", "verb": "slides onto the Alaska slot and frosts over", "peak_s": 14.832, "peak_word": "read"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "lens", "carries_words": "the public can't read it yet"}
+       ],
+       "camera": {"angle": "pov", "move": "tracks with the lens", "motivated_by": "The viewer is the reader the line names.", "easing": "standard"},
+       "carry_into_next_cut": "The lens swings left off the sealed rule and is still moving at the cut (continued motion).",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "can't read it yet",
+       "framing": "pov",
+       "scene": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The only public text is the 2025 draft, which said it could affect intrastate aviation in Alaska.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So we read the twenty twenty five draft, which said it could affect intrastate aviation in Alaska.",
+     "start_s": 15.83,
+     "end_s": 21.49,
+     "accent_word": "intrastate",
+     "accent_word_s": 19.354,
+     "claim_ids": ["C08", "C10"],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 15.65,
+       "duration_s": 2.82,
+       "purpose": "Turns to the one document anyone can read and proves the section lives there",
+       "what_the_viewer_sees": "Reverse angle across the desk: the lens lands on the open 2025 draft, AUGUST 7TH, 2025 printed at its head, the Alaska-shaped hole in its page. On draft the gold page drops back into the hole and fits edge to edge.",
+       "what_it_adds_beyond_the_words": "The draft's date, and that the section fits the draft exactly, so it is known to exist there and nowhere else anyone can see.",
+       "action": {"who": "gold Alaska page", "verb": "drops into its hole in the draft", "peak_s": 17.658, "peak_word": "draft"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "the twenty twenty five draft", "verb": "drops back into its cut-out in the open draft", "peak_s": 17.658, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published, so only the draft can hold it.", "entrance": "E1", "eyeline": "Down into the hole."}
+       ],
+       "props_and_labels": [
+        {"id": "aug7", "carries_words": "the twenty twenty five draft", "text_on_screen": "AUGUST 7TH, 2025"}
+       ],
+       "camera": {"angle": "reverse", "move": "swings left with the lens, then holds on the draft", "motivated_by": "Following the reader from the sealed rule to the open one.", "easing": "standard"},
+       "carry_into_next_cut": "The page's Alaska outline becomes the state's coastline on the map (matched shape).",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "we read the 2025 draft",
+       "framing": "medium",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 18.47,
+       "duration_s": 3.29,
+       "purpose": "Draws what intrastate aviation is and where it flies, so the jargon becomes routes and towns",
+       "what_the_viewer_sees": "Overhead on the map, Alaska filling the frame. On affect gold spreads from the page's edge across the state. On intrastate routes draw out from Anchorage to Bethel, Nome and Kotzebue, each ending at its town inside the border, and STARTS AND ENDS IN ALASKA lands above. On aviation the BETHEL and NOME pins drop. The camera eases toward Bethel.",
+       "what_it_adds_beyond_the_words": "What intrastate means, flights that begin and end inside the state, and which towns those flights tie to Anchorage.",
+       "action": {"who": "flight routes", "verb": "draw from Anchorage to Bethel, Nome and Kotzebue and stop inside the border", "peak_s": 19.309, "peak_word": "intrastate"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "could affect", "verb": "spreads gold across the state from its edge", "peak_s": 18.812, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "entrance_why": "It is the map's gold layer, carried over the match cut."}
+       ],
+       "props_and_labels": [
+        {"id": "anc", "carries_words": "in Alaska", "text_on_screen": "ANCHORAGE"},
+        {"id": "intra", "carries_words": "intrastate aviation", "text_on_screen": "STARTS AND ENDS IN ALASKA", "at_s": 19.65},
+        {"id": "towns", "carries_words": "aviation in Alaska", "text_on_screen": "BETHEL", "at_s": 19.996},
+        {"id": "nome", "carries_words": "aviation in Alaska", "text_on_screen": "NOME", "at_s": 19.996}
+       ],
+       "camera": {"angle": "overhead", "move": "slow push toward Bethel from aviation", "motivated_by": "Following the longest route to its town.", "easing": "standard"},
+       "carry_into_next_cut": "Held anchor: the same map, pulled back into a wider frame.",
+       "transition": "cut",
+       "sound": [{"type": "sfx", "kind": "pop", "what": "two short pops as the town pins drop", "at_s": 19.996, "why": "Each pin is a town the line's flights reach.", "gain_db": -26}],
+       "caption_chunk": "intrastate aviation",
+       "framing": "wide",
+       "scene": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "The FAA asked whether the rule should apply differently inside Alaska.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "That's why the FAA asked if the rule should apply differently inside Alaska.",
+     "start_s": 21.79,
+     "end_s": 26.52,
+     "accent_word": "differently",
+     "accent_word_s": 24.585,
+     "claim_ids": ["C11"],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 21.76,
+       "duration_s": 1.41,
+       "purpose": "Lays out the FAA's question as a choice the viewer can see: one sheet for everyone, or not",
+       "what_the_viewer_sees": "Wider on the same map: a clear grid sheet labelled NATIONAL RULE lies over Alaska and runs off the right edge toward the rest of the country. On asked a card pins onto Alaska reading SAME RULE IN ALASKA?",
+       "what_it_adds_beyond_the_words": "That the rule is one national sheet laid over the state, and the question is whether Alaska's piece of it should match.",
+       "action": {"who": "FAA question card", "verb": "pins onto Alaska", "peak_s": 22.637, "peak_word": "asked"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "sheet", "carries_words": "the rule", "text_on_screen": "NATIONAL RULE"},
+        {"id": "ask", "carries_words": "asked if the rule should apply", "text_on_screen": "SAME RULE IN ALASKA?", "at_s": 22.637}
+       ],
+       "camera": {"angle": "wide", "move": "pulls back from Bethel to the whole sheet", "motivated_by": "Revealing the national sheet the question is about.", "easing": "standard"},
+       "carry_into_next_cut": "Continued move: the camera pushes back in on Alaska under the pinned card.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "the FAA asked",
+       "framing": "wide",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 23.17,
+       "duration_s": 3.76,
+       "purpose": "Shows what applying differently would mean: only the part inside Alaska's border changes",
+       "what_the_viewer_sees": "Close on Alaska under the sheet. On differently the grid lines inside the border lift and re-space into a wider gold grid of their own while the grid outside the border stays put. On inside ALASKA'S OWN VERSION? lands beside it, and the gold piece settles back down on Alaska.",
+       "what_it_adds_beyond_the_words": "That a different version would change only what sits inside the border, and that this re-cut piece is the same gold section from the opening.",
+       "action": {"who": "grid inside Alaska's border", "verb": "lifts and re-spaces into its own gold grid", "peak_s": 24.437, "peak_word": "differently"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "apply differently inside Alaska", "verb": "re-cuts the national grid to its own spacing inside the border", "peak_s": 24.437, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "entrance_why": "It is the gold layer already on the map."}
+       ],
+       "props_and_labels": [
+        {"id": "own", "carries_words": "differently inside Alaska", "text_on_screen": "ALASKA'S OWN VERSION?", "at_s": 25.318}
+       ],
+       "camera": {"angle": "close", "move": "pushes in on the border", "motivated_by": "Moving to where the change happens.", "easing": "standard"},
+       "carry_into_next_cut": "Hard cut, topic turn to the grants, with the gold page carried into the next frame beside the sealed rule (held anchor). The map's music carries over the cut (L cut).",
+       "transition": "L cut",
+       "sound": [],
+       "caption_chunk": "apply differently inside Alaska",
+       "framing": "close",
+       "scene": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The drone grants have a fixed date of February 19th, 2027 and Tribal governments can apply.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "But drone grants have a date, governments, Tribal ones included, apply by February nineteenth, twenty twenty seven.",
+     "start_s": 27.12,
+     "end_s": 34.1,
+     "accent_word": "February",
+     "accent_word_s": 31.456,
+     "claim_ids": ["C14", "C19", "C20", "C22"],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 26.93,
+       "duration_s": 1.88,
+       "purpose": "Makes the But a contrast of two boxes: the rule's date is blank, the grants' date is solid",
+       "what_the_viewer_sees": "The desk from above: the USDOT DRONE GRANTS card on the top half, the sealed final rule on the lower half with its dashed, empty PUBLISHED box, the gold Alaska page between them. On date the grant card's due box draws a solid gold border and its calendar pages start to flip.",
+       "what_it_adds_beyond_the_words": "Which thing has a date and which doesn't, side by side, in the film's own box language: dashed means nobody has the date, solid means fixed.",
+       "action": {"who": "grant due box", "verb": "draws a solid gold border and starts flipping calendar pages", "peak_s": 28.283, "peak_word": "date"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "drone grants have a date", "verb": "tilts toward the solid date box", "peak_s": 28.283, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "entrance_why": "Carried across the L cut from the map.", "eyeline": "Up at the solid box."}
+       ],
+       "props_and_labels": [
+        {"id": "grant", "carries_words": "drone grants", "text_on_screen": "USDOT DRONE GRANTS", "at_s": 27.615},
+        {"id": "pubblank", "carries_words": "have a date", "text_on_screen": "PUBLISHED"}
+       ],
+       "camera": {"angle": "wide", "move": "hold, then starts toward the grant card on date", "motivated_by": "Both boxes have to read together before the push.", "easing": "standard"},
+       "carry_into_next_cut": "Continued move: the push toward the grant card carries into the insert on its rows.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "drone grants have a date",
+       "framing": "wide",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 28.81,
+       "duration_s": 2.35,
+       "purpose": "Reads who can apply straight off the notice, with the terms of the money on the same card",
+       "what_the_viewer_sees": "Insert on the grant card's three rows at 56px: GOVERNMENTS ONLY checks on governments, TRIBAL GOVERNMENTS ELIGIBLE checks on Tribal, and the row UP TO 50 PERCENT UNLESS WAIVED sits printed in full under them for the whole shot.",
+       "what_it_adds_beyond_the_words": "That only governments can apply, Tribal governments among them, and that the federal share is half unless waived.",
+       "action": {"who": "Tribal governments row", "verb": "checks as eligible", "peak_s": 29.444, "peak_word": "Tribal"},
+       "characters": [],
+       "props_and_labels": [
+        {"id": "gov", "carries_words": "governments", "text_on_screen": "GOVERNMENTS ONLY", "at_s": 28.95},
+        {"id": "tribal", "carries_words": "Tribal ones included", "text_on_screen": "TRIBAL GOVERNMENTS ELIGIBLE"},
+        {"id": "share", "carries_words": "drone grants", "text_on_screen": "UP TO 50 PERCENT UNLESS WAIVED"}
+       ],
+       "camera": {"angle": "insert", "move": "eases down the rows", "motivated_by": "Reading the rows in the order the voice names them.", "easing": "standard"},
+       "carry_into_next_cut": "Reverse of the push in: the camera pulls back out of the card to the full desk.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "Tribal ones included",
+       "framing": "insert",
+       "scene": "desk"
+      },
+      {
+       "shot_id": "s6-c",
+       "start_s": 31.16,
+       "duration_s": 3.84,
+       "purpose": "The payoff: one fixed date above one blank date, with Alaska's section still waiting outside",
+       "what_the_viewer_sees": "Pulled back to the desk: on February the grant calendar lands on FEBRUARY 19TH in 110px serif inside the solid gold box, and 2027, 5 P.M. EASTERN lands under it on twenty twenty seven. Below, the sealed rule's PUBLISHED box is still dashed and empty, the gold Alaska page still leans at its slot, and the closed 165 day ruler lies where frame 0 had it. The camera eases back to frame 0's height as the voice ends.",
+       "what_it_adds_beyond_the_words": "The answer the film can give: the grant date is fixed to the hour while the rule's own date box is still blank and Alaska's page is still outside it.",
+       "action": {"who": "grant calendar", "verb": "lands on February 19th, 2027", "peak_s": 31.638, "peak_word": "February"},
+       "characters": [
+        {"cast_id": "clause", "acts_on_words": "apply by", "verb": "leans at the sealed slot and turns its edge up toward the dated box", "peak_s": 31.4, "objective": "Get into the final drone rule.", "obstacle": "The final text is sealed until it is published.", "entrance": "E1", "eyeline": "Up at the dated box."}
+       ],
+       "props_and_labels": [
+        {"id": "due", "carries_words": "February nineteenth", "text_on_screen": "FEBRUARY 19TH"},
+        {"id": "year", "carries_words": "twenty twenty seven", "text_on_screen": "2027, 5 P.M. EASTERN", "at_s": 32.96},
+        {"id": "pubend", "carries_words": "have a date", "text_on_screen": "PUBLISHED"}
+       ],
+       "camera": {"angle": "wide", "move": "pull back to frame 0's height from twenty twenty seven", "motivated_by": "Opening the frame so both boxes read together and the last frame lines up with frame 0's ruler and page.", "easing": "standard"},
+       "carry_into_next_cut": "Loop: the closed 165 day ruler and the gold Alaska page sit where frame 0 has them, so the cut back to frame 0 lands on the same ruler and page.",
+       "transition": "hard cut, loop",
+       "sound": [{"type": "sfx", "kind": "chime", "what": "soft bell as the due date lands", "at_s": 31.638, "why": "The one fixed date is the payoff.", "gain_db": -26}],
+       "caption_chunk": "February 19th, 2027",
+       "framing": "wide",
+       "scene": "desk",
+       "hold": "Payoff hold, 3.84s: the dated box and the blank box read together, with a breathing gold page and a slow pull back, no new text after 32.96s."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The last frame holds the closed 165 day ruler and the gold Alaska page at the height frame 0 has them, so the loop cut lands on the same ruler and page, with the open end of frame 0's ruler starting the count again."
+ },
+ "length_s": 35.0
+}

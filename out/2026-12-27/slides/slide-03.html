@@ -68,7 +68,17 @@ window.renderReady = (async () => {
   const Hd = (x, y) => { const i = Math.max(0, Math.min(DW - 2, x * dpr)), j = Math.max(0, Math.min(DH - 2, y * dpr)), i0 = i | 0, j0 = j | 0, u = i - i0, v = j - j0, k = j0 * DW + i0;
     const g = q => { const h = F.h[q]; return h > 0 ? h : 0; };
     return (g(k) * (1 - u) + g(k + 1) * u) * (1 - v) + (g(k + DW) * (1 - u) + g(k + DW + 1) * u) * v; };
-  const Hs = (x, y) => (2 * Hd(x, y) + Hd(x - 5, y) + Hd(x + 5, y) + Hd(x, y - 5) + Hd(x, y + 5)) / 6;
+  /* the hachure height: a 4 px grid low-passed twice at 20 px [design], so every stroke follows
+   * the fall line of the form and not the DEM's speckle */
+  const HG = 4, hgw = Math.ceil(W / HG) + 1, hgh = Math.ceil(H / HG) + 1;
+  let hgr = new Float32Array(hgw * hgh);
+  for (let j = 0; j < hgh; j++) for (let i = 0; i < hgw; i++) hgr[j * hgw + i] = Hd(i * HG, j * HG);
+  for (let pass = 0; pass < 2; pass++) { const o = new Float32Array(hgw * hgh), r = 3;
+    for (let j = 0; j < hgh; j++) for (let i = 0; i < hgw; i++) { let sm = 0, n = 0; for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= hgw || jj >= hgh) continue; sm += hgr[jj * hgw + ii]; n++; } o[j * hgw + i] = sm / n; }
+    hgr = o; }
+  const Hs = (x, y) => { const fx = Math.max(0, Math.min(hgw - 1.001, x / HG)), fy = Math.max(0, Math.min(hgh - 1.001, y / HG)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
+    return (hgr[j * hgw + i] * (1 - u) + hgr[j * hgw + i + 1] * u) * (1 - v) + (hgr[(j + 1) * hgw + i] * (1 - u) + hgr[(j + 1) * hgw + i + 1] * u) * v; };
+  const slopeHs = (x, y) => Math.hypot(Hs(x + 3, y) - Hs(x - 3, y), Hs(x, y + 3) - Hs(x, y - 3)) / 6;   // metres a design px
   const land = (x, y) => { const v = F.h[Math.min(DH - 1, Math.max(0, Math.round(y * dpr))) * DW + Math.min(DW - 1, Math.max(0, Math.round(x * dpr)))]; return v > 0.5; };
 
   /* base: elevated sea, the land film shaded quietly under the key, tundra on the flats */
@@ -97,13 +107,15 @@ window.renderReady = (async () => {
   const hsh = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };
 
   /* ranked hachure: lit strokes on slopes that face the northwest key, heavier dark strokes in lee */
-  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hs, interval: 22, sep: 5.5, minLen: 3, maxLen: 15, seed: SEED,
-    skip: (x, y) => !land(x, y) || hsh(x, y) < calm(x, y),
+  /* every stroke runs down the fall line, its length and weight ranked by slope; the flat delta
+   * (under 1.6 m a px, or under 40 m) takes no hachure and is left to the thaw lakes */
+  const st = AK.rankHachure(cx, { x: 0, y: 0, w: W, h: H, height: Hs, interval: 30, sep: 5, minLen: 5, maxLen: 24, turn: 0.96, seed: SEED,
+    skip: (x, y) => !land(x, y) || hsh(x, y) < calm(x, y) || Hs(x, y) < 40 || slopeHs(x, y) < 1.6,
     style: (k, x, y, gx, gy) => {
       const gl = Math.hypot(gx, gy) || 1, face = (-gx * -0.7071 + -gy * -0.7071) / gl;   // downhill toward the key: lit
-      if (face > 0 && (k < 0.3 || face < 0.35)) return { color: 'rgba(0,0,0,0)', width: 0.1 };      // no lit dashes on the flats
-      return face > 0 ? { color: 'rgba(230,236,239,' + (0.3 + 0.55 * k * face).toFixed(3) + ')', width: 0.5 + 0.7 * k }
-                      : { color: 'rgba(8,20,32,' + (0.4 + 0.5 * k).toFixed(3) + ')', width: 0.9 + 0.9 * k };
+      if (face > -0.15 && face < 0.25) return { color: 'rgba(0,0,0,0)', width: 0.1 };            // the terminator stays clean ground
+      return face > 0 ? { color: 'rgba(230,236,239,' + (0.32 + 0.5 * k * face).toFixed(3) + ')', width: 0.6 + 0.9 * k }
+                      : { color: 'rgba(8,20,32,' + (0.45 + 0.45 * k).toFixed(3) + ')', width: 0.9 + 1.2 * k };
     } });
 
   /* THE DELTA'S OWN TEXTURE: thaw lakes on the flats, oriented, dark water with a lit south-east
@@ -162,20 +174,32 @@ window.renderReady = (async () => {
       cx.stroke(); cx.restore(); } };
   taper(kus, 1.6, 2.8); taper(yuk, 1.6, 2.8);
 
-  /* Bering sea-smoke: graded alpha over the water, lit tops toward the key, thickest at the coast */
-  const fog = document.createElement('canvas'); fog.width = 540; fog.height = 675;
-  { const fg = fog.getContext('2d'), fi = fg.createImageData(540, 675);
-    for (let j = 0; j < 675; j++) for (let i = 0; i < 540; i++) {
-      const x = i * 2, y = j * 2; if (land(x, y)) continue;
-      let nearL = 0; for (const r of [10, 22, 40]) for (let a = 0; a < 8; a++) if (land(x + Math.cos(a * 0.785) * r, y + Math.sin(a * 0.785) * r)) { nearL += 1 / 24; }
-      const n = 0.5 + 0.5 * AK.warp2(x * 0.008, y * 0.008, 0.9, { octaves: 4 });
-      const a = AKSM.smooth(0.3, 0.78, n) * (0.3 + 0.7 * Math.min(1, nearL * 2.5)) * (1 - 0.6 * calm(x, y));
-      const nn = 0.5 + 0.5 * AK.warp2((x - 4) * 0.008, (y - 4) * 0.008, 0.9, { octaves: 4 }), lit = Math.max(0, n - nn) * 14;
-      const c = AKSM.mix(AKSM.mix(AKSM.hex('#2C4C5E'), AKSM.hex('#4F7184'), AKSM.smooth(0.6, 0.9, n)), AKSM.hex('#7E9DB0'), Math.min(1, lit));
-      const k = (j * 540 + i) * 4; fi.data[k] = c[0]; fi.data[k + 1] = c[1]; fi.data[k + 2] = c[2]; fi.data[k + 3] = Math.round(255 * Math.min(1, a * 0.95));
-    }
-    fg.putImageData(fi, 0, 0); }
-  cx.save(); cx.filter = 'blur(3px)'; cx.drawImage(fog, 0, 0, 1080, 1350); cx.restore(); cx.filter = 'none';
+  /* THE BERING IN WATERLINES: the coast echoed offshore in engraved lines at widening intervals,
+   * the cartographer's water, each line thinner and fainter with distance from the shore */
+  { const WG = 3, ww = Math.ceil(W / WG) + 1, wh = Math.ceil(H / WG) + 1, dist = new Float32Array(ww * wh);
+    for (let j = 0; j < wh; j++) for (let i = 0; i < ww; i++) dist[j * ww + i] = land(i * WG, j * WG) ? 0 : 1e6;
+    const D1 = WG, D2 = WG * 1.4142;
+    for (let j = 0; j < wh; j++) for (let i = 0; i < ww; i++) { const k = j * ww + i; let v = dist[k];
+      if (i > 0) v = Math.min(v, dist[k - 1] + D1); if (j > 0) { v = Math.min(v, dist[k - ww] + D1); if (i > 0) v = Math.min(v, dist[k - ww - 1] + D2); if (i < ww - 1) v = Math.min(v, dist[k - ww + 1] + D2); } dist[k] = v; }
+    for (let j = wh - 1; j >= 0; j--) for (let i = ww - 1; i >= 0; i--) { const k = j * ww + i; let v = dist[k];
+      if (i < ww - 1) v = Math.min(v, dist[k + 1] + D1); if (j < wh - 1) { v = Math.min(v, dist[k + ww] + D1); if (i < ww - 1) v = Math.min(v, dist[k + ww + 1] + D2); if (i > 0) v = Math.min(v, dist[k + ww - 1] + D2); } dist[k] = v; }
+    const sd = new Float32Array(ww * wh);                                            // a light low-pass so the echoes run smooth
+    for (let j = 0; j < wh; j++) for (let i = 0; i < ww; i++) { let sm = 0, n = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= ww || jj >= wh) continue; sm += dist[jj * ww + ii]; n++; } sd[j * ww + i] = sm / n; }
+    const levels = []; for (let d = 5, step = 5; d < 200; step *= 1.16, d += step) levels.push(d);
+    const cons = d3.contours().size([ww, wh]).thresholds(levels)(Array.from(sd));
+    cx.save(); cx.lineJoin = 'round';
+    cons.forEach((c, li) => { const t = li / (levels.length - 1);
+      cx.strokeStyle = 'rgba(143,180,200,' + (0.46 * (1 - t) + 0.06).toFixed(3) + ')'; cx.lineWidth = 1.2 - 0.6 * t;
+      cx.beginPath(); c.coordinates.forEach(poly => poly.forEach(ring => ring.forEach((p, k) => { const x = p[0] * WG, y = p[1] * WG; k ? cx.lineTo(x, y) : cx.moveTo(x, y); }))); cx.stroke(); });
+    cx.restore(); }
+  /* 02's day ruler arriving from the left edge, at its own height, its ticks fading as it reaches the delta */
+  { const RY = 1080;
+    for (let x = 0; x < 240; x += 4) { const a = 1 - AKSM.smooth(60, 240, x);
+      cx.fillStyle = 'rgba(207,224,234,' + (0.75 * a).toFixed(3) + ')'; cx.fillRect(x - 0.6, RY - ((x / 4) % 5 === 0 ? 12 : 7), 1.2, (x / 4) % 5 === 0 ? 12 : 7); }
+    const rg = cx.createLinearGradient(0, 0, 240, 0); rg.addColorStop(0, 'rgba(244,248,255,0.6)'); rg.addColorStop(1, 'rgba(244,248,255,0)');
+    cx.fillStyle = rg; cx.fillRect(0, RY, 240, 1);
+    const lg = cx.createLinearGradient(0, 0, 240, 0); lg.addColorStop(0, 'rgba(207,230,238,0.16)'); lg.addColorStop(1, 'rgba(207,230,238,0)');
+    cx.fillStyle = lg; cx.fillRect(0, RY - 30, 240, 30); cx.fillStyle = 'rgba(244,248,255,0.35)'; cx.fillRect(0, RY - 30, 120, 1); }
 
   /* calm under type */
   AKPOST.reserve(cx, [[CZ[0] + 20, CZ[1] + 14, CZ[2] - CZ[0] - 40, CZ[3] - CZ[1] - 28]], { color: '#0B2033', feather: 40, strength: 0.5 });

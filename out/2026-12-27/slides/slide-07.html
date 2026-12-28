@@ -40,8 +40,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script src="@@ASSETS@@/js/akseasmoke.js"></script>
 <script>
 /* SLIDE 07, the turn. The Interior's snow relief in plan, lit by the deck key on akbench, smoothed
- * and darkened under the type in the upper half, with the Yukon and the Tanana engraved across
- * it (the river engraving was cut at build: the sparse village trace read as cables). On it lies a clear cost strip with a bevelled edge: 880 px [design] is the whole project
+ * and darkened under the type, Fairbanks mid frame and the Alaska Range rising under the strip,
+ * at a mid key (about L* 30) with no paper grain; the river engraving is cut (the river engraving was cut at build: the sparse village trace read as cables). On it lies a clear cost strip with a bevelled edge: 880 px [design] is the whole project
  * cost from x 120, an etched score at 50 percent (x 560), a phantom run to 75 percent (x 780), and
  * its last quarter leaves the frame at the right. The strip throws a two-part cast to the
  * southeast. No gold but the page tick: the grant is not the rule's clause. */
@@ -55,20 +55,20 @@ window.renderReady = (async () => {
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
   placeTick();
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
-  const proj = AKSM.frameProj([-147.72, 64.84], 0.42, [700, 1150]);
-  const D = await AKSM.dems('@@ASSETS@@', ['state'], { state: [1, 1] });
-  const dem = D.state, demS = AKS.smoothDEM(dem, 4, 3);
+  const proj = AKSM.frameProj([-147.72, 64.84], 0.5, [640, 660]);                 // Fairbanks mid frame, the Alaska Range rising under the strip
+  const D = await AKSM.dems('@@ASSETS@@', ['corridor149']);                     // the 1 km corridor DEM: the state grid terraced at this scale
+  const dem = D.corridor149, demS = AKS.smoothDEM(dem, 6, 3);
   await new Promise(r => setTimeout(r, 0));
   /* a design-px height grid (2 px), smoothed toward the top so the type sits on quiet relief */
   const G = 2, gw = 541, gh = 676, hg = new Float32Array(gw * gh);
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
     const ll = proj.invert([i * G, j * G]); if (!ll) continue;
-    const a = dem.sampleCubic(ll[0], ll[1]), b = demS.sample(ll[0], ll[1]), t = AKSM.smooth(560, 820, j * G);
+    const a = dem.sampleCubic(ll[0], ll[1]), b = demS.sample(ll[0], ll[1]), t = AKSM.smooth(520, 760, j * G);
     hg[j * gw + i] = Math.max(0, (isNaN(a) ? 0 : a) * t + (isNaN(b) ? 0 : b) * (1 - t));
   }
   const hAt = (x, y) => { const fx = Math.max(0, Math.min(gw - 1.001, x / G)), fy = Math.max(0, Math.min(gh - 1.001, y / G)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
     return (hg[j * gw + i] * (1 - u) + hg[j * gw + i + 1] * u) * (1 - v) + (hg[(j + 1) * gw + i] * (1 - u) + hg[(j + 1) * gw + i + 1] * u) * v; };
-  const ZM = 0.016;                                                                 // relief px per metre [design]
+  const ZM = 0.028;                                                                 // relief px per metre [design]
   /* the strip rests level on the highest ground under it, 10 px proud */
   let top = 0; for (let x = SX0; x < 1080; x += 4) for (let y = SY0; y < SY1; y += 4) top = Math.max(top, hAt(x, y) * ZM);
   const STOP = top + 10;
@@ -88,9 +88,9 @@ window.renderReady = (async () => {
   const rimg = rc.getContext('2d').getImageData(0, 0, 1080, 1350).data;
   const rAt = (X, Y) => { const i = Math.min(1079, Math.max(0, X | 0)), j = Math.min(1349, Math.max(0, Y | 0)); return rimg[(j * 1080 + i) * 4] / 255; };
   AK.reseed(SEED);
-  const snow = [0.56, 0.62, 0.67], snowHi = [0.78, 0.82, 0.86], tun = [0.30, 0.34, 0.36], clear = [0.80, 0.90, 0.93];
+  const snow = [0.31, 0.35, 0.40], snowHi = [0.48, 0.52, 0.57], tun = [0.16, 0.19, 0.22], clear = [0.80, 0.90, 0.93];
   AKBENCH.relief(cx, { x: 0, y: 0, w: 1080, h: 1350, scale: 2,
-    height: (X, Y) => hAt(X, Y) * ZM + 0.25 * AK.fbm2(X * 0.08, Y * 0.08, { octaves: 2 }),
+    height: (X, Y) => hAt(X, Y) * ZM,                                                // the DEM alone: no paper grain
     material: () => 0,
     albedo: (X, Y, m) => {
       const h = hAt(X, Y), t = AKSM.smooth(150, 900, h);
@@ -98,7 +98,7 @@ window.renderReady = (async () => {
       if (m === 1) return [0, 1, 2].map(c => base[c] * 0.82 + clear[c] * 0.18);
       return base;
     },
-    spec: { 1: [0.6, 40] }, light: { azDeg: 315, elDeg: 26 }, ambient: 0.26, diffuse: 0.95, ao: 0.6, shadow: 0.7, softness: 8, castLength: 120,
+    spec: { 1: [0.6, 40] }, light: { azDeg: 315, elDeg: 26 }, ambient: 0.26, diffuse: 0.95, ao: 0.6, shadow: 0.7, softness: 8, castLength: 50,
     keyColor: [1.04, 0.98, 0.92], ambColor: [0.42 * 1.6, 0.56 * 1.6, 0.72 * 1.6], dither: true });
   cx.setTransform(2, 0, 0, 2, 0, 0);
   /* the engraved river casings */
@@ -109,7 +109,7 @@ window.renderReady = (async () => {
   cx.restore();
   /* the Tanana and the Yukon below it, engraved: a lit north bank and a lee south bank, no stroke
    * on the water, with a small meander so the trace reads as a river and not a cable */
-  { const pts = riv[1], dense = [];
+  if (false) { const pts = riv[1], dense = [];                                    // cut again in the flow round: mid frame it read as a graph line
     const c = d3.line().curve(d3.curveCatmullRom.alpha(0.5));
     const path = new Path2D(c(pts)), tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); tmp.setAttribute('d', c(pts));
     const len = tmp.getTotalLength();
@@ -124,7 +124,7 @@ window.renderReady = (async () => {
     stroke(2.2, 2.2, 'rgba(57,68,77,0.5)', 1.5);
     /* the engraving fades out above the footer fixtures and below the strip labels */
     eg.globalCompositeOperation = 'destination-in';
-    const fm = eg.createLinearGradient(0, 1000, 0, 1350); fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.08, 'rgba(0,0,0,1)'); fm.addColorStop(0.62, 'rgba(0,0,0,1)'); fm.addColorStop(0.77, 'rgba(0,0,0,0)'); fm.addColorStop(1, 'rgba(0,0,0,0)');
+    const fm = eg.createLinearGradient(0, 540, 0, 820); fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.15, 'rgba(0,0,0,1)'); fm.addColorStop(0.8, 'rgba(0,0,0,1)'); fm.addColorStop(1, 'rgba(0,0,0,0)');
     eg.fillStyle = fm; eg.fillRect(0, 0, 1080, 1350);
     cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(ec, 0, 0); cx.restore(); }
 
@@ -175,7 +175,7 @@ window.renderReady = (async () => {
     { what: 'the 50 percent score 440 px from the strip start', expect: 440, actual: P50 - SX0, tol: 0.5, unit: 'px' },
     { what: 'the 75 percent end 660 px from the strip start', expect: 660, actual: P75 - SX0, tol: 0.5, unit: 'px' } ];
 
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.14, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.3, saturation: 0.9, contrast: 1.08, lift: [0.004, 0.008, 0.014], vignette: 0.14, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [0, 0, 1, 1] });
   window.__akMotifs = [{ what: 'the clear cost strip exiting right', rect: [SX0, SY0, 1080 - SX0, SY1 - SY0] }];
   return true;

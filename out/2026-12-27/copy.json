@@ -150,6 +150,7 @@
         "DECEMBER 22ND",
         "FEDERAL REGISTER, NOT YET",
         "ONE TICK, ONE DAY",
+        "LIFT NOT TO SCALE",
         "02 / 09",
         "61°13'N 149°54'W",
         "alaskaaihq.com"
@@ -220,6 +221,10 @@
         },
         {
           "text": "ONE TICK, ONE DAY",
+          "claim_ids": []
+        },
+        {
+          "text": "LIFT NOT TO SCALE",
           "claim_ids": []
         },
         {
@@ -318,11 +323,12 @@
     {
       "n": 4,
       "beat": "evidence",
-      "kicker": "THE 2025 DRAFT, NOT THE FINAL",
+      "kicker": "THE AUGUST 7TH, 2025 DRAFT, NOT THE FINAL",
       "headline": "The draft's ceiling followed the ground.",
-      "body": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
+      "body": "These are the draft's figures. The final may differ.",
       "labels": [
         "400 FT ABOVE GROUND, THE DRAFT'S LINE",
+        "AIRCRAFT UP TO 1,320 LB",
         "Bethel",
         "McGrath",
         "Denali",
@@ -339,7 +345,7 @@
       ],
       "lines": [
         {
-          "text": "THE 2025 DRAFT, NOT THE FINAL",
+          "text": "THE AUGUST 7TH, 2025 DRAFT, NOT THE FINAL",
           "claim_ids": [
             "C08"
           ]
@@ -357,7 +363,7 @@
           ]
         },
         {
-          "text": "The August 7th, 2025 proposal kept most flights below 400 feet above ground and covered aircraft up to 1,320 pounds. Those are the draft's numbers. The final may differ.",
+          "text": "These are the draft's figures. The final may differ.",
           "claim_ids": [
             "C08",
             "C12",
@@ -368,6 +374,12 @@
           "text": "400 FT ABOVE GROUND, THE DRAFT'S LINE",
           "claim_ids": [
             "C13"
+          ]
+        },
+        {
+          "text": "AIRCRAFT UP TO 1,320 LB",
+          "claim_ids": [
+            "C12"
           ]
         },
         {
@@ -409,7 +421,7 @@
       "beat": "evidence",
       "kicker": "THE 2025 PROPOSAL, IN THE FAA'S WORDS",
       "headline": "The draft named Alaska and asked about it.",
-      "body": "The FAA asked for comment on whether the rule should apply differently inside Alaska. That was 2025 proposal language.",
+      "body": "The FAA asked for comment on whether the rule should apply differently inside Alaska.",
       "labels": [
         "\"it could, if adopted, affect intrastate aviation in Alaska\"",
         "Bristol Bay",
@@ -451,7 +463,7 @@
           ]
         },
         {
-          "text": "The FAA asked for comment on whether the rule should apply differently inside Alaska. That was 2025 proposal language.",
+          "text": "The FAA asked for comment on whether the rule should apply differently inside Alaska.",
           "claim_ids": [
             "C10",
             "C11"

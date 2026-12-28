@@ -21,7 +21,7 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "days"
+      "word": "review"
      }
     },
     {
@@ -30,6 +30,14 @@
      "at": {
       "line": "l1",
       "word": "clause"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "limbo"
      }
     },
     {
@@ -45,7 +53,7 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "second"
+      "word": "December"
      }
     },
     {
@@ -61,6 +69,14 @@
      "act": "show",
      "at": {
       "line": "l3",
+      "word": "effect"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
       "word": "read"
      }
     },
@@ -69,7 +85,7 @@
      "act": "show",
      "at": {
       "line": "l4",
-      "word": "affect"
+      "word": "draft"
      }
     },
     {
@@ -84,8 +100,8 @@
      "prop": "cue",
      "act": "show",
      "at": {
-      "line": "l4",
-      "word": "Alaska"
+      "line": "l5",
+      "word": "asked"
      }
     },
     {
@@ -100,8 +116,8 @@
      "prop": "cue",
      "act": "show",
      "at": {
-      "line": "l5",
-      "word": "Alaska"
+      "line": "l6",
+      "word": "date"
      }
     },
     {
@@ -132,6 +148,10 @@
    "scene": "film",
    "component": "V0Rule"
   },
+  "s1-c": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
   "s2-a": {
    "scene": "film",
    "component": "V0Rule"
@@ -148,15 +168,15 @@
    "scene": "film",
    "component": "V0Rule"
   },
+  "s3-c": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
   "s4-a": {
    "scene": "film",
    "component": "V0Rule"
   },
   "s4-b": {
-   "scene": "film",
-   "component": "V0Rule"
-  },
-  "s4-c": {
    "scene": "film",
    "component": "V0Rule"
   },
@@ -175,10 +195,14 @@
   "s6-b": {
    "scene": "film",
    "component": "V0Rule"
+  },
+  "s6-c": {
+   "scene": "film",
+   "component": "V0Rule"
   }
  },
  "captions": false,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": -0.03,
   "vignette": 0.45,
