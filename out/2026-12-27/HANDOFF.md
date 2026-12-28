@@ -98,3 +98,11 @@
 - Deck Reel room still round brief. Briefs: briefs/6-7-velocity-producer-1.md (SCRIPT: drafts room/brief_draft.json, room/beats_draft.json, out/2026-12-27/narration.json, lint, room/handoff.md; submits nothing, 0 Gemini) then briefs/6-8-fact-checker-1.md (writes room/signoff_script.json). Run them in order, no runner between.
 - Next runner: apply signoff (fixes into narration/brief/beats, relint --film, fact_check {by, signed, open_flags} on brief, {by, lines_sha256=scene_plan.sha_of(lines)} on narration), submit brief then beats, then brief the BUILD producer (step 3).
 - OPEN from earlier: No.145 ledger/captions.json entry missing (Phase 11 check).
+
+## Reel room submitted
+- Applied room/signoff_script.json: lines 0 and 2, hook_options 0 and 1, beats 0, 2, 3 fixed; all 19 claims ok. narration.json now 94 words (18/13/16/17/13/17), fact_check {by fact-checker, lines_sha256, open_flags []}; `reel_voice.py --lint --film` clean.
+- Submitted room/brief_signed.json (signed C01 to C15, C19 to C22) and room/beats_signed.json (6 beats); room wrote brief.json, beats.json and is at round `voice`. Checkpoint saved (note reel_room_submitted).
+- Brief: out/2026-12-27/briefs/6-9-velocity-producer-1.md (BUILD producer, deck lane). Film stands on its own coded shots, never touches slides/; work folder out/2026-12-27/reel/; engine /home/user/velocity-worktree/out/velocity/engine/video-engine; --concurrency 2, under 6 GB.
+- DECISION: deck lane is not room-free, so the build stage ends at `submit animatic` (round room), not a finished cut. Square cut and cut come after the panel (4), director debate and the plan judge pass; deck Pinterest pin comes from the slides later.
+- Pace risk: 94 words needs length_s at most about 35.4 s for 160 wpm. If long, the producer stops with proposed trims and the fact-checker re-signs (no line edits unsigned).
+- SPAWN: velocity-producer out/2026-12-27/briefs/6-9-velocity-producer-1.md. Next runner: Reel room after the producer (panel briefs, or fact-checker re-sign if pace failed), per room/handoff.md.

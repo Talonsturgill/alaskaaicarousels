@@ -1,0 +1,188 @@
+{
+ "scenes": {
+  "film": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "cue",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "cue"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "days"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "clause"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "finished"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "second"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "published"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "read"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "affect"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "intrastate"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "differently"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "Tribal"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "February"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s1-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s2-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s2-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s3-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s3-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s4-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s4-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s4-c": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s5-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s5-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s6-a": {
+   "scene": "film",
+   "component": "V0Rule"
+  },
+  "s6-b": {
+   "scene": "film",
+   "component": "V0Rule"
+  }
+ },
+ "captions": false,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": -0.03,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.3
+ }
+}

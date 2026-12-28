@@ -107,7 +107,22 @@
       "winner": "A (director-1) with critic fix, copywriter-1.json",
       "voice": false
     },
-    "art_build": "pending",
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-27/slides/",
+        "out/2026-12-27/render/",
+        "assets/js/akseasmoke.js"
+      ],
+      "qa": "exit 0, 0 fails (warns left for pixel critics)",
+      "bespoke": "PASS median 0.131, drawn 72%",
+      "copy_sync": "PASS 88 strings",
+      "copy_corrections_applied": [
+        "07 UP TO 50 PERCENT",
+        "07 body first sentence cut",
+        "09 break after one"
+      ]
+    },
     "pixel_review": "pending",
     "flow_review": "pending",
     "assemble": "pending",

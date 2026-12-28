@@ -1,0 +1,889 @@
+{
+ "film_id": "deck-reel-2026-12-27",
+ "edition": "2026-12-27",
+ "fps": 30,
+ "planned_utc": "2026-12-28T08:30:00Z",
+ "proposition": "The FAA drone rule cleared 165 days of White House review on December 22nd, but its text isn't published, so whether it keeps the 2025 draft's Alaska clause is unknown, while the drone grants open to governments including Tribal ones have a fixed date of February 19th, 2027.",
+ "payoff_frame": "The rule's timeline with every step dated and the Federal Register publication box still blank, held beside the grant clock reading February 19th, 2027.",
+ "hook_question": "Did Alaska's clause survive the drone rule?",
+ "hook_answered_at_s": 5.017,
+ "voice": {
+  "sha256": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
+  "timing": "out/2026-12-27/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "days in review",
+  "on_screen_s": 1.45,
+  "shot_id": "s1-a"
+ },
+ "protagonist": {
+  "cast_id": "clause",
+  "named_in_line": "l1",
+  "objective": "Stay in the final drone rule.",
+  "obstacle": "The final text is unpublished, so nobody can see if it survived."
+ },
+ "cast": [
+  {
+   "cast_id": "clause",
+   "role": "the 2025 draft's Alaska clause, drawn as a gold dashed seam on the coast",
+   "named_in_line": "l1",
+   "named_words": "Alaska's clause"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a clear sheet lifted over Alaska, the national rule, with a gold dashed seam where an Alaska version would be cut",
+   "a ruler of 165 day ticks ending at an empty Federal Register box",
+   "a reading lens over a blank page"
+  ],
+  "chosen": "the sheet and the ruler, both carried through the film"
+ },
+ "notes": "Weighed three metaphors, kept the sheet over the land and the ruler of days. Every frame is a coded illustration; the routes are labelled illustrative. December snow drifts across every frame.",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "The rule spent 165 days in review and the draft's Alaska clause is in limbo.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One hundred sixty five days in review, Alaska's clause from the draft drone rule is in limbo.",
+     "start_s": 0.15,
+     "end_s": 5.45,
+     "accent_word": "clause",
+     "accent_word_s": 3.07,
+     "claim_ids": [
+      "C03",
+      "C01",
+      "C04",
+      "C09",
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 2.5,
+       "purpose": "Puts the length of the review on a ruler of days the viewer can count",
+       "what_the_viewer_sees": "A ruler of day ticks from July 10th already lighting tick by tick as a gold scan head runs right, and 165 lands in large serif type the moment the voice says days.",
+       "what_it_adds_beyond_the_words": "The two dated ends of the review, July 10th received and December 22nd ended, and the empty Federal Register box beyond them.",
+       "action": {
+        "who": "gold scan head",
+        "verb": "lights the day ticks and lands the count",
+        "peak_s": 1.448,
+        "peak_word": "days"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "n165",
+         "carries_words": "One hundred sixty five days",
+         "text_on_screen": "165"
+        },
+        {
+         "id": "ends",
+         "carries_words": "in review",
+         "text_on_screen": "DECEMBER 22ND",
+         "at_s": 1.881
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Leaning toward the count as it lands.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The ruler's gold end carries into the map's gold coastline.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "tick",
+         "what": "dry counter click as 165 lands",
+         "at_s": 1.448,
+         "why": "The number landing is the hook.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "165 days",
+       "framing": "wide",
+       "scene": "timeline"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 2.5,
+       "duration_s": 3.4333,
+       "purpose": "Shows Alaska under the national rule with its own clause traced in gold",
+       "what_the_viewer_sees": "Alaska's coast under a clear lifted sheet, a gold dashed line tracing the coast on clause, then the dashes flickering on limbo.",
+       "what_it_adds_beyond_the_words": "Section 1205 of the 2025 draft is the clause, and the dashes mean nobody knows if it survives.",
+       "action": {
+        "who": "gold dashed trim line",
+        "verb": "traces Alaska's coast",
+        "peak_s": 3.07,
+        "peak_word": "clause"
+       },
+       "characters": [
+        {
+         "cast_id": "clause",
+         "acts_on_words": "Alaska's clause",
+         "verb": "traces the coast under the sheet",
+         "peak_s": 3.07,
+         "objective": "Stay in the final drone rule.",
+         "obstacle": "The final text is unpublished.",
+         "entrance": "E1",
+         "entrance_why": "It is already on the map when the cut lands, so the eye starts on it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "draft",
+         "carries_words": "draft drone rule",
+         "text_on_screen": "2025 DRAFT, SECTION 1205",
+         "at_s": 3.719
+        },
+        {
+         "id": "limbo",
+         "carries_words": "is in limbo",
+         "text_on_screen": "KEPT OR CUT, NOT KNOWN",
+         "at_s": 5.017
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "drift",
+        "motivated_by": "Looking down on the whole state the rule covers.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The flicker holds as the cut lands on the review record.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Alaska's clause",
+       "framing": "wide",
+       "scene": "map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "The White House finished reviewing the FAA drone rule on December 22nd.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But the White House finished reviewing the FAA drone rule December twenty second.",
+     "start_s": 5.75,
+     "end_s": 10.07,
+     "accent_word": "finished",
+     "accent_word_s": 6.535,
+     "claim_ids": [
+      "C01",
+      "C02",
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.9333,
+       "duration_s": 3.1334,
+       "purpose": "Shows the White House review record closing with its one label",
+       "what_the_viewer_sees": "The OIRA review record for the FAA final rule, a REVIEW CONCLUDED stamp striking on finished, then the decision row lighting on reviewing.",
+       "what_it_adds_beyond_the_words": "The decision label Consistent with Change, with no change described anywhere on the record.",
+       "action": {
+        "who": "review stamp",
+        "verb": "strikes the record",
+        "peak_s": 6.535,
+        "peak_word": "finished"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "stamp",
+         "carries_words": "finished",
+         "text_on_screen": "REVIEW CONCLUDED"
+        },
+        {
+         "id": "decision",
+         "carries_words": "reviewing",
+         "text_on_screen": "CONSISTENT WITH CHANGE",
+         "at_s": 7.125
+        },
+        {
+         "id": "nochange",
+         "carries_words": "the FAA drone rule",
+         "text_on_screen": "NO CHANGE DESCRIBED",
+         "at_s": 7.91
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "push in",
+        "motivated_by": "Moving onto the stamp as it strikes.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The record's December row leads into the ruler's last tick.",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "stamp thump with a paper slap",
+         "at_s": 6.535,
+         "why": "The review closing is the turn.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "White House review",
+       "framing": "insert",
+       "scene": "record"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 9.0667,
+       "duration_s": 1.4,
+       "purpose": "Lands the end date on the ruler's last day tick",
+       "what_the_viewer_sees": "Close on the ruler's far end, the 165th tick striking gold and growing tall on second, the empty Federal Register box waiting to its right.",
+       "what_it_adds_beyond_the_words": "The last day of review sits right beside an empty publication box.",
+       "action": {
+        "who": "last day tick",
+        "verb": "strikes gold",
+        "peak_s": 9.677,
+        "peak_word": "second"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "dec22",
+         "carries_words": "December twenty second",
+         "text_on_screen": "DECEMBER 22ND"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep",
+        "motivated_by": "Holding on the end of the count.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The empty box carries into the Federal Register page.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "December 22nd",
+       "framing": "close",
+       "scene": "timeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "The final text isn't published or in effect, so nobody can read it.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Still, the final text isn't published or in effect, so the public can't read it yet.",
+     "start_s": 10.37,
+     "end_s": 15.53,
+     "accent_word": "published",
+     "accent_word_s": 11.895,
+     "claim_ids": [
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 10.4667,
+       "duration_s": 4.0,
+       "purpose": "Shows where the final text would be printed and that the space is empty",
+       "what_the_viewer_sees": "A Federal Register page for Part 108 whose publication box draws its border on published and stays blank, then the effective date field stays empty on effect.",
+       "what_it_adds_beyond_the_words": "Part 108 is the rule's name, and its effective date field is blank.",
+       "action": {
+        "who": "publication box",
+        "verb": "draws its border around nothing",
+        "peak_s": 11.895,
+        "peak_word": "published"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "frbox",
+         "carries_words": "isn't published",
+         "text_on_screen": "NOT YET PUBLISHED"
+        },
+        {
+         "id": "eff",
+         "carries_words": "in effect",
+         "text_on_screen": "EFFECTIVE DATE",
+         "at_s": 13.067
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "drift",
+        "motivated_by": "Letting the empty box sit in the page.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank box is where the lens goes next.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "not published",
+       "framing": "medium",
+       "scene": "register"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 14.4667,
+       "duration_s": 1.6,
+       "purpose": "Puts the viewer behind a reading lens that finds no text",
+       "what_the_viewer_sees": "A reading lens crossing the page and stopping on the blank box on read, magnifying nothing.",
+       "what_it_adds_beyond_the_words": "The public's own view is a magnifier over an empty box.",
+       "action": {
+        "who": "reading lens",
+        "verb": "stops on the blank box",
+        "peak_s": 14.826,
+        "peak_word": "read"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "yet",
+         "carries_words": "can't read it yet",
+         "text_on_screen": "FEDERAL REGISTER, NOT YET",
+         "at_s": 15.295
+        }
+       ],
+       "camera": {
+        "angle": "pov",
+        "move": "track",
+        "motivated_by": "Following the lens as a reader would.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The lens lifts off and the 2025 pages fill the frame.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "can't read it yet",
+       "framing": "close",
+       "scene": "register"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The only public text is the 2025 draft, which said it could affect intrastate aviation in Alaska.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So we read the twenty twenty five draft, which said it could affect intrastate aviation in Alaska.",
+     "start_s": 15.83,
+     "end_s": 21.49,
+     "accent_word": "intrastate",
+     "accent_word_s": 19.354,
+     "claim_ids": [
+      "C08",
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 16.0667,
+       "duration_s": 3.0666,
+       "purpose": "Opens the only public text, the 2025 draft, on its Alaska sentence",
+       "what_the_viewer_sees": "The 2025 proposed rule's pages, its date stamping on draft, then a cyan highlighter running across the draft's own Alaska sentence on affect.",
+       "what_it_adds_beyond_the_words": "The draft's date, August 7th, 2025, and its exact words, if adopted.",
+       "action": {
+        "who": "highlighter",
+        "verb": "marks the draft's Alaska sentence",
+        "peak_s": 18.927,
+        "peak_word": "affect"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "aug7",
+         "carries_words": "the twenty twenty five draft",
+         "text_on_screen": "AUGUST 7TH, 2025",
+         "at_s": 17.752
+        },
+        {
+         "id": "quote",
+         "carries_words": "affect intrastate aviation",
+         "text_on_screen": "COULD, IF ADOPTED, AFFECT"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "push in",
+        "motivated_by": "Reading closer as the highlight runs.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The highlighted sentence's last word, Alaska, leads to the map.",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "page lifting off the stack",
+         "at_s": 16.0667,
+         "why": "The draft is opened.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "the 2025 draft",
+       "framing": "medium close",
+       "scene": "draft"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 19.1333,
+       "duration_s": 1.7,
+       "purpose": "Shows what intrastate aviation means on Alaska's own map",
+       "what_the_viewer_sees": "Alaska's map with flight paths drawing out of Anchorage to Bethel, Nome, Kotzebue, Fairbanks, Dillingham and Kodiak on intrastate, the town pins popping on aviation.",
+       "what_it_adds_beyond_the_words": "Places roads don't reach, Bethel, Nome and Kotzebue, tied to Anchorage by air.",
+       "action": {
+        "who": "flight paths",
+        "verb": "draw out from Anchorage",
+        "peak_s": 19.354,
+        "peak_word": "intrastate"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "pins",
+         "carries_words": "aviation in Alaska",
+         "text_on_screen": "BETHEL",
+         "at_s": 19.995
+        },
+        {
+         "id": "illus",
+         "carries_words": "aviation",
+         "text_on_screen": "ILLUSTRATIVE ROUTES, NOT FLIGHT DATA"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "drift",
+        "motivated_by": "Taking in the whole state's air map.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The Bethel route carries into the close on its arrow.",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "pop",
+         "what": "short pop as the town pins land",
+         "at_s": 19.995,
+         "why": "Each pin is a place that flies.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "intrastate aviation",
+       "framing": "wide",
+       "scene": "map"
+      },
+      {
+       "shot_id": "s4-c",
+       "start_s": 20.8333,
+       "duration_s": 1.1,
+       "purpose": "Follows one flight path from Anchorage to Bethel as the line lands on Alaska",
+       "what_the_viewer_sees": "Close on Southwest Alaska, a cyan arrowhead running the Anchorage to Bethel path and touching down on Bethel's pin on Alaska, the Kuskokwim coast under it.",
+       "what_it_adds_beyond_the_words": "One real place pair, Anchorage and Bethel, linked only by the air route drawn.",
+       "action": {
+        "who": "arrowhead on the Bethel path",
+        "verb": "touches down on Bethel",
+        "peak_s": 20.849,
+        "peak_word": "Alaska"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "bet",
+         "carries_words": "in Alaska",
+         "text_on_screen": "BETHEL"
+        },
+        {
+         "id": "anc",
+         "carries_words": "in Alaska",
+         "text_on_screen": "ANCHORAGE"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "track",
+        "motivated_by": "Riding along with the arrowhead.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The routes fade under the sheet's edge in the section.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "in Alaska",
+       "framing": "close",
+       "scene": "map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "The FAA asked whether the rule should apply differently inside Alaska.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "That's why the FAA asked if the rule should apply differently inside Alaska.",
+     "start_s": 21.79,
+     "end_s": 26.52,
+     "accent_word": "differently",
+     "accent_word_s": 24.585,
+     "claim_ids": [
+      "C11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 21.9333,
+       "duration_s": 3.7667,
+       "purpose": "Shows the FAA's question as a sheet that could sit differently over Alaska",
+       "what_the_viewer_sees": "A cross section of Alaska's mountains and the Lower 48 under one clear rule sheet, a comments tab dropping on asked, then the Alaska part of the sheet hinging to its own level on differently.",
+       "what_it_adds_beyond_the_words": "The question was put out for public comment, and the hinge is where an Alaska version would split off.",
+       "action": {
+        "who": "Alaska part of the sheet",
+        "verb": "hinges to its own level",
+        "peak_s": 24.585,
+        "peak_word": "differently"
+       },
+       "characters": [
+        {
+         "cast_id": "clause",
+         "acts_on_words": "apply differently",
+         "verb": "hinges the sheet at its gold seam",
+         "peak_s": 24.585,
+         "objective": "Fit the rule to Alaska.",
+         "obstacle": "Nobody has seen the final text.",
+         "entrance": "E1",
+         "entrance_why": "It is already on the map when the cut lands, so the eye starts on it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "asked",
+         "carries_words": "the FAA asked",
+         "text_on_screen": "COMMENTS REQUESTED",
+         "at_s": 22.65
+        },
+        {
+         "id": "scale",
+         "carries_words": "apply",
+         "text_on_screen": "LIFT NOT TO SCALE"
+        }
+       ],
+       "camera": {
+        "angle": "reverse",
+        "move": "truck",
+        "motivated_by": "Sliding along the section to the hinge.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The hinged piece carries into the overhead close on Alaska.",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "whoosh",
+         "what": "soft sweep as the sheet hinges",
+         "at_s": 24.585,
+         "why": "The rule bends for Alaska.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "apply differently",
+       "framing": "medium wide",
+       "scene": "section"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 25.7,
+       "duration_s": 1.7,
+       "purpose": "Brings the split sheet back over Alaska's map from above",
+       "what_the_viewer_sees": "Close over Alaska, the sheet's Alaska piece lifting free along the gold dashed coast on Alaska.",
+       "what_it_adds_beyond_the_words": "The gold seam is drawn dashed because the final treatment is unknown.",
+       "action": {
+        "who": "Alaska sheet piece",
+        "verb": "lifts free along the seam",
+        "peak_s": 25.875,
+        "peak_word": "Alaska"
+       },
+       "characters": [
+        {
+         "cast_id": "clause",
+         "acts_on_words": "inside Alaska",
+         "verb": "lifts free along the coast",
+         "peak_s": 25.875,
+         "objective": "Stay in the final drone rule.",
+         "obstacle": "The final text is unpublished.",
+         "entrance": "E1",
+         "entrance_why": "It is already on the map when the cut lands, so the eye starts on it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "ifkeep",
+         "carries_words": "inside Alaska",
+         "text_on_screen": "IF THE FINAL RULE KEEPS IT"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "Letting the lift read without a move.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The sheet settles as the grant notice cuts in.",
+       "transition": "hard cut",
+       "sound": [],
+       "caption_chunk": "inside Alaska",
+       "framing": "medium",
+       "scene": "map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The drone grants have a fixed date of February 19th, 2027 and Tribal governments can apply.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "But drone grants have a date, governments, Tribal ones included, apply by February nineteenth, twenty twenty seven.",
+     "start_s": 27.12,
+     "end_s": 34.1,
+     "accent_word": "February",
+     "accent_word_s": 31.456,
+     "claim_ids": [
+      "C14",
+      "C19",
+      "C20",
+      "C22"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 27.4,
+       "duration_s": 3.3,
+       "purpose": "Shows who can apply for the drone grants and what share is paid",
+       "what_the_viewer_sees": "The USDOT drone inspection grant notice, a check striking the governments row, the Tribal governments row lighting on Tribal, then the federal share row lighting.",
+       "what_it_adds_beyond_the_words": "Only governments apply, the federal share is up to 50 percent unless waived, and the notice never names Alaska.",
+       "action": {
+        "who": "Tribal governments row",
+        "verb": "lights as eligible",
+        "peak_s": 29.235,
+        "peak_word": "Tribal"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "gov",
+         "carries_words": "governments",
+         "text_on_screen": "GOVERNMENTS ONLY",
+         "at_s": 28.495
+        },
+        {
+         "id": "share",
+         "carries_words": "included",
+         "text_on_screen": "UP TO 50 PERCENT UNLESS WAIVED",
+         "at_s": 30.081
+        },
+        {
+         "id": "noak",
+         "carries_words": "drone grants",
+         "text_on_screen": "THE NOTICE NEVER NAMES ALASKA"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "tilt",
+        "motivated_by": "Reading down the eligibility rows.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The notice's due row carries into the grant clock.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Tribal governments too",
+       "framing": "medium",
+       "scene": "grant"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 30.7,
+       "duration_s": 4.7,
+       "purpose": "Pays off the film with the dated timeline, the blank box and the grant clock",
+       "what_the_viewer_sees": "The ruler from the open, every step dated, the Federal Register box still blank, and the grant clock beneath it landing February 19th, 2027 on February and holding.",
+       "what_it_adds_beyond_the_words": "One date is fixed and one box is empty, side by side, at 5 p.m. Eastern.",
+       "action": {
+        "who": "grant clock",
+        "verb": "lands the due date",
+        "peak_s": 31.456,
+        "peak_word": "February"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "due",
+         "carries_words": "February nineteenth, twenty twenty seven",
+         "text_on_screen": "FEBRUARY 19TH, 2027"
+        },
+        {
+         "id": "blank",
+         "carries_words": "apply by",
+         "text_on_screen": "FEDERAL REGISTER"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The payoff holds still so both dates read.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The scan head returns to July 10th, the opening frame.",
+       "transition": "hard cut, loop",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "chime",
+         "what": "soft bell as the due date lands",
+         "at_s": 31.456,
+         "why": "The fixed date is the payoff.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Feb 19th, 2027",
+       "framing": "wide",
+       "scene": "timeline",
+       "hold": "payoff"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "lyvo_vice",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "bpm": 127.7,
+  "skip_s": 227.3,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.14,
+   0.61,
+   1.08,
+   1.55,
+   2.02,
+   2.49,
+   2.96,
+   3.43,
+   3.9,
+   4.37,
+   4.84,
+   5.31,
+   5.78,
+   6.25,
+   6.72,
+   7.19,
+   7.66,
+   8.13,
+   8.6,
+   9.07,
+   9.54,
+   10.01,
+   10.48,
+   10.95,
+   11.42,
+   11.89,
+   12.36,
+   12.83,
+   13.3,
+   13.77,
+   14.24,
+   14.71,
+   15.18,
+   15.65,
+   16.12,
+   16.59,
+   17.06,
+   17.53,
+   18.0,
+   18.47,
+   18.94,
+   19.41,
+   19.88,
+   20.35,
+   20.82,
+   21.29,
+   21.76,
+   22.23,
+   22.7,
+   23.17,
+   23.64,
+   24.11,
+   24.58,
+   25.05,
+   25.52,
+   25.99,
+   26.46,
+   26.93,
+   27.4,
+   27.87,
+   28.34,
+   28.81,
+   29.28,
+   29.75,
+   30.22,
+   30.69,
+   31.16,
+   31.63,
+   32.1,
+   32.57,
+   33.04,
+   33.51,
+   33.98
+  ],
+  "downbeats": [
+   0.61,
+   2.49,
+   4.37,
+   6.25,
+   8.13,
+   10.01,
+   11.89,
+   13.77,
+   15.65,
+   17.53,
+   19.41,
+   21.29,
+   23.17,
+   25.05,
+   26.93,
+   28.81,
+   30.69,
+   32.57
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The ruler of day ticks and the gold scan head return to the opening frame."
+ },
+ "length_s": 35.4
+}

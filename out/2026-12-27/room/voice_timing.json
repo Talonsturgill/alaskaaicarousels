@@ -1,0 +1,817 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "6a58b318f94291db7982b1d2cb32ec6343e47b37d4f5f3d018aaabae52f7c782",
+ "locked_utc": "2026-12-28T07:48:43Z",
+ "voice": "Sulafat",
+ "narration_sha256": "5a374035f3a71908a908b220a22488d2dfb4c01982c29fe1ea41d86672ad6d59",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "dbbc068dfa5019d3f0cb13d10367d9908778724f3c6e169cbb0788ee861b7176",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One hundred sixty five days in review, Alaska's clause from the draft drone rule is in limbo.",
+   "start_s": 0.15,
+   "end_s": 5.45,
+   "take": ".tmp/reel-voice/d0c5df70ef05697bf298.wav",
+   "seconds": 5.3
+  },
+  {
+   "index": 1,
+   "text": "But the White House finished reviewing the FAA drone rule December twenty second.",
+   "start_s": 5.75,
+   "end_s": 10.07,
+   "take": ".tmp/reel-voice/c0b515375f2816d4eb04.wav",
+   "seconds": 4.32
+  },
+  {
+   "index": 2,
+   "text": "Still, the final text isn't published or in effect, so the public can't read it yet.",
+   "start_s": 10.37,
+   "end_s": 15.53,
+   "take": ".tmp/reel-voice/05f7ac98f814d46aa4ef.wav",
+   "seconds": 5.16
+  },
+  {
+   "index": 3,
+   "text": "So we read the twenty twenty five draft, which said it could affect intrastate aviation in Alaska.",
+   "start_s": 15.83,
+   "end_s": 21.49,
+   "take": ".tmp/reel-voice/81640f0d8a000e30522a.wav",
+   "seconds": 5.66
+  },
+  {
+   "index": 4,
+   "text": "That's why the FAA asked if the rule should apply differently inside Alaska.",
+   "start_s": 21.79,
+   "end_s": 26.52,
+   "take": ".tmp/reel-voice/d4a62eb0ae735f07e144.wav",
+   "seconds": 4.73
+  },
+  {
+   "index": 5,
+   "text": "But drone grants have a date, governments, Tribal ones included, apply by February nineteenth, twenty twenty seven.",
+   "start_s": 27.12,
+   "end_s": 34.1,
+   "take": ".tmp/reel-voice/a476727a92c072ac1bcd.wav",
+   "seconds": 6.98
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.366,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 0.366,
+   "end_s": 0.799,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "sixty",
+   "norm": "sixty",
+   "start_s": 0.799,
+   "end_s": 1.232,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 1.232,
+   "end_s": 1.448,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "days",
+   "norm": "days",
+   "start_s": 1.448,
+   "end_s": 1.664,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 1.664,
+   "end_s": 1.881,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 1.881,
+   "end_s": 2.313,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 2.421,
+   "end_s": 3.07,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "clause",
+   "norm": "clause",
+   "start_s": 3.07,
+   "end_s": 3.287,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 3.287,
+   "end_s": 3.503,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.503,
+   "end_s": 3.719,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "draft",
+   "norm": "draft",
+   "start_s": 3.719,
+   "end_s": 3.936,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 3.936,
+   "end_s": 4.152,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 4.152,
+   "end_s": 4.585,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 4.585,
+   "end_s": 4.801,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 4.801,
+   "end_s": 5.017,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "limbo",
+   "norm": "limbo",
+   "start_s": 5.017,
+   "end_s": 5.45,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.75,
+   "end_s": 5.946,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 5.946,
+   "end_s": 6.143,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "White",
+   "norm": "white",
+   "start_s": 6.143,
+   "end_s": 6.339,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "House",
+   "norm": "house",
+   "start_s": 6.339,
+   "end_s": 6.535,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "finished",
+   "norm": "finished",
+   "start_s": 6.535,
+   "end_s": 7.125,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "reviewing",
+   "norm": "reviewing",
+   "start_s": 7.125,
+   "end_s": 7.714,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.714,
+   "end_s": 7.91,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "FAA",
+   "norm": "faa",
+   "start_s": 7.91,
+   "end_s": 8.106,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 8.106,
+   "end_s": 8.303,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 8.303,
+   "end_s": 8.695,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 8.695,
+   "end_s": 9.285,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 9.285,
+   "end_s": 9.677,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "second",
+   "norm": "second",
+   "start_s": 9.677,
+   "end_s": 10.07,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 10.37,
+   "end_s": 10.605,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 10.722,
+   "end_s": 10.956,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "final",
+   "norm": "final",
+   "start_s": 10.956,
+   "end_s": 11.425,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "text",
+   "norm": "text",
+   "start_s": 11.425,
+   "end_s": 11.66,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "isn't",
+   "norm": "isnt",
+   "start_s": 11.66,
+   "end_s": 11.895,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "published",
+   "norm": "published",
+   "start_s": 11.895,
+   "end_s": 12.598,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 12.598,
+   "end_s": 12.833,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 12.833,
+   "end_s": 13.067,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "effect",
+   "norm": "effect",
+   "start_s": 13.067,
+   "end_s": 13.536,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "so",
+   "norm": "so",
+   "start_s": 13.654,
+   "end_s": 13.888,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.888,
+   "end_s": 14.123,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "public",
+   "norm": "public",
+   "start_s": 14.123,
+   "end_s": 14.592,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "can't",
+   "norm": "cant",
+   "start_s": 14.592,
+   "end_s": 14.826,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "read",
+   "norm": "read",
+   "start_s": 14.826,
+   "end_s": 15.061,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 15.061,
+   "end_s": 15.295,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "yet",
+   "norm": "yet",
+   "start_s": 15.295,
+   "end_s": 15.53,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 15.83,
+   "end_s": 16.044,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "we",
+   "norm": "we",
+   "start_s": 16.044,
+   "end_s": 16.257,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "read",
+   "norm": "read",
+   "start_s": 16.257,
+   "end_s": 16.471,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 16.471,
+   "end_s": 16.684,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 16.684,
+   "end_s": 17.112,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 17.112,
+   "end_s": 17.539,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 17.539,
+   "end_s": 17.752,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "draft",
+   "norm": "draft",
+   "start_s": 17.752,
+   "end_s": 17.966,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "which",
+   "norm": "which",
+   "start_s": 18.073,
+   "end_s": 18.286,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "said",
+   "norm": "said",
+   "start_s": 18.286,
+   "end_s": 18.5,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 18.5,
+   "end_s": 18.713,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "could",
+   "norm": "could",
+   "start_s": 18.713,
+   "end_s": 18.927,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "affect",
+   "norm": "affect",
+   "start_s": 18.927,
+   "end_s": 19.354,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "intrastate",
+   "norm": "intrastate",
+   "start_s": 19.354,
+   "end_s": 19.995,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "aviation",
+   "norm": "aviation",
+   "start_s": 19.995,
+   "end_s": 20.636,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 20.636,
+   "end_s": 20.849,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 20.849,
+   "end_s": 21.49,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "That's",
+   "norm": "thats",
+   "start_s": 21.79,
+   "end_s": 22.005,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "why",
+   "norm": "why",
+   "start_s": 22.005,
+   "end_s": 22.22,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.22,
+   "end_s": 22.435,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "FAA",
+   "norm": "faa",
+   "start_s": 22.435,
+   "end_s": 22.65,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "asked",
+   "norm": "asked",
+   "start_s": 22.65,
+   "end_s": 23.08,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "if",
+   "norm": "if",
+   "start_s": 23.08,
+   "end_s": 23.295,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.295,
+   "end_s": 23.51,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 23.51,
+   "end_s": 23.94,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "should",
+   "norm": "should",
+   "start_s": 23.94,
+   "end_s": 24.155,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "apply",
+   "norm": "apply",
+   "start_s": 24.155,
+   "end_s": 24.585,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "differently",
+   "norm": "differently",
+   "start_s": 24.585,
+   "end_s": 25.445,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "inside",
+   "norm": "inside",
+   "start_s": 25.445,
+   "end_s": 25.875,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 25.875,
+   "end_s": 26.52,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 27.12,
+   "end_s": 27.332,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 27.332,
+   "end_s": 27.543,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "grants",
+   "norm": "grants",
+   "start_s": 27.543,
+   "end_s": 27.755,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "have",
+   "norm": "have",
+   "start_s": 27.755,
+   "end_s": 27.966,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 27.966,
+   "end_s": 28.178,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "date",
+   "norm": "date",
+   "start_s": 28.178,
+   "end_s": 28.389,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "governments",
+   "norm": "governments",
+   "start_s": 28.495,
+   "end_s": 29.129,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "Tribal",
+   "norm": "tribal",
+   "start_s": 29.235,
+   "end_s": 29.658,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "ones",
+   "norm": "ones",
+   "start_s": 29.658,
+   "end_s": 30.081,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "included",
+   "norm": "included",
+   "start_s": 30.081,
+   "end_s": 30.716,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "apply",
+   "norm": "apply",
+   "start_s": 30.822,
+   "end_s": 31.245,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 31.245,
+   "end_s": 31.456,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "February",
+   "norm": "february",
+   "start_s": 31.456,
+   "end_s": 32.091,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "nineteenth",
+   "norm": "nineteenth",
+   "start_s": 32.091,
+   "end_s": 32.725,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 32.831,
+   "end_s": 33.254,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 33.254,
+   "end_s": 33.677,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 33.677,
+   "end_s": 34.1,
+   "line": 5,
+   "i": 92
+  }
+ ],
+ "length_s": 34.1
+}

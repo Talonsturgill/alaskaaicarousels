@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#1E2A35}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.10em;font-variant-numeric:tabular-nums}
+#kicker{left:80px;top:88px;font-size:24px;line-height:28px;color:#C2CDD5}
+#count{right:80px;top:72px;font-size:24px;line-height:28px;color:#C2CDD5;text-align:right}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+#head{left:80px;top:128px;width:940px;font-family:"Instrument Serif",serif;font-weight:400;font-size:80px;line-height:1.04;letter-spacing:-0.015em;color:#F4F8FF;text-shadow:0 0 20px rgba(11,22,34,.6)}
+#body{left:80px;top:420px;width:760px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#F4F8FF;text-shadow:0 0 14px rgba(11,22,34,.8)}
+.sl{font-size:24px;line-height:28px;color:#F4F8FF;white-space:nowrap;background:rgba(11,32,51,0.82);padding:3px 8px;margin:-3px -8px;border-radius:2px;text-shadow:0 0 8px #0B2033,0 0 4px #0B2033,0 0 2px #0B2033}
+#note{left:120px;top:1084px;font-size:24px;line-height:28px;color:#DCE4E9;white-space:nowrap;background:rgba(11,32,51,0.82);padding:3px 8px;margin:-3px -8px;border-radius:2px;text-shadow:0 0 8px #0B2033,0 0 3px #0B2033}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#8A9BA6;text-align:right;text-shadow:0 0 6px #0B2033}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#8A9BA6;text-transform:none;text-shadow:0 0 6px #0B2033}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the page tick only, the grant is not the rule clause","state":"present"}]' data-scale='[{"what":"the cost strip, share of total project cost","axis":"x","unit":"percent of total project cost","from":[120,0],"to":[1000,100],"band":[968,982],"marks":[{"at":120,"means":"0 percent, the strip start"},{"at":560,"means":"50 percent, the federal share score"},{"at":780,"means":"75 percent, the most on request"}]}]' data-contacts='[{"what":"the cost strip on the Interior relief","shadow":[[200,985,560,6]],"ground":[[200,1040,560,14]]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t jb" id="kicker">USDOT, DECEMBER 21ST, THE DAY BEFORE</div>
+<div class="t" id="head">The rule's Alaska answer has no date. $9 million in drone grants does.</div>
+<div class="t" id="body">Up to 15 projects at $250,000 to $4.5 million each. Only governments can apply, and Tribal governments are among them. Applications are due February 19th, 2027 at 5 p.m. Eastern.</div>
+<div class="t jb sl" id="lTot">TOTAL PROJECT COST</div>
+<div class="t jb sl" id="lFed">FEDERAL SHARE UP TO 50 PERCENT</div>
+<div class="t jb sl" id="l75">UP TO 75 PERCENT ON REQUEST</div>
+<div class="t jb" id="note">DRONES MUST MEET SECTION 1825, FY2024 NDAA</div>
+<div class="t jb" id="count"><span id="cur">07</span> / 09</div>
+<div id="tick"></div>
+<div class="t jb" id="coord" data-decorative>64°50'N 147°43'W</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akbench.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akseasmoke.js"></script>
+<script>
+/* SLIDE 07, the turn. The Interior's snow relief in plan, lit by the deck key on akbench, smoothed
+ * and darkened under the type in the upper half, with the Yukon and the Tanana engraved across
+ * it (the river engraving was cut at build: the sparse village trace read as cables). On it lies a clear cost strip with a bevelled edge: 880 px [design] is the whole project
+ * cost from x 120, an etched score at 50 percent (x 560), a phantom run to 75 percent (x 780), and
+ * its last quarter leaves the frame at the right. The strip throws a two-part cast to the
+ * southeast. No gold but the page tick: the grant is not the rule's clause. */
+const SEED = AKSM.SEED + 7, SX0 = 120, SLEN = 880, SY0 = 872, SY1 = 988, BEV = 6;
+const P50 = SX0 + SLEN * 0.5, P75 = SX0 + SLEN * 0.75;
+const YUKON = [[-152.08, 65.17], [-150.17, 65.50], [-149.10, 66.00], [-147.40, 66.36], [-145.27, 66.56], [-143.9, 66.3]];
+const TANANA = [[-152.08, 65.17], [-150.63, 65.00], [-149.09, 64.56], [-148.2, 64.72], [-147.72, 64.80], [-146.9, 64.55], [-145.8, 64.2]];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 76, max: 84, maxLines: 3 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
+  placeTick();
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const proj = AKSM.frameProj([-147.72, 64.84], 0.42, [700, 1150]);
+  const D = await AKSM.dems('@@ASSETS@@', ['state'], { state: [1, 1] });
+  const dem = D.state, demS = AKS.smoothDEM(dem, 4, 3);
+  await new Promise(r => setTimeout(r, 0));
+  /* a design-px height grid (2 px), smoothed toward the top so the type sits on quiet relief */
+  const G = 2, gw = 541, gh = 676, hg = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const ll = proj.invert([i * G, j * G]); if (!ll) continue;
+    const a = dem.sampleCubic(ll[0], ll[1]), b = demS.sample(ll[0], ll[1]), t = AKSM.smooth(560, 820, j * G);
+    hg[j * gw + i] = Math.max(0, (isNaN(a) ? 0 : a) * t + (isNaN(b) ? 0 : b) * (1 - t));
+  }
+  const hAt = (x, y) => { const fx = Math.max(0, Math.min(gw - 1.001, x / G)), fy = Math.max(0, Math.min(gh - 1.001, y / G)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
+    return (hg[j * gw + i] * (1 - u) + hg[j * gw + i + 1] * u) * (1 - v) + (hg[(j + 1) * gw + i] * (1 - u) + hg[(j + 1) * gw + i + 1] * u) * v; };
+  const ZM = 0.016;                                                                 // relief px per metre [design]
+  /* the strip rests level on the highest ground under it, 10 px proud */
+  let top = 0; for (let x = SX0; x < 1080; x += 4) for (let y = SY0; y < SY1; y += 4) top = Math.max(top, hAt(x, y) * ZM);
+  const STOP = top + 10;
+  const inStrip = (X, Y) => X >= SX0 && Y >= SY0 && Y <= SY1;
+  const stripH = (X, Y) => {
+    const e = Math.min(X - SX0, Y - SY0, SY1 - Y); if (e < 0) return -1;
+    let h = STOP - BEV * (1 - AKSM.smooth(0, BEV, e)) * 0.6;
+    if (Math.abs(X - P50) < 1.4) h -= 2.5;                                          // the etched score at 50 percent
+    return h;
+  };
+  /* rivers: the Yukon across the middle and the Tanana past Fairbanks, cut 2 px into the relief */
+  const river = pts => pts.map(p => proj(p));
+  const riv = [river(YUKON), river(TANANA)];
+  const rc = document.createElement('canvas'); rc.width = 1080; rc.height = 1350;
+  { const rg = rc.getContext('2d'); rg.strokeStyle = '#fff'; rg.lineWidth = 5; rg.lineJoin = rg.lineCap = 'round';
+    riv.forEach(r => { rg.beginPath(); const c = d3.line().curve(d3.curveCatmullRom.alpha(0.5)).context(rg); c(r); rg.stroke(); }); }
+  const rimg = rc.getContext('2d').getImageData(0, 0, 1080, 1350).data;
+  const rAt = (X, Y) => { const i = Math.min(1079, Math.max(0, X | 0)), j = Math.min(1349, Math.max(0, Y | 0)); return rimg[(j * 1080 + i) * 4] / 255; };
+  AK.reseed(SEED);
+  const snow = [0.56, 0.62, 0.67], snowHi = [0.78, 0.82, 0.86], tun = [0.30, 0.34, 0.36], clear = [0.80, 0.90, 0.93];
+  AKBENCH.relief(cx, { x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => { const s = inStrip(X, Y) ? stripH(X, Y) : -1; const g = hAt(X, Y) * ZM + 0.25 * AK.fbm2(X * 0.08, Y * 0.08, { octaves: 2 }); return s > g ? s : g; },
+    material: (X, Y) => (inStrip(X, Y) && stripH(X, Y) > hAt(X, Y) * ZM) ? 1 : 0,
+    albedo: (X, Y, m) => {
+      const h = hAt(X, Y), t = AKSM.smooth(150, 900, h);
+      const base = [0, 1, 2].map(c => tun[c] + (snow[c] - tun[c]) * AKSM.smooth(80, 260, h) + (snowHi[c] - snow[c]) * t);
+      if (m === 1) return [0, 1, 2].map(c => base[c] * 0.82 + clear[c] * 0.18);
+      return base;
+    },
+    spec: { 1: [0.6, 40] }, light: { azDeg: 315, elDeg: 26 }, ambient: 0.26, diffuse: 0.95, ao: 0.6, shadow: 0.7, softness: 8, castLength: 120,
+    keyColor: [1.04, 0.98, 0.92], ambColor: [0.42 * 1.6, 0.56 * 1.6, 0.72 * 1.6], dither: true });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  /* the engraved river casings */
+  /* the upper half under the type: a #0B2033 multiply at 0.55, falling off above the strip labels */
+  const mg = cx.createLinearGradient(0, 0, 0, 800); mg.addColorStop(0, 'rgba(11,32,51,0.62)'); mg.addColorStop(0.8, 'rgba(11,32,51,0.5)'); mg.addColorStop(1, 'rgba(11,32,51,0)');
+  cx.save(); cx.globalCompositeOperation = 'multiply'; cx.fillStyle = mg; cx.fillRect(0, 0, 1080, 800);
+  const bg = cx.createLinearGradient(0, 1150, 0, 1350); bg.addColorStop(0, 'rgba(11,32,51,0)'); bg.addColorStop(1, 'rgba(11,32,51,0.5)'); cx.fillStyle = bg; cx.fillRect(0, 1150, 1080, 200);
+  cx.restore();
+  /* the strip's lit top bevel and its lee lower edge, drawn crisp over the relief render */
+  cx.fillStyle = 'rgba(143,227,240,0.55)'; cx.fillRect(SX0 + 2, SY0, 1080, 1.4); cx.fillRect(SX0, SY0 + 2, 1.4, SY1 - SY0 - 4);
+  cx.fillStyle = 'rgba(5,14,26,0.45)'; cx.fillRect(SX0 + 2, SY1 - 1.5, 1080, 2);
+  /* the phantom run from 50 to 75 percent, a gold-free dash along the strip's midline, and the 75 percent end */
+  cx.save(); cx.setLineDash([30, 5, 6, 5, 6, 5]); cx.strokeStyle = '#F4F8FF'; cx.lineWidth = 2.2;
+  cx.beginPath(); cx.moveTo(P50 + 3, (SY0 + SY1) / 2); cx.lineTo(P75, (SY0 + SY1) / 2); cx.stroke(); cx.restore();
+  cx.fillStyle = '#F4F8FF'; cx.fillRect(P75 - 1.2, SY0 + 4, 2.4, SY1 - SY0 - 8);
+  cx.fillStyle = 'rgba(244,248,255,0.85)'; cx.fillRect(P50 - 0.8, SY0 + 4, 1.6, SY1 - SY0 - 8);
+  /* the solid federal share, a faint fill from the start to the score */
+  cx.fillStyle = 'rgba(207,230,238,0.16)'; cx.fillRect(SX0 + 8, SY0 + 8, P50 - SX0 - 10, SY1 - SY0 - 32);
+
+  /* labels and leaders */
+  const L = [];
+  const put = (id, left, top, at, from) => { const el = document.getElementById(id); el.style.left = left + 'px'; el.style.top = top + 'px';
+    cx.strokeStyle = '#A9B6C0'; cx.lineWidth = 1.2; cx.lineCap = 'butt'; cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(at[0], at[1]); cx.stroke();
+    L.push({ target: el.textContent.toLowerCase(), at, to: at, from, label: el.textContent }); };
+  put('lTot', SX0, 812, [SX0 + 1, SY0 + 4], [SX0 + 1, 842]);
+  const wf = document.getElementById('lFed').getBoundingClientRect().width;
+  put('lFed', Math.min(P50 - 14, 1000 - wf), 812, [P50, SY0 + 4], [P50, 842]);
+  const w7 = document.getElementById('l75').getBoundingClientRect().width;
+  put('l75', Math.min(1040 - w7, P75 - w7 / 2), 1010, [P75, SY1 - 8], [P75, 1008]);
+  window.__akLeaders = L;
+  window.__akAssert = [
+    { what: 'the 50 percent score 440 px from the strip start', expect: 440, actual: P50 - SX0, tol: 0.5, unit: 'px' },
+    { what: 'the 75 percent end 660 px from the strip start', expect: 660, actual: P75 - SX0, tol: 0.5, unit: 'px' } ];
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 0.9, contrast: 1.05, lift: [0.004, 0.008, 0.014], vignette: 0.14, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [0, 0, 1, 1] });
+  window.__akMotifs = [{ what: 'the clear cost strip exiting right', rect: [SX0, SY0, 1080 - SX0, SY1 - SY0] }];
+  return true;
+})();
+function placeTick() {
+  const r = document.getElementById('cur').getBoundingClientRect(), t = document.getElementById('tick');
+  t.style.left = r.left + 'px'; t.style.width = r.width + 'px'; t.style.top = (r.bottom + 2) + 'px';
+}
+</script></body></html>

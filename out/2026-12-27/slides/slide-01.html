@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050E1A}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.10em;font-variant-numeric:tabular-nums}
+#kicker{left:80px;top:94px;font-size:24px;line-height:28px;color:#A9B6C0}
+#count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+#head{left:80px;top:140px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:104px;line-height:1.0;letter-spacing:-0.015em;color:#F4F8FF}
+#stamp{left:80px;top:1232px;font-size:18px;line-height:22px;color:#A9B6C0;text-shadow:0 0 10px rgba(11,32,51,.8)}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the phantom Alaska trim line and the page tick","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t jb" id="kicker">FAA PART 108</div>
+<div class="t" id="head">Drone rule cleared<br>White House review.<br>Did Alaska's clause?</div>
+<div class="t jb" id="stamp" data-decorative>LIFT NOT TO SCALE</div>
+<div class="t jb" id="count"><span id="cur">01</span> / 09</div>
+<div id="tick"></div>
+<div class="t jb" id="coord" data-decorative>57°24'N 153°29'W</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akseasmoke.js"></script>
+<script type="module">
+/* SLIDE 01, the cover. Real perspective from 60 km over the Gulf south of Kodiak, looking a
+ * little west of north: Kodiak Island's snow relief soft in the foreground, Shelikof Strait under
+ * sea-smoke, the Alaska Peninsula and the Iliamna peaks sharp at about 300 km, and one clear sheet
+ * lifted 3 km [design] over all of it, its bevelled flange crossing the lower third and leaving the
+ * frame at the right. One key from the northwest, elevation 26 degrees. */
+const SEED = AKSM.SEED + 1;
+const EXAG = 8, CAMH = 60, PITCH = 8, VFOV = 52, LIFT = 3;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 96, max: 108, maxLines: 3 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
+  placeTick();
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const proj = AKSM.projKm();
+  const D = await AKSM.dems('@@ASSETS@@', ['npacific', 'state'], { npacific: [1, 1] });
+  const Hm = AKSM.heightAt([D.npacific, D.state]);
+  const ak = await (await fetch('@@ASSETS@@/geo/alaska-state.geo.json')).json();
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+
+  const cam0 = proj([-153.0, 56.60]);
+  const nUp = proj([-153.0, 56.70]);
+  const gridNorth = Math.atan2(nUp[0] - cam0[0], -(nUp[1] - cam0[1])) * 180 / Math.PI;
+  const HEAD = 350 + gridNorth, hr = HEAD * Math.PI / 180, fwd = [Math.sin(hr), -Math.cos(hr)];
+  const f = 675 / Math.tan(VFOV / 2 * Math.PI / 180);
+  const worldH = (x, z) => { const p = proj.invert([x, z]); if (!p) return NaN; return Hm(p[0], p[1]); };
+  const landY = (x, z) => { const h = worldH(x, z); return h > 0 ? h / 1000 * EXAG : -0.04; };
+  const distOf = (x, z) => Math.hypot(x - cam0[0], z - cam0[1]);
+  const at = (b, d) => [cam0[0] + Math.sin(hr + b * Math.PI / 180) * d, cam0[1] - Math.cos(hr + b * Math.PI / 180) * d];
+
+  /* the sheet's front edge: a straight line on the ground plan from far left to near right, so the
+   * flange crosses the lower third and leaves the frame at the right edge */
+  const EA = at(-30, 190), EB = at(24, 112);
+  const eu = (() => { const dx = EB[0] - EA[0], dz = EB[1] - EA[1], l = Math.hypot(dx, dz); return [dx / l, dz / l]; })();
+  let ev = [-eu[1], eu[0]];
+  if ((cam0[0] - EA[0]) * ev[0] + (cam0[1] - EA[1]) * ev[1] > 0) ev = [-ev[0], -ev[1]];   // ev points away from the camera
+  const beyond = (x, z) => (x - EA[0]) * ev[0] + (z - EA[1]) * ev[1];                   // km past the edge
+  /* sheet height: 3 km over a dilated, smoothed reading of the relief on an 8 km grid */
+  const sheetY = (() => {
+    const C = 8, R0 = 640, N = Math.ceil(2 * R0 / C) + 1, x0 = cam0[0] - R0, z0 = cam0[1] - R0 - 200;
+    let g = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      let m = 0; const x = x0 + i * C, z = z0 + j * C;
+      for (const [a, b] of [[0, 0], [-3, -3], [3, -3], [-3, 3], [3, 3]]) { const h = landY(x + a, z + b); if (h > m) m = h; }
+      g[j * N + i] = m;
+    }
+    const pass = (src, r, op) => { const out = new Float32Array(N * N);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let acc = 0, n = 0;
+        for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { const jj = j + dj, ii = i + di; if (jj < 0 || ii < 0 || jj >= N || ii >= N) continue;
+          const v = src[jj * N + ii]; if (op === 'max') { if (v > acc) acc = v; } else { acc += v; n++; } }
+        out[j * N + i] = op === 'max' ? acc : acc / n; }
+      return out; };
+    g = pass(g, 4, 'max'); g = pass(g, 3, 'avg'); g = pass(g, 3, 'avg'); g = pass(g, 2, 'avg');
+    return (x, z) => {
+      const fx = Math.max(0, Math.min(N - 1.001, (x - x0) / C)), fz = Math.max(0, Math.min(N - 1.001, (z - z0) / C));
+      const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j;
+      const a = g[j * N + i], b = g[j * N + i + 1], c = g[(j + 1) * N + i], d = g[(j + 1) * N + i + 1];
+      return LIFT + Math.min(9, 1.05 * ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v));
+    };
+  })();
+  /* the cast: offset to the southeast, away from the key, by the lift over tan(26) */
+  const KW = AKSM.keyWorld(), castRun = (LIFT * 2.2) / Math.tan(AKSM.KEY.el * Math.PI / 180);
+  const kh = Math.hypot(KW[0], KW[2]), toKey = [KW[0] / kh, KW[2] / kh];
+  const inCast = (x, z) => AKSM.smooth(-1.5, 1.5, beyond(x + toKey[0] * castRun, z + toKey[1] * castRun));
+
+  if (!AKT.webglOK()) { flat(); return finish(null); }
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 2 });
+  const cam = R.camera;
+  cam.fov = VFOV; cam.near = 1; cam.far = 2200; cam.updateProjectionMatrix();
+  cam.position.set(cam0[0], CAMH, cam0[1]);
+  const pr = PITCH * Math.PI / 180;
+  cam.lookAt(cam0[0] + fwd[0] * Math.cos(pr) * 100, CAMH - Math.sin(pr) * 100, cam0[1] + fwd[1] * Math.cos(pr) * 100);
+
+  /* sky: deep-December twilight, zenith to the horizon at y 480 */
+  const sky = document.createElement('canvas'); sky.width = 8; sky.height = 1350;
+  const sg = sky.getContext('2d'), sgr = sg.createLinearGradient(0, 0, 0, 1350);
+  sgr.addColorStop(0, '#08162A'); sgr.addColorStop(0.25, '#0B1A31'); sgr.addColorStop(0.355, '#1E3550'); sgr.addColorStop(1, '#1E3550');
+  sg.fillStyle = sgr; sg.fillRect(0, 0, 8, 1350);
+  const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
+  R.scene.background = skyTex;
+  R.scene.fog = new THREE.FogExp2(new THREE.Color('#1E3550'), 0.0026);
+
+  /* environment: the twilight dome with one long low softbox, the source of the sheet's streak */
+  {
+    const env = new THREE.Scene();
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));
+    const dp = dome.geometry.attributes.position, dc = new Float32Array(dp.count * 3);
+    const zen = new THREE.Color('#08162A'), hor = new THREE.Color('#2A4562'), low = new THREE.Color('#0E1A28');
+    for (let i = 0; i < dp.count; i++) {
+      const y = dp.getY(i) / 50, c = y >= 0 ? hor.clone().lerp(zen, Math.pow(y, 0.6)) : low;
+      dc[i * 3] = c.r; dc[i * 3 + 1] = c.g; dc[i * 3 + 2] = c.b;
+    }
+    dome.geometry.setAttribute('color', new THREE.BufferAttribute(dc, 3)); env.add(dome);
+    const pm = new THREE.PMREMGenerator(R.renderer);
+    R.scene.environment = pm.fromScene(env, 0.02).texture; R.scene.environmentIntensity = 0.8; pm.dispose();
+  }
+  const key = new THREE.DirectionalLight(new THREE.Color(1.04, 0.98, 0.92), 2.5);
+  const tgt = [cam0[0] + fwd[0] * 250, 0, cam0[1] + fwd[1] * 250];
+  key.position.set(tgt[0] + KW[0] * 900, KW[1] * 900, tgt[2] + KW[2] * 900);
+  key.target.position.set(tgt[0], 0, tgt[2]);
+  R.scene.add(key); R.scene.add(key.target);
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color(0.50, 0.58, 0.66), new THREE.Color('#0B1622'), 0.5));
+
+  /* terrain: Kodiak, the Peninsula and the Iliamna country, snow on relief, tundra on low ground */
+  const lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
+  const cSnow = lin('#DCE4E9'), cMid = lin('#8A9BA6'), cTun = lin('#5E6C72');
+  AK.reseed(SEED);
+  const land = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 30, d0: 40, d1: 900, rows: 520, cols: 520,
+    height: (x, z) => landY(x, z),
+    colour: (x, z, y) => {
+      if (y <= 0) return lin('#0B2033');
+      const h = y / EXAG * 1000, n = AK.fbm2(x * 0.06, z * 0.06, { octaves: 3 });
+      const t = AKSM.smooth(10, 700, h + n * 80);
+      const base = t < 0.5 ? cTun.map((v, i) => v + (cMid[i] - v) * t * 2) : cMid.map((v, i) => v + (cSnow[i] - v) * (t - 0.5) * 2);
+      const sh = 1 - 0.32 * inCast(x, z);
+      return base.map(v => v * sh);
+    } });
+  R.scene.add(new THREE.Mesh(land, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.35 })));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0B2033'), roughness: 0.6, metalness: 0, envMapIntensity: 0.15 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(cam0[0], 0, cam0[1]); R.scene.add(water);
+
+  /* sea-smoke: stacked layers over the water only, thickest in Shelikof Strait and the Gulf */
+  {
+    const TW = 384, TH = 320, d0 = 40, d1 = 700, half = 31 * Math.PI / 180, lr = Math.log(d1 / d0);
+    const dens = new Float32Array(TW * TH), wx = new Float32Array(TW * TH), wz = new Float32Array(TW * TH);
+    for (let j = 0; j < TH; j++) {
+      const v = j / (TH - 1), d = d0 * Math.exp(lr * v);
+      for (let i = 0; i < TW; i++) {
+        const b = hr - half + 2 * half * i / (TW - 1), x = cam0[0] + Math.sin(b) * d, z = cam0[1] - Math.cos(b) * d;
+        let sea = 1; for (const [a, c] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]]) if (landY(x + a, z + c) > 0) sea -= 0.2;
+        const n = 0.5 + 0.5 * AK.warp2(x * 0.03, z * 0.03, 0.8, { octaves: 4 });
+        dens[j * TW + i] = Math.max(0, Math.min(1, (n - 0.2) * 1.6)) * Math.max(0, sea); wx[j * TW + i] = x; wz[j * TW + i] = z;
+      }
+    }
+    const cBody = AKSM.hex('#2C4C5E'), cTop = AKSM.hex('#4F7184'), cLit = AKSM.hex('#7E9DB0');
+    const LAYERS = 8, TOP = 1.4;
+    for (let l = 0; l < LAYERS; l++) {
+      const lt = (l + 0.5) / LAYERS, y = TOP * lt;
+      const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+      const g = c.getContext('2d'), im = g.createImageData(TW, TH);
+      for (let k = 0; k < TW * TH; k++) {
+        const a = AKSM.smooth(lt - 0.12, lt + 0.06, dens[k]);
+        if (a <= 0) continue;
+        const gx = dens[Math.min(TW * TH - 1, k + 1)] - dens[Math.max(0, k - 1)], gz = dens[Math.min(TW * TH - 1, k + TW)] - dens[Math.max(0, k - TW)];
+        const topness = AKSM.smooth(0.45, 1, lt), face = Math.max(0, -(gx * 0.8 + gz * 0.6) * 6);
+        let col = AKSM.mix(AKSM.mix(cBody, cTop, topness), cLit, Math.min(1, face) * topness * 0.8);
+        const sh = 1 - 0.4 * inCast(wx[k], wz[k]);
+        im.data[k * 4] = col[0] * sh; im.data[k * 4 + 1] = col[1] * sh; im.data[k * 4 + 2] = col[2] * sh;
+        im.data[k * 4 + 3] = Math.round(255 * a * 0.26);
+      }
+      g.putImageData(im, 0, 0);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = false;
+      const geo = AKSM.fan(THREE, { cam: cam0, heading: HEAD, half: 31, d0, d1, rows: 140, cols: 160, height: () => y });
+      const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true }));
+      m.renderOrder = 10 + l; R.scene.add(m);
+    }
+  }
+
+  /* THE SHEET: a grid laid along the front edge and away from the camera, 3 km over the relief */
+  const SU0 = -620, SU1 = 720, SV1 = 1300, NU = 260, NV = 220;
+  const sheetGeo = new THREE.BufferGeometry();
+  {
+    const pos = new Float32Array(NU * NV * 3), idx = [];
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+      const u = SU0 + (SU1 - SU0) * i / (NU - 1), v = SV1 * Math.pow(j / (NV - 1), 1.6);
+      const x = EA[0] + eu[0] * u + ev[0] * v, z = EA[1] + eu[1] * u + ev[1] * v, k = (j * NU + i) * 3;
+      pos[k] = x; pos[k + 1] = sheetY(x, z); pos[k + 2] = z;
+    }
+    for (let j = 0; j < NV - 1; j++) for (let i = 0; i < NU - 1; i++) { const a = j * NU + i, b = a + 1, c = a + NU, d = c + 1; idx.push(a, c, b, b, c, d); }
+    sheetGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sheetGeo.setIndex(idx); sheetGeo.computeVertexNormals();
+  }
+  const sheet = new THREE.Mesh(sheetGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.9, metalness: 0,
+    transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0 }));
+  sheet.renderOrder = 80; R.scene.add(sheet);
+  const skin = new THREE.Mesh(sheetGeo, new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.06,
+    ior: 1.57, envMapIntensity: 0.12, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  skin.renderOrder = 82; R.scene.add(skin);
+  /* the flange: a bevel 1.2 km wide [design] along the front edge, top face and front face */
+  const FL = [];
+  for (let i = 0; i <= 240; i++) { const u = SU0 + (SU1 - SU0) * i / 240; const x = EA[0] + eu[0] * u, z = EA[1] + eu[1] * u; FL.push([x, sheetY(x, z), z]); }
+  {
+    const pos = [], idx = [];
+    FL.forEach(([x, y, z]) => { pos.push(x - ev[0] * 0.2, y - 0.25, z - ev[1] * 0.2, x, y + 0.05, z, x + ev[0] * 1.2, y + 0.05, z + ev[1] * 1.2, x - ev[0] * 0.2, y - 0.55, z - ev[1] * 0.2); });
+    for (let i = 0; i < FL.length - 1; i++) { const a = i * 4, b = a + 4;
+      idx.push(a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2, a + 3, b + 3, a, a, b + 3, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const fm = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#CFE6EE'), roughness: 0.25, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
+      envMapIntensity: 2.4, emissive: new THREE.Color('#4F7184'), emissiveIntensity: 0.5, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false });
+    const fl = new THREE.Mesh(g, fm); fl.renderOrder = 81; R.scene.add(fl);
+  }
+
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { flat(); return finish(null); }
+  post(R);
+  return finish(R);
+
+  function project(x, y, z) { const q = AKT.projectPoint(R, x, y, z); return [q.x, q.y, q.behind]; }
+  function post(R) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    /* thin-lens depth of field, sharp on 250 to 350 km, the bottom edge (about 95 km) at 14 px */
+    const src = document.createElement('canvas'); src.width = 2160; src.height = 2700;
+    src.getContext('2d').drawImage(cv, 0, 0);
+    const RAD = [0, 1.5, 3, 5, 8, 11, 14];
+    const blurred = RAD.map(r => { if (!r) return src; const c = document.createElement('canvas'); c.width = 2160; c.height = 2700;
+      const g = c.getContext('2d'); g.filter = 'blur(' + r + 'px)'; g.drawImage(src, 0, 0); return c; });
+    const dAt = y => { const a = pr + Math.atan((y - 675) / f); return a > 0.002 ? CAMH / Math.tan(a) : 1e4; };
+    const K = 14 / (1 / 95 - 1 / 250);
+    const coc = y => { const d = dAt(y); if (d > 250 && d < 350) return 0; return Math.min(14, d < 250 ? K * (1 / d - 1 / 250) : 0.8); };
+    for (let y = 0; y < 1350; y += 3) {
+      const c = coc(y + 1.5);
+      let k = 0; while (k < RAD.length - 2 && RAD[k + 1] < c) k++;
+      const t = Math.max(0, Math.min(1, (c - RAD[k]) / (RAD[k + 1] - RAD[k])));
+      cx.globalAlpha = 1; cx.drawImage(blurred[k], 0, y * 2, 2160, 6, 0, y * 2, 2160, 6);
+      if (t > 0) { cx.globalAlpha = t; cx.drawImage(blurred[k + 1], 0, y * 2, 2160, 6, 0, y * 2, 2160, 6); }
+    }
+    cx.globalAlpha = 1;
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    /* the streak: the low softbox reflected in the sheet, a long soft line across the middle band */
+    const sA = [180, 700], sB = [1080, 610];
+    cx.save(); cx.globalCompositeOperation = 'screen';
+    for (const [w, a] of [[34, 0.05], [14, 0.10], [5, 0.22], [1.6, 0.42]]) {
+      const gr = cx.createLinearGradient(sA[0], sA[1], sB[0], sB[1]);
+      gr.addColorStop(0, 'rgba(207,230,238,0)'); gr.addColorStop(0.35, 'rgba(207,230,238,' + a * 0.6 + ')'); gr.addColorStop(0.6, 'rgba(240,248,255,' + a + ')'); gr.addColorStop(1, 'rgba(207,230,238,' + a * 0.5 + ')');
+      cx.strokeStyle = gr; cx.lineWidth = w; cx.lineCap = 'round'; cx.filter = 'blur(' + (w * 0.35) + 'px)';
+      cx.beginPath(); cx.moveTo(sA[0], sA[1]); cx.quadraticCurveTo(640, 648, sB[0], sB[1]); cx.stroke();
+    }
+    cx.filter = 'none'; cx.restore();
+
+    /* a low dark band under the fixtures: the foreground falls into the shadow of the near ridge */
+    { const gb = cx.createLinearGradient(0, 1150, 0, 1350); gb.addColorStop(0, 'rgba(5,14,26,0)'); gb.addColorStop(0.55, 'rgba(5,14,26,0.55)'); gb.addColorStop(1, 'rgba(5,14,26,0.78)');
+      cx.fillStyle = gb; cx.fillRect(0, 1150, 1080, 200); }
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.1, saturation: 0.72, contrast: 1.08,
+      lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.18,
+      bloom: { threshold: 0.82, strength: 0.14, radius: 6 }, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+
+    /* THE TRIM: the coast where the sheet covers it, traced at the waterline, phantom-dashed gold
+     * at 70 percent, and it leaves the frame at the right edge */
+    const runs = [];
+    ak.features.forEach(ft => (ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates).forEach(poly => poly.forEach(ring => {
+      let cur = [];
+      ring.forEach(([lon, lat]) => {
+        const w = proj([lon, lat]), d = distOf(w[0], w[1]);
+        const ok = beyond(w[0], w[1]) > 3 && d > 60 && d < 520;
+        if (ok) { const s = project(w[0], 0.05, w[1]); if (!s[2] && s[0] > -20 && s[0] < 1110 && s[1] > 470 && s[1] < 1360) { cur.push([s[0], s[1]]); return; } }
+        if (cur.length > 3) runs.push(cur); cur = [];
+      });
+      if (cur.length > 3) runs.push(cur);
+    })));
+    /* one line only: the longest run that leaves by the right edge */
+    const len = r => r.reduce((a, p, i) => i ? a + Math.hypot(p[0] - r[i - 1][0], p[1] - r[i - 1][1]) : 0, 0);
+    const exits = runs.filter(r => Math.max(...r.map(p => p[0])) > 1040);
+    const pick = (exits.length ? exits : runs).sort((a, b) => len(b) - len(a))[0] || [];
+    cx.save(); cx.lineCap = 'butt'; cx.setLineDash(AKSM.TRIM_DASH); cx.lineWidth = 2.2; cx.strokeStyle = 'rgba(255,199,44,0.9)';
+    cx.shadowColor = 'rgba(5,14,26,0.8)'; cx.shadowBlur = 3;
+    cx.beginPath(); pick.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+    pick.forEach(p => TRIM_PTS.push(p));
+    cx.restore();
+    /* the flange's screen track, for the motif record */
+    FL.forEach(([x, y, z]) => { const s = project(x, y, z); if (!s[2] && s[0] > -10 && s[0] < 1090 && s[1] < 1360) FL_PTS.push(s); });
+    AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [0, 470, 1080, 880] });
+  }
+  function flat() {
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    const g = cx.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, '#08162A'); g.addColorStop(0.355, '#1E3550'); g.addColorStop(0.42, '#8A9BA6'); g.addColorStop(0.56, '#2C4C5E'); g.addColorStop(0.8, '#5E6C72'); g.addColorStop(1, '#39444D');
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+    cx.strokeStyle = 'rgba(207,230,238,0.8)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(0, 980); cx.lineTo(1080, 1180); cx.stroke();
+    cx.setLineDash(AKSM.TRIM_DASH); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(120, 800); cx.lineTo(1080, 760); cx.stroke();
+  }
+  function finish(R) {
+    window.__akMotifs = [];
+    if (FL_PTS.length) { const xs = FL_PTS.map(p => p[0]), ys = FL_PTS.map(p => p[1]);
+      window.__akMotifs.push({ what: 'the sheet flange crossing the lower third and exiting right', rect: [Math.max(0, Math.min(...xs)), Math.max(0, Math.min(...ys) - 6), Math.min(1080, Math.max(...xs)) - Math.max(0, Math.min(...xs)), Math.min(1350, Math.max(...ys)) - Math.max(0, Math.min(...ys) - 6) + 6].map(Math.round) }); }
+    if (TRIM_PTS.length) { const xs = TRIM_PTS.map(p => p[0]), ys = TRIM_PTS.map(p => p[1]);
+      window.__akMotifs.push({ what: 'the phantom gold trim on the sheet\'s coastal edge', rect: [Math.max(0, Math.min(...xs)), Math.min(...ys) - 4, Math.min(1080, Math.max(...xs)) - Math.max(0, Math.min(...xs)), Math.max(...ys) - Math.min(...ys) + 8].map(Math.round) }); }
+    return true;
+  }
+})();
+let TRIM_PTS = [], FL_PTS = [];
+function placeTick() {
+  const r = document.getElementById('cur').getBoundingClientRect(), t = document.getElementById('tick');
+  t.style.left = r.left + 'px'; t.style.width = r.width + 'px'; t.style.top = (r.bottom + 2) + 'px';
+}
+</script></body></html>

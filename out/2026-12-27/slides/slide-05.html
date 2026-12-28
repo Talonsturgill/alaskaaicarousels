@@ -301,7 +301,7 @@ window.renderReady = (async () => {
     const bbLL = [-159.15, 58.62], bbW = proj(bbLL);
     AKGeo.place(proj, gaz, 'Bristol Bay', 'Bristol Bay', { at: bbW });
     const bs = project(bbW[0], 0, bbW[1]);
-    const lb = document.getElementById('lBB'); lb.style.left = (bs[0] - 60).toFixed(1) + 'px'; lb.style.top = (bs[1] - 16).toFixed(1) + 'px';
+    const lb = document.getElementById('lBB'); lb.style.left = (bs[0] - 60).toFixed(1) + 'px'; lb.style.top = (bs[1] + 10).toFixed(1) + 'px';
 
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.15, saturation: 0.72, contrast: 1.08,
       lift: [0.004, 0.008, 0.016], gain: [1.0, 1.0, 1.0], vignette: 0.16,

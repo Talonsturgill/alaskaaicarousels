@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050E1A}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.10em;font-variant-numeric:tabular-nums}
+#count{right:80px;top:72px;font-size:24px;line-height:28px;color:#A9B6C0;text-align:right}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+#line{left:80px;top:330px;width:900px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.12;letter-spacing:-0.01em;color:#F4F8FF}
+.pl{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:560;font-size:24px;line-height:28px;letter-spacing:0.16em;text-transform:uppercase;color:#F4F8FF;white-space:nowrap;text-shadow:0 0 8px #050E1A,0 0 3px #050E1A}
+.wl{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:32px;color:#B8C6D0;white-space:nowrap;text-shadow:0 0 8px #050E1A}
+#coord{right:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-align:right;text-shadow:0 0 6px #050E1A}
+#site{left:80px;top:1284px;font-size:18px;line-height:20px;color:#46545F;text-transform:none;text-shadow:0 0 6px #050E1A}
+</style></head>
+<body data-breather data-ink='[{"hex":"#FFC72C","means":"one far glint where the trim would meet the Arctic coast and the page tick","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="line">Whether the final keeps an Alaska distinction is unknown until it's published.</div>
+<div class="t pl" id="lUtq">Utqiaġvik</div>
+<div class="t wl" id="lChuk">Chukchi Sea</div>
+<div class="t wl" id="lBeau">Beaufort Sea</div>
+<div class="t jb" id="count"><span id="cur">06</span> / 09</div>
+<div id="tick"></div>
+<div class="t jb" id="coord" data-decorative>71°17'N 156°47'W</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akseasmoke.js"></script>
+<script>
+/* SLIDE 06, the breather. The Arctic coastal plain and the North Slope in Tanaka illuminated
+ * contours from the northslope DEM: each contour segment drawn pale where its slope faces the
+ * northwest key and near-black where it faces away, over a snow film graded from the coast.
+ * The polar sea above is the deck's darkest smooth field, with ice-grey fog lying on the coast.
+ * One gold glint at Utqiagvik, a single 4 px dash, and nothing else in gold but the page tick. */
+const SEED = AKSM.SEED + 6, KMPP = 0.6, G = 2.5;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('line'), { min: 60, max: 66, maxLines: 3 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 40, seed: SEED });
+  placeTick();
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const proj = AKSM.frameProj([-156.7886, 71.2906], KMPP, [420, 700]);
+  const D = await AKSM.dems('@@ASSETS@@', ['northslope'], { northslope: [1, 1] });
+  const dem = D.northslope;
+  const gaz = await (await fetch('@@ASSETS@@/geo/ak-gazetteer.json')).json();
+  await new Promise(r => setTimeout(r, 0));
+  const W = 1080, H = 1350, gw = Math.ceil(W / G) + 1, gh = Math.ceil(H / G) + 1;
+  /* the height grid through the conic's inverse, one 3x3 low-pass */
+  let hg = new Float64Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const ll = proj.invert([i * G, j * G]); const v = ll ? dem.sampleCubic(ll[0], ll[1]) : NaN; hg[j * gw + i] = isNaN(v) ? -50 : v; }
+  { const o = new Float64Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let s = 0, n = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue; s += hg[jj * gw + ii]; n++; } o[j * gw + i] = s / n; }
+    hg = o; }
+  const hAt = (x, y) => { const fx = Math.max(0, Math.min(gw - 1.001, x / G)), fy = Math.max(0, Math.min(gh - 1.001, y / G)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
+    return (hg[j * gw + i] * (1 - u) + hg[j * gw + i + 1] * u) * (1 - v) + (hg[(j + 1) * gw + i] * (1 - u) + hg[(j + 1) * gw + i + 1] * u) * v; };
+
+  /* the polar sea: deep to elevated, smooth, darkest under the line */
+  const sg = cx.createLinearGradient(0, 0, 0, 900); sg.addColorStop(0, '#050E1A'); sg.addColorStop(0.6, '#07131F'); sg.addColorStop(1, '#0B2033');
+  cx.fillStyle = sg; cx.fillRect(0, 0, W, H);
+  /* the land film: snow graded from the coast, #39444D at the shore to #5E6C72 inland, kept dark */
+  const film = document.createElement('canvas'); film.width = gw; film.height = gh;
+  { const fg = film.getContext('2d'), im = fg.createImageData(gw, gh);
+    const a = AKSM.hex('#2B353D'), b = AKSM.hex('#46525A');
+    for (let q = 0; q < gw * gh; q++) { const h = hg[q]; if (h < 2) continue; const c = AKSM.mix(a, b, AKSM.smooth(2, 600, h)); im.data[q * 4] = c[0]; im.data[q * 4 + 1] = c[1]; im.data[q * 4 + 2] = c[2]; im.data[q * 4 + 3] = Math.round(255 * AKSM.smooth(2, 6, h)); }
+    fg.putImageData(im, 0, 0); }
+  cx.imageSmoothingEnabled = true; cx.drawImage(film, 0, 0, gw * G, gh * G);
+
+  /* ice-grey fog along the coast, over the sea side */
+  AK.reseed(SEED);
+  const fog = document.createElement('canvas'); fog.width = 270; fog.height = 338;
+  { const fg = fog.getContext('2d'), im = fg.createImageData(270, 338);
+    for (let j = 0; j < 338; j++) for (let i = 0; i < 270; i++) { const x = i * 4, y = j * 4; const h = hAt(x, y); if (h > 2) continue;
+      let near = 0; for (const r of [14, 30, 60]) for (let k = 0; k < 8; k++) if (hAt(x + Math.cos(k * 0.785) * r, y + Math.sin(k * 0.785) * r) > 2) near += 1 / 24;
+      const n = 0.5 + 0.5 * AK.warp2(x * 0.006, y * 0.006, 0.8, { octaves: 4 });
+      const a = Math.min(1, near * 2.2) * AKSM.smooth(0.3, 0.8, n) * 0.5;
+      const q = (j * 270 + i) * 4; im.data[q] = 58; im.data[q + 1] = 78; im.data[q + 2] = 92; im.data[q + 3] = Math.round(255 * a); }
+    fg.putImageData(im, 0, 0); }
+  cx.save(); cx.filter = 'blur(10px)'; cx.drawImage(fog, 0, 0, 1080, 1352); cx.restore(); cx.filter = 'none';
+
+  /* TANAKA: contours at 25, 50, 75 m then every 100 m to 400 and every 200 m above */
+  const levels = [25, 50, 75, 100, 200, 300, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200];
+  const cons = d3.contours().size([gw, gh]).thresholds(levels)(Array.from(hg));
+  const L = [-0.7071, -0.7071];                                                   // toward the key on the page
+  const BINS = 24, lit = Array.from({ length: BINS }, () => []), lee = Array.from({ length: BINS }, () => []);
+  cons.forEach(c => c.coordinates.forEach(poly => poly.forEach(ring => {
+    for (let k = 1; k < ring.length; k++) {
+      const x0 = ring[k - 1][0] * G, y0 = ring[k - 1][1] * G, x1 = ring[k][0] * G, y1 = ring[k][1] * G;
+      if (x0 < -4 || x0 > W + 4 || y0 < -4 || y0 > H + 4) continue;
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+      const gx = hAt(mx + 2, my) - hAt(mx - 2, my), gyv = hAt(mx, my + 2) - hAt(mx, my - 2), gl = Math.hypot(gx, gyv) || 1;
+      const f = -(gx * L[0] + gyv * L[1]) / gl;                                    // downhill toward the key: lit
+      const b = Math.min(BINS - 1, Math.floor(Math.abs(f) * BINS));
+      (f >= 0 ? lit : lee)[b].push(x0, y0, x1, y1);
+    }
+  })));
+  cx.lineCap = 'round';
+  for (let b = 0; b < BINS; b++) {
+    const f = (b + 0.5) / BINS;
+    if (lee[b].length) { cx.strokeStyle = 'rgba(2,6,12,' + (0.35 + 0.55 * f).toFixed(3) + ')'; cx.lineWidth = 0.6 + 1.0 * f; cx.beginPath(); const s = lee[b]; for (let i = 0; i < s.length; i += 4) { cx.moveTo(s[i], s[i + 1]); cx.lineTo(s[i + 2], s[i + 3]); } cx.stroke(); }
+    if (lit[b].length) { cx.strokeStyle = 'rgba(207,224,234,' + (0.2 + 0.6 * f).toFixed(3) + ')'; cx.lineWidth = 0.6 + 1.0 * f; cx.beginPath(); const s = lit[b]; for (let i = 0; i < s.length; i += 4) { cx.moveTo(s[i], s[i + 1]); cx.lineTo(s[i + 2], s[i + 3]); } cx.stroke(); }
+  }
+  /* the coast itself, a fine pale line at the 2 m contour */
+  const coast = d3.contours().size([gw, gh]).thresholds([2])(Array.from(hg));
+  cx.strokeStyle = 'rgba(169,182,192,0.55)'; cx.lineWidth = 1; cx.beginPath();
+  coast.forEach(c => c.coordinates.forEach(poly => poly.forEach(ring => ring.forEach((p, k) => k ? cx.lineTo(p[0] * G, p[1] * G) : cx.moveTo(p[0] * G, p[1] * G)))));
+  cx.stroke();
+
+  /* calm under the line */
+  const lr = document.getElementById('line').getBoundingClientRect();
+  AKPOST.reserve(cx, [[lr.left, lr.top, lr.width, lr.height]], { color: '#050E1A', feather: 24, strength: 0.8 });
+  const fx = ['coord', 'site'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+  AKPOST.reserve(cx, fx, { color: '#050E1A', feather: 14, strength: 0.75 });
+
+  /* places */
+  const pU = AKGeo.place(proj, gaz, 'Utqiaġvik', 'Utqiaġvik');
+  cx.fillStyle = 'rgba(5,14,26,0.6)'; cx.beginPath(); cx.arc(pU[0], pU[1] + 1, 8, 0, 7); cx.fill();
+  cx.fillStyle = '#F4F8FF'; cx.beginPath(); cx.arc(pU[0], pU[1], 3.4, 0, 7); cx.fill();
+  const lu = document.getElementById('lUtq'); lu.style.left = (pU[0] + 16) + 'px'; lu.style.top = (pU[1] + 10) + 'px';
+  const pC = proj([-159.6, 71.15]); AKGeo.place(proj, gaz, 'Chukchi Sea', 'Chukchi Sea', { at: pC });
+  const lc = document.getElementById('lChuk'), lcw = lc.getBoundingClientRect().width; lc.style.left = (pC[0] - lcw / 2) + 'px'; lc.style.top = (pC[1] - 16) + 'px';
+  const pBf = proj([-151.5, 71.05]); AKGeo.place(proj, gaz, 'Beaufort Sea', 'Beaufort Sea', { at: pBf });
+  const lb = document.getElementById('lBeau'), lbw = lb.getBoundingClientRect().width; lb.style.left = (pBf[0] - lbw / 2) + 'px'; lb.style.top = (pBf[1] - 16) + 'px';
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, saturation: 0.85, contrast: 1.05, lift: [0, 0, 0], gain: [0.92, 0.92, 0.92], vignette: 0.2, grain: { amount: 0.025, size: 1, seed: SEED }, dither: true });
+  /* the one far glint: a single 4 px gold dash where the trim would meet the coast */
+  cx.fillStyle = '#FFC72C'; cx.fillRect(pU[0] - 12, pU[1] - 2.5, 4, 4);
+  cx.save(); cx.globalCompositeOperation = 'screen'; const gr = cx.createRadialGradient(pU[0] - 10, pU[1] - 0.5, 0, pU[0] - 10, pU[1] - 0.5, 9);
+  gr.addColorStop(0, 'rgba(255,199,44,0.5)'); gr.addColorStop(1, 'rgba(255,199,44,0)'); cx.fillStyle = gr; cx.fillRect(pU[0] - 20, pU[1] - 10, 20, 20); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [pU[0] - 14, pU[1] - 5, 8, 8] });
+  window.__akMotifs = [{ what: 'the one gold glint at Utqiagvik', rect: [Math.round(pU[0] - 14), Math.round(pU[1] - 6), 10, 10] }];
+  return true;
+})();
+function placeTick() {
+  const r = document.getElementById('cur').getBoundingClientRect(), t = document.getElementById('tick');
+  t.style.left = r.left + 'px'; t.style.width = r.width + 'px'; t.style.top = (r.bottom + 2) + 'px';
+}
+</script></body></html>
