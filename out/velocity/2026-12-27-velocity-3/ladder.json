@@ -1,0 +1,12 @@
+{
+ "edition_id": "2026-12-27-velocity-3",
+ "events": [
+  {
+   "at": "2026-12-28T07:11:55Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "Phase 1 sweep plus extended sweep found no story with a primary event dated 2026-12-22 to 2026-12-28 that has an AI element, an Alaska stake and no repeat inside 7 days (out/velocity/sweep_2026-12-27.md)",
+   "next": "replace_story"
+  }
+ ]
+}

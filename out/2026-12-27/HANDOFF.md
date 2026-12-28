@@ -55,3 +55,19 @@
 - Treatment-directors have Read only: save each final message verbatim to out/2026-12-27/treatments/treatment-1-cartographer.md, treatment-2-historian-of-the-future.md, treatment-3-editorial-essayist.md (folder exists).
 - run_state directors_room in_progress. Nothing committed (out/ untracked; velocity runner is in its own worktree).
 - Next runner: Phase 5 step 2 (judge treatments, synthesize into selection.md), then steps 3 and 4 (storyboard.md, CRAFT PLAN, dossier_check.py).
+
+## Phase 4.6 start
+- velocity.py owed --date 2026-12-27: 3 missing (exit 1). run_cost phase 4.6 marked. Worktree /home/user/velocity-worktree (detached origin/main 876c391a5); git work only there. Phase 0 done: plan (lands Mon Dec 28 windows), out/velocity/{connected,told,told_deck}.json/txt.
+- Engine cloned + npm ci at /home/user/velocity-worktree/out/velocity/engine (pw browsers present); video-kit on main.
+- Phase 1 sweep EMPTY: no story dated Dec 22 to 27 with an AI element survives (all of tonight's set-aside stories are Dec 21 or older; Dec 22 RHTP awards, Hilcorp seal drones, BLM OHV, Law RFI already told). Full list: /home/user/velocity-worktree/out/velocity/sweep_2026-12-27.md.
+- SPAWNED (pending): 3 velocity scouts, briefs out/2026-12-27/briefs/4.6-1-scout-{1,2,3}.md (+ -common.md); results go VERBATIM to /home/user/velocity-worktree/out/velocity/scouts/{civic,science,business}.json.
+- Next runner: Phase 4.6 at velocity Phase 1 rank step (candidates.json, beat_weight --velocity, velocity check/dedupe/story_guard, pick.md, per-edition freshness_gate), then fact-checker briefs.
+- Federal sources write "Super Intelligence"/SI for AI; search both.
+
+## Phase 4.6 picks
+- Extended sweep done by the runner (scouts declined, cap of six): ~40 WebSearch plus FR public inspection Dec 28/29 full text, FERC eLibrary, USAspending, arXiv, Crossref, GovInfo enrolled bills, 12 feeds/newsrooms. Log appended to /home/user/velocity-worktree/out/velocity/sweep_2026-12-27.md.
+- NO PICKS: no story dated Dec 22 to 28 with an AI element, an Alaska stake and no 7 day repeat. Near misses: NOAA seabed deep learning (told No.141), thaw pond ML paper (told 12-25-2), Weather Act S.3923 (passed Dec 21, unsigned through Dec 25), WRDA/export/NASA bills (no Alaska consequence), Gimarc AI column (opinion).
+- So no rank, no candidates.json, no pick.md, no freshness gate, no fact-checker briefs. Nothing padded.
+- velocity.py ladder story_failed logged for 2026-12-27-velocity-1..3 (replace_story: widen the pool). owed still 3 (exit 1).
+- Path left: Dec 28 dated actions count (velocity FUTURE_DAYS 1, freshness_gate FUTURE_TOLERANCE_DAYS 1). Re-sweep after about 17:00 UTC Dec 28 (Alaska Monday 8 AM): state newsrooms, agency_watch cron output, whitehouse.gov "Signed into Law" (a Weather Act signing would be a fresh national-move candidate: 41 AI mentions, Alaska tsunami clauses), FR Dec 29 public inspection, journal feeds. Editions then post would_post_now, paced.
+- Worktree /home/user/velocity-worktree kept (detached, clean apart from out/). Deck Phase 5 is not blocked by the lane.

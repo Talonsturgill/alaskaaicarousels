@@ -76,7 +76,7 @@
       ]
     },
     "directors_room": {
-      "status": "in_progress",
+      "status": "done",
       "lenses": [
         "cartographer",
         "historian-of-the-future",
@@ -86,9 +86,31 @@
         "out/2026-12-27/briefs/5-1-treatment-director-1.md",
         "out/2026-12-27/briefs/5-1-treatment-director-2.md",
         "out/2026-12-27/briefs/5-1-treatment-director-3.md"
-      ]
+      ],
+      "winner": "treatment-1-cartographer (synthesized with organs of 2 and 3)",
+      "artifacts": [
+        "out/2026-12-27/storyboard.md",
+        "out/2026-12-27/selection.md",
+        "out/2026-12-27/treatments/"
+      ],
+      "dossier_check": "PASS 9/9, 0 fails, 0 warns"
     },
-    "copy": "pending",
+    "copy": {
+      "status": "in_progress",
+      "voice_mode": {
+        "voice": false,
+        "platforms": []
+      },
+      "briefs": [
+        "out/2026-12-27/briefs/ctx/caption_room_common.md",
+        "out/2026-12-27/briefs/6-2-caption-director-1.md",
+        "out/2026-12-27/briefs/6-2-caption-director-2.md"
+      ],
+      "assignments": {
+        "1": "QUOTE FIRST / Q AND A / PREDICTION",
+        "2": "LETTER FRAME / COUNTDOWN / FORK"
+      }
+    },
     "art_build": "pending",
     "pixel_review": "pending",
     "flow_review": "pending",
