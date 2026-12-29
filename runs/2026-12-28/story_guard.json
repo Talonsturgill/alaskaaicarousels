@@ -1,0 +1,240 @@
+[
+ {
+  "id": "doe-bulk-power-rule-alaska",
+  "headline": "UPDATE of No.54: DOE's draft grid security rule writes Alaska in at 69 kV, and AI built into grid control can count as covered gear",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "dmv-knowledge-test-ai-monitoring",
+  "headline": "Alaska's DMV says its next online driver knowledge test may be watched by AI, with a photo every 25 to 30 seconds today",
+  "verdict": "partial",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "linkedin",
+   "x",
+   "bluesky",
+   "telegram"
+  ],
+  "blocked_platforms": [
+   "youtube",
+   "threads",
+   "pinterest"
+  ],
+  "matches": [
+   {
+    "at": "2026-12-26T14:30:12.136000+00:00",
+    "day": "2026-12-26",
+    "kind": "live",
+    "platform": "youtube",
+    "score": 7.3,
+    "share": 0.31,
+    "shared": [
+     "num:9645",
+     "name:amendment",
+     "name:dmv",
+     "name:knowledge",
+     "name:testing",
+     "name:administration",
+     "name:photo",
+     "name:online"
+    ],
+    "text": "Alaska DMV at-home test fails you on a second violation Alaska's DMV knowledge test can be taken at home, where a photo is taken every 25 to"
+   },
+   {
+    "at": "2026-12-26T16:45:56.919000+00:00",
+    "day": "2026-12-26",
+    "kind": "live",
+    "platform": "threads",
+    "score": 3.7,
+    "share": 0.29,
+    "shared": [
+     "num:9645",
+     "name:dmv",
+     "name:knowledge",
+     "name:online",
+     "word:mostly",
+     "word:tests",
+     "word:review"
+    ],
+    "text": "9,645 Alaska DMV knowledge tests were taken online in 2026, and at home it's mostly AI doing the watching. Update to our December 18th post "
+   },
+   {
+    "at": "2026-12-26T20:00:14.699000+00:00",
+    "day": "2026-12-26",
+    "kind": "live",
+    "platform": "pinterest",
+    "score": 4.5,
+    "share": 0.57,
+    "shared": [
+     "num:9645",
+     "name:dmv",
+     "name:knowledge",
+     "name:photo",
+     "name:online",
+     "word:seconds",
+     "word:watched",
+     "word:mostly"
+    ],
+    "text": "Alaska DMV home tests fail on a second flag, watched more by AI Alaska DMV knowledge tests taken at home are monitored mostly by AI, with a "
+   }
+  ],
+  "reason": "PARTIAL on youtube, threads, pinterest, clear on facebook, instagram, tiktok, linkedin, x, bluesky, telegram. REPEAT on youtube: this story ran on 2026-12-26 (Alaska DMV at-home test fails you on a second violation Alaska's DMV knowledge test can be). no major new development is recorded for this edition"
+ },
+ {
+  "id": "chugach-rate-filing-ta596",
+  "headline": "Chugach asks the RCA for 7.09 percent more on base rates from February 1st, comments due January 5th",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "noaa-ums-awards-saildrone",
+  "headline": "NOAA signs seven drone-boat makers, Saildrone among them, for uncrewed ocean work",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "surveillance-pricing-bill-intent",
+  "headline": "Two Anchorage House members say they will bring an AI surveillance pricing bill to the 35th Legislature",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "fnsb-data-center-moratorium-intro",
+  "headline": "UPDATE: Fairbanks Ordinance 2026-42, the 'AI Data Center Moratorium', gets a January 14th public hearing",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "petersburg-data-center-moratorium",
+  "headline": "Petersburg's data center moratorium passed 5 to 2 and names artificial intelligence computing",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "alaska-met-toolkit-dataset",
+  "headline": "A 20 TB hourly weather record for Alaska, built for machine-learning training",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "seismic-alarm-triage-paper",
+  "headline": "Alaska's seismic network becomes a test bed for automated alarm triage",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ }
+]

@@ -5491,6 +5491,45 @@
         "weighted_total": 8.82,
         "artwork": 8
       }
+    },
+    {
+      "run_date": "2026-12-28",
+      "carousel_no": 147,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE LINE ACROSS THE SHORT DAY, one cased drawn line in one band (y 740 to 870) chained edge to edge from WILLOW on 01 to HEALY on 09, words in the sky above it, the real place below it on committed DEM terrain, the Intertie as a quantity and never its hardware",
+      "atmosphere": "NEW: THE SHORT DAY, BLUE HOUR TO STARLIGHT, one December 29th at 62 to 64 N with the real low sun due south, frames advancing blue hour, first light, low noon, contre-jour at Healy, dusk, night under the Dipper",
+      "depth_technique": "lit PBR camera-fan terrain through akthree over stacked DEMs (01, 03, 06, 07, 08); plan hillshade engraving via RB.cut (02, 05); vector axis over an engraved ground (04); computed star field over DEM transect benches (09)",
+      "line_voice": "drafting",
+      "continuity_device": "palette-arc",
+      "continuity_devices": [
+        "palette-arc: the light of one short day",
+        "motif:the chained cased line, Willow to Healy",
+        "edge-tease on every frame through the line's exit"
+      ],
+      "hook_archetype": "NEW: THE WORD WRITTEN IN (a threshold number and the one word the new text adds, 69 kV and now names Alaska)",
+      "palette_family": "NEW: BLUE HOUR COBALT, LOW-SUN SNOW, ONE GOLD WORD",
+      "type_pairing": "Fraunces display + Space Grotesk support, JetBrains Mono only on the two brand fixtures",
+      "narrative_structure": "update and tour along one line: the word written in, the sentence itself, the place, the date limit, the AI fork, a breather at Healy, the keepable in and out list, the keepable calendar, the close under the Dipper",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 3,
+        "type_temperature": 4
+      },
+      "techniques": [
+        "akrailbelt.js deck world module (RB.dems, heightAt, sun, CHAIN, line, fan, ramp, cut, softMask, view2, rowKnots, maskLights, spruceGeo)",
+        "cased catenary line solved to meet entry and exit y exactly",
+        "NOAA solar position driving every key light",
+        "per-pixel white-line engraving RB.cut with soft reserves",
+        "earth's shadow line masking the alpenglow key",
+        "computed Polaris-centred star field with both pointer pairs true"
+      ],
+      "new_techniques_logged": [
+        "akrailbelt.js Railbelt world module and RB.cut engraving (TECHNIQUE_LIBRARY, NEW 2026-12-28)"
+      ],
+      "scores": {
+        "weighted_total": 8.895,
+        "artwork": 8
+      }
     }
   ]
 }

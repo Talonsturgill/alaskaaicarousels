@@ -1,0 +1,87 @@
+{
+ "run_date": "2026-12-28",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "doe-bulk-power-rule-alaska",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": -1,
+   "new_development_age": -1
+  },
+  {
+   "id": "dmv-knowledge-test-ai-monitoring",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 5
+  },
+  {
+   "id": "chugach-rate-filing-ta596",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  },
+  {
+   "id": "noaa-ums-awards-saildrone",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 7
+  },
+  {
+   "id": "surveillance-pricing-bill-intent",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11
+  },
+  {
+   "id": "fnsb-data-center-moratorium-intro",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11,
+   "new_development_age": 11
+  },
+  {
+   "id": "petersburg-data-center-moratorium",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  },
+  {
+   "id": "alaska-met-toolkit-dataset",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  },
+  {
+   "id": "seismic-alarm-triage-paper",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "doe-bulk-power-rule-alaska",
+  "dmv-knowledge-test-ai-monitoring",
+  "chugach-rate-filing-ta596",
+  "noaa-ums-awards-saildrone",
+  "surveillance-pricing-bill-intent",
+  "fnsb-data-center-moratorium-intro",
+  "petersburg-data-center-moratorium",
+  "alaska-met-toolkit-dataset",
+  "seismic-alarm-triage-paper"
+ ],
+ "lead": "doe-bulk-power-rule-alaska"
+}
