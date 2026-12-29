@@ -1,0 +1,184 @@
+{
+ "edition_id": "2026-12-28",
+ "edition": "No.147",
+ "checked_at": "2026-12-29T11:15Z",
+ "reel": "released at the review cap, not on a pass: final cut 2 judged 70 of 85, one craft hard fail D2 (reader frozen in one open-palm pose for 1.3 s in shot s5-a, 23.45 to 24.78 s); cut 1 hard fail T5 fixed in cut 2",
+ "video": {
+  "path": "out/2026-12-28/room/build/final.mp4",
+  "sha256": "d0ca77bd7af3285013ebb89e3c689befe7a1cc32ce96a92e43f6064dbcde3d24",
+  "square_path": "out/2026-12-28/room/build/final_square.mp4",
+  "square_sha256": "bd5dfb7c80cdb03d1279b08dfeb85c933a01881188d3f52ed9f419243a95b34c",
+  "voice_only_sha256": "3812733fdb1fd69e5e96de43c2709886936b7131b8c9fad0b7b9f8cce4e1f55e",
+  "seconds": 30.97,
+  "tall": "1080x1920",
+  "square": "1080x1080"
+ },
+ "music": "Cool Hard Facts",
+ "track_id": "cool_hard_facts",
+ "music_log": "kept",
+ "credit": "Music \"Cool Hard Facts\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "drawn end credit from 28.82 s",
+ "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+ "narration_source": "out/2026-12-28/narration.json",
+ "voice_over_music_db": 21.7,
+ "voice_lufs": -15.8,
+ "integrated_lufs": -15.9,
+ "sound_check": "pass on tall, square and voice-only",
+ "motion_check": "pass on tall, square and voice-only",
+ "room_verdict": "runs/2026-12-28/reel/room_verdict.json",
+ "deck_format": "video on every feed platform (final_square.mp4 on linkedin, final.mp4 elsewhere), designed pin on pinterest; final_voice_only.mp4 not used",
+ "alert": {
+  "kind": "window-open",
+  "date": "2026-12-29",
+  "why": "comment window opens on publication December 29th (C86, C100); Telegram first, names December 29th, no closing date printed. Refused if uploaded after Alaska midnight December 30th"
+ },
+ "instagram_alert_ask": "yes (Tuesday), added by the helper",
+ "route": {
+  "profile": "alaska_ai",
+  "facebook_pin": "2003130316607965 Alaska Ai (matches)",
+  "linkedin_pin": "urn:li:organization:117084989 Alaska AI (matches)",
+  "accounts": "10 brand accounts connected (bluesky, facebook, instagram, linkedin, pinterest, telegram, threads, tiktok, x, youtube), none reauth",
+  "tiktok_settings": "PUBLIC_TO_EVERYONE available, max 600 s",
+  "state_branch": "initialize exit 0",
+  "state_before": "no claims for 2026-12-28",
+  "history": "pages 1-2 (back to 2026-12-26T21:01Z) and read scheduled: no row for this edition"
+ },
+ "connected": {
+  "threads": "CONNECTED",
+  "bluesky": "CONNECTED",
+  "pinterest": "CONNECTED, brand board 257760847362320801; route power-and-the-grid, board Alaska Power and Energy",
+  "telegram": "CONNECTED",
+  "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)"
+ },
+ "pinterest_link": "https://alaskaaihq.com/archive/2026-12-28/",
+ "platforms": {
+  "telegram": {
+   "request_id": "372a8c1ee4164377902960cd9616e21e",
+   "job_id": "0615c467e40040eaa954b133749a3b73",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "PUBLISHED",
+   "scheduled_utc": "posted at once (alert, Telegram first) 2026-12-29T11:12Z",
+   "status_read": "completed",
+   "platform_post_id": "167",
+   "permalink": "https://t.me/alaskaaihq/167"
+  },
+  "linkedin": {
+   "request_id": "4d1b304ae92e4e5f9f2c40e3f3614bcb",
+   "job_id": "c3c0d13212934f5d99951973c3f2d760",
+   "media": "square reel (final_square.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-29T20:30:00Z",
+   "status_read": "queued",
+   "first_comment": "SCHEDULED with the post (https://alaskaaihq.com/archive/2026-12-28/?c=li); next run verifies with read linkedin-comments"
+  },
+  "facebook": {
+   "request_id": "addfb1688274458aa9ca9f90091dc127",
+   "job_id": "63653b6abc2446f7a3ce87763190c7cf",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-30T04:00:00Z",
+   "status_read": "queued"
+  },
+  "instagram": {
+   "request_id": "3ad964a742c34622ab58c236db1cc43c",
+   "job_id": "a2f041f2530641a29d83986a0bd89a79",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-30T02:00:00Z",
+   "status_read": "queued"
+  },
+  "tiktok": {
+   "request_id": "c977e7c73efc4001964c82eb2c5b5d66",
+   "job_id": "f2a802bbf99c47b98a19ba9ed0e59a61",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-30T04:00:00Z",
+   "status_read": "queued"
+  },
+  "youtube": {
+   "request_id": "f21a5b22c21b470296f76894eca5d46b",
+   "job_id": "ced2ed31282a4844accaf4ce545f722d",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-29T12:00:00Z",
+   "status_read": "queued"
+  },
+  "x": {
+   "request_id": "d33d3c090f394d6c8637e36801cf3919",
+   "job_id": "86ef6eb47bbc4dcf8a509adc752c731e",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-29T21:00:00Z",
+   "status_read": "queued"
+  },
+  "threads": {
+   "request_id": "41d727dc27f649f09c455a74e2a2ca32",
+   "job_id": "9b3db9c80e8b4523ad4d2e710a02b6c2",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-29T17:00:00Z",
+   "status_read": "queued"
+  },
+  "bluesky": {
+   "request_id": "a4e6d528e27b4c47b2f2d005da69f480",
+   "job_id": "dbbafabfd2db4f4dae839c922ed6903a",
+   "media": "tall reel (final.mp4)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-30T05:00:00Z",
+   "status_read": "queued"
+  },
+  "pinterest": {
+   "request_id": "b94a1c36fb834836adb9c2ecd65a073b",
+   "job_id": "acc03d4daea849cd8cd10cbe2e78ecd3",
+   "media": "designed pin pin-01.jpg (sha 243ceb9c)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-30T03:00:00Z",
+   "status_read": "queued"
+  }
+ },
+ "x_series": {
+  "1": "BLOCKED by format_mix at upload: video first, this would be still number 2 in the last 5 Alaska X posts and the allowance is 1. Not posted, no claim made.",
+  "2": "SCHEDULED 2026-12-29T19:30:00Z, job 2f720de74617445e81ce17b31b8a6b4f, request e590ee641d3d4c8ba0195de0618b7764 (text)",
+  "3": "SCHEDULED 2026-12-29T22:30:00Z, job d5804491046342eea1e7b93733b06c8f, request 58e18cec1dad4242bc7d0be42e6475e2 (slide 07 still; format_mix passed it at upload after x1 was refused)"
+ },
+ "x_budget": "7 of 10 in the busiest rolling 24 h with all four planned, 5 with anchor and x2 (history plus scheduled alaska_ai X incl. the film's 3)",
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "linkedin_mentions": "exit 0, no registry organization in the caption, plain caption",
+ "caption_gate": "13 of 13 exit 0 against the pre-re-render hashes; caption gate joined LinkedIn's opening lines (its own fix); story_guard CLEAR on 12 (pinterest: the offline guard can't read the board list, the real upload runs it)",
+ "captions": "out/2026-12-28/social/captions",
+ "manifests_dir": "out/2026-12-28/social/manifests",
+ "receipts_dir": "out/2026-12-28/social/receipts",
+ "yesterday_scheduled_posts": {
+  "edition 2026-12-27": {
+   "bluesky": "PUBLISHED https://bsky.app/profile/alaskaai.bsky.social/post/3n5rupfdj5b2p",
+   "facebook": "PUBLISHED https://www.facebook.com/reel/1939527357488121",
+   "instagram": "PUBLISHED https://www.instagram.com/reel/Dhg9FKJJJZ8/",
+   "linkedin": "PUBLISHED https://www.linkedin.com/feed/update/urn:li:ugcPost:7543413017984577536/",
+   "pinterest": "PUBLISHED https://www.pinterest.com/pin/257760778671921217/",
+   "telegram": "PUBLISHED https://t.me/alaskaaihq/165",
+   "threads": "PUBLISHED https://www.threads.com/@alaskaai_/post/Dhf_e_1vnlH",
+   "tiktok": "PUBLISHED https://www.tiktok.com/@alaskaai_/video/7724570843002440973",
+   "x1": "PUBLISHED https://x.com/alaskaaihq/status/2137590666506932650",
+   "x2": "PUBLISHED https://x.com/alaskaaihq/status/2137632199369269655",
+   "x": "PUBLISHED https://x.com/alaskaaihq/status/2137654998255165700",
+   "youtube": "PUBLISHED https://www.youtube.com/watch?v=mmUcr6x4Oh4"
+  },
+  "linkedin_comment": "PUBLISHED, urn:li:comment:(urn:li:ugcPost:7543413017984577536,7543413063874641920), author urn:li:organization:117084989, text matches",
+  "velocity": "no 2026-12-27-velocity editions exist in ledger/velocity.json or the social state, nothing scheduled for December 28th",
+  "agency": "no agency editions in the last two days",
+  "weekly": "none in the last two days"
+ },
+ "gmail_draft": "r4187295583798647493, delivery receipt appended",
+ "complete": "yes for this run: Telegram published (post 167), 9 platforms plus X 2 and X 3 accepted and queued; X 1 blocked by the still allowance; every scheduled post is checked live by the next run",
+ "platform_coverage": "edition 2026-12-28 exit 0, 10/10 platforms live or queued"
+}

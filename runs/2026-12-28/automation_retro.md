@@ -147,3 +147,19 @@ when the weekly pass runs (due by January 3rd) or earlier if a queue item reache
 - trend: story arc STALE and tonight's weakest, for the weekly pass (above).
 
 No upgrades tonight (weekly pass not due).
+
+## Delivery, read-back and nightly check (2026-12-29 about 11:20Z)
+
+- Social delivery: Telegram PUBLISHED (https://t.me/alaskaaihq/167), YouTube, LinkedIn,
+  Facebook, Instagram, TikTok, X anchor, Threads, Bluesky and Pinterest accepted and queued, X 2
+  and X 3 queued, X 1 BLOCKED by the still allowance (no claim). Record
+  runs/2026-12-28/social_delivery.json. platform_coverage edition 2026-12-28: 10/10.
+- 13.8 caption audit (30 hours): 0 fixed, 0 need the writer or can't be edited.
+- 13.85 coverage report (7 days): every edition 10/10 except 2026-12-22 X, still missing. Not
+  healed tonight: no voiced cut of that edition survives in this container, a still is past the
+  X format mix, and a re-render needs the room. Open since the December 25th run.
+- 13.9 nightly check: no failed Alaska post in the last 24 hours of history, story guard shows
+  no same-platform repeat, every workflow green except gas watch (upstream CINGSA "0]" cell, exit
+  5, documented blocker).
+- Final cost (run_cost.py report): $200.57 in transcripts, review $24.31 = 12 percent, OVER the
+  10 percent cap.
