@@ -1,0 +1,688 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "eeb4ad9b09403d2952454e9cdd32de89316cdb14a9c5fdc8a1f31ae444091b29",
+ "locked_utc": "2026-12-29T08:42:57Z",
+ "voice": "Sulafat",
+ "narration_sha256": "3a3084fe2f567e6431de910b288e7479467e0194ba58810d4a8baf4edf993aa3",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "9ba984dbdb0338d30dd2b06d930405b90c89a813c7f88100ae938496bbd4c7eb",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+   "start_s": 0.15,
+   "end_s": 5.66,
+   "take": ".tmp/reel-voice/aff5e7b2f6c8f519ee12.wav",
+   "seconds": 5.51
+  },
+  {
+   "index": 1,
+   "text": "So AEA's Willow to Healy line, at one thirty-eight, sits at twice that floor.",
+   "start_s": 5.96,
+   "end_s": 11.45,
+   "take": ".tmp/reel-voice/423812b122c811032c28.wav",
+   "seconds": 5.49
+  },
+  {
+   "index": 2,
+   "text": "But the draft says some Super Intelligence tools built into grid controls may count too, with conditions.",
+   "start_s": 11.75,
+   "end_s": 17.65,
+   "take": ".tmp/reel-voice/e1193c73256ca268ce50.wav",
+   "seconds": 5.9
+  },
+  {
+   "index": 3,
+   "text": "Yet the draft's own list of terms never says what Super Intelligence means.",
+   "start_s": 17.95,
+   "end_s": 22.62,
+   "take": ".tmp/reel-voice/09682bb4376b54f2cce0.wav",
+   "seconds": 4.67
+  },
+  {
+   "index": 4,
+   "text": "So you get sixty days to write in once it's published, and there's a public webinar January twenty-seventh.",
+   "start_s": 23.32,
+   "end_s": 28.97,
+   "take": ".tmp/reel-voice/08bec527d221a0ee4105.wav",
+   "seconds": 5.65
+  }
+ ],
+ "words": [
+  {
+   "w": "Sixty-nine",
+   "norm": "sixty-nine",
+   "start_s": 0.15,
+   "end_s": 0.74,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "kilovolts",
+   "norm": "kilovolts",
+   "start_s": 0.74,
+   "end_s": 1.331,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 1.331,
+   "end_s": 1.527,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "more",
+   "norm": "more",
+   "start_s": 1.527,
+   "end_s": 1.724,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 1.724,
+   "end_s": 1.921,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "put",
+   "norm": "put",
+   "start_s": 1.921,
+   "end_s": 2.118,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.118,
+   "end_s": 2.708,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 2.708,
+   "end_s": 3.102,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "lines",
+   "norm": "lines",
+   "start_s": 3.102,
+   "end_s": 3.495,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 3.495,
+   "end_s": 3.889,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 3.889,
+   "end_s": 4.086,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 4.086,
+   "end_s": 4.283,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "draft",
+   "norm": "draft",
+   "start_s": 4.283,
+   "end_s": 4.479,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 4.479,
+   "end_s": 5.07,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "grid",
+   "norm": "grid",
+   "start_s": 5.07,
+   "end_s": 5.266,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 5.266,
+   "end_s": 5.66,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 5.96,
+   "end_s": 6.249,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "AEA's",
+   "norm": "aeas",
+   "start_s": 6.249,
+   "end_s": 6.538,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "Willow",
+   "norm": "willow",
+   "start_s": 6.538,
+   "end_s": 7.116,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 7.116,
+   "end_s": 7.405,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "Healy",
+   "norm": "healy",
+   "start_s": 7.405,
+   "end_s": 7.983,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "line",
+   "norm": "line",
+   "start_s": 7.983,
+   "end_s": 8.272,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 8.416,
+   "end_s": 8.705,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 8.705,
+   "end_s": 8.994,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "thirty-eight",
+   "norm": "thirty-eight",
+   "start_s": 8.994,
+   "end_s": 9.861,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "sits",
+   "norm": "sits",
+   "start_s": 10.005,
+   "end_s": 10.294,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 10.294,
+   "end_s": 10.583,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "twice",
+   "norm": "twice",
+   "start_s": 10.583,
+   "end_s": 10.872,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 10.872,
+   "end_s": 11.161,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "floor",
+   "norm": "floor",
+   "start_s": 11.161,
+   "end_s": 11.45,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 11.75,
+   "end_s": 11.981,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 11.981,
+   "end_s": 12.213,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "draft",
+   "norm": "draft",
+   "start_s": 12.213,
+   "end_s": 12.444,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 12.444,
+   "end_s": 12.675,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "some",
+   "norm": "some",
+   "start_s": 12.675,
+   "end_s": 12.907,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "Super",
+   "norm": "super",
+   "start_s": 12.907,
+   "end_s": 13.37,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "Intelligence",
+   "norm": "intelligence",
+   "start_s": 13.37,
+   "end_s": 14.295,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 14.295,
+   "end_s": 14.526,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "built",
+   "norm": "built",
+   "start_s": 14.526,
+   "end_s": 14.758,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "into",
+   "norm": "into",
+   "start_s": 14.758,
+   "end_s": 15.221,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "grid",
+   "norm": "grid",
+   "start_s": 15.221,
+   "end_s": 15.452,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "controls",
+   "norm": "controls",
+   "start_s": 15.452,
+   "end_s": 15.915,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "may",
+   "norm": "may",
+   "start_s": 15.915,
+   "end_s": 16.146,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "count",
+   "norm": "count",
+   "start_s": 16.146,
+   "end_s": 16.377,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "too",
+   "norm": "too",
+   "start_s": 16.377,
+   "end_s": 16.609,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 16.725,
+   "end_s": 16.956,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "conditions",
+   "norm": "conditions",
+   "start_s": 16.956,
+   "end_s": 17.65,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 17.95,
+   "end_s": 18.209,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.209,
+   "end_s": 18.469,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "draft's",
+   "norm": "drafts",
+   "start_s": 18.469,
+   "end_s": 18.728,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 18.728,
+   "end_s": 18.988,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "list",
+   "norm": "list",
+   "start_s": 18.988,
+   "end_s": 19.247,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 19.247,
+   "end_s": 19.507,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "terms",
+   "norm": "terms",
+   "start_s": 19.507,
+   "end_s": 19.766,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "never",
+   "norm": "never",
+   "start_s": 19.766,
+   "end_s": 20.285,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 20.285,
+   "end_s": 20.544,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "what",
+   "norm": "what",
+   "start_s": 20.544,
+   "end_s": 20.804,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "Super",
+   "norm": "super",
+   "start_s": 20.804,
+   "end_s": 21.323,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "Intelligence",
+   "norm": "intelligence",
+   "start_s": 21.323,
+   "end_s": 22.361,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 22.361,
+   "end_s": 22.62,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 23.32,
+   "end_s": 23.505,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 23.505,
+   "end_s": 23.69,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "get",
+   "norm": "get",
+   "start_s": 23.69,
+   "end_s": 23.876,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "sixty",
+   "norm": "sixty",
+   "start_s": 23.876,
+   "end_s": 24.246,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "days",
+   "norm": "days",
+   "start_s": 24.246,
+   "end_s": 24.431,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 24.431,
+   "end_s": 24.617,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "write",
+   "norm": "write",
+   "start_s": 24.617,
+   "end_s": 24.802,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 24.802,
+   "end_s": 24.987,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "once",
+   "norm": "once",
+   "start_s": 24.987,
+   "end_s": 25.172,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "it's",
+   "norm": "its",
+   "start_s": 25.172,
+   "end_s": 25.358,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "published",
+   "norm": "published",
+   "start_s": 25.358,
+   "end_s": 25.913,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 26.006,
+   "end_s": 26.191,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "there's",
+   "norm": "theres",
+   "start_s": 26.191,
+   "end_s": 26.562,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 26.562,
+   "end_s": 26.747,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "public",
+   "norm": "public",
+   "start_s": 26.747,
+   "end_s": 27.118,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "webinar",
+   "norm": "webinar",
+   "start_s": 27.118,
+   "end_s": 27.673,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 27.673,
+   "end_s": 28.229,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "twenty-seventh",
+   "norm": "twenty-seventh",
+   "start_s": 28.229,
+   "end_s": 28.97,
+   "line": 4,
+   "i": 77
+  }
+ ],
+ "length_s": 28.97
+}

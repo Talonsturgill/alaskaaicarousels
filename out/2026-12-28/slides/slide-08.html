@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:136px;width:804px;height:176px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.rail .d{color:#F4F8FF}
+.rail.l{text-align:left}
+.rail.r{text-align:right}
+#win{top:814px}
+#bhead{left:96px;top:958px}
+#brow{left:96px;top:998px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:32px;line-height:40px;color:#F4F8FF;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-scale='[{"what":"the calendar axis, 4.4 px a day from August 26th","axis":"x","unit":"days after August 26th","from":[140,0],"to":[954,185],"band":[774,782],"marks":[{"at":140,"means":"August 26th, EO 14421, day 0"},{"at":201.6,"means":"September 9th, DOE request, day 14"},{"at":659.2,"means":"December 22nd, signed, day 118"},{"at":685.6,"means":"December 28th, filed, day 124"},{"at":690,"means":"December 29th, published, day 125"},{"at":817.6,"means":"January 27th 2027, webinar, day 154"}]}]' data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it, here the page tick only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="head">Every date so far,<br>and the open window.</div>
+<div class="t lab rail l" id="r1"><span class="d">AUGUST 26TH</span><br>EO 14421 . COVERED TRANSACTIONS START</div>
+<div class="t lab rail l" id="r2"><span class="d">SEPTEMBER 9TH</span><br>DOE ASKS . 178 ON-TIME REPLIES</div>
+<div class="t lab rail r" id="r4"><span class="d">JANUARY 27TH, 2027</span><br>DOE WEBINAR, 2 P.M. EASTERN</div>
+<div class="t lab rail r" id="r3"><span class="d">DECEMBER 22ND TO 29TH</span><br>SIGNED . FILED . PUBLISHED</div>
+<div class="t lab" id="win">COMMENTS . 60 DAYS AFTER PUBLICATION</div>
+<div class="t lab" id="bhead">FORM BP-1 . DOE'S YEARLY ESTIMATE</div>
+<div class="t" id="brow">200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR</div>
+<div class="t mono" id="count"><span id="pg">08</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>alaskaaihq.com</div>
+<div class="t mono coord" data-decorative>63°51'N 148°58'W</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksnow.js"></script>
+<script src="@@ASSETS@@/js/akengrave.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 08, THE KEEPABLE CALENDAR. The line is the calendar axis, straight at
+ * y 790, 4.4 px a day from August 26th at x 140. Every mark sits at its day:
+ * August 26th, September 9th, the December cluster (signed the 22nd, filed the
+ * 28th, published the 29th) under one bracket, the January 27th, 2027 webinar.
+ * The comment window rides the axis from publication for 60 days (264 px) and
+ * ends in a phantom cap with no end tick and no date: the rule counts from a
+ * publication the reader can't date to a day from the slide alone. Beyond the
+ * webinar the axis turns phantom. Below, the Denali massif from Willow at dusk,
+ * engraved white-line on a column-marched view of the DEM stack. The rail
+ * labels stand in four tiers so no leader crosses a label (the storyboard's two
+ * tiers collided; the order of tiers 3 and 4 is swapped for the same reason). */
+const SEED = RB.SEED + 8;
+const X = d => 140 + 4.4 * d;
+const DAYS = { aug26: 0, sep9: 14, dec22: 118, dec28: 124, dec29: 125, jan27: 154 };
+const AX = 790, BAND = [774, 782];
+const CAM = { lat: 61.7472, lon: -150.0375, alt: 64, brg: 341, vfov: 10, pitch: 0 };
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 76, max: 84, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  /* ---- the rail labels, in four tiers ------------------------------------- */
+  const tier = [356, 440, 524, 608];
+  const r1 = $('r1'), r2 = $('r2'), r3 = $('r3'), r4 = $('r4');
+  put(r1, X(DAYS.aug26) - 2, tier[0]);
+  put(r2, X(DAYS.sep9) - 2, tier[1]);
+  put(r4, 818 - r4.offsetWidth, tier[2]);
+  put(r3, 700 - r3.offsetWidth, tier[3]);
+  const w = $('win'); put(w, X(DAYS.dec29) + 264 - w.offsetWidth, 814);
+
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@');
+  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 2;
+  /* the Denali summit lands near y 1062: pitch set from the summit's own angle */
+  const F = RB.focal(CAM), dn = { lon: -151.0062617, lat: 63.0691018, h: 6190 };
+  const dkm = haversine(CAM.lat, CAM.lon, dn.lat, dn.lon);
+  const elev = Math.atan2(dn.h - RB.drop(dkm) - CAM.alt, dkm);
+  CAM.pitch = (elev + Math.atan((1062 - 675) / F)) * 180 / Math.PI;
+
+  /* dusk sky */
+  const g = cx.createLinearGradient(0, 0, 0, 1350);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.55, '#22355E'); g.addColorStop(0.78, '#3B4F7E'); g.addColorStop(0.9, '#6E6A86'); g.addColorStop(1, '#8C7A8C');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+
+  const Y0 = 1000;
+  const v = RB.view(CAM, { y0: Y0, h: 1350 - Y0, sun: { az: 230, el: 20 }, near: 20, far: 220000, steps: 2000 });
+  const at = (A, x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(v.h - 1, (y - Y0) | 0)); return A[j * 1080 + i]; };
+  let top = 1350; for (let k = 0; k < v.sky.length; k++) if (!v.sky[k]) { top = Y0 + Math.floor(k / 1080); break; }
+  const RG = [0, Y0, 1080, 1350 - Y0];
+  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+  const og = off.getContext('2d'); og.scale(2, 2);
+  const pl = og.createImageData(2160, (1350 - Y0) * 2), pd = pl.data;
+  for (let y = 0; y < (1350 - Y0) * 2; y++) for (let x = 0; x < 2160; x++) {
+    if (v.sky[(y >> 1) * 1080 + (x >> 1)]) continue;
+    const o = (y * 2160 + x) * 4; pd[o] = 11; pd[o + 1] = 27; pd[o + 2] = 58; pd[o + 3] = 255;
+  }
+  og.putImageData(pl, 0, Y0 * 2);
+  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 90, elDeg: 24 } });
+  eng.reserve(AKENGRAVE.boxesFor('#bhead, #brow, #win, .site, .coord'));
+  const form = (x, y) => at(v.sky, x, y) ? 0.5 * y - 60 * Math.log(250000) : 0.5 * y - 60 * Math.log(Math.max(20, at(v.dist, x, y)));
+  RB.litLay(eng, (x, y) => {
+    if (at(v.sky, x, y)) return 0;
+    const d = at(v.dist, x, y);
+    return Math.min(1, 0.2 + 1.0 * at(v.lit, x, y)) * (d > 60000 ? 0.85 : 1);
+  });
+  eng.surface(og, {
+    region: RG, form, tone: () => 1,
+    budget: { main: 4.2, cross: 0, dots: false }, wMax: 2.4,
+    inkLo: '#C9D4E2', inkHi: '#3B5A8C', feather: 22, seed: 'even', seedDeg: 90, landformIntended: true
+  });
+  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700;
+  mk.getContext('2d').putImageData(pl, 0, Y0 * 2);
+  og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'destination-in'; og.drawImage(mk, 0, 0);
+  og.globalCompositeOperation = 'source-over';
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.1 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the window bar: publication plus 60 days, phantom cap, no end tick -- */
+  const wx0 = X(DAYS.dec29), wx1 = wx0 + 60 * 4.4;
+  cx.fillStyle = 'rgba(143,163,188,0.55)'; cx.fillRect(wx0, 783, wx1 - wx0, 14);
+  cx.fillStyle = '#E6EDF6'; cx.fillRect(wx0, 783, wx1 - wx0, 1);
+  /* ---- the axis: solid to the webinar, phantom after ----------------------- */
+  RB.stroke(cx, [[0, AX], [X(DAYS.jan27), AX]], {});
+  RB.stroke(cx, [[X(DAYS.jan27), AX], [1080, AX]], { dash: [14, 8], color: '#5F7391', width: 3, noCase: true });
+  RB.stroke(cx, [[wx1, 783], [wx1, 797]], { dash: [4, 4], color: '#8FA3BC', width: 1.5, noCase: true });
+  /* ---- marks: every one a day, 16 px up from the axis through the band ---- */
+  const marks = [DAYS.aug26, DAYS.sep9, DAYS.dec22, DAYS.dec28, DAYS.dec29, DAYS.jan27].map(X);
+  cx.strokeStyle = '#E6EDF6'; cx.lineWidth = 1.5; cx.lineCap = 'butt';
+  marks.forEach(x => { cx.beginPath(); cx.moveTo(x, AX); cx.lineTo(x, 774); cx.stroke(); });
+  /* the December bracket over its three marks */
+  cx.beginPath(); cx.moveTo(X(DAYS.dec22), 774); cx.lineTo(X(DAYS.dec22), 770); cx.lineTo(X(DAYS.dec29), 770); cx.lineTo(X(DAYS.dec29), 774); cx.stroke();
+  /* ---- leaders from each label to its mark, 1 px, ending in a 5 px dot ----- */
+  const dcx = (X(DAYS.dec22) + X(DAYS.dec29)) / 2;
+  const L = [
+    { el: r1, x: X(DAYS.aug26), toY: 774, at: [X(DAYS.aug26), AX] },
+    { el: r2, x: X(DAYS.sep9), toY: 774, at: [X(DAYS.sep9), AX] },
+    { el: r4, x: X(DAYS.jan27), toY: 774, at: [X(DAYS.jan27), AX] },
+    { el: r3, x: dcx, toY: 770, at: [dcx, 770] }
+  ];
+  window.__akLeaders = [];
+  cx.strokeStyle = '#8FA3BC'; cx.lineWidth = 1;
+  L.forEach(l => {
+    const b = l.el.getBoundingClientRect(), y0 = b.bottom + 6;
+    cx.beginPath(); cx.moveTo(l.x, y0); cx.lineTo(l.x, l.toY); cx.stroke();
+    cx.fillStyle = '#E6EDF6'; cx.beginPath(); cx.arc(l.x, l.toY, 2.5, 0, Math.PI * 2); cx.fill();
+    window.__akLeaders.push({ target: 'the mark for ' + l.el.querySelector('.d').textContent, at: l.at, to: [l.x, l.toY], from: [l.x, y0], label: l.el.querySelector('.d').textContent });
+  });
+  const pts = []; for (let x = 0; x <= 1080; x += 4) pts.push([x, AX]);
+  RB.declareLine(8, pts);
+  const A = window.__akAssert = window.__akAssert || [];
+  const want = { 'August 26th': 140, 'September 9th': 201.6, 'December 22nd': 659.2, 'December 28th': 685.6, 'December 29th': 690, 'January 27th, 2027': 817.6 };
+  Object.keys(want).forEach((k, i) => A.push({ what: 'the ' + k + ' mark at its day on the 4.4 px scale', expect: want[k], actual: marks[i], tol: 0.5, unit: 'px' }));
+  A.push({ what: 'the window bar is 60 days, 264 px', expect: 264, actual: wx1 - wx0, tol: 0.5, unit: 'px' });
+  /* no two rail labels closer than 24 px, and no leader through a label */
+  const R = [r1, r2, r4, r3].map(e => e.getBoundingClientRect());
+  let worst = 999;
+  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+    const dx = Math.max(R[j].left - R[i].right, R[i].left - R[j].right, 0), dy = Math.max(R[j].top - R[i].bottom, R[i].top - R[j].bottom, 0);
+    worst = Math.min(worst, Math.hypot(dx, dy));
+  }
+  A.push({ what: 'no two rail labels closer than 24 px', expect: 24, actual: Math.min(24, worst), tol: 0, unit: 'px' });
+  let cross = 0;
+  L.forEach(l => { const y0 = l.el.getBoundingClientRect().bottom; R.forEach(r => { if (r.top > y0 && l.x > r.left - 8 && l.x < r.right + 8) cross++; }); });
+  A.push({ what: 'no leader passes through a rail label', expect: 0, actual: cross, tol: 0, unit: 'crossings' });
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function haversine(la1, lo1, la2, lo2) {
+    const r = Math.PI / 180, a = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2;
+    return 2 * 6371008.8 * Math.asin(Math.sqrt(a));
+  }
+  function put(e, x, y) { e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; }
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+
+</script>
+</body></html>

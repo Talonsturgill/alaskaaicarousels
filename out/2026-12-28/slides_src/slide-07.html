@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:136px;width:804px;height:170px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:76px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+#inhead{left:96px;top:338px}
+#outhead{left:96px;top:898px}
+#foot{left:96px;top:1208px;color:#8FA3BC}
+.rows{left:96px;width:888px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;color:#F4F8FF;list-style:none}
+.rows li{position:relative;padding-left:30px;max-width:890px}
+#inrows{top:380px;line-height:44px}
+#inrows li{margin-bottom:34px}
+#outrows{top:938px;line-height:40px}
+#outrows li{margin-bottom:10px}
+#inrows li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;border-radius:50%;background:#E6EDF6}
+#outrows li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid #8FA3BC}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-encodes='[{"claim":"the line divides scope: IN above it, OUT below it","reads":"differ","a":[[96,340,888,340]],"b":[[96,900,888,336]]}]' data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it: the first IN row and the page tick","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="head">{{7.headline}}</div>
+<div class="t lab" id="inhead">{{7.in_head}}</div>
+<ul class="t rows" id="inrows"><li>{{7.in_rows.0}}</li><li>{{7.in_rows.1}}</li><li>{{7.in_rows.2}}</li></ul>
+<div class="t lab" id="outhead">{{7.out_head}}</div>
+<ul class="t rows" id="outrows"><li>{{7.out_rows.0}}</li><li>{{7.out_rows.1}}</li><li>{{7.out_rows.2}}</li></ul>
+<div class="t lab" id="foot">{{7.foot}}</div>
+<div class="t mono" id="count"><span id="pg">07</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>{{fx.site}}</div>
+<div class="t mono coord" data-decorative>{{fx.coord_healy}}</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksnow.js"></script>
+<script src="@@ASSETS@@/js/akengrave.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 07, THE KEEPABLE IN/OUT CARD. The line, nearly straight, divides the
+ * draft's scope: IN above it on calm afternoon sky, OUT below it on reserved
+ * plate tone. The ground under OUT is 06's range seen from 06's camera, pitched
+ * up so the crest band sits at y 860 to 960, engraved white-line on a
+ * column-marched view of the DEM: the lay runs level across the flats, piles
+ * along every ridge silhouette, swells where the low sun behind the range rims
+ * a crest and thins on the shadowed faces toward the lens (RB.litLay). */
+const SEED = RB.SEED + 7;
+const CAM = { lat: 63.92, lon: -148.9661111, alt: 800, brg: 194, vfov: 24, pitch: 6.5 };
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 72, max: 80, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@', ['ak-denali-dem', 'ak-corridor149-dem']);
+  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 200;
+  const sun = RB.sun(CAM.lat, CAM.lon, '2026-12-29T14:30-09:00');
+
+  /* afternoon sky to a pale band behind the range */
+  const g = cx.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.76, '#1F3A6A'); g.addColorStop(0.9, '#3B5A8C'); g.addColorStop(1, '#8C8AA6');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+
+  const Y0 = 830;
+  const v = RB.view(CAM, { y0: Y0, h: 1350 - Y0, sun, near: 200, far: 160000, steps: 1800 });
+  const at = (A, x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(v.h - 1, (y - Y0) | 0)); return A[j * 1080 + i]; };
+  let top = 1350; for (let k = 0; k < v.sky.length; k++) if (!v.sky[k]) { top = Y0 + Math.floor(k / 1080); break; }
+  const RG = [0, Y0, 1080, 1350 - Y0];
+  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+  const og = off.getContext('2d'); og.scale(2, 2);
+  const pl = og.createImageData(2160, (1350 - Y0) * 2), pd = pl.data;
+  for (let y = 0; y < (1350 - Y0) * 2; y++) for (let x = 0; x < 2160; x++) {
+    if (v.sky[(y >> 1) * 1080 + (x >> 1)]) continue;
+    const o = (y * 2160 + x) * 4; pd[o] = 11; pd[o + 1] = 27; pd[o + 2] = 58; pd[o + 3] = 255;
+  }
+  og.putImageData(pl, 0, Y0 * 2);
+  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 90, elDeg: 24 } });
+  eng.reserve(AKENGRAVE.boxesFor('#outhead, #outrows li, #foot, .site, .coord'));
+  const form = (x, y) => at(v.sky, x, y) ? 0.5 * y - 60 * Math.log(250000) : 0.5 * y - 60 * Math.log(Math.max(200, at(v.dist, x, y)));
+  RB.litLay(eng, (x, y) => {
+    if (at(v.sky, x, y)) return 0;
+    const d = at(v.dist, x, y), up = at(v.dist, x, y - 5), skyUp = at(v.sky, x, y - 5);
+    /* the rim: just under a silhouette, where the ground behind jumps away */
+    const rim = skyUp ? 1 : Math.max(0, Math.min(1, Math.log(up / d) * 1.6));
+    const l = at(v.lit, x, y);
+    return Math.min(1, 0.22 + 0.7 * rim + 1.2 * l) * (d > 60000 ? 0.7 : 1);
+  });
+  eng.surface(og, {
+    region: RG, form, tone: () => 1,
+    budget: { main: 4.6, cross: 0, dots: false }, wMax: 2.4,
+    inkLo: '#C9D4E2', inkHi: '#3B5A8C', feather: 24, seed: 'even', seedDeg: 90, landformIntended: true
+  });
+  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700;
+  mk.getContext('2d').putImageData(pl, 0, Y0 * 2);
+  og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'destination-in'; og.drawImage(mk, 0, 0);
+  og.setTransform(2, 0, 0, 2, 0, 0);
+  const fm = og.createLinearGradient(0, top, 0, top + 110);
+  fm.addColorStop(0, 'rgba(0,0,0,0.6)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
+  og.fillStyle = fm; og.fillRect(0, Y0, 1080, 1350 - Y0);
+  og.globalCompositeOperation = 'source-over';
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.1 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  const pts = RB.line(cx, 7);
+  RB.declareLine(7, pts);
+  const ir = $('inrows').getBoundingClientRect(), orr = $('outrows').getBoundingClientRect(), fr = $('foot').getBoundingClientRect();
+  const twoMax = [...document.querySelectorAll('.rows li')].map(li => Math.round(li.getBoundingClientRect().height / parseFloat(getComputedStyle(li).lineHeight)));
+  window.__akAssert = (window.__akAssert || []).concat([
+    { what: 'IN rows end by y 690 (legibility law)', expect: 0, actual: Math.max(0, ir.bottom - 690), tol: 0, unit: 'px' },
+    { what: 'the foot ends by y 1240', expect: 0, actual: Math.max(0, fr.bottom - 1240), tol: 0, unit: 'px' },
+    { what: 'OUT rows end above the foot', expect: 0, actual: Math.max(0, orr.bottom - fr.top), tol: 0, unit: 'px' },
+    { what: 'no row runs past two lines', expect: 2, actual: Math.min(2, Math.max(...twoMax)) + Math.max(0, Math.max(...twoMax) - 2) * 10, tol: 0, unit: 'lines' }
+  ]);
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+
+</script>
+</body></html>

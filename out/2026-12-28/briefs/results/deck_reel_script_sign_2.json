@@ -1,0 +1,50 @@
+{
+ "signs": true,
+ "by": "fact-checker-1 (sign 2)",
+ "lines": [
+  {"n": 1, "verdict": "pass",
+   "now": "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+   "why": "C90 says 'The term includes transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii'. 'Power lines' is safe to the ear only because 'sixty-nine kilovolts or more' leads the line. The definition leaves out 'facilities used in the local distribution of electric energy', and street lines run far below 69 kV, so no listener hears the line on their street. 'Would' and 'draft' keep it a Proposed Rule (C86 '\"type\": \"Proposed Rule\"'). 'New' holds because it was filed December 28th. 'Federal grid rule' is a fair short name for 'Securing the United States Bulk-Power System'.",
+   "claims": ["C90", "C86"]},
+  {"n": 2, "verdict": "replace",
+   "now": "So AEA's Willow to Healy line, at one thirty-eight, sits at twice that floor.",
+   "why": "'The state's line' isn't the source's wording. AEA's page says the line is 'between Willow and Healy owned by the Alaska Energy Authority (AEA)' (C108) and that it 'operates at 138 kV' (C109). A viewer could fairly say AEA owns it, not the state. 'AEA's' names the owner the screen credits ('138 kV, AEA'), and the 138 becomes AEA's figure about its own line without making AEA the speaker. With no unit spoken, 'one thirty-eight' still holds up, because line 1 sets kilovolts, 'twice that floor' ties it to 69, and the screen carries kV. 138 / 69 is exactly 2, so 'twice' is true. Same 20 syllables as the line it replaces, 14 words against 16.",
+   "claims": ["C108", "C109", "C90"]},
+  {"n": 3, "verdict": "pass",
+   "now": "But the draft says some Super Intelligence tools built into grid controls may count too, with conditions.",
+   "why": "C95 says 'an SI application integrated into operational control systems that directly performs or materially governs the operation of identifiable bulk-power system electric equipment may qualify as an associated article', and the sentence ends 'provided the remaining requirements of proposed § 964.3 are satisfied'. 'Built into grid controls' keeps the control-system limit. 'Some' and 'may count' keep it a possibility. 'With conditions' keeps the proviso. 'The draft says' is true because the preamble is part of the proposed rule document. The line doesn't say 'the rule text says', which would be false (killed claim, no SI language in part 964). 'Count' is the plain word for 'qualify as an associated article'.",
+   "claims": ["C95"]},
+  {"n": 4, "verdict": "pass",
+   "now": "Yet the draft's own list of terms never says what Super Intelligence means.",
+   "why": "C96 notes say the 964.2 definitions have no SI or Super Intelligence term, and the predecessor's second-half fetch (offset 100000) confirmed it, 'That list includes Associated article but no Super Intelligence, SI or artificial intelligence term'. The line limits the claim to 'list of terms', which is the 964.2 definitions list, so a definition-free mention elsewhere in the preamble doesn't make it false. Note that this absence rests on the fetch tool's reading, not a local string search (C96 confidence 0.88).",
+   "claims": ["C96"]},
+  {"n": 5, "verdict": "pass",
+   "now": "So you get sixty days to write in once it's published, and there's a public webinar January twenty-seventh.",
+   "why": "C100 says 'Written comments must be received on or before [INSERT DATE 60 DAYS AFTER DATE OF PUBLICATION IN THE FEDERAL'. The line counts from publication and prints no deadline date, so it is faithful. C101 says 'DOE will hold a public meeting via webinar on January 27, 2027, at 2:00 PM EST.', which matches 'public webinar January twenty-seventh'. If the Reel airs on or after December 29th (C86 publication_date), 'once it's published' reads as future tense for something that has already happened. The 60-day count is still true, so this is a timing nuance and not an error.",
+   "claims": ["C100", "C101", "C86"]}
+ ],
+ "hook_options": [
+  {"n": 1, "verdict": "pass",
+   "now": "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+   "why": "Same as line 1, same evidence (C90, C86).",
+   "claims": ["C90", "C86"]},
+  {"n": 2, "verdict": "pass",
+   "now": "Sixty-nine kilovolts or more is the floor, and Alaska power lines would sit inside a draft federal grid rule.",
+   "why": "C90 '69 kilovolts) or more located in the contiguous United States, Alaska'. 'The floor' matches 'or more'. 'Would' and 'draft' keep it proposed (C86).",
+   "claims": ["C90", "C86"]},
+  {"n": 3, "verdict": "pass",
+   "now": "One hundred thirty-eight kilovolts on the Intertie clears the sixty-nine kilovolt floor in DOE's draft rule.",
+   "why": "C109 'operates at 138 kV' (AEA) and C90 '69 kilovolts) or more'. 'Clears' is true. The hook says only that the line is over the voltage bar, not that its gear is reviewed, which C109's notes require. The 138 is AEA's operating figure, not the 345 kV nameplate (C110), so the hook must not be swapped to 345. The screen's 'AEA' credit carries the attribution. If this hook leads, line 2's 'one thirty-eight' repeats the number but stays true.",
+   "claims": ["C109", "C90"]}
+ ],
+ "final_lines": [
+  "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+  "So AEA's Willow to Healy line, at one thirty-eight, sits at twice that floor.",
+  "But the draft says some Super Intelligence tools built into grid controls may count too, with conditions.",
+  "Yet the draft's own list of terms never says what Super Intelligence means.",
+  "So you get sixty days to write in once it's published, and there's a public webinar January twenty-seventh."
+ ],
+ "open_flags": [],
+ "fetches": [],
+ "fetch_note": "No WebFetch calls. Every wording was settled against the verbatim quotes in out/2026-12-28/claims.json and the predecessor's same-day source reads, so no line needed the rule source reopened."
+}

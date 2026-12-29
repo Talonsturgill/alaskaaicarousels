@@ -118,3 +118,5 @@
 - room/brief.json corrected in place (C95 text, proposition, payoff_frame, fact_check.by fact-checker-2); beats.json summaries 1 to 3 and payoff_frame aligned. Room is in round voice so submit brief can't rerun; no room state touched.
 - OPEN: claims.json C95 `claim` still says "The rule says ... covered associated article" (checker: preamble, no "covered"). Not edited here; copy/caption already say "may qualify". Phase 7/9 or the main session decides whether to correct the claim text.
 - BUILD producer brief: out/2026-12-28/briefs/6-8-velocity-producer-1.md (voice once, submit voice, plan, music --lane deck, preflight, animatic, STOP at round room for the full panel).
+- Lead corrected C95's claim text in claims.json to match its quote (associated article, preamble, conditional); claims_check rerun.
+- Deck Reel: narration rewritten shorter by the lead, signed by fact-checker-3 (sign_2.json), applied verbatim; new BUILD brief briefs/6-10-velocity-producer-1.md.

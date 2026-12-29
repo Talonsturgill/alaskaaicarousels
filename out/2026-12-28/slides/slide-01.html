@@ -6,9 +6,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 #art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
 .t{position:absolute;z-index:3}
-#mark{left:96px;top:80px;font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:30px;letter-spacing:.04em;color:#F4F8FF;font-variation-settings:"opsz" 36}
-#kicker{left:96px;top:124px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
-#num{left:90px;top:162px;width:620px;height:222px;font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:230px;line-height:.9;letter-spacing:-.03em;color:#F4F8FF;white-space:nowrap}
+#mark{left:96px;top:72px;font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:30px;letter-spacing:.04em;color:#F4F8FF;font-variation-settings:"opsz" 36}
+#kicker{left:96px;top:108px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+#num{left:90px;top:178px;width:620px;height:222px;font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:230px;line-height:.9;letter-spacing:-.03em;color:#F4F8FF;white-space:nowrap}
 #head{left:96px;top:400px;width:840px;height:190px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:88px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
 .gold{color:#FFC72C}
 #lab{left:88px;top:832px;padding:4px 10px;background:rgba(11,27,58,.82);font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
@@ -50,7 +50,7 @@ const D2R = Math.PI / 180;
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText($('num'), { min: 210, max: 240, maxLines: 1, authored: true });
+  AK.fitText($("num"), { min: 200, max: 220, maxLines: 1, authored: true });
   AK.fitText($('head'), { min: 84, max: 96, maxLines: 2, authored: true });
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   fixtures();
@@ -91,7 +91,7 @@ window.renderReady = (async () => {
   async function gpu() {
     const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 5 });
     const cam = R.camera;
-    cam.fov = CAM.vfov; cam.near = 4; cam.far = 240000; cam.updateProjectionMatrix();
+    cam.fov = CAM.vfov; cam.near = 4; cam.far = 262000; cam.updateProjectionMatrix();
     const b = CAM.brg * D2R, p = CAM.pitch * D2R;
     cam.position.set(0, CAM.alt, 0);
     cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);

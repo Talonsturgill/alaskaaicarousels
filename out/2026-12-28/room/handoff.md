@@ -39,3 +39,36 @@ Fact-checker signs narration.json (`fact_check: {by, lines_sha256, open_flags: [
 - fact_check {by fact-checker-2, lines_sha256 56d446e4...581c1dc0, open_flags []}; lint --film clean, 87 words. hook_options[0] = new line 1, option 2 hedged ("would sit inside"), hook_stake "Alaska transmission" (H3).
 - room/brief.json corrected in place (C95 text, proposition, payoff_frame; fact_check.by fact-checker-2) and beats.json summaries 1 to 3 + payoff_frame aligned; the room is past the brief round, so no resubmit was possible or needed.
 - Next: BUILD producer, brief out/2026-12-28/briefs/6-8-velocity-producer-1.md.
+
+## BUILD stage, step 1 (voice), STOPPED on a pace refusal (velocity-producer, build, 2026-12-29)
+- Voiced the signed lines once: `deck_reel.py --film x --measure --copy out/2026-12-28/copy.json --out x`, exit 0.
+  Takes 6.70 / 6.30 / 8.04 / 6.66 / 7.35 s = 35.05 s (no inner silence over 0.25 s, so the takes are tight).
+  Files: out/2026-12-28/room/build/measure.json (heard text), out/2026-12-28/room/build/takes_result.json (the
+  lock_voice shape, wavs in .tmp/reel-voice/6454e85d..., d64355f5..., c61b527f..., 67cb4cb2..., and line 1's).
+- `director_room.py submit 2026-12-28 voice out/2026-12-28/narration.json out/2026-12-28/room/build/takes_result.json`
+  REFUSED, verbatim: "A11: the takes read at 142 words a minute; the voice locks only at 160 to 185. Voice the lines
+  again (reel_voice asks for about 170), never time-stretch".
+- Also over L3 once A11 clears: length about 0.15 + 35.05 + 3 x 0.30 + 0.70 = 36.8 s, past the 35.0 s cap.
+- Per the brief the words are signed, so no word was changed and nothing was re-signed. Room still in round `voice`,
+  revoices 0. Plan, music, preflight, animatic NOT started.
+
+## Next step (director_room.py status)
+Voice it again at 160 to 185 wpm, then `submit 2026-12-28 voice narration.json result.json`. Re-voicing the SAME
+lines returns the cached takes (same 142 wpm, free, useless): the read only changes if the words change.
+
+## Open notes for the orchestrator (a decision is owed)
+- Sulafat reads these lines at about 142 wpm though the prompt asks for 182. To lock at 160 wpm inside 35 s with this
+  voice's real rate, the script needs about 74 words (now 87): cut about 13 words, mostly from lines 3 and 5
+  (18 words each, 8.04 s and 7.35 s). Candidates: line 3 keeps "may qualify, with conditions" (a lock) and trims elsewhere,
+  for example "inside grid control systems" to "in grid controls". Line 5 drop
+  "written" and "public". Line 1 "the Energy Department's draft grid security rule" could become "DOE's draft grid
+  rule" (keep "draft"). Any change needs fact-checker-2 (or another checker) to re-sign lines_sha256, then a new
+  voicing of the changed lines only (cached lines stay free).
+- Pronunciation: line 2's "Intertie" was heard as "inner tie" (heard_match 0.89) despite the IN-ter-tie guide. Watch it
+  in the next take's heard text.
+- Engine cloned and installed for the build: out/velocity/engine/video-engine (npm ci done, src/lib/lighting.tsx present,
+  /opt/pw-browsers present). No custom components written yet.
+
+## Gemini takes left
+5 spent of 18 for this post, 5 of 60 for the run (reel_voice.spent('2026-12-28') = (5, 5)): 13 left for this post.
+A full re-voice of five lines costs 5; changing only lines 1, 3 and 5 costs 3.

@@ -1,0 +1,619 @@
+{
+ "scenes": {
+  "meter": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 250,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [
+    {
+     "id": "g69",
+     "type": "gauge",
+     "x": 680,
+     "y": 620,
+     "args": {
+      "min": 0,
+      "max": 150,
+      "value": 69,
+      "label": "69 kV FLOOR"
+     }
+    },
+    {
+     "id": "cweb",
+     "type": "chip",
+     "x": 600,
+     "y": 960,
+     "args": {
+      "text": "WEBINAR JANUARY 27TH"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "g69",
+     "act": "swing",
+     "at": {
+      "line": "l1",
+      "word": "Sixty-nine",
+      "offset_s": 0.3
+     }
+    },
+    {
+     "actor": "r",
+     "gesture": "look",
+     "at": {
+      "line": "l1",
+      "word": "kilovolts",
+      "offset_s": 0.1
+     },
+     "target": "prop:g69.center"
+    },
+    {
+     "actor": "r",
+     "gesture": "nod",
+     "at": {
+      "line": "l5",
+      "word": "webinar",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "cweb",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "January",
+      "offset_s": 0.05
+     }
+    }
+   ]
+  },
+  "map": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "m",
+     "type": "map",
+     "x": 200,
+     "y": 520,
+     "args": {
+      "w": 680
+     }
+    },
+    {
+     "id": "c69",
+     "type": "chip",
+     "x": 540,
+     "y": 960,
+     "args": {
+      "text": "69 kV AND UP"
+     }
+    },
+    {
+     "id": "caea",
+     "type": "chip",
+     "x": 540,
+     "y": 960,
+     "args": {
+      "text": "AEA"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "m",
+     "act": "draw",
+     "at": {
+      "line": "l1",
+      "word": "Alaska",
+      "offset_s": 0.2
+     }
+    },
+    {
+     "prop": "c69",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "lines",
+      "offset_s": 0.05
+     },
+     "until": {
+      "line": "l2",
+      "word": "So"
+     }
+    },
+    {
+     "prop": "caea",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "line",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "m",
+     "act": "pin",
+     "at": {
+      "line": "l2",
+      "word": "Willow",
+      "offset_s": 0.05
+     },
+     "args": {
+      "place": "Willow"
+     }
+    },
+    {
+     "prop": "m",
+     "act": "pin",
+     "at": {
+      "line": "l2",
+      "word": "Healy",
+      "offset_s": 0.05
+     },
+     "args": {
+      "place": "Healy"
+     }
+    }
+   ]
+  },
+  "doc": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 230,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [
+    {
+     "id": "n1",
+     "type": "notice",
+     "x": 600,
+     "y": 430,
+     "args": {
+      "ref": "DOE",
+      "title": "PROPOSED RULE",
+      "subtitle": "Securing the United States Bulk-Power System",
+      "rows": [
+       "Transmission lines",
+       "69 kV or more",
+       "Alaska, Hawaii, Territories"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "n1",
+     "act": "cascade",
+     "at": {
+      "line": "l1",
+      "word": "lines"
+     }
+    },
+    {
+     "prop": "n1",
+     "act": "stamp",
+     "at": {
+      "line": "l1",
+      "word": "draft",
+      "offset_s": 0.05
+     },
+     "args": {
+      "text": "DRAFT",
+      "sub": "NOT FINAL",
+      "rot": -8
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "point",
+     "at": {
+      "line": "l1",
+      "word": "rule",
+      "offset_s": 0.1
+     },
+     "target": "prop:n1.center"
+    }
+   ]
+  },
+  "compare": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "g69b",
+     "type": "gauge",
+     "x": 300,
+     "y": 640,
+     "args": {
+      "min": 0,
+      "max": 150,
+      "value": 69,
+      "label": "69 kV FLOOR"
+     }
+    },
+    {
+     "id": "g138",
+     "type": "gauge",
+     "x": 770,
+     "y": 640,
+     "args": {
+      "min": 0,
+      "max": 150,
+      "value": 138,
+      "label": "138 kV, AEA"
+     }
+    },
+    {
+     "id": "c2",
+     "type": "chip",
+     "x": 540,
+     "y": 960,
+     "args": {
+      "text": "TWICE THE FLOOR"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "g69b",
+     "act": "swing",
+     "at": {
+      "line": "l2",
+      "word": "So"
+     }
+    },
+    {
+     "prop": "g138",
+     "act": "swing",
+     "at": {
+      "line": "l2",
+      "word": "thirty-eight",
+      "offset_s": 0.45
+     }
+    },
+    {
+     "prop": "c2",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "twice",
+      "offset_s": 0.05
+     }
+    }
+   ]
+  },
+  "doc2": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 230,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [
+    {
+     "id": "n2",
+     "type": "notice",
+     "x": 600,
+     "y": 430,
+     "args": {
+      "ref": "PREAMBLE",
+      "title": "DOE SAYS IN THE PROPOSAL",
+      "subtitle": "SI is Super Intelligence",
+      "rows": [
+       "SI application",
+       "inside control systems",
+       "may qualify, with conditions"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "n2",
+     "act": "cascade",
+     "at": {
+      "line": "l3",
+      "word": "draft"
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "talk",
+     "at": {
+      "line": "l3",
+      "word": "says",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "n2",
+     "act": "highlight",
+     "at": {
+      "line": "l3",
+      "word": "Super",
+      "offset_s": 0.1
+     },
+     "args": {
+      "row": 0
+     }
+    }
+   ]
+  },
+  "grid": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mc",
+     "type": "machine",
+     "x": 540,
+     "y": 640,
+     "args": {
+      "color": "#3B5A8C"
+     }
+    },
+    {
+     "id": "csi",
+     "type": "chip",
+     "x": 540,
+     "y": 380,
+     "args": {
+      "text": "SI APPLICATION"
+     }
+    },
+    {
+     "id": "cq",
+     "type": "chip",
+     "x": 540,
+     "y": 960,
+     "args": {
+      "text": "MAY QUALIFY, WITH CONDITIONS"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "csi",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "tools",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "mc",
+     "act": "run",
+     "at": {
+      "line": "l3",
+      "word": "controls",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "cq",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "conditions",
+      "offset_s": 0.1
+     }
+    }
+   ]
+  },
+  "defs": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 230,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [
+    {
+     "id": "n3",
+     "type": "notice",
+     "x": 600,
+     "y": 430,
+     "args": {
+      "ref": "RULE TEXT",
+      "title": "DEFINITIONS",
+      "subtitle": "the draft's own list",
+      "rows": [
+       "Associated article",
+       "Bulk-power system",
+       "Covered transaction",
+       ""
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "n3",
+     "act": "cascade",
+     "at": {
+      "line": "l4",
+      "word": "list",
+      "offset_s": 0.1
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "shrug",
+     "at": {
+      "line": "l4",
+      "word": "never",
+      "offset_s": 0.1
+     }
+    },
+    {
+     "prop": "n3",
+     "act": "open",
+     "at": {
+      "line": "l4",
+      "word": "Super",
+      "offset_s": 0.05
+     },
+     "args": {
+      "row": 3,
+      "text": "Super Intelligence"
+     }
+    },
+    {
+     "prop": "n3",
+     "act": "stamp",
+     "at": {
+      "line": "l4",
+      "word": "means",
+      "offset_s": 0.05
+     },
+     "args": {
+      "text": "NOT DEFINED",
+      "sub": "NO SI ENTRY",
+      "rot": -6
+     }
+    }
+   ]
+  },
+  "comment": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 250,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [
+    {
+     "id": "c60",
+     "type": "chip",
+     "x": 640,
+     "y": 700,
+     "args": {
+      "text": "60 DAYS AFTER PUBLICATION"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "c60",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "sixty",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "actor": "r",
+     "gesture": "tap",
+     "at": {
+      "line": "l5",
+      "word": "write",
+      "offset_s": 0.1
+     },
+     "target": "prop:c60.center"
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "meter",
+   "subject": "prop:g69.center"
+  },
+  "s1-b": {
+   "scene": "map",
+   "subject": "prop:m.center"
+  },
+  "s1-c": {
+   "scene": "doc",
+   "subject": "prop:n1.center"
+  },
+  "s2-a": {
+   "scene": "map",
+   "subject": "prop:m.center"
+  },
+  "s2-b": {
+   "scene": "compare",
+   "subject": "prop:g138.center"
+  },
+  "s2-c": {
+   "scene": "compare",
+   "subject": "prop:c2.center"
+  },
+  "s3-a": {
+   "scene": "doc2",
+   "subject": "prop:n2.center"
+  },
+  "s3-b": {
+   "scene": "grid",
+   "subject": "prop:mc.center"
+  },
+  "s3-c": {
+   "scene": "grid",
+   "subject": "prop:mc.center"
+  },
+  "s4-a": {
+   "scene": "defs",
+   "subject": "prop:n3.center"
+  },
+  "s4-b": {
+   "scene": "defs",
+   "subject": "prop:n3.center"
+  },
+  "s5-a": {
+   "scene": "comment",
+   "subject": "actor:r.chest"
+  },
+  "s5-b": {
+   "scene": "meter",
+   "subject": "prop:g69.center"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.02,
+  "vignette": 0.5,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}

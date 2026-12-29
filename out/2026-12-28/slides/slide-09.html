@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B1A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#head{left:96px;top:160px;width:604px;height:180px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:84px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#ask{left:96px;top:380px;width:604px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 60,"WONK" 0;font-size:40px;line-height:50px;color:#F4F8FF}
+#mark{left:96px;top:514px;font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:30px;letter-spacing:.04em;color:#B8C7DA;font-variation-settings:"opsz" 36}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#8FA3BC;white-space:nowrap}
+#lab{padding:4px 10px;background:rgba(5,11,26,.86);color:#B8C7DA}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it and as the flag draws it: the headline word, the eight flag stars, the Polaris glyph, the page tick","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="head"><span class="gold">Alaska</span> is named.<br>SI isn't defined.</div>
+<div class="t" id="ask">Should DOE define<br>SI before the rule is final?</div>
+<div class="t" id="mark">ALASKA.AI</div>
+<div class="t lab" id="tag">THE DIPPER TONIGHT, AND 60 DAYS ON</div>
+<div class="t lab" id="lab">HEALY END</div>
+<div class="t mono" id="count"><span id="pg">09</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>alaskaaihq.com</div>
+<div class="t mono coord" data-decorative>63°51'N 148°58'W</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 09, THE CLOSE. The flag's own stars over the line's far end, as an
+ * observer at Healy sees them at 17:10 AKST on December 29th: Polaris and the
+ * seven of the Dipper at their J2000 positions (precession ignored, under 0.4
+ * degrees), turned to altitude and azimuth for Healy, drawn in an azimuthal
+ * equidistant projection centred at azimuth 26, altitude 45, 13.6 px a degree,
+ * its centre placed so Polaris stands just right of the ask. The phantom Dipper
+ * is the same seven stars at the same clock time 60 days on (the comment
+ * window), 59.1 degrees further round Polaris, dashed. The hour, the projection
+ * and the background field are [design]; the hour and scale were searched so
+ * every flag star clears the text and stays in frame (the storyboard's 17 px a
+ * degree can't hold the phantom in frame). Below, the DEM skyline north of
+ * Healy, one bearing per 0.25 degree, graded dark with snow light on its foot. */
+const SEED = RB.SEED + 9;
+const D = Math.PI / 180;
+const OBS = { lat: 63.8569444, lon: -148.9661111 };
+const PROJ = { az0: 26, alt0: 45, k: 13.6, polarisX: 750 };
+const UTC = Date.UTC(2026, 11, 30, 2, 10);          /* 17:10 AKST, December 29th */
+const FLAG = [
+  ['Polaris', 2 + 31 / 60 + 49.1 / 3600, 89 + 15 / 60 + 51 / 3600, 1.98],
+  ['Dubhe', 11 + 3 / 60 + 43.7 / 3600, 61 + 45 / 60 + 3 / 3600, 1.79],
+  ['Merak', 11 + 1 / 60 + 50.5 / 3600, 56 + 22 / 60 + 57 / 3600, 2.37],
+  ['Phecda', 11 + 53 / 60 + 49.8 / 3600, 53 + 41 / 60 + 41 / 3600, 2.44],
+  ['Megrez', 12 + 15 / 60 + 25.6 / 3600, 57 + 1 / 60 + 57 / 3600, 3.31],
+  ['Alioth', 12 + 54 / 60 + 1.7 / 3600, 55 + 57 / 60 + 35 / 3600, 1.77],
+  ['Mizar', 13 + 23 / 60 + 55.5 / 3600, 54 + 55 / 60 + 31 / 3600, 2.27],
+  ['Alkaid', 13 + 47 / 60 + 32.4 / 3600, 49 + 18 / 60 + 48 / 3600, 1.86]
+];
+const FIGURE = ['Alkaid', 'Mizar', 'Alioth', 'Megrez', 'Phecda', 'Merak', 'Dubhe', 'Megrez'];
+const $ = id => document.getElementById(id);
+function altaz(raH, decD, ms) {
+  const JD = ms / 86400000 + 2440587.5, T = (JD - 2451545) / 36525;
+  const g = (280.46061837 + 360.98564736629 * (JD - 2451545) + 0.000387933 * T * T) % 360;
+  const H = ((g + OBS.lon) - raH * 15) * D, d = decD * D, p = OBS.lat * D;
+  const alt = Math.asin(Math.sin(d) * Math.sin(p) + Math.cos(d) * Math.cos(p) * Math.cos(H));
+  const az = Math.atan2(-Math.sin(H) * Math.cos(d), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(H));
+  return [alt / D, ((az / D) % 360 + 360) % 360];
+}
+let DX = 0;
+function proj(alt, az) {
+  const a = alt * D, A = az * D, a0 = PROJ.alt0 * D, A0 = PROJ.az0 * D;
+  const c = Math.acos(Math.max(-1, Math.min(1, Math.sin(a0) * Math.sin(a) + Math.cos(a0) * Math.cos(a) * Math.cos(A - A0))));
+  const kk = c < 1e-9 ? 1 : c / Math.sin(c);
+  const x = kk * Math.cos(a) * Math.sin(A - A0), y = kk * (Math.cos(a0) * Math.sin(a) - Math.sin(a0) * Math.cos(a) * Math.cos(A - A0));
+  return [540 + DX + x / D * PROJ.k, 675 - y / D * PROJ.k];
+}
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 80, max: 88, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 40, seed: SEED });
+  fixtures();
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@', ['ak-denali-dem', 'ak-corridor149-dem']);
+  const rnd = AK.rng(SEED);
+
+  /* ---- the flag stars, now and 60 days on --------------------------------- */
+  const pol = altaz(FLAG[0][1], FLAG[0][2], UTC);
+  DX = PROJ.polarisX - proj(pol[0], pol[1])[0];
+  const now = {}, later = {};
+  FLAG.forEach(f => { const q = altaz(f[1], f[2], UTC); now[f[0]] = { p: proj(q[0], q[1]), m: f[3] }; const r = altaz(f[1], f[2], UTC + 60 * 86400000); later[f[0]] = { p: proj(r[0], r[1]), m: f[3] }; });
+
+  /* ---- the skyline north of Healy, per bearing --------------------------- */
+  const h0 = RB.heightAt(OBS.lon, OBS.lat) + 2, sky = [];
+  for (let a = PROJ.az0 - 100; a <= PROJ.az0 + 100; a += 0.25) {
+    const hz = proj(0, (a + 360) % 360);
+    if (hz[0] < -40 || hz[0] > 1120 || hz[1] < 700) continue;   /* the near half of the horizon only */
+    let best = -5;
+    for (let s = 0; s < 260; s++) {
+      const d = 400 * Math.pow(300, s / 259), q = RB.dest(OBS.lat, OBS.lon, (a + 360) % 360, d);
+      const e = Math.atan2(RB.heightAt(q[1], q[0]) - h0 - RB.drop(d), d) / D;
+      if (e > best) best = e;
+    }
+    sky.push(proj(Math.max(0, best), (a + 360) % 360));
+  }
+  sky.sort((p, q) => p[0] - q[0]);
+  const skyY = x => { for (let i = 1; i < sky.length; i++) if (sky[i][0] >= x) { const t = (x - sky[i - 1][0]) / (sky[i][0] - sky[i - 1][0]); return sky[i - 1][1] + t * (sky[i][1] - sky[i - 1][1]); } return sky[sky.length - 1][1]; };
+
+  /* ---- night sky, horizon glow -------------------------------------------- */
+  const g = cx.createLinearGradient(0, 0, 0, 1350);
+  g.addColorStop(0, '#050B1A'); g.addColorStop(0.55, '#0B1B3A'); g.addColorStop(0.86, '#16294F'); g.addColorStop(1, '#16294F');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+
+  /* ---- the background field: 900 stars to magnitude 5.5, seeded on the sphere */
+  const textRects = ['head', 'ask', 'mark', 'count'].map(id => { const r = $(id).getBoundingClientRect(); return [r.left - 20, r.top - 20, r.right + 20, r.bottom + 20]; });
+  const inText = (x, y) => textRects.some(r => x > r[0] && x < r[2] && y > r[1] && y < r[3]);
+  let brightInText = 0;
+  for (let i = 0; i < 900; i++) {
+    const az = rnd() * 360, alt = Math.asin(rnd()) / D, m = 5.5 - 4.0 * Math.pow(rnd(), 3.2);
+    const p = proj(alt, az);
+    if (p[0] < 0 || p[0] > 1080 || p[1] < 0 || p[1] > skyY(p[0]) - 2) continue;
+    if (inText(p[0], p[1])) { if (m < 4.5) continue; }
+    const ext = Math.min(1, alt / 12), a = (0.25 + 0.75 * Math.pow((5.6 - m) / 4.1, 1.2)) * (0.35 + 0.65 * ext);
+    const r = 0.5 + 1.2 * Math.max(0, (5.5 - m) / 4);
+    cx.fillStyle = 'rgba(214,226,240,' + a.toFixed(3) + ')';
+    cx.beginPath(); cx.arc(p[0], p[1], r, 0, Math.PI * 2); cx.fill();
+  }
+
+  /* ---- the skyline silhouette, snow light on its foot --------------------- */
+  cx.beginPath(); cx.moveTo(-10, 1360); sky.forEach(p => cx.lineTo(p[0], p[1])); cx.lineTo(1090, 1360); cx.closePath();
+  const sg = cx.createLinearGradient(0, 1150, 0, 1350);
+  sg.addColorStop(0, '#0B1B3A'); sg.addColorStop(1, '#050B1A');
+  cx.fillStyle = sg; cx.fill();
+  cx.save(); cx.clip();
+  for (let i = 0; i < 1400; i++) {            /* faint snow light on the near benches */
+    const x = rnd() * 1080, y0 = skyY(x), y = y0 + 6 + Math.pow(rnd(), 1.6) * (1350 - y0);
+    cx.fillStyle = 'rgba(43,64,102,' + (0.12 + 0.3 * rnd()).toFixed(2) + ')';
+    cx.fillRect(x, y, 6 + 18 * rnd(), 1.2);
+  }
+  cx.restore();
+  cx.strokeStyle = 'rgba(110,134,168,0.35)'; cx.lineWidth = 1;
+  cx.beginPath(); sky.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, contrast: 1.03, vignette: 0.14 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the phantom Dipper: dashed rings and a dashed figure ---------------- */
+  cx.setLineDash([5, 5]); cx.strokeStyle = '#5F7391'; cx.lineWidth = 1.5;
+  cx.beginPath(); FIGURE.forEach((n, i) => { const p = later[n].p; i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); }); cx.stroke();
+  cx.setLineDash([3, 3]);
+  Object.keys(later).forEach(n => { if (n === 'Polaris') return; const p = later[n].p; cx.fillStyle = '#050B1A'; cx.beginPath(); cx.arc(p[0], p[1], 7, 0, Math.PI * 2); cx.fill(); cx.stroke(); });
+  cx.setLineDash([]);
+  /* the Dipper's own figure, a hairline in label blue (gold is the stars alone) */
+  cx.strokeStyle = 'rgba(143,163,188,0.55)'; cx.lineWidth = 1.2;
+  cx.beginPath(); FIGURE.forEach((n, i) => { const p = now[n].p; i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); }); cx.stroke();
+  /* ---- the flag stars in gold, disc by magnitude, Polaris as the glyph ----- */
+  cx.fillStyle = '#FFC72C';
+  Object.keys(now).forEach(n => {
+    const p = now[n].p, r = 2.6 + 2.0 * (3.4 - now[n].m);
+    if (n === 'Polaris') { glyph(cx, p[0], p[1], 13); return; }
+    cx.beginPath(); cx.arc(p[0], p[1], r, 0, Math.PI * 2); cx.fill();
+  });
+  const mk = $('mark').getBoundingClientRect();
+  glyph(cx, mk.right + 16, mk.top + mk.height / 2, 7);
+
+  /* ---- the line: falls from the left edge to Healy on the horizon --------- */
+  const E = [RB.CHAIN[9].end[0], skyY(RB.CHAIN[9].end[0])];
+  const pts = []; const C1 = [150, 880];
+  for (let i = 0; i <= 60; i++) { const t = i / 60, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), d = t * t; pts.push([b * C1[0] + d * E[0], a * 790 + b * C1[1] + d * E[1]]); }
+  RB.stroke(cx, pts, {});
+  const q = pts[pts.length - 3], dx = E[0] - q[0], dy = E[1] - q[1], dl = Math.hypot(dx, dy);
+  RB.stroke(cx, [[E[0] - dy / dl * 9, E[1] + dx / dl * 9], [E[0] + dy / dl * 9, E[1] - dx / dl * 9]], {});
+  RB.declareLine(9, pts, { noExit: true });
+  const lb = $('lab'); lb.style.left = Math.round(E[0] + 18) + 'px'; lb.style.top = Math.round(E[1] - lb.offsetHeight / 2 - 22) + 'px';
+  /* the tag beside the phantom Dipper, under its lowest star */
+  const lowY = Math.max(...Object.keys(later).filter(n => n !== 'Polaris').map(n => later[n].p[1]));
+  const tg = $('tag'); tg.style.left = Math.round(984 - tg.offsetWidth) + 'px'; tg.style.top = Math.round(lowY + 26) + 'px';
+
+  /* ---- declarations --------------------------------------------------------- */
+  const A = window.__akAssert = window.__akAssert || [];
+  const P = now.Polaris.p;
+  A.push({ what: 'Polaris stands right of the text column (x 746 or more)', expect: 0, actual: Math.max(0, 746 - P[0]), tol: 0, unit: 'px' });
+  A.push({ what: 'Polaris stands in the upper sky (y 150 to 420)', expect: 285, actual: P[1], tol: 135, unit: 'px' });
+  let inside = 0, offFrame = 0, nearLine = 0;
+  const all = Object.keys(now).map(n => now[n].p).concat(Object.keys(later).filter(n => n !== 'Polaris').map(n => later[n].p));
+  all.forEach(p => {
+    if (inText(p[0], p[1])) inside++;
+    if (p[0] < 80 || p[0] > 1000 || p[1] < 120 || p[1] > skyY(p[0]) - 30) offFrame++;
+    if (pts.some(l => Math.hypot(l[0] - p[0], l[1] - p[1]) < 30)) nearLine++;
+  });
+  A.push({ what: 'no flag star, now or 60 days on, inside a text rect', expect: 0, actual: inside, tol: 0, unit: 'stars' });
+  A.push({ what: 'every flag star in frame and above the skyline', expect: 0, actual: offFrame, tol: 0, unit: 'stars' });
+  A.push({ what: 'the line clears every flag star by 30 px', expect: 0, actual: nearLine, tol: 0, unit: 'stars' });
+  const rot = (Math.atan2(later.Dubhe.p[1] - P[1], later.Dubhe.p[0] - P[0]) - Math.atan2(now.Dubhe.p[1] - P[1], now.Dubhe.p[0] - P[0])) / D;
+  A.push({ what: 'the phantom Dipper stands about 59 degrees round Polaris (screen angle, projection-bent)', expect: 59.1, actual: Math.abs(((rot + 540) % 360) - 180), tol: 20, unit: 'deg' });
+  A.push({ what: 'the line ends on the horizon near the designed y 1188', expect: 1188, actual: E[1], tol: 60, unit: 'px' });
+  const tr = tg.getBoundingClientRect();
+  A.push({ what: 'the tag sits above the skyline', expect: 0, actual: Math.max(0, tr.bottom - skyY(tr.left) + 8), tol: 0, unit: 'px' });
+  window.__akMotifs = (window.__akMotifs || []).concat([
+    { what: 'Polaris, the gold glyph', rect: [Math.round(P[0] - 14), Math.round(P[1] - 14), 28, 28] },
+    { what: 'the Dipper now, gold', rect: bbox(Object.keys(now).filter(n => n !== 'Polaris').map(n => now[n].p)) },
+    { what: 'the phantom Dipper, 60 days on', rect: bbox(Object.keys(later).filter(n => n !== 'Polaris').map(n => later[n].p)) },
+    { what: 'the terminal tick at the Healy end', rect: [Math.round(E[0] - 12), Math.round(E[1] - 12), 24, 24] }
+  ]);
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function bbox(ps) { const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]); const x0 = Math.min(...xs) - 10, y0 = Math.min(...ys) - 10; return [Math.round(x0), Math.round(y0), Math.round(Math.max(...xs) + 10 - x0), Math.round(Math.max(...ys) + 10 - y0)]; }
+  function glyph(c, x, y, r) {
+    c.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.28 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    c.closePath(); c.fillStyle = '#FFC72C'; c.fill();
+  }
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+
+</script>
+</body></html>

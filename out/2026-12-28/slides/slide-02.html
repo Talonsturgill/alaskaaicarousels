@@ -135,7 +135,7 @@ window.renderReady = (async () => {
   window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the Willow dot', rect: [Math.round(W[0] - 8), Math.round(W[1] - 8), 16, 16] }]);
   const qr = $('quote').getBoundingClientRect(), br = $('body').getBoundingClientRect();
   window.__akAssert = (window.__akAssert || []).concat([
-    { what: 'the body ends by y 690 (legibility law)', expect: 690, actual: Math.min(690, br.bottom), tol: 0, unit: 'px' },
+    { what: 'the body ends by y 690 (legibility law)', expect: 0, actual: Math.max(0, br.bottom - 690), tol: 0, unit: 'px' },
     { what: 'the quote ends above the body', expect: 0, actual: Math.max(0, qr.bottom - br.top), tol: 0, unit: 'px' }
   ]);
   AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });

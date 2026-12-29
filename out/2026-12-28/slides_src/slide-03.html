@@ -95,7 +95,7 @@ window.renderReady = (async () => {
   async function gpu() {
     const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 6 });
     const cam = R.camera;
-    cam.fov = CAM.vfov; cam.near = 40; cam.far = 260000; cam.updateProjectionMatrix();
+    cam.fov = CAM.vfov; cam.near = 40; cam.far = 290000; cam.updateProjectionMatrix();
     const b = CAM.brg * D2R, p = CAM.pitch * D2R;
     cam.position.set(0, CAM.alt, 0);
     cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
