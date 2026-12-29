@@ -1,0 +1,264 @@
+{
+ "beat": "Beat D, Policy & money [policy]",
+ "stories": [
+  {
+   "story_title": "UPDATE of No.123: Petersburg adopts its data center freeze, 5 to 2, through September 30th, 2027. Its definition of a data center names AI computing.",
+   "summary_2_sentences": "At its December 14th regular meeting the Petersburg Borough Assembly gave final reading to Ordinance #2026-24A, a temporary moratorium on Borough permits and development approvals for data centers. The ordinance takes effect on adoption and expires on its own on September 30th, 2027 unless the Assembly extends it by resolution or repeals it sooner. KFSK reports the vote was 5 to 2, with Mayor Bob Lynn and Assembly Member Donna Marsh voting no. The ordinance defines a data center as a facility whose principal use is housing and operating servers 'for data processing, storage, hosting, artificial intelligence computing, or digital asset computing', and it applies even where a local permit is already pending, including Mazzella Alaska LLC's 2 MW proposal at the former Ocean Beauty cannery.",
+   "why_it_matters_to_alaskans": "This is the first Alaska borough freeze on data centers of any size to become law, and it lands as the new governor calls for a statewide moratorium and Fairbanks schedules its own vote for January 14th. A small hydro town wrote 'artificial intelligence computing' into local code with no megawatt threshold at all, which is a model other Southeast communities on SEAPA power can copy. A named local business project is stopped for nine months.",
+   "the_numbers": [
+    {
+     "value": "5 to 2",
+     "what": "final vote on December 14th (Lynn and Marsh against)",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027",
+     "what": "automatic expiry unless extended or repealed sooner",
+     "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+    },
+    {
+     "value": "5-1, 7-0, 4-3",
+     "what": "the earlier votes the agenda records: first reading November 2nd, second reading as amended November 16th, then November 30th after a second public hearing",
+     "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+    },
+    {
+     "value": "2 MW",
+     "what": "the existing grid feed at Mazzella Alaska's cannery site; the November 30th minutes say 'the project remains a 2-megawatt facility'",
+     "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+    },
+    {
+     "value": "0",
+     "what": "numeric size thresholds in the ordinance (no MW, kW or square-foot floor). Grid capacity is whatever PMPL 'determines in writing is presently available'",
+     "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+    }
+   ],
+   "visual_potential": "A timeline of five votes from November 2nd to December 14th (5-1, 7-0, 4-3, the failed 4-3 attempt to revert, then 5-2) running into a nine-month bar that ends on September 30th, 2027. Or a definition graphic: four uses listed in the code (processing, storage, hosting, AI computing, digital asset computing) beside the excluded server rooms and network closets. A Southeast map could set Petersburg against Fairbanks's pending vote.",
+   "primary_event": {
+    "kind": "vote",
+    "date": "2026-12-14",
+    "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+    "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A (agenda item 14.A), a temporary data center permit moratorium; adopted 5-2 per KFSK"
+   },
+   "new_development": {
+    "kind": "vote",
+    "date": "2026-12-14",
+    "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+    "what": "No.123 (November 24th) covered the widening. This is final adoption, which makes the freeze law"
+   },
+   "sources": [
+    {
+     "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+     "outlet": "Petersburg Borough, December 14th, 2026 Assembly agenda (CivicClerk)",
+     "pub_date": "2026-12-14",
+     "author": "Petersburg Borough Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+     "outlet": "Petersburg Borough, December 14th, 2026 Assembly meeting packet (ordinance text and November 30th minutes)",
+     "pub_date": "2026-12-14",
+     "author": "Petersburg Borough Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+     "outlet": "KFSK via KTOO",
+     "pub_date": "2026-12-28",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+     "outlet": "KFSK via Alaska Public Media",
+     "pub_date": "2026-12-24",
+     "author": "Olivia Rose",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "notes": "Not lead-eligible: the event is December 14th, before the December 23rd lead cutoff. It is in the 14-day window. The 5-2 count comes from KFSK, because the minutes are not published yet (CivicClerk event 882 has no minutes file). The agenda dates the broadened second reading November 16th (7-0), but KFSK says Meucci's broadening passed November 23rd, so the claims phase should settle which date is right. The ordinance text I read is the packet version. The packet is 516,777 characters and only the first 100,000 were read, so the definition is verbatim from that section."
+  },
+  {
+   "story_title": "UPDATE of No.125: Fairbanks introduces its 'AI Data Center Moratorium', Ordinance 2026-42, with a public hearing set for January 14th",
+   "summary_2_sentences": "On December 17th the Fairbanks North Star Borough Assembly put Ordinance No. 2026-42, 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers' (sponsors Mayor Hopkins and Assemblymember Armstrong), on its consent agenda as item 18.c. The consent agenda refers it to the Committee of the Whole on January 7th, 2027 and advances it to a public hearing on January 14th, 2027. The packet's November 12th minutes record the mayor describing the Planning Commission's recommendation 'for Ordinance No. 2026-42 regarding an AI Data Center Moratorium'.",
+   "why_it_matters_to_alaskans": "Interior Alaska's largest borough now has a dated vote on a data center permit freeze, three days after Petersburg adopted one and ten days after the governor called for a statewide moratorium. The January 14th hearing is the public's next chance to testify. GVEA ratepayers and the Air Force's JBER, Eielson and Clear data center lease offering both fall inside the debate.",
+   "the_numbers": [
+    {
+     "value": "January 14th, 2027",
+     "what": "public hearing and Assembly action on Ordinance 2026-42",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    },
+    {
+     "value": "January 7th, 2027",
+     "what": "Committee of the Whole referral",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    },
+    {
+     "value": "4 of 4",
+     "what": "ordinances introduced on the December 17th consent agenda (2026-49, 2026-50, 2026-42, 2026-51), all bound for the January 14th hearing",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    }
+   ],
+   "visual_potential": "A calendar strip: December 7th (governor's moratorium call), December 14th (Petersburg adopts), December 17th (Fairbanks introduces), January 7th (Committee of the Whole), January 14th (hearing). Paired with the Petersburg story, an Alaska map with two boroughs lit and a statewide outline drawn dashed.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "FNSB Assembly December 17th agenda item 18.c: Ordinance 2026-42 introduced on consent and advanced to a January 14th, 2027 public hearing"
+   },
+   "new_development": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "No.125 (November 26th) said the start waited on the Assembly. The ordinance is now formally introduced with a hearing date"
+   },
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "Fairbanks North Star Borough, December 17th, 2026 Regular Assembly agenda (CivicClerk)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "FNSB December 17th, 2026 Assembly packet (November 12th minutes, mayor's messages)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.alaskasnewssource.com/2026/11/17/fnsb-planning-commission-recommends-data-center-moratorium/",
+     "outlet": "Alaska's News Source",
+     "pub_date": "2026-11-17",
+     "author": "",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "notes": "This is a procedural step, not a vote on the merits. Consent items pass together unless two members pull them, and the action memo (fileId 13556) came back empty, so I have not confirmed the outcome. The packet is 1,738,755 characters and I read only the first 100,000, so I did not reach the ordinance text, its large-scale thresholds or its expiry. No.125 reported a June 30th, 2028 end, and that claim should be re-checked against the packet. Best paired with the Petersburg story as one 'two boroughs in four days' deck."
+  },
+  {
+   "story_title": "BACKGROUND: the governor's FY2028 Department of Administration change records carry no AI line",
+   "summary_2_sentences": "The Department of Administration change record detail in the December 15th FY2028 proposed budget has no change record that mentions artificial intelligence, Copilot, cloud, cybersecurity or modernization. The Office of Information Technology records are salary and Alaska Care adjustments, vacancy deletions (3 IT system administrators, 4 college interns) and a $477.9K shift from personal services to services in Helpdesk and Enterprise Support.",
+   "why_it_matters_to_alaskans": "This is context for any later story on state AI spending: the new administration's first budget asks for no new AI money at OIT, even though agencies are buying AI tools through the checkbook (No.129, No.131).",
+   "the_numbers": [
+    {
+     "value": "$477.9K",
+     "what": "authority moved from personal services to services in OIT Helpdesk and Enterprise Support",
+     "source_url": "https://r.jina.ai/https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    }
+   ],
+   "visual_potential": "none on its own",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+     "outlet": "Alaska OMB, FY2028 Proposed, Department of Administration change record detail (read through r.jina.ai)",
+     "pub_date": "2026-12-15",
+     "author": "Office of Management and Budget",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://petersburgak.api.civicclerk.com/v1/Events",
+   "why": "Petersburg Borough runs on CivicClerk with the same keyless API as FNSB: GetMeetingFileStream(fileId=N,plainText=true) returns agenda and packet text. petersburgak.gov/meetings 301s to the JavaScript portal, so use the API instead"
+  },
+  {
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Search.aspx?keywords=artificial%20intelligence",
+   "why": "WebFetch READ Alaska Online Public Notices on 2026-12-29, both the search list (100 newest notices, 12/15 to 12/28) and individual View.aspx?id= pages. config/sources.yaml records a 403 for this host since 2026-10-25, so that entry should be updated. The keywords parameter appears to be ignored, because the list was unfiltered"
+  },
+  {
+   "url": "https://r.jina.ai/https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "why": "r.jina.ai read a 167K-character OMB change record PDF in full in two calls, so it works on omb.alaska.gov PDFs. The same route should open the other 18 departments' FY2028 change records (28crdetail_<dept>.pdf)"
+  },
+  {
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315",
+   "why": "Not my beat (energy): RCA notice of Chugach TA596-8, December 22nd, asking for a 7.09% retail base rate increase effective February 1st, 2027 (residential energy $0.16135 to $0.17278/kWh). Comments are due January 5th, 2027"
+  },
+  {
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226293",
+   "why": "UA Board of Regents special meeting on January 8th, 2027 (notice dated December 21st), purpose unstated, with the agenda due in early January. Watch it for the AI Engaged statement (No.116 said the vote was postponed to February)"
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Petersburg Borough Assembly Ordinance 2026-24A data center moratorium December 14 2026",
+  "Alaska legislature prefiled bill artificial intelligence December 2026",
+  "Regulatory Commission of Alaska data center order December 2026",
+  "Alaska \"Super Intelligence\" OR \"artificial intelligence\" federal award grant Alaska December 2026",
+  "Murkowski Sullivan Begich artificial intelligence bill announcement December 2026",
+  "Kreiss-Tomkins administration artificial intelligence state agencies order December 2026",
+  "Alaska Online Public Notices artificial intelligence RFP RFI December 2026",
+  "Fairbanks North Star Borough Assembly data center ordinance vote December 2026",
+  "Pentagon contract Alaska autonomous drone AI award December 2026 JBER Eielson",
+  "AIDEA \"Alaska Data Corporation\" board meeting December 2026",
+  "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+  "Anchorage Assembly AI surveillance police technology ordinance December 2026",
+  "\"Alaska\" governor Kreiss-Tomkins data center policy announcement December 2026",
+  "Anne Zink \"Chief of Health Transformation\" Alaska",
+  "Alaska Native corporation AI contract award federal December 2026",
+  "Air Force JBER Eielson Clear data center lease selection announcement December 2026",
+  "Golden Valley Electric OR Chugach Electric OR \"Matanuska Electric\" large load data center tariff RCA filing December 2026",
+  "Alaska school board artificial intelligence policy adopted vote December 2026",
+  "site:begich.house.gov OR site:sullivan.senate.gov OR site:murkowski.senate.gov artificial intelligence December 2026",
+  "Kreiss-Tomkins \"administrative order\" December 2026 Alaska"
+ ],
+ "feeds_read": [
+  "https://alaskabeacon.com/feed/",
+  "https://www.ktoo.org/feed/",
+  "https://www.juneauempire.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Petersburg Borough Assembly Ordinance 2026-24A data center moratorium December 14 2026",
+   "Alaska legislature prefiled bill artificial intelligence December 2026",
+   "Regulatory Commission of Alaska data center order December 2026",
+   "Alaska \"Super Intelligence\" OR \"artificial intelligence\" federal award grant Alaska December 2026",
+   "Murkowski Sullivan Begich artificial intelligence bill announcement December 2026",
+   "Kreiss-Tomkins administration artificial intelligence state agencies order December 2026",
+   "Alaska Online Public Notices artificial intelligence RFP RFI December 2026",
+   "Fairbanks North Star Borough Assembly data center ordinance vote December 2026",
+   "Pentagon contract Alaska autonomous drone AI award December 2026 JBER Eielson",
+   "AIDEA \"Alaska Data Corporation\" board meeting December 2026",
+   "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+   "Anchorage Assembly AI surveillance police technology ordinance December 2026",
+   "\"Alaska\" governor Kreiss-Tomkins data center policy announcement December 2026",
+   "Anne Zink \"Chief of Health Transformation\" Alaska",
+   "Alaska Native corporation AI contract award federal December 2026",
+   "Air Force JBER Eielson Clear data center lease selection announcement December 2026",
+   "Golden Valley Electric OR Chugach Electric OR \"Matanuska Electric\" large load data center tariff RCA filing December 2026",
+   "Alaska school board artificial intelligence policy adopted vote December 2026",
+   "site:begich.house.gov OR site:sullivan.senate.gov OR site:murkowski.senate.gov artificial intelligence December 2026",
+   "Kreiss-Tomkins \"administrative order\" December 2026 Alaska",
+   "WebFetch, no search: Federal Register API, term Alaska \"artificial intelligence\", Alaska \"Super Intelligence\", \"Super Intelligence\" alone, Alaska \"data center\", and Alaska (unmanned OR autonomous OR drone OR machine learning OR computing), all from 2026-12-14",
+   "WebFetch, no search: NSF awards API, AK, keywords artificial intelligence and machine learning, from 12/01/2026",
+   "WebFetch, no search: FNSB and Petersburg CivicClerk Events from December, gov.alaska.gov newsroom and administrative orders, OMB FY2028 Administration change records, Online Public Notices 12/15 to 12/28"
+  ],
+  "statement": "Searched 20 queries plus the keyless routes and found 2 fresh candidates against a minimum of 3. Both are UPDATES to earlier borough data center decks (No.123, No.125), and neither is lead-eligible: the events are December 14th and December 17th, before the December 23rd cutoff. I found no AI policy, procurement, grant, contract or legislative action touching Alaska dated December 23rd to 28th. Federal Register sweeps returned nothing Alaska-specific under 'artificial intelligence' or 'Super Intelligence'. NSF shows no Alaska AI awards since December 1st. The 35th Legislature has not released prefiles. The newest state notice that names AI, the Department of Law outside counsel RFI of December 23rd, is already in the 7-day posts."
+ },
+ "dead_ends": [
+  "https://mccmeetingspublic.blob.core.usgovcloudapi.net/petersbgak-meet-7de0099f69164d39b63ee48c257a1e41/ITEM-Attachment-001-1c0fa3a6833044baaa07a2b769ab07e1.pdf : PDF, no HTML rendering found. Its metadata shows a May 4th, 2026 letter to the Petersburg Assembly from 'B. Knight', not the ordinance. I used the CivicClerk API plainText route instead",
+  "Petersburg December 14th minutes: not published yet (CivicClerk event 882, minutes field empty). The 5-2 count rests on KFSK until the minutes post",
+  "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=true) : the FNSB December 17th action memo returned an empty body, so the consent outcome for Ordinance 2026-42 is unconfirmed. The packet (fileId 13545) is 1.74M characters and only the first 100,000 were read. The ordinance text and thresholds lie past that point and need offset reads or the showrunner's PDF tool",
+  "https://webapi.legistar.com/v1/kpb/matters (date filter): 403 on 2026-12-29, though sources.yaml records it working",
+  "https://www.commerce.alaska.gov/web/aogcc/Orders.aspx : 403. I was chasing an AOGCC approval for Hilcorp non-custody meters supplying a Duck Island unit third-party data center pilot (search snippet only, undated). https://www.petroleumnews.com/pnarchpop/958991781.shtml returned 404. Nothing was read, so it is not cited",
+  "https://www.af.mil/News/Article-Display/Article/4456660/daf-takes-steps-for-potential-alaskan-ai-data-centers/ : 403. HigherGov shows AFCEC-26-R-0006 with no award and last updated June 15th/July 14th, 2026, so nothing is new",
+  "https://www.petersburgak.gov/meetings : 301 to petersburgak.portal.civicclerk.com (JavaScript). I used petersburgak.api.civicclerk.com instead",
+  "https://gov.alaska.gov/governor/all-admin-orders/ : 404. https://gov.alaska.gov/administrative-orders/ works, and its newest AO is 364 (September 21st, 2026), with none from Kreiss-Tomkins yet",
+  "https://omb.alaska.gov/html/budget-report/department-table.html : JavaScript shell with relative PDF links. r.jina.ai read the Administration change record PDF in full"
+ ]
+}

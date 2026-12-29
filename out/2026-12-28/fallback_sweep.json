@@ -1,0 +1,66 @@
+{
+ "run_date": "2026-12-28",
+ "why": "freshness_gate.py scouts exit 1: no scout found a story whose primary event is within 5 days (lead cutoff 2026-12-23). No scout THIN, so no re-brief.",
+ "fetched": [
+  "https://www.ktoo.org/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://www.uaf.edu/news/",
+  "https://www.ktoo.org/author/kucb/feed/",
+  "https://www.nomenugget.net/rss.xml",
+  "https://alaskaseagrant.org/feed/",
+  "https://alaska-native-news.com/category/science/feed/",
+  "https://thecordovatimes.com/feed/",
+  "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+  "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958 (fetch_pdf_text.py)"
+ ],
+ "websearch_used": 0,
+ "queues_checked": {
+  "ledger/agency_watch.json candidates": 0,
+  "ledger/docket.json key_dates 2026-12-23 or later": [
+   "dmv-knowledge-test-ai-monitoring 2026-12-23 Amendment One (AI explicit, NOT COVERED) -> lead-eligible",
+   "eielson-oklo-microreactor 2026-12-23 Army Corps grid tie-in solicitation (no AI element, power only; not verified tonight)",
+   "rca-chugach-lng-bru-dockets 2026-12-23 comment deadline (a deadline, not an action)",
+   "bradley-lake-dixon-diversion 2026-12-30 and rhtp-year-2-awards 2026-12-31 (future)"
+  ]
+ },
+ "feed_results": "Maritime and science feeds: no AI item dated December 23rd or later. KTOO Dec 28 Petersburg moratorium story reports the December 14th final vote (no new action, already covered No.102 and No.123). Cordova Times Dec 28 reprint of the UAF Chena LiDAR drone story (event December 17th). KTOO Dec 24 governor's holiday card bars AI art (a contest rule, not a story).",
+ "stories": [
+  {
+   "story_title": "Alaska DMV says it will accept AI-assisted monitoring for its new online driver knowledge test (ITB 2027-0200-0183, Amendment One, December 23rd)",
+   "summary_2_sentences": "Amendment One to the state's Knowledge Testing invitation to bid, issued December 23rd by the Department of Administration for the DMV, answers bidder questions and says the State will accept AI-assisted monitoring photos captured at the start and randomly through the test, subject to State IT review. The same document describes today's at-home test as 'more AI recorded versus a human person', with a photo every 25 to 30 seconds and a second violation an automatic failure.",
+   "why_it_matters_to_alaskans": "Alaskans who take the driver knowledge test at home are watched by software, and the state's next contract writes that in, with a $15 all-inclusive fee cap and a March 29th, 2027 go-live target.",
+   "the_numbers": [
+    "Amendment issued December 23rd, 2026",
+    "Bids open January 4th, 2027, 2:00 p.m. Alaska time",
+    "Photo every 25 to 30 seconds (current system)",
+    "Warning after first violation, second violation automatic failure",
+    "Maximum test fee $15, all inclusive",
+    "Results within one hour of completion",
+    "Go-live target March 29th, 2027",
+    "Integration with DMV systems complete February 26th, 2027 (timeline)",
+    "30% subcontracting limit",
+    "Replaces a cancelled ITB 02-100-27"
+   ],
+   "visual_potential": "a test screen ticking a camera frame every 25 to 30 seconds; two strikes; procurement calendar to go-live",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-23",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+    "what": "Amendment One to ITB 2027-0200-0183 / 02-106-27 Knowledge Testing issued, 62 bidder questions answered, State accepts AI-assisted monitoring photos (Q5) and describes current proctoring as mostly AI recorded (Q40, Q41)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+     "outlet": "State of Alaska Online Public Notices (Department of Administration, OPPM)",
+     "is_primary": true,
+     "pdf_read_with": "scripts/fetch_pdf_text.py"
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": "Docket item dmv-knowledge-test-ai-monitoring (ledger/docket.json); coverage.py check says NOT COVERED. Found by the Phase 2 fallback sweep against the docket queue, not by a scout.",
+   "found_by": "phase-runner fallback sweep 2026-12-28"
+  }
+ ]
+}

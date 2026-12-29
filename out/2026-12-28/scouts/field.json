@@ -1,0 +1,233 @@
+{
+ "beat": "field",
+ "stories": [
+  {
+   "story_title": "Petersburg adopts a nine-month freeze on all data center permits, including AI computing, after its hydropower supplier said no",
+   "summary_2_sentences": "On December 14th the Petersburg Borough Assembly gave final passage, 5 to 2, to Ordinance 2026-24A. It bars borough permits for any data center, defined to include artificial intelligence computing and digital asset computing, until 11:59 p.m. on September 30th, 2027, and the freeze applies even to applications already pending. It follows the Southeast Alaska Power Agency board's unanimous December 2nd vote against selling surplus hydropower directly to Mazzella Alaska LLC for a 2 MW data center on the former Ocean Beauty cannery waterfront.",
+   "why_it_matters_to_alaskans": "This is the first Southeast community to finish a freeze that covers every data center, not just off-grid ones. KFSK quotes the borough utility director saying 'there's not one permanent ordinance in the state of Alaska yet,' so Petersburg's June 21st, 2027 findings deadline could become the template other hydro-dependent towns copy. SEAPA's answer, no power for outside sales and demand up about 5% a year, also tells Ketchikan and Wrangell what an AI load request would meet.",
+   "the_numbers": [
+    {
+     "value": "5-2",
+     "what": "final Assembly vote adopting the moratorium on December 14th (Marsh and Mayor Lynn opposed)",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027, 11:59 p.m.",
+     "what": "automatic expiration of Ordinance 2026-24A unless extended by Assembly resolution",
+     "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+    },
+    {
+     "value": "June 21st, 2027",
+     "what": "deadline for the Borough Manager to return findings and recommendations (Section 4)",
+     "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+    },
+    {
+     "value": "4-3",
+     "what": "failed vote to revert to the original off-grid-only version",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "2 MW",
+     "what": "size of Mazzella Alaska's proposed data center and the cannery site's existing grid feed",
+     "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+    },
+    {
+     "value": "about 5% a year",
+     "what": "year-over-year rise in SEAPA energy use cited when the board voted unanimously on December 2nd to decline the sale",
+     "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+    }
+   ],
+   "visual_potential": "Timeline: Oct 16th initiation, Sep 28th stalemate, Nov 23rd broadening, Dec 2nd SEAPA no, Dec 14th adoption, Jun 21st findings, Sep 30th expiry. Network: SEAPA's three-town hydro grid (Ketchikan, Wrangell, Petersburg) with the 2 MW load sitting at the Petersburg waterfront. Comparison: the original off-grid-only scope against the adopted all-data-center scope.",
+   "primary_event": {
+    "kind": "vote",
+    "date": "2026-12-14",
+    "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+    "what": "Petersburg Borough Assembly adopts Ordinance 2026-24A, a moratorium on borough permits for all data centers (AI computing named in the definition) through September 30th, 2027"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+     "outlet": "Petersburg Borough (ordinance text, hosted by KFSK; read through r.jina.ai)",
+     "pub_date": "2026-12-14",
+     "author": "Petersburg Borough Assembly",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+     "outlet": "KFSK via KTOO",
+     "pub_date": "2026-12-28",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+     "outlet": "CoastAlaska / KFSK",
+     "pub_date": "2026-12-15",
+     "author": "Angela Denning",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "coverage_note": "UPDATE of No.123 (November 24th, 'Petersburg drafted three data center tests. Then it widened the freeze', entities Petersburg Borough Assembly, Ordinance 2026-24, PMPL, SEAPA). The material new development is final adoption on December 14th plus SEAPA's December 2nd refusal. The event is inside the 14 day window but NOT lead eligible (before December 23rd). It is also a compute and data center story rather than a field one. The adoption date and vote count come from KFSK and KTOO; the ordinance PDF that was read leaves the passage date and the signatures blank, so a claim on the date should cite KFSK."
+  },
+  {
+   "story_title": "A LiDAR drone over the Chena tentatively finds the 1898 prospectors' Fort Chena",
+   "summary_2_sentences": "The Geophysical Institute's Alaska Science Forum (December 17th) reports that UAF geographer and permafrost researcher Ben Jones used satellite imagery and a LiDAR-equipped drone to tentatively identify the near-invisible Fort Chena site and the likely winter quarters of the two 1898 steamboats, Potlatch and Tanana Chief. The point cloud shows riverbank, canopy and 'subtle depressions' that 'could be outhouse pits,' and none of it is ground-verified yet.",
+   "why_it_matters_to_alaskans": "It shows drone remote sensing doing archaeology and heritage work under the Interior's boreal canopy, where foot survey is slow. It ties UAF's drone and permafrost capacity to the pre-Fairbanks gold rush history that Interior residents know. This is a soft, human-interest drone story with no AI or machine learning in it.",
+   "the_numbers": [
+    {
+     "value": "2",
+     "what": "steamboats (Potlatch and Tanana Chief) that went up the Chena in 1898",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "about 30 miles",
+     "what": "how much farther upriver the Tanana Chief went than the Potlatch",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "6",
+     "what": "relay cabins built between Fort Chena and Fort Independence by Currier and nearly 20 others",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "about 50 miles",
+     "what": "Fort Independence site at Demar (Wolverine) Creek, east of Fairbanks",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    }
+   ],
+   "visual_potential": "Geography: the Chena River corridor east of Fairbanks with Fort Chena, six relay cabins and Fort Independence 50 miles out. Quantity and texture: a LiDAR point-cloud profile slice (riverbank, canopy, depressions). Timeline: 1898 steamboats, 1900 departure for Nome, 1902 gold strike, 2025 site visit, 2026 drone survey.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+    "what": "UAF Geophysical Institute's Alaska Science Forum publishes the drone LiDAR reconstruction of the 1898 Chena River prospecting corridor"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+     "outlet": "UAF News / Geophysical Institute Alaska Science Forum",
+     "pub_date": "2026-12-17",
+     "author": "Sara Wilbur",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.homernews.com/2026/12/23/alaska-science-forum-reconstructing-the-1898-chena-river-prospecting-corridor/",
+     "outlet": "Homer News (syndicated, also Juneau Empire)",
+     "pub_date": "2026-12-23",
+     "author": "Sara Wilbur",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "coverage_note": "Weak for this brand: drones and remote sensing only, no AI or ML, and the findings are tentative. Not lead eligible. The UAF news index lists it December 18th and the article itself is dated December 17th. The syndicated copies were seen only as feed titles and were not fetched."
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://www.kfsk.org/feed/",
+   "why": "The Petersburg station feed answers WebFetch and carried the SEAPA data center refusal that no statewide feed did. It also hosts borough ordinance PDFs under wp-content/uploads."
+  },
+  {
+   "url": "https://r.jina.ai/<pdf url>",
+   "why": "It read the Petersburg ordinance PDF in full on 2026-12-29, after the KFSK-hosted PDF was otherwise unreadable. Worth keeping as the first try for borough PDFs."
+  },
+  {
+   "url": "https://www.alaskasnewssource.com/news/",
+   "why": "The section index fetches cleanly with dated slugs for December 19th to 29th. It is a fast late-December sweep while ADN and alaskapublic.org refuse."
+  },
+  {
+   "url": "https://www.miningnewsnorth.com/",
+   "why": "Confirmed reachable 2026-12-29 with articles dated December 7th to 28th. Nothing on AI this window."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Alaska drone December 2026",
+  "North Slope AI oil field ConocoPhillips Hilcorp announces December 2026",
+  "Alaska mine artificial intelligence exploration announces December 2026",
+  "FAA Alaska aviation weather camera AI December 2026",
+  "Federal Register Alaska \"Super Intelligence\" OR \"artificial intelligence\" notice December 2026",
+  "Fish and Wildlife Service Alaska drone survey walrus polar bear December 2026",
+  "Air Force Alaska AI data center Eielson JBER Clear lease December 2026",
+  "Anchorage Daily News robot OR robotics OR \"autonomous\" Alaska December 2026",
+  "Alaska Department of Fish and Game AI camera sonar moose caribou survey December 2026",
+  "Alaska's News Source AI artificial intelligence Alaska December 22 2026",
+  "University of Alaska Fairbanks ACUASI drone news December 2026",
+  "Army 11th Airborne Alaska drone counter-UAS contract Arctic December 2026",
+  "Alaska Airlines AI announces December 2026",
+  "\"Alaska\" data center OR \"AI\" announced December 21 OR December 22 OR December 23 2026 news",
+  "North Slope drilling automation Doyon Nabors Alaska rig autonomous 2026 December",
+  "NDAA fiscal 2027 House vote fails December 20 2026 roll call artificial intelligence drones provisions",
+  "machine learning Alaska caribou OR bears OR walrus OR salmon study published December 2026",
+  "Alaska village drone delivery OR inspection pilot award announced December 2026 Kodiak Bethel Nome"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://www.juneauempire.com/feed/",
+  "https://alaska-native-news.com/feed/",
+  "https://www.kfsk.org/feed/",
+  "https://www.dvidshub.net/rss/unit/11ab",
+  "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=story&hitsPerPage=30",
+  "https://www.federalregister.gov/api/v1/documents.json (terms: Alaska unmanned; Alaska \"artificial intelligence\"; Alaska \"Super Intelligence\"; Alaska drone|machine learning|autonomous|uncrewed|unmanned aircraft; Alaska data center|computing|algorithm|remote sensing|satellite; NOAA Alaska; FAA Alaska; all from 2026-12-14)",
+  "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+  "https://api.nsf.gov/services/v1/awards.json (awardeeStateCode=AK, from 2026-12-01 and 2026-12-10)",
+  "https://sam.gov/api/prod/sgs/v1/search/ (Alaska artificial intelligence; Alaska unmanned)",
+  "https://api.crossref.org/works (Alaska deep learning, from 2026-12-14)",
+  "https://www.miningnewsnorth.com/",
+  "https://www.uaf.edu/news/",
+  "https://gov.alaska.gov/newsroom/",
+  "https://dot.alaska.gov/comm/pressbox/",
+  "https://www.alaskasnewssource.com/news/",
+  "https://www.fisheries.noaa.gov/news-and-announcements/news (Alaska filter)"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Alaska drone December 2026",
+   "North Slope AI oil field ConocoPhillips Hilcorp announces December 2026",
+   "Alaska mine artificial intelligence exploration announces December 2026",
+   "FAA Alaska aviation weather camera AI December 2026",
+   "Federal Register Alaska \"Super Intelligence\" OR \"artificial intelligence\" notice December 2026",
+   "Fish and Wildlife Service Alaska drone survey walrus polar bear December 2026",
+   "Air Force Alaska AI data center Eielson JBER Clear lease December 2026",
+   "Anchorage Daily News robot OR robotics OR \"autonomous\" Alaska December 2026",
+   "Alaska Department of Fish and Game AI camera sonar moose caribou survey December 2026",
+   "Alaska's News Source AI artificial intelligence Alaska December 22 2026",
+   "University of Alaska Fairbanks ACUASI drone news December 2026",
+   "Army 11th Airborne Alaska drone counter-UAS contract Arctic December 2026",
+   "Alaska Airlines AI announces December 2026",
+   "\"Alaska\" data center OR \"AI\" announced December 21 OR December 22 OR December 23 2026 news",
+   "North Slope drilling automation Doyon Nabors Alaska rig autonomous 2026 December",
+   "NDAA fiscal 2027 House vote fails December 20 2026 roll call artificial intelligence drones provisions",
+   "machine learning Alaska caribou OR bears OR walrus OR salmon study published December 2026",
+   "Alaska village drone delivery OR inspection pilot award announced December 2026 Kodiak Bethel Nome"
+  ],
+  "statement": "Searched 20 WebSearch queries (the cap) plus about 30 keyless WebFetch routes and found only 2 fresh candidates, both weak, against a minimum of 3. Neither is lead eligible (both events fall before December 23rd), and neither is a field-beat AI deployment. Every fresh Alaska federal AI, drone or unmanned item in the Federal Register from December 14th on is already covered: NMFS 2026-26056 (No.142), BSEE 2026-26076 (No.145) and BLM OHV 2026-26242 (posted December 24th and 25th). Field AI on the beat found nothing new this window."
+ },
+ "dead_ends": [
+  "The queries array holds 18 entries but searches_used is 20. My own count reached 20, so two queries went unrecorded; the count is reported as 20 to stay on the safe side of the cap.",
+  "NDAA lead: H.R. 11244 failed 205-216 on a motion to suspend the rules on December 16th (clerk.house.gov/evs/2026/roll366, Begich yea). KTUU (Wil Courtney, December 22nd and 23rd) says Sunday, December 20th, which conflicts with the clerk. KTUU lists JBER $6.96 billion, Fort Wainwright $147 million and Eielson $91 million plus $16 million. No AI, drone or data center provision was found in any source read, so it was left off the beat. Checking the bill text for Alaska AI or data center sections would need the full text from congress.gov or govinfo, which was not fetched.",
+  "Alaska Beacon 'Alaska is a mixing zone for potentially dangerous strains of avian influenza' (December 21st): the article page returned 403 and the item was not in the readable part of the feed, so whether the study uses ML is unknown.",
+  "https://www.federalregister.gov/documents/2026/12/21/2026-25891/... redirected to unblock.federalregister.gov. Read through govinfo instead: Observer Programs collection OMB 0648-0593 (2,086 vessels, 14,709 hours, comments due February 19th, 2027), with no EM, AI or camera content.",
+  "https://www.defense.gov/News/Contracts/ returned 403, so there was no Alaska contract sweep.",
+  "https://webapi.legistar.com/v1/kpb/matters with a date filter returned 403.",
+  "https://www.usgs.gov/centers/alaska-science-center/news timed out (no data for 30s).",
+  "BLM and FWS newsroom URLs tried returned 404 (https://www.blm.gov/news/search?...field_state_value=Alaska, https://www.fws.gov/newsroom?f[0]=region:1001).",
+  "https://www.fisheries.noaa.gov/region/alaska/news returned 404. The filtered news-and-announcements URL worked and showed nothing AI-related from December 14th on.",
+  "https://www.dvidshub.net/search/?q=Alaska%20unmanned returned an empty body. The 11th Airborne RSS answered but carried no Alaska AI or drone items in the readable part.",
+  "https://www.alaskasnewssource.com/2026/12/23/annual-defense-policy-spending-bill-died-how-does-that-impact-alaska/ returned 404. The working slug is /2026/12/23/annual-defense-spending-bill-died-how-does-that-impact-alaska/.",
+  "Petersburg Ordinance 2026-24A PDF (https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf) was read only through r.jina.ai. The copy has a blank passage date and no signatures, so the showrunner may want scripts/fetch_pdf_text.py on it, and on https://www.kfsk.org/wp-content/uploads/2026/04/Data-center-PMPL-FAQ.pdf for PMPL capacity numbers (PDF, not fetched).",
+  "SAM.gov keyword search does not AND its terms. The Alaska results it surfaced were the covered Eielson microreactor synchronization solicitation W911KB27RWP09 and non-AI construction work.",
+  "The KTOO and Alaska Business North Slope rig toppling cause reports (December 18th and 23rd) and the KNBA caribou and industry feature (December 28th) were read. Neither has an AI, drone or robotics angle."
+ ]
+}

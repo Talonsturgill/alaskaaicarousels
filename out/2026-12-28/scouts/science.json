@@ -1,0 +1,358 @@
+{
+ "beat": "Science & climate [science], Beat B, run 2026-12-28 (No.147)",
+ "stories": [
+  {
+   "story_title": "NOAA signs seven drone-boat makers, Saildrone among them, for up to $74.9 million in ocean work",
+   "summary_2_sentences": "On December 21st NOAA's Uncrewed Systems Operations Center posted award notices on SAM.gov under solicitation 1305M226R0029 ('R--OMAO/UxSOC, UMS Support Services'), one each to Saildrone, Deep Exploration Solutions, Jaia Robotics, Chance Technologies, @Orchard, SeaSatellites and XOcean USA. ExecutiveBiz (December 28th) reports the shared ceiling is $74.9 million with at least $2,000 guaranteed to each awardee, over up to five and a half years, for missions including seafloor mapping, fisheries surveys and marine mammal observation.",
+   "why_it_matters_to_alaskans": "Uncrewed surface vessels already do NOAA science off Alaska. AFSC's own page says DriX vessels working with NOAA ships on Alaska pollock acoustic surveys cover the same area in 40 percent less time. A Saildrone Voyager launched from Dutch Harbor finished a three-month NOAA Arctic mission in early December. So this vehicle contract is a likely route for future Bering and Chukchi survey work. CAVEAT: the award notices name no place of performance and do not mention Alaska. The Alaska link is an inference from existing deployments, not a term of the contract.",
+   "the_numbers": [
+    {
+     "value": "7",
+     "what": "award notices posted December 21st under 1305M226R0029",
+     "source_url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search"
+    },
+    {
+     "value": "$74.9 million",
+     "what": "shared ceiling across the seven awardees (secondary; not in the SAM notices)",
+     "source_url": "https://executivebiz.com/articles/noaa-small-businesses-uncrewed-maritime-systems-contract"
+    },
+    {
+     "value": "$2,000",
+     "what": "minimum guaranteed order per awardee",
+     "source_url": "https://executivebiz.com/articles/noaa-small-businesses-uncrewed-maritime-systems-contract"
+    },
+    {
+     "value": "5.5 years",
+     "what": "potential performance period including a six-month option",
+     "source_url": "https://executivebiz.com/articles/noaa-small-businesses-uncrewed-maritime-systems-contract"
+    },
+    {
+     "value": "40 percent",
+     "what": "less time for a DriX plus ship on Alaska pollock acoustic surveys than a ship alone (AFSC page, updated December 8th)",
+     "source_url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems"
+    },
+    {
+     "value": "about 3,600 nautical miles",
+     "what": "Saildrone Voyager's three-month NOAA Arctic mission out of Dutch Harbor, two Bering Strait crossings (early December, background)",
+     "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"
+    }
+   ],
+   "visual_potential": "Seven hull silhouettes in a row, one per awardee, each with a December 21st timestamp. A Dutch Harbor to Bering Strait to Chukchi ice edge track line as the Alaska anchor. A 100 versus 60 bar for the 40 percent survey time saving.",
+   "primary_event": {
+    "kind": "contract",
+    "date": "2026-12-21",
+    "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
+    "what": "NOAA OMAO/UxSOC posted seven Award Notices for UMS Support Services (1305M226R0029), including Saildrone Inc notice af5e047b9bbb4beaa4bd10092453ae56"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
+     "outlet": "SAM.gov (search API)",
+     "pub_date": "2026-12-21",
+     "author": "NOAA Eastern Acquisition Division, Norfolk VA",
+     "primary_source": true
+    },
+    {
+     "url": "https://executivebiz.com/articles/noaa-small-businesses-uncrewed-maritime-systems-contract",
+     "outlet": "ExecutiveBiz",
+     "pub_date": "2026-12-28",
+     "author": "unknown",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems",
+     "outlet": "NOAA Fisheries AFSC",
+     "pub_date": "2026-12-08",
+     "author": "Alaska Fisheries Science Center",
+     "primary_source": true
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/",
+     "outlet": "Robotics & Automation News",
+     "pub_date": "2026-12-06",
+     "author": "unknown",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "A 20 TB hourly weather record for Alaska's grids, built for machine-learning training",
+   "summary_2_sentences": "Earth System Science Data published the Alaska Meteorology, Energy, and Transmission (MET) Toolkit dataset on December 14th (Bodini and Buster of the National Laboratory of the Rockies, Turner of NOAA GSL). It repackages NOAA's HRRR-Alaska forecast archive into an hourly 2 km grid for 2019 to 2025, with winds at 18 levels from 10 to 500 m, about 20 TB, open on AWS, and validated at 159 sites.",
+   "why_it_matters_to_alaskans": "Alaska has few weather stations and many small, islanded microgrids. This gives utilities, the AEA and wind or transmission planners free, validated hourly wind and temperature data. The authors say it can train machine-learning weather emulators and downscaling models. Their caveats: the effective resolution is nearer 20 km, it misses a 250 to 300 m low-level jet at Utqiagvik, and ERA5 does as well or better at open-ocean buoys.",
+   "the_numbers": [
+    {
+     "value": "about 20 TB",
+     "what": "dataset size, anonymous access at s3://nrel-pds-wtk/met_toolkit/alaska/",
+     "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+    },
+    {
+     "value": "2019 to 2025",
+     "what": "period covered, hourly",
+     "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+    },
+    {
+     "value": "2 km grid, 18 levels 10 to 500 m",
+     "what": "spatial and vertical resolution (effective resolution about 20 km)",
+     "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+    },
+    {
+     "value": "159",
+     "what": "validation sites (NDBC, USCRN, ARM North Slope lidar)",
+     "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+    },
+    {
+     "value": "-0.15 m/s and -0.39 C",
+     "what": "mean wind speed and temperature bias at NDBC buoys",
+     "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+    }
+   ],
+   "visual_potential": "An Alaska outline tiled in a 2 km grid that blurs to an honest 20 km. 18 stacked altitude bands from 10 to 500 m. 159 validation dots. One Utqiagvik column showing the missed jet at 250 to 300 m.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-14",
+    "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+    "what": "ESSD 18, 9607 to 9630 published (received August 21st, accepted December 8th), DOI 10.5194/essd-18-9607-2026; data DOI 10.25984/3441605"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+     "outlet": "Earth System Science Data (Copernicus)",
+     "pub_date": "2026-12-14",
+     "author": "Nicola Bodini, Grant Buster, David D. Turner",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Drone lidar finds the 1898 Chena River prospectors' cabins",
+   "summary_2_sentences": "The Geophysical Institute's Alaska Science Forum column (UAF news, December 17th, by Sara Wilbur) describes how UAF geographer and permafrost researcher Ben Jones used satellite imagery and drone-mounted lidar point clouds to pick out depressions, possibly outhouse pits, at the relay-cabin sites Fred Currier's party of nearly 20 built along the Chena in 1898. Josh Reuther of the UA Museum of the North led 2025 field visits that verified remains at Fort Independence, about 50 miles east of Fairbanks.",
+   "why_it_matters_to_alaskans": "It shows drone remote sensing doing archaeology in Interior permafrost country, finding sites before anyone digs. It is local Fairbanks history. Weak fit for the beat: the robotics angle is a drone carrying lidar, and the column mentions no AI or machine learning.",
+   "the_numbers": [
+    {
+     "value": "6",
+     "what": "relay cabins built in 1898",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "nearly 20",
+     "what": "prospectors in Currier's group",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "about 50 miles",
+     "what": "Fort Independence distance east of Fairbanks",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    },
+    {
+     "value": "about 30 miles",
+     "what": "how far the Tanana Chief went past the Potlatch",
+     "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+    }
+   ],
+   "visual_potential": "The Chena River line from Fairbanks east with six cabin pins. A lidar elevation profile dipping at a pit. Two steamboat endpoints 30 miles apart.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+    "what": "UAF/Geophysical Institute Alaska Science Forum column published (index card dated December 18th, page dated December 17th); no journal paper"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+     "outlet": "UAF News / Alaska Science Forum",
+     "pub_date": "2026-12-17",
+     "author": "Sara Wilbur",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Alaska's seismic network becomes a test bed for automated alarm triage",
+   "summary_2_sentences": "A Sensors paper published December 15th by Kazakhstan-based authors (Zhakypbekov, Bykov, Abzhanova and others) tests a rule for whether to dismiss, alert or escalate an automated STA/LTA earthquake alarm. The key question is a neighbouring station that was silent versus one that had no data, and the rule was tested on Alaska Geophysical Network stations AK.CUT, L22K, COLD and E22K over 540 days and 17,126 alarm episodes. On Alaska's analyst-reviewed labels, the rule dismissed 4.29 percent of confirmed episodes against 0.53 percent for an abstaining baseline, mostly events below magnitude 2.",
+   "why_it_matters_to_alaskans": "Alaska logs tens of thousands of quakes a year (the Alaska Earthquake Center counts 37,827 so far in 2026), so how software triages alarms before an analyst sees them is a real question. Weak fit: the authors state that no neural or learned model makes any decision, and they claim no operational safety. This is automation research on Alaska data, not a deployment.",
+   "the_numbers": [
+    {
+     "value": "17,126",
+     "what": "Alaska alarm episodes tested, January 8th, 2024 to June 30th, 2025 (540 days)",
+     "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+    },
+    {
+     "value": "2,034",
+     "what": "Alaska episodes associated with catalogue events",
+     "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+    },
+    {
+     "value": "4.29% vs 0.53%",
+     "what": "confirmed Alaska episodes wrongly dismissed, rule versus abstaining baseline",
+     "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+    },
+    {
+     "value": "about 7,020 km",
+     "what": "distance from the Kazakhstan reference station to Alaska",
+     "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+    }
+   ],
+   "visual_potential": "Four Alaska station dots with their distances to AK.CUT (29.4, 537.6 and 642.7 km). A dismiss, alert or escalate decision tree. A 4.29 versus 0.53 percent comparison bar.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-15",
+    "url": "https://www.mdpi.com/1424-8220/26/24/7940",
+    "what": "Sensors 26(24) 7940 published (accepted December 12th), DOI 10.3390/s26247940"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.mdpi.com/1424-8220/26/24/7940",
+     "outlet": "Sensors (MDPI)",
+     "pub_date": "2026-12-15",
+     "author": "Zhakypbekov, Bykov, Abzhanova et al.",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "BACKGROUND: AFSC's technology page now writes 'super intelligence' for AI",
+   "summary_2_sentences": "AFSC's 'Innovative Technologies' page, last updated December 8th, lists seal and polar bear detection models trained on millions of color and thermal Arctic aerial images, the Microsoft AI for Good, USGS and NRL whale-from-satellite project, and machine learning for electronic monitoring images, under the term 'super intelligence'. It also gives DriX's 40 percent survey time saving and near-infrared otolith aging at 30 to 50 seconds each, more than 10 times faster.",
+   "why_it_matters_to_alaskans": "Context for the UMS story and evidence of the EO 14434 terminology shift. It falls outside the 14 day window and adds nothing dated.",
+   "the_numbers": [
+    {
+     "value": "30 to 50 seconds",
+     "what": "near-infrared otolith aging per rockfish otolith, more than 10x faster",
+     "source_url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems"
+    },
+    {
+     "value": "23 sites since 2007",
+     "what": "year-round passive acoustic monitoring",
+     "source_url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems"
+    }
+   ],
+   "visual_potential": "n/a (background)",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems",
+     "outlet": "NOAA Fisheries AFSC",
+     "pub_date": "2026-12-08",
+     "author": "Alaska Fisheries Science Center",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Alaska&filter=from-online-pub-date:YYYY-MM-DD,until-online-pub-date:YYYY-MM-DD,type:journal-article&rows=100&select=DOI,title,container-title,published-online",
+   "why": "Keyless, no search spent. It returned 21 Alaska-titled journal articles published December 14th to 29th, which surfaced the ESSD MET Toolkit and the Sensors paper. The best paper sweep this beat has; add it to keyless_primary_routes."
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=abs:Alaska&sortBy=submittedDate&sortOrder=descending&max_results=40",
+   "why": "Keyless arXiv sweep of Alaska preprints by date. Empty of AI items this window, but cheap."
+  },
+  {
+   "url": "https://www.uaa.alaska.edu/news",
+   "why": "Fetches cleanly, with dated archive URLs (/news/archive/YYYY/MM/). It is not in the science feed list."
+  },
+  {
+   "url": "https://uaf-iarc.org/iarc-news/",
+   "why": "IARC news index with exact dates. It fetches cleanly and is not in the science feed list."
+  },
+  {
+   "url": "https://alaskaclimate.substack.com/",
+   "why": "Rick Thoman's dated climate posts (December 22nd: Arctic sea ice extent at the winter solstice lowest since 1978 in all major analyses). A strong science-climate source even when it has no AI angle."
+  }
+ ],
+ "searches_used": 25,
+ "queries": [
+  "University of Alaska Fairbanks machine learning study December 2026",
+  "Alaska Volcano Observatory December 2026 update",
+  "NSF award University of Alaska artificial intelligence December 2026",
+  "Alaska permafrost AI model study published December 2026",
+  "Alaska sea ice deep learning forecast December 2026",
+  "Alaska earthquake machine learning USGS paper December 2026",
+  "Geophysical Institute Alaska researchers new paper artificial intelligence December 2026",
+  "Alaska Native language AI model Yup'ik Tlingit Iñupiaq December 2026",
+  "Alaska glacier satellite machine learning study published December 2026",
+  "NOAA uncrewed system Alaska Arctic survey announcement December 2026",
+  "Alaska wildfire AI detection Alaska Division of Forestry 2026 December",
+  "UAA researchers AI study Anchorage December 2026",
+  "ACUASI drone UAF December 2026",
+  "\"Alaska Earthquake Center\" December 2026",
+  "International Arctic Research Center IARC new study December 2026",
+  "Alaska Arctic research \"artificial intelligence\" award announced December 2026 Fairbanks",
+  "Bering Sea ice December 2026 satellite record low Alaska scientists",
+  "USGS Alaska Science Center news release December 2026",
+  "Sealaska Heritage Institute AI language app announcement December 2026",
+  "National Weather Service Alaska AI forecast model rollout December 2026",
+  "Saildrone OR \"uncrewed\" Alaska Bering Chukchi mission results December 2026",
+  "newsminer UAF researchers artificial intelligence December 2026",
+  "Alaska researchers drones study published \"December 2026\" tundra OR glacier OR salmon OR whales",
+  "Alaska Fisheries Science Center feature machine learning OR AI late December 2026",
+  "NASA ABoVE Alaska AI foundation model permafrost wildfire release December 2026"
+ ],
+ "feeds_read": [
+  "https://www.nomenugget.net/rss.xml",
+  "https://alaskaseagrant.org/feed/",
+  "https://www.ktoo.org/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://alaska-native-news.com/category/science/feed/",
+  "https://www.uaf.edu/news/"
+ ],
+ "nothing_new": {
+  "searched": 25,
+  "queries": [
+   "University of Alaska Fairbanks machine learning study December 2026",
+   "Alaska Volcano Observatory December 2026 update",
+   "NSF award University of Alaska artificial intelligence December 2026",
+   "Alaska permafrost AI model study published December 2026",
+   "Alaska sea ice deep learning forecast December 2026",
+   "Alaska earthquake machine learning USGS paper December 2026",
+   "Geophysical Institute Alaska researchers new paper artificial intelligence December 2026",
+   "Alaska Native language AI model Yup'ik Tlingit Iñupiaq December 2026",
+   "Alaska glacier satellite machine learning study published December 2026",
+   "NOAA uncrewed system Alaska Arctic survey announcement December 2026",
+   "Alaska wildfire AI detection Alaska Division of Forestry 2026 December",
+   "UAA researchers AI study Anchorage December 2026",
+   "ACUASI drone UAF December 2026",
+   "\"Alaska Earthquake Center\" December 2026",
+   "International Arctic Research Center IARC new study December 2026",
+   "Alaska Arctic research \"artificial intelligence\" award announced December 2026 Fairbanks",
+   "Bering Sea ice December 2026 satellite record low Alaska scientists",
+   "USGS Alaska Science Center news release December 2026",
+   "Sealaska Heritage Institute AI language app announcement December 2026",
+   "National Weather Service Alaska AI forecast model rollout December 2026",
+   "Saildrone OR \"uncrewed\" Alaska Bering Chukchi mission results December 2026",
+   "newsminer UAF researchers artificial intelligence December 2026",
+   "Alaska researchers drones study published \"December 2026\" tundra OR glacier OR salmon OR whales",
+   "Alaska Fisheries Science Center feature machine learning OR AI late December 2026",
+   "NASA ABoVE Alaska AI foundation model permafrost wildfire release December 2026"
+  ],
+  "statement": "Searched 25 queries plus six feeds and the keyless routes (NSF API, Federal Register API with both 'artificial intelligence' and 'Super Intelligence', Crossref, arXiv, SAM.gov). Nothing on this beat can lead: no primary event dated on or after 2026-12-23 ties Alaska to AI, ML, robotics or compute. Four in-window candidates are returned to meet the minimum of 4, all dated December 14th to 21st. Two are reasonable (the NOAA UMS awards, whose Alaska link is inferred, and the ESSD MET Toolkit). Two are marginal to the AI beat (drone lidar archaeology, and non-ML seismic alarm triage). The fresh Alaska AI science items found this window were already posted: Nome thaw ponds, Fairbanks seismic permafrost, AFSC seabed deep learning, sonar fish counting and Glacier View drones."
+ },
+ "dead_ends": [
+  "https://pubs.usgs.gov/pubs-services/publication/?q=Alaska&mod_x_days=21 returned HTTP 403. No route to USGS Publications Warehouse recent-items; tried Crossref instead.",
+  "https://www.nature.com/articles/s41612-026-01321-y returned 503. Crossref showed the glacier SAR paper was published February 4th, 2026, so it is stale anyway.",
+  "NSF Awards API (awardeeStateCode=AK, December 10th to 29th) returned one award: 2628482, UAF, Mark Conde, $459,185, amended December 21st, ion-neutral coupling, aeronomy. No AI content, so it is not used.",
+  "Federal Register API: 'Alaska artificial intelligence' and 'Alaska \"Super Intelligence\"' since December 14th returned 0. The unmanned/drone/autonomous sweep returned only items already covered (2026-26056, 2026-26076, 2026-26242) and two glider ADs. A NOAA Alaska sweep returned 11 fisheries and IHA notices with no AI.",
+  "Feed leads checked and dropped as not AI: UAA sleeper shark thesis (December 14th), USC Yukon salmon mercury modeling (Nature Communications, DOI 10.1038/s41467-026-79288-w, Alaska Native News December 16th), KNBA/KTOO 'Waiting for Tuttu' caribou part three (December 28th), akfireinfo 2026 fire season recap (December 26th: 88,957 acres, 422 fires, no technology content), Alaska Earthquake Center Minto M5.2 article (December 11th), Thoman solstice sea ice post (December 22nd).",
+  "Saildrone's Arctic mission press release itself was not found; secondary coverage (December 2nd to 6th) links only the company homepage. The mission predates the window and is used only as context."
+ ]
+}

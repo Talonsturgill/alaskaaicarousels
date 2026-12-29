@@ -20,7 +20,15 @@
    "artifacts": [],
    "note": "2 searches; nothing new (LinkedIn: no confirmed December change; text-wrap balance already a recorded null). FIELD_NOTES unchanged."
   },
-  "research": "pending",
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/scouts/",
+    "out/2026-12-28/fallback_sweep.json",
+    "out/2026-12-28/findings_merged.json"
+   ],
+   "note": "scout gate exit 1 (no lead-eligible); fallback sweep found S1 DMV Amendment One 2026-12-23"
+  },
   "claims": "pending",
   "docket": "pending",
   "gas_watch": {

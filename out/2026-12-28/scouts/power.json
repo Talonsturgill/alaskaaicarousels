@@ -1,0 +1,293 @@
+{
+ "beat": "Beat C, Power & compute [power]",
+ "stories": [
+  {
+   "story_title": "Chugach asks the RCA for 7.09% more on base rates from February 1st, with comments due January 5th",
+   "summary_2_sentences": "An RCA public notice dated December 22nd (Online Public Notice 226315, tariff advice TA596-8) says Chugach Electric wants to re-enter the Simplified Rate Filing process. That process resets base demand and energy rates twice a year. The first filing asks for 7.09% more on retail base rates and 6.13% more on wholesale service to Seward, based on a test year ending September 30th, with a requested effective date of February 1st, 2027 and public comments due January 5th, 2027 at 5:00 p.m.",
+   "why_it_matters_to_alaskans": "Chugach serves Anchorage and much of the Railbelt. The proposed residential energy charge goes from $0.16182 to $0.17278 per kWh, which is about $10.96 more on the energy charge for every 1,000 kWh (my arithmetic from the notice's table). This filing is separate from the LNG import costs already in dockets U-26-030 and U-26-031. Those costs are projected to add 18% to 22% to bills between 2028 and 2030. Nothing in the filing is about AI. The only tie to the beat is context: base rates are part of what a data center rate class or large-load tariff on the Railbelt would be set against.",
+   "the_numbers": [
+    {
+     "value": "7.09%",
+     "what": "proposed increase to Chugach retail base demand and energy rates",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    },
+    {
+     "value": "6.13%",
+     "what": "proposed increase to wholesale rates for Seward Electric System",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    },
+    {
+     "value": "$0.16182 to $0.17278 per kWh",
+     "what": "residential energy charge, current interim to proposed",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    },
+    {
+     "value": "$38.38 to $40.99 per kW",
+     "what": "Large General Secondary demand charge, current interim to proposed",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    },
+    {
+     "value": "February 1st, 2027",
+     "what": "requested effective date",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    },
+    {
+     "value": "January 5th, 2027, 5:00 p.m.",
+     "what": "public comment deadline",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315"
+    }
+   ],
+   "visual_potential": "A per-customer-class rate ladder: the notice gives three columns (current interim, permanent, proposed) for eight rate lines, so each line can be drawn as three steps. A small calendar strip also works: December 22nd notice, January 5th comment close, February 1st effective, then the 2028 to 2030 LNG increase further out.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-22",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315",
+    "what": "RCA public notice of Chugach Electric tariff filing TA596-8: re-entry to Simplified Rate Filing, retail +7.09%, Seward wholesale +6.13%, comments due January 5th, 2027"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315",
+     "outlet": "Regulatory Commission of Alaska (State of Alaska Online Public Notices)",
+     "pub_date": "2026-12-22",
+     "author": "Gretchen Larsen, Chief, Finance Section",
+     "primary_source": true
+    },
+    {
+     "url": "https://app.govly.com/public/opportunities/17527823",
+     "outlet": "Govly (repost of the state notice; lists it December 23rd)",
+     "pub_date": "2026-12-23",
+     "author": "",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Petersburg adopted its data center freeze 5 to 2 on December 14th: all data centers, until September 30th, 2027",
+   "summary_2_sentences": "UPDATE of No.123 (November 24th, 'widened the freeze'). That post covered the draft; the material change is adoption. On December 14th the Petersburg Borough Assembly adopted Ordinance 2026-24A 5 to 2 on final reading, with Mayor Bob Lynn and Donna Marsh voting no. The ordinance takes effect on adoption, applies even to permit applications already pending, and stops borough building, electrical, plumbing and land use permits for any new or expanded data center until 11:59 p.m. on September 30th, 2027. The text defines a data center to include facilities for 'artificial intelligence computing, or digital asset computing'. The adopted text strikes the earlier version's grid-capacity, generator and closed-loop cooling tests entirely, and it orders the Borough Manager to report findings by June 21st, 2027.",
+   "why_it_matters_to_alaskans": "This is the second Alaska municipal data center moratorium actually in force, after Houston's two-year Ordinance 26-20. Fairbanks votes on its own on January 14th. The freeze stops a live project: Mazzella Alaska LLC's small data center on the former Ocean Beauty Seafoods waterfront site, which has an existing 2-megawatt grid feed. Petersburg is on the Southeast Alaska Power Agency hydro grid, so the town is betting that its power supply is worth studying before anything is allowed to connect.",
+   "the_numbers": [
+    {
+     "value": "5 to 2",
+     "what": "final-reading vote adopting Ord. 2026-24A on December 14th",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027, 11:59 p.m.",
+     "what": "automatic expiry of the moratorium (Section 6)",
+     "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+    },
+    {
+     "value": "June 21st, 2027",
+     "what": "deadline for the Borough Manager's findings and recommendations (Section 4)",
+     "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+    },
+    {
+     "value": "2 MW",
+     "what": "existing grid feed at the Mazzella Alaska waterfront site",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "8",
+     "what": "review subjects A to H the manager may study (environment, quality of life, economics, emergency services, electrical capacity, siting standards, applicant studies, boroughwide authority)",
+     "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+    },
+    {
+     "value": "0",
+     "what": "data center development permits the borough has issued to date",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    }
+   ],
+   "visual_potential": "A redline: the ordinance itself shows the struck tests (grid capacity, generator bridging, closed-loop cooling) as crossed-out blocks beside the surviving blanket ban, so the art can show what was removed. A timeline: November 2nd original proposal, November 23rd broadened, December 14th adopted, June 21st report due, September 30th expiry. A Southeast map of Petersburg on the SEAPA grid.",
+   "primary_event": {
+    "kind": "vote",
+    "date": "2026-12-14",
+    "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+    "what": "Petersburg Borough Assembly adopted Ord. 2026-24A, a borough-wide data center permit moratorium through September 30th, 2027, 5 to 2 on final reading (vote date and count from KFSK; the ordinance text is the adopted version, but its signature block is blank)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+     "outlet": "Petersburg Borough, Ordinance 2026-24A (final amended text, hosted by KFSK)",
+     "pub_date": "2026-12-14",
+     "author": "Petersburg Borough Assembly",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+     "outlet": "KFSK via KTOO",
+     "pub_date": "2026-12-28",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+     "outlet": "Alaska Public Media (KFSK republication)",
+     "pub_date": "2026-12-24",
+     "author": "Olivia Rose",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Fairbanks put its data center moratorium on the December 17th agenda. The hearing is January 14th.",
+   "summary_2_sentences": "UPDATE of No.125 (November 26th). The borough's own December 17th Regular Assembly agenda lists Ordinance No. 2026-42 as item 18.c, sponsored by Mayor Hopkins and Assemblymember Armstrong: 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers'. It was set for introduction on the consent agenda, referral to the Committee of the Whole on January 7th, 2027, and a public hearing on January 14th, 2027. The action memo came back empty, so I could not confirm that the consent agenda passed. What is certain is that the vote No.125 was waiting for now has a date on the Assembly's own calendar.",
+   "why_it_matters_to_alaskans": "Fairbanks is the Interior's largest borough and GVEA's main load. If the Assembly adopts the moratorium on January 14th, it would be the third Alaska municipal data center freeze, after Houston and Petersburg. The vote lands five days before the 35th Legislature convenes on January 19th, where the incoming governor has said he backs a statewide pause.",
+   "the_numbers": [
+    {
+     "value": "18.c",
+     "what": "agenda item number for Ord. 2026-42 at the December 17th Regular Assembly meeting",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    },
+    {
+     "value": "January 7th, 2027",
+     "what": "Committee of the Whole referral date",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    },
+    {
+     "value": "January 14th, 2027",
+     "what": "public hearing date",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    },
+    {
+     "value": "2",
+     "what": "Assemblymembers needed to pull an ordinance off the consent agenda",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    }
+   ],
+   "visual_potential": "A countdown calendar: December 17th introduction, January 7th committee, January 14th hearing, January 19th Legislature convenes. A three-pin Alaska map of the municipal freezes: Houston (in force), Petersburg (in force since December 14th), Fairbanks (vote January 14th).",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "FNSB Regular Assembly agenda item 18.c: Ord. 2026-42 large-scale data center moratorium set for introduction on consent, Committee of the Whole January 7th, public hearing January 14th, 2027"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "Fairbanks North Star Borough, Regular Assembly agenda December 17th (CivicClerk)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "FNSB Assembly packet December 17th (carries the same item and the November 12th minutes noting the Planning Commission's November 10th recommendation)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-10T00:00:00Z&$orderby=startDateTime",
+     "outlet": "FNSB CivicClerk events (lists the January 7th Committee of the Whole and the January 14th Regular Assembly)",
+     "pub_date": "2026-12-29",
+     "author": "",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Homer Electric's board authorized a 3% base rate filing for April 1st (background)",
+   "summary_2_sentences": "Homer News (December 26th) reports that the Homer Electric Association board authorized a 3% base rate filing in its December 8th board packet, which CEO Brad Janorschke confirmed by email on December 18th. That is about $3 more a month for the average residential customer, on top of an October cost-of-power rise from 10.32 to 11.76 cents per kWh. His October report projected 117 days of separation from the Railbelt grid over the next 12 months.",
+   "why_it_matters_to_alaskans": "Kenai Peninsula bills, plus the 117 days of islanding, give context for Chugach's filing and for CIPLink. The board action is dated December 8th, before the window, and I found no RCA notice for the filing itself, so this is background only.",
+   "the_numbers": [
+    {
+     "value": "3%",
+     "what": "proposed HEA base rate increase for April 1st",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    },
+    {
+     "value": "117 days",
+     "what": "projected separation from the Railbelt grid over 12 months",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    },
+    {
+     "value": "10.32 to 11.76 cents per kWh",
+     "what": "October Cost of Power Adjustment change, $7.92 a month on the average residential bill",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    }
+   ],
+   "visual_potential": "Not used; background only.",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/",
+     "outlet": "Homer News",
+     "pub_date": "2026-12-26",
+     "author": "Jeffrey Kennett",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "why": "FNSB AGENDA files (not action memos) return clean plain text through WebFetch. The action-memo file IDs (13556, 13553) came back empty on December 29th, so read agendas and packets for item numbers and hearing dates."
+  },
+  {
+   "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+   "why": "A PDF ROUTE THAT WORKS WITHOUT A SHELL. When WebFetch gets a PDF it says it saves the binary under /root/.claude/projects/<project>/tool-results/webfetch-*.pdf, and the Read tool then renders every page. That is how I read the full five pages of this ordinance and a Kodiak Electric two-pager. This closes most of the 'PDF, no HTML rendering found' hole for scouts and belongs in the agent file."
+  },
+  {
+   "url": "https://www.homernews.com/feed/",
+   "why": "The only beat feed this run with a fresh utility item (the HEA rate story). It cites the HEA board packets, which would make a primary route to Kenai Peninsula utility decisions."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Regulatory Commission of Alaska data center tariff December 2026",
+  "Alaska data center announced December 2026",
+  "Golden Valley Electric Association data center load December 2026",
+  "Fairbanks North Star Borough Assembly data center ordinance vote December 2026",
+  "Anchorage Assembly data center AO 2026-027 December 2026",
+  "Chugach Electric RCA filing December 2026 rate",
+  "STAK Energy North Slope data center DNR reconsideration December 2026",
+  "Alaska Energy Authority Railbelt announcement December 2026",
+  "GCI OR Quintillion OR Starlink Alaska fiber satellite December 2026",
+  "Alaska \"data center\" news December 22 OR December 23 OR December 26 2026",
+  "Enstar Cook Inlet gas supply RCA December 2026",
+  "Alaska Data Corporation AIDEA InvestNorth December 2026",
+  "Air Force JBER Eielson Clear data center site selection lease December 2026",
+  "Matanuska Electric OR \"Homer Electric\" OR \"Kodiak Electric\" board data center December 2026",
+  "site:aws.state.ak.us OnlinePublicNotices Regulatory Commission December 2026 large load OR data center OR cryptocurrency",
+  "Kenai Peninsula Borough Assembly data center OR Rainmaker ordinance December 2026",
+  "Alaska BEAD broadband final proposal NTIA approval December 2026",
+  "Alaska legislature prefiled bill data center ratepayer 2027 Kreiss-Tomkins moratorium December",
+  "Homer Electric Association tariff filing RCA simplified rate December 2026 notice",
+  "Greensparc Alaska data center December 2026"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.ktoo.org/feed/ (offset 100000)",
+  "https://alaskabeacon.com/feed/",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": null,
+ "dead_ends": [
+  "THE MINIMUM IS MET ON PAPER ONLY. Of the three fresh candidates, only Chugach TA596-8 (December 22nd) is lead-eligible, and it has no AI content: it is a rate story that fits the beat through grid and power bills. Petersburg (December 14th vote) and Fairbanks (December 17th agenda) both have primary events inside the 14-day window, but they are UPDATES of No.123 and No.125, and neither has a development dated on or after December 23rd. If freshness_gate reads an update as needing a new_development inside 5 days, this beat returns one fresh story. The searches below found nothing else new in the window.",
+  "https://rca.alaska.gov/RCAWeb/WhatsNew/PublicNoticesComments.aspx answered 403. I reached the Chugach notice through the Govly repost, then read it at aws.state.ak.us (OPN 226315), which answered WebFetch cleanly this time, contrary to the 2026-10-25 note in sources.yaml.",
+  "FNSB action memos (CivicClerk fileId 13556 for the December 17th Assembly and 13553 for the December 15th Planning Commission) returned empty plain text, so whether Ord. 2026-42 passed on consent on December 17th is unconfirmed. The showrunner can try the same fileIds with curl, or the December 17th minutes once they are posted.",
+  "The FNSB December 17th packet (fileId 13545, 1.7M characters) does not include the text of Ord. 2026-42, so I could not confirm its size threshold or end date. No.125's June 30th, 2028 end date is still unverified against the ordinance itself.",
+  "Federal Register API sweeps from December 14th: 'Alaska electric' returned the BLM OHV proposed rule and an FWS permits notice, neither on the beat. '\"data center\" Alaska' returned 0. '\"Super Intelligence\" energy' returned the BIS Entity List rule (2026-26009) and the DOE radiation-protection proposed rule (2026-25906), neither Alaska-specific.",
+  "https://npr.brightspotcdn.com/f3/98/fefaeb7f4c98b997f33055aac2bc/large-loads-for-kea-2026.pdf (a Kodiak Electric two-pager listing a 2 MW Navy base data center, 7.7 MW of Arctic Security Cutters, $30 million for diesel and $25 million for wind) is undated, with system data through spring 2026. That makes it background for No.49 and not a story.",
+  "GVEA homepage: the newest board recap is November 24th and the December 1st fuel rate change predates the window. Nothing on data centers.",
+  "Feeds: Alaska Business and the Alaska Beacon had no power or compute items inside the window. KTOO's December 23rd SeaBank story only restates the STAK lease and the December 10th DNR reconsideration, which predates the window and is covered by No.138. KTOO's December 24th Fort Wainwright BaseNet Wi-Fi story (switched on December 18th through a UAF agreement, about 5,000 enlisted soldiers) has no AI tie and its only primary link is the vendor site, so I dropped it."
+ ]
+}
