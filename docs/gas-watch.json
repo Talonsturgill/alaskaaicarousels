@@ -10,29 +10,14 @@
   "attribution": "Alaska AI, https://alaskaaihq.com",
   "publisher": "Alaska AI",
   "spatial_coverage": "Southcentral Alaska, United States",
-  "temporal_coverage": "2026-08-05/2026-12-27",
-  "count": 145,
+  "temporal_coverage": "2026-08-05/2026-12-28",
+  "count": 146,
   "source_status": {
     "state": "unavailable",
     "last_verified_date": "2026-12-27",
-    "capacity_status": "partial",
-    "capacity_field_errors": {
-      "injection_available_mcfd": {
-        "status": "unavailable",
-        "row": "Available Capacity",
-        "raw_value": "0]",
-        "error": "expected a whole Mcf/d value in its labeled column"
-      },
-      "injection_in_progress_mcfd": {
-        "status": "unavailable",
-        "error": "required capacity input unavailable",
-        "depends_on": [
-          "injection_operating_mcfd",
-          "injection_available_mcfd"
-        ]
-      }
-    },
-    "last_collection_utc": "2026-12-28T06:14:12Z",
+    "capacity_status": "unavailable",
+    "capacity_field_errors": {},
+    "last_collection_utc": null,
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -24265,6 +24250,26 @@
         "inventory_declined",
         "sustained_cold_in_forecast"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "collected_utc": null,
+      "collector_version": "1.3",
+      "verified": false,
+      "cingsa": {
+        "fetch_status": "not_recorded",
+        "data_status": "unavailable"
+      },
+      "forecast": [],
+      "derived": {},
+      "sources": [],
+      "flags": [
+        "storage_reading_unavailable"
+      ],
+      "recovery": {
+        "recorded_utc": "2026-12-29T10:40:51Z",
+        "reason": "No verified storage reading exists for this date. No historical storage value has been inferred."
+      }
     }
   ]
 }
