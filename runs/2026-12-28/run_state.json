@@ -141,7 +141,14 @@
       ],
       "note": "Site built at 2026-12-29 (main stamp). Step 3a prune_runs skipped: it deletes from runs/ of other dates, which this runner may not touch (auto mode denied). No docket alerts due."
     },
-    "upgrade": "pending",
+    "upgrade": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/automation_retro.md",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "note": "weekly pass not due (machine_due exit 1); no upgrades; 7 items queued tonight."
+    },
     "gmail": "pending",
     "retro": "pending"
   },
