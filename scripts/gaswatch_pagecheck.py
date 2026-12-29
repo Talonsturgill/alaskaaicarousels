@@ -128,7 +128,7 @@ def visible_text(page_html):
 
 def check_page(out_dir, today=None):
     """Return (rows, verdict). Each row is (status, label, detail)."""
-    today = today or date.today()
+    today = today or datetime.now(gw.gc.alaska_tz()).date()
     rows = []
 
     def ok(label, detail=""):
@@ -274,7 +274,7 @@ def render_reference(out_dir, today=None):
     construction. It is a <main> wrapper around the same page_body the site
     ships, which is all check_page scopes to anyway.
     """
-    today = today or date.today()
+    today = today or datetime.now(gw.gc.alaska_tz()).date()
     series = gw.load_series()
     model = gw.gc.load_model(gw.MODEL_CONFIG)
     # The aside goes in, because a reference page missing a section the shipped
