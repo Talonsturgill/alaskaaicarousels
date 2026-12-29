@@ -1,0 +1,524 @@
+{
+ "slug": "license-plate-readers-alaska",
+ "title": "License Plate Readers in Alaska - Flock and Police AI Rules",
+ "h1": "License plate readers and police AI in Alaska",
+ "description": "Where Alaska police use license plate readers, what the Mat-Su ban and the Anchorage rules say, how long data is kept and how to ask for records.",
+ "eyebrow": "POLICE TECHNOLOGY",
+ "beat": "data-sovereignty",
+ "card": "Mat-Su bans borough plate readers, Anchorage police use them in patrol vehicles, and the rules on data differ sharply.",
+ "updated": "2026-12-29",
+ "dek": "Anchorage police run license plate readers on patrol vehicles and delete scans after 14 days under department policy unless they are tied to an active criminal case. The Mat-Su Borough went the other way and banned its own government from buying or using them.",
+ "facts": [
+  {
+   "n": "14 days",
+   "l": "Anchorage police limit on keeping plate scans not tied to an active criminal case",
+   "s": [
+    "s6"
+   ]
+  },
+  {
+   "n": "11 to 1",
+   "l": "Anchorage Assembly vote for police surveillance rules",
+   "s": [
+    "s4"
+   ]
+  },
+  {
+   "n": "26-106",
+   "l": "Mat-Su ordinance that prohibits borough plate readers",
+   "s": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "n": "5 to 7",
+   "l": "failed Anchorage vote on warrants for past plate searches",
+   "s": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "where-alaska-stands",
+   "h2": "Are there license plate readers in Alaska?",
+   "blocks": [
+    {
+     "p": "Yes. The Anchorage Police Department runs automated license plate readers mounted in police vehicles under a contract with Axon, and Flock Safety began installing its own cameras for a private customer in Alaska in the fall of 2026.[^s5] The Matanuska-Susitna Borough passed an ordinance on {d:2026-09-15} that prohibits the borough from acquiring, installing or operating them.[^s1,s2]"
+    },
+    {
+     "p": "A plate reader photographs passing vehicles, turns the plate into text and checks it against a list. Anchorage policy calls such a list a hot list and says an officer must confirm a match before acting on it.[^s6]"
+    },
+    {
+     "table": {
+      "caption": "License plate reader and police technology decisions in Alaska as of December 29, 2026",
+      "head": [
+       "Place",
+       "Status",
+       "What the record says"
+      ],
+      "rows": [
+       [
+        "Mat-Su Borough",
+        "Prohibited for the borough",
+        "Ordinance 26-106 passed {d:2026-09-15}. It does not reach private property or state and federal property.[^s2,s3]"
+       ],
+       [
+        "Anchorage, plate readers",
+        "In use by police",
+        "Readers in patrol vehicles through Axon. Scans purge after 14 days under Policy 7.11 unless tied to an active criminal case.[^s5,s6]"
+       ],
+       [
+        "Anchorage, surveillance ordinance",
+        "Passed as amended",
+        "AO 2026-108(S) passed 11 to 1 on {d:2026-11-04}.[^s4]"
+       ],
+       [
+        "Anchorage, facial recognition",
+        "Restricted since 2023",
+        "The city needs Assembly approval and a public hearing to buy and use it.[^s9]"
+       ],
+       [
+        "Private property in Anchorage",
+        "Flock cameras present",
+        "Flock did not name its customer. Police say they have no access to readers at privately owned locations.[^s5]"
+       ],
+       [
+        "Wasilla",
+        "State traffic devices",
+        "State transportation officials said cameras reported there as plate readers are traffic monitors that do not track specific vehicles.[^s3]"
+       ]
+      ],
+      "note": "Searches for this page turned up no recorded council or assembly vote on plate readers in Fairbanks, Juneau, Kenai, Palmer or Wasilla. That is a limit of what was found and does not show that no agency there uses them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mat-su-license-plate-readers",
+   "h2": "What the Mat-Su license plate reader ban covers",
+   "blocks": [
+    {
+     "p": "Ordinance 26-106 creates a new borough code chapter, MSB 23.30. Its title says it is meant to prohibit the \"Acquisition, Installation, And Operation\" of plate reader systems and associated mass surveillance technology.[^s1] The borough's legislative record lists it as passed on {d:2026-09-15}.[^s2]"
+    },
+    {
+     "p": "The Mat-Su Sentinel reported that the vote was unanimous and that Assembly member Michael Bowles sponsored the measure. A memo with the ordinance said the cameras can create \"a permanent tracking record of everyday citizens without reasonable suspicion or a warrant.\"[^s3]"
+    },
+    {
+     "ul": [
+      "The borough can't buy or use automated plate readers.[^s3]",
+      "The borough can't spend money on contracts that use them.[^s3]",
+      "State and federal officials can't put them on borough land or in borough rights of way.[^s3]",
+      "General security cameras, such as those watching buildings, are not affected.[^s3]",
+      "Residents on private property and state or federal agencies on their own property are outside the ban.[^s3]"
+     ]
+    },
+    {
+     "p": "Bowles said the measure was also needed to block future use under any contract between the borough and the Palmer or Wasilla police departments.[^s3] The full history is in the [[docket record on the Mat-Su prohibition|/docket/matsu-alpr-prohibition/]]."
+    }
+   ]
+  },
+  {
+   "id": "flock-cameras-alaska",
+   "h2": "Flock cameras in Alaska",
+   "blocks": [
+    {
+     "p": "Flock Safety told the Anchorage Daily News it had begun installing plate reader cameras \"for a private customer in Alaska.\" The company does not disclose camera counts or contract terms.[^s5] The Anchorage police chief had told the Assembly in August that Flock had no presence in the state.[^s5]"
+    },
+    {
+     "p": "Anchorage police do not use Flock cameras.[^s4] Flock says private customers can't see law enforcement data and that a business can choose to share its own data directly with a police agency.[^s5]"
+    },
+    {
+     "p": "The Mat-Su ordinance does not restrict plate readers that residents use on private property.[^s3] The 14 day limit in Anchorage policy governs police data.[^s6] One national retailer with readers in Anchorage says it typically keeps plate data no more than 90 days and does not sell it.[^s5]"
+    }
+   ]
+  },
+  {
+   "id": "anchorage-real-time-crime-center",
+   "h2": "Anchorage Real Time Crime Center rules",
+   "blocks": [
+    {
+     "p": "The Real Time Crime Center is a police unit that collects and analyzes information to support officers. Its sources can include city cameras, traffic cameras, plate readers, drone footage and private cameras whose owners gave written authorization.[^s7]"
+    },
+    {
+     "p": "Policy 7.08 took effect on {d:2026-02-20}. It holds footage from department cameras for 14 days and then deletes it unless it is saved as evidence.[^s7] It also states that \"Predictive analytics are not to be used in the RTCC.\"[^s7]"
+    },
+    {
+     "ul": [
+      "Every access to the center's systems is logged for audit.[^s7]",
+      "Sharing department video with another police agency needs the chief's approval.[^s7]",
+      "The center may not observe protected activity such as protests unless there is a specific and credible safety threat or the organizers ask.[^s7]",
+      "The chief reviews operations every quarter and the department publishes an annual report.[^s7]"
+     ]
+    },
+    {
+     "p": "These are department rules. The policy text does not mention facial recognition.[^s7]"
+    }
+   ]
+  },
+  {
+   "id": "anchorage-surveillance-ordinance",
+   "h2": "What the Anchorage surveillance ordinance changed",
+   "blocks": [
+    {
+     "p": "The Assembly passed AO 2026-108(S), as amended, by 11 to 1 on {d:2026-11-04}. It sets privacy baselines in city law, requires public reporting and gives the Assembly oversight of police technology contracts and policies.[^s4]"
+    },
+    {
+     "p": "The ordinance bars sharing data out of state to enforce laws against conduct that is legal in Alaska, with reproductive health care given as an example. Police must also give the Assembly 30 days of notice before a material policy change, and any change to data storage limits counts as one.[^s4]"
+    },
+    {
+     "p": "Two stricter ideas failed. One would have written the 14 day deletion deadline into city code. The other would have required a warrant to search past plate reader data and lost 5 to 7.[^s4] The municipal attorney argued for flexible retention periods and the police chief said warrants for public road camera data would slow responses.[^s4]"
+    },
+    {
+     "table": {
+      "caption": "How the first Anchorage proposal compares with what passed",
+      "head": [
+       "Question",
+       "As introduced in August",
+       "As passed in November"
+      ],
+      "rows": [
+       [
+        "How long plate data is kept",
+        "Deleted within 14 days in city code, with listed exceptions[^s13]",
+        "No deadline in code. Department policy sets 14 days[^s4,s6]"
+       ],
+       [
+        "Warrant to search older plate data",
+        "Required after 14 days unless life is in imminent danger[^s13]",
+        "Warrant amendment failed 5 to 7[^s4]"
+       ],
+       [
+        "Sharing outside Alaska",
+        "No sharing with another state's agencies, with a warrant or court order for listed exceptions[^s13]",
+        "Barred for enforcing laws against conduct legal in Alaska[^s4]"
+       ],
+       [
+        "End date for plate readers",
+        "Authority would lapse January 1, 2031 unless renewed[^s13]",
+        "Not described in the coverage reviewed[^s4]"
+       ]
+      ],
+      "note": "The final amended text could not be opened for this page, so the last column relies on news coverage of the vote."
+     }
+    },
+    {
+     "p": "The 14 day limit is therefore a department policy that can be changed with notice to the Assembly.[^s4,s6] The [[docket record on the Anchorage ordinance|/docket/anchorage-rtcc-surveillance-ordinance/]] carries the dates."
+    }
+   ]
+  },
+  {
+   "id": "anchorage-plate-reader-policy",
+   "h2": "What Anchorage police can do with plate data",
+   "blocks": [
+    {
+     "p": "Policy 7.11 took effect on {d:2026-02-20}. It says plate reader data \"will be stored for 14 days, after which it will be automatically purged\" unless it is tied to an active criminal investigation.[^s6]"
+    },
+    {
+     "ul": [
+      "An alert alone is not enough for a stop. Officers must verify the plate and have reasonable suspicion or probable cause.[^s6]",
+      "Personal use, harassment and targeting based on protected characteristics are prohibited.[^s6]",
+      "Copying or sharing the data needs prior approval from the chief or a designee.[^s6]",
+      "The chief must weigh the benefits against legal liability and privacy risks every quarter.[^s6]",
+      "A yearly public report must give the number of hits, the arrests and the hits used in criminal investigations.[^s6]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alaska-facial-recognition-police",
+   "h2": "Facial recognition and other police AI in Alaska",
+   "blocks": [
+    {
+     "p": "Anchorage restricted city use of facial recognition on {d:2023-04-18} by a vote of 10 to 1. The city can use it only with Assembly approval after a public hearing, and amendments added exceptions such as work with other agencies to identify human remains or suspected missing persons.[^s9] The proposed text also barred the city from using information obtained from the technology.[^s8]"
+    },
+    {
+     "p": "No state law restricted the collection, use or sale of facial recognition data when the Alaska Beacon examined the question in July 2023.[^s10] For measures since then see the [[Alaska AI bill tracker|/bills/]] and the guide to [[AI in the 2027 Legislature|/guides/alaska-legislature-2027-ai/]]."
+    },
+    {
+     "p": "The first AI software Anchorage police adopted was Closure, which searches recordings such as jail calls for words, names or threats. The Assembly unanimously approved a five year contract for $375,000 in September 2025.[^s11] The department had earlier tried Draft One, an Axon tool that writes reports from body camera audio, and declined it because the hoped for time savings did not appear.[^s12]"
+    },
+    {
+     "p": "State tools are listed separately. The [[agency tracker|/agency-ai/]] holds the record on software licensed by the Alaska State Troopers."
+    }
+   ]
+  },
+  {
+   "id": "how-to-request-records",
+   "h2": "How to request plate reader and camera records",
+   "blocks": [
+    {
+     "p": "Anchorage police take requests for plate reader data and crime center video in writing through the department's Public Records Request Portal. The Records Division reviews each one.[^s6,s7] Evidence is not released if it relates to an ongoing investigation or prosecution, violates a court order or contains protected information.[^s6]"
+    },
+    {
+     "ol": [
+      "Ask soon. Unsaved plate scans and department camera footage are deleted after 14 days.[^s6,s7]",
+      "Name the record. The policies call for annual reports on plate reader hits and arrests and on the crime center's outside sharing and warrants.[^s6,s7]",
+      "Give the date, the approximate time and any case number you have so staff can identify the footage.",
+      "For the Mat-Su ordinance contact the Borough Clerk at 907-861-8683 and ask for Ordinance 26-106 and memorandum IM 26-181.[^s1]"
+     ]
+    }
+   ]
+  }
+ ],
+ "records": {
+  "docket": [
+   "anchorage-rtcc-surveillance-ordinance",
+   "matsu-alpr-prohibition"
+  ],
+  "bills": [
+   "34-sb-2"
+  ],
+  "agency": [
+   "troopers-closure-intelligence-license"
+  ]
+ },
+ "faq": [
+  {
+   "q": "Are there Flock cameras in Alaska?",
+   "a": "Yes. Flock cameras have been installed for a private customer in Alaska.[^s5] The Mat-Su Borough bars its own government from using plate readers and does not restrict residents on private property.[^s3]"
+  },
+  {
+   "q": "Do Anchorage police use Flock cameras?",
+   "a": "No. Anchorage police use Axon plate readers mounted in police vehicles and say they have no access to readers at privately owned locations.[^s4,s5]"
+  },
+  {
+   "q": "How long do Anchorage police keep license plate data?",
+   "a": "Department policy sets 14 days unless the data is tied to an active criminal investigation.[^s6] An effort to put that deadline in city code failed in November 2026.[^s4]"
+  },
+  {
+   "q": "Did Mat-Su ban license plate readers?",
+   "a": "Yes, for the borough government. Ordinance 26-106 passed on {d:2026-09-15}.[^s2] It also keeps state and federal officials from placing them on borough land and rights of way.[^s3]"
+  },
+  {
+   "q": "Can Anchorage police use facial recognition?",
+   "a": "Only within narrow limits. A 2023 ordinance requires Assembly approval and a public hearing, with exceptions that include help identifying suspected missing persons.[^s9]"
+  },
+  {
+   "q": "Do Anchorage police use AI to write reports?",
+   "a": "The department tested Axon's Draft One in 2024 and decided not to adopt it. It said it might look again as the technology improves.[^s12]"
+  }
+ ],
+ "related": [
+  {
+   "href": "/docket/matsu-alpr-prohibition/",
+   "text": "Mat-Su plate reader prohibition record"
+  },
+  {
+   "href": "/docket/anchorage-rtcc-surveillance-ordinance/",
+   "text": "Anchorage surveillance ordinance record"
+  },
+  {
+   "href": "/agency-ai/",
+   "text": "AI used by Alaska state agencies"
+  },
+  {
+   "href": "/governor-ai/",
+   "text": "The governor's AI promises"
+  },
+  {
+   "href": "/guides/alaska-legislature-2027-ai/",
+   "text": "AI in the 2027 Alaska Legislature"
+  },
+  {
+   "href": "/guides/how-to-comment-on-alaska-decisions/",
+   "text": "How to comment on Alaska decisions"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Notice of public hearing, September 15, 2026, Ordinance 26-106",
+   "outlet": "Matanuska-Susitna Borough",
+   "url": "https://matsu.gov/public-notices/notice-of-public-hearing-09-15-26-meeting-date",
+   "date": "2026-09-15",
+   "primary": true
+  },
+  {
+   "id": "s2",
+   "title": "Legislative record for Ordinance 26-106",
+   "outlet": "Matanuska-Susitna Borough",
+   "url": "https://webapi.legistar.com/v1/matanuska/matters?$filter=MatterFile%20eq%20%27OR%2026-106%27",
+   "date": "2026-09-15",
+   "primary": true
+  },
+  {
+   "id": "s3",
+   "title": "Mat-Su Assembly bans borough use of Flock-style license plate readers",
+   "outlet": "Mat-Su Sentinel",
+   "url": "https://www.matsusentinel.com/mat-su-assembly-bans-borough-use-of-flock-style-license-plate-readers/",
+   "date": "2026-09-21",
+   "primary": false
+  },
+  {
+   "id": "s4",
+   "title": "Anchorage Assembly passes police surveillance rules after rejecting stricter limits",
+   "outlet": "Alaska's News Source",
+   "url": "https://www.alaskasnewssource.com/2026/11/05/anchorage-assembly-passes-police-surveillance-rules-after-rejecting-stricter-limits/",
+   "date": "2026-11-05",
+   "primary": false
+  },
+  {
+   "id": "s5",
+   "title": "Flock cameras arrive in Anchorage while Assembly duels over surveillance policies",
+   "outlet": "Anchorage Daily News",
+   "url": "https://www.adn.com/alaska-news/anchorage/2026/10/06/flock-cameras-arrive-in-anchorage-while-assembly-duels-over-surveillance-policies/",
+   "date": "2026-10-06",
+   "primary": false
+  },
+  {
+   "id": "s6",
+   "title": "Policy 7.11, Automated License Plate Readers",
+   "outlet": "Anchorage Police Department",
+   "url": "https://public.powerdms.com/ANCHOR/documents/4123888",
+   "date": "2026-02-20",
+   "primary": true
+  },
+  {
+   "id": "s7",
+   "title": "Policy 7.08, Real Time Crime Center",
+   "outlet": "Anchorage Police Department",
+   "url": "https://public.powerdms.com/ANCHOR/documents/4076478",
+   "date": "2026-02-20",
+   "primary": true
+  },
+  {
+   "id": "s8",
+   "title": "AO 2023-35, facial recognition ordinance as proposed",
+   "outlet": "Municipality of Anchorage",
+   "url": "https://www.muni.org/Departments/Assembly/SiteAssets/Pages/Meetings-Worksessions/AO%202023-35.pdf",
+   "date": "",
+   "primary": true
+  },
+  {
+   "id": "s9",
+   "title": "Anchorage Assembly heavily limits city use of facial recognition technology",
+   "outlet": "Alaska Public Media",
+   "url": "https://alaskapublic.org/2023/04/18/anchorage-assembly-heavily-limits-city-use-of-facial-recognition-technology",
+   "date": "2023-04-19",
+   "primary": false
+  },
+  {
+   "id": "s10",
+   "title": "Facial recognition remains unregulated in Alaska, even as it grows in use",
+   "outlet": "Alaska Beacon",
+   "url": "https://alaskabeacon.com/2023/07/19/facial-recognition-remains-unregulated-in-alaska-even-as-it-grows-in-use/",
+   "date": "2023-07-19",
+   "primary": false
+  },
+  {
+   "id": "s11",
+   "title": "Anchorage police adopt AI to analyze investigative data",
+   "outlet": "Alaska Public Media",
+   "url": "https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data",
+   "date": "2025-09-23",
+   "primary": false
+  },
+  {
+   "id": "s12",
+   "title": "Anchorage police not moving forward with using AI to write reports for now",
+   "outlet": "Alaska Public Media",
+   "url": "https://alaskapublic.org/news/2024-12-04/anchorage-police-not-moving-forward-with-using-ai-to-write-reports-for-now",
+   "date": "2024-12-04",
+   "primary": false
+  },
+  {
+   "id": "s13",
+   "title": "AO 2026-108, surveillance technology ordinance as introduced",
+   "outlet": "Municipality of Anchorage",
+   "url": "https://www.muni.org/Departments/Assembly/SiteAssets/Pages/focus-on-public-safety/AO%202026-108_1_Surveillance_Technology_Final.pdf",
+   "date": "2026-08-18",
+   "primary": true
+  }
+ ],
+ "queries": [
+  "license plate readers alaska",
+  "flock cameras alaska",
+  "anchorage real time crime center",
+  "mat-su license plate readers",
+  "alaska facial recognition police",
+  "anchorage police AI"
+ ],
+ "serp": "Search results are mostly single news stories from the Anchorage Daily News, Alaska's News Source and Alaska Public Media, plus Anchorage police policy pages and a crowdsourced camera listing at mytownview.com that shows no Alaska prohibition. None of those opened sets the Mat-Su ban beside the Anchorage policy and ordinance. This page compares them in one table and separates police, borough and private cameras. These are search results, not Google positions.",
+ "verify": [
+  {
+   "claim": "Ordinance title, chapter MSB 23.30, IM 26-181, clerk phone",
+   "source": "s1",
+   "quote": "An Ordinance Adopting MSB 23.30 To Prohibit Acquisition, Installation, And Operation Of Automated License Plate Reader Systems And Associated Mass Surveillance Technology",
+   "opened": true
+  },
+  {
+   "claim": "Passed September 15, 2026",
+   "source": "s2",
+   "quote": "Status Passed, Passed Date 2026-09-15",
+   "opened": true
+  },
+  {
+   "claim": "Unanimous, sponsor Bowles, scope and limits, Wasilla devices, memo",
+   "source": "s3",
+   "quote": "a permanent tracking record of everyday citizens without reasonable suspicion or a warrant",
+   "opened": true
+  },
+  {
+   "claim": "11 to 1, provisions, failed amendments, 5 to 7, 30 day notice, no Flock",
+   "source": "s4",
+   "quote": "voted 11-1 late Wednesday to pass AO 2026-108(S), as amended; Amendment 11 failed 5-7",
+   "opened": true
+  },
+  {
+   "claim": "Flock private customer, Axon contract, APD access, chief's August statement",
+   "source": "s5",
+   "quote": "for a private customer in Alaska",
+   "opened": true
+  },
+  {
+   "claim": "14 day purge, verification, sharing, quarterly review, annual report, effective 02/20/2026",
+   "source": "s6",
+   "quote": "ALPR data will be stored for 14 days, after which it will be automatically purged",
+   "opened": true
+  },
+  {
+   "claim": "RTCC sources, 14 days, logging, predictive ban, protests, effective 02/20/2026",
+   "source": "s7",
+   "quote": "Predictive analytics are not to be used in the RTCC.",
+   "opened": true
+  },
+  {
+   "claim": "Proposed text bars information obtained from facial recognition",
+   "source": "s8",
+   "quote": "Information obtained from Facial Recognition Technology.",
+   "opened": true
+  },
+  {
+   "claim": "10 to 1 on April 18, 2023, approval and hearing, exceptions",
+   "source": "s9",
+   "quote": "human remains or suspected missing persons",
+   "opened": true
+  },
+  {
+   "claim": "No state law as of July 2023",
+   "source": "s10",
+   "quote": "The use of facial recognition in Alaska is unregulated, with no state laws restricting its collection, use or sale.",
+   "opened": true
+  },
+  {
+   "claim": "Closure, five years, $375,000, unanimous, first AI",
+   "source": "s11",
+   "quote": "the first time APD has adopted AI for department use",
+   "opened": true
+  },
+  {
+   "claim": "Draft One trial and decision",
+   "source": "s12",
+   "quote": "we did not find that to be the case",
+   "opened": true
+  },
+  {
+   "claim": "Introduced text, 14 days, warrant, sharing, 2031 sunset",
+   "source": "s13",
+   "quote": "Captured plate data shall be permanently deleted no later than fourteen days after capture",
+   "opened": true
+  }
+ ]
+}
