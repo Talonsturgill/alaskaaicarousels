@@ -154,7 +154,9 @@
   },
   "revision_rounds": 5,
   "deck_reel": {
-    "status": "pending",
-    "note": "Deck Reel still rendering in out/2026-12-28/room/ (producer owns it); lands in a follow-up commit after this merge."
+    "status": "released_at_cap",
+    "note": "Released at the review cap, not on a pass: final cut (cut 2) 70 of 85, one craft hard fail D2 (reader frozen in one pose for 1.3 s in s5-a). Two cuts judged (cut 1 hard fail T5, fixed). AI tells no_generic_people and polish failing. sound_check and motion_check pass on tall, square and voice-only. Records in runs/2026-12-28/reel/ and narration.json; social delivery receipts land separately.",
+    "final_sha256": "d0ca77bd7af3285013ebb89e3c689befe7a1cc32ce96a92e43f6064dbcde3d24",
+    "record": "runs/2026-12-28/reel/room_verdict.json"
   }
 }

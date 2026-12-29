@@ -1,0 +1,110 @@
+{
+  "path": "out/2026-12-28/room/build/final.mp4",
+  "seconds": 30.97,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/2026-12-28/room/build/final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.96,
+    11.75,
+    17.95,
+    23.32
+  ],
+  "audio": true,
+  "music": "Cool Hard Facts",
+  "track_id": "cool_hard_facts",
+  "music_log": "kept",
+  "credit": "Music \"Cool Hard Facts\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 28.82,
+  "credit_drawn_text": "Music \"Cool Hard Facts\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-28/narration.json",
+  "narration": [
+    "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+    "So AEA's Willow to Healy line, at one thirty-eight, sits at twice that floor.",
+    "But the draft says some Super Intelligence tools built into grid controls may count too, with conditions.",
+    "Yet the draft's own list of terms never says what Super Intelligence means.",
+    "So you get sixty days to write in once it's published, and there's a public webinar January twenty-seventh."
+  ],
+  "heard": [
+    "69 kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+    "So A.E.A.'s willow to Healyline at 138 sits at twice that floor.",
+    "But the draft says some super intelligence tools built into grid controls may count too, with conditions.",
+    "Yet the draft's own list of terms never says what super intelligence means.",
+    "so you get 60 days to write in once it's published, and there's a public webinar January 27th."
+  ],
+  "voice_seconds": 27.22,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -44.5,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 101.55,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -5.6,
+  "pause_under_voice_db": 28.6,
+  "voiced": [
+    [
+      0.22,
+      5.6
+    ],
+    [
+      5.98,
+      11.4
+    ],
+    [
+      11.86,
+      17.5
+    ],
+    [
+      17.96,
+      22.56
+    ],
+    [
+      23.34,
+      28.92
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-28/room/build/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 31.0,
+    "samples": 62,
+    "mean_frame_change": 9.4,
+    "mean_change_after_pan_zoom": 10.15,
+    "cuts": 8,
+    "compositions": 8,
+    "composition_seconds": [
+      2.5,
+      2.0,
+      6.0,
+      2.5,
+      3.5,
+      6.0,
+      1.5,
+      6.0
+    ],
+    "dominant_share": 0.194,
+    "live_motion_median": 0.0481,
+    "live_motion_mean": 0.0532,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 1.0,
+    "opening_live_motion_median": 0.0668
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.9,
+    "first_second_lufs": -14.8,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 0.1,
+    "voice_over_music_db": 21.7
+  },
+  "lufs": -15.9,
+  "sha256": "d0ca77bd7af3285013ebb89e3c689befe7a1cc32ce96a92e43f6064dbcde3d24"
+}

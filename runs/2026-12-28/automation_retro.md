@@ -1,8 +1,8 @@
 # Automation retro, 2026-12-28 (No.147)
 
 Drafted before Phase 8 closed (owner, December 29th: "Hustle up and ship"). The pixel
-rounds, flow review, score and deck Reel sections below are owed and get filled in by the
-Phase 12 runner before the merge. Everything above that line is final.
+rounds, flow review, score and deck Reel sections below were owed and were filled in by the
+Phase 12 runner (the deck Reel in a follow-up commit after the merge). Everything above that line is final.
 
 ## Weekly pass
 
@@ -102,9 +102,20 @@ when the weekly pass runs (due by January 3rd) or earlier if a queue item reache
   2026-07-30) and was the weakest criterion. DEFERRED to the weekly pass (due by January 3rd),
   queued with the shipped flow reviews as its evidence. Legibility (STALE, never worked) scored
   8.5 tonight and stays deferred as written above.
-- Deck Reel: still rendering at ship in out/2026-12-28/room/ (a producer owns it). Rounds, Gemini
-  takes, sound_check and motion_check are not in yet. Recorded pending in run_state; it lands in
-  a follow-up commit after this merge.
+- Deck Reel: still rendering at ship, so it landed in a follow-up commit after the merge.
+  RELEASED AT THE REVIEW CAP, NOT ON A PASS. The final cut (cut 2, d0ca77bd) scored 70 of 85
+  with one craft hard fail, D2: in s5-a (23.45 to 24.78 s) the reader holds one open-palm pose
+  for 1.3 s and the planned tap on "days" never happens. Two cuts were judged. Cut 1 (32572950)
+  hard failed T5 (the 69 + 69 = 138 numbers at about 84 px, under 90), and cut 2 fixed it at
+  140 px. AI tells failing: no_generic_people and polish, both on the same s5-a reader shot.
+  The plan scored 74 against a best of 77 and was released at its cap too. Still failing on the
+  final cut: stake_line (no line says what being under the rule costs), links_but_therefore
+  (b2 links AND THEN) and one_fact_per_sentence (l5 carries the window and the webinar).
+  Gemini takes 10 of 18, revoices 0. sound_check and motion_check pass on the tall, square and
+  voice-only cuts (-15.9 LUFS, voice 21.7 dB over music). Track Cool Hard Facts (MacLeod),
+  already in the music log for deck 2026-12-28. Records in runs/2026-12-28/reel/ and
+  narration.json; the mp4s stay in out/2026-12-28/room/build/ as on every earlier run.
+  Social delivery receipts are recorded separately.
 - Velocity: 0 of the 3 owed posts were made tonight. Four sweeps found no fresh story, and the one
   fresh story (the DOE rule, sweep 3) went to the deck. Reported plainly; queued as the ladder
   tie-break item below.
