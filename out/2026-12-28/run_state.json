@@ -127,8 +127,19 @@
       "note": "8.895 against 7.7, ship gate PASS, no hard fails."
     },
     "ship": {
-      "status": "in_progress",
-      "note": "Phase 11 runner, 2026-12-29."
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-28/",
+        "docs/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/captions.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md",
+        "assets/js/akrailbelt.js"
+      ],
+      "note": "Site built at 2026-12-29 (main stamp). Step 3a prune_runs skipped: it deletes from runs/ of other dates, which this runner may not touch (auto mode denied). No docket alerts due."
     },
     "upgrade": "pending",
     "gmail": "pending",

@@ -248,3 +248,47 @@ The video-judge scores (`submit score briefs/results/reel_room3_video-judge_plan
 - Captions drop "public" in the s5-b chunk to fit 42 characters. The burned captions come from the timing cards, not from caption_chunk.
 ### Gemini takes left
 10 of 18 spent, none this pass. No revoices used. Track cool_hard_facts.
+
+## PASS 5, round 3 score, fact fixes, STOPPED at a new plan score (velocity-producer, 2026-12-29)
+### Done
+- `submit notes fact-checker briefs/results/reel_room3_fact-checker.json` accepted (0 notes). `submit score briefs/results/reel_room3_video-judge_plan.json`
+  accepted unedited, "notes" key included: total 77, no hard fails, released_at_cap ("review reached ten percent of the run's spend ..."), round render,
+  `approved` exited 0 on plan sha 57a28052....
+- The judge's three fact points fixed in V147Grid.tsx (pass 4 copy: build/r3/V147Grid_pass4.tsx) and in the plan (build/fix_plan_r4.py; pass 4 plan
+  build/r3/scene_plan_pass4.json):
+  (a) s4/s5-b DEFINITIONS lists only BULK-POWER SYSTEM (C90) as a defined term, then two unreadable grey rows. ASSOCIATED ARTICLE is gone.
+  (b) SUPER INTELLIGENCE sits on a separate search slip (magnifier, pale blue) lying across the foot of the page, outside the list. It slides up on 'terms',
+      a gold scan line runs down the list and lights no row just before 'never', NOT DEFINED strikes the slip on 'never', and the query lights gold on 'Super'.
+  (c) s1-c quotes C90's exact words: "...transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, ..." (50 px).
+- Cheap fixes, no spoken word changed: the s3-b hedge tag lands on 'may' (15.915 s, plan cq at_s) and is up about 1.45 s before the 17.36 cut. In s5-a the
+  card ends under its bar (y 725) and STARTS WHEN PUBLISHED sits on its own plate (y 925 to 1065), so the reader's hand shows when she taps on 'days' (f0730, f0740).
+- Plan sha 8bb4593f...: validate PASS (2 T6 notes: the exact quote is 17 words, cq2 is 7), film_preflight 95, pass (links_but_therefore only, as before).
+  Music, cuts and kit.json unchanged. `submit plan` accepted (round animatic). New animatic build/animatic.mp4, 30.97 s, sha256
+  ba447d32df4e2f42735cc99f5c380308eeba0f5444c8306771d8995fc41d4a33. Sound and motion pass, 8 compositions, dominant share 0.194, live motion median 5.0 percent.
+  `submit animatic --stem build/animatic.mp4.voice.flac` accepted ("animatic measured"). Previous animatic: build/r3/animatic_pass4.mp4.
+- Stills: build/stills/index.json, 37 frames from the new film.json (the old 33 plus 480, 500, 588, 592, 730). Old stills are in build/r3/stills_pass4/.
+
+### Where the room stands (director_room.py status)
+Round room, review_round 2, round_cap 2. `approved` exits 1: "the room has not passed this plan (round room)", "scene_plan.json changed after the room
+passed it". The room wants the fact-checker's look (`submit notes fact-checker`) and then a video-judge plan score (`submit score`) on animatic sha ba447d32....
+Per the brief I stopped here. No plan judge brief was written; briefs/reel-room-video-judge-3.md is the template, with result file
+briefs/results/reel_room4_video-judge_plan.json. review_round equals round_cap, so a score with no hard fail should release at cap.
+
+### Next, once `approved 2026-12-28` exits 0 (unchanged render block)
+```
+cd /home/user/alaskaaicarousels
+E=out/velocity/engine/video-engine; B=out/2026-12-28/room/build
+python3 scripts/video_kit.py install --engine $E --custom $B/custom
+python3 scripts/video_kit.py prep --plan out/2026-12-28/room/scene_plan.json --kit $B/kit.json --copy out/2026-12-28/copy.json --out $B/film.json
+python3 scripts/video_kit.py render --engine $E --film $B/film.json --out $B/final_silent.mp4 --concurrency 4
+python3 scripts/video_kit.py voice --film $B/film.json --silent $B/final_silent.mp4 --copy out/2026-12-28/copy.json \
+  --out $B/final.mp4 --lane deck --edition 2026-12-28 --square-out $B/final_square.mp4 --voice-only-out $B/final_voice_only.mp4
+python3 scripts/director_room.py cut 2026-12-28 $B/final.mp4 --square $B/final_square.mp4 --voice-only $B/final_voice_only.mp4
+```
+### Open notes
+- Kit sheet: a plan that changes after a released verdict always goes back through room and score for the deck lane (only velocity skips the room look).
+  The sheet says "From plan, render or cut it moves to animatic" but not that `approved` then needs a new score.
+- Still open from the judge (voice-locked, not fixable in picture): links_but_therefore (AND THEN under a spoken 'But'), stake_line, one_fact_per_sentence.
+  pairs_mean (s2-c to s3-a) is not addressed.
+### Gemini takes left
+10 of 18 spent (reel_voice.spent = (10, 10)), none this pass. Revoices 0 used. Track cool_hard_facts.
