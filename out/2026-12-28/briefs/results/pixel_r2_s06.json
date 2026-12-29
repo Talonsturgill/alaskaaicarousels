@@ -1,0 +1,77 @@
+{
+  "slide": 6,
+  "verdict": "revise",
+  "encoding_reads": "n/a",
+  "transcription": [
+    "06 / 09",
+    "HEALY, LOOKING SOUTH, LATE DECEMBER",
+    "Every mile of it",
+    "clears the floor.",
+    "138 KV LINE . 69 KV FLOOR",
+    "alaskaaihq.com",
+    "63°51'N 148°58'W"
+  ],
+  "transcription_diffs": [],
+  "round1_followup": [
+    {"r1_issue": "major: ridges not modelled as backlit (cause b)", "fixed": "partly", "note": "The crest relief is real now: steep ridges with gullies, not domes. Warm rose rims 3 to 6 px run along most crests (r2c1 and r2c2 tiles, design y 575-700), and the notch glow sits behind them. But the faces toward the lens are still a mid lavender, about #4A5070, nowhere near the planned #1B2C4C to #22345A lee. Haze barely steps the far ridge planes from the near ones. And the flats below are lighter than the ridges, so the frame doesn't read as everything on the camera side being in shadow."},
+    {"r1_issue": "major: stair-stepped shadow patches and smeared blotches (cause d)", "fixed": "partly", "note": "The 10 to 20 px stair-steps above the line are gone, and no aliasing shows in any tile. The smeared blotches remain. There's a dark horizontal smudge just under the line (r2c1, design x 320-460, y 850-880, and r2c2, x 860-1060, y 850-870). Horizontal light and dark strata cross the whole flats (r3c2, design y 950-965, 1015-1030, 1185-1195, 1300-1330), and faint dark smudges sit on the ridge faces (r2c1 design x 150-180, y 620-660; r2c2 x 990-1040, y 620-660). None of these follow the terrain."},
+    {"r1_issue": "major: headline re-break 23/10", "fixed": "yes", "note": "The headline now renders 'Every mile of it' / 'clears the floor.' (16/17), matching copy.json."},
+    {"r1_issue": "polish: flats not graded #2B4066 to #1B2C4C", "fixed": "no", "note": "The flats are still an even lavender, about #4E5880, from the ridge foot to the bottom edge."},
+    {"r1_issue": "polish: glow a radial blob off the notch", "fixed": "mostly", "note": "The glow now sits in a real crest notch at about (930, 595), squashed horizontally. That's right of the dossier's (700, 610), but it reads as a notch now, not a blob."},
+    {"r1_issue": "polish: spruce under fixtures", "fixed": "yes", "note": "Both fixtures now sit on clear ground (r3c1, r3c2)."}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the snow ground: the ridge band (x 0-1080, y 570-820) plus the spruce flats (x 0-1080, y 820-1350), the flats taking the most area",
+      "where": "x 0-1080, y 570-1350",
+      "why": "The ridges now have real relief and warm rim light, a clear step up from round 1. But the deep lee the CRAFT PLAN names isn't there: the faces toward the lens sit at about #4A5070. The flats are the largest area and the plainest thing on the frame, an even lighter lavender (about #4E5880) with horizontal smears. Lighter flats under a sun 3 degrees up behind the range contradict the contre-jour, so the plan's 'camera side in shadow' still doesn't survive the build."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "4a declares the breather and data-breather ratifies it. The band carries events: instanced spruce stands receding in scale, and a near knoll with a lit shoulder and its own tree line (x 0-560, y 1100-1250). The ground runs off the left, right and bottom edges. The tone still misses 4a's #2B4066 to #1B2C4C grade (logged as polish)."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c1/r2c2: x 320-460 and x 860-1060, y 850-880; r3c2: x 540-1080, y 950-1330; r2c1/r2c2 ridge faces x 150-180 and x 990-1040, y 620-660",
+      "why": "I read all six tiles. The stair-step aliasing is gone and the sky and type tiles (r1c1, r1c2) are clean. What remains are soft dark smudges and horizontal light/dark strata on the flats that run straight across the form rather than with the ground. They read as texture or AO noise, not lee. Small dirty smudges also mark the ridge faces."
+    }
+  },
+  "checklist_results": [
+    {"item": "crests rim-lit against a glowing southern sky, the camera side in shadow", "pass": false},
+    {"item": "headline two lines on calm sky, tag one line", "pass": true},
+    {"item": "the line enters at 806 and exits at 784", "pass": true},
+    {"item": "the lower third reads as shadowed modelled ground running off three edges", "pass": false},
+    {"item": "data-breather set on the slide body", "pass": true},
+    {"item": "thumb test: the headline reads at 160 px", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "ridge faces x 0-1080, y 600-820 and flats y 820-1350",
+      "problem": "The camera side isn't in shadow. The ridge lee is about #4A5070, and the flats are lighter still (about #4E5880). The rim light is now right but has nothing dark to read against (cause b).",
+      "fix": "In slide-06's akthree scene, cut the hemisphere/ambient and sky fill (0.35 to about 0.10) and lower exposure on the terrain pass so the lee lands at #1B2C4C to #22345A. Keep the key, sheen and rim as they are. Then add the 4a post grade on the flats: multiply toward #1B2C4C from y 820 (0 percent) to y 1350 (about 45 percent), with hue pulled to about 222 degrees. Assert that mean L of the flats is at least 0.08 below mean L of the ridge band and that the rim-to-lee step is at least 0.30 L."
+    },
+    {
+      "severity": "major",
+      "where": "flats x 320-460 and x 860-1060, y 850-880; strata x 0-1080, y 950-1330 (tiles r2c1, r2c2, r3c2); ridge face smudges x 150-180 and x 990-1040, y 620-660",
+      "problem": "Soft dark smudges and horizontal strata cross the flats without following the terrain, and small dirty smudges sit on the ridge faces (cause d).",
+      "fix": "Remove the blotch/AO noise layer on the terrain material, or set aoMap intensity to 0 on the flats. If the strata come from the fan's row sampling at grazing angles, raise the fan rows from 600 to 1200 near the camera and switch the DEM sampler to bilinear. Let tone vary only through DEM normals: shade = mix(lee, lit, N.L_sky)."
+    },
+    {
+      "severity": "polish",
+      "where": "glow, about (930, 595)",
+      "problem": "The focal notch sits about 230 px right of the dossier's (700, 610), so the eye path from the headline to the notch runs long and right.",
+      "fix": "Optional: rotate the camera bearing about 2 degrees east so the notch lands nearer x 720, or accept the change and record it in the BUILD RECONCILIATION."
+    }
+  ],
+  "strengths": [
+    "The headline break is restored (16/17) and sits on a clean, grained sky. It reads crisply in the 432 px thumb.",
+    "The ridge relief is real now, with warm rose rims on the crests and the glow tucked into a true notch. Keep the key light, sheen and rim settings.",
+    "The line is cased and silhouetted cleanly from 806 to 784.",
+    "The spruce instancing recedes in scale, the knoll gives the lower third an event, and both fixtures now sit on clear ground.",
+    "No aliasing or stair-steps in any native tile."
+  ],
+  "score_0_10": 6.9
+}

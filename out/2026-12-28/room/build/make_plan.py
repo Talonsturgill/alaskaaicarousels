@@ -5,7 +5,7 @@ ROOM = "/home/user/alaskaaicarousels/out/2026-12-28/room"
 BUILD = ROOM + "/build"
 vt = json.load(open(ROOM + "/voice_timing.json"))
 W = vt["words"]
-LEN = vt["length_s"]
+LEN = round(vt["length_s"] + 1.4, 2)  # deck_reel needs the last line to end 1.3 s before the film ends
 
 
 def wt(line, word, occ=0):
@@ -73,14 +73,12 @@ def dur(sid):
 SH = {}
 # ---- line 1
 p = wt(0, "Sixty-nine") + 0.3
-SH["s1-a"] = S(framing="medium close", scene="meter",
+SH["s1-a"] = S(framing="medium close", scene="board",
     purpose="Opens on the number itself as a needle the viewer watches reach the floor.",
-    what_the_viewer_sees="A voltage gauge needle swings up and stops on a 69 kV floor mark while a reader watches.",
+    what_the_viewer_sees="A voltage dial needle sweeps up, a blue arc filling behind it, and stops on a gold 69 kV floor mark as the readout 69 kV lands.",
     what_it_adds_beyond_the_words="The floor is a needle mark on a dial, a threshold you can see crossed.",
     action={"who": "gauge needle", "verb": "swings to the floor mark", "peak_s": p, "peak_word": "Sixty-nine"},
-    characters=[ch("reader", "kilovolts", "looks up at the needle", wt(0, "kilovolts") + 0.1,
-                   "Find out what the new rule reaches.", "The rule is a draft nobody has read yet.", "E3",
-                   "Already at the dial when the film starts.")],
+    characters=[],
     props_and_labels=[lab("g69", "Sixty-nine kilovolts", "69 kV")],
     camera={"angle": "close", "move": "hold", "motivated_by": "The needle is the hook and must read at once.", "easing": "standard"},
     carry_into_next_cut="The needle's stop carries into the map's first line.",
@@ -88,9 +86,9 @@ SH["s1-a"] = S(framing="medium close", scene="meter",
     sound=[sfx("needle tick on the floor mark", p, "The number lands as the needle stops.", "tick")],
     caption_chunk="69 kilovolts or more")
 p = wt(0, "Alaska") + 0.2
-SH["s1-b"] = S(framing="wide", scene="map",
+SH["s1-b"] = S(framing="wide", scene="board",
     purpose="Names the place the rule reaches by drawing Alaska as the needle lands.",
-    what_the_viewer_sees="The outline of Alaska traces itself in white on the dark board.",
+    what_the_viewer_sees="The outline of Alaska traces itself in white on the dark board, then LINES RATED 69 kV AND UP lands below.",
     what_it_adds_beyond_the_words="The whole state drawn, coast first, so Alaska is a shape, not only a word.",
     action={"who": "Alaska outline", "verb": "traces its coastline", "peak_s": p, "peak_word": "Alaska"},
     characters=[],
@@ -103,10 +101,10 @@ SH["s1-b"] = S(framing="wide", scene="map",
 p = wt(0, "draft") + 0.05
 SH["s1-c"] = S(framing="medium", scene="doc",
     purpose="Shows the rule as a document still in draft, stamped so nobody reads it as final.",
-    what_the_viewer_sees="A DOE official points to a proposed rule notice as a DRAFT stamp lands on it.",
+    what_the_viewer_sees="A DOE official presents a proposed rule page, Securing the U.S. Bulk-Power System, as a DRAFT stamp lands on it.",
     what_it_adds_beyond_the_words="The rule's real title on the page and a stamp that says it is not final.",
     action={"who": "DRAFT stamp", "verb": "strikes the notice", "peak_s": p, "peak_word": "draft"},
-    characters=[ch("official", "rule", "points to the notice", wt(0, "rule") + 0.1,
+    characters=[ch("official", "rule", "presents the page", wt(0, "rule") + 0.1,
                    "Put the grid rule on the table.", "It is only a proposal.", "E3", "Standing at the notice when we cut in.")],
     props_and_labels=[lab("n1", "federal grid rule", "PROPOSED RULE"), lab("n1-stamp", "draft", "DRAFT")],
     camera={"angle": "insert", "move": "push", "motivated_by": "Into the stamp the voice names.", "easing": "decel"},
@@ -116,35 +114,35 @@ SH["s1-c"] = S(framing="medium", scene="doc",
     caption_chunk="a new draft federal grid rule")
 # ---- line 2
 p = wt(1, "Healy") + 0.05
-SH["s2-a"] = S(framing="medium close", scene="map",
+SH["s2-a"] = S(framing="medium close", scene="board",
     purpose="Plants the two ends of AEA's line on the real map so 138 has a place.",
-    what_the_viewer_sees="Pins drop on Willow and then on Healy, and an AEA tag lights beside them.",
+    what_the_viewer_sees="The map pushes in on the Railbelt, pins drop on Willow and then Healy, and an AEA, ALASKA INTERTIE tag lights below.",
     what_it_adds_beyond_the_words="Where the two towns sit on the state, plotted from the gazetteer.",
     action={"who": "Healy pin", "verb": "drops onto the map", "peak_s": p, "peak_word": "Healy"},
     characters=[],
-    props_and_labels=[lab("caea", "AEA's Willow to Healy line", "AEA", wt(1, "line") + 0.05), lab("pin-willow", "Willow"), lab("pin-healy", "Healy")],
+    props_and_labels=[lab("caea", "AEA's Willow to Healy line", "AEA, ALASKA INTERTIE", wt(1, "line") + 0.05), lab("pin-willow", "Willow"), lab("pin-healy", "Healy")],
     camera={"angle": "medium", "move": "push", "motivated_by": "In on the Railbelt where the pins land.", "easing": "standard"},
     carry_into_next_cut="The Healy pin hands off to the gauge reading its line.",
     transition="cut",
     sound=[sfx("pin drop", p, "The second town lands on the map.", "pop")],
     caption_chunk="AEA's Willow to Healy line")
 p = wt(1, "thirty-eight") + 0.1
-SH["s2-b"] = S(framing="close", scene="compare",
+SH["s2-b"] = S(framing="close", scene="board",
     purpose="Reads AEA's own figure for the line as a second needle passing the floor.",
-    what_the_viewer_sees="A second gauge labelled AEA swings its needle past 69 to 138 kV.",
+    what_the_viewer_sees="Close on the dial, a gold needle climbs past the 69 floor to a 138 mark and the readout turns to 138 kV, AEA, ALASKA INTERTIE.",
     what_it_adds_beyond_the_words="The unit and the source, kV and AEA, under a needle that climbs.",
     action={"who": "AEA gauge needle", "verb": "climbs to 138", "peak_s": p, "peak_word": "thirty-eight"},
     characters=[],
-    props_and_labels=[lab("g138", "one thirty-eight"), lab("c138", "at one thirty-eight", "138 kV, AEA")],
+    props_and_labels=[lab("g138", "one thirty-eight"), lab("c138", "at one thirty-eight", "138 kV")],
     camera={"angle": "close", "move": "hold", "motivated_by": "The figure has to be read, not chased.", "easing": "standard"},
     carry_into_next_cut="The needle's stop carries into the wide of both dials.",
     transition="cut on action",
     sound=[],
     caption_chunk="one thirty-eight sits")
 p = wt(1, "twice") + 0.05
-SH["s2-c"] = S(framing="wide", scene="compare",
+SH["s2-c"] = S(framing="wide", scene="board",
     purpose="Sets the two dials side by side so twice the floor is a visible ratio.",
-    what_the_viewer_sees="The 69 kV floor dial and the 138 kV AEA dial side by side, a tag reading twice the floor.",
+    what_the_viewer_sees="Wide on the dial, the 0 to 69 span glows and an equal gold span sweeps 69 to 138, then TWICE THE FLOOR lands.",
     what_it_adds_beyond_the_words="Both needles in one frame, one exactly double the other.",
     action={"who": "twice tag", "verb": "lights between the dials", "peak_s": p, "peak_word": "twice"},
     characters=[],
@@ -170,9 +168,9 @@ SH["s3-a"] = S(framing="medium", scene="doc2",
     sound=[],
     caption_chunk="the draft says Super Intelligence")
 p = wt(2, "controls") + 0.05
-SH["s3-b"] = S(framing="medium close", scene="grid",
+SH["s3-b"] = S(framing="medium close", scene="board",
     purpose="Draws the case the preamble means, an SI tool inside the controls that run grid gear.",
-    what_the_viewer_sees="A grid control machine starts running as an SI application tag clips onto it.",
+    what_the_viewer_sees="A grid control console under DOE SAYS IN THE PROPOSAL, an SI APPLICATION tag drops into its slot and the breakers flip and light.",
     what_it_adds_beyond_the_words="The SI sits inside operating equipment, not on a laptop beside it.",
     action={"who": "control machine", "verb": "starts running its gear", "peak_s": p, "peak_word": "controls"},
     characters=[],
@@ -183,9 +181,9 @@ SH["s3-b"] = S(framing="medium close", scene="grid",
     sound=[],
     caption_chunk="tools built into grid controls")
 p = wt(2, "conditions") + 0.1
-SH["s3-c"] = S(framing="wide", scene="grid",
+SH["s3-c"] = S(framing="wide", scene="board",
     purpose="Lands the hedge so the viewer hears may, not is.",
-    what_the_viewer_sees="The running machine and a conditions tag that lands under it.",
+    what_the_viewer_sees="The lit console pulls back and MAY QUALIFY, WITH CONDITIONS lands under it, over IF THE RULE'S OTHER TESTS ARE MET.",
     what_it_adds_beyond_the_words="It may qualify only if the rule's other conditions are met.",
     action={"who": "conditions tag", "verb": "lands under the machine", "peak_s": p, "peak_word": "conditions"},
     characters=[],
@@ -197,7 +195,7 @@ SH["s3-c"] = S(framing="wide", scene="grid",
     caption_chunk="may count too, with conditions")
 # ---- line 4
 p = wt(3, "list") + 0.1
-SH["s4-a"] = S(framing="close", scene="defs",
+SH["s4-a"] = S(framing="close", scene="board",
     purpose="Opens the draft's own definitions list so the viewer can scan it.",
     what_the_viewer_sees="A definitions page cascades its real terms, associated article, bulk power system, covered transaction.",
     what_it_adds_beyond_the_words="The actual terms the list does define.",
@@ -229,26 +227,25 @@ SH["s4-b"] = S(framing="medium", scene="defs",
 p = wt(4, "sixty") + 0.05
 SH["s5-a"] = S(framing="medium", scene="comment",
     purpose="Turns the viewer into the actor, a reader who can write in during the window.",
-    what_the_viewer_sees="The reader taps a comment window tag that reads 60 days after publication.",
+    what_the_viewer_sees="The reader taps a comment window card as 60 DAYS lands and a gold bar fills from publication to day 60.",
     what_it_adds_beyond_the_words="The clock starts at publication, with no end date printed.",
     action={"who": "comment window tag", "verb": "opens on sixty", "peak_s": p, "peak_word": "sixty"},
     characters=[ch("reader", "write", "taps the comment tag", wt(4, "write") + 0.1,
                    "Write in before the window shuts.", "No end date is printed yet.", "E2", "Walks in to the tag to act.")],
-    props_and_labels=[lab("c60", "sixty days", "60 DAYS AFTER PUBLICATION")],
+    props_and_labels=[lab("c60", "sixty days", "60 DAYS")],
     camera={"angle": "medium", "move": "hold", "motivated_by": "The reader's tap is the action.", "easing": "standard"},
     carry_into_next_cut="The reader's tap carries back to the dial.",
     transition="cut on action",
     sound=[],
     caption_chunk="60 days to write in")
 p = wt(4, "January") + 0.05
-SH["s5-b"] = S(framing="medium close", scene="meter",
+SH["s5-b"] = S(framing="medium close", scene="board",
     purpose="Pays off with the one date the viewer can act on, back at the dial from frame 0.",
-    what_the_viewer_sees="The reader nods at the 69 kV gauge as a webinar January 27th tag lights below it.",
+    what_the_viewer_sees="Back on the 69 kV dial from frame 0, a WEBINAR tag lights under the readout and JANUARY 27TH fills in on the date.",
     what_it_adds_beyond_the_words="The date sits under the same needle that opened the film.",
     hold="payoff hold on the webinar date and the 69 kV needle",
-    action={"who": "webinar tag", "verb": "lights under the gauge", "peak_s": p, "peak_word": "January"},
-    characters=[ch("reader", "webinar", "nods at the dial", wt(4, "webinar") + 0.05,
-                   "Mark the date.", "The rule could still change.", "E1", "Carries over from the comment tag, already in frame.")],
+    action={"who": "webinar date", "verb": "fills in on the tag", "peak_s": p, "peak_word": "January"},
+    characters=[],
     props_and_labels=[lab("g69", "public webinar"), lab("cweb", "webinar January twenty-seventh", "WEBINAR JANUARY 27TH")],
     camera={"angle": "close", "move": "hold", "motivated_by": "The payoff holds still on the date.", "easing": "standard"},
     carry_into_next_cut="The gauge and the reader settle into frame 0's framing and the film loops.",
@@ -302,7 +299,7 @@ plan = {
     "notes": "Weighed three pictures for the floor (dial needle, ruler, water line); the dial carries 69 and 138 on one scale. No route, towers or substations are drawn: Willow and Healy are pins only. SI strings are preamble language.",
     "beats": beats,
     "music": dict(old.get("music", {}), edits_on_downbeats=True),
-    "ending": {"last_line_id": "l5", "loops_to_frame_0": "The reader and the 69 kV gauge in frame 0's framing return."},
+    "ending": {"last_line_id": "l5", "loops_to_frame_0": "The 69 kV gauge in frame 0's framing returns."},
     "length_s": LEN,
 }
 json.dump(plan, open(ROOM + "/scene_plan.json", "w"), indent=1)

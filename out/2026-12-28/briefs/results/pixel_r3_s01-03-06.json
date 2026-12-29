@@ -1,0 +1,123 @@
+[
+  {
+    "slide": 1,
+    "verdict": "ship",
+    "encoding_reads": "n/a (no field 11a wordless claim on this slide)",
+    "transcription": ["ALASKA.AI", "UPDATE OF NO.54", "01 / 09", "69 kV", "DOE's draft rule", "now names Alaska.", "WILLOW END", "alaskaaihq.com", "61°45'N 150°02'W"],
+    "transcription_diffs": [
+      {"expected": "WILLOW", "rendered": "WILLOW END", "severity": "minor"}
+    ],
+    "prior_findings": [
+      {"finding": "r2 major: no rose first light, uniform pale lavender massif", "status": "FIXED", "note": "The summit and upper massif now take a rose key (about #E3B9C4 at the summit, x 540-850, y 605-700, r2c2). The lower ranges and the foothills sit in cool #3B5A8C-ish lee, and haze grades the base. The focal event reads at the 432 px thumb."},
+      {"finding": "r2 major: vertical striations on Denali faces", "status": "FIXED", "note": "The faces now carry soft gully shading that runs with the slope (r2c2). No column stripes are visible at 100 percent. Two tiny dark slivers on the summit plateau (about x 550-565, y 652 and x 735-750, y 655) read as crevasse shadow, not artifact."},
+      {"finding": "r2 polish: drift crests dead parallel (satin)", "status": "PARTLY FIXED", "note": "The crests now lean a few degrees and some terminate (r3c1, r3c2), but the field still reads more as draped satin than sastrugi."},
+      {"finding": "r2 polish: straight shoreline at y 745-760", "status": "NOT FIXED", "note": "The tree base still meets the snow on a near-level line, now softened by a pale ground-haze band. Acceptable."},
+      {"finding": "r2 polish: sky grain rows and star ring", "status": "FIXED", "note": "The stars are gone, and r1c1 and r1c2 show a clean dithered gradient with no rows."}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the snow plane by area (x 0-1080, y 750-1350); the plan's hero is the Alaska Range and Denali massif (x 0-1080, y 600-760)", "where": "range x 0-1080, y 600-760; snow x 0-1080, y 750-1350", "why": "The massif now has what its CRAFT PLAN row names: a rose-lit summit against cool lee, haze over the base, and spruce occluding the foot. The snow plane is modelled, with lit crests, soft lee and a grade toward the bottom edge. Neither is a flat fill."},
+      "c": {"ok": true, "where": "y 900-1350, x 0-1080 (r3c1, r3c2)", "why": "As 4a promised, the band carries drift relief with lee in every trough and a grade from about #2B3358 down to #1B2240 at the edge. It runs off three edges and is defocused. The event density is modest but real."},
+      "d": {"ok": true, "where": "all six tiles read", "why": "No banding in the dithered sky (r1c1, r1c2), no stripes on the range faces, no stair-stepping on the spruce or the line (r2c1, r2c2), and no seam or streak in the snow (r3c1, r3c2). The crops are present and current."}
+    },
+    "checklist_results": [
+      {"item": "Denali's summit lit rose at about (640, 605), the lowland below in cool lee", "pass": true},
+      {"item": "nothing but graded sky under the numeral, headline and kicker", "pass": true},
+      {"item": "headline in exactly two lines, within 20 percent in length", "pass": true},
+      {"item": "gold only on \"Alaska\" and the counter tick", "pass": true},
+      {"item": "the line enters at y 812 at the WILLOW dot and exits right at y 790", "pass": true},
+      {"item": "the snow foreground runs off the left, right and bottom edges, drifts visibly modelled", "pass": true},
+      {"item": "thumb test: numeral and headline read at 160 px", "pass": true},
+      {"item": "cover word count 11", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "snow field, y 820-1350", "problem": "The drifts still read as draped satin more than wind-carved sastrugi. Not worth a round tonight.", "fix": "Optional, at the next machine pass: add a crossing low-amplitude ridged octave at about 30 degrees to the main wind azimuth so the crests break and terminate more often."}
+    ],
+    "strengths": [
+      "The rose summit against cool lower ranges: the cover's focal event now lands at the thumb",
+      "The clean dithered sky under 69 kV and the two-line headline, with gold disciplined to Alaska and the tick",
+      "Dark, tiered, varied spruce silhouettes occluding the range foot",
+      "The dark graded snow keeps the frame's bright mass up top",
+      "The cased line from the WILLOW END dot exits right and chains to 02"
+    ],
+    "score_0_10": 8.5
+  },
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": ["AEA'S ALASKA INTERTIE", "03 / 09", "One 170-mile line", "runs at 138 kV.", "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.", "ENDS ONLY", "ROUTE NOT DRAWN", "DENALI", "HEALY", "WILLOW", "alaskaaihq.com", "61°45'N 150°02'W"],
+    "transcription_diffs": [
+      {"expected": "ENDS ONLY . ROUTE NOT DRAWN", "rendered": "ENDS ONLY / ROUTE NOT DRAWN (two lines, separator dropped)", "severity": "minor"}
+    ],
+    "prior_findings": [
+      {"finding": "r2 major: no warm low-sun key", "status": "FIXED", "note": "The open snow now reads warm cream (about #EDE2DC), with cool blue lee rims along the stand edges. This is the brightest frame, as planned."},
+      {"finding": "r2 major: no lit height fog, Susitna bottom or north cast shadows", "status": "PARTLY FIXED", "note": "Cast shadows now read as dark blue rims on the north edges of the rises and stands (r3c2, x 600-1080, y 1020-1250). There is still no lit height fog and no river bottom anywhere in y 700-860. The ground haze sits only at the range foot (y 660-680). Checklist item 2 still fails."},
+      {"finding": "r2 major: horizontal streak defocus, sharp instances over blurred ground", "status": "PARTLY FIXED", "note": "The spruce and the ground now share one focal plane. But the open snow patches still carry horizontal smear streaks (r3c1 x 0-100, y 1000-1230; r3c2 x 540-960, y 1090-1250), so the snow interiors look motion-blurred while the stand edges are crisp."},
+      {"finding": "r2 polish: hard plate with halo, clipped panhandle, labels touching edge", "status": "FIXED", "note": "The plate is now feathered and holds the whole state (Aleutians and panhandle), and all three labels clear the edge."},
+      {"finding": "r2 polish: striations in the far plain", "status": "NOT FIXED", "note": "Fine horizontal striations remain at y 690-780 (r2c1, r2c2). At that range they are tolerable."}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the Susitna lowland render, x 0-1080, y 675-1350", "where": "x 0-1080, y 675-1350", "why": "The warm key, the stands and the north cast rims now survive. The CRAFT PLAN row's lit height fog in the river bottoms still does not, and the snow patches render smeared rather than modelled. On the deck's declared masterful depth frame, that is short of best-modelled."},
+      "c": {"ok": true, "where": "y 900-1350, x 0-1080 (r3c1, r3c2)", "why": "This is the nearest modelled ground: spruce stands with cast-shadow rims, open snow, and the feathered inset, running off three edges. It has events and tone."},
+      "d": {"ok": false, "where": "r3c1 x 0-100, y 1000-1230; r3c2 x 540-960, y 1090-1250; r2c1/r2c2 y 690-780", "why": "I read all six tiles. Horizontal smear streaks run across the open snow patches instead of with the form, which reads as directional blur or fan-row stretch. The far plain carries faint row striations. The sky, the type and the inset are clean. The crops are present and current."}
+    },
+    "checklist_results": [
+      {"item": "cast shadows run north from rises in the focal band, visible at 432 px", "pass": true},
+      {"item": "lit height fog in the river bottom, haze grading the range", "pass": false},
+      {"item": "the near plane is defocused and runs off three edges", "pass": true},
+      {"item": "the inset shows Willow, Healy and Denali at gazetteer points and NO line between Willow and Healy", "pass": true},
+      {"item": "345 kV appears once, as AEA's description, with no \"built for\" or \"designed for\"", "pass": true},
+      {"item": "all text above the line ends by y 690 on graded sky", "pass": true},
+      {"item": "the line enters at 772 and exits at 790", "pass": true},
+      {"item": "this is the brightest frame on the contact sheet", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "open snow patches, r3c1 x 0-100, y 1000-1230 and r3c2 x 540-960, y 1090-1250", "problem": "Horizontal smear streaks run through the snow interiors (cause d). The stand edges are crisp, so this isn't depth of field. It is snow shading or detail sampled along the fan's rows at a grazing angle.", "fix": "In slide-03: sample the snow albedo and detail normal in world XZ (not fan UV), and raise RB.fan distance rows near the camera from 720 to 1440 over 1.5-6 km. If any residual separable blur pass is still applied to the terrain colour target, delete it."},
+      {"severity": "major", "where": "focal band, x 0-1080, y 700-860", "problem": "There is no lit height fog in the river bottoms (checklist item 2, the CRAFT PLAN row). The only haze is a strip at the range foot.", "fix": "In slide-03's terrain shader: fog factor = 1 - exp(-0.0004 x max(0, 160 - worldY) x viewDist/1000), mixed toward #C9D6E6 scaled by the key (N.L ignored), so the Susitna bottom and its sloughs glow as soft pale bands between y 720 and 840. Keep it off fragments above 220 m ASL."}
+    ],
+    "strengths": [
+      "The warm low-sun key and the cool blue north cast rims: the frame finally reads as lit country",
+      "The feathered inset with the whole state, three gazetteer points and no route",
+      "The headline and body on clean graded sky with strong contrast",
+      "Spruce instancing at a believable scale, sharing the ground's focal plane",
+      "The brightest frame on the contact sheet"
+    ],
+    "score_0_10": 7.4
+  },
+  {
+    "slide": 6,
+    "verdict": "ship",
+    "encoding_reads": "n/a",
+    "transcription": ["06 / 09", "HEALY, LOOKING SOUTH, LATE DECEMBER", "Every mile of it", "clears the floor.", "138 KV LINE . 69 KV FLOOR", "alaskaaihq.com", "63°51'N 148°58'W"],
+    "transcription_diffs": [],
+    "prior_findings": [
+      {"finding": "r2 major: camera side not in shadow (lee #4A5070, flats lighter)", "status": "FIXED", "note": "The lee faces are now about #3E3D52, the flats grade darker still to about #23263E at the bottom edge, and the rose rims read against them (r2c1, r2c2). The contre-jour logic holds."},
+      {"finding": "r2 major: smudges and horizontal strata on flats and ridge faces", "status": "PARTLY FIXED", "note": "The dark smudges under the line and on the ridge faces are gone. Very faint horizontal tonal bands remain on the flats (r3c2, y 950-1010), but they are soft enough to read as swales under haze. A pale diagonal streak on the near ridge (r2c1, about x 185-240, y 700-740) reads as a snow gully. Polish only."},
+      {"finding": "r2 polish: notch right of dossier (930, 595)", "status": "NOT FIXED (accepted)", "note": "The notch still sits at about (930, 595). It reads as a real notch, and the eye path works. Record it in BUILD RECONCILIATION."}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the ridge band (x 0-1080, y 570-820), with the shadowed flats (x 0-1080, y 820-1350) taking the most area", "where": "x 0-1080, y 570-1350", "why": "The ridges carry rim light on the crests, deep lee toward the lens, haze stepping each farther plane, and the glow behind the notch, as the CRAFT PLAN row names. The flats are graded shadowed ground with instanced spruce and a modelled knoll."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "4a declares the breather and data-breather ratifies it. The band carries modelled ground anyway: the knoll's shoulder and tree line (x 0-560, y 1100-1250), receding spruce stands, and a grade to the bottom edge running off three edges."},
+      "d": {"ok": true, "where": "all six tiles read; r3c2 y 950-1010 faint banding noted as polish", "why": "There is no stair-stepping, no seam and no smudge. The sky dither is clean in r1c1 and r1c2, and the crest rims are smooth in r2c1 and r2c2. The faint strata on the flats are under the threshold of an artifact at 100 percent. The crops are present and current."}
+    },
+    "checklist_results": [
+      {"item": "crests rim-lit against a glowing southern sky, the camera side in shadow", "pass": true},
+      {"item": "headline two lines on calm sky, tag one line", "pass": true},
+      {"item": "the line enters at 806 and exits at 784", "pass": true},
+      {"item": "the lower third reads as shadowed modelled ground running off three edges", "pass": true},
+      {"item": "data-breather set on the slide body", "pass": true},
+      {"item": "thumb test: the headline reads at 160 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "flats, r3c2 x 540-1080, y 950-1010", "problem": "Very faint horizontal tonal bands. Not worth a round.", "fix": "Optional: raise the fan rows near the camera or add 1 LSB dither to the flats grade."}
+    ],
+    "strengths": [
+      "The rose rim light on the crests against dark lee: real contre-jour",
+      "The warm notch glow, restrained, with no blowout",
+      "The flats now graded darker than the ridges, with the knoll and spruce giving the breather quiet events",
+      "The headline 16/17 break on a clean dithered sky that reads in the thumb",
+      "The cased line silhouetted from 806 to 784"
+    ],
+    "score_0_10": 8.5
+  }
+]

@@ -12,7 +12,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#050B1A}
 #ask{left:96px;top:380px;width:604px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 60,"WONK" 0;font-size:40px;line-height:50px;color:#F4F8FF}
 #mark{left:96px;top:514px;font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:30px;letter-spacing:.04em;color:#B8C7DA;font-variation-settings:"opsz" 36}
 .lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#8FA3BC;white-space:nowrap}
-#lab{padding:4px 10px;background:rgba(5,11,26,.86);color:#B8C7DA}
+#lab{padding:10px 22px;background:radial-gradient(closest-side,rgba(5,11,26,.82) 55%,rgba(5,11,26,0));color:#B8C7DA}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
@@ -39,11 +39,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#050B1A}
 <script src="@@ASSETS@@/js/akrailbelt.js"></script>
 <script>
 /* SLIDE 09, THE CLOSE. The flag's own stars over the line's far end, as an
- * observer at Healy sees them at 17:10 AKST on December 29th: Polaris and the
+ * observer at Healy sees them at 16:25 AKST on December 29th: Polaris and the
  * seven of the Dipper at their J2000 positions (precession ignored, under 0.4
  * degrees), turned to altitude and azimuth for Healy, drawn in an azimuthal
- * equidistant projection centred at azimuth 26, altitude 45, 13.6 px a degree,
- * its centre placed so Polaris stands just right of the ask. The phantom Dipper
+ * equidistant projection centred on Polaris itself, 11 px a degree, so both
+ * pointer pairs project straight, Polaris placed just right of the ask. The phantom Dipper
  * is the same seven stars at the same clock time 60 days on (the comment
  * window), 59.1 degrees further round Polaris, dashed. The hour, the projection
  * and the background field are [design]; the hour and scale were searched so
@@ -53,8 +53,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#050B1A}
 const SEED = RB.SEED + 9;
 const D = Math.PI / 180;
 const OBS = { lat: 63.8569444, lon: -148.9661111 };
-const PROJ = { az0: 26, alt0: 45, k: 13.6, polarisX: 750 };
-const UTC = Date.UTC(2026, 11, 30, 2, 10);          /* 17:10 AKST, December 29th */
+const PROJ = { az0: 26, alt0: 45, k: 11, polarisX: 746, polarisY: 390 };
+const UTC = Date.UTC(2026, 11, 30, 1, 25);          /* 16:25 AKST, December 29th */
 const FLAG = [
   ['Polaris', 2 + 31 / 60 + 49.1 / 3600, 89 + 15 / 60 + 51 / 3600, 1.98],
   ['Dubhe', 11 + 3 / 60 + 43.7 / 3600, 61 + 45 / 60 + 3 / 3600, 1.79],
@@ -75,13 +75,13 @@ function altaz(raH, decD, ms) {
   const az = Math.atan2(-Math.sin(H) * Math.cos(d), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(H));
   return [alt / D, ((az / D) % 360 + 360) % 360];
 }
-let DX = 0;
+let DX = 0, DY = 0;
 function proj(alt, az) {
   const a = alt * D, A = az * D, a0 = PROJ.alt0 * D, A0 = PROJ.az0 * D;
   const c = Math.acos(Math.max(-1, Math.min(1, Math.sin(a0) * Math.sin(a) + Math.cos(a0) * Math.cos(a) * Math.cos(A - A0))));
   const kk = c < 1e-9 ? 1 : c / Math.sin(c);
   const x = kk * Math.cos(a) * Math.sin(A - A0), y = kk * (Math.cos(a0) * Math.sin(a) - Math.sin(a0) * Math.cos(a) * Math.cos(A - A0));
-  return [540 + DX + x / D * PROJ.k, 675 - y / D * PROJ.k];
+  return [540 + DX + x / D * PROJ.k, 675 + DY - y / D * PROJ.k];
 }
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -95,24 +95,51 @@ window.renderReady = (async () => {
 
   /* ---- the flag stars, now and 60 days on --------------------------------- */
   const pol = altaz(FLAG[0][1], FLAG[0][2], UTC);
+  /* round 1: centred at altitude 45 the projection bent the pointers' great
+   * circle, so Merak through Dubhe aimed 55 px off Polaris. An azimuthal
+   * equidistant projection keeps every great circle through its centre
+   * straight, and both pointer pairs (now and 60 days on) run through Polaris,
+   * so the projection is now centred ON Polaris: both pairs aim true. */
+  PROJ.alt0 = pol[0]; PROJ.az0 = pol[1];
   DX = PROJ.polarisX - proj(pol[0], pol[1])[0];
+  DY = PROJ.polarisY - proj(pol[0], pol[1])[1];
   const now = {}, later = {};
   FLAG.forEach(f => { const q = altaz(f[1], f[2], UTC); now[f[0]] = { p: proj(q[0], q[1]), m: f[3] }; const r = altaz(f[1], f[2], UTC + 60 * 86400000); later[f[0]] = { p: proj(r[0], r[1]), m: f[3] }; });
 
   /* ---- the skyline north of Healy, per bearing --------------------------- */
-  const h0 = RB.heightAt(OBS.lon, OBS.lat) + 2, sky = [];
+  const h0 = RB.heightAt(OBS.lon, OBS.lat) + 2, sky = [], BANDS = [[4000, 12000], [1500, 4000], [500, 1500]], near = BANDS.map(() => []);
   for (let a = PROJ.az0 - 100; a <= PROJ.az0 + 100; a += 0.25) {
     const hz = proj(0, (a + 360) % 360);
     if (hz[0] < -40 || hz[0] > 1120 || hz[1] < 700) continue;   /* the near half of the horizon only */
-    let best = -5;
+    let best = -5; const nb = BANDS.map(() => -30);
     for (let s = 0; s < 260; s++) {
       const d = 400 * Math.pow(300, s / 259), q = RB.dest(OBS.lat, OBS.lon, (a + 360) % 360, d);
       const e = Math.atan2(RB.heightAt(q[1], q[0]) - h0 - RB.drop(d), d) / D;
       if (e > best) best = e;
+      BANDS.forEach((b, j) => { if (d >= b[0] && d <= b[1] && e > nb[j]) nb[j] = e; });   /* the benches, by distance */
     }
-    sky.push(proj(Math.max(0, best), (a + 360) % 360));
+    const hzc = proj(0, (a + 360) % 360);
+    sky.push([...proj(Math.max(0, best), (a + 360) % 360), hzc[1]]);
+    let cap = best; BANDS.forEach((b, j) => { cap = Math.min(cap, nb[j]); near[j].push([...proj(Math.max(-9, cap), (a + 360) % 360), hzc[1]]); });
   }
-  sky.sort((p, q) => p[0] - q[0]);
+  /* round 2 (lead): centred on Polaris the zero-altitude horizon is an arc round
+   * the pole, so the ground read as a bowl. The land is now drawn off a near
+   * level base line through the Healy end (x 300) instead of the arc, and the
+   * DEM's own elevation above that horizon is kept at 2.4x, so the skyline is
+   * the real ridge profile north of Healy, not the projection's curve. The
+   * stars keep the true projection. Recorded in BUILD RECONCILIATION. */
+  {
+    const hzs = sky.map(p => [p[0], p[2]]).sort((p, q) => p[0] - q[0]);
+    let Y300 = hzs[0][1]; for (let i = 1; i < hzs.length; i++) if (hzs[i][0] >= 300) { const t = (300 - hzs[i - 1][0]) / (hzs[i][0] - hzs[i - 1][0]); Y300 = hzs[i - 1][1] + t * (hzs[i][1] - hzs[i - 1][1]); break; }
+    const EX = 2.4, base = x => Y300 - 0.045 * (x - 300);
+    const T = p => [p[0], base(p[0]) + EX * (p[1] - p[2])];
+    for (let i = 0; i < sky.length; i++) sky[i] = T(sky[i]);
+    near.forEach(L => { for (let i = 0; i < L.length; i++) L[i] = T(L[i]); });
+  }
+  sky.sort((p, q) => p[0] - q[0]); near.forEach(L => L.sort((p, q) => p[0] - q[0]));
+  const prof = (L, x) => { for (let i = 1; i < L.length; i++) if (L[i][0] >= x) { const t = (x - L[i - 1][0]) / (L[i][0] - L[i - 1][0]); return L[i - 1][1] + t * (L[i][1] - L[i - 1][1]); } return L[L.length - 1][1]; };
+  /* each nearer plane's top is never above the plane behind it: near ridges hide far ones */
+  const nearY = (j, x) => Math.max(prof(near[j], x), j ? nearY(j - 1, x) : prof(sky, x));
   const skyY = x => { for (let i = 1; i < sky.length; i++) if (sky[i][0] >= x) { const t = (x - sky[i - 1][0]) / (sky[i][0] - sky[i - 1][0]); return sky[i - 1][1] + t * (sky[i][1] - sky[i - 1][1]); } return sky[sky.length - 1][1]; };
 
   /* ---- night sky, horizon glow -------------------------------------------- */
@@ -121,7 +148,11 @@ window.renderReady = (async () => {
   cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
 
   /* ---- the background field: 900 stars to magnitude 5.5, seeded on the sphere */
-  const textRects = ['head', 'ask', 'mark', 'count'].map(id => { const r = $(id).getBoundingClientRect(); return [r.left - 20, r.top - 20, r.right + 20, r.bottom + 20]; });
+  /* the tag beside the phantom Dipper, under its lowest star; placed first so
+   * the field keeps out of it (round 1: two field stars read as punctuation) */
+  const lowY = Math.max(...Object.keys(later).filter(n => n !== 'Polaris').map(n => later[n].p[1]));
+  const tg = $('tag'); tg.style.left = Math.round(984 - tg.offsetWidth) + 'px'; tg.style.top = Math.round(lowY + 26) + 'px';
+  const textRects = ['head', 'ask', 'mark', 'count', 'tag'].map(id => { const r = $(id).getBoundingClientRect(); return [r.left - 20, r.top - 20, r.right + 20, r.bottom + 20]; });
   const inText = (x, y) => textRects.some(r => x > r[0] && x < r[2] && y > r[1] && y < r[3]);
   let brightInText = 0;
   for (let i = 0; i < 900; i++) {
@@ -135,23 +166,115 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.arc(p[0], p[1], r, 0, Math.PI * 2); cx.fill();
   }
 
-  /* ---- the skyline silhouette, snow light on its foot --------------------- */
+  /* ---- the skyline: far ridge graded from its crest, near benches lit -----
+   * round 1: one flat near-black fill with horizontal dash streaks. Now two
+   * layers: the far ridge, #0B1B3A at its crest grading to #050B1A at the
+   * foot, and three nearer bench layers (4 to 12, 1.5 to 4, 0.5 to 1.5 km), each its own silhouette whose top
+   * 20 to 40 px catch snow light (#2B4066, strongest on the foot near the
+   * Healy end), feathered down per column. No stroke texture: the grain tile
+   * is the only texture on the ground. */
+  let crest = 1350; for (let x = 0; x <= 1080; x += 4) crest = Math.min(crest, skyY(x));
   cx.beginPath(); cx.moveTo(-10, 1360); sky.forEach(p => cx.lineTo(p[0], p[1])); cx.lineTo(1090, 1360); cx.closePath();
-  const sg = cx.createLinearGradient(0, 1150, 0, 1350);
-  sg.addColorStop(0, '#0B1B3A'); sg.addColorStop(1, '#050B1A');
+  const sg = cx.createLinearGradient(0, crest, 0, 1350);
+  sg.addColorStop(0, '#0B1B3A'); sg.addColorStop(0.45, '#08142C'); sg.addColorStop(1, '#050B1A');
   cx.fillStyle = sg; cx.fill();
-  cx.save(); cx.clip();
-  for (let i = 0; i < 1400; i++) {            /* faint snow light on the near benches */
-    const x = rnd() * 1080, y0 = skyY(x), y = y0 + 6 + Math.pow(rnd(), 1.6) * (1350 - y0);
-    cx.fillStyle = 'rgba(43,64,102,' + (0.12 + 0.3 * rnd()).toFixed(2) + ')';
-    cx.fillRect(x, y, 6 + 18 * rnd(), 1.2);
-  }
-  cx.restore();
+  /* craft cycle (pixel r2, cause d): the far skyline's edge is stroked BEFORE
+   * the nearer planes fill, so a nearer ridge hides it (was drawn last, across them) */
   cx.strokeStyle = 'rgba(110,134,168,0.35)'; cx.lineWidth = 1;
   cx.beginPath(); sky.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+  cx.beginPath(); cx.moveTo(-10, 1360); sky.forEach(p => cx.lineTo(p[0], p[1])); cx.lineTo(1090, 1360); cx.closePath();
+  cx.save(); cx.clip();
+  const FILL = [['#0B1A37', '#050B1A'], ['#0A1834', '#050A19'], ['#0A1732', '#040918']];   /* each bench darker than the horizon sky, its top lit */
+  BANDS.forEach((band, j) => {
+    cx.beginPath(); cx.moveTo(-10, 1360);
+    for (let x = -10; x <= 1090; x += 2) cx.lineTo(x, nearY(j, x)); cx.lineTo(1090, 1360); cx.closePath();
+    const ng = cx.createLinearGradient(0, crest, 0, 1350);
+    ng.addColorStop(0, FILL[j][0]); ng.addColorStop(1, FILL[j][1]);
+    cx.fillStyle = ng; cx.fill();
+    /* snow light on the bench top, strongest on the foot near the Healy end */
+    for (let x = 0; x < 1080; x += 0.5) {
+      const y = nearY(j, x), drop = y - (j ? nearY(j - 1, x) : skyY(x));
+      if (drop < 1.5) continue;                       /* hidden behind the bench above */
+      const foot = Math.exp(-Math.pow((x - 400) / 260, 2));
+      const a = (0.5 + 0.25 * foot) * Math.min(1, drop / 10), bh = Math.min(drop + 6, 20 + 20 * foot);
+      const lg = cx.createLinearGradient(0, y, 0, y + bh);
+      lg.addColorStop(0, 'rgba(43,64,102,' + a.toFixed(3) + ')'); lg.addColorStop(0.3, 'rgba(43,64,102,' + (a * 0.6).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(43,64,102,0)');
+      cx.fillStyle = lg; cx.fillRect(x, y - 0.5, 0.5, bh + 0.5);
+    }
+    cx.strokeStyle = 'rgba(120,146,182,' + (0.16 + 0.08 * j).toFixed(2) + ')'; cx.lineWidth = 1;
+    cx.beginPath(); for (let x = 0; x <= 1080; x += 2) { const y = nearY(j, x); x ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke();
+  });
+  /* the lit foot: the valley snow under the Healy end holds the sky's light */
+  const fg = cx.createRadialGradient(420, skyY(420) + 110, 20, 420, skyY(420) + 110, 300);
+  fg.addColorStop(0, 'rgba(43,64,102,0.3)'); fg.addColorStop(0.55, 'rgba(43,64,102,0.1)'); fg.addColorStop(1, 'rgba(43,64,102,0)');
+  cx.fillStyle = fg; cx.fillRect(0, crest, 1080, 1350 - crest);
+  /* ---- craft cycle (pixel r2, cause c): the modelled foreground. Two near
+   * slopes off the DEM itself: the ground across the view at 2.5 km and 0.9 km
+   * north of the observer, relief exaggerated, crests near y 1150 and 1235.
+   * Each is filled opaque (far to near), its slope faces lit by the sky glow
+   * from the south-west (left), and its top carries snow light (#2B4066)
+   * feathered down 60 px. Spruce silhouettes stand on the near crest at the
+   * Healy end. */
+  const fgProf = (dN, yC, amp, seed) => {
+    const P = [], hs = [];
+    for (let x = -10; x <= 1090; x += 4) {
+      const off = (x - 540) * dN / 900, q = RB.dest(OBS.lat, OBS.lon, (PROJ.az0 + 360) % 360, dN), r = RB.dest(q[0], q[1], (PROJ.az0 + 90) % 360, off);
+      hs.push(RB.heightAt(r[1], r[0]) + 18 * AK.fbm2(x / 90 + seed, seed, { octaves: 3 }));
+    }
+    const m = hs.reduce((a, b) => a + b, 0) / hs.length, sd = Math.sqrt(hs.reduce((a, b) => a + (b - m) * (b - m), 0) / hs.length) || 1;
+    hs.forEach((h, i) => P.push([-10 + 4 * i, yC - amp * (h - m) / sd]));
+    return P;
+  };
+  /* pixel r4 (cause c): a third, farther transect at 5 km, crest near y 1075, fills the
+   * flat band between the far ridge (about y 995) and the 2.5 km bench */
+  const FG = [fgProf(5000, 1075, 14, 5.3), fgProf(2500, 1160, 16, 3.1), fgProf(900, 1238, 12, 7.7)];
+  const FGC = [['#0B1B39', '#050C1D'], ['#0A1936', '#040A1A'], ['#081631', '#030816']], FGA = [0.35, 0.62, 0.5], FGR = [0.26, 0.34, 0.42];
+  FG.forEach((L, j) => {
+    const top = Math.min(...L.map(p => p[1]));
+    cx.beginPath(); cx.moveTo(-10, 1360); L.forEach(p => cx.lineTo(p[0], p[1])); cx.lineTo(1090, 1360); cx.closePath();
+    const gg = cx.createLinearGradient(0, top, 0, 1350);
+    gg.addColorStop(0, FGC[j][0]); gg.addColorStop(1, FGC[j][1]);
+    cx.fillStyle = gg; cx.fill();
+    cx.save(); cx.clip();
+    /* round 4 (pixel r3, cause d): one smooth filled slope, no per-column
+     * strips. The snow light is the crest profile itself stroked down 60 px in
+     * fading continuous polylines, so it follows the form at every x, full
+     * width; then one pale rim on the crest */
+    const A0 = FGA[j];
+    { const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+      const og = off.getContext('2d'); og.scale(2, 2);
+      const poly = dy => { og.beginPath(); og.moveTo(-10, 1400); L.forEach(p => og.lineTo(p[0], p[1] + dy)); og.lineTo(1090, 1400); og.closePath(); };
+      og.fillStyle = 'rgba(43,64,102,' + A0 + ')'; poly(0); og.fill();
+      og.globalCompositeOperation = 'destination-out'; og.filter = 'blur(48px)'; og.fillStyle = '#000'; poly(52); og.fill();   /* pixel r4: wider feather, no near-vertical falloff edges where the crest drops */
+      og.filter = 'none'; og.globalCompositeOperation = 'source-over';
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore(); }
+    cx.restore();
+    cx.strokeStyle = 'rgba(150,172,204,' + FGR[j] + ')'; cx.lineWidth = 1.2; cx.lineJoin = 'round';
+    cx.beginPath(); L.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+  });
+  /* spruce on the near crest at the Healy end: tiered silhouettes, 16 to 34 px */
+  {
+    const R2 = AK.rng(SEED + 91), L = FG[2];
+    const yAt = x => { const i = Math.max(1, Math.min(L.length - 1, Math.ceil((x + 10) / 4))); const t = (x - L[i - 1][0]) / 4; return L[i - 1][1] + t * (L[i][1] - L[i - 1][1]); };
+    for (let k = 0; k < 9; k++) {
+      const x = 150 + k * 34 + (R2() - 0.5) * 22, h = 16 + 18 * R2(), w = h * 0.34, y = yAt(x) + 3;
+      cx.fillStyle = '#030714';
+      cx.beginPath(); cx.moveTo(x, y - h);
+      for (let t = 1; t <= 4; t++) { const yy = y - h + h * t / 4, ww = w * (0.35 + 0.65 * t / 4); cx.lineTo(x + ww, yy); cx.lineTo(x + ww * 0.45, yy); }
+      cx.lineTo(x + 1, y + 2); cx.lineTo(x - 1, y + 2);
+      for (let t = 4; t >= 1; t--) { const yy = y - h + h * t / 4, ww = w * (0.35 + 0.65 * t / 4); cx.lineTo(x - ww * 0.45, yy); cx.lineTo(x - ww, yy); }
+      cx.closePath(); cx.fill();
+    }
+  }
+  cx.restore();
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, contrast: 1.03, vignette: 0.14 });
   cx.setTransform(2, 0, 0, 2, 0, 0);
+  /* pixel r4 (cause d): one full-width footer gradient under the fixtures, no per-fixture
+   * soft boxes (calmFixtures then measures dark ground and only sets the ink) */
+  { const fz = cx.createLinearGradient(0, 1220, 0, 1350);
+    fz.addColorStop(0, 'rgba(5,11,26,0)'); fz.addColorStop(1, 'rgba(5,11,26,0.7)');
+    cx.fillStyle = fz; cx.fillRect(0, 1220, 1080, 130); }
 
   /* ---- the phantom Dipper: dashed rings and a dashed figure ---------------- */
   cx.setLineDash([5, 5]); cx.strokeStyle = '#5F7391'; cx.lineWidth = 1.5;
@@ -180,10 +303,8 @@ window.renderReady = (async () => {
   const q = pts[pts.length - 3], dx = E[0] - q[0], dy = E[1] - q[1], dl = Math.hypot(dx, dy);
   RB.stroke(cx, [[E[0] - dy / dl * 9, E[1] + dx / dl * 9], [E[0] + dy / dl * 9, E[1] - dx / dl * 9]], {});
   RB.declareLine(9, pts, { noExit: true });
-  const lb = $('lab'); lb.style.left = Math.round(E[0] + 18) + 'px'; lb.style.top = Math.round(E[1] - lb.offsetHeight / 2 - 22) + 'px';
-  /* the tag beside the phantom Dipper, under its lowest star */
-  const lowY = Math.max(...Object.keys(later).filter(n => n !== 'Polaris').map(n => later[n].p[1]));
-  const tg = $('tag'); tg.style.left = Math.round(984 - tg.offsetWidth) + 'px'; tg.style.top = Math.round(lowY + 26) + 'px';
+  /* craft cycle (flow review): HEALY END set right beside the end tick, centred on it */
+  const lb = $('lab'); lb.style.left = Math.round(E[0] + 2) + 'px'; lb.style.top = Math.round(E[1] - lb.offsetHeight / 2) + 'px';
 
   /* ---- declarations --------------------------------------------------------- */
   const A = window.__akAssert = window.__akAssert || [];
@@ -202,7 +323,11 @@ window.renderReady = (async () => {
   A.push({ what: 'the line clears every flag star by 30 px', expect: 0, actual: nearLine, tol: 0, unit: 'stars' });
   const rot = (Math.atan2(later.Dubhe.p[1] - P[1], later.Dubhe.p[0] - P[0]) - Math.atan2(now.Dubhe.p[1] - P[1], now.Dubhe.p[0] - P[0])) / D;
   A.push({ what: 'the phantom Dipper stands about 59 degrees round Polaris (screen angle, projection-bent)', expect: 59.1, actual: Math.abs(((rot + 540) % 360) - 180), tol: 20, unit: 'deg' });
-  A.push({ what: 'the line ends on the horizon near the designed y 1188', expect: 1188, actual: E[1], tol: 60, unit: 'px' });
+  /* round 1 fix: centred on Polaris (so both pointer pairs aim true) the
+   * horizon is a circle round the pole, and at x 300 it stands near y 990, not
+   * the storyboard's 1188; no hour and scale keeps the phantom in frame and the
+   * horizon at 1188 (searched, also in a gnomonic projection). [design] drift. */
+  A.push({ what: 'the line ends on the horizon at the Healy end, between y 940 and 1240', expect: 1090, actual: E[1], tol: 150, unit: 'px' });
   const tr = tg.getBoundingClientRect();
   A.push({ what: 'the tag sits above the skyline', expect: 0, actual: Math.max(0, tr.bottom - skyY(tr.left) + 8), tol: 0, unit: 'px' });
   window.__akMotifs = (window.__akMotifs || []).concat([

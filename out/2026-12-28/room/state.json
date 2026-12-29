@@ -3,12 +3,12 @@
  "version": 1,
  "edition": "2026-12-28",
  "lane": "deck",
- "round": "plan",
+ "round": "animatic",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "8bb4593f67bbd7c3022ad58175cf511bd86c877612127591db50d09a4b3d7120",
  "voice_sha": "eeb4ad9b09403d2952454e9cdd32de89316cdb14a9c5fdc8a1f31ae444091b29",
  "plan_verdict": null,
  "final": {},
@@ -38,10 +38,167 @@
    "voice_sha": "eeb4ad9b09403d2952454e9cdd32de89316cdb14a9c5fdc8a1f31ae444091b29",
    "seconds": 28.97,
    "notes": []
+  },
+  {
+   "at": "2026-12-29T09:03:54Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "57da2ec10adf9e503fc0c712446eab043ecd0c05c7ad2acbdc697cb6109f14ed",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-29T09:03:58Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-29T09:11:39Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 9
+  },
+  {
+   "at": "2026-12-29T09:11:39Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 9
+  },
+  {
+   "at": "2026-12-29T09:11:39Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 2
+  },
+  {
+   "at": "2026-12-29T09:11:52Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 17
+  },
+  {
+   "at": "2026-12-29T09:21:04Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 37
+  },
+  {
+   "at": "2026-12-29T09:21:18Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "d0613902b4b0bae82afceb9ca70504ab945de06af6eac74dd5de4676c0a228e0",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-29T09:33:32Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "ebfc454eeed8f3b1ea876a5faa51fae130a15b6d796429c7bcee42d591e891c1",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-29T09:33:40Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-29T09:37:53Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 53,
+   "hard": [
+    "A9",
+    "T5"
+   ],
+   "review_round": 1
+  },
+  {
+   "at": "2026-12-29T09:49:42Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "435f8471b3161b79f31046c796098c57542a4c6b7a5ac6317d25702b30a4935d",
+   "scored_notes": 2
+  },
+  {
+   "at": "2026-12-29T09:49:47Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-29T09:52:21Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "1c272872792ec8b6dee9112f6a203ef41d7f5b68c443a444e84ac96dd16207db",
+   "scored_notes": 2
+  },
+  {
+   "at": "2026-12-29T09:52:26Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-29T09:58:40Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 1
+  },
+  {
+   "at": "2026-12-29T09:58:54Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 1
+  },
+  {
+   "at": "2026-12-29T10:09:46Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "57a2805205abe4b1914d519abcca8264448ac9f63284e0bb26c76d2e0f5da026",
+   "scored_notes": 2
+  },
+  {
+   "at": "2026-12-29T10:09:52Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-29T10:16:22Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 0
+  },
+  {
+   "at": "2026-12-29T10:16:26Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 77,
+   "hard": [],
+   "review_round": 2
+  },
+  {
+   "at": "2026-12-29T10:22:54Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "8bb4593f67bbd7c3022ad58175cf511bd86c877612127591db50d09a4b3d7120",
+   "scored_notes": 2
   }
  ],
- "review_round": 0,
+ "review_round": 2,
  "cuts": [],
  "panel": "full",
- "voice_lines": 5
+ "voice_lines": 5,
+ "notes_plan_sha": "435f8471b3161b79f31046c796098c57542a4c6b7a5ac6317d25702b30a4935d",
+ "animatic_plan_sha": "57a2805205abe4b1914d519abcca8264448ac9f63284e0bb26c76d2e0f5da026",
+ "needs_replan": true,
+ "panel_done": true,
+ "director": "director",
+ "debate_plan_sha": "1c272872792ec8b6dee9112f6a203ef41d7f5b68c443a444e84ac96dd16207db",
+ "best_plan_total": 77,
+ "look": 1
 }

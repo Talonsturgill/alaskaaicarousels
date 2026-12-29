@@ -1,0 +1,152 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": ["AEA'S ALASKA INTERTIE", "03 / 09", "One 170-mile line", "runs at 138 kV.", "AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor.", "AEA also calls it a 345 kV line.", "ENDS ONLY", "ROUTE NOT DRAWN", "DENALI", "HEALY", "WILLOW", "alaskaaihq.com", "61°45'N 150°02'W"],
+    "transcription_diffs": [
+      {"expected": "dossier body 'The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.'", "rendered": "body 'AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor.' plus a separate smaller line 'AEA also calls it a 345 kV line.'", "severity": "minor"},
+      {"expected": "ENDS ONLY . ROUTE NOT DRAWN", "rendered": "ENDS ONLY / ROUTE NOT DRAWN (two lines, separator dropped)", "severity": "minor"}
+    ],
+    "prior_findings": [
+      {"finding": "r3 major: horizontal smear streaks in the open snow (cause d)", "status": "NOT FIXED, worse", "note": "The open snow patches in the lower third are now heavily blurred blobs with horizontal ghost bands along their edges (r3c2 x 540-1080, y 970-1025; r3c1 x 0-125, y 1015-1050; big patch r3c2 x 540-965, y 1090-1270). The spruce instances on the same ground stay pin-sharp, so the snow reads as a stretched low-res mask, not depth of field. The body copy matches copy.json slides[3] (body plus the 345 kV label), so it isn't a diff."},
+      {"finding": "r3 major: no lit height fog in the river bottoms (checklist 2)", "status": "NOT FIXED", "note": "The focal band y 700-860 (r2c1, r2c2) has stands, open snow and a pale haze strip at the range foot (y 672-690). There is no glowing fog band in any bottom."},
+      {"finding": "r3 polish: far-plain striations y 690-780", "status": "NOT FIXED (accepted)", "note": "They're still faint at 100 percent and read as distance texture."},
+      {"finding": "strengths check", "status": "held", "note": "The warm key, the brightest-frame read, the feathered whole-state inset and the clean sky type are all intact."}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the Susitna lowland render, x 0-1080, y 675-1350", "where": "x 0-1080, y 675-1350", "why": "The key, the stands and the blue north cast rims survive. The CRAFT PLAN row's lit height fog doesn't, and the nearest snow is a smeared mask under sharp trees. That falls short of best-modelled on the deck's masterful depth frame."},
+      "c": {"ok": true, "where": "y 900-1350, x 0-1080 (r3c1, r3c2)", "why": "The band has events and tone: stands with cast rims, open snow, the inset on its feathered plate, and ground running off three edges. Its texture fails under d, not c."},
+      "d": {"ok": false, "where": "r3c2 x 540-1080, y 970-1025 and x 540-965, y 1090-1270; r3c1 x 0-125, y 1015-1050", "why": "I read all six tiles, and the crops are current. The snow patches show upscale blur with horizontal ghost bands that run across the form, under sharp spruce. The sky (r1c1, r1c2), the type and the inset are clean."}
+    },
+    "checklist_results": [
+      {"item": "cast shadows run north from rises in the focal band, visible at 432 px", "pass": true},
+      {"item": "lit height fog in the river bottom, haze grading the range", "pass": false},
+      {"item": "the near plane is defocused and runs off three edges", "pass": false},
+      {"item": "the inset shows Willow, Healy and Denali at gazetteer points and NO line between Willow and Healy", "pass": true},
+      {"item": "345 kV appears once, as AEA's description, with no \"built for\" or \"designed for\"", "pass": true},
+      {"item": "all text above the line ends by y 690 on graded sky", "pass": true},
+      {"item": "the line enters at 772 and exits at 790", "pass": true},
+      {"item": "this is the brightest frame on the contact sheet", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "open snow, r3c2 x 540-1080, y 970-1270; r3c1 x 0-125, y 1015-1050", "problem": "The snow/spruce mask is sampled at low resolution and stretched along the fan rows. That gives blurred blobs with horizontal ghost bands under crisp spruce instances (cause d).", "fix": "In slide-03, compute the stand mask per fragment from world XZ (AK.fbm2 at 0.0009/m on worldPos.xz, smoothstep width 0.08) instead of reading a baked mask texture through fan UV. If a mask texture must stay, bake it at least 2048 px over the near 6 km with LINEAR filtering in world space. Remove whatever blur pass is still running on the terrain colour target (the reconciliation says the thin-lens was dropped, but the snow is blurred)."},
+      {"severity": "major", "where": "focal band x 0-1080, y 700-860", "problem": "There's still no lit height fog in the river bottoms (checklist 2).", "fix": "Apply the round 3 fix as written: fog = 1 - exp(-0.0004 x max(0, 160 - worldY) x viewDist/1000), mixed toward #C9D6E6 times the key colour, applied only below 220 m ASL. Verify that pale bands show between y 720 and 840 at the 432 px thumb."}
+    ],
+    "strengths": [
+      "The warm low-sun key and the cool blue north cast rims: the brightest frame on the sheet",
+      "The feathered whole-state inset with three gazetteer dots and no route",
+      "The headline, body and 345 kV line on clean graded sky",
+      "The range with haze at its foot at y 607-675"
+    ],
+    "score_0_10": 7.2
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a. The divider still reads: the line at y 784-790 is the seam between the IN list (ends about y 650) and the OUT head (about y 905) at 432 px.",
+    "transcription": ["THE SCOPE LIST . PROPOSED RULE", "07 / 09", "What's in, what's out,", "as the draft draws it.", "IN, PER THE PROPOSAL", "Lines rated 69 kV or more in Alaska", "Transactions initiated after August 26th", "SI that materially governs grid gear may qualify", "OUT, PER THE PROPOSAL", "Gear acquired or installed before August 26th", "LLMs used solely for data analysis, for that alone", "Data center backup behind the meter, on-site use only,", "no grid function", "LOCATION BEHIND THE METER DECIDES NOTHING BY ITSELF", "alaskaaihq.com", "63°51'N 148°58'W"],
+    "transcription_diffs": [],
+    "prior_findings": [
+      {"finding": "r2 major: terrain wiped out, dark domes over a flat field (b, c)", "status": "PARTLY FIXED", "note": "There's now a wavy hairline lay over the whole band, with soft swells in y 1100-1350 (r3c1, r3c2). The crest row (y 820-880) still reads as smooth uniform dark domes with no lit-face/lee split and no receding planes, just one row."},
+      {"finding": "r2 major: isolated bright streak fragments, scratches (d)", "status": "NOT FIXED", "note": "The crest highlights are dashed bright bars running down the dome flanks (r2c1 x 170-370, y 830-900; r2c2 x 800-1080, y 830-900). Isolated bright slabs sit beside the copy: r3c1 x 22-110, y 997-1050 next to the second OUT ring, and r3c2 x 880-1080, y 900-990 right of the first OUT row. At 100 percent they look like scratches, not swelled lay."},
+      {"finding": "r2 polish: OUT head on the crest art", "status": "FIXED", "note": "The OUT head now sits at about y 905, below the crests."}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the engraved range below the line, x 0-1080, y 810-1350", "where": "x 0-1080, y 810-1000", "why": "The crests are smooth dark sine domes with dashed white bars. The CRAFT PLAN row's lay that swells on lit crests and thins in lee, with ridge planes receding, isn't readable. It's better than round 2, but not modelled."},
+      "c": {"ok": true, "where": "x 0-1080, y 1100-1350", "why": "The band now carries a continuous hairline lay with broad swells and tonal events around the foot and the fixtures (r3c2 y 1230-1300), running off three edges. That's modest but not eventless."},
+      "d": {"ok": false, "where": "r3c1 x 22-110, y 997-1050; r3c2 x 880-1080, y 900-990; r2c1/r2c2 crest flanks y 830-900", "why": "I read all six tiles, and the crops are current. Orphan bright streak slabs and dashed bars sit with nothing around them. The sky and the type are clean."}
+    },
+    "checklist_results": [
+      {"item": "three IN rows above the line, three OUT rows below, each at most two lines at 32 px", "pass": true},
+      {"item": "every OUT row on reserved plate tone, contrast at least 7:1 at its worst point", "pass": true},
+      {"item": "gold only on 'Alaska' in the first IN row and the counter tick", "pass": true},
+      {"item": "the C97 row keeps 'for that alone' (no blanket exclusion)", "pass": true},
+      {"item": "the engraved range runs off three edges and reads as terrain at 432 px", "pass": false},
+      {"item": "thumb test: the line divide reads at 160 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "crest band and OUT flanks, x 0-1080, y 820-1060", "problem": "The lit lay renders as dashed bright bars and orphan slabs (r3c1 x 22-110, y 997-1050; r3c2 x 880-1080, y 900-990) instead of continuous lines that swell. The domes carry no lit/lee split (causes b and d).", "fix": "In slide-07's akengrave call, clamp swell to 0.3-1.6 and drive it from N.L with the light at az 230, el 18 (side-lit, not from behind), so one face of each dome lightens and the other thins. Drop any contour segment shorter than 40 device px, and fade lay width by a 24 px smoothstep at segment ends so no slab starts or stops abruptly. Add a second and third ridge plane (horizonY offsets +40 and +90 px, ink 0.7 and 0.5) so the crest band recedes."}
+    ],
+    "strengths": [
+      "The IN/OUT divide at the line, readable at 160 px. Keep the row positions.",
+      "Exact gold discipline ('Alaska' plus the counter tick)",
+      "OUT rows crisp with high contrast and no rectangular reserves",
+      "The rose dusk band behind the crests"
+    ],
+    "score_0_10": 6.8
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": ["THE CALENDAR . PROPOSED RULE", "08 / 09", "Every date so far,", "and the open window.", "AUGUST 26TH", "EO 14421 . COVERED TRANSACTIONS START", "SEPTEMBER 9TH", "DOE ASKS . 178 ON-TIME REPLIES", "JANUARY 27TH, 2027", "DOE WEBINAR, 2 P.M. EASTERN", "DECEMBER 22ND TO 29TH", "SIGNED . FILED . PUBLISHED", "COMMENTS . 60 DAYS AFTER PUBLICATION", "FORM BP-1 . DOE'S YEARLY ESTIMATE", "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR", "alaskaaihq.com", "63°51'N 148°58'W"],
+    "transcription_diffs": [],
+    "prior_findings": [
+      {"finding": "r2 major: BP-1 lee shade a dark rounded slab over the summit (b, d)", "status": "FIXED", "note": "The slab is gone. The block now sits below the massif on the dark lowland (y 1165-1230), and the summit is fully visible."},
+      {"finding": "r2: engraved massif reads as terrain (checklist 6)", "status": "FIXED, technique changed", "note": "The massif is now a lit 3D render, not an engraving: a rose-keyed summit and west faces, blue lee, layered foothills and haze at the base. It's the strongest object on the frame. BUILD RECONCILIATION has no row for the swap from akengrave to a lit render, so add one."},
+      {"finding": "r2 polish: long rail leaders", "status": "NOT FIXED (accepted)", "note": "Accepted."}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the Denali massif, x 0-1080, y 885-1135", "where": "x 0-1080, y 885-1135", "why": "It has a lit face and lee, a rose key from the west, layered foothills with occlusion and base haze, and it's the best-modelled thing on the frame. The plan's engraving was swapped for a render (needs a reconciliation row), but the plan's modelling survives."},
+      "c": {"ok": true, "where": "x 0-1080, y 1100-1350", "why": "The foothills carry modelled tone to about y 1135. Below that is the declared reserve under the BP-1 block and the fixtures. The eventless stretch outside the text is under 150 px."},
+      "d": {"ok": false, "where": "r3c2 x 565-655, y 945-980 and x 800-905, y 975-1005; r3c1 x 195-250, y 970-1010", "why": "I read all six tiles, and the crops are current. Shadow-map acne shows as comb striations on the dark summit face and the north face of the left peak. The cast-shadow terminators are hard and stair-stepped, so the lit snow patches look cut out with scissors. The sky, the axis, the window bar and the type are clean."}
+    },
+    "checklist_results": [
+      {"item": "every tick at its field 8 x within 0.5 px (asserted)", "pass": true},
+      {"item": "the window bar is 264 px long, phantom cap, no end tick, no end date printed", "pass": true},
+      {"item": "January 27th, 2027 carries its year; no other date carries one", "pass": true},
+      {"item": "no two rail labels closer than 24 px", "pass": true},
+      {"item": "the BP-1 row reads at 432 px; 3,400 and $306,442 in tabular figures", "pass": true},
+      {"item": "the engraved massif reads as terrain and runs off three edges", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "summit and left peak faces, r3c2 x 565-655, y 945-980 and x 800-905, y 975-1005; r3c1 x 195-250, y 970-1010", "problem": "Shadow acne (comb striations) and hard aliased shadow terminators on the massif (cause d). They show in the full-size view as hatch on the summit's dark face.", "fix": "In slide-08's akthree setup: raise shadow.bias to -0.0005 and normalBias to 0.04, set the shadow map to 4096 fitted tightly to the massif frustum, and switch to PCFSoftShadowMap with shadow.radius 3 (or a 5-tap Poisson) so the terminators soften to 3-6 device px."},
+      {"severity": "polish", "where": "storyboard BUILD RECONCILIATION", "problem": "The massif is now a lit render, not the dossier's akengrave, and nothing records the swap.", "fix": "Add a 08 row: 'engraved massif' -> 'lit akthree render, rose key az 230' with the reason."}
+    ],
+    "strengths": [
+      "The rose-lit Denali massif with blue lee and layered foothills, which brings the deck back to Willow's horizon",
+      "The window bar with its phantom cap, and the axis going phantom past January 27th",
+      "The BP-1 block on clean dark lowland, crisp at 432 px",
+      "The calm dusk sky under a clean two-tier rail"
+    ],
+    "score_0_10": 7.9
+  },
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": ["09 / 09", "Alaska is named.", "SI isn't defined.", "Should DOE define", "SI before the rule is final?", "ALASKA.AI", "THE DIPPER TONIGHT, AND 60 DAYS ON", "HEALY END", "alaskaaihq.com", "63°51'N 148°58'W"],
+    "transcription_diffs": [],
+    "prior_findings": [
+      {"finding": "r2 major: near ground an eventless dark gradient, no snow light (c)", "status": "FIXED", "note": "A near bench now crests at about y 1140, with #2B4066-ish snow light, a second bench near y 1180-1200, and a row of spruce silhouettes (x 105-320, y 1170-1240). The eventless stretch between the ridge and the bench (y 1010-1140) is about 130 px."},
+      {"finding": "r2 major: ridge outlines crossing without occlusion (d)", "status": "FIXED", "note": "In r3c1 x 300-560, y 1030-1060 the planes now occlude cleanly."},
+      {"finding": "new in this pass", "status": "NEW", "note": "The bench fills are drawn as vertical column stripes, and the second bench stops on a hard vertical edge at about x 862 (see cause d)."}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the night sky with the gold Dipper, Polaris and the dashed phantom Dipper", "where": "x 0-1080, y 0-1000", "why": "Magnitude disc sizes, the gold Dipper aimed at the Polaris glyph (746, 390), and the dashed phantom with its tag all read at 432 px."},
+      "c": {"ok": true, "where": "x 0-1080, y 1000-1350", "why": "The graded ridges, the lit near bench with spruce, and the second bench give the band events and a lit foot running off three edges. No eventless region outside the fixture zone reaches 150 px."},
+      "d": {"ok": false, "where": "r3c1 x 0-540, y 1115-1350; r3c2 x 540-1080, y 1085-1350; vertical cut at x 862, y 1135-1270", "why": "I read all six tiles, and the crops are current. Both bench fills are vertical column stripes (about a 3 device px pitch) with brightness steps between columns, running across the form instead of with it. The second bench ends on a hard vertical edge at x 862, which is a reserve edge. The sky and the stars are clean."}
+    },
+    "checklist_results": [
+      {"item": "one ask, no source note, no sources in comments", "pass": true},
+      {"item": "Polaris and the Dipper in gold at computed positions; the phantom Dipper 59.1 degrees on, dashed", "pass": true},
+      {"item": "no date printed anywhere on the frame", "pass": true},
+      {"item": "headline and ask on calm sky, no bright star inside a text rect", "pass": true},
+      {"item": "the line ends at the HEALY point at the horizon with the terminal tick", "pass": true},
+      {"item": "this is the darkest frame on the contact sheet", "pass": true},
+      {"item": "wordmark ALASKA.AI and the site fixture both present", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "near benches, x 0-1080, y 1085-1350; edge at x 862", "problem": "The bench fill is drawn as one vertical strip per bearing column, so it shows column stripes and brightness steps. The second bench is cut off with a vertical edge at x 862 instead of running off the right edge (cause d).", "fix": "In slide-09, draw each bench as one closed path (profile points, then the bottom corners) filled with a vertical linearGradient (#2B4066 at 0.55 at the crest, 0 at crest + 60 px, then #050B1A), not per-column rects. Extend the second bench's profile to x 1080. If it has to stay off the coordinates footer, feather its alpha to 0 over 120 px instead of clipping."},
+      {"severity": "polish", "where": "sky tag end, about x 960-1000, y 955-970", "problem": "'...60 DAYS ON' touches the far ridge outline.", "fix": "Move the tag up 16 px or end it at x 940."}
+    ],
+    "strengths": [
+      "Both pointer pairs aim at the gold Polaris, and the dashed phantom Dipper reads as 60 days on without a date",
+      "The gold 'Alaska' in the Fraunces headline is instant at the thumb",
+      "Irregular graded ridges, now occluding correctly, with the line's terminal tick at HEALY END",
+      "The new spruce silhouettes on the lit bench give the darkest frame its foot"
+    ],
+    "score_0_10": 7.6
+  }
+]

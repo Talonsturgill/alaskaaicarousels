@@ -1,0 +1,97 @@
+{
+ "sha256": "fdb1aa8ebeaaf6ee09484a3473f086e7daae9db6e9f1e4cd17f60583db641bf7",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/2026-12-28/room/build/animatic.mp4",
+  "voice_only": false,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 30.38,
+   "integrated_lufs": -15.9,
+   "lra": 3.6,
+   "true_peak_dbtp": -1.7,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.0,
+   "first_second_lufs": -14.7,
+   "first_1_5_seconds_lufs": -15.1,
+   "longest_silence_seconds": 0.0,
+   "voice_map": "voice stem",
+   "voiced_seconds": 26.62,
+   "voiced_span": [
+    0.22,
+    28.92
+   ],
+   "bed_first_80_lufs": -19.9,
+   "bed_last_20_lufs": -20.0,
+   "bed_jump_db": -0.1,
+   "bed_read_from": "quietest tenth",
+   "voice_stem_matched_seconds": 26.62,
+   "voice_lufs_while_speaking": -15.7,
+   "music_lufs_while_speaking": -37.8,
+   "voice_over_music_db": 22.1,
+   "music_in_pauses_lufs": -99.0,
+   "pause_music_under_voice_db": 83.3
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/2026-12-28/room/build/animatic.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 30.5,
+   "samples": 61,
+   "mean_frame_change": 11.72,
+   "mean_change_after_pan_zoom": 11.89,
+   "cuts": 7,
+   "compositions": 7,
+   "composition_seconds": [
+    3.5,
+    3.0,
+    5.5,
+    2.5,
+    4.0,
+    6.5,
+    4.5
+   ],
+   "dominant_share": 0.213,
+   "live_motion_median": 0.0638,
+   "live_motion_mean": 0.0749,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.1,
+   "opening_live_motion_median": 0.0555
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/2026-12-28/room/build/animatic.mp4.sheet.jpg"
+ }
+}

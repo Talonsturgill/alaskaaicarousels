@@ -217,12 +217,13 @@
    "beat": "place",
    "kicker": "AEA'S ALASKA INTERTIE",
    "headline": "One 170-mile line runs at 138 kV.",
-   "body": "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.",
+   "body": "AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor.",
    "labels": [
     "WILLOW",
     "HEALY",
     "DENALI",
     "ENDS ONLY . ROUTE NOT DRAWN",
+    "AEA also calls it a 345 kV line.",
     "03 / 09",
     "61°45'N 150°02'W",
     "alaskaaihq.com"
@@ -251,12 +252,17 @@
      ]
     },
     {
-     "text": "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.",
+     "text": "AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor.",
      "claim_ids": [
       "C108",
       "C109",
-      "C110",
       "C90"
+     ]
+    },
+    {
+     "text": "AEA also calls it a 345 kV line.",
+     "claim_ids": [
+      "C110"
      ]
     },
     {
@@ -498,7 +504,7 @@
   {
    "n": 7,
    "beat": "keepable",
-   "kicker": "",
+   "kicker": "THE SCOPE LIST . PROPOSED RULE",
    "headline": "What's in, what's out, as the draft draws it.",
    "body": "",
    "labels": [
@@ -618,7 +624,7 @@
   {
    "n": 8,
    "beat": "keepable",
-   "kicker": "",
+   "kicker": "THE CALENDAR . PROPOSED RULE",
    "headline": "Every date so far, and the open window.",
    "body": "",
    "labels": [
@@ -650,6 +656,10 @@
     "C105"
    ],
    "lines": [
+    {
+     "text": "THE CALENDAR . PROPOSED RULE",
+     "claim_ids": []
+    },
     {
      "text": "Every date so far,",
      "claim_ids": []
@@ -762,7 +772,8 @@
    ],
    "claim_ids": [
     "C90",
-    "C96"
+    "C96",
+    "C100"
    ],
    "lines": [
     {
@@ -811,5 +822,14 @@
    "ask": "Should DOE define SI before the rule is final?"
   }
  ],
- "slides_note": "slides[] is the storyboard's final strings with the copywriter's four slide_copy_corrections applied (02 body, 04 body, 07 headline line 2, 07 OUT row 3), all checked against C91 to C98. The art runner built from storyboard strings, so the slides must take out/2026-12-28/copy_changes_for_art.md before copy_sync_check."
+ "slides_note": "slides[] is the storyboard's final strings with the copywriter's four slide_copy_corrections applied (02 body, 04 body, 07 headline line 2, 07 OUT row 3), all checked against C91 to C98. The art runner built from storyboard strings, so the slides must take out/2026-12-28/copy_changes_for_art.md before copy_sync_check.",
+ "editor_notes_for_email": [
+  "House voice on every platform (voice_mode false).",
+  "The lead is DOE's proposed rule \"Securing the United States Bulk-Power System\", filed December 28th and published in the Federal Register on December 29th. Its bulk-power definition names Alaska at 69 kV and up, and August's Executive Order 14421 definition didn't. The deck is framed as an UPDATE of No.54.",
+  "SI appears only in the preamble, spelled out as Super Intelligence and never defined in the regulatory text (re-read in full at 964.2). Every SI and large language model sentence is attributed to DOE's proposal, and nothing claims the rule covers any Railbelt system today, only that an SI application that materially governs grid equipment may qualify.",
+  "The caption opens on THE ABSURD DETAIL (94 pages, SI undefined), zooms out to AEA's 138 kV Intertie against the 69 kV floor, then closes on a test case question. It won the caption room's one rerun after the critic sent both first candidates back for echoing recent decks.",
+  "The comment window is written as 60 days after publication, with no closing date anywhere, and the DOE webinar is January 27th, 2027.",
+  "Four copywriter slide corrections are applied (02 body, 04 body, 07 headline, 07 OUT row 3). Map labels read WILLOW END and HEALY END on purpose so the geography check reads them as line ends, not place labels.",
+  "Gas Watch is WARN, not PASS: CINGSA's dashboard still shows its December 27th posting with a malformed injection capacity cell, so the collector keeps those rates unavailable and the gaswatch.yml job stays red. Documented as an upstream blocker, re-audited before ship."
+ ]
 }

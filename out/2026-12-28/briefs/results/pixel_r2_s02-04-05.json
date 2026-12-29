@@ -1,0 +1,132 @@
+[
+  {
+    "slide": 2,
+    "verdict": "ship",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "PROPOSED 10 CFR 964.2 . THE DEFINITION",
+      "The definition",
+      "now says Alaska.",
+      "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States\"",
+      "In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories.",
+      "SUSITNA RIVER",
+      "WILLOW",
+      "02 / 09",
+      "alaskaaihq.com",
+      "61°45'N 150°02'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the engraved Willow ground in plan, x 0-1080, y 790-1350", "where": "x 0-1080, y 790-1350", "why": "R1 FAIL FIXED. The relief lay now covers the full band: swelled, brightened lay on the sun-facing sides of the benches and thin, dark lee everywhere east of x 380 (tiles r2c2, r3c2, e.g. the hill at x 900-1080, y 1100-1250 with its bright south flank). The Susitna bottom at the left is a separate dense flat lay bounded by a bank contour, as the plan asks. At the 432 px thumb it reads as terrain beside a river flat, not as sea."},
+      "c": {"ok": true, "where": "x 0-1080, y 900-1350", "why": "R1 FAIL FIXED. The band carries the river bottom as a distinct flat lay with its bank edge (tile r3c1, the contour running from about (150, 1180) up to (360, 960)), the Willow dot and label, and lit relief with lee across the right two thirds. It runs off the left, right and bottom edges. The flat lay is the event 4a names, not an eventless fill."},
+      "d": {"ok": true, "where": "tiles r1c1-r3c2 read", "why": "R1 FAILS FIXED. The black wedge under the horizon is gone: the lay now reaches the feather across the full width (tile r2c2, y 790-900). The reserves under SUSITNA RIVER, WILLOW, the site fixture and the coordinates now feather softly with strokes fading out, with no hard plate and no fused L-shaped slab (tiles r3c1, r3c2). No banding in the sky (r1c1, r1c2), no stair-stepping, no moire in the flat lay at 100 percent."}
+    },
+    "checklist_results": [
+      {"item": "the quote is C90's verbatim text with straight quotes and \"Alaska\" in gold", "pass": true},
+      {"item": "headline two lines, body two lines, all text ends by y 690", "pass": true},
+      {"item": "nothing but graded sky under any text above the line", "pass": true},
+      {"item": "the engraved ground reads as lit terrain with lee, and runs off three edges", "pass": true},
+      {"item": "Willow and the Susitna River at their gazetteer points (geo_check PASS)", "pass": true},
+      {"item": "the line enters at 790 and exits at 772", "pass": true},
+      {"item": "no \"excluded\" or \"left out\" anywhere", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "flat lay meets the relief lay, tile r2c1, x 0-260, y 830-900", "problem": "At the top-left the curved relief strokes give way to the flat ruling with a short soft seam instead of bending continuously into it.", "fix": "Optional: ramp the river-bottom mask edge over 16 px (smoothstep) so the stroke direction blends rather than switching."}
+    ],
+    "strengths": [
+      "R1 polish fixed: \"(69 kilovolts)\" now sits whole on quote line 2.",
+      "Gold \"Alaska\" is the focal point at the thumb and the Fraunces type is clean.",
+      "The ground now has real lit and lee relief and a legible river bottom under its label. Keep the soft reserves.",
+      "The chained line is crisp and cased, and the sky graded with no banding."
+    ],
+    "score_0_10": 8.2
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "THE DATE TEST . PROPOSED RULE",
+      "Only transactions",
+      "after August 26th.",
+      "The proposal covers acquisitions, imports, transfers and installations initiated after August 26th. DOE says it sets no requirements for equipment acquired or installed before then, so that gear sits left of this line.",
+      "AUGUST 26TH",
+      "BEFORE . NO REQUIREMENTS",
+      "AFTER . TRANSACTIONS",
+      "THE PROPOSAL COVERS",
+      "04 / 09",
+      "alaskaaihq.com",
+      "61°45'N 150°02'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "AFTER . TRANSACTIONS THE PROPOSAL COVERS (one line, y 816 to 842)", "rendered": "AFTER . TRANSACTIONS / THE PROPOSAL COVERS (still two lines, x ~670-984, y ~808-872)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the Willow lowland seen from 01's camera: range plus near plain, x 0-1080, y 885-1350", "where": "x 0-1080, y 885-1350", "why": "R1 FAIL FIXED. The range now carries lit snow faces with dark lee in every fold (tiles r3c1, r3c2), and the plain below has the near snow, open leads and spruce stands the plan names. It is the best-modelled thing on the frame."},
+      "c": {"ok": true, "where": "x 0-1080, y 1015-1350", "why": "R1 FAIL FIXED. The band now has spruce rows that grow larger toward the bottom, dark open water with a meander and pools, and the plumb from the tick dotted all the way to y 1350. It runs off three edges, and nothing in it is eventless."},
+      "d": {"ok": false, "where": "tile r3c1 x 0-540, y 900-1060; tile r3c2 x 540-1080, y 900-1000; tiles r3c1/r3c2 x 0-1080, y 1060-1120", "why": "R1 FAIL PARTLY FIXED. The fixture reserves are now organic dark pools with no rectangles, so that part is fixed. But the ridge and terrace edges still show ragged dark pixel teeth and small vertical spikes along every fold line at 100 percent (r3c1 around x 270-330, y 960-1000; r3c2 around x 880-1030, y 975-1000). The stair-step is still visible, just smaller. The far plain band at y 1060-1120 also breaks into fragmented, chopped stroke segments that read as scratch noise rather than lay."}
+    },
+    "checklist_results": [
+      {"item": "the line is straight at y 790, phantom left of the tick (x 540 per reconciliation), solid right", "pass": true},
+      {"item": "AUGUST 26TH sits above the tick, both side labels on calm reserves", "pass": true},
+      {"item": "body five lines, ends by y 690", "pass": true},
+      {"item": "the engraved ground reads as lit terrain with lee at 432 px and runs off three edges", "pass": true},
+      {"item": "nothing says existing gear must be removed", "pass": true},
+      {"item": "thumb test: headline reads at 432 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "ridge and terrace edges, x 0-1080, y 885-1060 (tiles r3c1, r3c2)", "problem": "Stair-step aliasing persists as jagged dark teeth and 1-2 px spikes along the occlusion and fold edges of the range (cause d). This is the R1 aliasing fail, reduced but not fixed.", "fix": "Draw the occlusion and fold edges as antialiased paths traced from the 2x height raster (marching squares on the depth-discontinuity mask, then stroke with lineJoin round), not by per-row fills. Or render the relief pass at 2x and downsample with a box filter before compositing."},
+      {"severity": "major", "where": "far plain, x 0-1080, y 1060-1120", "problem": "The far lay breaks into chopped stroke fragments and dark scratches, so it reads as scanline noise rather than flat snow receding (cause d).", "fix": "Raise the minimum stroke segment length to 24 device px in the far rows and fade the lay amplitude with distance, so the far plain resolves into continuous thin lines rather than fragments."},
+      {"severity": "polish", "where": "AFTER label, x 670-984, y 808-872", "problem": "R1 polish NOT FIXED: the label still wraps to two lines.", "fix": "Widen the label box to x 572-984 so it sets on one line at y 816-842, or record the two-line set in BUILD RECONCILIATION."}
+    ],
+    "strengths": [
+      "The range now reads as lit snow with lee at the thumb. Keep the swell and ink lift.",
+      "The near plain with spruce, leads and the plumb carried to the bottom edge now makes the lower third a real place.",
+      "The fixture reserves are now dark pools in the landscape, not UI chips.",
+      "The phantom-to-solid join at the tick and the calm sky with clean type are unchanged and strong."
+    ],
+    "score_0_10": 7.3
+  },
+  {
+    "slide": 5,
+    "verdict": "ship",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "IN THE PREAMBLE . SI IS SPELLED SUPER INTELLIGENCE",
+      "Software that runs",
+      "the gear may count.",
+      "DOE says in the proposal that an SI application built into control systems that materially governs grid equipment may qualify. Large language models used solely for data analysis, it adds, would not be in scope merely because they process grid information.",
+      "GOVERNS EQUIPMENT . MAY QUALIFY",
+      "ANALYSIS ONLY . NOT IN FOR THAT ALONE",
+      "HEALY",
+      "05 / 09",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the engraved Healy ground in plan, x 0-1080, y 815-1350", "where": "x 0-1080, y 815-1350", "why": "R1 FAIL FIXED. The strokes now follow the contours of the height raster, and the swell plus ink lift picks out elongated lit slopes against thin, dark lee and valley floor (tiles r3c1, r3c2). Healy sits in a dark valley bottom, which suits the Nenana floor. It reads as lit relief in plan, not as a flow field, though the lit bands are soft-edged."},
+      "c": {"ok": true, "where": "x 0-1080, y 900-1350", "why": "Held from R1. Lit ridges, valley floor, the HEALY dot and label, and the phantom branch dead end over the ground's top edge, running off three edges."},
+      "d": {"ok": true, "where": "tiles r1c1-r3c2 read", "why": "R1 FAIL FIXED. Every reserve (HEALY, ANALYSIS label, both fixtures) now feathers with strokes fading out, with no rectangles and no vertical seams (r3c1 HEALY at x 400-500, y 1080-1100; r3c2 coordinates). No banding in the sky, no stair-stepping, and contour marks run with the form."}
+    },
+    "checklist_results": [
+      {"item": "\"DOE says in the proposal\" opens the SI sentence and \"it adds\" carries the LLM sentence", "pass": true},
+      {"item": "SI is never glossed as AI on the frame", "pass": true},
+      {"item": "the solid branch exits right at y 806; the phantom branch ends inside the frame", "pass": true},
+      {"item": "both branch labels on calm ground, readable at 432 px", "pass": true},
+      {"item": "the engraved Healy ground reads lit with lee and runs off three edges; Healy at its gazetteer point", "pass": true},
+      {"item": "no picture of software anywhere", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "top-left ground, x 0-200, y 830-900 (tile r2c1)", "problem": "A few closed concentric rings read as targets or eddies rather than knolls.", "fix": "Optional: drop the closed-contour stroke count under 3 rings, or skip contours whose enclosed area is under 400 device px squared."},
+      {"severity": "polish", "where": "HEALY dot at about (400, 1090)", "problem": "R1 polish still unconfirmed: the dot sits left of where the 4a window centre would put Healy. Can't be judged from pixels.", "fix": "Confirm against geo_check and window.__akAssert."},
+      {"severity": "polish", "where": "fork at about (560, 812)", "problem": "R1 polish NOT CHANGED: the fork still sits about 20 px below y 790. It reads fine.", "fix": "Accept it, or reduce the sag."}
+    ],
+    "strengths": [
+      "The ground now reads as lit Healy relief with soft reserves. Keep the contour-following lay.",
+      "The fork argument is clear at the thumb: the solid branch runs out right and the dashed branch stops on its tick.",
+      "The six-line body and both branch labels are crisp on calm ground."
+    ],
+    "score_0_10": 8.0
+  }
+]

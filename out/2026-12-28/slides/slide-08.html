@@ -9,14 +9,14 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 .gold{color:#FFC72C}
 .kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
 #kicker{left:96px;top:113px}
-#head{left:96px;top:136px;width:804px;height:176px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#head{left:96px;top:158px;width:804px;height:176px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
 .lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
 .rail .d{color:#F4F8FF}
 .rail.l{text-align:left}
 .rail.r{text-align:right}
 #win{top:814px}
-#bhead{left:96px;top:958px}
-#brow{left:96px;top:998px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:32px;line-height:40px;color:#F4F8FF;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+#bhead{left:96px;top:1162px}
+#brow{left:96px;top:1200px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:32px;line-height:40px;color:#F4F8FF;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
@@ -26,6 +26,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <body data-scale='[{"what":"the calendar axis, 4.4 px a day from August 26th","axis":"x","unit":"days after August 26th","from":[140,0],"to":[954,185],"band":[774,782],"marks":[{"at":140,"means":"August 26th, EO 14421, day 0"},{"at":201.6,"means":"September 9th, DOE request, day 14"},{"at":659.2,"means":"December 22nd, signed, day 118"},{"at":685.6,"means":"December 28th, filed, day 124"},{"at":690,"means":"December 29th, published, day 125"},{"at":817.6,"means":"January 27th 2027, webinar, day 154"}]}]' data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it, here the page tick only","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
+<div class="t kick" id="kicker">THE CALENDAR . PROPOSED RULE</div>
 <div class="t" id="head">Every date so far,<br>and the open window.</div>
 <div class="t lab rail l" id="r1"><span class="d">AUGUST 26TH</span><br>EO 14421 . COVERED TRANSACTIONS START</div>
 <div class="t lab rail l" id="r2"><span class="d">SEPTEMBER 9TH</span><br>DOE ASKS . 178 ON-TIME REPLIES</div>
@@ -46,7 +47,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <script src="@@ASSETS@@/js/akengrave.js"></script>
 <script src="@@ASSETS@@/js/akfield.js"></script>
 <script src="@@ASSETS@@/js/akrailbelt.js"></script>
-<script>
+<script type="module">
 /* SLIDE 08, THE KEEPABLE CALENDAR. The line is the calendar axis, straight at
  * y 790, 4.4 px a day from August 26th at x 140. Every mark sits at its day:
  * August 26th, September 9th, the December cluster (signed the 22nd, filed the
@@ -81,60 +82,127 @@ window.renderReady = (async () => {
   const art = $('art'), cx = art.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
   await RB.load('@@ASSETS@@');
-  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 2;
-  /* the Denali summit lands near y 1062: pitch set from the summit's own angle */
+  /* the eye 260 m over Willow (round 1: from 2 m the lowland was a thin flat strip) */
+  const G0 = RB.heightAt(CAM.lon, CAM.lat);
+  CAM.alt = G0 + 260;
+  /* the Denali summit lands near y 890: pitch set from the summit's own angle */
   const F = RB.focal(CAM), dn = { lon: -151.0062617, lat: 63.0691018, h: 6190 };
   const dkm = haversine(CAM.lat, CAM.lon, dn.lat, dn.lon);
   const elev = Math.atan2(dn.h - RB.drop(dkm) - CAM.alt, dkm);
-  CAM.pitch = (elev + Math.atan((1062 - 675) / F)) * 180 / Math.PI;
+  CAM.pitch = (elev + Math.atan((890 - 675) / F)) * 180 / Math.PI;
 
-  /* dusk sky */
-  const g = cx.createLinearGradient(0, 0, 0, 1350);
-  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.55, '#22355E'); g.addColorStop(0.78, '#3B4F7E'); g.addColorStop(0.9, '#6E6A86'); g.addColorStop(1, '#8C7A8C');
-  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
-
-  const Y0 = 1000;
-  const v = RB.view(CAM, { y0: Y0, h: 1350 - Y0, sun: { az: 230, el: 20 }, near: 20, far: 220000, steps: 2000 });
-  const at = (A, x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(v.h - 1, (y - Y0) | 0)); return A[j * 1080 + i]; };
-  let top = 1350; for (let k = 0; k < v.sky.length; k++) if (!v.sky[k]) { top = Y0 + Math.floor(k / 1080); break; }
-  const RG = [0, Y0, 1080, 1350 - Y0];
-  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
-  const og = off.getContext('2d'); og.scale(2, 2);
-  const pl = og.createImageData(2160, (1350 - Y0) * 2), pd = pl.data;
-  for (let y = 0; y < (1350 - Y0) * 2; y++) for (let x = 0; x < 2160; x++) {
-    if (v.sky[(y >> 1) * 1080 + (x >> 1)]) continue;
-    const o = (y * 2160 + x) * 4; pd[o] = 11; pd[o + 1] = 27; pd[o + 2] = 58; pd[o + 3] = 255;
-  }
-  og.putImageData(pl, 0, Y0 * 2);
-  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 90, elDeg: 24 } });
-  eng.reserve(AKENGRAVE.boxesFor('#bhead, #brow, #win, .site, .coord'));
-  const form = (x, y) => at(v.sky, x, y) ? 0.5 * y - 60 * Math.log(250000) : 0.5 * y - 60 * Math.log(Math.max(20, at(v.dist, x, y)));
-  RB.litLay(eng, (x, y) => {
-    if (at(v.sky, x, y)) return 0;
-    const d = at(v.dist, x, y);
-    return Math.min(1, 0.2 + 1.0 * at(v.lit, x, y)) * (d > 60000 ? 0.85 : 1);
-  });
-  eng.surface(og, {
-    region: RG, form, tone: () => 1,
-    budget: { main: 4.2, cross: 0, dots: false }, wMax: 2.4,
-    inkLo: '#C9D4E2', inkHi: '#3B5A8C', feather: 22, seed: 'even', seedDeg: 90, landformIntended: true
-  });
-  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700;
-  mk.getContext('2d').putImageData(pl, 0, Y0 * 2);
-  og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'destination-in'; og.drawImage(mk, 0, 0);
-  og.globalCompositeOperation = 'source-over';
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.1 });
+  /* round 3 (flow review): the engraving is gone. The dusk Denali massif is
+   * rendered through akthree, the 01/03/06 system: the sun just set at az 215
+   * behind the left edge, so only the high south-west faces keep rose, the
+   * lowland lies in the earth's shadow and is naturally dark under BP-1. */
+  const D2R = Math.PI / 180;
+  const sky = document.createElement('canvas'); sky.width = 2160; sky.height = 2700;
+  const sg = sky.getContext('2d'); sg.scale(2, 2);
+  const g = sg.createLinearGradient(0, 0, 0, 1110);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.55, '#1E3158'); g.addColorStop(0.8, '#34477A'); g.addColorStop(0.93, '#5E5F86'); g.addColorStop(1, '#7E6E88');
+  sg.fillStyle = g; sg.fillRect(0, 0, 1080, 1350);
+  { const id = sg.getImageData(0, 0, 2160, 2700), dd = id.data, dr = AK.rng(SEED + 77);
+    for (let i = 0; i < dd.length; i += 4) { const e = (dr() + dr() - 1) * 1.6; dd[i] += e; dd[i + 1] += e; dd[i + 2] += e; }
+    sg.putImageData(id, 0, 0); }
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let painted = false;
+  if (AKT.webglOK()) painted = await gpu();
+  if (!painted) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sky, 0, 0); }
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
-  /* ---- the window bar: publication plus 60 days, phantom cap, no end tick -- */
-  const wx0 = X(DAYS.dec29), wx1 = wx0 + 60 * 4.4;
-  cx.fillStyle = 'rgba(143,163,188,0.55)'; cx.fillRect(wx0, 783, wx1 - wx0, 14);
-  cx.fillStyle = '#E6EDF6'; cx.fillRect(wx0, 783, wx1 - wx0, 1);
+  async function gpu() {
+    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 5 });
+    const cam = R.camera;
+    cam.fov = CAM.vfov; cam.near = 40; cam.far = 262000; cam.updateProjectionMatrix();
+    const b = CAM.brg * D2R, p = CAM.pitch * D2R;
+    cam.position.set(0, CAM.alt, 0);
+    cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
+    cam.updateMatrixWorld(true);
+    RB.expFog(THREE);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#465A88'), 0.0000042);
+    const sm = (a, b2, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b2 - a))); return t * t * (3 - 2 * t); };
+    const ridge = (x, y) => { const v = 1 - Math.abs(AK.fbm2(x, y, { octaves: 4 })); return v * v - 0.45; };
+    const rangeDetail = (d, brg, h) => {
+      if (d < 40000 || h < 900) return 0;
+      const x = d * Math.sin(brg * D2R), n = d * Math.cos(brg * D2R), a = Math.min(70, 0.02 * (h - 900));
+      return a * (ridge(x / 1400 + 11, n / 1400) * 0.8 + ridge(x / 650, n / 650 + 5) * 0.2);
+    };
+    const fan = RB.fan(THREE, CAM, { cols: 1100, rows: 2000, hfov: 8.6, margin: 1.2, relief: (d, brg, q, h) => rangeDetail(d, brg, h),
+      rowDist: RB.rowKnots([[0, 6000], [0.4, 60000], [1, 232000]]) });
+    const geo = fan.geometry, n = fan.cols * fan.rows, nrm = geo.getAttribute('normal').array;
+    { const C = fan.cols, Rw = fan.rows, src = Float32Array.from(nrm), RC = 7, RR = 1;
+      for (let r = RR; r < Rw - RR; r++) { if (fan.dist[r * C] < 20000) continue;
+        for (let c = 0; c < C; c++) { let x = 0, y = 0, z = 0;
+          for (let dr = -RR; dr <= RR; dr++) for (let dc = -RC; dc <= RC; dc++) { const cc = Math.max(0, Math.min(C - 1, c + dc)), o = ((r + dr) * C + cc) * 3; x += src[o]; y += src[o + 1]; z += src[o + 2]; }
+          const L = Math.hypot(x, y, z) || 1, o = (r * C + c) * 3; nrm[o] = x / L; nrm[o + 1] = y / L; nrm[o + 2] = z / L; } }
+      geo.getAttribute('normal').needsUpdate = true; }
+    const S0 = RB.sunDir({ az: 215, el: 1.2 });
+    const col = new Float32Array(n * 3), keyM = new Float32Array(n);
+    const cLow = new THREE.Color('#4A5E8C'), cRose = new THREE.Color('#F2AE9C'), cSnow = new THREE.Color('#DCE3F0'), cRock = new THREE.Color('#252C3C'), cWood = new THREE.Color('#1A2440'), t = new THREE.Color();
+    for (let k = 0; k < n; k++) {
+      const h = fan.height[k], d = fan.dist[k], lon = fan.lonlat[k * 2], lat = fan.lonlat[k * 2 + 1];
+      const slope = Math.acos(Math.min(1, Math.max(-1, nrm[k * 3 + 1]))) / D2R;
+      t.copy(cSnow);
+      t.lerp(cLow, 0.6 * (1 - sm(2400, 4200, h)));
+      t.lerp(cRose, 0.3 * sm(3600, 5600, h));
+      if (slope > 36 && d > 20000) t.lerp(cRock, Math.min(1, (slope - 36) / 20) * 0.75);
+      /* the lowland: black spruce stands dark against the pale bog */
+      if (h < 600) { const m = 0.5 + 0.35 * AK.fbm2(lon * 60, lat * 130, { octaves: 4 }); t.lerp(cWood, Math.max(0, Math.min(1, (m - 0.42) * 3)) * 0.8); }
+      col[k * 3] = t.r; col[k * 3 + 1] = t.g; col[k * 3 + 2] = t.b;
+      /* pixel r4: the key fades in over height from about 2,200 m and over the
+       * terminator (N.L 0 to 0.25), so the lit snow never ends on a clipped edge */
+      const ndl = nrm[k * 3] * S0[0] + nrm[k * 3 + 1] * S0[1] + nrm[k * 3 + 2] * S0[2];
+      keyM[k] = d > 20000 ? sm(2200, 4400, h) * sm(0, 0.25, ndl) : 0;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('keyM', new THREE.BufferAttribute(keyM, 1));
+    const landMat = RB.maskLights(THREE, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 }), ['keyM']);
+    const land = new THREE.Mesh(geo, landMat);
+    land.userData.edgeShown = true;
+    AKT.add(R, land);
+    /* the last sun from the south-west, lifted because the summit sees over the curve */
+    const S = RB.sunDir({ az: 215, el: 1.2 });
+    const key = new THREE.DirectionalLight('#FF8E72', 16);
+    const rb = CAM.brg * D2R, tgt = new THREE.Object3D();
+    tgt.position.set(Math.sin(rb) * 150000, 2000, -Math.cos(rb) * 150000); R.scene.add(tgt);
+    key.target = tgt; key.position.set(tgt.position.x + S[0] * 300000, tgt.position.y + S[1] * 300000, tgt.position.z + S[2] * 300000);
+    key.castShadow = true; key.shadow.mapSize.set(8192, 8192);
+    const sc = key.shadow.camera; sc.left = -70000; sc.right = 70000; sc.top = 20000; sc.bottom = -20000; sc.near = 100000; sc.far = 500000;
+    key.shadow.bias = -0.0012; key.shadow.normalBias = 260;  /* pixel r4: acne combs on the left lee face (120 left them) */
+    /* pixel r3: a hand-built key takes no radius from setup's softShadows, so the VSM cast was hard; set it here */
+    key.shadow.radius = 12; key.shadow.blurSamples = 24;
+    R.scene.add(key);
+    /* the afterglow sky to the south-west: a cool violet fill that models the lee */
+    const fill = new THREE.DirectionalLight('#A898C4', 1.6);
+    fill.position.set(Math.sin(235 * D2R) * 1000, 120, -Math.cos(235 * D2R) * 1000); R.scene.add(fill);
+    R.scene.add(new THREE.HemisphereLight('#36507F', '#0B1B3A', 0.3));
+    const shot = await AKT.snapshot(R);
+    if (!shot.ok) return false;
+    const msk = await RB.coverage(AKT, THREE, R, [land]);
+    RB.underSky(cx, msk, sky);
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.04, saturation: 1.0, contrast: 1.03, filmic: false, vignette: 0.08 });
+    /* the lowland falls into the earth's shadow toward the lens: full width, no box */
+    const gr = cx.createLinearGradient(0, 1080, 0, 1350);
+    gr.addColorStop(0, 'rgba(12,20,40,0)'); gr.addColorStop(0.35, 'rgba(12,20,40,0.38)'); gr.addColorStop(1, 'rgba(12,20,40,0.62)');
+    cx.fillStyle = gr; cx.fillRect(0, 1080, 1080, 270);
+    const dv = RB.local(CAM, dn.lon, dn.lat, dn.h), v = new THREE.Vector3(dv[0], dv[1], dv[2]).project(cam);
+    window.__akAssert = window.__akAssert || [];
+    window.__akAssert.push({ what: 'Denali summit lands near y 890', expect: 890, actual: (1 - v.y) * 675, tol: 20, unit: 'px' });
+    return true;
+  }
+
   /* ---- the axis: solid to the webinar, phantom after ----------------------- */
+  const wx0 = X(DAYS.dec29), wx1 = wx0 + 60 * 4.4;
   RB.stroke(cx, [[0, AX], [X(DAYS.jan27), AX]], {});
   RB.stroke(cx, [[X(DAYS.jan27), AX], [1080, AX]], { dash: [14, 8], color: '#5F7391', width: 3, noCase: true });
-  RB.stroke(cx, [[wx1, 783], [wx1, 797]], { dash: [4, 4], color: '#8FA3BC', width: 1.5, noCase: true });
+  /* ---- the window bar, drawn ON the axis so it reads as one 264 px window:
+   * publication plus 60 days, open phantom cap, no end tick, no date -------- */
+  cx.fillStyle = 'rgba(143,163,188,0.55)'; cx.fillRect(wx0, 776, wx1 - wx0, 14);
+  cx.fillStyle = '#E6EDF6'; cx.fillRect(wx0, 776, wx1 - wx0 - 6, 1);
+  RB.stroke(cx, [[wx1, 776], [wx1, 790]], { dash: [4, 4], color: '#5F7391', width: 1.5, noCase: true });
   /* ---- marks: every one a day, 16 px up from the axis through the band ---- */
   const marks = [DAYS.aug26, DAYS.sep9, DAYS.dec22, DAYS.dec28, DAYS.dec29, DAYS.jan27].map(X);
   cx.strokeStyle = '#E6EDF6'; cx.lineWidth = 1.5; cx.lineCap = 'butt';

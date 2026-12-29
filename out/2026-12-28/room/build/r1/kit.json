@@ -1,0 +1,273 @@
+{
+ "scenes": {
+  "board": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "t0",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t1",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t2",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t3",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t4",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t5",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t6",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t7",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t8",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t9",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "t0",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Sixty-nine"
+     }
+    },
+    {
+     "prop": "t1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Alaska",
+      "offset_s": -0.1
+     }
+    },
+    {
+     "prop": "t2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "draft"
+     }
+    },
+    {
+     "prop": "t3",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Healy"
+     }
+    },
+    {
+     "prop": "t4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "thirty-eight",
+      "offset_s": 0.45
+     }
+    },
+    {
+     "prop": "t5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "twice",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "t6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Super"
+     }
+    },
+    {
+     "prop": "t7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "controls"
+     }
+    },
+    {
+     "prop": "t8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "never"
+     }
+    },
+    {
+     "prop": "t9",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "January"
+     }
+    }
+   ]
+  },
+  "comment": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 230,
+     "facing": 1,
+     "emotion": "neutral",
+     "speaks": false
+    }
+   ],
+   "props": [],
+   "events": [
+    {
+     "actor": "r",
+     "gesture": "tap",
+     "at": {
+      "line": "l5",
+      "word": "write"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s1-b": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s1-c": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s2-a": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s2-b": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s2-c": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s3-a": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s3-b": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s4": {
+   "scene": "board",
+   "component": "V147Grid"
+  },
+  "s5-a": {
+   "scene": "comment",
+   "component": "V147Grid",
+   "camera": [
+    {
+     "framing": "medium close",
+     "subject": "actor:r.chest",
+     "dx": 110,
+     "dy": 75
+    }
+   ]
+  },
+  "s5-b": {
+   "scene": "board",
+   "component": "V147Grid"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.02,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.3
+ }
+}

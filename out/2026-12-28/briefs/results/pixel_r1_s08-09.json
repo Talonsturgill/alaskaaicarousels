@@ -1,0 +1,177 @@
+[
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "08 / 09",
+      "Every date so far,",
+      "and the open window.",
+      "AUGUST 26TH",
+      "EO 14421 . COVERED TRANSACTIONS START",
+      "SEPTEMBER 9TH",
+      "DOE ASKS . 178 ON-TIME REPLIES",
+      "JANUARY 27TH, 2027",
+      "DOE WEBINAR, 2 P.M. EASTERN",
+      "DECEMBER 22ND TO 29TH",
+      "SIGNED . FILED . PUBLISHED",
+      "COMMENTS . 60 DAYS AFTER PUBLICATION",
+      "FORM BP-1 . DOE'S YEARLY ESTIMATE",
+      "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the engraved Denali massif and lowland, full width, y about 1065 to 1350",
+        "where": "x 0-1080, y 1065-1350 (tiles r3c1, r3c2)",
+        "why": "It reads as terrain, but the lay is uniform horizontal scan lines at one pitch running straight across every face. The plan's dusk light (az 230, el 20) doesn't show: west and south faces don't swell visibly and lee faces don't thin. Brightness varies only in random streaks. It reads as a Joy Division profile plot, not lit white-line relief."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 850-1065, plus x 930-1080, y 950-1065",
+        "why": "4a promised the massif filling the bottom band, with flat plates reserved under the window label and the BP-1 block. In the render the ridgeline starts at about y 1065, so the window label and the block float on bare sky gradient. That leaves about 210 px of eventless gradient inside the lower third (y 900 to 1065), outside the line boxes. Only about 285 px of the band carries terrain."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1 skyline x 100-260, y 1130-1180; r3c2 skyline x 700-1000, y 1110-1200; reserve boxes r3c1 x 75-285, y 1260-1330 and r3c2 x 775-1010, y 1260-1330",
+        "why": "At 100 percent the massif silhouette edge is stair-stepped, visibly blocky against the sky, so the height raster was masked without antialiasing. The fixture reserves under alaskaaihq.com and the coordinates cut rectangular dark boxes out of the lay, with visible box corners: a reserve edge. The lay is horizontal stripes across the form, not following it."
+      }
+    },
+    "checklist_results": [
+      {"item": "every tick at its field 8 x within 0.5 px (asserted)", "pass": true},
+      {"item": "the window bar is 264 px long, phantom cap, no end tick, no end date printed", "pass": false},
+      {"item": "January 27th, 2027 carries its year; no other date carries one", "pass": true},
+      {"item": "no two rail labels closer than 24 px", "pass": true},
+      {"item": "the BP-1 row reads at 432 px; 3,400 and $306,442 in tabular figures", "pass": true},
+      {"item": "the engraved massif reads as terrain and runs off three edges", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "lower band, x 0-1080, y 850-1065",
+        "problem": "The engraved ground starts about 200 px lower than 4a planned, so the window label and the Form BP-1 block sit on bare gradient sky, not on reserved plates feathered into the engraving. Cause c fails.",
+        "fix": "In slide-08, lower the camera pitch or raise the terrain on screen in RB.heightRaster(camera01, {vfov: 10, rows: 470}) so the ridgeline peaks around y 880 to 900 and the lowland lay fills y 900 to 1350. Pass the window label rect and the block rect (head y 960-986, row y 1000-1040, x 96-984, plus 14 px) to akengrave.surface() reservations with the 24 px feather."
+      },
+      {
+        "severity": "major",
+        "where": "the engraved massif, x 0-1080, y 1065-1350",
+        "problem": "The lay is uniform horizontal scan lines. Lit west and south faces don't swell and lee faces don't thin, so the plan's modelled relief, lit by the dusk sky, doesn't read. Cause b fails.",
+        "fix": "In the akengrave.surface() call, drive line width from the Lambert term with light az 230, el 20 across the full swell range 0.3 to 2.4. Clamp lee faces to 0.3 and lit faces to at least 1.8, and offset each burin line by the height field's local gradient so the lines bend with the slope, not run as flat raster rows. Verify a visible lit and lee split on the summit cone at x 560-700."
+      },
+      {
+        "severity": "major",
+        "where": "skyline edge, r3c1 x 100-260, y 1130-1180 and r3c2 x 700-1000, y 1110-1200",
+        "problem": "The silhouette edge stair-steps at native resolution. Cause d fails.",
+        "fix": "Build the height raster's silhouette mask at 2x device resolution and downsample with box filtering, or stroke the skyline path with antialiasing on, before compositing the lay."
+      },
+      {
+        "severity": "major",
+        "where": "fixture reserves, x 75-285 and x 775-1010, y 1260-1330",
+        "problem": "Rectangular dark reserve plates under alaskaaihq.com and the coordinates show hard box corners in the lay. The dossier didn't plan these reserves (the fixtures are data-decorative).",
+        "fix": "Remove the two fixture reservations from the akengrave reservations list. If the 20 px fixtures need help, give them a soft 40 px elliptical falloff of the plate tone, or end the lay at y 1270 with a feathered horizontal fade across the full width, not boxes."
+      },
+      {
+        "severity": "major",
+        "where": "window bar, x 690-954, y 776-800 (r2c2)",
+        "problem": "The focal mark doesn't read as one 264 px window. From x 690 to 818 the bar's fill hides under the solid axis and only a 1 px top edge shows. Only the stub from 818 to 954 shows grey fill, and its right end is a solid closed edge, not the planned phantom-dashed cap (dash 4 4).",
+        "fix": "Draw the bar after the axis as a 14 px rect sitting on top of it (y 776-790), #8FA3BC at 0.55 across the full x 690-954. Stroke its right end with stroke-dasharray '4 4' in #5F7391 and no solid end edge, and keep the phantom axis dashes starting at x 954."
+      },
+      {
+        "severity": "polish",
+        "where": "rail leaders, x 140 and x 202, y 420-790",
+        "problem": "After the tier swap, the August 26th and September 9th leaders run about 370 px and 300 px, two long hairlines that weaken the stagger.",
+        "fix": "Move the August and September labels to the lower tiers (about y 560-710) and the January and December labels to the upper tiers, or shorten them by lifting the dots to tier ends. Keep the no-crossing fix."
+      }
+    ],
+    "strengths": [
+      "The headline is set cleanly in Fraunces at two balanced lines, and reads at 432 px",
+      "Calendar ticks sit at their scale positions (August 26th, September 9th, the December bracket at 659-690, January 27th at about 818), with no month ticks and no end date",
+      "The BP-1 row in Space Grotesk tabular figures is crisp and reads at the thumb",
+      "The sky above the axis is a calm gradient with fine grain and no banding (tiles r1c1, r1c2, r2c1)",
+      "The counter gold tick is the only gold on the frame"
+    ],
+    "score_0_10": 6.3
+  },
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "09 / 09",
+      "Alaska is named.",
+      "SI isn't defined.",
+      "Should DOE define",
+      "SI before the rule is final?",
+      "ALASKA.AI",
+      "THE DIPPER TONIGHT, AND 60 DAYS ON",
+      "HEALY END",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the night sky with the gold Dipper, Polaris and the dashed phantom Dipper, over the DEM skyline silhouette",
+        "where": "sky x 0-1080, y 0-1230; skyline x 0-1080, y 990-1350",
+        "why": "The star half survives: flag stars carry magnitude disc sizes, Polaris is a gold 4-point glyph at (750, 388), and the phantom Dipper is dashed about 56 to 59 degrees on. The skyline half of the plan doesn't: the profile is one smooth curve with no benches, the fill is a flat near-black with no grade from #0B1B3A at the crest, and the #2B4066 snow light on the foot is absent."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 1165-1350 (and the left foot x 0-400, y 990-1350)",
+        "why": "The ground band is a near-black fill with uniform short horizontal dash noise. Nothing happens in it: no lit foot, no bench, no graded crest. 4a promised a modelled dark ground with a lit foot, and this is texture with no event."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1 x 0-540, y 990-1350; r3c2 x 540-1080, y 1200-1350",
+        "why": "At 100 percent the ground fill is horizontal scratch stripes (short dash streaks at one orientation) running flat across the sloping ground, not with its form: a stripe lay where a surface was meant. The sky gradient itself shows no banding."
+      }
+    },
+    "checklist_results": [
+      {"item": "one ask, no source note, no sources in comments", "pass": true},
+      {"item": "Polaris and the Dipper in gold at computed positions; the phantom Dipper 59.1 degrees on, dashed", "pass": true},
+      {"item": "no date printed anywhere on the frame", "pass": true},
+      {"item": "headline and ask on calm sky, no bright star inside a text rect", "pass": true},
+      {"item": "the line ends at the HEALY point at the horizon with the terminal tick", "pass": true},
+      {"item": "this is the darkest frame on the contact sheet", "pass": true},
+      {"item": "wordmark ALASKA.AI and the site fixture both present", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "skyline silhouette and ground, x 0-1080, y 990-1350",
+        "problem": "The 4a lower third doesn't render. The DEM profile reads as one smooth bowl curve with no benches, the fill is flat near-black, and the #2B4066 snow light on the near benches is missing. Causes b and c fail.",
+        "fix": "In slide-09, sample the horizon profile and a second, nearer profile (a 2 to 8 km distance band) from RB.heightAt over 340 to 20 degrees. Fill the far ridge with a vertical gradient #0B1B3A at the crest to #050B1A at the bottom edge. Paint the near benches as a separate layer whose top 20 to 40 px carry #2B4066 at 0.5 to 0.7, feathered down, so the foot near HEALY END (x 200-600, y 1160-1260) visibly catches snow light."
+      },
+      {
+        "severity": "major",
+        "where": "ground fill texture, r3c1 x 0-540, y 990-1350; r3c2 x 540-1080, y 1200-1350",
+        "problem": "The fill is uniform horizontal dash streaks, a scratch lay that runs across the sloping landform at 100 percent. Cause d fails.",
+        "fix": "Replace the horizontal streak noise on the silhouette with the deck grain tile (AK.grainTile) at the sky's strength over the graded fill. If texture is wanted, orient it along the local profile tangent and fade it to zero within 60 px of the crest."
+      },
+      {
+        "severity": "polish",
+        "where": "sky tag, x 470-985, y 965-1000",
+        "problem": "Background stars sit inside the tag rect, one in the comma after 'TONIGHT,' at about (732, 991) and one above 'DAYS' at about (939, 971). They read as stray punctuation at 100 percent.",
+        "fix": "Add the tag rect plus 10 px to the star-field exclusion rects, as the headline and ask already are."
+      },
+      {
+        "severity": "polish",
+        "where": "solid Dipper pointers, x 560-590, y 750-825",
+        "problem": "The pointer line (Merak through Dubhe) extended aims about 55 design px left of Polaris at (750, 388), while the phantom Dipper's pointers aim straight at it. At this scale an astronomer will notice the difference.",
+        "fix": "Re-check the projection of the solid Dipper at the chosen hour (same transform as the phantom), so both pointer pairs aim at Polaris within 10 px."
+      }
+    ],
+    "strengths": [
+      "'Alaska' in gold on the two-line Fraunces headline reads instantly at the 432 px thumb",
+      "The gold Dipper with magnitude-scaled discs, plus the dashed phantom 60 days on, is a clean wordless rendering of C100 with no date printed",
+      "The line's fall from (0, 790) to the HEALY END terminal tick at about (297, 1164) closes the chain clearly",
+      "Text rects sit on calm night sky; the gold budget is exact (Alaska, eight flag stars, wordmark glyph, counter tick)",
+      "The darkest frame of the deck, and it still isn't dead: the star field carries it"
+    ],
+    "score_0_10": 7.0
+  }
+]

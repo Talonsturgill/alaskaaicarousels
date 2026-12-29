@@ -88,23 +88,30 @@ window.renderReady = (async () => {
     ph.push([a * P0[0] + b * P1[0] + d * P2[0], a * P0[1] + b * P1[1] + d * P2[1]]);
   }
   for (let i = 0; i < ph.length; i += 3) boxes.push([ph[i][0] - 6, ph[i][1] - 6, 12, 12]);
-  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
-  const og = off.getContext('2d'); og.scale(2, 2);
-  og.fillStyle = '#0B1B3A'; og.fillRect(RG[0], RG[1], RG[2], RG[3]);
-  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 270, elDeg: 26 } });
-  eng.reserve(boxes);
-  const form = (x, y) => ras.at(x, y) * EX + TILT * (y - 820);
-  eng.surface(og, {
-    region: RG, form, tone: () => 1,
-    budget: { main: 5.0, cross: 0, dots: false }, wMax: 2.8,
-    inkLo: '#3B5A8C', inkHi: '#D8E2EE', feather: 24, seed: 'even', seedDeg: 90, landformIntended: true
+  /* ---- THE CUT (round 1: a flow field that read as marbled water, box
+   * reserves). The lay is the inclined contour of the real DEM: it rises with
+   * the land (an eased global term plus the local relief, land minus its own
+   * 70 px mean, at 1.3 px a metre), so the Nenana and Healy Creek bottoms run
+   * level and every ridge bends and piles the burin. Width and ink are the
+   * hillshade under the low southern sun (az 180, el 22) at 3x relief: south
+   * faces swell bright, north faces fall to a hair. Labels and the phantom
+   * branch fade the lay through soft reserves; the plate is never cut. */
+  const low = RB.smooth(RB.raster(RG, 6, (x, y) => ras.at(x, y)), 7, 3);
+  const mpp = PL.mPerPx, EXL = 3, SA = Math.PI, SE = 22 * Math.PI / 180;
+  const sv = [Math.sin(SA) * Math.cos(SE), -Math.cos(SA) * Math.cos(SE), Math.sin(SE)];
+  const lit = (x, y) => {
+    const hx = (ras.at(x + 3, y) - ras.at(x - 3, y)) / (6 * mpp) * EXL, hy = (ras.at(x, y + 3) - ras.at(x, y - 3)) / (6 * mpp) * EXL;
+    const lam = (-hx * sv[0] - hy * sv[1] + sv[2]) / Math.hypot(hx, hy, 1), v = (lam - sv[2]) * 2.2;
+    return Math.max(0, Math.min(1, 0.34 + 0.62 * Math.tanh(v / 0.6)));
+  };
+  const lift = (x, y) => { const h = ras.at(x, y); return 0.18 * h / (1 + h / 900) + 1.3 * (h - low.at(x, y)); };
+  const dimR = RB.softMask(boxes, { pad: 12, radius: 20, feather: 30 });
+  const fadeTop = (x, y) => { const t = Math.max(0, Math.min(1, (y - 816) / 70)); return t * t * (3 - 2 * t); };
+  RB.cut(cx, {
+    region: RG, phi: (x, y) => (y - lift(x, y)) / 5.2, lit, fade: fadeTop, dim: dimR, keep: 0.86,
+    jump: 1e9, minGap: 5.5, inkLo: '#24406E', inkHi: '#E6EDF6', wMin: 0.3, wMax: 3.2, gamma: 1.15
   });
-  og.globalCompositeOperation = 'destination-in';
-  const fm = og.createLinearGradient(0, 812, 0, 900);
-  fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.5, 'rgba(0,0,0,0.7)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
-  og.fillStyle = fm; og.fillRect(0, 812, 1080, 538);
-  og.globalCompositeOperation = 'source-over';
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.setTransform(2, 0, 0, 2, 0, 0);
 
   cx.fillStyle = '#E6EDF6'; cx.strokeStyle = '#0A1426'; cx.lineWidth = 2;
   cx.beginPath(); cx.arc(H[0], H[1], 5, 0, Math.PI * 2); cx.fill(); cx.stroke();

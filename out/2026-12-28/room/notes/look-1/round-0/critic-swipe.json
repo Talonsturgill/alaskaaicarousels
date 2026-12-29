@@ -1,0 +1,70 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "Nobody got past second three because frame 0 is an empty meter: a white needle at rest on zero under a small gold '69 kV FLOOR' label, with no readout, no Alaska and no face (f0000.png). By the time the state shape is readable (f0105.png, 3.5s) the thumb has moved on. The voice opens on a technical threshold, 'Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule', and that line never tells an Alaskan what happens to them if their lines go 'under' a rule. This is an Alaska AI account, and the only AI in the film, Super Intelligence named in the preamble and never defined in the list of terms, turns up at 12.2s and lands at 22.4s. The cold viewer gets eleven seconds of kilovolts first. The strongest image (NOT DEFINED stamped on an empty row) gets about 1.4s, then the film turns into logistics and ends on a webinar date sitting under a voltage dial that has nothing to do with a webinar. For anyone who stayed, the middle repeats itself: the dial three times, 69 kV three times in the first 3.5s, and the definitions page shown twice across a scene jump.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s to 1.06s, shot s1-a, frame 0",
+   "evidence": "f0000.png: a gauge with the needle lying flat at zero (x 255 to 540, y 760), a gold mono label '69 kV FLOOR' about 33 px cap height (y 355 to 388), the ILLUSTRATION badge, no readout number, no caption, no face. The big '69 kV' readout only starts fading in by f0030.png (1.0s), still grey at that point.",
+   "note": "Hook-test question 4 fails, or nearly fails, with the sound off. Frame 0 shows a dial at rest with a small label, so the one number on screen is the smallest text in the frame and nothing is moving yet. Nothing in frame 0 says Alaska, a person or a consequence, so a muted scroller gets nothing to stop for."
+  },
+  {
+   "id": "s2",
+   "rubric": "H3",
+   "where": "1.06s to 3.71s, shot s1-b",
+   "evidence": "Plan stake.on_screen_s 2.318 on 'Alaska'. f0070.png (2.333s): only the Aleutian chain, a few island fragments, the 141st meridian line and the panhandle are drawn, and the mainland is missing. The caption 'Alaska power lines' carries the word. The whole outline plus 'LINES RATED 69 kV AND UP' first shows complete in f0105.png at 3.5s.",
+   "note": "The picture half of the stake isn't readable by 3.0s. At the stake word the coast-first trace is a scatter of islands that a cold viewer won't read as Alaska, and the shape finishes on or after the 3.0s line. H3 is a hard fail, and the frames I have can't show it clearing."
+  },
+  {
+   "id": "s3",
+   "rubric": "hook_test",
+   "where": "0.15s to 5.66s, line l1 (changes signed words)",
+   "evidence": "l1: 'Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.' hook_question: 'Which Alaska lines does the draft reach?' The proposition's AI turn ('some Super Intelligence tools ... may count too') starts at 11.75s (l3), and the undefined-term reveal lands at 22.41s (s4-b stamp).",
+   "note": "Hook-test question 2 fails. The line names a place and a voltage but no stake: 'under a rule' doesn't say what an Alaskan gains or loses. The open question, which lines, is a lookup question, not a reason to stay, and the map answers it at 7.455s. The film's actual tension (an AI term the rule leans on and never defines) is held back past the point where retention falls off. This note touches the signed words."
+  },
+  {
+   "id": "s4",
+   "rubric": "P5",
+   "where": "0.0s to 3.71s, shots s1-a and s1-b",
+   "evidence": "f0000.png / f0030.png: '69 kV FLOOR' label plus '69 kV' readout. f0105.png: 'LINES RATED 69 kV AND UP'. Voice: 'Sixty-nine kilovolts or more'. That's the same figure four times in 3.5s.",
+   "note": "In the most expensive seconds of the film, the second shot repeats the first. The map shot's text says the number again instead of adding what the stake is, so the hook spends 3.7s on one fact when the viewer needs a second thing to hold them."
+  },
+  {
+   "id": "s5",
+   "rubric": "R4",
+   "where": "18.55s to 23.85s, shots s4-a into s4-b",
+   "evidence": "f0575.png (19.17s): a 'PROPOSED RULE TEXT / Definitions / the draft's own list' card on the navy board, listing Associated article and Bulk-power system. The cut at 19.61s goes to the wood 'defs' set (f0610.png, 20.33s), which shows the same Definitions page again with three terms and the official.",
+   "note": "The beat repeats itself across an unrelated scene jump. The viewer is shown the definitions page, then shown it again in a different room 1.06s later, and nothing new arrives until the Super Intelligence row opens at 20.85s. That's a 2.3s stretch of the film restarting the same idea."
+  },
+  {
+   "id": "s6",
+   "rubric": "R3",
+   "where": "22.41s to 23.85s, s4-b stamp, then cut to s5-a",
+   "evidence": "The NOT DEFINED stamp lands at 22.411 (f0700.png shows it at 23.33s, with the caption already moving to 'So you get'). The cut to the comment window comes at 23.85s, so the reveal stays on screen about 1.44s with the voice running straight into l5 after a 0.7s pause.",
+   "note": "The film's real payoff, the moment the proposition turns on, gets no hold. The planned long hold goes to the webinar date instead, so the emotional peak is rushed and the held frame is a calendar item."
+  },
+  {
+   "id": "s7",
+   "rubric": "P4",
+   "where": "25.97s to 30.37s, shot s5-b (payoff)",
+   "evidence": "f0830.png (27.67s) and f0910.png (30.33s): the 69 kV dial, the '69 kV' readout and a 'WEBINAR JANUARY 27TH' bar under it. The plan gives prop g69 'carries_words: public webinar'. From 25.97s to the date fill at 27.72s, the voice says 'once it's published, and there's a public' over the dial.",
+   "note": "The payoff picture is the voltage dial, but the words are about a webinar. The dial carries no part of 'public webinar' or 'sixty days', so 4.4s of the ending, the held frame, shows an element whose stated job doesn't match what it shows. This is the third time the same dial appears (0s, 9.0s to 12.2s, 26s to 30s), and the payoff lands on something the viewer has already seen twice."
+  },
+  {
+   "id": "s8",
+   "rubric": "L2",
+   "where": "30.37s back to 0.0s, loop seam",
+   "evidence": "f0910.png: needle up at the 69 floor, blue arc filled, '69 kV' readout and the gold WEBINAR JANUARY 27TH bar. f0000.png: needle flat at zero, no arc fill, no readout, no bar. Plan ending says 'The gauge and the reader settle into frame 0's framing', but no reader is in f0910.png.",
+   "note": "The loop goes back to the same object, but the state jumps: the needle snaps from 69 to zero and the readout and bar vanish, so the seam reads as a reset, not a continuation. The last spoken words ('webinar January twenty-seventh') don't lead into 'Sixty-nine kilovolts'. The plan's loop description names a reader who isn't in the last frame."
+  },
+  {
+   "id": "s9",
+   "rubric": "T5",
+   "where": "10.07s to 12.19s, shot s2-c",
+   "evidence": "f0345.png (11.5s): the gold 69-to-138 arc starts at about x 490, y 380 and runs across the letters of 'FLOOR' in the '69 kV FLOOR' label (y 355 to 388), which leaves 'FLOOR' partly covered.",
+   "note": "On the 'twice that floor' frame, the label that names the floor is cut by the arc that illustrates it, so the one word the comparison depends on is hard to read on a phone."
+  }
+ ]
+}

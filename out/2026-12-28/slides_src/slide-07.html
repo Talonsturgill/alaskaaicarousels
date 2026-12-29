@@ -9,16 +9,17 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 .gold{color:#FFC72C}
 .kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
 #kicker{left:96px;top:113px}
-#head{left:96px;top:136px;width:804px;height:170px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:76px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#head{left:96px;top:160px;width:804px;height:170px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:76px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
 .lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
-#inhead{left:96px;top:338px}
-#outhead{left:96px;top:898px}
-#foot{left:96px;top:1208px;color:#8FA3BC}
+#inhead{left:96px;top:388px}
+#outhead{left:96px;top:902px}
+#foot{left:96px;top:1196px;color:#8FA3BC}
 .rows{left:96px;width:888px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;color:#F4F8FF;list-style:none}
 .rows li{position:relative;padding-left:30px;max-width:890px}
-#inrows{top:380px;line-height:44px}
-#inrows li{margin-bottom:34px}
-#outrows{top:938px;line-height:40px}
+#inrows{top:430px;line-height:44px}
+#inrows li{margin-bottom:40px}
+#inrows li:last-child{margin-bottom:0}
+#outrows{top:944px;line-height:40px}
 #outrows li{margin-bottom:10px}
 #inrows li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;border-radius:50%;background:#E6EDF6}
 #outrows li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid #8FA3BC}
@@ -31,6 +32,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <body data-encodes='[{"claim":"the line divides scope: IN above it, OUT below it","reads":"differ","a":[[96,340,888,340]],"b":[[96,900,888,336]]}]' data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it: the first IN row and the page tick","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
+<div class="t kick" id="kicker">{{7.kicker}}</div>
 <div class="t" id="head">{{7.headline}}</div>
 <div class="t lab" id="inhead">{{7.in_head}}</div>
 <ul class="t rows" id="inrows"><li>{{7.in_rows.0}}</li><li>{{7.in_rows.1}}</li><li>{{7.in_rows.2}}</li></ul>
@@ -45,20 +47,19 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <script src="@@ASSETS@@/js/akcolor.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
 <script src="@@ASSETS@@/js/akpost.js"></script>
-<script src="@@ASSETS@@/js/aksnow.js"></script>
-<script src="@@ASSETS@@/js/akengrave.js"></script>
 <script src="@@ASSETS@@/js/akfield.js"></script>
 <script src="@@ASSETS@@/js/akrailbelt.js"></script>
-<script>
-/* SLIDE 07, THE KEEPABLE IN/OUT CARD. The line, nearly straight, divides the
- * draft's scope: IN above it on calm afternoon sky, OUT below it on reserved
- * plate tone. The ground under OUT is 06's range seen from 06's camera, pitched
- * up so the crest band sits at y 860 to 960, engraved white-line on a
- * column-marched view of the DEM: the lay runs level across the flats, piles
- * along every ridge silhouette, swells where the low sun behind the range rims
- * a crest and thins on the shadowed faces toward the lens (RB.litLay). */
+<script type="module">
+/* SLIDE 07, THE KEEPABLE IN/OUT CARD. The line divides the draft's scope: IN
+ * above it on calm cobalt sky, OUT below it on ground. Round 3 (pixel r3): the
+ * engraving is gone. The ground is 06's backlit range through akthree, seen
+ * from a different post (2.6 km west of Healy, 300 m up, looking 186 degrees,
+ * pitched up so the crests sit just under the line), graded darker and bluer
+ * so the OUT rows lie on naturally dark lee faces; only the crest rims catch
+ * the low sun. */
 const SEED = RB.SEED + 7;
-const CAM = { lat: 63.92, lon: -148.9661111, alt: 800, brg: 194, vfov: 24, pitch: 6.5 };
+const CAM = { lat: 63.915, lon: -149.02, alt: 800, brg: 186, vfov: 24, pitch: 6.2 };
+const D2R = Math.PI / 180;
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -66,57 +67,27 @@ window.renderReady = (async () => {
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   fixtures();
   const art = $('art'), cx = art.getContext('2d');
-  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const rnd = AK.rng(SEED);
   await RB.load('@@ASSETS@@', ['ak-denali-dem', 'ak-corridor149-dem']);
-  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 200;
+  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 300;
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
   const sun = RB.sun(CAM.lat, CAM.lon, '2026-12-29T14:30-09:00');
+  const S = RB.sunDir(sun);
 
-  /* afternoon sky to a pale band behind the range */
-  const g = cx.createLinearGradient(0, 0, 0, 900);
-  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.76, '#1F3A6A'); g.addColorStop(0.9, '#3B5A8C'); g.addColorStop(1, '#8C8AA6');
-  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+  /* afternoon sky, held cobalt to the line, a faint rose band behind the crests */
+  const sky = document.createElement('canvas'); sky.width = 2160; sky.height = 2700;
+  const sg = sky.getContext('2d'); sg.scale(2, 2);
+  const g0 = sg.createLinearGradient(0, 0, 0, 900);
+  g0.addColorStop(0, '#0B1B3A'); g0.addColorStop(0.8, '#1F3A6A'); g0.addColorStop(0.9, '#33507F'); g0.addColorStop(1, '#8E7A8E');
+  sg.fillStyle = g0; sg.fillRect(0, 0, 1080, 1350);
 
-  const Y0 = 830;
-  const v = RB.view(CAM, { y0: Y0, h: 1350 - Y0, sun, near: 200, far: 160000, steps: 1800 });
-  const at = (A, x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(v.h - 1, (y - Y0) | 0)); return A[j * 1080 + i]; };
-  let top = 1350; for (let k = 0; k < v.sky.length; k++) if (!v.sky[k]) { top = Y0 + Math.floor(k / 1080); break; }
-  const RG = [0, Y0, 1080, 1350 - Y0];
-  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
-  const og = off.getContext('2d'); og.scale(2, 2);
-  const pl = og.createImageData(2160, (1350 - Y0) * 2), pd = pl.data;
-  for (let y = 0; y < (1350 - Y0) * 2; y++) for (let x = 0; x < 2160; x++) {
-    if (v.sky[(y >> 1) * 1080 + (x >> 1)]) continue;
-    const o = (y * 2160 + x) * 4; pd[o] = 11; pd[o + 1] = 27; pd[o + 2] = 58; pd[o + 3] = 255;
-  }
-  og.putImageData(pl, 0, Y0 * 2);
-  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 90, elDeg: 24 } });
-  eng.reserve(AKENGRAVE.boxesFor('#outhead, #outrows li, #foot, .site, .coord'));
-  const form = (x, y) => at(v.sky, x, y) ? 0.5 * y - 60 * Math.log(250000) : 0.5 * y - 60 * Math.log(Math.max(200, at(v.dist, x, y)));
-  RB.litLay(eng, (x, y) => {
-    if (at(v.sky, x, y)) return 0;
-    const d = at(v.dist, x, y), up = at(v.dist, x, y - 5), skyUp = at(v.sky, x, y - 5);
-    /* the rim: just under a silhouette, where the ground behind jumps away */
-    const rim = skyUp ? 1 : Math.max(0, Math.min(1, Math.log(up / d) * 1.6));
-    const l = at(v.lit, x, y);
-    return Math.min(1, 0.22 + 0.7 * rim + 1.2 * l) * (d > 60000 ? 0.7 : 1);
-  });
-  eng.surface(og, {
-    region: RG, form, tone: () => 1,
-    budget: { main: 4.6, cross: 0, dots: false }, wMax: 2.4,
-    inkLo: '#C9D4E2', inkHi: '#3B5A8C', feather: 24, seed: 'even', seedDeg: 90, landformIntended: true
-  });
-  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700;
-  mk.getContext('2d').putImageData(pl, 0, Y0 * 2);
-  og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'destination-in'; og.drawImage(mk, 0, 0);
-  og.setTransform(2, 0, 0, 2, 0, 0);
-  const fm = og.createLinearGradient(0, top, 0, top + 110);
-  fm.addColorStop(0, 'rgba(0,0,0,0.6)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
-  og.fillStyle = fm; og.fillRect(0, Y0, 1080, 1350 - Y0);
-  og.globalCompositeOperation = 'source-over';
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.1 });
+  let painted = false, hi = 0;
+  if (AKT.webglOK()) painted = await gpu();
+  if (!painted) cpu2d();
+
   cx.setTransform(2, 0, 0, 2, 0, 0);
-
   const pts = RB.line(cx, 7);
   RB.declareLine(7, pts);
   const ir = $('inrows').getBoundingClientRect(), orr = $('outrows').getBoundingClientRect(), fr = $('foot').getBoundingClientRect();
@@ -130,6 +101,143 @@ window.renderReady = (async () => {
   AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
   return true;
 
+  function profile(mask) {
+    const m = mask.getContext('2d').getImageData(0, 0, 2160, 2700).data, top = new Float32Array(1080);
+    for (let x = 0; x < 1080; x++) {
+      let y = 0; for (; y < 1350; y++) if (m[((y * 2) * 2160 + x * 2) * 4] > 128) break;
+      top[x] = y;
+    }
+    return top;
+  }
+  async function gpu() {
+    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3 });
+    const cam = R.camera;
+    cam.fov = CAM.vfov; cam.near = 20; cam.far = 160000; cam.updateProjectionMatrix();
+    const b = CAM.brg * D2R, p = CAM.pitch * D2R;
+    cam.position.set(0, CAM.alt, 0);
+    cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
+    cam.updateMatrixWorld(true);
+    const sm = (a, b2, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b2 - a))); return t * t * (3 - 2 * t); };
+    RB.expFog(THREE);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#3E4F7E'), 0.000032);
+    const ridge = (x, y) => { const v = 1 - Math.abs(AK.fbm2(x, y, { octaves: 4 })); return v * v - 0.45; };
+    const relief = (d, brg, q, h) => {
+      if (h < 650) return 0;
+      const x = d * Math.sin(brg * D2R), nn = d * Math.cos(brg * D2R), a = Math.min(70, 0.09 * (h - 650));
+      return a * (0.7 * ridge(x / 1100 + 3, nn / 1100) + 0.3 * ridge(x / 420, nn / 420 + 8)) * sm(1500, 4000, d);
+    };
+    const fan = RB.fan(THREE, CAM, { cols: 1000, rows: 1300, hfov: 32, margin: 3, relief,
+      rowDist: RB.rowKnots([[0, 250], [0.35, 4000], [1, 120000]]) });
+    const geo = fan.geometry, n = fan.cols * fan.rows;
+    const nrm = geo.getAttribute('normal').array;
+    { const C = fan.cols, Rw = fan.rows, src = Float32Array.from(nrm), RC = 2, RR = 3;
+      for (let r = 0; r < Rw; r++) for (let c = 0; c < C; c++) { let x = 0, y = 0, z = 0;
+        for (let dr = -RR; dr <= RR; dr++) for (let dc = -RC; dc <= RC; dc++) { const rr = Math.max(0, Math.min(Rw - 1, r + dr)), cc = Math.max(0, Math.min(C - 1, c + dc)), o = (rr * C + cc) * 3; x += src[o]; y += src[o + 1]; z += src[o + 2]; }
+        const L = Math.hypot(x, y, z) || 1, o = (r * C + c) * 3; nrm[o] = x / L; nrm[o + 1] = y / L; nrm[o + 2] = z / L; }
+      geo.getAttribute('normal').needsUpdate = true; }
+    const col = new Float32Array(n * 3), rimM = new Float32Array(n), keyM = new Float32Array(n);
+    /* the ridges' own shadow, marched toward the sun on a 200 m raster (06's) */
+    const SG = { s: 63.66, n: 63.94, w: -149.40, e: -148.55, dl: 0.002, dm: 0.004 };
+    const SW = Math.round((SG.e - SG.w) / SG.dm) + 1, SH = Math.round((SG.n - SG.s) / SG.dl) + 1, shade = new Float32Array(SW * SH);
+    const tanEl = Math.tan(Math.max(0.2, sun.el) * D2R);
+    for (let j = 0; j < SH; j++) for (let i = 0; i < SW; i++) {
+      const lat = SG.s + j * SG.dl, lon = SG.w + i * SG.dm, h0 = RB.heightAt(lon, lat);
+      let occ = 0;
+      for (let st = 1; st <= 80; st++) {
+        const dd = st * 250, q = RB.dest(lat, lon, sun.az, dd), over = RB.heightAt(q[1], q[0]) - (h0 + dd * tanEl - RB.drop(dd));
+        occ = Math.max(occ, sm(-25, 40, over)); if (occ >= 1) break;
+      }
+      shade[j * SW + i] = occ;
+    }
+    const shadeAt = (lon, lat) => {
+      const fx = (lon - SG.w) / SG.dm, fy = (lat - SG.s) / SG.dl;
+      if (fx < 0 || fy < 0 || fx >= SW - 1 || fy >= SH - 1) return 1;
+      const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * SW + i;
+      return (shade[k] * (1 - u) + shade[k + 1] * u) * (1 - v) + (shade[k + SW] * (1 - u) + shade[k + SW + 1] * u) * v;
+    };
+    const cSnow = new THREE.Color('#B4C2DC'), cRock = new THREE.Color('#1E2636'), tmp = new THREE.Color();
+    for (let k = 0; k < n; k++) {
+      const h = fan.height[k], d = fan.dist[k];
+      const slope = Math.acos(Math.min(1, Math.max(-1, nrm[k * 3 + 1]))) / D2R;
+      tmp.copy(cSnow);
+      if (slope > 34) tmp.lerp(cRock, Math.min(1, (slope - 34) / 18) * 0.5);
+      col[k * 3] = tmp.r; col[k * 3 + 1] = tmp.g; col[k * 3 + 2] = tmp.b;
+      rimM[k] = sm(950, 1400, h) * sm(6000, 11000, d);
+      keyM[k] = (1 - shadeAt(fan.lonlat[k * 2], fan.lonlat[k * 2 + 1])) * Math.max(0.08, rimM[k]);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('rimM', new THREE.BufferAttribute(rimM, 1));
+    geo.setAttribute('keyM', new THREE.BufferAttribute(keyM, 1));
+    const sunV = new THREE.Vector3(S[0], S[1], S[2]).transformDirection(cam.matrixWorldInverse);
+    const snow = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+    snow.onBeforeCompile = sh => {
+      sh.uniforms.uSunV = { value: sunV }; sh.uniforms.uRim = { value: new THREE.Color('#E8A894').multiplyScalar(1.5) };
+      sh.vertexShader = 'attribute float rimM;\nvarying float vRimM;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRimM = rimM;');
+      sh.fragmentShader = 'uniform vec3 uSunV;\nuniform vec3 uRim;\nvarying float vRimM;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>',
+        '#include <lights_fragment_end>\n{ float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);\n  float rimF = pow(1.0 - ndv, 6.0) * clamp(dot(normal, uSunV) * 1.5 + 0.25, 0.0, 1.0) * vRimM;\n  reflectedLight.directDiffuse += uRim * rimF; }');
+    };
+    RB.maskLights(THREE, snow, ['keyM', null]);
+    const land = new THREE.Mesh(geo, snow);
+    AKT.add(R, land);
+
+    /* black spruce on the near benches */
+    const kinds = [0, 1, 2].map(() => RB.spruceGeo(THREE, rnd, 5));
+    const treeMat = new THREE.MeshStandardMaterial({ color: '#081022', roughness: 1 });
+    const per = 1500, stands = kinds.map(g => new THREE.InstancedMesh(g, treeMat, per)), cnt = [0, 0, 0];
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), Sx = new THREE.Vector3(), P3 = new THREE.Vector3();
+    for (let tries = 0; tries < 80000 && cnt[0] + cnt[1] + cnt[2] < per * 3; tries++) {
+      const brg = CAM.brg - 13 + 26 * rnd(), d = 700 * Math.pow(10, rnd());
+      const q = RB.dest(CAM.lat, CAM.lon, brg, d), lon = q[1], lat = q[0], h = RB.heightAt(lon, lat);
+      if (h > 780) continue;
+      if (AK.fbm2(lon * 60, lat * 130, { octaves: 4 }) * 0.5 + 0.5 < 0.5 + 0.06 * rnd()) continue;
+      const loc = RB.local(CAM, lon, lat, h);
+      const kk = Math.floor(rnd() * 3); if (cnt[kk] >= per) continue;
+      const ht = 5 + 8 * rnd(), wv = ht * (0.5 + 0.2 * rnd());
+      V.set(loc[0], loc[1] - 0.4, loc[2]); Sx.set(wv, ht, wv);
+      E.set((rnd() - 0.5) * 0.08, rnd() * 6.28, (rnd() - 0.5) * 0.08); Q.setFromEuler(E);
+      stands[kk].setMatrixAt(cnt[kk]++, M4.compose(V, Q, Sx));
+    }
+    stands.forEach((s, i) => { s.count = cnt[i]; AKT.add(R, s); });
+
+    const key = new THREE.DirectionalLight('#FFD6C0', 4.5);
+    const tgt = new THREE.Object3D(); tgt.position.set(-3000, 0, 16000); R.scene.add(tgt);
+    key.target = tgt;
+    key.position.set(tgt.position.x + S[0] * 80000, S[1] * 80000, tgt.position.z + S[2] * 80000);
+    R.scene.add(key);
+    const skyFill = new THREE.DirectionalLight('#7F90C4', 0.22);
+    skyFill.position.set(Math.sin(200 * D2R) * 1000, 190, -Math.cos(200 * D2R) * 1000); R.scene.add(skyFill);
+    R.scene.add(new THREE.HemisphereLight('#4F68A0', '#0E1730', 0.1));
+    land.castShadow = false; land.receiveShadow = false;
+
+    const shot = await AKT.snapshot(R);
+    if (!shot.ok) return false;
+    const msk = await RB.coverage(AKT, THREE, R, [land].concat(stands));
+    const top = profile(msk);
+    RB.underSky(cx, msk, sky);
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.12, saturation: 0.95, contrast: 1.04, filmic: false, vignette: 0.1 });
+    /* graded darker and bluer under the OUT list: one deepening blue shade, no box */
+    const gr = cx.createLinearGradient(0, 860, 0, 1350);
+    gr.addColorStop(0, 'rgba(10,22,50,0)'); gr.addColorStop(0.1, 'rgba(10,22,50,0.32)'); gr.addColorStop(1, 'rgba(8,16,38,0.62)');
+    cx.fillStyle = gr; cx.fillRect(0, 860, 1080, 490);
+    hi = 1350; for (let x = 0; x < 1080; x++) hi = Math.min(hi, top[x]);
+    window.__akAssert = (window.__akAssert || []).concat([
+      { what: 'the ground stays below the line: highest crest y 785 to 855 (line at 784 to 790)', expect: 820, actual: hi, tol: 35, unit: 'px' }
+    ]);
+    return true;
+  }
+
+  function cpu2d() {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sky, 0, 0);
+    const v = RB.view(CAM, { y0: 700, h: 650, sun, steps: 700 });
+    const img = cx.getImageData(0, 1400, 2160, 1300), d = img.data;
+    for (let y = 0; y < 1300; y++) for (let x = 0; x < 2160; x++) {
+      const k = (y >> 1) * 1080 + (x >> 1); if (v.sky[k]) continue;
+      const hz = 1 - Math.exp(-v.dist[k] * 0.000014), o = (y * 2160 + x) * 4;
+      d[o] = 14 * (1 - hz) + 60 * hz; d[o + 1] = 26 * (1 - hz) + 78 * hz; d[o + 2] = 54 * (1 - hz) + 122 * hz;
+    }
+    cx.putImageData(img, 0, 1400);
+  }
   function fixtures() {
     const pg = $('pg').getBoundingClientRect(), t = $('tick');
     t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';

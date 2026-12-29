@@ -1,0 +1,79 @@
+{
+  "run_dir": "out/2026-12-28",
+  "render_report": "out/2026-12-28/render/render_report.json",
+  "aggregates_file": "out/2026-12-28/aggregates.json",
+  "detected": 7,
+  "declared": 7,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "69,000 volts",
+      "at": 29,
+      "text": "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States\"",
+      "n": 69000,
+      "subject": "volts"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "69 kilovolts",
+      "at": 43,
+      "text": "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States\"",
+      "n": 69,
+      "subject": "kilovolts"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "178 ON-TIME REPLIES",
+      "at": 25,
+      "text": "SEPTEMBER 9TH DOE ASKS . 178 ON-TIME REPLIES",
+      "n": 178,
+      "subject": "on-time replies"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "60 DAYS",
+      "at": 11,
+      "text": "COMMENTS . 60 DAYS AFTER PUBLICATION",
+      "n": 60,
+      "unit": "days"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "200 RESPONDENTS",
+      "at": 0,
+      "text": "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR",
+      "n": 200,
+      "subject": "respondents"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "3,400 HOURS",
+      "at": 18,
+      "text": "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR",
+      "n": 3400,
+      "subject": "hours"
+    },
+    {
+      "slide": 9,
+      "kind": "duration",
+      "fragment": "60 DAYS",
+      "at": 24,
+      "text": "THE DIPPER TONIGHT, AND 60 DAYS ON",
+      "n": 60,
+      "unit": "days"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [],
+  "warns": [
+    "S8 'SEPTEMBER 9TH DOE ASKS . 178 ON-TIME REPLIES' [from_claim]: the noun 'reply' does not appear in claim C102; check that the number is being attached to what the claim actually counts."
+  ],
+  "verdict": "PASS"
+}

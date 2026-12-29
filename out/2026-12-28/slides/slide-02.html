@@ -24,7 +24,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <div id="grain"></div>
 <div class="t kick" id="kicker">PROPOSED 10 CFR 964.2 . THE DEFINITION</div>
 <div class="t" id="head">The definition<br>now says Alaska.</div>
-<div class="t" id="quote">"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, <span class="gold">Alaska</span>, Hawaii, and the Territories of the United States"</div>
+<div class="t" id="quote">"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, <span class="gold">Alaska</span>, Hawaii, and the Territories of the United States"</div>
 <div class="t" id="body">In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories.</div>
 <div class="t lab" id="lw">WILLOW</div>
 <div class="t lab" id="ls">SUSITNA RIVER</div>
@@ -85,39 +85,60 @@ window.renderReady = (async () => {
   for (let x = 30; x < 420; x += 2) { const h = raw.at(x, 1170); if (h < rh) { rh = h; rx = x; } }
   const W = PL.fwd(-150.0375, 61.7472222);
   put('lw', W[0] + 16, W[1] - 14);
-  const sw = $('ls').offsetWidth;
-  put('ls', Math.max(96, Math.min(rx - sw / 2, 700)), 1196);
+  /* SUSITNA RIVER sits ON the river bottom: the first row from y 930 down where
+   * the whole label width lies on the low ground (under 37 m) */
+  const sw = $('ls').offsetWidth, sh = $('ls').offsetHeight;
+  let ly = 1196;
+  for (let y = 930; y < 1180; y += 6) {
+    let okRow = true;
+    for (let x = 90; x < 102 + sw && okRow; x += 6) for (let yy = y - 6; yy < y + sh + 6; yy += 6) if (raw.at(x, yy) > 37) { okRow = false; break; }
+    if (okRow) { ly = y; break; }
+  }
+  put('ls', 96, ly);
+  rx = 96 + sw / 2;
   const boxes = AKENGRAVE.boxesFor('#lw, #ls, .site, .coord');
   boxes.push([W[0] - 12, W[1] - 12, 24, 24]);
 
-  /* ---- the engraving, cut on its own plate and faded into the sky -------- */
-  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
-  const og = off.getContext('2d'); og.scale(2, 2);
-  og.fillStyle = '#0B1B3A'; og.fillRect(RG[0], RG[1], RG[2], RG[3]);
-  /* light ink on a dark plate: the burin's "lee" is the plate's light, so the
-   * engine light is set opposite the sun (sun from the south, screen bottom) */
-  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 270, elDeg: 26 } });
-  eng.reserve(boxes);
-  /* the lay: a plate tilted 0.5 px a px toward the viewer, so on the flats the
-   * burin runs level and every rise bends it, the way a relief engraver lays a plan */
-  const TILT = -0.42;
-  const form = (x, y) => ras.at(x, y) * EX + TILT * (y - 790);
+  /* ---- the engraving: THE CUT (RB.cut), per device pixel ------------------
+   * Round 1 read this ground as open water: one weight, level hatch, box
+   * reserves. Now each line is an inclined contour of the land (it rises where
+   * the land rises, so benches and the foothills bend and pile the lay), its
+   * width and ink are the hillshade of the real DEM under a low southern
+   * first-light sun at 6x relief (lit faces swell to 3.2 px, lee faces fall to a
+   * 0.3 px hair), and the Susitna bottom carries its own dense flat lay. Labels
+   * fade the lay through a soft rounded reserve; the plate is never cut. */
+  const EXL = 6, SAZ = 165 * Math.PI / 180, SEL = 16 * Math.PI / 180;
+  const sv = [Math.sin(SAZ) * Math.cos(SEL), -Math.cos(SAZ) * Math.cos(SEL), Math.sin(SEL)];   /* east, south, up */
+  const mpp = PL.mPerPx, flat = sv[2];
   const lit = (x, y) => {
-    const dz = (ras.at(x, y + 4) - ras.at(x, y - 4)) * EX / 8;     /* + where the ground falls to the north */
-    return Math.max(0, Math.min(1, 0.5 - dz * 2.2));
+    const hx = (ras.at(x + 3, y) - ras.at(x - 3, y)) / (6 * mpp) * EXL, hy = (ras.at(x, y + 3) - ras.at(x, y - 3)) / (6 * mpp) * EXL;
+    const n = Math.hypot(hx, hy, 1), lam = (-hx * sv[0] - hy * sv[1] + sv[2]) / n;
+    const v = (lam - flat) * 3.0; return Math.max(0, Math.min(1, 0.32 + 0.6 * Math.tanh(v / 0.6)));
   };
-  eng.surface(og, {
-    region: RG, form, tone: (x, y) => 1 - lit(x, y),
-    budget: { main: 5.4, cross: 0, dots: false }, wMax: 3.0,
-    inkLo: '#3B5A8C', inkHi: '#D8E2EE', feather: 24, seedDeg: 90, landformIntended: true
+  /* the lay rises with the land: a gentle global term, plus the local relief
+   * (land minus its own 60 px mean) at 2.6 px a metre, so every bench, scarp and
+   * channel bends the burin while the foothills keep open lines */
+  const low = RB.smooth(RB.raster(RG, 6, (x, y) => ras.at(x, y)), 6, 3);
+  const lift = (x, y) => { const h = ras.at(x, y); return 0.45 * h / (1 + h / 220) + 2.6 * (h - low.at(x, y)); };
+  const rm = (x, y) => { const h = ras.at(x, y); const t = Math.max(0, Math.min(1, (39 - h) / 4)); return t * t * (3 - 2 * t) * (x < 640 ? 1 : 0); };
+  const dimR = RB.softMask(boxes, { pad: 16, radius: 22, feather: 34 });
+  const fadeTop = (x, y) => { const t = Math.max(0, Math.min(1, (y - 786) / 70)); return t * t * (3 - 2 * t) * (y < 860 ? 0.7 + 0.3 * t : 1); };
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  RB.cut(cx, {
+    region: RG, phi: (x, y) => (y - lift(x, y)) / 5.0, lit,
+    cov: (x, y) => 1 - rm(x, y), jump: 1e9, minGap: 5.5, fade: fadeTop, dim: dimR, keep: 0.86,
+    inkLo: '#24406E', inkHi: '#E6EDF6', wMin: 0.3, wMax: 3.2, gamma: 1.15
   });
-  /* the far edge dims 30 percent and dissolves into the rose band */
-  og.globalCompositeOperation = 'destination-in';
-  const fm = og.createLinearGradient(0, 780, 0, 880);
-  fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.5, 'rgba(0,0,0,0.7)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
-  og.fillStyle = fm; og.fillRect(0, 780, 1080, 570);
-  og.globalCompositeOperation = 'source-over';
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+  /* the river bottom: a dense flat lay, fixed swell, its own ink */
+  RB.cut(cx, {
+    region: RG, phi: (x, y) => y / 3.2, lit: () => 0.5,
+    cov: rm, jump: 1e9, fade: fadeTop, dim: dimR, keep: 0.86,
+    inkLo: '#24406E', inkHi: '#8FA3BC', wMin: 0.9, wMax: 0.9
+  });
+  /* the far edge dissolves into the rose band */
+  const fm = cx.createLinearGradient(0, 776, 0, 812);
+  fm.addColorStop(0, 'rgba(110,106,134,0.9)'); fm.addColorStop(1, 'rgba(110,106,134,0)');
+  cx.fillStyle = fm; cx.fillRect(0, 776, 1080, 36);
 
   /* Willow, a 10 px snow dot */
   cx.fillStyle = '#E6EDF6'; cx.strokeStyle = '#0A1426'; cx.lineWidth = 2;
@@ -130,7 +151,7 @@ window.renderReady = (async () => {
   RB.declareLine(2, pts);
   RB.declareMap(PL.spec, [
     { place: 'Willow', label: 'WILLOW', at: W },
-    { place: 'Susitna River', label: 'SUSITNA RIVER', at: [rx, 1170] }
+    { place: 'Susitna River', label: 'SUSITNA RIVER', at: [rx, ly + sh / 2] }
   ]);
   window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the Willow dot', rect: [Math.round(W[0] - 8), Math.round(W[1] - 8), 16, 16] }]);
   const qr = $('quote').getBoundingClientRect(), br = $('body').getBoundingClientRect();

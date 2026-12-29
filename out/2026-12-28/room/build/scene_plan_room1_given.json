@@ -1,0 +1,760 @@
+{
+ "film_id": "alaska-2026-12-28-deck-reel",
+ "edition": "2026-12-28",
+ "fps": 30,
+ "planned_utc": "2026-12-29T09:30:00Z",
+ "proposition": "A draft DOE grid rule writes Alaska in at 69 kV, AEA's line runs at twice that, and DOE says some Super Intelligence tools may qualify though the draft never defines the term.",
+ "payoff_frame": "The stamped SUPER INTELLIGENCE / NOT DEFINED row held still, with the 60 DAYS chip and WEBINAR JANUARY 27TH beside it.",
+ "hook_question": "Which Alaska lines does the draft reach?",
+ "hook_answered_at_s": 7.405,
+ "voice": {
+  "sha256": "eeb4ad9b09403d2952454e9cdd32de89316cdb14a9c5fdc8a1f31ae444091b29",
+  "timing": "room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "Alaska",
+  "on_screen_s": 2.118,
+  "shot_id": "s1-b"
+ },
+ "protagonist": {
+  "cast_id": "reader",
+  "named_in_line": "l5",
+  "objective": "Get a comment in on a rule that uses a term it never defines.",
+  "obstacle": "The window opens only at publication and the term has no definition to answer."
+ },
+ "cast": [
+  {
+   "cast_id": "reader",
+   "role": "the viewer, an Alaskan who can comment",
+   "named_in_line": "l5",
+   "named_words": "you"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a needle crossing a floor mark on a dial",
+   "a stamp on a draft page",
+   "an empty row in a definitions list"
+  ],
+  "chosen": "the empty stamped row in the definitions list, opened on 'terms' and paid off at the end"
+ },
+ "notes": "Round room fixes: the DOE official is cut (no voice names him). Every motion and cut starts on a word. Every load-bearing string is 48 px or more. The Paper sway and tilt timer is off on every page. No route, towers or substations, Willow and Healy are pins only from the gazetteer.",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Sixty-nine kilovolts or more would put Alaska power lines under DOE's new draft grid rule.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Sixty-nine kilovolts or more would put Alaska power lines under a new draft federal grid rule.",
+     "start_s": 0.15,
+     "end_s": 5.66,
+     "accent_word": "Sixty-nine",
+     "accent_word_s": 0.15,
+     "claim_ids": [
+      "C90",
+      "C86"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 1.06,
+       "framing": "close",
+       "scene": "board",
+       "purpose": "Opens on the number itself, a lit 69 kV readout on a dial, so a muted scroller reads the threshold on frame 0.",
+       "what_the_viewer_sees": "Frame 0 is already lit: a large gold 69 kV readout above the dial hub, the needle resting on a gold floor tick, and on 'Sixty-nine' the needle locks onto the tick with a small kick and the tick flashes.",
+       "what_it_adds_beyond_the_words": "The threshold is a mark on a scale, a line a needle reaches, not a spoken figure.",
+       "action": {
+        "who": "gauge needle",
+        "verb": "locks onto the floor tick",
+        "peak_s": 0.2,
+        "peak_word": "Sixty-nine"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "g69",
+         "carries_words": "Sixty-nine kilovolts",
+         "text_on_screen": "69 kV",
+         "at_s": 0.0
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "The readout is the hook and must read at once, so the camera stays still.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The needle's kick carries into the first stroke of the Alaska outline.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "needle tick on the floor mark",
+         "at_s": 0.2,
+         "why": "The number lands as the needle locks.",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "69 kilovolts or more"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 1.06,
+       "duration_s": 2.65,
+       "framing": "wide",
+       "scene": "board",
+       "purpose": "Names the place the rule reaches by drawing the whole of Alaska before the word lands.",
+       "what_the_viewer_sees": "The Alaska outline draws itself in white on the navy board, mainland first from the Canada border west, then the Panhandle, then the Aleutians, the whole state closed by 'Alaska' at 2.118 s and held. No label repeats the number.",
+       "what_it_adds_beyond_the_words": "The state as a shape, mainland first, so the reach of the rule is a place the eye can hold.",
+       "action": {
+        "who": "Alaska outline",
+        "verb": "closes its mainland coast",
+        "peak_s": 2.118,
+        "peak_word": "Alaska"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "m",
+         "carries_words": "Alaska"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The outline is the action, and a still camera lets it finish by the stake word.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The finished coast hands off to the page that writes Alaska in.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "would put Alaska power lines"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 3.71,
+       "duration_s": 2.25,
+       "framing": "insert",
+       "scene": "doc",
+       "purpose": "Shows the rule is a proposal still in draft, and that its reach is written on the page.",
+       "what_the_viewer_sees": "Insert on a still proposed rule page, heading PROPOSED RULE, one body line at 48 px or more reading 'Transmission lines rated 69 kV or more ... Alaska ...', and on 'draft' a red DRAFT stamp strikes across it. No person, no paper sway.",
+       "what_it_adds_beyond_the_words": "The page's own wording, with the cut in the list marked, and a stamp saying it is not final.",
+       "action": {
+        "who": "DRAFT stamp",
+        "verb": "strikes the page",
+        "peak_s": 4.283,
+        "peak_word": "draft"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "n1",
+         "carries_words": "federal grid rule",
+         "text_on_screen": "PROPOSED RULE",
+         "at_s": 3.71
+        },
+        {
+         "id": "n1-body",
+         "carries_words": "Alaska power lines",
+         "text_on_screen": "Transmission lines rated 69 kV or more ... Alaska ...",
+         "at_s": 3.71
+        },
+        {
+         "id": "n1-stamp",
+         "carries_words": "draft",
+         "text_on_screen": "DRAFT",
+         "at_s": 4.283
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "push in toward the stamp, starting on 'draft' (4.283 s) and settling by 'rule'",
+        "motivated_by": "Into the stamp the voice names, begun on its word.",
+        "easing": "decel",
+        "peak_s": 4.283
+       },
+       "carry_into_next_cut": "The stamp's red hands off to the map's first pin.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp on paper",
+         "at_s": 4.283,
+         "why": "The stamp marks the draft.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "under a new draft federal grid rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "So AEA's Willow to Healy line, at 138 kV by AEA's figure, sits at twice that floor.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "So AEA's Willow to Healy line, at one thirty-eight, sits at twice that floor.",
+     "start_s": 5.96,
+     "end_s": 11.45,
+     "accent_word": "twice",
+     "accent_word_s": 10.583,
+     "claim_ids": [
+      "C108",
+      "C109"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.96,
+       "duration_s": 2.745,
+       "framing": "medium",
+       "scene": "board",
+       "purpose": "Plants both ends of AEA's line on the real map so the next figure has a place.",
+       "what_the_viewer_sees": "Cut on 'So' to the Railbelt on the same outline, framed left of centre. A Willow pin drops on 'Willow', a Healy pin drops on 'Healy', both lit at once, and an AEA LINE tag lands between them on 'line'. A small USGS GNIS credit sits bottom right at 48 px.",
+       "what_it_adds_beyond_the_words": "Where Willow and Healy sit on the state, plotted from the gazetteer, one line with one name.",
+       "action": {
+        "who": "Healy pin",
+        "verb": "drops onto the map",
+        "peak_s": 7.405,
+        "peak_word": "Healy"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "pin-willow",
+         "carries_words": "Willow",
+         "text_on_screen": "WILLOW",
+         "at_s": 6.538
+        },
+        {
+         "id": "pin-healy",
+         "carries_words": "Healy",
+         "text_on_screen": "HEALY",
+         "at_s": 7.405
+        },
+        {
+         "id": "caea",
+         "carries_words": "AEA's Willow to Healy line",
+         "text_on_screen": "AEA LINE",
+         "at_s": 7.983
+        },
+        {
+         "id": "gnis",
+         "carries_words": "Willow to Healy",
+         "text_on_screen": "TOWNS FROM USGS GNIS"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in on the Railbelt, starting on 'Willow' (6.538 s)",
+        "motivated_by": "In on the two towns as the voice names the first.",
+        "easing": "decel",
+        "peak_s": 6.538
+       },
+       "carry_into_next_cut": "The tag's gold carries into the gold needle on the dial.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "pin drop",
+         "at_s": 7.405,
+         "why": "The second town lands on the map.",
+         "kind": "pop",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "So AEA's Willow to Healy line"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 8.705,
+       "duration_s": 1.878,
+       "framing": "close",
+       "scene": "board",
+       "purpose": "Reads AEA's own figure for the line as a gold needle climbing past the floor.",
+       "what_the_viewer_sees": "Cut on 'one' to the dial, a gold needle climbs past the 69 tick and stops at a 138 tick on 'thirty-eight', and the readout above the hub turns to 138 kV, clear of the hub.",
+       "what_it_adds_beyond_the_words": "The unit, kV, and the climb past the first mark, so the reading has a size.",
+       "action": {
+        "who": "AEA gauge needle",
+        "verb": "climbs to the 138 tick",
+        "peak_s": 8.994,
+        "peak_word": "thirty-eight"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "c138",
+         "carries_words": "at one thirty-eight",
+         "text_on_screen": "138 kV",
+         "at_s": 8.994
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "The figure has to be read, not chased.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The needle's stop carries into the wide of the whole dial.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "at 138, sits"
+      },
+      {
+       "shot_id": "s2-c",
+       "start_s": 10.583,
+       "duration_s": 1.167,
+       "framing": "wide",
+       "scene": "board",
+       "purpose": "Makes twice the floor a visible ratio by sweeping a second equal span.",
+       "what_the_viewer_sees": "Cut on 'twice' to the whole dial, the 0 to 69 span glows white and an equal gold span sweeps 69 to 138, while a white FLOOR label sits outside the dial under the 69 tick, clear of the arc.",
+       "what_it_adds_beyond_the_words": "Two equal spans on one scale, so double is a length you can see.",
+       "action": {
+        "who": "gold span",
+        "verb": "sweeps from 69 to 138",
+        "peak_s": 10.6,
+        "peak_word": "twice"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "g69b",
+         "carries_words": "that floor",
+         "text_on_screen": "FLOOR",
+         "at_s": 10.583
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "pull back, starting on 'twice' (10.583 s)",
+        "motivated_by": "Out to hold both spans as the voice says twice.",
+        "easing": "decel",
+        "peak_s": 10.583
+       },
+       "carry_into_next_cut": "The gold span's end hands off to the highlighter stroke on the proposal.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "at twice that floor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "But DOE says in the proposal some Super Intelligence tools built into grid controls may qualify, if the rule's other tests are met.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "But the draft says some Super Intelligence tools built into grid controls may count too, with conditions.",
+     "start_s": 11.75,
+     "end_s": 17.65,
+     "accent_word": "Super",
+     "accent_word_s": 12.907,
+     "claim_ids": [
+      "C95"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 11.75,
+       "duration_s": 2.545,
+       "framing": "insert",
+       "scene": "doc2",
+       "purpose": "Shows where the AI language lives, in DOE's words about the proposal, not in the rule text.",
+       "what_the_viewer_sees": "Cut on 'But' to a still preamble page, heading DOE SAYS IN THE PROPOSAL at 48 px or more, its body as unreadable grey text bars, and on 'Super' a gold highlighter stroke runs across one bar. No person, no paper sway.",
+       "what_it_adds_beyond_the_words": "The source is DOE's explanation of its proposal, one marked passage, not the rule's binding text.",
+       "action": {
+        "who": "gold highlighter",
+        "verb": "strokes across one passage",
+        "peak_s": 12.907,
+        "peak_word": "Super"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "n2",
+         "carries_words": "the draft says",
+         "text_on_screen": "DOE SAYS IN THE PROPOSAL",
+         "at_s": 12.444
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "The page is read still.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The highlighter's gold carries into the gold chip in the console.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "the draft says Super Intelligence"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 14.295,
+       "duration_s": 3.655,
+       "framing": "medium",
+       "scene": "board",
+       "purpose": "Draws the case DOE means, an AI tool inside the controls that run grid gear, and the hedge on it.",
+       "what_the_viewer_sees": "Cut on 'tools' to a grid control console framed in the left two thirds: a blank gold chip clicks into its slot, on 'controls' the console's breaker lamps light in a row, and on 'conditions' a tag lands on the right reading MAY QUALIFY, WITH CONDITIONS over IF THE RULE'S OTHER TESTS ARE MET, both at 48 px or more.",
+       "what_it_adds_beyond_the_words": "The tool sits inside operating equipment, and it qualifies only if the rule's other tests are met.",
+       "action": {
+        "who": "breaker lamps",
+        "verb": "light in a row",
+        "peak_s": 15.452,
+        "peak_word": "controls"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "chip",
+         "carries_words": "Super Intelligence tools",
+         "at_s": 14.295
+        },
+        {
+         "id": "cq",
+         "carries_words": "may count too, with conditions",
+         "text_on_screen": "MAY QUALIFY, WITH CONDITIONS",
+         "at_s": 16.956
+        },
+        {
+         "id": "cq2",
+         "carries_words": "with conditions",
+         "text_on_screen": "IF THE RULE'S OTHER TESTS ARE MET",
+         "at_s": 16.956
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in toward the lamps, starting on 'controls' (15.452 s), settled before 'conditions'",
+        "motivated_by": "Toward the gear the voice names, then still for the tag.",
+        "easing": "decel",
+        "peak_s": 15.452
+       },
+       "carry_into_next_cut": "The tag's text hands off to the draft's own list of terms.",
+       "transition": "match cut on gold",
+       "sound": [],
+       "caption_chunk": "built into grid controls, may count too"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "Yet the draft's own list of terms never says what Super Intelligence means.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "Yet the draft's own list of terms never says what Super Intelligence means.",
+     "start_s": 17.95,
+     "end_s": 22.62,
+     "accent_word": "never",
+     "accent_word_s": 19.766,
+     "claim_ids": [
+      "C96"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4",
+       "start_s": 17.95,
+       "duration_s": 5.37,
+       "framing": "close",
+       "scene": "defs",
+       "purpose": "Shows the term DOE relies on is missing from the draft's own definitions.",
+       "what_the_viewer_sees": "Cut on 'Yet' to one still definitions page on the desk. On 'list' the heading DEFINITIONS and two real terms, ASSOCIATED ARTICLE and BULK-POWER SYSTEM, cascade in at 48 px or more. On 'terms' a third row opens empty. On 'never' a red NOT DEFINED stamp strikes the empty row. On 'Super' its label SUPER INTELLIGENCE lights. Then the frame holds still to the cut.",
+       "what_it_adds_beyond_the_words": "An empty row where a definition would sit, stamped, beside terms the list does define.",
+       "hold": "Payoff hold of about 3.55 s from 'Super' (20.804 s) to the cut at 23.32 s on the stamped empty row, camera still, no paper sway.",
+       "action": {
+        "who": "NOT DEFINED stamp",
+        "verb": "strikes the empty row",
+        "peak_s": 19.766,
+        "peak_word": "never"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "n3",
+         "carries_words": "list of terms",
+         "text_on_screen": "DEFINITIONS",
+         "at_s": 18.988
+        },
+        {
+         "id": "n3-terms",
+         "carries_words": "the draft's own list",
+         "text_on_screen": "ASSOCIATED ARTICLE, BULK-POWER SYSTEM",
+         "at_s": 18.988
+        },
+        {
+         "id": "n3-stamp",
+         "carries_words": "never says",
+         "text_on_screen": "NOT DEFINED",
+         "at_s": 19.766
+        },
+        {
+         "id": "n3-row",
+         "carries_words": "Super Intelligence",
+         "text_on_screen": "SUPER INTELLIGENCE",
+         "at_s": 20.804
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "The empty row must be read still.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The stamp's red hands off to the reader's pen.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp on the empty row",
+         "at_s": 19.766,
+         "why": "The missing definition is marked.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "never says what Super Intelligence means"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "So comments run sixty days after publication, and DOE's public webinar is January 27th.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "So you get sixty days to write in once it's published, and there's a public webinar January twenty-seventh.",
+     "start_s": 23.32,
+     "end_s": 28.97,
+     "accent_word": "sixty",
+     "accent_word_s": 23.876,
+     "claim_ids": [
+      "C100",
+      "C101"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 23.32,
+       "duration_s": 2.686,
+       "framing": "medium",
+       "scene": "comment",
+       "purpose": "Turns the viewer into the actor, a reader who writes in during a window that opens at publication.",
+       "what_the_viewer_sees": "Cut on 'So' to the reader at a desk, framed waist up at about 55 percent of frame height. A comment window card beside her opens to 60 DAYS on 'sixty', she puts pen to the card on 'write', and on 'published' a gold bar sits at its start under STARTS WHEN PUBLISHED.",
+       "what_it_adds_beyond_the_words": "The clock has not started. It begins at publication, and no end date is printed.",
+       "action": {
+        "who": "comment window card",
+        "verb": "opens to 60 DAYS",
+        "peak_s": 23.9,
+        "peak_word": "sixty"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "write in",
+         "verb": "writes her comment on the card",
+         "peak_s": 24.617,
+         "objective": "Get her comment in during the window.",
+         "obstacle": "The window opens only once the rule is published.",
+         "entrance": "E1",
+         "entrance_why": "Already at the desk, pen raised, when we cut in, and the pen touches down on 'write'."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "c60",
+         "carries_words": "sixty days",
+         "text_on_screen": "60 DAYS",
+         "at_s": 23.876
+        },
+        {
+         "id": "cpub",
+         "carries_words": "once it's published",
+         "text_on_screen": "STARTS WHEN PUBLISHED",
+         "at_s": 25.358
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "The reader's writing is the action.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The card's gold bar hands off to the 60 DAYS chip beside the stamped row.",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "60 days to write in once it's published"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 26.006,
+       "duration_s": 4.364,
+       "framing": "close",
+       "scene": "defs",
+       "purpose": "Pays off on the undefined term, with the two things the viewer can act on landing beside it.",
+       "what_the_viewer_sees": "Cut on 'and' back to the stamped SUPER INTELLIGENCE row with its red NOT DEFINED stamp from s4, same framing. The 60 DAYS chip from the reader's card sits beside it, a WEBINAR tag lands on 'webinar' and JANUARY 27TH fills in on 'January', then the frame holds to the last frame, the gold stamp area sitting where frame 0's gold readout sits on the navy board.",
+       "what_it_adds_beyond_the_words": "The open question, an undefined term, sits next to the dates when anyone can ask it.",
+       "hold": "Payoff hold on the stamped row, the 60 DAYS chip and the webinar date from 'January' (27.673 s) to the end.",
+       "callback_strings": "SUPER INTELLIGENCE and NOT DEFINED, carried unchanged from s4 (no new words, no new claim).",
+       "action": {
+        "who": "webinar date",
+        "verb": "fills in on the tag",
+        "peak_s": 27.673,
+        "peak_word": "January"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "c60b",
+         "carries_words": "sixty days",
+         "text_on_screen": "60 DAYS"
+        },
+        {
+         "id": "cweb",
+         "carries_words": "public webinar",
+         "text_on_screen": "WEBINAR",
+         "at_s": 27.118
+        },
+        {
+         "id": "cdate",
+         "carries_words": "January twenty-seventh",
+         "text_on_screen": "JANUARY 27TH",
+         "at_s": 27.673
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "The payoff holds still on the row and the date.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "Honest seam: the last frame's gold mark sits in the same place as frame 0's gold 69 kV readout, so the replay swaps one gold mark for the other in place.",
+       "transition": "hard cut, loop",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft chime on the date",
+         "at_s": 27.673,
+         "why": "The date lands.",
+         "kind": "chime",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "public webinar January 27th"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "cool_hard_facts",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending). Cuts sit on the voice's turn words, not the music grid.",
+  "edits_on_downbeats": false,
+  "title": "Cool Hard Facts",
+  "bpm": 113.2,
+  "skip_s": 104.07,
+  "fade_s": 2.12,
+  "drop_at_s": 7.42,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.53,
+   1.06,
+   1.59,
+   2.12,
+   2.65,
+   3.18,
+   3.71,
+   4.24,
+   4.77,
+   5.3,
+   5.83,
+   6.36,
+   6.89,
+   7.42,
+   7.95,
+   8.48,
+   9.01,
+   9.54,
+   10.07,
+   10.6,
+   11.13,
+   11.66,
+   12.19,
+   12.72,
+   13.25,
+   13.78,
+   14.31,
+   14.84,
+   15.37,
+   15.9,
+   16.43,
+   16.96,
+   17.49,
+   18.02,
+   18.55,
+   19.08,
+   19.61,
+   20.14,
+   20.67,
+   21.2,
+   21.73,
+   22.26,
+   22.79,
+   23.32,
+   23.85,
+   24.38,
+   24.91,
+   25.44,
+   25.97,
+   26.5,
+   27.03,
+   27.56,
+   28.09,
+   28.62
+  ],
+  "downbeats": [
+   1.06,
+   3.18,
+   5.3,
+   7.42,
+   9.54,
+   11.66,
+   13.78,
+   15.9,
+   18.02,
+   20.14,
+   22.26,
+   24.38,
+   26.5,
+   28.62
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "Honest seam, no new words: the last frame's gold stamp area on the stamped row sits where frame 0's gold 69 kV readout sits on the navy board, so the replay lands the readout in place of the stamp. It is a graphic match, not a story match."
+ },
+ "length_s": 30.37
+}

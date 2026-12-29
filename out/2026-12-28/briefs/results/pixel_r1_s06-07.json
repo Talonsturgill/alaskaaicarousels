@@ -1,0 +1,177 @@
+[
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "HEALY, LOOKING SOUTH, LATE DECEMBER",
+      "Every mile of it clears",
+      "the floor.",
+      "138 KV LINE . 69 KV FLOOR",
+      "06 / 09",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [
+      {
+        "expected": "Every mile of it / clears the floor. (copy.json lines[1..2], dossier field 2, 16/17 chars)",
+        "rendered": "Every mile of it clears / the floor. (23/10 chars; BUILD RECONCILIATION documents the re-break)",
+        "severity": "minor"
+      }
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the snow ground: the ridge band (x 0-1080, y 575-800) plus the flats with instanced spruce (x 0-1080, y 800-1350), the flats taking the most area",
+        "where": "x 0-1080, y 575-1350",
+        "why": "The CRAFT PLAN calls for backlit snow ridges with rim light on the crests and DEEP lee faces toward the lens. As rendered, the ridges are soft rounded domes, like dunes, in one mid lavender value (about #5A6488). That's lighter than the far planes and nearly the value of the low sky, so there's no dark lee and the backlight doesn't read. The rim is a 1 px hairline on three crests only (r2c1 x 200-280, y 572-578; r2c2 x 720-1060, y 580-610). Haze doesn't step the ridge planes apart: they merge into one grey wash from y 640 to 800. The flats carry soft dark blotches like cloud shadows (r2c1, r2c2, y 800-900; r3c1, r3c2 throughout). With a sun 3 degrees up behind the ridges, the flats should sit in one shadow, so these blotches contradict the single contre-jour light. The plan's modelling didn't survive the build."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1350",
+        "why": "The declared breather (4a) is ratified, and the band does carry events. Spruce stands are instanced in patches, a near knoll curves across x 0-560, y 1100-1230 with its tree line, and the ground runs off the left, right and bottom edges. The tone misses 4a, though. The flats render as an even desaturated lavender, about #4A5478 from the ridge foot to the bottom edge, not graded from #2B4066 to #1B2C4C, so the band reads as overcast daylight, not blue shadow (logged below as polish)."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 345-490, y 775-800 and x 95-130, y 780-790 (tile r2c1, x 0-540, y 450-900)",
+        "why": "At 100 percent, tile r2c1 shows blocky stair-stepped cast-shadow patches just above the line: rectangular steps of 10 to 20 px, the signature of a low-resolution shadow map or a nearest-sampled AO texture. The other blotches on the flats (r2c2 x 700-1000, y 750-800; r3c1/r3c2) have soft smeared edges with no relation to the terrain form, so they read as texture noise, not lee."
+      }
+    },
+    "checklist_results": [
+      {"item": "crests rim-lit against a glowing southern sky, the camera side in shadow", "pass": false},
+      {"item": "headline two lines on calm sky, tag one line", "pass": true},
+      {"item": "the line enters at 806 and exits at 784", "pass": true},
+      {"item": "the lower third reads as shadowed modelled ground running off three edges", "pass": false},
+      {"item": "data-breather set on the slide body", "pass": true},
+      {"item": "thumb test: the headline reads at 160 px", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "ridge band x 0-1080, y 575-800",
+        "problem": "The ridges aren't modelled as backlit. The camera-facing faces are a mid lavender (about #5A6488), close to the sky value at y 560, with no deep lee. The rim light is a 1 px hairline on three crests. The ridge planes merge into one haze wash. The silhouette is rounded domes, not the steeper ridges south of Healy (frame cause b).",
+        "fix": "In slide-06's akthree scene, drop the sky fill from 0.35 to about 0.12 and the hemisphere/ambient intensity so the lee faces fall to #1B2C4C to #22345A. Raise the sheen to about 0.6 with sheenColor #E9A48F, and add a rim term (Fresnel power about 3, gated by N.L at grazing) so the crests carry a 3 to 6 px warm edge. Step the haze per plane: far ridges about #3B5A8C, near ridges #1B2C4C. Check the DEM vertical exaggeration and the fan near-distance. If the crests are this rounded, the fan is sampling too coarsely or smoothing: raise the bearing columns from 480 to 960 and turn off the bicubic smoothing on ak-denali-dem so the real crest relief survives. Assert a value step of at least 0.25 L between the lit rim and the lee."
+      },
+      {
+        "severity": "major",
+        "where": "tile r2c1: x 345-490, y 775-800 and x 95-130, y 780-790; soft blotches across the flats y 800-1350",
+        "problem": "Stair-stepped rectangular shadow patches (a low-res shadow map or AO), plus smeared blotches that don't follow the form and contradict the single contre-jour sun (frame cause d).",
+        "fix": "Raise the directional light's shadow.mapSize to 4096, set shadow.radius to 2 to 4 with PCFSoftShadowMap, and fit the shadow camera's frustum tightly to the visible fan (near 300 m to 20 km). Remove or blur the blotch/AO texture layer on the flats, or replace it with terrain-driven lee: darken by (1 - N.L_sky) from the DEM normals, so tone changes only where the ground actually tilts away from the southern sky."
+      },
+      {
+        "severity": "major",
+        "where": "headline, x 96-790, y 165-330",
+        "problem": "The break 'Every mile of it clears' / 'the floor.' is 23 against 10 characters, which breaks legibility law 4 (each pair within 20 percent, no orphan). copy.json still carries 'Every mile of it' / 'clears the floor.'.",
+        "fix": "Restore the planned break: set the headline as two spans, 'Every mile of it' and 'clears the floor.', with an explicit <br>, and AK.fitText maxLines 2 in the 704 x 180 box. If qa.py rejected that break, lower the fit range to 76 to 84 px; don't re-break the line."
+      },
+      {
+        "severity": "polish",
+        "where": "flats, y 820-1350",
+        "problem": "The flats are an even desaturated lavender, about #4A5478, not 4a's grade from #2B4066 at the ridge foot to #1B2C4C at the bottom edge. The frame reads as overcast daylight, not blue shadow, and it's lighter than the ridges above it.",
+        "fix": "Lower the flats' exposure, or add a vertical grade in the post pass: multiply toward #1B2C4C from y 820 (0 percent) to y 1350 (about 40 percent), and pull saturation toward the palette blue (hue about 222 degrees)."
+      },
+      {
+        "severity": "polish",
+        "where": "sky glow, centre about x 900, y 530",
+        "problem": "The glow is a large radial gradient circle centred above the ridges at about (900, 530), not a bright notch between two ridges at (700, 610). It reads as a gradient blob, and the focal point drifts right and up.",
+        "fix": "Move the glow centre to the lowest crest notch (about x 700 to 870, y 605) and squash it horizontally (radius about 320 x 120). Cap the bloom at 0.06 on the notch region only."
+      },
+      {
+        "severity": "polish",
+        "where": "fixtures, x 96-260, y 1282-1306 and x 780-984, y 1282-1306",
+        "problem": "Both fixtures sit directly on spruce silhouettes. The trees fade unevenly behind 'alaskaaihq.com' and the coordinates (visible in r3c1 and r3c2), which reads as a half-knockout.",
+        "fix": "Exclude spruce instances from a 30 px band around each fixture rect, or put both fixtures on AK.canvasLabel with a 24 px feathered plate in the flats' tone."
+      }
+    ],
+    "strengths": [
+      "The headline and kicker sit on a clean graded sky with grain and read crisply at 432 px.",
+      "The line enters at 805 and exits at 783, matching the chain.",
+      "The contre-jour palette arc (warm rose band behind cool ridges) is the right idea, and the 1 px warm rim where it exists is the right colour.",
+      "The spruce instancing on the flats gives real scale recession: small and sparse far, larger near. Keep it."
+    ],
+    "score_0_10": 5.8
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "no: position and value. At 432 px the frame reads as a list in a sky over a list on a striped ground. The divider line sits in an empty 190 px band of sky (y 580-770), 210 px below the last IN row and about 70 px above the engraved crest. It reads as a sky line or horizon, not as the edge that splits scope, so 'in versus out' only lands once you read the two heads.",
+    "transcription": [
+      "07 / 09",
+      "What's in, what's out,",
+      "as the draft draws it.",
+      "IN, PER THE PROPOSAL",
+      "Lines rated 69 kV or more in Alaska",
+      "Transactions initiated after August 26th",
+      "SI that materially governs grid gear may qualify",
+      "OUT, PER THE PROPOSAL",
+      "Gear acquired or installed before August 26th",
+      "LLMs used solely for data analysis, for that alone",
+      "Data center backup behind the meter, on-site use only,",
+      "no grid function",
+      "LOCATION BEHIND THE METER DECIDES NOTHING BY ITSELF",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the engraved ground band below the line",
+        "where": "x 0-1080, y 860-1350",
+        "why": "The plan calls for an engraved perspective range whose lay swells on the lit crests and thins in lee, with ridge planes receding. As rendered, the range exists only as one thin silhouette strip (y 860-900) of low domes. Below it the lay is parallel horizontal lines of near-constant weight and pitch (r3c1, r3c2), with only two or three diagonal contour strands at the top right (r3c2 x 1000-1080, y 900-990). No ridge planes, no swell on crests, no thinning in lee. Reserves cover most of the band, so the 'modelled terrain under a list' reads as striped paper."
+      },
+      "c": {
+        "ok": false,
+        "where": "y 900-1350",
+        "why": "4a promised modelled terrain, receding ridge planes and lit crests, running under the list. The band renders as uniform horizontal hatch interrupted by dark rectangular plates. There's no event: no crest, no lee, no plane change below y 900. The visible engraving between the plates (x 0-96, x 900-1080, y 1110-1200) is flat texture."
+      },
+      "d": {
+        "ok": false,
+        "where": "skyline x 0-1080, y 860-900 (tiles r2c1 and r2c2, bottom rows); reserve edges x 80-1000, y 900-1310 (tiles r3c1, r3c2)",
+        "why": "At 100 percent, tiles r2c1 and r2c2 show the crest silhouette and the light lay along it stair-stepped in 4 to 6 px blocks, which means a low-resolution height raster was upscaled. Tiles r3c1 and r3c2 show the reserves as visible rectangles: plates with straight vertical and horizontal edges around each OUT block, the foot and each fixture, the hatch stopping in a soft but rectangular seam. And the lay itself is stripes where a surface was meant: horizontal lines running across the form, not following it."
+      }
+    },
+    "checklist_results": [
+      {"item": "three IN rows above the line, three OUT rows below, each at most two lines at 32 px", "pass": true},
+      {"item": "every OUT row on reserved plate tone, contrast at least 7:1 at its worst point", "pass": true},
+      {"item": "gold only on 'Alaska' in the first IN row and the counter tick", "pass": true},
+      {"item": "the C97 row keeps 'for that alone' (no blanket exclusion)", "pass": true},
+      {"item": "the engraved range runs off three edges and reads as terrain at 432 px", "pass": false},
+      {"item": "thumb test: the line divide reads at 160 px", "pass": false}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "engraved ground, x 0-1080, y 860-1350",
+        "problem": "The range isn't engraved as relief. There's one silhouette strip at y 860-900, then uniform horizontal lay with no swell or thinning and no ridge planes (frame causes b and c).",
+        "fix": "In slide-07, raise the RB.heightRaster vertical extent so the crest band spans y 860 to 1060 with at least three ridge planes. Set the camera pitch lower or move horizonY to about 880 so nearer ridges climb into frame. In akengrave.surface, drive the lay direction from the projected contour (iso-height lines of the raster), not a fixed horizontal. Run swell 0.3 to 2.4 from N.L with light az 180, el 24, so lit crests are thick and lee faces drop to 0.3. Tighten the spacing to 3.0 to 4.0 px on the far planes and loosen it to 6.0 px near. Assert that at least 40 percent of the y 900-1350 band outside the reserves has a lay angle more than 8 degrees off horizontal."
+      },
+      {
+        "severity": "major",
+        "where": "skyline y 860-900 (tiles r2c1, r2c2); reserve plates y 900-1310",
+        "problem": "The crest edge is stair-stepped from an upscaled height raster, and the reserves read as hard-edged rectangles with seams (frame cause d).",
+        "fix": "Render the height raster at full device resolution (2160 wide, rows 1000 not 500), or sample it bilinearly before akengrave traces it. Replace the rectangular reserves with per-line rounded masks (each text line's box plus 14 px, corner radius 20) and a 32 px feather combined by max, so the plate follows the ragged right edge of the copy. Drop the separate fixture plates and fade the lay to 25 percent under the fixtures instead."
+      },
+      {
+        "severity": "major",
+        "where": "IN rows y 400-560; empty sky y 580-770; line y 783-790",
+        "problem": "The IN rows end at about y 560, not the planned 680, so a 190 px empty band separates the list from the line. The line reads as a horizon in the sky, not the divider between IN and OUT (wordless claim fails on position).",
+        "fix": "Lay out the IN rows to the dossier's y 380 to 680. Set the row gap to 40 px (not about 78) and anchor the block's bottom at y 690, so the last IN row sits about 95 px above the line. Pull the OUT head to start at y 840 to 860, keeping the engraving's crest just below the line, so the line is the seam between the two lists. At 160 px, check that the line sits between two text masses."
+      },
+      {
+        "severity": "polish",
+        "where": "sky, y 700-900",
+        "problem": "The sky brightens to a cyan-ish #2A5AA0 right at the line and then to a rose band at y 860-890. The bright band pulls the eye to the empty sky rather than to the lists.",
+        "fix": "Hold the sky gradient to #0B1B3A to #1F3A6A as dossiered, and keep the warm horizon band to y 870-900 under 0.5 opacity."
+      }
+    ],
+    "strengths": [
+      "Copy matches copy.json exactly, including the copywriter's corrections ('as the draft draws it.', 'on-site use only, no grid function').",
+      "Gold discipline is exact: 'Alaska' in IN row 1 and the counter tick only.",
+      "The solid dots for IN against phantom rings for OUT are a clean secondary encoding. Keep it.",
+      "The OUT rows sit on a dark plate with very high contrast (about 15:1). The C97 row keeps 'for that alone'.",
+      "The headline break is balanced (22/22) and the type hierarchy is clear at 432 px."
+    ],
+    "score_0_10": 5.5
+  }
+]

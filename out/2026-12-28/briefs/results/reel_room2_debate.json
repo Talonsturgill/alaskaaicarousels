@@ -1,0 +1,5 @@
+{"director": "director",
+ "merged": [{"note_ids": ["fact-checker:f3"], "response": "accept",
+   "change": "s2-b, component V147Grid.tsx only: the dial readout and the needle change together on 'thirty-eight'. The readout blanks while the needle travels from 69 to 138 and shows 138 kV on the frame the needle lands on the 138 tick, so no frame shows 69 kV with the needle on 138."}],
+ "dropped": [],
+ "decision_log": "Room look 2: one FACT note from the fact-checker (f3), accepted. The fix is in the custom shot component, the plan's s2-b already says the readout turns to 138 kV on 'thirty-eight'."}

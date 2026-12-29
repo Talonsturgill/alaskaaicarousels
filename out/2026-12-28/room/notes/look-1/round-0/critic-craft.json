@@ -1,0 +1,126 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It played as seven cards with a voice on them. The motion check counts 7 compositions for 13 planned shots, holding 3.0 to 6.5 s each (animatic.mp4.checks.json composition_seconds). Inside most cards the only new thing is a yellow box printing the words the narrator has just said: TWICE THE FLOOR, MAY QUALIFY WITH CONDITIONS, WEBINAR JANUARY 27TH. The captions print the same words again underneath. The cuts sit on a 0.53 s music grid, not on the voice, so every turn word (So, But, Yet, So) is spoken over the last beat's picture and the cause-and-effect spine is never seen. The one human figure is a DOE cutout the narration never names. He is posed beside a document in the same medium-wide card three times, flips sides between appearances, and then a second cutout replaces him in the identical frame. The documents sway on a sine timer while the viewer tries to read them, and much of the small type is under 48 px. The payoff reuses the opening dial and pins a webinar date under a voltage needle that has nothing to do with the date, so the loop looks clever and means nothing.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "P2",
+   "where": "cuts at 6.36s, 12.19s, 18.55s, 23.85s (s2-a, s3-a, s4-a, s5-a)",
+   "evidence": "voice_timing.json puts the line starts at l2 'So' 5.96s, l3 'But' 11.75s, l4 'Yet' 17.95s and l5 'So' 23.32s. The plan starts those shots on music beats 0.40s, 0.44s, 0.60s and 0.53s later. f0700.png (23.333s, 'So you get') still shows the NOT DEFINED definitions page, and the cut into s4-a lands 0.6s after 'Yet'.",
+   "note": "Each causal turn word is spoken over the previous beat's picture, so the BUT/THEREFORE spine never happens on screen on the word that carries it. At s4-a the gap is past the 0.5s hard tolerance."
+  },
+  {
+   "id": "c2",
+   "rubric": "C2",
+   "where": "shot s1-c, 3.71s to 6.36s",
+   "evidence": "The cast entry 'official' is 'DOE, the agency writing the draft', and its named_words are 'federal grid rule'. Line l1 never says DOE, an official or any person. f0150.png shows a suited cutout at left gesturing toward the PROPOSED RULE page, and the DRAFT stamp, not the man, carries the 'draft' beat at 4.333s.",
+   "note": "The character is not the subject of the line and does not react to it. A person the voice never names presents a page that already presents itself, which is the F1 pattern."
+  },
+  {
+   "id": "c3",
+   "rubric": "C1",
+   "where": "shot s3-a, 12.19s to 14.31s",
+   "evidence": "The plan gives the verb 'talks to the page' on 'says' at 12.494s, but the line is 'the draft says', so the draft is the speaker. kit.json sets the official to speaks:false, and f0420.png (14.0s) shows his mouth closed and his arm resting behind the page edge, while the yellow highlight on row 1 does all the acting.",
+   "note": "The stated verb is not performed and the words it hangs on belong to a document, so the figure is an illustration standing next to the real action."
+  },
+  {
+   "id": "c4",
+   "rubric": "C1",
+   "where": "shot s4-b, 19.61s to 23.85s",
+   "evidence": "In f0610.png (20.333s) and f0700.png (23.333s) the official holds the same pose: right arm straight out to the left frame edge with the hand cropped at x of about 0, left arm bent up, face turned screen right. The planned 'shrugs at the list' on 'never' (19.866s) reads as pointing out of frame away from the list, held unchanged for about 4s.",
+   "note": "The shrug does not read as a shrug. The gesture sends the eye off frame left while the empty row and stamp are screen right, so the character works against the shot's one idea."
+  },
+  {
+   "id": "c5",
+   "rubric": "C3",
+   "where": "shots s1-c, s3-a, s4-b, s5-a",
+   "evidence": "s1-c is labelled E3 (cut on action, close, mid-gesture), but it is a medium-wide cut-in and the present gesture peaks 1.66s later at 5.366s. s3-a, s4-b and s5-a are labelled E2 (a camera reveal on the naming word) with reasons 'walks back to the page', 'steps back in beside the list' and 'walks in to the tag'. kit.json gives each of them one static 'medium wide' camera on actor chest and no camera move, and no word names the official.",
+   "note": "None of the entrances matches its code or its stated reason. Every character is simply standing there when the cut arrives, so the plan claims acting the render doesn't contain."
+  },
+  {
+   "id": "c6",
+   "rubric": "R4",
+   "where": "s4-b to s5-a, 19.61s to 25.97s; also s1-c, s3-a",
+   "evidence": "f0610.png and f0760.png are the same set: wood wall, navy floor slab at y 1060, figure at x 230 on the left, card on the right at x of about 380 to 920, same camera ('medium wide', actor chest, dx 215, dy 120 in kit.json). Only the cutout changes, from official to reader. s3-a (f0420.png) uses the same frame mirrored.",
+   "note": "Four of the five character shots are one setup reused, and the adjacent pair s4-b/s5-a reads as a swapped sticker rather than a new angle. The film has no reaction shot, insert or change of scale on any person."
+  },
+  {
+   "id": "c7",
+   "rubric": "R4",
+   "where": "s3-b, s3-c, s4-a, 14.31s to 19.61s; s2-a, s2-b, s2-c, 6.36s to 12.19s",
+   "evidence": "f0445.png, f0525.png and f0575.png are all a straight-on, centred panel in the y 360 to 900 band over the same aurora and range band at y 1100 to 1420. f0262.png, f0282.png and f0345.png are the same layout. In V147Grid.tsx s3-b ends at zoom 1.17 and s3-c starts at 1.08 on the identical console composition.",
+   "note": "Three shots in a row share one angle twice over. The s3-b to s3-c cut is an 8 percent scale jump on the same picture, which reads as a stutter, not a cut."
+  },
+  {
+   "id": "c8",
+   "rubric": "P8",
+   "where": "s3-a to s3-b to s3-c, 12.19s to 18.55s",
+   "evidence": "f0420.png prints the whole preamble sentence ('An SI application integrated into operational control systems may qualify, if the other requirements are satisfied'). f0445.png then shows 'Super Intelligence, inside the controls' and f0525.png adds 'MAY QUALIFY, WITH CONDITIONS / IF THE RULE'S OTHER TESTS ARE MET' above the caption 'with conditions.'",
+   "note": "Line 3 is said five ways (voice, page text, console, tag, caption) across three shots. The pairs restate rather than combine, so no pair says something that neither shot says alone."
+  },
+  {
+   "id": "c9",
+   "rubric": "P8",
+   "where": "s4-a to s4-b, 18.55s to 23.85s",
+   "evidence": "f0575.png shows the 'PROPOSED RULE TEXT / Definitions' list on the navy board at x 97 to 950. f0610.png shows the same list again on the wood office set at x 380 to 920, smaller, without the 'the draft's own list' subtitle, and with its rows redrawn from scratch.",
+   "note": "The same object is shown twice in two different worlds. The cut neither carries the list across nor adds anything, so it resets the shot instead of moving it on."
+  },
+  {
+   "id": "c10",
+   "rubric": "P5",
+   "where": "s5-b payoff, 25.97s to 30.37s",
+   "evidence": "f0830.png and f0910.png: the 69 kV dial from frame 0, needle at the floor, with a gold WEBINAR JANUARY 27TH bar under the readout. The plan's 'what_it_adds' is only 'The date sits under the same needle that opened the film.' The reader, the one actor of beat 5 (s5-a, f0760.png), is gone.",
+   "note": "The payoff picture has no relation to its words. A webinar date is not a voltage, the needle does nothing for 4.4s, and the s5-a/s5-b pair drops the person who was meant to act on the date."
+  },
+  {
+   "id": "c11",
+   "rubric": "D10",
+   "where": "s3-c 16.43s to 18.55s; s5-b 25.97s to 30.37s; s2-c 10.07s to 12.19s",
+   "evidence": "From f0445.png to f0525.png the console stays fixed (the lamps lit on 'controls' in s3-b) and the only arrival is the MAY QUALIFY tag. From f0830.png to f0910.png the only change is the JANUARY 27TH text filling in. In f0345.png TWICE THE FLOOR sits above the caption 'floor.', so voice, label and caption all say the same word.",
+   "note": "Slideshow detector item 10. In these shots text is the only thing that changes, and the label repeats the caption that repeats the voice."
+  },
+  {
+   "id": "c12",
+   "rubric": "M4",
+   "where": "every board shot (s1-a, s1-b, s2-a, s2-b, s2-c, s3-b, s3-c, s4-a, s5-b)",
+   "evidence": "V147Grid.tsx drives each camera with u = (f - shot.from) / shot.dur, for example s = 1 + 0.035 * EASE.standard(u), z = 1.12 + 0.05 * u, or 1.04 + 0.04 * u. In s5-b the pull-out is keyed to shot.from + shot.dur - sec(0.9) with no word attached. Shots begin on music beats, not sentence boundaries (see c1).",
+   "note": "Every board shot carries a 3 to 5 percent push timed to the shot's length, and the payoff's closing pull-out is on a timer. The camera drifts over the frame rather than moving toward what the voice names."
+  },
+  {
+   "id": "c13",
+   "rubric": "D13",
+   "where": "s1-c, s3-a, s4-a, s4-b (all document shots)",
+   "evidence": "In V147Grid.tsx the Paper component applies sway = Math.sin(f / 21) * 7 and rot = Math.sin(f / 29) * 0.7 to every page on a frame timer, while f0150.png, f0420.png and f0610.png ask the viewer to read 3 to 5 rows of serif body text.",
+   "note": "Decoration competes with reading: the one thing the viewer must read bobs and tilts on a clock, which no word causes."
+  },
+  {
+   "id": "c14",
+   "rubric": "T5",
+   "where": "s1-c, s3-a, s3-b, s3-c, s4-b, s5-a, s2-a",
+   "evidence": "Read from the full frames with sizes confirmed in V147Grid.tsx (the paper and window layers are not camera-scaled). f0150.png: body rows 36 px, kicker 28 px, sub 30 px. f0420.png: body rows 34 px. f0610.png: rows 36 px, stamp sub 'NO SI ENTRY' 22 px. f0445.png: 'GRID CONTROLS' 28 px x 1.12 to 1.17 zoom, 'SI APPLICATION' 30 px x zoom. f0525.png: 'IF THE RULE'S OTHER TESTS ARE MET' 32 px. f0760.png: 'COMMENT WINDOW', 'AFTER PUBLICATION', 'DAY 60' 30 px. f0262.png: 'TOWNS PLOTTED FROM USGS GNIS' 34 px. Measured cap heights in these frames are about 24 to 29 px.",
+   "note": "Much of the on-screen text is under the 48 px floor, and it is the text the shots depend on (the preamble wording, the definitions, the window's start point)."
+  },
+  {
+   "id": "c15",
+   "rubric": "T5",
+   "where": "s2-c at 11.5s; s2-b at 9.4s",
+   "evidence": "f0345.png: the gold 'twice' span arc (radius DR+46, stroke 14) runs through the bottom of the gold '69 kV FLOOR' label at y of about 380, gold on gold. f0282.png: the white dial hub, scaled to about 35 px radius at (461, 803), sits on top of the '1' of the gold '138 kV' readout.",
+   "note": "Where these elements overlap, the two key labels of beat 2 lose contrast or are partly covered at the moment they have to be read."
+  },
+  {
+   "id": "c16",
+   "rubric": "P4",
+   "where": "s2-a, 6.36s to 9.01s; s3-b and s3-c, 14.31s to 18.55s",
+   "evidence": "f0262.png shows 'TOWNS PLOTTED FROM USGS GNIS', which is not among s2-a's props (caea, pin-willow, pin-healy). f0445.png and f0525.png show 'Super Intelligence, inside the controls' and 'GRID CONTROLS', which are not among s3-b's or s3-c's props (only csi and cq are named).",
+   "note": "On-screen elements that name no words they carry."
+  },
+  {
+   "id": "c17",
+   "rubric": "C10",
+   "where": "s1-c, s3-a, s4-b, s5-a",
+   "evidence": "f0150.png: the official runs from head top at y of about 490 to the floor slab at y 1060, about 570 px or 30 percent of 1920. f0760.png: the reader runs from y of about 478 to 1060, also about 30 percent. In all four frames the bottom 860 px below y 1060 is an empty navy slab holding only the caption.",
+   "note": "In their key shots the characters fill under 35 percent of frame height, and almost half the frame is dead floor."
+  }
+ ]
+}

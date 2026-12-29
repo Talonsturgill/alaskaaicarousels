@@ -52,7 +52,7 @@ window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText($("num"), { min: 200, max: 220, maxLines: 1, authored: true });
   AK.fitText($('head'), { min: 84, max: 96, maxLines: 2, authored: true });
-  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  AK.grainOn($('grain'), { size: 720, strength: 46, seed: SEED });
   fixtures();
   const art = $('art'), cx = art.getContext('2d');
   const rnd = AK.rng(SEED);
@@ -72,8 +72,12 @@ window.renderReady = (async () => {
   sg.fillStyle = g0; sg.fillRect(0, 0, 1080, 1350);
   /* a few faint stars, right of x 1000 and above y 110 only: outside every text rect */
   const starPts = [];
-  for (let i = 0; i < 14; i++) { const x = 1004 + rnd() * 70, y = 12 + rnd() * 92; starPts.push([x, y]);
-    sg.fillStyle = 'rgba(216,226,238,' + (0.35 + 0.4 * rnd()).toFixed(2) + ')'; sg.beginPath(); sg.arc(x, y, 0.6 + rnd() * 0.7, 0, Math.PI * 2); sg.fill(); }
+  /* stratified: one star per cell of a 2 x 4 grid, so they never bunch into a cluster */
+  /* no stars (round 2: they read as a ring). The gradient is dithered per
+   * device pixel, so the dark cobalt never steps into 8-bit rows */
+  { const id = sg.getImageData(0, 0, 2160, 2700), dd = id.data, dr = AK.rng(SEED + 77);
+    for (let i = 0; i < dd.length; i += 4) { const e = (dr() + dr() - 1) * 1.6; dd[i] += e; dd[i + 1] += e; dd[i + 2] += e; }
+    sg.putImageData(id, 0, 0); }
 
   let painted = false;
   if (AKT.webglOK()) painted = await gpu();
@@ -99,68 +103,131 @@ window.renderReady = (async () => {
     RB.expFog(THREE);
     R.scene.fog = new THREE.FogExp2(new THREE.Color('#3B5A8C'), 0.0000045);
 
-    /* sastrugi: wind-carved drifts, long along a northerly wind, only near the lens */
-    const relief = (d, brg) => {
-      if (d > 400) return 0;
-      const x = d * Math.sin(brg * D2R), z = d * Math.cos(brg * D2R);
-      const v = AK.fbm2(x * 0.035 + 0.4 * AK.fbm2(z * 0.02, x * 0.02), z * 0.11, { octaves: 5 });
-      return 0.26 * v * (1 - d / 400);
+    /* THE SNOW, modelled in world metres, never in the fan's bearing columns.
+     * Three scales: broad swells (100 to 300 m), drifts elongated along a wind
+     * from 15 degrees, and ridged sastrugi crests riding the drifts. A low rise
+     * of 1 to 3.5 m in front of the far shore breaks its line against the trees. */
+    const sm = (a, b2, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b2 - a))); return t * t * (3 - 2 * t); };
+    const W = 15 * D2R, sW = Math.sin(W), cW = Math.cos(W);
+    const ridge = (x, y) => { const v = 1 - Math.abs(AK.fbm2(x, y, { octaves: 4 })); return v * v - 0.45; };
+    const snowRelief = (d, brg) => {
+      if (d > 3000) return 0;
+      const x = d * Math.sin(brg * D2R), n = d * Math.cos(brg * D2R);       // east, north
+      const al = x * sW + n * cW, ac = x * cW - n * sW;                       // along and across the wind
+      const swell = 1.4 * AK.fbm2(x * 0.0045 + 3.1, n * 0.0045, { octaves: 3 }) * sm(40, 220, d);
+      const drift = (0.7 * ridge(al * 0.008 + 1, ac * 0.03) + 0.22 * AK.fbm2(al * 0.01, ac * 0.04, { octaves: 3 })) * sm(10, 45, d);
+      const sast = 0.1 * ridge(al * 0.03 + 7, ac * 0.18) * sm(6, 20, d) * (1 - sm(140, 420, d));
+      const shore = (1.5 + 4.5 * Math.pow(0.5 + 0.5 * AK.fbm2(x * 0.0035, n * 0.0035 + 9, { octaves: 3 }), 1.5)) * sm(380, 820, d);
+      return (swell + drift + sast) * (1 - sm(1800, 3000, d)) + shore * (1 - sm(820, 1000, d));
     };
-    const fan = RB.fan(THREE, CAM, { cols: 720, rows: 1100, near: 12, far: 230000, hfov: 11.5, margin: 1.5, relief });
+    /* the range: the z10 DEM is 390 m a cell, so the faces carry ridged detail
+     * under that scale (zero mean, at most 90 m), never a new silhouette */
+    const rangeDetail = (d, brg, h) => {
+      if (d < 40000 || h < 900) return 0;
+      const x = d * Math.sin(brg * D2R), n = d * Math.cos(brg * D2R);
+      const a = Math.min(70, 0.02 * (h - 900));
+      return a * (ridge(x / 1400 + 11, n / 1400) * 0.8 + ridge(x / 650, n / 650 + 5) * 0.2);
+    };
+    const relief = (d, brg, q, h) => snowRelief(d, brg) + rangeDetail(d, brg, h);
+    const fan = RB.fan(THREE, CAM, { cols: 1000, rows: 2400, hfov: 11.5, margin: 1.5, relief,
+      rowDist: RB.rowKnots([[0, 12], [0.52, 2700], [0.58, 60000], [1, 232000]]) });
     const geo = fan.geometry, n = fan.cols * fan.rows, nrm = geo.getAttribute('normal').array;
-    const col = new Float32Array(n * 3);
-    const cSnow = new THREE.Color('#E6EDF6'), cWood = new THREE.Color('#141E30'), cRock = new THREE.Color('#2A3140'), t = new THREE.Color();
+    /* the z10 DEM's bilinear cells crease the faces into vertical flutes at this
+     * range: average the range's normals over +-7 columns and +-1 row, so the
+     * shading follows the ridges and never the fan's columns */
+    { const C = fan.cols, Rw = fan.rows, src = Float32Array.from(nrm), RC = 7, RR = 1;
+      for (let r = RR; r < Rw - RR; r++) { if (fan.dist[r * C] < 20000) continue;
+        for (let c = 0; c < C; c++) { let x = 0, y = 0, z = 0;
+          for (let dr = -RR; dr <= RR; dr++) for (let dc = -RC; dc <= RC; dc++) { const cc = Math.max(0, Math.min(C - 1, c + dc)), o = ((r + dr) * C + cc) * 3; x += src[o]; y += src[o + 1]; z += src[o + 2]; }
+          const L = Math.hypot(x, y, z) || 1, o = (r * C + c) * 3; nrm[o] = x / L; nrm[o + 1] = y / L; nrm[o + 2] = z / L; } }
+      geo.getAttribute('normal').needsUpdate = true; }
+    const col = new Float32Array(n * 3), keyM = new Float32Array(n), fillM = new Float32Array(n);
+    const cLow = new THREE.Color('#5A7098'), cRose = new THREE.Color('#F4B6A4'), cSnow = new THREE.Color('#DDE6F2'), cRock = new THREE.Color('#2A3140'), t = new THREE.Color();
     for (let k = 0; k < n; k++) {
-      const lon = fan.lonlat[k * 2], lat = fan.lonlat[k * 2 + 1], h = fan.height[k], d = fan.dist[k];
+      const h = fan.height[k], d = fan.dist[k];
       const slope = Math.acos(Math.min(1, Math.max(-1, nrm[k * 3 + 1]))) / D2R;
-      const m = AK.fbm2(lon * 110, lat * 230, { octaves: 5 }) * 0.45 + 0.5 + 0.34 * AK.fbm2(lon * 22, lat * 46, { octaves: 3 });
-      const wood = (d > 700 && h < 400 && slope < 10) ? Math.max(0, Math.min(1, (m - 0.5) * 8)) : 0;
-      t.copy(cSnow).lerp(cWood, wood * 0.9);
-      if (slope > 34 && d > 20000) t.lerp(cRock, Math.min(1, (slope - 34) / 18) * 0.8);
+      t.copy(cSnow);
+      /* the near snow takes less of the bright southern sky than the grazing far field */
+      if (d < 3000) t.multiplyScalar(0.5 + 0.5 * sm(18, 700, d));
+      /* the range: cool blue lee under the earth's shadow, warming to rose
+       * only where first light reaches, above about 3,500 m */
+      if (d > 20000) { t.lerp(cLow, 0.55 * (1 - sm(2600, 4200, h))); t.lerp(cRose, 0.35 * sm(3800, 5600, h)); }
+      if (slope > 36 && d > 20000) t.lerp(cRock, Math.min(1, (slope - 36) / 20) * 0.75);
       col[k * 3] = t.r; col[k * 3 + 1] = t.g; col[k * 3 + 2] = t.b;
+      /* the earth's shadow line: at blue hour only the high faces stand in the sun */
+      keyM[k] = d > 20000 ? sm(3000, 4600, h) : 0;
+      /* the twilight fill models the drifts and stays faint on the range */
+      fillM[k] = d < 4000 ? 1 : 0.1;
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0 }));
+    geo.setAttribute('keyM', new THREE.BufferAttribute(keyM, 1));
+    geo.setAttribute('fillM', new THREE.BufferAttribute(fillM, 1));
+    const landMat = RB.maskLights(THREE, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 }), ['keyM', 'fillM']);
+    const land = new THREE.Mesh(geo, landMat);
     land.userData.edgeShown = true;
     AKT.add(R, land);
 
-    /* the far shore's black spruce: 2,400 cones, 0.8 to 2.2 km, never lit, only silhouette */
-    const cone = new THREE.ConeGeometry(1, 1, 7); cone.translate(0, 0.5, 0);
-    const trees = new THREE.InstancedMesh(cone, new THREE.MeshStandardMaterial({ color: '#0A1426', roughness: 1 }), 2400);
-    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), AX = new THREE.Vector3(0, 0, 1);
-    let placed = 0;
-    for (let tries = 0; placed < 2400 && tries < 40000; tries++) {
-      const brg = CAM.brg - 7 + 14 * rnd(), d = 800 + 1400 * Math.pow(rnd(), 0.7);
-      const q = RB.dest(CAM.lat, CAM.lon, brg, d), h = RB.heightAt(q[1], q[0]);
-      const m = AK.fbm2(q[1] * 300, q[0] * 640, { octaves: 3 });
-      if (m < -0.25) continue;                                  // clearings in the stand
-      const loc = RB.local(CAM, q[1], q[0], h), ht = 6 + 9 * rnd();
-      V.set(loc[0], loc[1] - 0.3, loc[2]); Sc.set(ht * 0.15, ht, ht * 0.15);
-      Q.setFromAxisAngle(AX, (rnd() - 0.5) * 0.1);
-      trees.setMatrixAt(placed++, M4.compose(V, Q, Sc));
+    /* the far shore's black spruce: irregular stands with gaps and clumps, 0.9
+     * to 2.6 km, tiered narrow crowns that lean a little, unlit silhouettes
+     * that pale with distance into the ground haze */
+    const kinds = [0, 1, 2, 3].map(() => RB.spruceGeo(THREE, rnd, 6));
+    const N = 1800;
+    const treeMat = new THREE.MeshBasicMaterial({ color: '#FFFFFF', toneMapped: false });
+    const stands = kinds.map(g => new THREE.InstancedMesh(g, treeMat, N));
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), Sc = new THREE.Vector3();
+    const cNear = new THREE.Color('#0A1426'), cHaze = new THREE.Color('#2C426B'), tc = new THREE.Color();
+    const cnt = [0, 0, 0, 0];
+    for (let tries = 0; tries < 60000 && cnt.reduce((a, c) => a + c, 0) < N * 4; tries++) {
+      const near = rnd() < 0.12, brg = CAM.brg - 7.2 + 14.4 * rnd(), d = near ? 640 + 180 * rnd() : 1000 + 1600 * Math.pow(rnd(), 0.8);
+      const x = d * Math.sin(brg * D2R), nn = d * Math.cos(brg * D2R);
+      const m = AK.fbm2(x * 0.006 + 2, nn * 0.006, { octaves: 4 }) + 0.35 * AK.fbm2(x * 0.03, nn * 0.03, { octaves: 2 });
+      if (m < (near ? 0.25 : -0.05) + 0.25 * rnd()) continue;                         // openings and ragged stand edges
+      const q = RB.dest(CAM.lat, CAM.lon, brg, d), h = RB.heightAt(q[1], q[0]) + snowRelief(d, brg);
+      const loc = RB.local(CAM, q[1], q[0], h), ht = near ? 2.5 + 3 * rnd() : (5 + 10 * Math.pow(rnd(), 1.4)) * (0.8 + 0.4 * Math.max(0, m));
+      const kk = Math.floor(rnd() * 4);
+      if (cnt[kk] >= N) continue;
+      V.set(loc[0], loc[1] - 0.4, loc[2]); const wv = ht * (0.62 + 0.25 * rnd()); Sc.set(wv, ht, wv);
+      E.set((rnd() - 0.5) * 0.09, rnd() * 6.28, (rnd() - 0.5) * 0.09); Q.setFromEuler(E);
+      stands[kk].setMatrixAt(cnt[kk], M4.compose(V, Q, Sc));
+      tc.copy(cNear).lerp(cHaze, sm(900, 2800, d) * 0.55);
+      stands[kk].setColorAt(cnt[kk], tc);
+      cnt[kk]++;
     }
-    trees.count = placed;
-    AKT.add(R, trees);
+    stands.forEach((s, i) => { s.count = cnt[i]; s.instanceColor.needsUpdate = true; AKT.add(R, s); s.castShadow = false; });
 
-    /* the key: the sun's own direction in the camera frame, rose, shadows fitted to the range */
-    const S = RB.sunDir(sun);
-    const key = new THREE.DirectionalLight('#F2B9A2', 9);
+    /* the key: the sun's own azimuth, lifted 1 degree because the summit, 6 km
+     * up, sees over the curve the lowland can't; masked to the high faces */
+    const S = RB.sunDir({ az: sun.az, el: Math.max(sun.el, 1.0) });
+    const key = new THREE.DirectionalLight('#FF8A74', 15);
     const rb = CAM.brg * D2R, tgt = new THREE.Object3D();
     tgt.position.set(Math.sin(rb) * 150000, 2000, -Math.cos(rb) * 150000); R.scene.add(tgt);
     key.target = tgt; key.position.set(tgt.position.x + S[0] * 300000, tgt.position.y + S[1] * 300000, tgt.position.z + S[2] * 300000);
     key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
     const sc = key.shadow.camera; sc.left = -70000; sc.right = 70000; sc.top = 20000; sc.bottom = -20000; sc.near = 100000; sc.far = 500000;
-    key.shadow.bias = -0.0005; key.shadow.normalBias = 60;
+    key.shadow.bias = -0.0003; key.shadow.normalBias = 40;
     R.scene.add(key);
-    /* the twilight dome, and the bright southern sky as a soft cool fill that models the drifts */
-    R.scene.add(new THREE.HemisphereLight('#3B5A8C', '#0B1B3A', 1.7));
-    const fill = new THREE.DirectionalLight('#8FA6CC', 1.1);
-    fill.position.set(Math.sin(165 * D2R) * 1000, 170, -Math.cos(165 * D2R) * 1000); R.scene.add(fill);
+    /* the bright southern sky behind the lens: a cool low fill that lights the
+     * drift faces turned toward it and leaves their lee in shade */
+    const fill = new THREE.DirectionalLight('#C2B6D2', 3.0);
+    fill.position.set(Math.sin(158 * D2R) * 1000, 70, -Math.cos(158 * D2R) * 1000); R.scene.add(fill);
+    R.scene.add(new THREE.HemisphereLight('#36507F', '#0B1B3A', 0.32));
 
     const shot = await AKT.snapshot(R);
     if (!shot.ok) return false;
-    const msk = await RB.coverage(AKT, THREE, R, [land, trees]);
+    const msk = await RB.coverage(AKT, THREE, R, [land].concat(stands));
     RB.underSky(cx, msk, sky);
+    /* ice fog over the spruce flats: a thin cool band at the trees' feet, its
+     * density broken along x so it never prints as a ruled stripe */
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    const fogImg = cx.getImageData(0, 1440, 2160, 220), fd = fogImg.data;
+    for (let y = 0; y < 220; y++) for (let x = 0; x < 2160; x++) {
+      const yy = 720 + y / 2, xx = x / 2;
+      const c0 = 770 + 6 * AK.fbm2(xx * 0.004, 1.7, { octaves: 2 });
+      const a = Math.exp(-Math.pow((yy - c0) / 13, 2)) * (0.22 + 0.2 * (0.5 + 0.5 * AK.fbm2(xx * 0.006, 4.2, { octaves: 3 })));
+      const o = (y * 2160 + x) * 4;
+      fd[o] += (82 - fd[o]) * a; fd[o + 1] += (106 - fd[o + 1]) * a; fd[o + 2] += (150 - fd[o + 2]) * a;
+    }
+    cx.putImageData(fogImg, 0, 1440);
     /* thin lens: the range at infinity sharp, the near drifts soft (9 device px at the bottom edge) */
     RB.rowBlur(cx, y => {
       const ang = -CAM.pitch * D2R + Math.atan((y - 675) / F);
@@ -170,6 +237,10 @@ window.renderReady = (async () => {
     }, [0, 2, 5, 9]);
     cx.setTransform(2, 0, 0, 2, 0, 0);
     AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, saturation: 1.0, contrast: 1.03, filmic: false });
+    /* the snow falls toward the lens into its own shade, #1B2C4C at the bottom edge */
+    const gr = cx.createLinearGradient(0, 840, 0, 1350);
+    gr.addColorStop(0, 'rgba(20,31,56,0)'); gr.addColorStop(0.55, 'rgba(20,31,56,0.32)'); gr.addColorStop(1, 'rgba(20,31,56,0.55)');
+    cx.fillStyle = gr; cx.fillRect(0, 840, 1080, 510);
     /* the summit, from the gazetteer point through the live camera */
     const dn = RB.local(CAM, -151.0062617, 63.0691018, 6190);
     const v = new THREE.Vector3(dn[0], dn[1], dn[2]).project(cam);

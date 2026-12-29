@@ -1,0 +1,105 @@
+{
+  "slide": 1,
+  "verdict": "revise",
+  "encoding_reads": "n/a (no field 11a wordless claim on this slide)",
+  "transcription": [
+    "ALASKA.AI",
+    "UPDATE OF NO.54",
+    "01 / 09",
+    "69 kV",
+    "DOE's draft rule",
+    "now names Alaska.",
+    "WILLOW END",
+    "alaskaaihq.com",
+    "61°45'N 150°02'W"
+  ],
+  "transcription_diffs": [
+    {"expected": "WILLOW", "rendered": "WILLOW END", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the near snow plane (largest by area), with the Alaska Range and Denali massif behind it as the planned hero",
+      "where": "snow plane x 0-1080, y 776-1350; range x 0-1080, y 605-776",
+      "why": "The largest object is a flat mid-cobalt plane, about #264A86, crossed by horizontal pale-lavender smears. It has no drift relief, no lit face and lee, no contact, and it reads as wind-rippled open water, not snow. The range does carry the PBR modelling, but it is uniformly pale lavender with no rose first light on the summit (crop r2c2 around x 600-640, y 605-640). It has no warm key and cool lee split, and no visible haze grading between ridge planes, and the DEM surface looks melted and low-resolution. Three plan items did not survive: the alpenglow key, the haze, and the sastrugi."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 830-1350, x 0-1080 (crops r3c1, r3c2, lower half of r2c1/r2c2)",
+      "why": "Field 4a promised wind-carved sastrugi with soft lee in every drift, graded from #2B4066 at the far shore to #1B2C4C at the bottom edge, with the near drifts defocused. The render has about 520 px of one uniform mid blue with repeating horizontal streaks. Nothing gets darker toward the bottom, there are no drift forms, and nothing happens in it after the WILLOW END label at y 840. It is an eventless texture band far over 150 px, and the dossier reserves no quiet zone there."
+    },
+    "d": {
+      "ok": false,
+      "where": "streaks x 0-1080, y 840-1350 (r3c1, r3c2); shoreline seam y 776 (r2c1, r2c2); range smear around x 770-775, y 660-700 (r2c2); sky grain rows around y 575, 700, 825 (r1c2)",
+      "why": "Native crops read at 2x device pixels. (1) The snow plane carries long full-width horizontal smears, a stretched texture running across the ground's form rather than drift shapes: the sastrugi fbm is being sampled along the fan's bearing columns with almost no frequency in bearing. (2) Spruce base and snow meet on a ruler-straight hard seam at y 776 with no far-shore lowland, which reads as a cut between two fills. (3) A vertical smear or seam runs down a ridge face in r2c2 at about x 770, y 660-700, and there is a dark pit near x 625, y 650: DEM seam or stretch artifacts. (4) The sky shows faint repeating horizontal noise rows at a roughly 125 design px pitch in r1c2 (crop y ~250, ~500, ~750), a visible grain-tile repeat. Crops are present and current."
+    }
+  },
+  "checklist_results": [
+    {"item": "Denali's summit lit rose at about (640, 605), the lowland below in cool lee", "pass": false},
+    {"item": "nothing but graded sky under the numeral, headline and kicker", "pass": true},
+    {"item": "headline in exactly two lines, DOE's draft rule / now names Alaska., within 20 percent in length", "pass": true},
+    {"item": "gold only on \"Alaska\" and the counter tick", "pass": true},
+    {"item": "the line enters at y 812 at the WILLOW dot and exits right at y 790", "pass": true},
+    {"item": "the snow foreground runs off the left, right and bottom edges, drifts visibly modelled", "pass": false},
+    {"item": "thumb test: numeral and headline read at 160 px", "pass": true},
+    {"item": "cover word count 11", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "lower third, x 0-1080, y 776-1350",
+      "problem": "The foreground reads as open water with horizontal ripple streaks, not wind-carved snow. It is one flat mid blue, about #264A86, with no grade to #1B2C4C at the bottom edge, no drift relief, no lee shading, and no defocus gradient. It also pushes the cover's brightest large area into the bottom half.",
+      "fix": "In slide-01 terrain setup: make the sastrugi displacement isotropic in world XZ, not fan UV. Sample AK.fbm2 on (worldX*0.06, worldZ*0.06) with the warp, and raise amplitude to 0.35-0.5 m so drifts cast self-shadow under the key and hemisphere. Add a second ridged octave elongated along one wind azimuth (e.g. 70 degrees) so the crests read as sastrugi. Lower the snow albedo near the camera: ramp the base colour by distance from #2B4066 (at 2 km) to #1B2C4C (under 30 m). Then confirm the thin-lens pass really blurs depth under 200 m (max blur 9 device px)."
+    },
+    {
+      "severity": "major",
+      "where": "range summit, around (611, 608), and range faces x 0-1080, y 605-776",
+      "problem": "No rose alpenglow anywhere. The whole massif is one uniform pale lavender with soft, melted, low-detail DEM relief, so there is no lit summit against a lowland in lee, and the dossier's focal event is missing.",
+      "fix": "Check the key: RB.sun at 10:10 AKST returns el about -0.4, and the shadow or terrain occlusion is probably killing the key entirely. Lift the directional key to el +0.6 [design] or exempt fragments above 4,000 m from the horizon-occlusion test. Colour the key #F2B9A2 at 1.2 and drop the hemisphere sky term on the range to 0.35, so only the upper massif warms toward #E9A48F and the faces below 3,000 m stay at #3B5A8C. Raise the denali DEM sampling to bicubic at z11, or add 2-octave detail normals above 2,500 m, so ridges show crisp arêtes, not a melted surface."
+    },
+    {
+      "severity": "major",
+      "where": "shoreline, y 776, x 0-1080",
+      "problem": "Spruce base meets the foreground on a perfectly straight hard edge with no far-shore lowland, no ground haze and no occlusion overlap. It reads as a collage seam, and makes the ground a lake.",
+      "fix": "Extend placement so spruce stands are irregular (density noise threshold, gaps, clumps) and drop some cones in front of the 0.8 km band down to 0.4 km. Add a ground-haze term (height fog under 30 m AGL, #3B5A8C, density 0.00004) so the far-shore snow between the trees and the lowland grades softly. Let the terrain mesh rise 1-3 m with real microrelief there, so the shoreline breaks its straight horizon."
+    },
+    {
+      "severity": "major",
+      "where": "spruce band, y 690-776",
+      "problem": "Spruce render as warm brown-purple toy cones (about #2A2533) with even flat facets, not #0A1426 silhouettes. Uniform cone shapes read as clip-art.",
+      "fix": "Set spruce material colour #0A1426, roughness 1, emissive 0, and multiply by fog. Build a 3-tier stacked-cone geometry with seeded narrowing and a 0-3 degree lean (as risk flag 13 says), height jitter 6-15 m, and a skinny spire tip."
+    },
+    {
+      "severity": "major",
+      "where": "range face around x 770, y 660-700 and pit near x 625, y 650 (crop r2c2)",
+      "problem": "A vertical smear or seam down a ridge face and a dark pit: DEM stretch or seam artifacts visible at 100 percent.",
+      "fix": "Check RB.heightAt's seam cross-fade at the denali tile boundary and fill nodata cells (clamp to neighbour mean) before building RB.fan. Raise bearing columns from 480 to 960 inside the range's 14-degree bearing span so faces aren't stretched across one column."
+    },
+    {
+      "severity": "polish",
+      "where": "sky, x 540-1080, rows around y 575, 700, 825 design (crop r1c2)",
+      "problem": "A faint horizontal grain-tile repeat is visible as noise rows at a regular pitch.",
+      "fix": "Offset AK.grainTile by a seeded random per 256 px tile, or use a 1024 px tile, so no row repeats inside the frame."
+    },
+    {
+      "severity": "polish",
+      "where": "fixtures, alaskaaihq.com at (96, 1300) and coordinates at (984, 1300)",
+      "problem": "Fixtures sit on the pale streaks, and a soft dark halo is visible around alaskaaihq.com, so a reserve edge shows.",
+      "fix": "Once the snow grades to #1B2C4C at the bottom edge, delete the halo scrim. The fixtures will then sit on the ground's darkest tone with no knockout."
+    },
+    {
+      "severity": "polish",
+      "where": "stars, x 1010-1070, y 50-95",
+      "problem": "A small ring-shaped dust cluster of stars outside the counter reads as a stray artifact, not a sky.",
+      "fix": "Either remove them or spread 6-10 stars across x 1000-1070, y 20-100 with magnitude-scaled radius."
+    }
+  ],
+  "strengths": [
+    "Type is excellent: 69 kV numeral and the two-line headline in Fraunces sit on clean graded sky with very high contrast, and they read at thumb size",
+    "Gold discipline is exact: only 'Alaska' and the counter tick",
+    "The cased line enters at (96, 812) from the snow dot and exits right near y 790, chaining correctly to slide 02",
+    "Denali's summit lands at about (611, 608) against the headline, on the planned eye path",
+    "WILLOW END knockout is clean and legible"
+  ],
+  "score_0_10": 5.0
+}

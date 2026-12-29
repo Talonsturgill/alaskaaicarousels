@@ -1,0 +1,92 @@
+[
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "THE DATE TEST . PROPOSED RULE",
+      "Only transactions",
+      "after August 26th.",
+      "The proposal covers acquisitions, imports, transfers and installations initiated after August 26th. DOE says it sets no requirements for equipment acquired or installed before then, so that gear sits left of this line.",
+      "AUGUST 26TH",
+      "BEFORE . NO REQUIREMENTS",
+      "AFTER . TRANSACTIONS",
+      "THE PROPOSAL COVERS",
+      "04 / 09",
+      "61°45'N 150°02'W",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "AFTER . TRANSACTIONS THE PROPOSAL COVERS (one line, y 816 to 842)", "rendered": "AFTER . TRANSACTIONS / THE PROPOSAL COVERS (two lines, right-aligned x ~670 to 984, y ~808 to 872)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the engraved Willow ground band, x 0-1080, y 857-1350", "where": "x 0-1080, y 857-1350", "why": "Only the far skyline (y 857-1005) carries relief, and it reads as stacked contour silhouettes in a dark plate against a lighter sky, with no visible swell on south faces and no thinning in lee (crops r3c1 and r3c2 show near-uniform stroke weight across the ridges). The near snow and the far-shore spruce that 4a and the CRAFT PLAN name aren't rendered. The lay below about y 1015 is plain parallel ruling, so the largest object is mostly a ruled fill rather than modelled terrain."},
+      "c": {"ok": false, "where": "x 0-1080, y 1015-1350", "why": "About 335 px of evenly spaced horizontal ruling with no event: no near snow relief, no spruce line, no rise, and the plumb dies at about y 990 instead of falling into the ground. That isn't a declared quiet zone, because 4a promises modelled ground there. Crops r3c1 and r3c2 (y 900-1350) show only a faint diagonal shimmer at about y 1080-1110."},
+      "d": {"ok": false, "where": "r3c1 and r3c2 (x 0-1080, y 900-960): skyline; r3c1 (x 70-290, y 1255-1330) and r3c2 (x 760-1010, y 1255-1330): fixture reserves", "why": "The ridge silhouette edges stair-step in visible 1-2 px steps along every slope (r3c1 top, r3c2 x 750-1080 y 900-965, r2c2 x 540-740 y 860-900), so the height raster is being stepped rather than antialiased. The two fixture reserves are hard dark rectangles: the ruling stops on a ragged vertical edge and the plate drops to near black, which reads as a UI chip and not as an engraving reserve."}
+    },
+    "checklist_results": [
+      {"item": "the line is straight at y 790, phantom left of the tick (x 540 per reconciliation), solid right", "pass": true},
+      {"item": "AUGUST 26TH sits above the tick, both side labels on calm reserves", "pass": true},
+      {"item": "body five lines, ends by y 690", "pass": true},
+      {"item": "the engraved ground reads as lit terrain with lee at 432 px and runs off three edges", "pass": false},
+      {"item": "nothing says existing gear must be removed", "pass": true},
+      {"item": "thumb test: headline reads at 432 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "lower band x 0-1080, y 1015-1350", "problem": "The lowest third is flat parallel ruling with nothing in it. The near snow relief and far-shore spruce promised by 4a and the CRAFT PLAN are missing, and the plumb stops at about y 990.", "fix": "Make RB.heightRaster(camera01, {rows: 490}) cover the near field: drop the camera pitch or extend the raster rows so the near snow drifts and the Susitna bank occupy y 1000-1350. Add a spruce band as a dark-ink stipple row at about y 1040-1070, and carry the plumb (dash 4 6) down to y 1350."},
+      {"severity": "major", "where": "engraved relief x 0-1080, y 857-1005", "problem": "No lit or lee modelling is visible: the stroke weight is uniform across south and north faces, so the range reads as a contour silhouette in a dark plate rather than lit snow.", "fix": "In akengrave.surface(), raise the swell range from 0.3-2.2 to 0.4-3.2 px and drive it from the shade dot(normal, light az 175 el 24) and not from height. Lift the lit lay ink to #E6EDF6 on south faces and drop lee strokes to 0.3 px, so the peak at x 540-700 shows a lit left/south face against a dark lee."},
+      {"severity": "major", "where": "skyline edges, r3c1/r3c2 x 0-1080 y 857-965, r2c2 x 540-740 y 860-900", "problem": "Stair-step aliasing on the ridge silhouette.", "fix": "Render the height raster at 2x and sample it bilinear (or the monotone bicubic AKCOR path) before the silhouette pass, and draw the silhouette mask with an antialiased path, not per-pixel row fills."},
+      {"severity": "major", "where": "fixture reserves x 70-290 and x 760-1010, y 1255-1330", "problem": "The reserves render as near-black rectangles with ragged vertical stroke ends, so they read as UI chips and the reserve edge shows.", "fix": "Make the reserve fall to the plate tone #0B1B3A rather than near-black, with the specified 24 px feather on all four sides: taper stroke weight to zero over the feather instead of truncating it."},
+      {"severity": "polish", "where": "AFTER label x 670-984, y 808-872", "problem": "The label wraps to two lines, and its second line ends at about y 872, about 15 px from the ridge peak at (611, 857).", "fix": "Widen the label box to x 572-984 (the tick moved to 540) so it sets on one line, y 816-842."}
+    ],
+    "strengths": [
+      "Calm sky above y 700: headline, body and kicker read cleanly at 432 px with high contrast",
+      "The phantom-to-solid join at the tick reads at once as before and after; keep the 14 8 dash and cased solid line",
+      "AUGUST 26TH label centred on the tick, gold limited to the counter tick"
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "IN THE PREAMBLE . SI IS SPELLED SUPER INTELLIGENCE",
+      "Software that runs",
+      "the gear may count.",
+      "DOE says in the proposal that an SI application built into control systems that materially governs grid equipment may qualify. Large language models used solely for data analysis, it adds, would not be in scope merely because they process grid information.",
+      "GOVERNS EQUIPMENT . MAY QUALIFY",
+      "ANALYSIS ONLY . NOT IN FOR THAT ALONE",
+      "HEALY",
+      "05 / 09",
+      "63°51'N 148°58'W",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the engraved Healy ground in plan, x 0-1080, y 830-1350", "where": "x 0-1080, y 830-1350", "why": "The lay reads as a flow field or marbled water rather than lit terrain. The left half (x 0-700, y 880-1250) is near-parallel wavy streamlines, and the right half has closed vortex rings (r3c2 around design (880, 1220)) that read as eddies, not summits. Brightness varies but nowhere shows a south-lit face against a dense lee, and no valley structure (Healy Creek, Nenana bottom) can be read, so the swelled burin lay lit from the south did not survive the build."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "The band carries a varied line field with events (convergences, closed rings, a brighter lower right), and the HEALY dot and label sit on it. It is busy, not eventless. The failure is what it reads as (cause b), not emptiness."},
+      "d": {"ok": false, "where": "r3c1 (x 380-520, y 1050-1125): HEALY reserve; r3c2 (x 760-1010, y 1255-1330) and r3c1 (x 70-290, y 1255-1330): fixture reserves; r3c2 (x 540-1000, y 900-940): lower branch label reserve", "why": "Every reserve is a near-black rectangle whose right and left edges show the streamlines stopping on a ragged vertical seam (clearest at the HEALY box's right edge, r3c1 x ~1030 device). It reads as a pasted chip and the reserve edge is visible. No stair-stepping or banding elsewhere."}
+    },
+    "checklist_results": [
+      {"item": "\"DOE says in the proposal\" opens the SI sentence and \"it adds\" carries the LLM sentence", "pass": true},
+      {"item": "SI is never glossed as AI on the frame", "pass": true},
+      {"item": "the solid branch exits right at y 806; the phantom branch ends inside the frame", "pass": true},
+      {"item": "both branch labels on calm ground, readable at 432 px", "pass": true},
+      {"item": "the engraved Healy ground reads lit with lee and runs off three edges; Healy at its gazetteer point", "pass": false},
+      {"item": "no picture of software anywhere", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "engraved ground x 0-1080, y 830-1350", "problem": "The lay follows a flow field and reads as marbled water or a fingerprint, not as the Healy country lit from the south. There is no legible lit face against lee and the closed eddies read as noise.", "fix": "In akengrave.surface() for slide 05, orient the strokes along contours of the actual height raster (iso-direction = perpendicular to gradient), not a smoothed noise field. Drive the swell 0.4-2.6 from the shade dot(normal, az 180 el 22) with exaggeration 3x, so south-facing slopes swell bright and north faces thin. Check that the raster is the denali DEM window, because the current field looks like it is sampling a low-relief or noise source."},
+      {"severity": "major", "where": "reserves: HEALY (x 380-520, y 1050-1125), lower label (x 415-990, y 870-935), fixtures (y 1255-1330)", "problem": "The reserves render as hard dark rectangles with ragged vertical seams where the lay stops.", "fix": "Fall to the plate tone #0B1B3A with a true 24 px feather that tapers stroke weight to zero, and cut the reserve shape as a rounded rect or the text outline plus 14 px instead of an axis-aligned box."},
+      {"severity": "polish", "where": "HEALY dot at about (400, 1090)", "problem": "The dot sits left of the window centre: by the 4a window, Healy (-148.9661) should fall near x 538 unless the window was refit. This can't be confirmed visually.", "fix": "Confirm the dot position against geo_check output and window.__akAssert, and correct the projection origin if it is off."},
+      {"severity": "polish", "where": "line at fork (560, ~812)", "problem": "The line sags about 22 px between entry (790) and the fork, so the fork isn't on the y 790 axis the dossier describes.", "fix": "Accept it, or reduce the sag so the fork sits at about y 798."}
+    ],
+    "strengths": [
+      "The fork reads as the argument: the solid branch runs out and the lighter #7F93B1 dashed branch stops on an open tick",
+      "Six-line body ends near y 628, well clear of the GOVERNS label; all type is crisp in calm sky",
+      "Strong thumb presence: the lower band gives the frame texture and value contrast that 04 lacks"
+    ],
+    "score_0_10": 6.5
+  }
+]

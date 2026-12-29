@@ -1,0 +1,70 @@
+{
+ "agent": "naive-viewer",
+ "premortem": "I scrolled away at second 12 because after two dials and a map I still didn't know what being 'under' this rule does to a power line, and then the voice turned to 'Super Intelligence tools' that 'may count too' without telling me count toward what.",
+ "understood": "A draft federal rule would cover Alaska power lines of 69 kV and up, may also cover some AI built into grid controls, never defines that AI, and the public gets 60 days and a January 27th webinar to weigh in.",
+ "notes": [
+  {
+   "id": "n1",
+   "rubric": "P1",
+   "where": "0.0s",
+   "evidence": "f0000.png: a bare gauge with '69 kV FLOOR' and a needle lying flat at zero, no caption and no voice yet",
+   "note": "The first thing I see is a dial with a unit most people can't read. Nothing tells me whose floor it is or why I should care, so the hook is a number with no person and no stake."
+  },
+  {
+   "id": "n2",
+   "rubric": "P2",
+   "where": "2.3s-5.7s",
+   "evidence": "the voice says the lines would be put 'under a new draft federal grid rule' while the sheet shows an Alaska outline and 'LINES RATED 69 kV AND UP'",
+   "note": "I never found out what the rule does: a fee, a security check, a ban? 'Under a rule' gives me no consequence, so everything that follows has nothing to hang on."
+  },
+  {
+   "id": "n3",
+   "rubric": "P2",
+   "where": "7.2s",
+   "evidence": "f0215.png: the map has a single pin labelled WILLOW while the voice says 'AEA's Willow to Healy line'",
+   "note": "I didn't know what AEA is. The voice describes a line between two places but the map pins only one, so I couldn't picture the line, and Healy never shows up."
+  },
+  {
+   "id": "n4",
+   "rubric": "P2",
+   "where": "9.4s",
+   "evidence": "f0282.png: '138 kV' with the label 'AEA, ALASKA INTERTIE' under it, while the voice calls it the 'Willow to Healy line'",
+   "note": "The screen and the voice give the same line two different names, and for a second I thought they were two different lines. 'Twice that floor' lands, but I didn't know whether that is good or bad for anyone."
+  },
+  {
+   "id": "n5",
+   "rubric": "P3",
+   "where": "11.8s-14.3s",
+   "evidence": "the voice says 'Super Intelligence tools' and f0420.png shows a cartoon man beside a card reading 'An SI application integrated into operational control systems may qualify'",
+   "note": "The topic jumps from voltage to 'Super Intelligence' with nothing linking them. To me the phrase sounds like science fiction, and 'SI' on the card is a second unexplained acronym. I didn't know who the man in the suit is: a regulator, a utility worker, a narrator?"
+  },
+  {
+   "id": "n6",
+   "rubric": "P2",
+   "where": "16.1s-17.5s",
+   "evidence": "f0525.png: 'MAY QUALIFY, WITH CONDITIONS' and 'IF THE RULE'S OTHER TESTS ARE MET' over a row of grid-control boxes",
+   "note": "Qualify for what? Count as what? I still didn't know what being covered means (see n2), so 'may count too' and 'conditions' read as rules about a rule. This is where I stopped caring."
+  },
+  {
+   "id": "n7",
+   "rubric": "P3",
+   "where": "19.2s-22.6s",
+   "evidence": "the sheet shows a 'Definitions' card listing 'Associated article, Bulk-power system, Covered transaction', then 'Super Intelligence' stamped NOT DEFINED",
+   "note": "The stamp is the clearest moment in the film and I got the 'gotcha'. But 'Covered transaction' sat on screen and was never read out, and it hinted that this rule is about deals or purchases, which I was never told."
+  },
+  {
+   "id": "n8",
+   "rubric": "P4",
+   "where": "23.3s-25.9s",
+   "evidence": "f0760.png: a different cartoon character (a woman in a teal cardigan) beside 'COMMENT WINDOW 60 DAYS / AFTER PUBLICATION'",
+   "note": "A second presenter shows up with no introduction. 'Once it's published' confused me because I thought the draft was already out, so I didn't know whether the clock had started."
+  },
+  {
+   "id": "n9",
+   "rubric": "P5",
+   "where": "27.7s-30.3s",
+   "evidence": "f0830.png and f0910.png: the end card goes back to the 69 kV gauge with a big '69 kV' over a yellow bar 'WEBINAR JANUARY 27TH'",
+   "note": "The last picture is the opening voltage dial and not the AI point, so I left thinking the film was about voltage. The webinar has no host or link that I could see, so I didn't know who runs it or how to join."
+  }
+ ]
+}

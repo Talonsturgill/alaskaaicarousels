@@ -1,289 +1,138 @@
 {
  "scenes": {
-  "meter": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "r",
-     "cast": "reader",
-     "x": 250,
-     "facing": 1,
-     "emotion": "neutral",
-     "speaks": false
-    }
-   ],
-   "props": [
-    {
-     "id": "g69",
-     "type": "gauge",
-     "x": 680,
-     "y": 620,
-     "args": {
-      "min": 0,
-      "max": 150,
-      "value": 69,
-      "label": "69 kV FLOOR"
-     }
-    },
-    {
-     "id": "cweb",
-     "type": "chip",
-     "x": 600,
-     "y": 960,
-     "args": {
-      "text": "WEBINAR JANUARY 27TH"
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "g69",
-     "act": "swing",
-     "at": {
-      "line": "l1",
-      "word": "Sixty-nine",
-      "offset_s": 0.3
-     }
-    },
-    {
-     "actor": "r",
-     "gesture": "look",
-     "at": {
-      "line": "l1",
-      "word": "kilovolts",
-      "offset_s": 0.1
-     },
-     "target": "prop:g69.center"
-    },
-    {
-     "actor": "r",
-     "gesture": "nod",
-     "at": {
-      "line": "l5",
-      "word": "webinar",
-      "offset_s": 0.05
-     }
-    },
-    {
-     "prop": "cweb",
-     "act": "show",
-     "at": {
-      "line": "l5",
-      "word": "January",
-      "offset_s": 0.05
-     }
-    }
-   ]
-  },
-  "map": {
+  "board": {
    "set": "office",
    "set_args": {},
    "actors": [],
    "props": [
     {
-     "id": "m",
-     "type": "map",
-     "x": 200,
-     "y": 520,
+     "id": "t0",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
      "args": {
-      "w": 680
+      "text": "."
      }
     },
     {
-     "id": "c69",
+     "id": "t1",
      "type": "chip",
-     "x": 540,
-     "y": 960,
+     "x": -3000,
+     "y": -3000,
      "args": {
-      "text": "69 kV AND UP"
+      "text": "."
      }
     },
     {
-     "id": "caea",
+     "id": "t2",
      "type": "chip",
-     "x": 540,
-     "y": 960,
+     "x": -3000,
+     "y": -3000,
      "args": {
-      "text": "AEA"
+      "text": "."
+     }
+    },
+    {
+     "id": "t3",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t4",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t5",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t6",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t7",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t8",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "t9",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": "."
      }
     }
    ],
    "events": [
     {
-     "prop": "m",
-     "act": "draw",
+     "prop": "t0",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Sixty-nine"
+     }
+    },
+    {
+     "prop": "t1",
+     "act": "show",
      "at": {
       "line": "l1",
       "word": "Alaska",
-      "offset_s": 0.2
+      "offset_s": -0.1
      }
     },
     {
-     "prop": "c69",
+     "prop": "t2",
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "lines",
-      "offset_s": 0.05
-     },
-     "until": {
-      "line": "l2",
-      "word": "So"
+      "word": "draft"
      }
     },
     {
-     "prop": "caea",
+     "prop": "t3",
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "line",
-      "offset_s": 0.05
+      "word": "Healy"
      }
     },
     {
-     "prop": "m",
-     "act": "pin",
-     "at": {
-      "line": "l2",
-      "word": "Willow",
-      "offset_s": 0.05
-     },
-     "args": {
-      "place": "Willow"
-     }
-    },
-    {
-     "prop": "m",
-     "act": "pin",
-     "at": {
-      "line": "l2",
-      "word": "Healy",
-      "offset_s": 0.05
-     },
-     "args": {
-      "place": "Healy"
-     }
-    }
-   ]
-  },
-  "doc": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "o",
-     "cast": "official",
-     "x": 230,
-     "facing": 1,
-     "emotion": "neutral",
-     "speaks": false
-    }
-   ],
-   "props": [
-    {
-     "id": "n1",
-     "type": "notice",
-     "x": 600,
-     "y": 430,
-     "args": {
-      "ref": "DOE",
-      "title": "PROPOSED RULE",
-      "subtitle": "Securing the United States Bulk-Power System",
-      "rows": [
-       "Transmission lines",
-       "69 kV or more",
-       "Alaska, Hawaii, Territories"
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "n1",
-     "act": "cascade",
-     "at": {
-      "line": "l1",
-      "word": "lines"
-     }
-    },
-    {
-     "prop": "n1",
-     "act": "stamp",
-     "at": {
-      "line": "l1",
-      "word": "draft",
-      "offset_s": 0.05
-     },
-     "args": {
-      "text": "DRAFT",
-      "sub": "NOT FINAL",
-      "rot": -8
-     }
-    },
-    {
-     "actor": "o",
-     "gesture": "point",
-     "at": {
-      "line": "l1",
-      "word": "rule",
-      "offset_s": 0.1
-     },
-     "target": "prop:n1.center"
-    }
-   ]
-  },
-  "compare": {
-   "set": "office",
-   "set_args": {},
-   "actors": [],
-   "props": [
-    {
-     "id": "g69b",
-     "type": "gauge",
-     "x": 300,
-     "y": 640,
-     "args": {
-      "min": 0,
-      "max": 150,
-      "value": 69,
-      "label": "69 kV FLOOR"
-     }
-    },
-    {
-     "id": "g138",
-     "type": "gauge",
-     "x": 770,
-     "y": 640,
-     "args": {
-      "min": 0,
-      "max": 150,
-      "value": 138,
-      "label": "138 kV, AEA"
-     }
-    },
-    {
-     "id": "c2",
-     "type": "chip",
-     "x": 540,
-     "y": 960,
-     "args": {
-      "text": "TWICE THE FLOOR"
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "g69b",
-     "act": "swing",
-     "at": {
-      "line": "l2",
-      "word": "So"
-     }
-    },
-    {
-     "prop": "g138",
-     "act": "swing",
+     "prop": "t4",
+     "act": "show",
      "at": {
       "line": "l2",
       "word": "thirty-eight",
@@ -291,218 +140,44 @@
      }
     },
     {
-     "prop": "c2",
+     "prop": "t5",
      "act": "show",
      "at": {
       "line": "l2",
       "word": "twice",
       "offset_s": 0.05
      }
-    }
-   ]
-  },
-  "doc2": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "o",
-     "cast": "official",
-     "x": 230,
-     "facing": 1,
-     "emotion": "neutral",
-     "speaks": false
-    }
-   ],
-   "props": [
-    {
-     "id": "n2",
-     "type": "notice",
-     "x": 600,
-     "y": 430,
-     "args": {
-      "ref": "PREAMBLE",
-      "title": "DOE SAYS IN THE PROPOSAL",
-      "subtitle": "SI is Super Intelligence",
-      "rows": [
-       "SI application",
-       "inside control systems",
-       "may qualify, with conditions"
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "n2",
-     "act": "cascade",
-     "at": {
-      "line": "l3",
-      "word": "draft"
-     }
     },
     {
-     "actor": "o",
-     "gesture": "talk",
-     "at": {
-      "line": "l3",
-      "word": "says",
-      "offset_s": 0.05
-     }
-    },
-    {
-     "prop": "n2",
-     "act": "highlight",
-     "at": {
-      "line": "l3",
-      "word": "Super",
-      "offset_s": 0.1
-     },
-     "args": {
-      "row": 0
-     }
-    }
-   ]
-  },
-  "grid": {
-   "set": "office",
-   "set_args": {},
-   "actors": [],
-   "props": [
-    {
-     "id": "mc",
-     "type": "machine",
-     "x": 540,
-     "y": 640,
-     "args": {
-      "color": "#3B5A8C"
-     }
-    },
-    {
-     "id": "csi",
-     "type": "chip",
-     "x": 540,
-     "y": 380,
-     "args": {
-      "text": "SI APPLICATION"
-     }
-    },
-    {
-     "id": "cq",
-     "type": "chip",
-     "x": 540,
-     "y": 960,
-     "args": {
-      "text": "MAY QUALIFY, WITH CONDITIONS"
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "csi",
+     "prop": "t6",
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "tools",
-      "offset_s": 0.05
+      "word": "Super"
      }
     },
     {
-     "prop": "mc",
-     "act": "run",
-     "at": {
-      "line": "l3",
-      "word": "controls",
-      "offset_s": 0.05
-     }
-    },
-    {
-     "prop": "cq",
+     "prop": "t7",
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "conditions",
-      "offset_s": 0.1
-     }
-    }
-   ]
-  },
-  "defs": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "o",
-     "cast": "official",
-     "x": 230,
-     "facing": 1,
-     "emotion": "neutral",
-     "speaks": false
-    }
-   ],
-   "props": [
-    {
-     "id": "n3",
-     "type": "notice",
-     "x": 600,
-     "y": 430,
-     "args": {
-      "ref": "RULE TEXT",
-      "title": "DEFINITIONS",
-      "subtitle": "the draft's own list",
-      "rows": [
-       "Associated article",
-       "Bulk-power system",
-       "Covered transaction",
-       ""
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "n3",
-     "act": "cascade",
-     "at": {
-      "line": "l4",
-      "word": "list",
-      "offset_s": 0.1
+      "word": "controls"
      }
     },
     {
-     "actor": "o",
-     "gesture": "shrug",
+     "prop": "t8",
+     "act": "show",
      "at": {
       "line": "l4",
-      "word": "never",
-      "offset_s": 0.1
+      "word": "never"
      }
     },
     {
-     "prop": "n3",
-     "act": "open",
+     "prop": "t9",
+     "act": "show",
      "at": {
-      "line": "l4",
-      "word": "Super",
-      "offset_s": 0.05
-     },
-     "args": {
-      "row": 3,
-      "text": "Super Intelligence"
-     }
-    },
-    {
-     "prop": "n3",
-     "act": "stamp",
-     "at": {
-      "line": "l4",
-      "word": "means",
-      "offset_s": 0.05
-     },
-     "args": {
-      "text": "NOT DEFINED",
-      "sub": "NO SI ENTRY",
-      "rot": -6
+      "line": "l5",
+      "word": "January"
      }
     }
    ]
@@ -514,106 +189,85 @@
     {
      "id": "r",
      "cast": "reader",
-     "x": 250,
+     "x": 230,
      "facing": 1,
      "emotion": "neutral",
      "speaks": false
     }
    ],
-   "props": [
-    {
-     "id": "c60",
-     "type": "chip",
-     "x": 640,
-     "y": 700,
-     "args": {
-      "text": "60 DAYS AFTER PUBLICATION"
-     }
-    }
-   ],
+   "props": [],
    "events": [
-    {
-     "prop": "c60",
-     "act": "show",
-     "at": {
-      "line": "l5",
-      "word": "sixty",
-      "offset_s": 0.05
-     }
-    },
     {
      "actor": "r",
      "gesture": "tap",
      "at": {
       "line": "l5",
-      "word": "write",
-      "offset_s": 0.1
-     },
-     "target": "prop:c60.center"
+      "word": "days"
+     }
     }
    ]
   }
  },
  "shots": {
   "s1-a": {
-   "scene": "meter",
-   "subject": "prop:g69.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s1-b": {
-   "scene": "map",
-   "subject": "prop:m.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s1-c": {
-   "scene": "doc",
-   "subject": "prop:n1.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s2-a": {
-   "scene": "map",
-   "subject": "prop:m.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s2-b": {
-   "scene": "compare",
-   "subject": "prop:g138.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s2-c": {
-   "scene": "compare",
-   "subject": "prop:c2.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s3-a": {
-   "scene": "doc2",
-   "subject": "prop:n2.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s3-b": {
-   "scene": "grid",
-   "subject": "prop:mc.center"
+   "scene": "board",
+   "component": "V147Grid"
   },
-  "s3-c": {
-   "scene": "grid",
-   "subject": "prop:mc.center"
-  },
-  "s4-a": {
-   "scene": "defs",
-   "subject": "prop:n3.center"
-  },
-  "s4-b": {
-   "scene": "defs",
-   "subject": "prop:n3.center"
+  "s4": {
+   "scene": "board",
+   "component": "V147Grid"
   },
   "s5-a": {
    "scene": "comment",
-   "subject": "actor:r.chest"
+   "component": "V147Grid",
+   "camera": [
+    {
+     "framing": "medium close",
+     "subject": "actor:r.chest",
+     "dx": 110,
+     "dy": 75
+    }
+   ]
   },
   "s5-b": {
-   "scene": "meter",
-   "subject": "prop:g69.center"
+   "scene": "board",
+   "component": "V147Grid"
   }
  },
  "captions": true,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": 0.02,
-  "vignette": 0.5,
+  "vignette": 0.45,
   "grain": 0.05,
-  "bloom": 0.35
+  "bloom": 0.3
  }
 }

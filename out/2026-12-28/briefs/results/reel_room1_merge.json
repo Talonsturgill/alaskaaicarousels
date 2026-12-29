@@ -1,0 +1,337 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "issue": "FACT: the s3-a preamble card prints DOE's SI sentence without the condition 'that directly performs or materially governs the operation of identifiable bulk-power system electric equipment', so it states more than source C95 does. Restore the condition or drop the body text and keep only the heading.",
+   "rubric": [
+    "FACT"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2"
+   ],
+   "issue": "FACT: the s1-c proposed rule card reads 'in the contiguous U.S. and Alaska', which looks like the full list, but source C90 names four places (contiguous U.S., Alaska, Hawaii, the Territories). Give all four or mark the cut with an ellipsis.",
+   "rubric": [
+    "FACT"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n1",
+    "critic-swipe:s1"
+   ],
+   "issue": "Frame 0 is a dial at rest on zero with a small '69 kV FLOOR' label and no readout, Alaska, person or consequence, so a muted scroller has nothing to stop for.",
+   "rubric": [
+    "P1",
+    "hook_test"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n2",
+    "critic-swipe:s3",
+    "naive-viewer:n6"
+   ],
+   "issue": "The film never says what being 'under' the rule does to a line, so the hook has no stake, 'may count too' and 'with conditions' have nothing to attach to, and the AI tension is held back to 11.75s and 22.41s (s3 touches the signed words of l1).",
+   "rubric": [
+    "P2",
+    "hook_test"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2"
+   ],
+   "issue": "At the stake word 'Alaska' (2.318s) the coast-first trace shows only island fragments, and the outline does not read as Alaska until about 3.5s, past the H3 3.0s line.",
+   "rubric": [
+    "H3"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4"
+   ],
+   "issue": "The same 69 kV figure appears four times in the first 3.5s (label, readout, map text, voice), so the second hook shot repeats the first instead of adding the stake.",
+   "rubric": [
+    "P5"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n3",
+    "naive-viewer:n4"
+   ],
+   "issue": "In beat 2, AEA is never explained, the viewer reports seeing only the Willow pin when the voice names a Willow to Healy line, and the screen label 'AEA, ALASKA INTERTIE' and the voice's 'Willow to Healy line' read as two different lines.",
+   "rubric": [
+    "P2"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5"
+   ],
+   "issue": "The turn from voltage to 'Super Intelligence tools' at 11.8s has no bridge, the phrase reads as science fiction, and 'SI' on the card is a second acronym nobody explains.",
+   "rubric": [
+    "P3"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2",
+    "naive-viewer:n8"
+   ],
+   "issue": "Neither cutout (the DOE official, then the reader in the teal cardigan) is named or introduced by the voice, the official presents a page that already presents itself, and 'once it's published' at the reader's shot leaves the viewer unsure whether the clock has started.",
+   "rubric": [
+    "C2",
+    "P4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3",
+    "critic-craft:c4"
+   ],
+   "issue": "The official's planned verbs are not performed: 'talks to the page' on 'says' (s3-a) shows a closed mouth and a resting arm, and the 'shrug' on 'never' (s4-b) reads as pointing off frame left, held about 4s, away from the stamp on the right.",
+   "rubric": [
+    "C1"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c5"
+   ],
+   "issue": "The entrance codes don't match the render: s1-c is coded E3 but is a medium-wide shot with the gesture peaking 1.66s later, and s3-a, s4-b and s5-a are coded E2 camera reveals on a static camera with no naming word.",
+   "rubric": [
+    "C3"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c6"
+   ],
+   "issue": "Four of the five character shots reuse one setup (same set, camera and placement, one mirrored), and s4-b into s5-a reads as a swapped sticker, with no reaction shot, insert or change of scale on any person.",
+   "rubric": [
+    "R4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "issue": "The board shots s2-a to s2-c and s3-b to s4-a share one centred straight-on layout, and the s3-b to s3-c cut is an 8 percent scale jump on the same console that reads as a stutter.",
+   "rubric": [
+    "R4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5",
+    "critic-craft:c9"
+   ],
+   "issue": "The definitions list is shown on the navy board in s4-a and then redrawn on the wood set in s4-b 1.06s later, so the cut resets the idea and nothing new arrives for about 2.3s.",
+   "rubric": [
+    "R4",
+    "P8"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8",
+    "critic-craft:c11"
+   ],
+   "issue": "Text restates the voice instead of adding to it: line 3 is said five ways across s3-a to s3-c, and in s2-c, s3-c and s5-b the only thing that changes is a label that repeats the caption that repeats the voice.",
+   "rubric": [
+    "P8",
+    "D10"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n7"
+   ],
+   "issue": "'Covered transaction' sits on the definitions card unread and hints that the rule is about deals or purchases, which the film never says.",
+   "rubric": [
+    "P3"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6"
+   ],
+   "issue": "The NOT DEFINED stamp, the film's real payoff, is on screen only about 1.44s before the voice runs into l5, while the long hold goes to the webinar date.",
+   "rubric": [
+    "R3"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n9",
+    "critic-swipe:s7",
+    "critic-craft:c10"
+   ],
+   "issue": "The payoff s5-b goes back to the opening 69 kV dial (its third appearance) under a webinar date the dial has nothing to do with, it drops the reader who was meant to act on the date, the needle does nothing for 4.4s, the webinar has no host or way to join on screen, and the viewer leaves thinking the film was about voltage.",
+   "rubric": [
+    "P5",
+    "P4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s8"
+   ],
+   "issue": "At the loop seam the needle snaps from 69 to zero and the readout and bar vanish, so it reads as a reset, the last words don't lead into the first, and the plan's loop description names a reader who isn't in the last frame.",
+   "rubric": [
+    "L2"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s9",
+    "critic-craft:c15"
+   ],
+   "issue": "Overlaps hide key beat 2 labels: the gold 'twice' arc cuts through 'FLOOR' in the '69 kV FLOOR' label (s2-c, gold on gold), and the dial hub covers the '1' of '138 kV' (s2-b).",
+   "rubric": [
+    "T5"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c14"
+   ],
+   "issue": "Much of the text the shots depend on (preamble rows, definitions, 'NO SI ENTRY', the comment window labels, the GNIS credit) is 22 to 36 px, below the 48 px floor.",
+   "rubric": [
+    "T5"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "issue": "Cuts sit on the 0.53s music grid, not the voice, so each turn word (So, But, Yet, So) is spoken over the previous beat's picture, and at s4-a the cut lands 0.6s after 'Yet', past the 0.5s tolerance.",
+   "rubric": [
+    "P2"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c12"
+   ],
+   "issue": "Every board shot carries a 3 to 5 percent push keyed to shot length, and the payoff pull-out is on a timer with no word attached, so the camera drifts instead of moving toward what the voice names.",
+   "rubric": [
+    "M4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c13"
+   ],
+   "issue": "The Paper component sways and tilts every document on a sine timer while the viewer is asked to read 3 to 5 rows of body text.",
+   "rubric": [
+    "D13"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "issue": "On-screen elements in s2-a ('TOWNS PLOTTED FROM USGS GNIS') and s3-b and s3-c ('Super Intelligence, inside the controls', 'GRID CONTROLS') are not among the shots' listed props and carry no named words.",
+   "rubric": [
+    "P4"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c17"
+   ],
+   "issue": "In s1-c, s3-a, s4-b and s5-a the characters fill about 30 percent of frame height, and the bottom 860 px is an empty floor slab holding only the caption.",
+   "rubric": [
+    "C10"
+   ],
+   "response": "",
+   "change": "",
+   "reason": ""
+  }
+ ],
+ "dropped": [],
+ "decision_log": []
+}

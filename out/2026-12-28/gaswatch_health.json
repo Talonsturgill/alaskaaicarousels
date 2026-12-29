@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-29T06:17:54Z",
+  "checked_utc": "2026-12-29T09:04:55Z",
   "verdict": "FAIL",
   "checks": [
     {
@@ -29,7 +29,7 @@
     {
       "name": "source freshness",
       "status": "PASS",
-      "detail": "source 2026-12-27T16:00:00 Alaska, 29.3 hours old",
+      "detail": "source 2026-12-27T16:00:00 Alaska, 32.1 hours old",
       "remedy": ""
     },
     {
@@ -59,7 +59,7 @@
     {
       "name": "weather forecast current",
       "status": "PASS",
-      "detail": "forecast age 25.0 hours",
+      "detail": "forecast age 27.8 hours",
       "remedy": ""
     },
     {
@@ -70,14 +70,14 @@
     },
     {
       "name": "observations and true-ups",
-      "status": "PASS",
-      "detail": "available observations reconciled",
-      "remedy": ""
+      "status": "FAIL",
+      "detail": "2026-12-27",
+      "remedy": "Retry ACIS observations. Compute supply only where verified same-day storage exists."
     },
     {
       "name": "cron is running",
       "status": "PASS",
-      "detail": "last run 3.8 hours ago",
+      "detail": "last run 6.6 hours ago",
       "remedy": ""
     },
     {

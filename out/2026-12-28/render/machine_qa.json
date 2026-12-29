@@ -5,8 +5,8 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'Denali's summit catching first light': canvas 40.8 dE, page 41.1 dE, 92% of its rect is clear of opaque DOM (span.gold stands on the rest)",
-        "'the chained line, slide 1': canvas 70.4 dE, page 70.1 dE, 98% of its rect is clear of opaque DOM (div#lab.t stands on the rest)"
+        "'Denali's summit catching first light': canvas 47.1 dE, page 47.1 dE, 92% of its rect is clear of opaque DOM (span.gold stands on the rest)",
+        "'the chained line, slide 1': canvas 74.4 dE, page 74.0 dE, 98% of its rect is clear of opaque DOM (div#lab.t stands on the rest)"
       ],
       "fits": [
         "num '69 kV' fits 1/1 lines at 219.5px",
@@ -23,8 +23,8 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the chained line, slide 2': canvas 46.7 dE, page 46.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the Willow dot': canvas 86.6 dE, page 87.0 dE, 100% of its rect is clear of opaque DOM"
+        "'the chained line, slide 2': canvas 48.1 dE, page 48.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the Willow dot': canvas 86.6 dE, page 86.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'The definitionnow says Alaska.' fits 2/2 lines at 87.5px"
@@ -41,12 +41,12 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the chained line, slide 3': canvas 54.5 dE, page 54.6 dE, 100% of its rect is clear of opaque DOM",
-        "'the locator inset, the Intertie ends only': canvas 53.9 dE, page 66.0 dE, 87% of its rect is clear of opaque DOM (div#lw.t stands on the rest)"
+        "'the chained line, slide 3': canvas 73.4 dE, page 74.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the locator inset, the Intertie ends only': canvas 51.6 dE, page 64.4 dE, 80% of its rect is clear of opaque DOM (div#ld.t stands on the rest)"
       ],
       "fits": [
         "head 'One 170-mile lineruns at 138 kV.' fits 2/2 lines at 87.5px",
-        "body 'The Alaska Energy Authority says its Interti' fits 4/4 lines at 32px"
+        "body 'AEA says its Intertie operates at 138 kV, tw' fits 2/3 lines at 32px"
       ],
       "asserts": [
         "'Denali summit lands in the band the dossier computed (y 600 to 645)' holds: 622.5 vs 607.258 px (within 22.5)",
@@ -81,8 +81,8 @@
       "warns": [],
       "motifs": [
         "'the chained line, slide 5': canvas 76.4 dE, page 76.5 dE, 100% of its rect is clear of opaque DOM",
-        "'the phantom branch and its dead end': canvas 87.5 dE, page 87.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the Healy dot': canvas 84.5 dE, page 86.1 dE, 100% of its rect is clear of opaque DOM"
+        "'the phantom branch and its dead end': canvas 87.1 dE, page 87.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the Healy dot': canvas 84.8 dE, page 85.7 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Software that runsthe gear may count.' fits 2/2 lines at 83.5px"
@@ -100,16 +100,18 @@
     {
       "file": "slide-06.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "ragged display line: line 1 of 2 in 'Every mile of it clears the floor.' ends 'it' -- an article, conjunction or preposition left hanging at the line end. It reads at 87.5px, so the break is the first thing a feed sees. Author the break with <br> before 'clears' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
       "motifs": [
-        "'the lit notch of sky': canvas 2.1 dE, page 2.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the chained line, slide 6': canvas 55.0 dE, page 55.0 dE, 100% of its rect is clear of opaque DOM"
+        "'the lit notch of sky': canvas 35.4 dE, page 35.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the chained line, slide 6': canvas 67.0 dE, page 66.6 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "head 'Every mile of it clearsthe floor.' fits 2/2 lines at 87.5px"
+        "head 'Every mile of itclears the floor.' fits 2/2 lines at 87.5px"
       ],
       "asserts": [
-        "'the highest crest lands y 540 to 620 (dossier field 5)' holds: 580 vs 573 px (within 40)",
+        "'the highest crest lands y 540 to 620 (dossier field 5)' holds: 580 vs 571 px (within 40)",
         "'slide 6: the line enters at y 806 (RB.CHAIN)' holds: 806 vs 806 px (within 0.5)",
         "'slide 6: the line exits at y 784 (RB.CHAIN)' holds: 784 vs 784 px (within 0.5)"
       ]
@@ -117,17 +119,20 @@
     {
       "file": "slide-07.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 11 (footprint [77708.3, 119773.4]) runs out under 12 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
       "encodings": [
-        "'the line divides scope: IN above it, OUT below it': dE 23.1, AUC 0.99, visible 31%/35%, seen 14966/16649px at 432w"
+        "'the line divides scope: IN above it, OUT below it': dE 14.9, AUC 0.90, visible 33%/31%, seen 15932/14746px at 432w"
       ],
       "motifs": [
-        "'the chained line, slide 7': canvas 69.0 dE, page 68.7 dE, 100% of its rect is clear of opaque DOM"
+        "'the chained line, slide 7': canvas 68.3 dE, page 67.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'What's in, what's out,as the draft draws it.' fits 2/2 lines at 79.5px"
       ],
       "asserts": [
+        "'the ground stays below the line: highest crest y 785 to 855 (line at 784 to 790)' holds: 820 vs 799 px (within 35)",
         "'slide 7: the line enters at y 784 (RB.CHAIN)' holds: 784 vs 784 px (within 0.5)",
         "'slide 7: the line exits at y 790 (RB.CHAIN)' holds: 790 vs 790 px (within 0.5)",
         "'IN rows end by y 690 (legibility law)' holds: 0 vs 0 px (within 0)",
@@ -141,7 +146,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the chained line, slide 8': canvas 72.0 dE, page 74.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the chained line, slide 8': canvas 67.7 dE, page 68.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the calendar axis, 4.4 px a day from August 26th' runs 0 days after August 26th at 140 to 185 days after August 26th at 954; 6 declared mark(s), and the band's census finds no others"
@@ -164,6 +169,7 @@
         "head 'Every date so far,and the open window.' fits 2/2 lines at 83.5px"
       ],
       "asserts": [
+        "'Denali summit lands near y 890' holds: 890 vs 890.721 px (within 20)",
         "'slide 8: the line enters at y 790 (RB.CHAIN)' holds: 790 vs 790 px (within 0.5)",
         "'slide 8: the line exits at y 790 (RB.CHAIN)' holds: 790 vs 790 px (within 0.5)",
         "'the August 26th mark at its day on the 4.4 px scale' holds: 140 vs 140 px (within 0.5)",
@@ -182,11 +188,11 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the chained line, slide 9': canvas 79.4 dE, page 90.1 dE, 100% of its rect is clear of opaque DOM",
-        "'Polaris, the gold glyph': canvas 120.4 dE, page 120.6 dE, 100% of its rect is clear of opaque DOM",
-        "'the Dipper now, gold': canvas 127.1 dE, page 113.9 dE, 100% of its rect is clear of opaque DOM",
-        "'the phantom Dipper, 60 days on': canvas 37.9 dE, page 37.5 dE, 100% of its rect is clear of opaque DOM",
-        "'the terminal tick at the Healy end': canvas 85.9 dE, page 86.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the chained line, slide 9': canvas 90.4 dE, page 90.4 dE, 100% of its rect is clear of opaque DOM",
+        "'Polaris, the gold glyph': canvas 120.4 dE, page 120.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the Dipper now, gold': canvas 126.9 dE, page 126.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the phantom Dipper, 60 days on': canvas 34.6 dE, page 40.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the terminal tick at the Healy end': canvas 88.0 dE, page 88.5 dE, 50% of its rect is clear of opaque DOM (div#lab.t stands on the rest)"
       ],
       "fits": [
         "head 'Alaska is named.SI isn't defined.' fits 2/2 lines at 87.5px"
@@ -194,19 +200,19 @@
       "asserts": [
         "'slide 9: the line enters at y 790 (RB.CHAIN)' holds: 790 vs 790 px (within 0.5)",
         "'Polaris stands right of the text column (x 746 or more)' holds: 0 vs 0 px (within 0)",
-        "'Polaris stands in the upper sky (y 150 to 420)' holds: 285 vs 388.157 px (within 135)",
+        "'Polaris stands in the upper sky (y 150 to 420)' holds: 285 vs 390 px (within 135)",
         "'no flag star, now or 60 days on, inside a text rect' holds: 0 vs 0 stars (within 0)",
         "'every flag star in frame and above the skyline' holds: 0 vs 0 stars (within 0)",
         "'the line clears every flag star by 30 px' holds: 0 vs 0 stars (within 0)",
-        "'the phantom Dipper stands about 59 degrees round Polaris (screen angle, projection-bent)' holds: 59.1 vs 56.3276 deg (within 20)",
-        "'the line ends on the horizon near the designed y 1188' holds: 1188 vs 1165.42 px (within 60)",
+        "'the phantom Dipper stands about 59 degrees round Polaris (screen angle, projection-bent)' holds: 59.1 vs 58.9107 deg (within 20)",
+        "'the line ends on the horizon at the Healy end, between y 940 and 1240' holds: 1090 vs 971.928 px (within 150)",
         "'the tag sits above the skyline' holds: 0 vs 0 px (within 0)"
       ]
     }
   ],
   "fails": 0,
-  "warns": 0,
-  "verdict": "PASS",
+  "warns": 2,
+  "verdict": "WARN",
   "reuse": {
     "limit": 3,
     "recorded": 9,

@@ -11,7 +11,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 #head{left:96px;top:160px;width:704px;height:180px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:84px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
 #body{left:96px;top:372px;width:740px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;line-height:44px;color:#E1E8F2;font-variant-numeric:tabular-nums lining-nums}
 .lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
-#note{left:118px;top:946px;color:#8FA3BC;line-height:30px}
+#l345{left:96px;top:520px;font-size:24px;line-height:28px;letter-spacing:.02em;color:#B8C7DA}
+#note{left:120px;top:948px;color:#8FA3BC;line-height:28px}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
 #tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
@@ -23,7 +24,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <div id="grain"></div>
 <div class="t kick" id="kicker">AEA'S ALASKA INTERTIE</div>
 <div class="t" id="head">One 170-mile line<br>runs at 138 kV.</div>
-<div class="t" id="body">The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.</div>
+<div class="t" id="body">AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor.</div>
+<div class="t lab" id="l345">AEA also calls it a 345 kV line.</div>
 <div class="t lab" id="lw">WILLOW</div>
 <div class="t lab" id="lh">HEALY</div>
 <div class="t lab" id="ld">DENALI</div>
@@ -56,8 +58,9 @@ const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText($('head'), { min: 80, max: 88, maxLines: 2, authored: true });
-  AK.fitText($('body'), { min: 32, max: 32, maxLines: 4 });
-  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  AK.fitText($('body'), { min: 32, max: 32, maxLines: 3 });
+  { const b = $('body').getBoundingClientRect(); $('l345').style.top = Math.round(b.bottom + 18) + 'px'; }
+  AK.grainOn($('grain'), { size: 720, strength: 46, seed: SEED });
   fixtures();
   const art = $('art'), cx = art.getContext('2d');
   const rnd = AK.rng(SEED);
@@ -93,94 +96,183 @@ window.renderReady = (async () => {
   return true;
 
   async function gpu() {
-    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 6 });
+    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 1 });
     const cam = R.camera;
     cam.fov = CAM.vfov; cam.near = 40; cam.far = 290000; cam.updateProjectionMatrix();
     const b = CAM.brg * D2R, p = CAM.pitch * D2R;
     cam.position.set(0, CAM.alt, 0);
     cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
     cam.updateMatrixWorld(true);
+    const sm = (a, b2, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b2 - a))); return t * t * (3 - 2 * t); };
 
     /* aerial haze: exponential in view depth, not three's squared form */
     RB.expFog(THREE);
     R.scene.fog = new THREE.FogExp2(new THREE.Color('#4F6C9E'), 0.0000062);
 
-    /* ---- the fan: 512 bearings x 720 distances, 1.5 to 230 km ------------- */
-    const fan = RB.fan(THREE, CAM, { cols: 640, rows: 1000, near: 1500, far: 230000, hfov: 33, margin: 3 });
+    /* ---- THE STANDS FOLLOW THE GROUND. A 55 m height raster over the near
+     * lowland; black spruce takes the low rises and the bog opens in the
+     * hollows, so the woods trace the real terrain instead of a noise mask. The
+     * same raster gives each rise a 2.5x relief so it throws a cast. */
+    const G = { s: 61.62, n: 62.08, w: -150.66, e: -149.62, dl: 0.0005, dm: 0.001 };
+    const GW = Math.round((G.e - G.w) / G.dm) + 1, GH = Math.round((G.n - G.s) / G.dl) + 1;
+    const hr = new Float32Array(GW * GH);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) hr[j * GW + i] = RB.heightAt(G.w + i * G.dm, G.s + j * G.dl);
+    const box = (src, r) => {               // separable box mean, two passes
+      let a = Float32Array.from(src), t2 = new Float32Array(a.length);
+      for (let pass = 0; pass < 2; pass++) {
+        for (let j = 0; j < GH; j++) { let acc = 0; for (let i = -r; i <= r; i++) acc += a[j * GW + Math.max(0, Math.min(GW - 1, i))];
+          for (let i = 0; i < GW; i++) { t2[j * GW + i] = acc / (2 * r + 1); acc += a[j * GW + Math.min(GW - 1, i + r + 1)] - a[j * GW + Math.max(0, i - r)]; } }
+        for (let i = 0; i < GW; i++) { let acc = 0; for (let j = -r; j <= r; j++) acc += t2[Math.max(0, Math.min(GH - 1, j)) * GW + i];
+          for (let j = 0; j < GH; j++) { a[j * GW + i] = acc / (2 * r + 1); acc += t2[Math.min(GH - 1, j + r + 1) * GW + i] - t2[Math.max(0, j - r) * GW + i]; } }
+      }
+      return a;
+    };
+    const mean = box(hr, 9);
+    const wr = new Float32Array(GW * GH), relr = new Float32Array(GW * GH);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const k = j * GW + i, lon = G.w + i * G.dm, lat = G.s + j * G.dl, h = hr[k], rel = h - mean[k];
+      relr[k] = rel;
+      const m = 0.5 + rel * 0.09 + 0.3 * AK.fbm2(lon * 70, lat * 150, { octaves: 4 }) + 0.2 * AK.fbm2(lon * 600, lat * 1300, { octaves: 3 });
+      wr[k] = h > 260 ? Math.max(0, Math.min(1, (m - 0.55) * 4)) * 0.7 : Math.max(0, Math.min(1, (m - 0.5) * 7));
+    }
+    const samp = (A, lon, lat) => {
+      const fx = (lon - G.w) / G.dm, fy = (lat - G.s) / G.dl;
+      if (fx < 0 || fy < 0 || fx >= GW - 1 || fy >= GH - 1) return null;
+      const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * GW + i;
+      return (A[k] * (1 - u) + A[k + 1] * u) * (1 - v) + (A[k + GW] * (1 - u) + A[k + GW + 1] * u) * v;
+    };
+    const farWood = (lon, lat, h, slope) => {
+      const m = AK.fbm2(lon * 70, lat * 150, { octaves: 4 }) * 0.3 + 0.5 + 0.12 * AK.fbm2(lon * 22, lat * 46, { octaves: 3 });
+      return (h < 260 && slope < 6) ? Math.max(0, Math.min(1, (m - 0.5) * 5)) * 0.8 : (h < 700 && slope < 18 ? Math.max(0, Math.min(1, (m - 0.6) * 4)) * 0.6 : 0);
+    };
+    /* round 2: ragged stand edges at 10 to 25 m, so the near ground carries its own detail instead of a stretched 55 m raster */
+    const woodAt = (lon, lat, h, slope) => { const w = samp(wr, lon, lat); if (w === null) return farWood(lon, lat, h, slope); const e = 0.55 * AK.fbm2(lon * 1150, lat * 2450, { octaves: 2 }); return Math.max(0, Math.min(1, (w - 0.5) * 2.2 + 0.5 + e * Math.min(1, 4 * w * (1 - w) + 0.15))); };
+    /* the sun's offsets: the stands' shadows fall north, about 170 m at 5 degrees */
+    const sunStep = [[35, 1], [75, 0.95], [120, 0.8], [170, 0.55], [220, 0.3]];
+    const dLat = sunStep.map(s => -s[0] * Math.cos(sun.az * D2R) / 111132), dLon = sunStep.map(s => -s[0] * Math.sin(sun.az * D2R) / (111320 * Math.cos(61.8 * D2R)));
+
+    /* ---- the fan: dense near, dense again on the range ------------------- */
+    /* round 4: THE DRIFT-SNOW SURFACE of slide 01, scaled for 1,200 m: broad
+     * swells and ridged drifts elongated along a wind from 15 degrees, all in
+     * world metres, so the ground carries one continuous lit form and no mask */
+    const W15 = 15 * D2R, sW = Math.sin(W15), cW = Math.cos(W15);
+    const ridge = (x, y) => { const v = 1 - Math.abs(AK.fbm2(x, y, { octaves: 4 })); return v * v - 0.45; };
+    const drift = (d, brg) => {
+      if (d > 30000) return 0;
+      const x = d * Math.sin(brg * D2R), nn = d * Math.cos(brg * D2R), al = x * sW + nn * cW, ac = x * cW - nn * sW;
+      const swell = 9 * AK.fbm2(x * 0.0007 + 3.1, nn * 0.0007, { octaves: 3 });
+      const dr = 5 * ridge(al * 0.0016 + 1, ac * 0.006) + 1.6 * AK.fbm2(al * 0.002, ac * 0.008, { octaves: 3 });
+      return (swell + dr) * (1 - sm(16000, 30000, d));
+    };
+    const relief = (d, brg, q, h) => { if (d > 45000) return 0; const r = samp(relr, q[1], q[0]); return (r === null ? 0 : 1.5 * r * (1 - sm(30000, 45000, d))) + drift(d, brg); };
+    const fan = RB.fan(THREE, CAM, { cols: 900, rows: 2100, hfov: 33, margin: 3, relief,
+      rowDist: RB.rowKnots([[0, 1500], [0.34, 6000], [0.72, 40000], [0.8, 95000], [1, 230000]]) });
     const geo = fan.geometry, n = fan.cols * fan.rows;
     const nrm = geo.getAttribute('normal').array;
-    const col = new Float32Array(n * 3), hfog = new Float32Array(n);
-    const cSnow = new THREE.Color('#E6EDF6'), cWood = new THREE.Color('#1A2638'), cRock = new THREE.Color('#2E3644'), cBog = new THREE.Color('#C9D3E0');
+    /* round 3: the DEM's bilinear cells crease the snow along latitude rows,
+     * which the camera (facing 340) sees as horizontal smears. Average the near
+     * ground's normals over +-8 rows and +-2 columns, so the shading follows the
+     * rises and never the raster */
+    { const C = fan.cols, Rw = fan.rows, src = Float32Array.from(nrm), RC = 1, RR = 3;
+      for (let r = RR; r < Rw - RR; r++) { if (fan.dist[r * C] > 30000) break;
+        for (let c = 0; c < C; c++) { let x = 0, y = 0, z = 0;
+          for (let dr = -RR; dr <= RR; dr++) for (let dc = -RC; dc <= RC; dc++) { const cc = Math.max(0, Math.min(C - 1, c + dc)), o = ((r + dr) * C + cc) * 3; x += src[o]; y += src[o + 1]; z += src[o + 2]; }
+          const L = Math.hypot(x, y, z) || 1, o = (r * C + c) * 3; nrm[o] = x / L; nrm[o + 1] = y / L; nrm[o + 2] = z / L; } }
+      geo.getAttribute('normal').needsUpdate = true; }
+    const col = new Float32Array(n * 3), hfog = new Float32Array(n), low = new Float32Array(n), keyM = new Float32Array(n);
+    const cSnow = new THREE.Color('#E8EEF6'), cWood = new THREE.Color('#2A3446'), cRock = new THREE.Color('#2E3644'), cBog = new THREE.Color('#D3DCE8');
     const tmp = new THREE.Color();
     for (let k = 0; k < n; k++) {
       const lon = fan.lonlat[k * 2], lat = fan.lonlat[k * 2 + 1], h = fan.height[k], d = fan.dist[k];
       const ny = nrm[k * 3 + 1], slope = Math.acos(Math.min(1, Math.max(-1, ny))) / D2R;
-      /* black spruce: the flats below 220 m with slope under 6 degrees, broken into
-       * stands and bog openings by a seeded mask at about 1.1 km */
-      const m = AK.fbm2(lon * 110, lat * 230, { octaves: 5 }) * 0.45 + 0.5 + 0.34 * AK.fbm2(lon * 22, lat * 46, { octaves: 3 });
-      const wood = (h < 220 && slope < 6) ? Math.max(0, Math.min(1, (m - 0.5) * 9)) : (h < 700 && slope < 18 ? Math.max(0, Math.min(1, (m - 0.62) * 4)) * 0.7 : 0);
+      /* round 4: no stand mask on the near ground (it printed as blurred
+       * patches); the far plain alone keeps its distance texture */
+      const wood = d < 14000 ? 0 : farWood(lon, lat, h, slope) * sm(14000, 24000, d);
       tmp.copy(cSnow);
-      if (h < 220 && slope < 1.2) tmp.lerp(cBog, 0.25);           // open bog snow, a touch flatter
-      tmp.lerp(cWood, wood * (d < 40000 ? 0.92 : 0.6));
+      tmp.lerp(cWood, wood * 0.5);
       if (slope > 34) tmp.lerp(cRock, Math.min(1, (slope - 34) / 18) * 0.85);
       col[k * 3] = tmp.r; col[k * 3 + 1] = tmp.g; col[k * 3 + 2] = tmp.b;
-      /* height fog lit in the river bottoms, under 160 m ASL, thinning with distance */
-      const hf = Math.max(0, Math.min(1, (160 - h) / 90));
-      hfog[k] = hf * hf * (d < 60000 ? 0.5 : 0.5 * Math.max(0, 1 - (d - 60000) / 60000));
+      /* the stands' cast: open snow north of a stand loses the sun */
+      keyM[k] = 1;
+      /* lit height fog in the river bottoms under 160 m ASL */
+      /* round 3: fog = 1 - exp(-0.0004 x (160 - h) x d / 1 km), off above 220 m,
+       * broken along x into the sloughs so it lies as soft pale bands */
+      const hollow = 0;
+      const fz = (1 - Math.exp(-0.0004 * Math.max(0, 160 - h) * d / 1000)) * (1 - sm(160, 220, h));
+      const br = 0.6 + 0.4 * (0.5 + 0.5 * AK.fbm2(lon * 40, lat * 160, { octaves: 3 }));
+      hfog[k] = Math.min(0.62, Math.max(hollow * 0.42, fz * br) * (1 - sm(32000, 60000, d)) * sm(4000, 9000, d));
+      /* the low haze of the far basin: it swallows the range's foot, never its crest */
+      low[k] = sm(35000, 120000, d) * (1 - sm(500, 2600, h)) * 0.7;
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.setAttribute('hfog', new THREE.BufferAttribute(hfog, 1));
-    const snow = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0 });
+    geo.setAttribute('lowh', new THREE.BufferAttribute(low, 1));
+    geo.setAttribute('keyM', new THREE.BufferAttribute(keyM, 1));
+    const snow = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 });
     snow.onBeforeCompile = sh => {
-      sh.uniforms.hfogColor = { value: new THREE.Color('#C9D6E6') };
-      sh.vertexShader = 'attribute float hfog;\nvarying float vHfog;\n' + sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\nvHfog = hfog;');
-      sh.fragmentShader = 'uniform vec3 hfogColor;\nvarying float vHfog;\n' + sh.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, hfogColor * 0.82, vHfog);\n#include <fog_fragment>');
+      sh.uniforms.hfogColor = { value: new THREE.Color('#F2E4D8') };
+      sh.uniforms.lowColor = { value: new THREE.Color('#7690BA') };
+      sh.vertexShader = 'attribute float hfog;\nattribute float lowh;\nvarying float vHfog;\nvarying float vLow;\n' + sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\nvHfog = hfog; vLow = lowh;');
+      sh.fragmentShader = 'uniform vec3 hfogColor;\nuniform vec3 lowColor;\nvarying float vHfog;\nvarying float vLow;\n' + sh.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, hfogColor * 0.86, vHfog);\n#include <fog_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, lowColor, vLow);');
     };
+    RB.maskLights(THREE, snow, ['keyM']);
     const land = new THREE.Mesh(geo, snow);
     land.userData.edgeShown = true;
     AKT.add(R, land);
 
-    /* ---- black spruce: 9,000 instanced cones on the wooded flats, 1.8 to 14 km */
-    const cone = new THREE.ConeGeometry(1, 1, 7); cone.translate(0, 0.5, 0);
-    const trees = new THREE.InstancedMesh(cone, new THREE.MeshStandardMaterial({ color: '#0A1426', roughness: 0.95 }), 9000);
-    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sx = new THREE.Vector3();
-    let placed = 0, tries = 0;
-    while (placed < 9000 && tries < 90000) {
-      tries++;
+    /* ---- black spruce on the stands: narrow tiered crowns, 1.8 to 14 km --- */
+    const kinds = [0, 1, 2].map(() => RB.spruceGeo(THREE, rnd, 5));
+    const treeMat = new THREE.MeshStandardMaterial({ color: '#101A2A', roughness: 1 });
+    const per = 7000, stands = kinds.map(g => new THREE.InstancedMesh(g, treeMat, per)), cnt = [0, 0, 0];
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), Sx = new THREE.Vector3();
+    for (let tries = 0; tries < 420000 && cnt[0] + cnt[1] + cnt[2] < per * 3; tries++) {
       const brg = CAM.brg - 18 + 36 * rnd(), d = 1800 * Math.pow(14000 / 1800, rnd());
-      const q = RB.dest(CAM.lat, CAM.lon, brg, d), lon = q[1], lat = q[0], h = RB.heightAt(lon, lat);
-      if (h > 220) continue;
-      const m = AK.fbm2(lon * 110, lat * 230, { octaves: 5 }) * 0.45 + 0.5 + 0.34 * AK.fbm2(lon * 22, lat * 46, { octaves: 3 });
-      if (m < 0.54 + 0.08 * rnd()) continue;
-      const loc = RB.local(CAM, lon, lat, h);
-      const ht = 6 + 9 * rnd();
-      V.set(loc[0], loc[1] - 0.4, loc[2]); Sx.set(ht * 0.16, ht, ht * 0.16);
-      Q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), (rnd() - 0.5) * 0.06);
-      trees.setMatrixAt(placed++, M4.compose(V, Q, Sx));
+      const q = RB.dest(CAM.lat, CAM.lon, brg, d), lon = q[1], lat = q[0];
+      const ex = d * Math.sin(brg * D2R), en = d * Math.cos(brg * D2R);
+      const cm = AK.fbm2(ex * 0.0011 + 5, en * 0.0011, { octaves: 3 }) + 0.25 * AK.fbm2(ex * 0.008, en * 0.008, { octaves: 2 });
+      if (cm < 0.3 + 0.08 * rnd()) continue;
+      const kk = Math.floor(rnd() * 3); if (cnt[kk] >= per) continue;
+      const h = RB.heightAt(lon, lat) + relief(d, brg, q, 0);
+      const loc = RB.local(CAM, lon, lat, h), ht = 7 + 9 * rnd(), wv = ht * (0.55 + 0.2 * rnd());
+      V.set(loc[0], loc[1] - 0.5, loc[2]); Sx.set(wv, ht, wv);
+      E.set((rnd() - 0.5) * 0.08, rnd() * 6.28, (rnd() - 0.5) * 0.08); Q.setFromEuler(E);
+      stands[kk].setMatrixAt(cnt[kk]++, M4.compose(V, Q, Sx));
     }
-    trees.count = placed;
-    AKT.add(R, trees);
+    stands.forEach((s, i) => { s.count = cnt[i]; AKT.add(R, s); });
 
-    /* ---- the low noon sun, its fitted shadow, the sky fill ----------------- */
-    const key = new THREE.DirectionalLight('#FFF1DC', 6);
+    /* ---- the low noon sun, warm; a cool sky in the shade ------------------ */
+    const S = RB.sunDir(sun);
+    const key = new THREE.DirectionalLight('#FFCF9E', 21);
     const tgt = new THREE.Object3D(); tgt.position.set(-6000, 0, -19000); R.scene.add(tgt);
     key.target = tgt;
     key.position.set(tgt.position.x + S[0] * 80000, S[1] * 80000, tgt.position.z + S[2] * 80000);
     key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
-    const sc = key.shadow.camera; sc.left = -24000; sc.right = 24000; sc.top = 24000; sc.bottom = -24000; sc.near = 1000; sc.far = 200000;
-    key.shadow.bias = -0.0004; key.shadow.normalBias = 40; key.shadow.radius = 6; key.shadow.blurSamples = 16;
+    const sc = key.shadow.camera; sc.left = -26000; sc.right = 26000; sc.top = 26000; sc.bottom = -26000; sc.near = 1000; sc.far = 200000;
+    key.shadow.bias = -0.0002; key.shadow.normalBias = 20; key.shadow.radius = 1; key.shadow.blurSamples = 8;
     R.scene.add(key);
-    R.scene.add(new THREE.HemisphereLight('#6E86A8', '#1B2C4C', 1.6));
+    R.scene.add(new THREE.HemisphereLight('#7393CC', '#1B2C4C', 0.62));
 
     const shot = await AKT.snapshot(R);
     if (!shot.ok) return false;
 
     /* ---- the coverage mask: the same scene in flat white, for the sky composite */
-    const msk = await RB.coverage(AKT, THREE, R, [land, trees]);
+    const msk = await RB.coverage(AKT, THREE, R, [land].concat(stands));
     RB.underSky(cx, msk, sky);
-    RB.rowBlur(cx, thinLens);
+    /* round 2: no near blur. The row blur read as a sideways smear under sharp
+     * spruce, so the near plane carries its own detail at full focus */
     cx.setTransform(2, 0, 0, 2, 0, 0);
-    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.04, saturation: 1.0, contrast: 1.04, filmic: false });
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.12, saturation: 1.0, contrast: 1.08, filmic: false });
+    /* thin ground haze lit by the low sun: a warm breath over the far plain,
+     * thickest at the range's foot, its density broken along x */
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    { const y0 = 1300, hh = 460, im = cx.getImageData(0, y0, 2160, hh), dd = im.data;
+      for (let y = 0; y < hh; y++) { const yy = (y0 + y) / 2;
+        for (let x = 0; x < 2160; x++) { const xx = x / 2;
+          const c0 = 700 + 8 * AK.fbm2(xx * 0.003, 2.3, { octaves: 2 });
+          const a = Math.exp(-Math.pow((yy - c0) / (yy < c0 ? 18 : 55), 2)) * (0.16 + 0.14 * (0.5 + 0.5 * AK.fbm2(xx * 0.005, yy * 0.02, { octaves: 3 })));
+          const o = (y * 2160 + x) * 4; dd[o] += (250 - dd[o]) * a; dd[o + 1] += (230 - dd[o + 1]) * a; dd[o + 2] += (208 - dd[o + 2]) * a; } }
+      cx.putImageData(im, 0, y0); }
+    cx.setTransform(2, 0, 0, 2, 0, 0);
     window.__akAssert = window.__akAssert || [];
     const dn = RB.local(CAM, -151.0062617, 63.0691018, 6190);
     const v = new THREE.Vector3(dn[0], dn[1], dn[2]).project(cam);
@@ -198,7 +290,7 @@ window.renderReady = (async () => {
     const ang = -CAM.pitch * D2R + Math.atan((y - 675) / F);
     if (ang <= 0) return 0;
     const dist = CAM.alt / Math.tan(ang), cNear = 1 / 3100 - 1 / 7500;
-    if (dist < 7500) return 12 * (1 / dist - 1 / 7500) / cNear;
+    if (dist < 7500) return 8 * (1 / dist - 1 / 7500) / cNear;
     if (dist > 16000) return Math.min(1.5, 12 * (1 / 16000 - 1 / dist) / cNear);
     return 0;
   }
@@ -218,28 +310,38 @@ window.renderReady = (async () => {
 
   /* ---- the locator inset: the Railbelt in the house conic, ends only ------ */
   function inset() {
-    const P = [96, 930, 320, 300];
-    let proj = AKGeo.alaskaProjection(state, [[0, 0], [1080, 1350]]);
-    proj = AKGeo.zoomTo(proj, state, [-149.5, 62.8], [P[0] + 190, P[1] + 186], 1.45);
-    cx.save();
-    /* the feathered plate: its edge dissolves into the defocused near plane */
+    const P = [96, 930, 320, 300], M = [P[0] + 26, P[1] + 86, P[2] - 52, P[3] - 114];
+    /* the house conic fitted to the mainland's own box (Aleutians and the far
+     * panhandle run off the plate), so the whole state reads as Alaska */
+    const proj = AKGeo.alaskaProjection(state, [[M[0] + 6, M[1]], [M[0] + M[2] - 6, M[1] + M[3]]]);
+    /* ONE feathered plate: a 24 px alpha falloff into the defocused near plane */
     const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
     const og = off.getContext('2d'); og.scale(2, 2);
-    og.filter = 'blur(10px)'; og.fillStyle = 'rgba(11,27,58,0.86)'; og.fillRect(P[0] + 4, P[1] + 4, P[2] - 8, P[3] - 8); og.filter = 'none';
-    og.fillStyle = 'rgba(11,27,58,0.86)'; og.fillRect(P[0] + 12, P[1] + 12, P[2] - 24, P[3] - 24);
+    og.filter = 'blur(14px)'; og.fillStyle = 'rgba(11,27,58,0.9)'; og.fillRect(P[0] + 10, P[1] + 10, P[2] - 20, P[3] - 20); og.filter = 'none';
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
-    cx.beginPath(); cx.rect(P[0] + 10, P[1] + 84, P[2] - 20, P[3] - 94); cx.clip();
+    cx.save();
     const path = d3.geoPath(proj, cx);
-    cx.beginPath(); path(state); cx.fillStyle = '#1B2C4C'; cx.fill();
-    cx.lineWidth = 1; cx.strokeStyle = '#8FA3BC'; cx.stroke();
+    cx.beginPath(); path(state); cx.fillStyle = '#22355C'; cx.fill();
+    cx.lineWidth = 1; cx.lineJoin = 'round'; cx.strokeStyle = '#8FA3BC'; cx.stroke();
     cx.restore();
     const W = AKGeo.place(proj, gaz, 'Willow', 'WILLOW'), H = AKGeo.place(proj, gaz, 'Healy', 'HEALY'), Dn = AKGeo.place(proj, gaz, 'Denali', 'DENALI');
     cx.fillStyle = '#E6EDF6';
-    [W, H].forEach(q => { cx.beginPath(); cx.arc(q[0], q[1], 4, 0, Math.PI * 2); cx.fill(); });
-    cx.beginPath(); cx.moveTo(Dn[0], Dn[1] - 6); cx.lineTo(Dn[0] + 5.5, Dn[1] + 4); cx.lineTo(Dn[0] - 5.5, Dn[1] + 4); cx.closePath();
-    cx.lineWidth = 1.6; cx.strokeStyle = '#E6EDF6'; cx.stroke();
-    put('lw', W[0] + 12, W[1] - 14); put('lh', H[0] + 12, H[1] - 14); put('ld', Dn[0] - 12 - $('ld').offsetWidth, Dn[1] - 14);
-    window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the locator inset, the Intertie ends only', rect: [P[0] + 14, P[1] + 90, P[2] - 28, P[3] - 104] }]);
+    [W, H].forEach(q => { cx.beginPath(); cx.arc(q[0], q[1], 3.5, 0, Math.PI * 2); cx.fill(); });
+    cx.beginPath(); cx.moveTo(Dn[0], Dn[1] - 5.5); cx.lineTo(Dn[0] + 5, Dn[1] + 3.5); cx.lineTo(Dn[0] - 5, Dn[1] + 3.5); cx.closePath();
+    cx.lineWidth = 1.5; cx.strokeStyle = '#E6EDF6'; cx.stroke();
+    /* at statewide scale the three points sit 17 px apart, so each label stands
+     * off on a hairline leader: HEALY up and right, WILLOW down and right,
+     * DENALI up and left, every leader ending on its own gazetteer point */
+    const wl = $('lw').offsetWidth, wh = $('lh').offsetWidth, wd = $('ld').offsetWidth;
+    const LH = [Math.min(H[0] + 30, M[0] + M[2] - wh), H[1] - 44], LW = [Math.min(W[0] + 30, M[0] + M[2] - wl), W[1] + 22], LD = [Dn[0] - 34 - wd, Dn[1] - 50];
+    cx.strokeStyle = '#8FA3BC'; cx.lineWidth = 1;
+    const lead = (a, x2, y2) => { cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(x2, y2); cx.stroke(); };
+    lead(H, LH[0] - 4, LH[1] + 14); lead(W, LW[0] - 4, LW[1] + 14); lead(Dn, LD[0] + wd + 4, LD[1] + 14);
+    /* each label sits on a small knockout in the plate's own tone, so a coast line never runs through a letter */
+    cx.fillStyle = 'rgba(11,27,58,0.92)';
+    [[LH, wh], [LW, wl], [LD, wd]].forEach(([q, w]) => cx.fillRect(q[0] - 3, q[1] + 1, w + 6, 27));
+    put('lh', LH[0], LH[1]); put('lw', LW[0], LW[1]); put('ld', LD[0], LD[1]);
+    window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the locator inset, the Intertie ends only', rect: [M[0], M[1], M[2], M[3]] }]);
   }
   function put(id, x, y) { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; }
 

@@ -1,0 +1,182 @@
+[
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "PROPOSED 10 CFR 964.2 . THE DEFINITION",
+      "The definition",
+      "now says Alaska.",
+      "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States\"",
+      "In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories.",
+      "WILLOW",
+      "SUSITNA RIVER",
+      "02 / 09",
+      "61°45'N 150°02'W",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the engraved Willow ground plane, full width, y 790-1350",
+        "where": "x 0-1080, y 790-1350",
+        "why": "Over roughly the left 60 percent (x 0-640, y 800-1350) the lay is near-parallel horizontal ripple of almost constant weight: no lit south face, no lee thinning, no Susitna River bottom as a distinct dense flat lay. Only the slope at x 650-1080, y 880-1250 (tiles r2c2, r3c2) shows the promised swell and brightening. At the 432 px thumb the field reads as open water with a sea horizon, not as Willow ground in plan."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-640, y 900-1350",
+        "why": "4a promises the Susitna River bottom as a dense flat lay with lit/lee modelling. Tile r3c1 shows a 640 x 450 region of uniform horizontal hatching. The only things in it are two dark rectangular reserve plates (SUSITNA RIVER, site fixture), and no river or terrain event is visible. The Willow dot and the lower-right slope carry the band's only events."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 830-1080, y 790-910 (tile r2c2); x 75-330, y 1160-1340 (tile r3c1); x 760-1000, y 1255-1335 (tile r3c2)",
+        "why": "Tile r2c2: the lay stops at a hard contour and leaves a flat black wedge of unengraved plate between the horizon seam (y about 790) and the lay, a reserve or data-window edge where ground was meant. Tiles r3c1 and r3c2: the label reserves end in comb-tooth stroke terminations with a smeared feather, and the SUSITNA RIVER and site plates fuse into one hard-edged L-shaped dark slab. I saw no banding in the sky (tiles r1c1, r1c2)."
+      }
+    },
+    "checklist_results": [
+      {"item": "the quote is C90's verbatim text with straight quotes and \"Alaska\" in gold", "pass": true},
+      {"item": "headline two lines, body two lines, all text ends by y 690", "pass": true},
+      {"item": "nothing but graded sky under any text above the line", "pass": true},
+      {"item": "the engraved ground reads as lit terrain with lee, and runs off three edges", "pass": false},
+      {"item": "Willow and the Susitna River at their gazetteer points (geo_check PASS)", "pass": true},
+      {"item": "the line enters at 790 and exits at 772", "pass": true},
+      {"item": "no \"excluded\" or \"left out\" anywhere", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "engraved ground, x 0-640, y 800-1350",
+        "problem": "The largest object has no modelling over most of its area: even-weight horizontal ripple, no lit/lee swell, no river bottom. At 432 px it reads as sea, not as Willow ground (cause b).",
+        "fix": "In slide-02's AKENGRAVE.surface() call, raise relief exaggeration from 4x to 8x and widen the burin swell from 0.4-2.6 to 0.2-3.4 px so the lowland's real relief separates lit from lee. Lower the light elevation from 22 to 20 degrees. Shift the DEM window west and north (lon -150.45 to -149.83, lat 61.68 to 61.85) so the Susitna bottom and the Willow Creek benches both fall inside the frame."
+      },
+      {
+        "severity": "major",
+        "where": "lower third, x 0-640, y 900-1350",
+        "problem": "The Susitna River bottom promised by 4a is not rendered as a dense flat lay. The SUSITNA RIVER label sits on uniform hatching, so nothing in that band shows where the river is (cause c).",
+        "fix": "Build a river-bottom mask from the DEM (cells within 8 m of the local valley minimum along the Susitna, or the committed hydro line) and give it its own lay: spacing 3.6 device px, swell fixed at 1.0 px, ink #B8C7DA. Move the SUSITNA RIVER label to sit on that band beside its gazetteer point, not on open lay."
+      },
+      {
+        "severity": "major",
+        "where": "x 830-1080, y 790-910 (tile r2c2)",
+        "problem": "A flat black wedge of bare plate where the lay ends at a hard contour under the horizon feather. It reads as a hole in the ground (cause d, reserve edge).",
+        "fix": "Extend the height raster 60 px above the line's band so engraving reaches the feathered top edge across the full width. Or clamp RB.heightAt outside the DEM window to the edge value rather than NaN so the lay continues to the right edge. Then apply the 30 percent dim over 50 px uniformly at y 780-830."
+      },
+      {
+        "severity": "major",
+        "where": "label reserves, x 75-330, y 1160-1340 and x 545-700, y 990-1065 and x 760-1000, y 1255-1335",
+        "problem": "The reserves render as hard dark rectangles with comb-tooth stroke ends and a smeared feather. SUSITNA RIVER and the site fixture plates fuse into one L-shaped slab, and the whole thing reads as UI chips laid on the engraving (cause d).",
+        "fix": "End the burin strokes at the reserve with a tapered swell (width ramped to 0 over 10 px along the stroke) rather than a raster feather. Keep the plate tone exactly #0B1B3A with no rectangle fill. Hold reserves at +14 px per the dossier and drop the separate plate behind the site fixture; F.calmFixtures can carry it on the lay at #6F8294."
+      },
+      {
+        "severity": "polish",
+        "where": "quote line 1, x 96-900, y 380-410",
+        "problem": "\"(69\" ends line 1 and \"kilovolts)\" opens line 2, which splits the parenthetical.",
+        "fix": "Set a non-breaking space in \"(69 kilovolts)\" or force the break before \"(69\". Check that the quote still sets in four lines at 40 px."
+      }
+    ],
+    "strengths": [
+      "Type is excellent: the Fraunces headline and quote set cleanly, the gold \"Alaska\" is the focal point at thumb, and every string matches copy.json including the reconciled body.",
+      "The sky is a clean graded calm zone with no banding, and the rose band sits under the text, not behind it.",
+      "The chained line is crisp, cased and enters/exits at the chain heights.",
+      "The lower-right slope (x 650-1080, y 880-1250) shows exactly the swelled, light-following lay the plan wants. Use it as the target for the rest of the field."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "AEA'S ALASKA INTERTIE",
+      "One 170-mile line",
+      "runs at 138 kV.",
+      "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.",
+      "ENDS ONLY",
+      "ROUTE NOT DRAWN",
+      "HEALY",
+      "DENALI",
+      "WILLOW",
+      "03 / 09",
+      "alaskaaihq.com",
+      "61°45'N 150°02'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "ENDS ONLY . ROUTE NOT DRAWN", "rendered": "ENDS ONLY / ROUTE NOT DRAWN (two lines, separator dropped)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the Susitna lowland render, x 0-1080, y 670-1350",
+        "where": "x 0-1080, y 670-1350",
+        "why": "The lowland renders as a dead-flat snow plane with a noise mask of grey spruce blots (tiles r2c1, r2c2, r3c2). The plan's modelling did not survive the build: I found no rise and no cast shadow running north anywhere in the focal band (y 700-860), no lit height fog, no visible Susitna River bottom, and no warm low-sun key (the light is uniform cool grey-blue). Haze barely grades the range at 150 km. Snow shading and the instanced cones are present, but the object reads as camouflage texture on a table, not lit country."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 900-1350",
+        "why": "Defocus is present and runs off three edges, but the near plane is the same snow-and-blot mask at a larger scale, with no light event (no sun-side snow glow versus spruce lee). The inset that 4a promises does not render as specified: the Alaska outline is missing. Only clipped coastline fragments show at its bottom edge (tile r3c1, x 235-405, y 1255-1270), on a hard-edged plate with a drop shadow, not a feathered one."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 0-1080, y 668-676 (tile r2c1, r2c2); x 105-405, y 940-1270 (tile r3c1); x 0-1080, y 1345-1350 (tiles r3c1, r3c2)",
+        "why": "Tiles r2c1 and r2c2 show a ruler-straight horizontal seam where the range's base meets the plain at y about 672, with no haze or fog blending across it. Tile r3c1 shows the inset coastline cut off flat by the plate's bottom edge and a hard plate edge with a soft UI drop shadow. A thin dark band runs along the bottom frame edge in tiles r3c1 and r3c2. Tile r3c2 also has a stray cyan glint at about (1055, 1150)."
+      }
+    },
+    "checklist_results": [
+      {"item": "cast shadows run north from rises in the focal band, visible at 432 px", "pass": false},
+      {"item": "lit height fog in the river bottom, haze grading the range", "pass": false},
+      {"item": "the near plane is defocused and runs off three edges", "pass": true},
+      {"item": "the inset shows Willow, Healy and Denali at gazetteer points and NO line between Willow and Healy (geo_check PASS)", "pass": true},
+      {"item": "345 kV appears once, as AEA's description, with no \"built for\" or \"designed for\"", "pass": true},
+      {"item": "all text above the line ends by y 690 on graded sky", "pass": true},
+      {"item": "the line enters at 772 and exits at 790", "pass": true},
+      {"item": "this is the brightest frame on the contact sheet", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "lowland focal band, x 0-1080, y 680-900",
+        "problem": "No cast shadows, no rises, no lit height fog, no river: the masterful depth frame renders as a featureless plain with a camouflage noise mask (cause b, checklist items 1 and 2 fail).",
+        "fix": "In slide-03's akthree setup: check that the snow and spruce meshes have castShadow/receiveShadow true and that the 4096 shadow map frustum actually covers 2-40 km (the shadow camera's near/far and left/right look unfitted). Lower the shadow bias to around -0.0002 with normalBias 0.02. Raise relief vertical exaggeration to 2.5x for the near-to-mid fan rows so the lowland's rises cast visibly at a 5 degree sun. Bring the height-fog shader in below 160 m ASL and raise its density from 0.00006 to 0.0003 per m, lit toward #C9D6E6, so the Susitna bottom glows. Raise aerial haze to 0.000008 per m toward #3B5A8C so the range is graded."
+      },
+      {
+        "severity": "major",
+        "where": "whole terrain, light",
+        "problem": "The light reads as flat cool overcast. The warm low-sun key #FFF1DC at 1.6 is not visible against the sky fill, and nothing on the snow shows lit versus lee.",
+        "fix": "Raise the directional key to 2.4 and lower the sky fill from 0.45 to 0.25. Confirm RB.sun returns el about 5 degrees and that the light points from the south (behind the camera at bearing 343) toward the scene. Let AKPOST.grade roll the highlights warm."
+      },
+      {
+        "severity": "major",
+        "where": "inset, x 105-405, y 940-1270",
+        "problem": "The Alaska state outline is missing. Only Cook Inlet and Prince William Sound coastline fragments show, clipped flat at the plate's bottom edge. The plate is a hard rectangle with a separate dark header strip and a UI drop shadow, not the feathered plate 4a specifies (causes c and d).",
+        "fix": "Refit the akgeo conic so the fit box takes in the outline around Willow, Healy and Denali with 20 px padding (or zoom out until the Railbelt landmass outline fills the plate), filled #1B2C4C with a 1 px #8FA3BC coast, and clip at the plate's inner rect rather than its bottom edge. Replace the box-shadow with a 24 px alpha feather on a single #0B1B3A plate at 0.86, and drop the separate header fill behind the note."
+      },
+      {
+        "severity": "major",
+        "where": "horizon seam, x 0-1080, y 668-676",
+        "problem": "A ruler-straight cut where the range's base meets the plain, with no haze between, so the 150 km of depth collapses into a stage flat (cause d).",
+        "fix": "Run the haze increase above together with a 0.4 haze multiplier on the horizon band, and check the RB.fan far rows: the z7 infill to denali seam and the curvature drop should hide the range's base behind the plain's far edge, not abut it. Extend the fan to 230 km with curvature on."
+      },
+      {
+        "severity": "polish",
+        "where": "bottom edge, y 1345-1350; glint at (1055, 1150)",
+        "problem": "A thin dark band runs along the bottom frame edge, and a stray cyan glint sits in the near plane.",
+        "fix": "Crop the thin-lens output 12 px past the frame (render with an overscan margin) so the blur kernel does not sample the clear colour, and clamp specular on the snow material for that fragment (or set roughness 0.82 on all snow instances)."
+      },
+      {
+        "severity": "polish",
+        "where": "inset note",
+        "problem": "The note renders as two lines \"ENDS ONLY\" / \"ROUTE NOT DRAWN\" rather than the dossier's \"ENDS ONLY . ROUTE NOT DRAWN\".",
+        "fix": "Either accept the two-line set and record it in BUILD RECONCILIATION, or set the dossier string on one line at 26 px within the plate width."
+      }
+    ],
+    "strengths": [
+      "Headline and body set cleanly on graded sky with strong contrast. The body ends near y 540, well clear of the range.",
+      "The range's silhouette at the horizon is real DEM relief with plausible snow shading, and the Denali summit lands inside its asserted window.",
+      "Thin-lens defocus on the near plane works and runs off three edges. Keep the blur ramp.",
+      "Inset geography is honest: three gazetteer points, no line between Willow and Healy.",
+      "This is the brightest frame, as the tonal arc requires."
+    ],
+    "score_0_10": 5.0
+  }
+]

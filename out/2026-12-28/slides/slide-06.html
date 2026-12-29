@@ -21,7 +21,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t kick" id="kicker">HEALY, LOOKING SOUTH, LATE DECEMBER</div>
-<div class="t" id="head">Every mile of it clears<br>the floor.</div>
+<div class="t" id="head">Every mile of it<br>clears the floor.</div>
 <div class="t kick" id="tag">138 KV LINE . 69 KV FLOOR</div>
 <div class="t mono" id="count"><span id="pg">06</span> / 09</div>
 <div id="tick"></div>
@@ -48,7 +48,7 @@ const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText($('head'), { min: 80, max: 88, maxLines: 2, authored: true });
-  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  AK.grainOn($('grain'), { size: 720, strength: 46, seed: SEED });
   fixtures();
   const art = $('art'), cx = art.getContext('2d');
   const rnd = AK.rng(SEED);
@@ -88,82 +88,148 @@ window.renderReady = (async () => {
     }
     return top;
   }
-  /* the glow stands where the sun stands, 1.6 degrees up behind the ridges;
-   * the terrain goes over it in the composite, so only the notch shows it */
-  function glow() {
+  /* the glow stands where the sun stands, 1.6 degrees up behind the ridges:
+   * a flattened ellipse sitting on the crest line at the sun's own azimuth, so
+   * only the notch and the crests beside it show it, plus a faint warm band */
+  function glow(top) {
     const F = RB.focal(CAM), dz = (sun.az - CAM.brg) * D2R;
-    const nx = 540 + F * Math.tan(dz), ny = 675 - F * Math.tan((sun.el - CAM.pitch) * D2R);
-    const r = sg.createRadialGradient(nx, ny, 0, nx, ny, 300);
-    r.addColorStop(0, 'rgba(246,232,222,0.95)'); r.addColorStop(0.18, 'rgba(240,190,168,0.7)'); r.addColorStop(1, 'rgba(233,164,143,0)');
-    sg.fillStyle = r; sg.fillRect(0, 0, 1080, 1350);
+    const nx = 540 + F * Math.tan(dz), sy = 675 - F * Math.tan((sun.el - CAM.pitch) * D2R);
+    const xi = Math.max(0, Math.min(1079, Math.round(nx))), ny = Math.min(sy, top[xi] + 6);
+    sg.save(); sg.translate(nx, ny); sg.scale(1, 0.36);
+    const r = sg.createRadialGradient(0, 0, 0, 0, 0, 360);
+    r.addColorStop(0, 'rgba(250,236,224,0.95)'); r.addColorStop(0.16, 'rgba(242,196,172,0.75)'); r.addColorStop(0.55, 'rgba(233,164,143,0.25)'); r.addColorStop(1, 'rgba(233,164,143,0)');
+    sg.fillStyle = r; sg.fillRect(-1200, -1200, 2400, 2400); sg.restore();
     return [nx, ny];
   }
   async function gpu() {
-    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 4 });
+    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3 });
     const cam = R.camera;
     cam.fov = CAM.vfov; cam.near = 20; cam.far = 160000; cam.updateProjectionMatrix();
     const b = CAM.brg * D2R, p = CAM.pitch * D2R;
     cam.position.set(0, CAM.alt, 0);
     cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
     cam.updateMatrixWorld(true);
+    const sm = (a, b2, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b2 - a))); return t * t * (3 - 2 * t); };
     RB.expFog(THREE);
-    R.scene.fog = new THREE.FogExp2(new THREE.Color('#8C96B6'), 0.000026);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#7F8DB2'), 0.000032);
 
-    const fan = RB.fan(THREE, CAM, { cols: 560, rows: 700, near: 250, far: 120000, hfov: 26, margin: 3 });
+    /* the z10 DEM is 390 m a cell: ridged detail under that scale sharpens the
+     * crests (zero mean, at most 70 m, more on steep high ground) */
+    const ridge = (x, y) => { const v = 1 - Math.abs(AK.fbm2(x, y, { octaves: 4 })); return v * v - 0.45; };
+    const relief = (d, brg, q, h) => {
+      if (h < 650) return 0;
+      const x = d * Math.sin(brg * D2R), nn = d * Math.cos(brg * D2R), a = Math.min(70, 0.09 * (h - 650));
+      return a * (0.7 * ridge(x / 1100 + 3, nn / 1100) + 0.3 * ridge(x / 420, nn / 420 + 8)) * sm(1500, 4000, d);
+    };
+    const fan = RB.fan(THREE, CAM, { cols: 900, rows: 1300, hfov: 26, margin: 3, relief,
+      rowDist: RB.rowKnots([[0, 250], [0.35, 4000], [1, 120000]]) });
     const geo = fan.geometry, n = fan.cols * fan.rows;
-    const nrm = geo.getAttribute('normal').array, col = new Float32Array(n * 3);
-    const cSnow = new THREE.Color('#E6EDF6'), cWood = new THREE.Color('#1A2638'), cRock = new THREE.Color('#2E3644'), tmp = new THREE.Color();
+    const nrm = geo.getAttribute('normal').array;
+    /* round 2: average normals over +-2 columns and +-3 rows, so the grazing
+     * flats shade with the ground and never in the fan's row strata */
+    { const C = fan.cols, Rw = fan.rows, src = Float32Array.from(nrm), RC = 2, RR = 3;
+      for (let r = 0; r < Rw; r++) for (let c = 0; c < C; c++) { let x = 0, y = 0, z = 0;
+        for (let dr = -RR; dr <= RR; dr++) for (let dc = -RC; dc <= RC; dc++) { const rr = Math.max(0, Math.min(Rw - 1, r + dr)), cc = Math.max(0, Math.min(C - 1, c + dc)), o = (rr * C + cc) * 3; x += src[o]; y += src[o + 1]; z += src[o + 2]; }
+        const L = Math.hypot(x, y, z) || 1, o = (r * C + c) * 3; nrm[o] = x / L; nrm[o + 1] = y / L; nrm[o + 2] = z / L; }
+      geo.getAttribute('normal').needsUpdate = true; }
+    const col = new Float32Array(n * 3), rimM = new Float32Array(n), keyM = new Float32Array(n);
+    /* THE RIDGES' SHADOW. A 200 m raster over the near basin, each post marched
+     * 20 km toward the sun: where the ground ahead rises over the 1.6 degree ray
+     * the post is in shade. Sampled bilinearly, so the shadow edge is soft and
+     * follows the terrain, never a shadow map's texel steps. */
+    const SG = { s: 63.66, n: 63.94, w: -149.40, e: -148.55, dl: 0.002, dm: 0.004 };
+    const SW = Math.round((SG.e - SG.w) / SG.dm) + 1, SH = Math.round((SG.n - SG.s) / SG.dl) + 1, shade = new Float32Array(SW * SH);
+    const tanEl = Math.tan(Math.max(0.2, sun.el) * D2R);
+    for (let j = 0; j < SH; j++) for (let i = 0; i < SW; i++) {
+      const lat = SG.s + j * SG.dl, lon = SG.w + i * SG.dm, h0 = RB.heightAt(lon, lat);
+      let occ = 0;
+      for (let st = 1; st <= 80; st++) {
+        const dd = st * 250, q = RB.dest(lat, lon, sun.az, dd), over = RB.heightAt(q[1], q[0]) - (h0 + dd * tanEl - RB.drop(dd));
+        occ = Math.max(occ, sm(-25, 40, over)); if (occ >= 1) break;
+      }
+      shade[j * SW + i] = occ;
+    }
+    const shadeAt = (lon, lat) => {
+      const fx = (lon - SG.w) / SG.dm, fy = (lat - SG.s) / SG.dl;
+      if (fx < 0 || fy < 0 || fx >= SW - 1 || fy >= SH - 1) return 0;
+      const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * SW + i;
+      return (shade[k] * (1 - u) + shade[k + 1] * u) * (1 - v) + (shade[k + SW] * (1 - u) + shade[k + SW + 1] * u) * v;
+    };
+    const cSnow = new THREE.Color('#E6EDF6'), cRock = new THREE.Color('#2E3644'), tmp = new THREE.Color();
     for (let k = 0; k < n; k++) {
-      const lon = fan.lonlat[k * 2], lat = fan.lonlat[k * 2 + 1], h = fan.height[k];
+      const h = fan.height[k], d = fan.dist[k];
       const slope = Math.acos(Math.min(1, Math.max(-1, nrm[k * 3 + 1]))) / D2R;
-      const m = AK.fbm2(lon * 60, lat * 130, { octaves: 4 }) * 0.5 + 0.5;
-      const wood = (h < 800 && slope < 14) ? Math.max(0, Math.min(1, (m - 0.48) * 6)) : 0;
-      tmp.copy(cSnow).lerp(cWood, wood * 0.55);
-      if (slope > 32) tmp.lerp(cRock, Math.min(1, (slope - 32) / 18) * 0.8);
+      tmp.copy(cSnow);
+      if (slope > 34) tmp.lerp(cRock, Math.min(1, (slope - 34) / 18) * 0.5);
       col[k * 3] = tmp.r; col[k * 3 + 1] = tmp.g; col[k * 3 + 2] = tmp.b;
+      rimM[k] = sm(950, 1400, h) * sm(6000, 11000, d);       // the rim belongs to the ridges, not the flats
+      keyM[k] = (1 - shadeAt(fan.lonlat[k * 2], fan.lonlat[k * 2 + 1])) * Math.max(0.08, rimM[k]);   // the flats lie in the ridges' shadow
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const snow = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.78, metalness: 0, sheen: 0.6, sheenColor: new THREE.Color('#E9A48F'), sheenRoughness: 0.5 });
+    geo.setAttribute('rimM', new THREE.BufferAttribute(rimM, 1));
+    geo.setAttribute('keyM', new THREE.BufferAttribute(keyM, 1));
+    /* contre-jour: the faces toward the lens are lee; a grazing rim term puts a
+     * warm 3 to 6 px edge on every crest that turns toward the hidden sun */
+    const sunV = new THREE.Vector3(S[0], S[1], S[2]).transformDirection(cam.matrixWorldInverse);
+    const snow = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+    snow.onBeforeCompile = sh => {
+      sh.uniforms.uSunV = { value: sunV }; sh.uniforms.uRim = { value: new THREE.Color('#F2B49A').multiplyScalar(2.6) };
+      sh.vertexShader = 'attribute float rimM;\nvarying float vRimM;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRimM = rimM;');
+      sh.fragmentShader = 'uniform vec3 uSunV;\nuniform vec3 uRim;\nvarying float vRimM;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>',
+        '#include <lights_fragment_end>\n{ float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);\n  float rimF = pow(1.0 - ndv, 6.0) * clamp(dot(normal, uSunV) * 1.5 + 0.25, 0.0, 1.0) * vRimM;\n  reflectedLight.directDiffuse += uRim * rimF; }');
+    };
+    RB.maskLights(THREE, snow, ['keyM', null]);
     const land = new THREE.Mesh(geo, snow);
     AKT.add(R, land);
 
-    /* black spruce on the near benches, 0.6 to 6 km */
-    const cone = new THREE.ConeGeometry(1, 1, 7); cone.translate(0, 0.5, 0);
-    const trees = new THREE.InstancedMesh(cone, new THREE.MeshStandardMaterial({ color: '#0A1426', roughness: 0.95 }), 4000);
-    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sx = new THREE.Vector3();
-    let placed = 0, tries = 0;
-    while (placed < 4000 && tries < 60000) {
-      tries++;
-      const brg = CAM.brg - 13 + 26 * rnd(), d = 900 * Math.pow(8, rnd());
+    /* black spruce on the near benches, 0.6 to 7 km, kept off the fixtures */
+    const kinds = [0, 1, 2].map(() => RB.spruceGeo(THREE, rnd, 5));
+    const treeMat = new THREE.MeshStandardMaterial({ color: '#0A1426', roughness: 1 });
+    const per = 1800, stands = kinds.map(g => new THREE.InstancedMesh(g, treeMat, per)), cnt = [0, 0, 0];
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), Sx = new THREE.Vector3(), P3 = new THREE.Vector3();
+    for (let tries = 0; tries < 80000 && cnt[0] + cnt[1] + cnt[2] < per * 3; tries++) {
+      const brg = CAM.brg - 13 + 26 * rnd(), d = 700 * Math.pow(10, rnd());
       const q = RB.dest(CAM.lat, CAM.lon, brg, d), lon = q[1], lat = q[0], h = RB.heightAt(lon, lat);
-      if (h > 800) continue;
+      if (h > 780) continue;
       if (AK.fbm2(lon * 60, lat * 130, { octaves: 4 }) * 0.5 + 0.5 < 0.5 + 0.06 * rnd()) continue;
-      const loc = RB.local(CAM, lon, lat, h), ht = 5 + 8 * rnd();
-      V.set(loc[0], loc[1] - 0.4, loc[2]); Sx.set(ht * 0.16, ht, ht * 0.16);
-      Q.identity(); trees.setMatrixAt(placed++, M4.compose(V, Q, Sx));
+      const loc = RB.local(CAM, lon, lat, h);
+      P3.set(loc[0], loc[1], loc[2]).project(cam);
+      const sx = (P3.x + 1) * 540, sy = (1 - P3.y) * 675;
+      if (sy > 1250 && (sx < 300 || sx > 750)) continue;        // a clear field under each fixture
+      const kk = Math.floor(rnd() * 3); if (cnt[kk] >= per) continue;
+      const ht = 5 + 8 * rnd(), wv = ht * (0.5 + 0.2 * rnd());
+      V.set(loc[0], loc[1] - 0.4, loc[2]); Sx.set(wv, ht, wv);
+      E.set((rnd() - 0.5) * 0.08, rnd() * 6.28, (rnd() - 0.5) * 0.08); Q.setFromEuler(E);
+      stands[kk].setMatrixAt(cnt[kk]++, M4.compose(V, Q, Sx));
     }
-    trees.count = placed;
-    AKT.add(R, trees);
+    stands.forEach((s, i) => { s.count = cnt[i]; AKT.add(R, s); });
 
-    /* the sun behind the ridges; its shadow map covers the near range */
+    /* the sun behind the ridges, grazing; no shadow map: at 1.6 degrees every
+     * face toward the lens is already turned away from it */
     const key = new THREE.DirectionalLight('#FFE2CC', 7);
     const tgt = new THREE.Object3D(); tgt.position.set(-3000, 0, 16000); R.scene.add(tgt);
     key.target = tgt;
     key.position.set(tgt.position.x + S[0] * 80000, S[1] * 80000, tgt.position.z + S[2] * 80000);
-    key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
-    const sc = key.shadow.camera; sc.left = -20000; sc.right = 20000; sc.top = 20000; sc.bottom = -20000; sc.near = 1000; sc.far = 200000;
-    key.shadow.bias = -0.0004; key.shadow.normalBias = 30;
     R.scene.add(key);
-    R.scene.add(new THREE.HemisphereLight('#7F95BC', '#1B2C4C', 0.75));
+    /* the glowing southern sky as a soft second source: ground tilted toward it
+     * takes a little more, ground tilted toward the lens a little less */
+    const skyFill = new THREE.DirectionalLight('#9AA8CF', 0.32);
+    skyFill.position.set(Math.sin(200 * D2R) * 1000, 190, -Math.cos(200 * D2R) * 1000); R.scene.add(skyFill);
+    R.scene.add(new THREE.HemisphereLight('#6F86B4', '#141F38', 0.13));
+    land.castShadow = false; land.receiveShadow = false;
 
     const shot = await AKT.snapshot(R);
     if (!shot.ok) return false;
-    const msk = await RB.coverage(AKT, THREE, R, [land, trees]);
+    const msk = await RB.coverage(AKT, THREE, R, [land].concat(stands));
     const top = profile(msk);
-    const nt = glow();
+    const nt = glow(top);
     RB.underSky(cx, msk, sky);
     cx.setTransform(2, 0, 0, 2, 0, 0);
-    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.05, filmic: false, bloom: { threshold: 0.85, strength: 0.06, radius: 18 } });
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.06, filmic: false });
+    /* the flats lie in one blue shadow, deepening toward the lens */
+    const gr = cx.createLinearGradient(0, 800, 0, 1350);
+    gr.addColorStop(0, 'rgba(27,44,76,0)'); gr.addColorStop(0.04, 'rgba(27,44,76,0.08)'); gr.addColorStop(1, 'rgba(27,44,76,0.5)');
+    cx.fillStyle = gr; cx.fillRect(0, 800, 1080, 550);
     let hi = 1350; for (let x = 0; x < 1080; x++) hi = Math.min(hi, top[x]);
     window.__akAssert = (window.__akAssert || []).concat([
       { what: 'the highest crest lands y 540 to 620 (dossier field 5)', expect: 580, actual: hi, tol: 40, unit: 'px' }

@@ -52,13 +52,13 @@
 | C87 filed 8:45 a.m. Eastern | not printed (caption or first comment) |
 | C88 94 pages | not printed |
 | C89 RIN 1901-AB79 | not printed (first comment) |
-| C90 69 kV definition names Alaska | 01, 02, 03, 06, 07 |
-| C91 EO 14421 does not name Alaska | 02 |
-| C92 EO 14421 dated August 26th | 02, 08 |
+| C90 69 kV definition names Alaska | 01, 02, 03, 06, 07, 09 |
+| C91 EO 14421 does not name Alaska | 02, 07 |
+| C92 EO 14421 dated August 26th | 02, 07, 08 |
 | C93 transactions initiated after August 26th | 04, 07, 08 |
 | C94 no requirements for gear before August 26th | 04, 07 |
 | C95 SI application that governs equipment may qualify | 05, 07 |
-| C96 SI spelled Super Intelligence, not defined | 05, 09 |
+| C96 SI spelled Super Intelligence, not defined | 05, 07, 09 |
 | C97 LLMs for data analysis only, not in merely for processing | 05, 07 |
 | C98 behind-the-meter backup at data centers out if on-site only | 07 |
 | C99 location behind the meter decides nothing by itself | 07 |
@@ -410,3 +410,77 @@ Per-frame craft checks (plan.md standing weakness point 5): one modelled ground 
 - [ ] the line ends at the HEALY point at the horizon with the terminal tick
 - [ ] this is the darkest frame on the contact sheet
 - [ ] wordmark ALASKA.AI and the site fixture both present
+
+## BUILD RECONCILIATION
+
+Every number below is what the Phase 7 build shipped where it differs from the dossier above. Measure the renders against this column, not the dossier's.
+
+| Slide | Dossier said | Build shipped | Why |
+|---|---|---|---|
+| 01 | place label `WILLOW` | label reads `WILLOW END` | geo_check treats a bare gazetteer name on a non-plan view as an undeclared map label; deliberate, copy.json synced |
+| 02 | body "In August, Executive Order 14421 named none of the three." | "In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories." | copywriter correction (C91, C92), copy_changes_for_art.md item 1 |
+| 04 | August 26th tick and phantom/solid join at x 432 | tick at x 540 | axis labels did not fit left of x 432 |
+| 04 | body "...so gear already on the Railbelt sits left of this line." | "...so that gear sits left of this line." | copywriter correction (C93, C94), item 2 |
+| 05 | phantom branch ink #5F7391 | #7F93B1 | lightened for legibility on the plate |
+| 06 | camera at Healy, sun az 180 el 2.9 [design] | camera latitude 63.92N, sun at 14:30 AKST [design] | build fit of the ridge crests and rim light |
+| 06 | headline line breaks as planned | "Every mile of it / clears the floor." (as planned) | pixel r1 asked for the planned break back; qa.py WARNs ragged "it", a known false positive, kept to match copy.json |
+| 07 | headline line 2 "in DOE's own words." | "as the draft draws it." | copywriter correction (C90 to C99), item 3 |
+| 07 | OUT row 3 "Data center backup behind the meter serving only the site" | "Data center backup behind the meter, on-site use only, no grid function" | copywriter correction (C98), item 4 |
+| 08 | tier order as dossiered | tiers 3 and 4 swapped | avoids a leader crossing |
+| 09 | Polaris asserted x 760 to 960, y 150 to 300; 17 px per degree; line ends at (300, 1188) | projection centred ON Polaris at (746, 390); 11 px per degree; hour 16:25 AKST; line ends on the skyline near y 975 | fix round 1: both pointer pairs aim true only with Polaris at the centre; no hour and scale holds the phantom in frame and the end at 1188 [design] |
+| 09 | label `HEALY`; ask broken `Should DOE define SI` / `before the rule is final?` | label `HEALY END`; ask broken `Should DOE define / SI before the rule is final?` | geo_check (as 01); re-broken to clear qa.py |
+| 01 | stars in the sky | no stars | pixel r2: removed with the range albedo rework (fix round 2) |
+| 03 | thin-lens pull at the frame foot | removed; row blur dropped, near plane sharp | pixel r2: the lens left a dark bottom rim and streaking |
+| 03 | inset: Alaska outline clipped to the plate | the whole state (Aleutians and panhandle) in one feathered plate, three gazetteer dots | pixel r1 and r2 |
+| 02 | quote breaks freely | "(69 kilovolts)" held together with a no-break space | pixel r1, orphaned unit |
+| 04 | camera at ground + 2 m | camera at ground + 260 m, pitch 3.75; range lowered so the two-line AFTER label clears it | pixel r1: lower third was eventless near snow |
+| 04 | AFTER label one line | two lines (AFTER . TRANSACTIONS / THE PROPOSAL COVERS) | copy can't fit one line at 26 px |
+| 04 | engraving drawn raw | one edge-weighted resolve pass on y 885 to 1130 (blur 2.6 device px on contrast steps and on the far plain y 1050 to 1125); no spruce spires under 4 px | pixel r2 cause d: fold teeth and chopped far lay |
+| 07 | rows at the dossier's y | IN head 436, rows 478; OUT head 846, rows 888; foot 1196; contour step DH 48 m (was 22), LOD 7 px; wider lee shade under the OUT list | pixel r1 (divider in empty sky) and lead's round 2 (slat faces, OUT rows) |
+| 08 | camera at ground + 2 m, summit low | camera at ground + 260 m, summit at y 890, window bar y 776 to 790 with a phantom cap on the axis | pixel r1: 210 px of bare gradient above the cut |
+| 08 | BP-1 block on the plate through soft reserves | plus a lee shade (block + 60 px, feather 120) and a blurred plate settle (rgba(7,16,38,0.62)) under the block | lead's round 2: the block sat on bright snow at 432 px |
+| 09 | DEM skyline along the projection's horizon arc | land drawn off a near-level base through the Healy end (x 300, slope 0.045), DEM elevation above the horizon at 2.4x; stars keep the true projection | lead's round 2: the arc read as a bowl [design] |
+
+| 03 | body as dossiered; no 345 kV label; flat ground haze | body two lines "AEA says its Intertie operates at 138 kV, twice the proposal's 69 kV floor." (C108 C109 C90); new small label "AEA also calls it a 345 kV line." (C110); lit height fog off above 220 m, broken along x; near normals averaged over 8 rows and 2 cols | owed craft cycle: body length, stand-edge smears, flat haze |
+| 07 | no kicker; OUT head 846, rows 888 (row above) | kicker THE SCOPE LIST . PROPOSED RULE; head 160; IN head 416, rows 458; OUT head 902, rows 944; camera ground + 320 m, pitch 5.4, crests y about 815 to 880; DH 30 m; shade per OUT text line only (pad 14, feather 32) | owed craft cycle: slat faces and the OUT list ground |
+| 08 | RB.cut engraving with a lee shade and plate settle under BP-1 (row above) | engraving, spruce comb, shade and plate settle removed; dusk Denali massif through akthree (key az 215 el 1.2 masked above 2,600 m, violet fill az 235, earth-shadow gradient y 1080 to 1350); BP-1 block at y 1162/1200 on the dark lowland (was about 958), no slab; kicker THE CALENDAR . PROPOSED RULE, head top 158 | owed craft cycle: the shade read as a dark band |
+| 09 | skyline planes only; label HEALY END at the line end | far skyline drawn before the nearer planes; modelled foreground of two DEM transects (2.5 km, 0.9 km), crests about y 1160 and 1238, slope-lit snow and a pale rim, 9 spruce silhouettes at the Healy end; HEALY END centred beside the end tick | owed craft cycle: see-through crossing and an empty foreground |
+| 07 | engraved range (RB.cut white-line lay on 06's range); IN head 416, rows 458 (row above) | engraving removed; 06's backlit akthree range from a new post (63.915N 149.02W, ground + 300 m, bearing 186, pitch 6.2, fan hfov 32), key 4.5 and rim 1.5 (06: 7 and 2.6), grade exposure -0.12 plus a blue shade y 860 to 1350 (0 to 0.62), so the OUT rows sit on dark lee ground; highest crest y 799, just under the line; IN head 388, rows 430 | pixel r3 causes b and d: the engraving's dashed crest bars and orphan slabs; the bare sky above the IN list tightened by 28 px |
+| 08 | akthree key shadow as built (VSM, no radius on the hand-built key, bias -0.0003, normalBias 40) (row above) | key.shadow.radius 12, blurSamples 24, bias -0.0005, normalBias 60; lit massif replaces the dossier's akengrave (row above), rose key az 215 | pixel r3 cause d: shadow acne and hard stair-stepped terminators on the summit faces; a hand-built light takes no radius from setup's softShadows |
+| 03 | near ground with stand mask colouring, stand-cast key shadow and hollow-raster fog; near normals averaged over 8 rows and 2 cols (row above) | slide 01's drift-snow surface in world metres (swell 9 m at 0.0007 per m, wind-15 ridged drifts 5 m); no stand mask colouring under 14 km, no stand-cast key shadow, no hollow-raster fog (only the smooth height fog, subtle); spruce in clean clumps from a world-metre fbm field; normals averaged over 3 rows and 1 col; warm key, range-foot haze, line, inset and text unchanged | pixel r3: streaks and smears at the stand edges in the near snow |
+| 09 | two near DEM benches with slope-lit snow and a pale rim, cut at x 862 (row above) | each near bench one filled path with a blurred-mask snow-light band (alpha 0.62 and 0.5, falloff about 44 px) and one pale rim stroke, full width (x 862 cut removed); spruce kept; tag position unchanged | pixel r3: banded, cut-off foreground benches; moving the tag up 16 px put a flag star in its rect, so it stays |
+| 08 | key masked smoothstep 2,600 to 4,400 m; shadow map 4096, bias -0.0005, normalBias 60 (row above) | key mask smoothstep 2,200 to 4,400 m times smoothstep 0 to 0.25 on N.L to the sun (gradual over height and over the terminator); shadow map 8192, bias -0.0012, normalBias 260, radius 12 unchanged | pixel r4 cause d: lit snow ended on clipped straight edges and acne combs on the left peak's lee face |
+| 09 | two near DEM transects (2.5 km, 0.9 km); snow-light falloff blur 18 px offset 44 px; footer left to calmFixtures soft boxes (row above) | a third transect at 5 km, crest near y 1075, rim alpha 0.26, snow light 0.35, fills the y 995 to 1165 band (spruce now on FG[2], unchanged); snow-light falloff blur 48 px offset 52 px; one full-width footer gradient y 1220 to 1350, #050B1A 0 to 0.7 | pixel r4: flat 170 px band (cause c) and vertical block seams under the footer (cause d) |
+
+Every other dossier number on slides 01 to 09 shipped as written. New shared library assets/js/akrailbelt.js is used by the slides and is not yet committed.
+
+## GATE STATUS, generated by scripts/gate_status.py --sync
+
+```
+GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-28. Do not hand-write these lines.
+[PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 2 warns
+[PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
+[PASS] reconciled     BUILD RECONCILIATION present, 33 table row(s), 8827 chars
+[PASS] caption_check  PASS, 857 chars, hook 89, 3 hashtags
+[PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-28 and the docket
+[PASS] copy_sync      copy_sync_check: PASS -- 81 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 7 aggregate assertion(s) detected, 7 declared -> out/2026-12-28/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 25 claims indexed, 0 declared counts checked, 4 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[WARN] tonal_arc      plateau: 7 of 9 frames (01, 02, 04, 05, 06, 07, 08) sit inside L* 18.3 to 26.1, one tone with 03, 09 standing out. Move at least 1 of them c
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.099 (fail at 0.60), max pair 0.774, drawn share 85% (133 drawn vs 23 block
+[PASS] scanner_sync   the live scan page still matches the routine contract
+[PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
+[PASS] freshness      lead doe-bulk-power-rule-alaska, primary event -1 day(s) old; 0 rejected
+[PASS] docket_dates   docket dates clean at 2026-12-28: 445 assertions over 6 fixtures and 49 ledger items
+[PASS] gas_watch      145 day(s) on record, 131 verified, no gaps, latest 2026-12-27, EIA through 202609 over 132 months, model misses by 6.82%
+[WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-29T06:20Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as "0]", with Injection Compressor B down for maintenance. The collector correctly refuses the malformed value and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable rather than inferring a number, so every collection since 2026-12-28T06:12Z ends at exit 5 after verifying storage independently (7,531,844 Mcf, 57.9 percent, published). CINGSA has posted no reading for December 28th yet; the collector appends an explicit unavailable record for that day once it is past, never an inferred value.
+[WARN] cron_health    UNRESOLVED external blockers: gaswatch.yml:completion, gaswatch.yml:steps
+[PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-28 (543 generated files)
+[PASS] assemble       9 slides, pdf vector 15.0 MB, 9 thumbs, sources verified
+[PASS] score          8.895 / 10 vs threshold 7.7, scorer says passes=True
+[PASS] ship_gate      scored 8.89 against a threshold of 7.70; craft floor capped, artwork craft 8.0, but the run is at the 5-round cap
+[PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
+>> 0 FAIL row(s). Paste this block verbatim into the run record.
+```
+

@@ -97,13 +97,46 @@
       ],
       "note": "9 slides, qa PASS 0 warns, bespoke PASS, copy.json swapped"
     },
-    "pixel_review": "pending",
-    "flow_review": "pending",
-    "assemble": "pending",
-    "scoring": "pending",
-    "ship": "pending",
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/briefs/results/pixel_r1_s01.json",
+        "out/2026-12-28/briefs/results/pixel_r4_s03-07-08-09.json"
+      ],
+      "note": "5 editing rounds (cap). Pixel critics r1 to r4; the last fix on 08 and 09 after pixel r4 had no critic re-read (the scorer read those renders itself)."
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/flow_review.json"
+      ],
+      "note": "flow critic read the deck before the craft cycle on 03 07 08 09."
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/final/"
+      ],
+      "note": "after the pixel r4 fix on 08 and 09; vector 15.0 MB, 9 slides"
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/score_report.json"
+      ],
+      "note": "8.895 against 7.7, ship gate PASS, no hard fails."
+    },
+    "ship": {
+      "status": "in_progress",
+      "note": "Phase 11 runner, 2026-12-29."
+    },
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending"
+  },
+  "revision_rounds": 5,
+  "deck_reel": {
+    "status": "pending",
+    "note": "Deck Reel still rendering in out/2026-12-28/room/ (producer owns it); lands in a follow-up commit after this merge."
   }
 }

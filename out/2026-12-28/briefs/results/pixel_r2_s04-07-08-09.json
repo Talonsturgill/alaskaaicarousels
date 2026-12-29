@@ -1,0 +1,178 @@
+[
+  {
+    "slide": 4,
+    "verdict": "ship",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "THE DATE TEST . PROPOSED RULE",
+      "Only transactions",
+      "after August 26th.",
+      "The proposal covers acquisitions, imports, transfers and installations initiated after August 26th. DOE says it sets no requirements for equipment acquired or installed before then, so that gear sits left of this line.",
+      "AUGUST 26TH",
+      "BEFORE . NO REQUIREMENTS",
+      "AFTER . TRANSACTIONS",
+      "THE PROPOSAL COVERS",
+      "04 / 09",
+      "alaskaaihq.com",
+      "61°45'N 150°02'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the engraved range and Willow plain below the axis", "where": "x 0-1080, y 885-1350", "why": "Held from round 2. The range carries lit snow faces and dark lee folds (tiles r3c1, r3c2), and the plain has spruce stands, open leads and the plumb. It's the best-modelled thing on the frame."},
+      "c": {"ok": true, "where": "x 0-1080, y 1015-1350", "why": "Held. The band carries spruce stands that grow toward the bottom, dark leads with a meander (r3c1 x 0-190, y 1320-1340), and the plumb running to the bottom edge. It runs off three edges."},
+      "d": {"ok": true, "where": "tiles r1c1-r3c2 read; folds r3c1 x 0-540, y 920-1060; r3c2 x 540-1080, y 900-1060; far plain y 1050-1125", "why": "Round 2 fold-teeth finding FIXED. The fold and occlusion edges are now smooth dark contours, with no pixel teeth or 1 to 2 px spikes (r3c1 around x 270-330, y 960-1000; r3c2 around x 880-1030, y 975-1000). The far-plain scratch finding is FIXED as a defect: the band y 1050-1125 now reads as a soft, hazy distant plain, not chopped fragments. It's softer than the lay around it, which is logged as polish. No banding in the sky (r1c1, r1c2, r2c1, r2c2) and no tiny spires."}
+    },
+    "checklist_results": [
+      {"item": "the line is straight at y 790, phantom left of the tick (x 540 per reconciliation), solid right", "pass": true},
+      {"item": "AUGUST 26TH sits above the tick, both side labels on calm reserves", "pass": true},
+      {"item": "body five lines, ends by y 690", "pass": true},
+      {"item": "the engraved ground reads as lit terrain with lee at 432 px and runs off three edges", "pass": true},
+      {"item": "nothing says existing gear must be removed", "pass": true},
+      {"item": "thumb test: headline reads at 432 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "polish", "where": "far plain, x 0-1080, y 1050-1125 (r3c1, r3c2 crop y 300-450)", "problem": "After the resolve pass, the band is a soft horizontal smear that is a little blurrier than the crisp lay above and below it. It reads as distance haze, so this isn't a defect.", "fix": "Optional: drop the far-plain blur from 2.6 to 1.6 device px."}
+    ],
+    "strengths": [
+      "The fold edges are now clean, and the range reads as lit snow with lee at the thumb. Keep the resolve pass and the swell.",
+      "The phantom-to-solid join at the August 26th tick, with the plumb carried to the bottom edge.",
+      "The calm sky under crisp type, and organic fixture pools with no rectangles."
+    ],
+    "score_0_10": 8.1
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a. Round 1's divider finding is FIXED: the IN rows now end about y 690 and the OUT head starts about y 846, so the line at 784-790 sits as the seam between two text masses at 432 px, not as a horizon in empty sky.",
+    "transcription": [
+      "07 / 09",
+      "What's in, what's out,",
+      "as the draft draws it.",
+      "IN, PER THE PROPOSAL",
+      "Lines rated 69 kV or more in Alaska",
+      "Transactions initiated after August 26th",
+      "SI that materially governs grid gear may qualify",
+      "OUT, PER THE PROPOSAL",
+      "Gear acquired or installed before August 26th",
+      "LLMs used solely for data analysis, for that alone",
+      "Data center backup behind the meter, on-site use only,",
+      "no grid function",
+      "LOCATION BEHIND THE METER DECIDES NOTHING BY ITSELF",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the dark range silhouette and near-black ground below the line", "where": "x 0-1080, y 860-1350", "why": "Round 1 finding NOT FIXED, and worse. The fix round's 48 m contour step and wider lee shade wiped out the engraving. The range is now one row of low, unmodelled dark domes (y 860-900) under a rose band. Below it the ground is near-flat #0A1430 with faint hairlines (r3c1, r3c2). There's no swelled lay on lit crests, no lee thinning and no receding ridge planes, so the plan's engraved range isn't there."},
+      "c": {"ok": false, "where": "x 0-1080, y 1000-1350", "why": "NOT FIXED. Outside the text, the band is about 350 px of flat dark tone with faint uniform hairlines and a few stray streaks. 4a promised modelled terrain under the list, and nothing happens in this band."},
+      "d": {"ok": false, "where": "r3c1 x 15-120, y 1030-1080 and x 0-150, y 1115-1125; r3c2 x 900-1080, y 920-1000", "why": "Round 1's rectangular reserve finding is FIXED (no boxes now). But at 100 percent, the surviving lay is isolated bright horizontal streak fragments with nothing around them, like scratches on a dark plate: r3c1 at about (20-110, 1030-1060), and r3c2 at the right edge, about (960-1080, 925-950). These are stripes where a surface was meant."}
+    },
+    "checklist_results": [
+      {"item": "three IN rows above the line, three OUT rows below, each at most two lines at 32 px", "pass": true},
+      {"item": "every OUT row on reserved plate tone, contrast at least 7:1 at its worst point", "pass": true},
+      {"item": "gold only on 'Alaska' in the first IN row and the counter tick", "pass": true},
+      {"item": "the C97 row keeps 'for that alone' (no blanket exclusion)", "pass": true},
+      {"item": "the engraved range runs off three edges and reads as terrain at 432 px", "pass": false},
+      {"item": "thumb test: the line divide reads at 160 px", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "engraved ground, x 0-1080, y 860-1350", "problem": "The fix round removed the terrain instead of modelling it. What's left is a dark dome silhouette and a flat dark field with faint hairlines and stray streaks (causes b, c, d). It broke the round 1 strength of having a ground at all.", "fix": "In slide-07, scope the 'wider lee shade' to the OUT line boxes only (each line rect + 14 px, feather 32, max opacity 0.7), not a full-band wash. Set the contour step DH back to about 30 m with LOD 4 px. Move horizonY so the crest band spans y 900-1080 with at least three ridge planes. Drive the lay width from N.L (light az 180, el 24) over swell 0.3-2.4, so crests left and right of the copy (x 0-96, x 900-1080, and the band y 1240-1350) carry visible lit lay. Drop any contour segment shorter than 40 device px, which kills the orphan streaks."},
+      {"severity": "polish", "where": "OUT head, x 96-430, y 846-872", "problem": "'OUT, PER THE PROPOSAL' is set across the dome crests and the rose band, so the head sits on the only detailed art in the band (legibility law 3).", "fix": "Start the OUT head at y 900 and the rows at 940, or lower the crest band so the skyline sits below y 880 under the head."}
+    ],
+    "strengths": [
+      "The IN/OUT divide now works. The line is the seam between the two lists at 432 px. Keep the row positions.",
+      "Gold discipline is exact ('Alaska' plus the counter tick).",
+      "Snow dots for IN against phantom rings for OUT. The OUT rows have high contrast and no rectangle reserves."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "08 / 09",
+      "Every date so far,",
+      "and the open window.",
+      "AUGUST 26TH",
+      "EO 14421 . COVERED TRANSACTIONS START",
+      "SEPTEMBER 9TH",
+      "DOE ASKS . 178 ON-TIME REPLIES",
+      "JANUARY 27TH, 2027",
+      "DOE WEBINAR, 2 P.M. EASTERN",
+      "DECEMBER 22ND TO 29TH",
+      "SIGNED . FILED . PUBLISHED",
+      "COMMENTS . 60 DAYS AFTER PUBLICATION",
+      "FORM BP-1 . DOE'S YEARLY ESTIMATE",
+      "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the Denali massif, whose summit cone is now under the dark BP-1 lee shade", "where": "x 40-1000, y 880-1060", "why": "Round 1 lit/lee finding is PARTLY FIXED: the lower ridges at the right now carry lit lay against lee (r3c2 x 900-1080, y 1040-1130). But the new lee shade (block + 60 px, feather 120) plus the plate settle turn the summit, the frame's largest and most important form, into a flat black silhouette under a dark soft-cornered slab. The best-modelled region is the lowland edge, not the massif. The fix broke the plan's object."},
+      "c": {"ok": true, "where": "x 0-1080, y 890-1350", "why": "Round 1 finding FIXED. The terrain now starts about y 890: lit foothill ridges and lee at y 1040-1130, then a dense lowland lay with spruce ticks to the bottom edge, running off three edges. The slab under the block is the declared reserve."},
+      "d": {"ok": false, "where": "slab edges, x 40-1000, y 880-1060 (r3c1 crop y 0-300, r3c2 crop y 0-300)", "why": "Round 1's fixture box corners are FIXED, and the stair-stepped skyline is FIXED at 100 percent. But the BP-1 shade reads as a soft rectangle, with a straight top edge and squared corners at about (50, 900) and (990, 900) cutting across the sky and summit: a reserve edge."}
+    },
+    "checklist_results": [
+      {"item": "every tick at its field 8 x within 0.5 px (asserted)", "pass": true},
+      {"item": "the window bar is 264 px long, phantom cap, no end tick, no end date printed", "pass": true},
+      {"item": "January 27th, 2027 carries its year; no other date carries one", "pass": true},
+      {"item": "no two rail labels closer than 24 px", "pass": true},
+      {"item": "the BP-1 row reads at 432 px; 3,400 and $306,442 in tabular figures", "pass": true},
+      {"item": "the engraved massif reads as terrain and runs off three edges", "pass": false}
+    ],
+    "issues": [
+      {"severity": "major", "where": "BP-1 lee shade and plate settle, x 40-1000, y 880-1060", "problem": "The block now reads at 432 px, but it does so by laying a dark rounded slab over the summit. At the thumb it's a UI card hiding Denali (causes b and d).", "fix": "In slide-08, replace the block-wide shade (block + 60 px, feather 120) and the rgba(7,16,38,0.62) settle with per-line reserves: the head line rect and the row line rect, each + 14 px, feather 32, plate rgba(7,16,38,0.55). Then the summit lay shows between and around the two lines. If the row still fights the summit at 432 px, yaw camera01 so the summit cone lands at x 720-1000 and lower the block to y 1000-1080, below the cone's lit faces."},
+      {"severity": "polish", "where": "rail leaders, x 140 and x 202, y 420-790", "problem": "Round 1 polish NOT FIXED: two long leaders, about 300 and 370 px.", "fix": "Optional, as in round 1."}
+    ],
+    "strengths": [
+      "The window bar now reads as one 264 px window riding on the axis, with a phantom cap and the axis going phantom past January 27th. FIXED. Keep it.",
+      "The terrain now fills the lower band, with no fixture boxes and a clean skyline edge.",
+      "The headline, rail type and tabular BP-1 row are crisp. The gold is only the counter tick."
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "09 / 09",
+      "Alaska is named.",
+      "SI isn't defined.",
+      "Should DOE define",
+      "SI before the rule is final?",
+      "ALASKA.AI",
+      "THE DIPPER TONIGHT, AND 60 DAYS ON",
+      "HEALY END",
+      "alaskaaihq.com",
+      "63°51'N 148°58'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the night sky: the gold Dipper, Polaris and the dashed phantom Dipper over the star field", "where": "x 0-1080, y 0-1000", "why": "The stars carry magnitude disc sizes. Polaris is the gold 4-point glyph at about (746, 390), and both pointer pairs now aim at it (round 1 polish FIXED). The skyline half is FIXED too: it's an irregular ridge in three graded planes (r3c2), not a bowl."},
+      "c": {"ok": false, "where": "x 0-1080, y 1010-1270", "why": "PARTLY FIXED. The crest is modelled, but below the nearest ridge line (about y 1010) the ground is about 260 px of smooth near-black gradient with nothing in it (r3c1 crop y 200-900, r3c2 crop y 250-900). 4a's #2B4066 snow light on the near benches shows only as 1 px rim lines on the crests, not as a lit foot."},
+      "d": {"ok": false, "where": "r3c1 x 300-560, y 1030-1060", "why": "Round 1 scratch stripes FIXED: the fill is now clean graded tone with no streaks. New seam: two ridge-plane edge lines cross each other at about (420-560, 1040-1050). The far ridge edge passes through the nearer one without being hidden, so the planes read as transparent."}
+    },
+    "checklist_results": [
+      {"item": "one ask, no source note, no sources in comments", "pass": true},
+      {"item": "Polaris and the Dipper in gold at computed positions; the phantom Dipper 59.1 degrees on, dashed", "pass": true},
+      {"item": "no date printed anywhere on the frame", "pass": true},
+      {"item": "headline and ask on calm sky, no bright star inside a text rect", "pass": true},
+      {"item": "the line ends at the HEALY point at the horizon with the terminal tick", "pass": true},
+      {"item": "this is the darkest frame on the contact sheet", "pass": true},
+      {"item": "wordmark ALASKA.AI and the site fixture both present", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "near ground, x 0-1080, y 1010-1270", "problem": "The lower ground is an eventless dark gradient, and the snow light on the near benches promised in 4a is missing (cause c).", "fix": "In slide-09, add one near bench profile (RB.heightAt over a 2 to 6 km distance band, the same 2.4x relief) with its crest at about y 1120-1180. Fill its top 30 px with #2B4066 at 0.55, feathered to 0 over 60 px, plus a second, fainter bench near y 1230 at 0.3, leaving the fixtures on calm tone."},
+      {"severity": "major", "where": "ridge edge lines, x 300-560, y 1030-1060", "problem": "The far and near ridge outlines cross without occlusion, so one ridge shows through another (cause d).", "fix": "Draw the planes far to near, each filled opaque before its edge stroke, and clip every far-plane stroke to the region above the nearer plane's profile."}
+    ],
+    "strengths": [
+      "The skyline is now an irregular ridge with graded planes. Keep the level base and the 2.4x relief.",
+      "Both pointer pairs aim at Polaris. The gold Dipper with its dashed phantom 60 days on reads without a date.",
+      "'Alaska' in gold on the Fraunces headline reads instantly at the thumb. The line's terminal tick at HEALY END closes the chain."
+    ],
+    "score_0_10": 7.4
+  }
+]
