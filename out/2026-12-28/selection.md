@@ -132,3 +132,25 @@ claims_check passes on S12, then deleted.
 - runs/2026-12-28/view_choices.json rewritten: the follows levers (energy_data_centers, number hook) go to the deck.
 - Fact-checker brief: briefs/3-2-fact-checker-1.md, writes claims_s12.json (C86 up); the next runner appends it
   to claims.json (existing 85 claims unchanged, sha256 in briefs/_claims_before_s12.json copy) and runs claims_check.
+
+## Phase 5 synthesis (phase runner, 2026-12-29)
+
+Three treatments read: 1 data-journalist "THE CORNER" (one chart built one layer a frame, a steel framing square seated on the 69 kV / August 26th corner), 2 systems-illustrator "THE EXPLODED BAY" (one 138 kV substation bay taken apart part by part), 3 field-documentarian "The Wire Divides the Page" (a winter line between Willow and Healy, words in the sky above the wire, things on the snow below).
+
+Judged against the rubric's eyes and tonight's weights (legibility is the standing weakness; Alaska authenticity can't rest on generic hardware; no printed deadline date; SI and LLM wording is preamble only; no unverified Intertie tower type pictured as real; a realistic build with fewer rendering systems):
+
+- Sharpest thesis: 3 ("Alaska is named. SI isn't defined."). It moves No.54's open question from whether to what next and gives the close a real ask. 1's thesis is the same move stated as geometry and is the clearest explanation of the scope; it supplies the organs.
+- Most legible: 3's layout law (words above one line, the place below it, nothing written over detailed art) is a legibility decision before it is a style, and it answers the five binding points in plan.md by construction. 1's header-over-unruled-card is the runner-up.
+- Most authentic: 3, because its Alaska is real ground and real sky (Willow, Healy, Denali, the low December sun, the Dipper and Polaris). 2 is a catalogue of generic substation hardware with federal text on it, which is the No.145 trap that scored Alaska authenticity 5; it is set aside whole. 1's carpenter's square is a metaphor object and its own self-critique concedes it.
+- Most feasible: 1. 3 as pitched carried nine mark-making systems and a parametric lattice tower whose type nobody has verified.
+
+DECISION. Winner treatment 3, rebuilt on fewer systems and with every piece of hardware removed:
+1. No tower, footing, insulator or conductor macro is drawn anywhere. The Intertie's structure type is unverified, so the deck's line is a DRAWN line (a cased drafting rule chained edge to edge), never hardware. Alaska rests on DEM terrain, gazetteer places, the real December sun and the real sky.
+2. Four rendering systems, each reused and done well: akthree PBR terrain from the committed DEM stack (01, 03, 06), akengrave white-line intaglio on the same DEM sampler (02, 05, 07, and as the ground accent on 04 and 08), one vector chart grammar (04, 08), one computed star field (09). One shared world module holds the DEMs, the sun and the line's height chain.
+3. T3's snow pit (04) and corridor stipple (08) are cut. 04 becomes 1's date test drawn on the line itself (the line turns into the time axis), 08 becomes 1's keepable timeline with the phantom-capped 60-day bar and no end date.
+
+Organs taken from treatment 1: the UPDATE thesis (Alaska is in by name, the question is now what next); 02's verbatim sentence with "Alaska" lit in gold and the EO 14421 contrast; 04's "gear already on the Railbelt sits left of this line"; 05's two brackets (governs equipment, may qualify; analysis only, not in for that alone), drawn as the line forking; 08's day-scaled calendar with the December 22nd to 29th cluster as one bracket and the comment window as a bar with a phantom end cap; Form BP-1's three estimates as the paperwork stake.
+Organs taken from treatment 2: "software has no shape" (no frame pictures SI as an object, it exists only in words and as a branch of the line); the behind-the-meter data center row (C98, C99) on 07, which brings the data center stake from the record itself.
+Organs kept from treatment 3: the words-above, place-below law; the palette arc through one short December day (blue hour to starlight); the Dipper drawn now and again 60 days on at the same clock hour, so the window is the sky's own clock and no date prints; the in/out keepable divided by the line; coordinates moving from Willow (01 to 05) to Healy (05 to 09).
+Rulings on the treatments' open questions: the counter and the site stay in JetBrains Mono, as brand.yaml requires (T3's Space Grotesk counter is declined); the 345 kV figure prints once, on 03, attributed to AEA as its description; penalties (C106) stay off the slides; 8:45 a.m. (C87), 94 pages (C88) and the RIN (C89) are left to the caption and first comment; no route is drawn between Willow and Healy, although assets/geo/ak-transmission-69kv.geo.json holds AEA's own layer, because the fact-checker's lock is ends only.
+Record: out/2026-12-28/storyboard.md (deck header, CRAFT PLAN, nine dossiers).
