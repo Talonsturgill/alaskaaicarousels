@@ -23,7 +23,18 @@
   "research": "pending",
   "claims": "pending",
   "docket": "pending",
-  "gas_watch": "pending",
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/cron_health.json",
+    "out/2026-12-28/cron_incidents.json",
+    "out/2026-12-28/gaswatch_health.json",
+    "out/2026-12-28/gaswatch_incident.json",
+    "out/2026-12-28/site_signoff.txt",
+    "out/2026-12-28/view_scorecard.txt"
+   ],
+   "note": "3.7 scorecard done (EXPLOIT day). 3.6 sign-off done before 3.5 docket; rebuild docs and re-run site_signoff after the docket update."
+  },
   "selection": "pending",
   "directors_room": "pending",
   "copy": "pending",

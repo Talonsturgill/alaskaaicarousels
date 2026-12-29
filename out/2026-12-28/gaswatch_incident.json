@@ -1,0 +1,16 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-29T06:20Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as \"0]\", with Injection Compressor B down for maintenance. The collector correctly refuses the malformed value and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable rather than inferring a number, so every collection since 2026-12-28T06:12Z ends at exit 5 after verifying storage independently (7,531,844 Mcf, 57.9 percent, published). CINGSA has posted no reading for December 28th yet; the collector appends an explicit unavailable record for that day once it is past, never an inferred value.",
+ "attempts": [
+  "Read the failed job log for run 52433654621: Collect, Commit and Rebuild steps succeeded, the collector printed '2026-12-27 needs nothing, the posting on file is 2026-12-27T16:00:00' and the Surface step failed on exit 5 (CINGSA capacity fields unavailable); no code defect",
+  "Listed the last eight gaswatch.yml runs: all six since 2026-12-28T06:12Z failed the same way, the last success was 2026-12-27T22:57Z",
+  "Read the CINGSA dashboard directly at about 2026-12-29T06:20Z: Last Updated 12/27/2026 16:00 and the Available Capacity injection cell reads 0], so a dispatch would re-read the same posting",
+  "Confirmed the live page and JSON match main and the last verified reading (2026-12-27, 57.9 percent) is published; no measurement was edited"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52433654621",
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52415533761",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-29T06:17:54Z"
+}

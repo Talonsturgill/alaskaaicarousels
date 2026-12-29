@@ -1,0 +1,5 @@
+SITE SIGN-OFF: PASS, 371 pages, 18 checks
+GAS WATCH: PASS, read 2026-12-27, 145 days on record, chart present
+GAS WATCH LIVE: FAIL, checked 2026-12-29T06:17:54Z, external blocker (upstream): CINGSA's dashboard still last updated 12/27/2026 16:00 and prints the injection Available Capacity cell as "0]"; injection fields kept unavailable, storage verified and published, no reading for December 28th posted yet (gaswatch_incident.json)
+CRON HEALTH: FAIL, 9 scheduled workflows checked, gaswatch.yml red on exit 5 from the same upstream "0]" cell (cron_incidents.json, blocker upstream); every other workflow, Pages and live bytes PASS
+SITE FIXES: scripts/gaswatch_pagecheck.py now dates its check by the Alaska calendar instead of the container's UTC date, which had failed "unavailable readings are explained beside the chart" every evening after 4 p.m. Alaska while the page, built on the Alaska date, was correct
