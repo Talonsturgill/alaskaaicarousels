@@ -64,3 +64,11 @@
 - Fact-checker brief: out/2026-12-28/briefs/3-2-fact-checker-1.md -> writes out/2026-12-28/claims_s12.json (C86 up). Snapshot of the 85 existing claims: out/2026-12-28/briefs/_claims_before_s12.json.
 - NEXT: append claims_s12.json claims to claims.json (existing 85 byte-identical in content), add S12 to stories_surviving, set candidate "claims" ids, claims_check.py --date 2026-12-28; if S12 survives delete NO_DECK.md (script), record story_guard override (edition 2026-12-28, url from major_development), run_state selection done, checkpoint; then Phase 5. If S12 dies, NO LEAD stands.
 - Velocity still owes 3; sweep-3's only story went to the deck.
+## Selection locked, Phase 5 start (runner 9)
+- S12 merged: claims.json now 110 (C86 to C110 appended, 85 old ones verified unchanged vs briefs/_claims_before_s12.json), stories_surviving 12, killed +6; candidate claims ids set. claims_check PASS 110/110, 92 primary.
+- NO_DECK.md deleted (copy in session scratchpad). story_guard override recorded (edition 2026-12-28), ledger committed 8ca111814. run_state selection done; checkpoint saved.
+- P5: run_cost phase 5 marked. Weekly feedback: repo attached, read_social_feedback.py returned [] -> runs/2026-12-28/social_feedback.json must be [] at archive.
+- Deck Reel room OPEN: director_room.py init 2026-12-28 --lane deck -> out/2026-12-28/room, round brief, cap 3. Producer (velocity-producer, SCRIPT stage) briefs after Phase 6 copy.json, as on 12-25 (6-6 brief).
+- Treatment briefs: briefs/5-1-treatment-director-{1,2,3}.md (data-journalist, systems-illustrator, field-documentarian) + briefs/ctx/treatment_common.md (wording locks). Treatment-director is Read-only: main session saves each reply verbatim to out/2026-12-28/treatments/treatment-N-<lens>.md (folder exists).
+- LOCKS: SI/LLM sentences preamble only ("DOE says in the proposal"); SI = "Super Intelligence", never glossed as the rule's AI; comments "60 days after publication", no date, no FR page, no docket no.; Intertie operates at 138 kV (never "built for 345"); EO 14421 "does not name" Alaska; webinar January 27th, 2027.
+- NEXT: Phase 5 step 2 (judge treatments, synthesize, reasoning into selection.md), step 3 storyboard.md, step 4 dossier_check.
