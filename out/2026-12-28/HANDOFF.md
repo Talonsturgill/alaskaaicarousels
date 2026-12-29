@@ -72,3 +72,28 @@
 - Treatment briefs: briefs/5-1-treatment-director-{1,2,3}.md (data-journalist, systems-illustrator, field-documentarian) + briefs/ctx/treatment_common.md (wording locks). Treatment-director is Read-only: main session saves each reply verbatim to out/2026-12-28/treatments/treatment-N-<lens>.md (folder exists).
 - LOCKS: SI/LLM sentences preamble only ("DOE says in the proposal"); SI = "Super Intelligence", never glossed as the rule's AI; comments "60 days after publication", no date, no FR page, no docket no.; Intertie operates at 138 kV (never "built for 345"); EO 14421 "does not name" Alaska; webinar January 27th, 2027.
 - NEXT: Phase 5 step 2 (judge treatments, synthesize, reasoning into selection.md), step 3 storyboard.md, step 4 dossier_check.
+## Phase 5 steps 2 to 4, Phase 6 step 1 (runner 10)
+- P5 done: winner treatment 3 rebuilt on 4 rendering systems (akthree DEM terrain 01/03/06, akengrave 02/05/07 + accents 04/08, vector chart 04/08, star field 09); NO hardware drawn (line is a drafting rule, ends only, no route). Organs from 1 (02 quote, 04 date axis, 05 fork, 08 calendar + BP-1) and 2 (software has no shape, C98/C99 row). Reasoning: selection.md "Phase 5 synthesis".
+- LOCKED: out/2026-12-28/storyboard.md (header, claims index, CRAFT PLAN, 9 dossiers). dossier_check PASS 9/9. Masterful depth 03 (built first); tonal peak 03, darkest 09; 06 is the declared BREATHER (slide body needs data-breather). New deck module to build: assets/js/akrailbelt.js (RB, world only). Cover: `69 kV` / `DOE's draft rule` / `now names Alaska.`; close ask `Should DOE define SI before the rule is final?`.
+- Not printed on slides: C87, C88, C89, C106 (caption/first comment may use C87 to C89; C106 stays out). No deadline date anywhere.
+- run_state directors_room done; checkpoint saved; run_cost phase 6 marked.
+- P6 step 1: voice_mode voice false (house voice). Burns at out/2026-12-28/caption_burns.txt. Assignments: director 1 DEFINITION SUBVERSION / INVERTED PYRAMID / FORK; director 2 MAP MOVE / COUNTDOWN / STAKE. Briefs out/2026-12-28/briefs/6-2-caption-director-{1,2}.md + ctx/caption_room_common.md.
+- Directors are Read-only: main session saves each reply verbatim to out/2026-12-28/caption_room/director-{1,2}.md (folder exists).
+- NEXT: Phase 6 step 3 prep (caption_check each candidate into caption_room/machine_checks.md, then the caption-critic brief). Deck Reel producer (SCRIPT stage) brief after copy.json, as on 12-25.
+## Phase 6 step 3 prep (runner 11)
+- Candidates extracted: out/2026-12-28/caption_room/candidate-{A,B}.txt, .summary, instagram-{A,B}.txt (A = director-1 DEFINITION SUBVERSION/INVERTED PYRAMID/FORK, B = director-2 MAP MOVE/COUNTDOWN/STAKE).
+- caption_check --ledger --deck-summary: A PASS 879 chars hook 83, B PASS 876 chars hook 107, 0 fails 0 warns (caption_report-{A,B}.json). caption_gate rewrite=False 0 blocks on li/fb/threads/tiktok/ig both. IG words A 42, B 51. No burn clash.
+- Judgement points for the critic recorded in caption_room/machine_checks.md (C109 "about twice", B's unattributed C94, B "published December 29th", A's close near slide 09's ask). Hashtags: No.54 set in both (brand.yaml lists none).
+- Brief: out/2026-12-28/briefs/6-3-caption-critic-1.md. Critic is read-only: main session saves its JSON verbatim to out/2026-12-28/caption_room/critic.json.
+- NEXT: Phase 6 step 3 apply the verdict (or step 3 rerun on "neither"), then step 4 copywriter brief. Deck Reel producer SCRIPT brief after copy.json.
+## Phase 6 step 3, critic said "neither" (runner 12)
+- critic.json: both A and B fail anti-template (A echoes Dec 16th DEFINITION SUBVERSION + FORK and stacked lines; B's hook swaps nouns in Dec 17th MAP MOVE, summary in Dec 27th).
+- review-room: open, review 1.2 percent of run (round stops at 7). The one allowed rerun is briefed.
+- Rerun brief: out/2026-12-28/briefs/6-3-caption-director-1.md. Reassigned THE ABSURD DETAIL / ZOOM / NEW: THE TEST CASE (none in ledger windows; "test case" never shipped). Claims C88 (94 pages), C96 (SI undefined), C108/C109 verified.
+- Director is Read-only: main session saves its reply verbatim to out/2026-12-28/caption_room/director-3.md.
+- NEXT: Phase 6 step 3 finish: extract candidate-C, caption_check --ledger --deck-summary, caption_gate, then apply as winner if PASS (no second critic round; on fail the showrunner fixes under the same laws), then step 4 copywriter brief.
+## Phase 6 step 3 finish, step 4 brief (runner 13)
+- Candidate C (director-3.md, ABSURD DETAIL / ZOOM / NEW: THE TEST CASE) is the WINNER, no second critic round. Two showrunner truth fixes noted in caption_room/machine_checks.md ("the draft's bulk-power definition"; dropped "from Willow to Healy").
+- LOCKED: out/2026-12-28/caption.txt (857 chars, hook 89, caption_check PASS, report caption_report.json and caption_room/caption_report-C.json), caption_room/candidate-C.summary (deck summary), caption_room/instagram-C.txt (44 words). caption_gate 0 blocks on li/fb/threads/tiktok/ig.
+- Copywriter brief: out/2026-12-28/briefs/6-4-copywriter-1.md. Copywriter is Read-only: main session saves its JSON verbatim to out/2026-12-28/copywriter.json.
+- NEXT: Phase 6 step 5/6: build copy.json from copywriter.json (post_copy == caption.txt byte for byte, caption_meta, search_title, instagram_caption, voice false), style_lint first_comment, caption_check --copy LAST; then run_state copy done + checkpoint; then deck Reel producer SCRIPT brief.

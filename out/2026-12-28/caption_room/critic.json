@@ -1,0 +1,31 @@
+{
+ "winner": "neither",
+ "verdicts": {
+  "A": {
+   "passes": false,
+   "fails": [
+    "ANTI-TEMPLATE. A pairs DEFINITION SUBVERSION with a FORK close, the same pairing December 16th shipped (No.139). Its body is a stack of one-sentence paragraphs, the same stacked proof block the critic flagged on December 16th as an echo. INVERTED PYRAMID last shipped December 23rd. A reader who saw last week's posts can predict this shape.",
+    "ANTI-TEMPLATE. The deck summary opens 'The slides hold'. That is the same head as December 24th's 'The slides show' and December 25th's 'The slides follow', and close to December 3rd's burned 'The slides set'.",
+    "COMMITTED CRAFT. No word gets subverted. 'Bulk-power system now includes 69 kV lines in Alaska' reports a change to a definition. It never shows the term meaning something other than what a reader assumes, so the named move is only gestured at.",
+    "COMMITTED CRAFT. The FORK close repeats slide 09's ask ('Should DOE define SI before the rule is final?') with a second option bolted on. It says again what the deck already asks and adds nothing.",
+    "TRUE AND SPECIFIC. 'DOE's sentence naming Alaska and the Intertie' reads as if DOE's definition names the Intertie. C90 names Alaska only. The Intertie comes from AEA's page (C108, C109).",
+    "Judged and cleared. 'twice' holds because 138 is exactly 2 x 69 and slide 03 prints 'twice'. 'only transactions' holds under C93's definition read with C94 and matches slide 04's headline. The SI sentences keep the preamble attribution and the 'may qualify' and 'merely' hedges. House rules pass per machine_checks."
+   ]
+  },
+  "B": {
+   "passes": false,
+   "fails": [
+    "ANTI-TEMPLATE. The hook swaps the nouns in December 17th's MAP MOVE hook, '35 miles of subsea cable would cross Cook Inlet between converter stations near Beluga and Soldotna'. Same move, same miles as the first word, same A-to-B route, and its hook_type is a match. It shipped eleven days ago, inside the last 12.",
+    "ANTI-TEMPLATE. The deck summary 'Each slide sits on one line drawn from Willow to Healy, carrying the definition, the date test...' swaps the nouns in December 27th's 'Every frame is one Alaska map carrying Section 1205, ...'. December 27th is the newest entry in the ledger.",
+    "COMMITTED CRAFT. COUNTDOWN is only half there. The dates sit in one middle paragraph (August 26th, January 27th, 2027, then the 60 days), and then the SI paragraph follows. The clock never drives toward the close. MAP MOVE never walks the line after the hook. Willow and Healy come back only in the deck summary.",
+    "TRUE AND SPECIFIC. 'Gear acquired or installed earlier faces no requirements' states C94 as a settled fact about a draft. C94 is DOE describing its own proposal, so it needs 'DOE says' or 'the proposal sets no requirements for'.",
+    "TRUE AND SPECIFIC, minor. 'The draft published December 29th names Alaska' parses badly at first read. It also rests on the scheduled publication date in C86 (filed December 28th). The lock allows the date, but the sentence needs rebuilding.",
+    "Judged and cleared. The close extends slide 09 to a Railbelt operating case on the line between C95 and C97. It asserts no fact and is a real debatable question. 'twice' holds as in A. EO 14421 'didn't' name Alaska fits C91. House rules pass per machine_checks."
+   ]
+  }
+ },
+ "one_fix": "",
+ "deck_summary": "",
+ "instagram_caption": "",
+ "if_neither": "Both candidates fail the anti-template bar. A repeats December 16th's move and close and its stacked-paragraph form, and B's hook and deck summary swap the nouns in December 17th and December 27th. Reassign THE ABSURD DETAIL as the opening (last used December 5th, outside the six-run window) on the ZOOM structure (last used December 22nd), with a fresh close named NEW: THE TEST CASE. Open on the number and the detail together, for example '94 pages of DOE's draft grid rule spell SI as Super Intelligence and don't define it' (C88, C96). Zoom out from one 170-mile Intertie at 138 kV (C108, C109) to Alaska written into the 69 kV definition where August's order named none of the three (C90, C91), then come back down to the SI sentence with 'DOE says in the proposal' and both hedges (C95, C97). Close on B's advisory-software question, which can stay word for word because it extends slide 09 and doesn't repeat it. Write the deck summary as a plain list of contents that doesn't open 'The slides' and doesn't use 'Every frame' or 'Each slide' with 'carrying'. Why this move: the deck argues that the map question is settled and the open fight is one undefined phrase, and a federal grid rule that spells out Super Intelligence without defining it is the one detail a stranger would repeat, which neither candidate opened on."
+}

@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+#mark{left:96px;top:80px;font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:30px;letter-spacing:.04em;color:#F4F8FF;font-variation-settings:"opsz" 36}
+#kicker{left:96px;top:124px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+#num{left:90px;top:162px;width:620px;height:222px;font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:230px;line-height:.9;letter-spacing:-.03em;color:#F4F8FF;white-space:nowrap}
+#head{left:96px;top:400px;width:840px;height:190px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:88px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+.gold{color:#FFC72C}
+#lab{left:88px;top:832px;padding:4px 10px;background:rgba(11,27,58,.82);font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="mark">{{1.wordmark}}</div>
+<div class="t" id="kicker">{{1.kicker}}</div>
+<div class="t" id="num">{{1.numeral}}</div>
+<div class="t" id="head">{{1.headline}}</div>
+<div class="t" id="lab">{{1.label}}</div>
+<div class="t mono" id="count"><span id="pg">01</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>{{fx.site}}</div>
+<div class="t mono coord" data-decorative>{{fx.coord_willow}}</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script type="module">
+/* SLIDE 01, THE COVER. Telephoto from the snow at Willow, 2 m up, bearing 341
+ * toward Denali 155 km off, at blue hour on December 29th. The sun is just under
+ * Willow's horizon at az 146, so in the camera's own frame its light reaches only
+ * what the earth's curve tilts toward it: the high south faces of the range take
+ * rose, the lowland stays in cool lee under the twilight sky. Near the lens the
+ * wind has carved the snow into sastrugi (fbm displacement within 400 m), lit
+ * only by the bright southern sky, and the thin-lens pull softens them. */
+const SEED = RB.SEED + 1;
+const CAM = { lat: 61.7472, lon: -150.0375, alt: 64, brg: 341, vfov: 14, pitch: 0.9 };
+const D2R = Math.PI / 180;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('num'), { min: 210, max: 240, maxLines: 1, authored: true });
+  AK.fitText($('head'), { min: 84, max: 96, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  const art = $('art'), cx = art.getContext('2d');
+  const rnd = AK.rng(SEED);
+  await RB.load('@@ASSETS@@');
+  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 2;
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  const sun = RB.sun(CAM.lat, CAM.lon, '2026-12-29T10:10-09:00');
+  const F = RB.focal(CAM);
+
+  /* the blue-hour sky: cobalt under all type, the twilight band low, no stars in any text rect */
+  const sky = document.createElement('canvas'); sky.width = 2160; sky.height = 2700;
+  const sg = sky.getContext('2d'); sg.scale(2, 2);
+  const g0 = sg.createLinearGradient(0, 0, 0, 770);
+  g0.addColorStop(0, '#0B1B3A'); g0.addColorStop(0.766, '#16294F'); g0.addColorStop(0.93, '#2A4573'); g0.addColorStop(1, '#3B5A8C');
+  sg.fillStyle = g0; sg.fillRect(0, 0, 1080, 1350);
+  /* a few faint stars, right of x 1000 and above y 110 only: outside every text rect */
+  const starPts = [];
+  for (let i = 0; i < 14; i++) { const x = 1004 + rnd() * 70, y = 12 + rnd() * 92; starPts.push([x, y]);
+    sg.fillStyle = 'rgba(216,226,238,' + (0.35 + 0.4 * rnd()).toFixed(2) + ')'; sg.beginPath(); sg.arc(x, y, 0.6 + rnd() * 0.7, 0, Math.PI * 2); sg.fill(); }
+
+  let painted = false;
+  if (AKT.webglOK()) painted = await gpu();
+  if (!painted) cpu2d();
+
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const pts = RB.line(cx, 1);
+  RB.declareLine(1, pts);
+  /* the snow terminal dot at Willow, where the line enters */
+  cx.fillStyle = '#0A1426'; cx.beginPath(); cx.arc(96, 812, 8, 0, Math.PI * 2); cx.fill();
+  cx.fillStyle = '#E6EDF6'; cx.beginPath(); cx.arc(96, 812, 6, 0, Math.PI * 2); cx.fill();
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  async function gpu() {
+    const R = AKT.setup(art, { w: 1080, h: 1350, exposure: 1.0, bg: 0x000000, supersample: 3, softShadows: 5 });
+    const cam = R.camera;
+    cam.fov = CAM.vfov; cam.near = 4; cam.far = 240000; cam.updateProjectionMatrix();
+    const b = CAM.brg * D2R, p = CAM.pitch * D2R;
+    cam.position.set(0, CAM.alt, 0);
+    cam.lookAt(Math.sin(b) * Math.cos(p) * 1000, CAM.alt + Math.sin(p) * 1000, -Math.cos(b) * Math.cos(p) * 1000);
+    cam.updateMatrixWorld(true);
+    RB.expFog(THREE);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#3B5A8C'), 0.0000045);
+
+    /* sastrugi: wind-carved drifts, long along a northerly wind, only near the lens */
+    const relief = (d, brg) => {
+      if (d > 400) return 0;
+      const x = d * Math.sin(brg * D2R), z = d * Math.cos(brg * D2R);
+      const v = AK.fbm2(x * 0.035 + 0.4 * AK.fbm2(z * 0.02, x * 0.02), z * 0.11, { octaves: 5 });
+      return 0.26 * v * (1 - d / 400);
+    };
+    const fan = RB.fan(THREE, CAM, { cols: 720, rows: 1100, near: 12, far: 230000, hfov: 11.5, margin: 1.5, relief });
+    const geo = fan.geometry, n = fan.cols * fan.rows, nrm = geo.getAttribute('normal').array;
+    const col = new Float32Array(n * 3);
+    const cSnow = new THREE.Color('#E6EDF6'), cWood = new THREE.Color('#141E30'), cRock = new THREE.Color('#2A3140'), t = new THREE.Color();
+    for (let k = 0; k < n; k++) {
+      const lon = fan.lonlat[k * 2], lat = fan.lonlat[k * 2 + 1], h = fan.height[k], d = fan.dist[k];
+      const slope = Math.acos(Math.min(1, Math.max(-1, nrm[k * 3 + 1]))) / D2R;
+      const m = AK.fbm2(lon * 110, lat * 230, { octaves: 5 }) * 0.45 + 0.5 + 0.34 * AK.fbm2(lon * 22, lat * 46, { octaves: 3 });
+      const wood = (d > 700 && h < 400 && slope < 10) ? Math.max(0, Math.min(1, (m - 0.5) * 8)) : 0;
+      t.copy(cSnow).lerp(cWood, wood * 0.9);
+      if (slope > 34 && d > 20000) t.lerp(cRock, Math.min(1, (slope - 34) / 18) * 0.8);
+      col[k * 3] = t.r; col[k * 3 + 1] = t.g; col[k * 3 + 2] = t.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0 }));
+    land.userData.edgeShown = true;
+    AKT.add(R, land);
+
+    /* the far shore's black spruce: 2,400 cones, 0.8 to 2.2 km, never lit, only silhouette */
+    const cone = new THREE.ConeGeometry(1, 1, 7); cone.translate(0, 0.5, 0);
+    const trees = new THREE.InstancedMesh(cone, new THREE.MeshStandardMaterial({ color: '#0A1426', roughness: 1 }), 2400);
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), AX = new THREE.Vector3(0, 0, 1);
+    let placed = 0;
+    for (let tries = 0; placed < 2400 && tries < 40000; tries++) {
+      const brg = CAM.brg - 7 + 14 * rnd(), d = 800 + 1400 * Math.pow(rnd(), 0.7);
+      const q = RB.dest(CAM.lat, CAM.lon, brg, d), h = RB.heightAt(q[1], q[0]);
+      const m = AK.fbm2(q[1] * 300, q[0] * 640, { octaves: 3 });
+      if (m < -0.25) continue;                                  // clearings in the stand
+      const loc = RB.local(CAM, q[1], q[0], h), ht = 6 + 9 * rnd();
+      V.set(loc[0], loc[1] - 0.3, loc[2]); Sc.set(ht * 0.15, ht, ht * 0.15);
+      Q.setFromAxisAngle(AX, (rnd() - 0.5) * 0.1);
+      trees.setMatrixAt(placed++, M4.compose(V, Q, Sc));
+    }
+    trees.count = placed;
+    AKT.add(R, trees);
+
+    /* the key: the sun's own direction in the camera frame, rose, shadows fitted to the range */
+    const S = RB.sunDir(sun);
+    const key = new THREE.DirectionalLight('#F2B9A2', 9);
+    const rb = CAM.brg * D2R, tgt = new THREE.Object3D();
+    tgt.position.set(Math.sin(rb) * 150000, 2000, -Math.cos(rb) * 150000); R.scene.add(tgt);
+    key.target = tgt; key.position.set(tgt.position.x + S[0] * 300000, tgt.position.y + S[1] * 300000, tgt.position.z + S[2] * 300000);
+    key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+    const sc = key.shadow.camera; sc.left = -70000; sc.right = 70000; sc.top = 20000; sc.bottom = -20000; sc.near = 100000; sc.far = 500000;
+    key.shadow.bias = -0.0005; key.shadow.normalBias = 60;
+    R.scene.add(key);
+    /* the twilight dome, and the bright southern sky as a soft cool fill that models the drifts */
+    R.scene.add(new THREE.HemisphereLight('#3B5A8C', '#0B1B3A', 1.7));
+    const fill = new THREE.DirectionalLight('#8FA6CC', 1.1);
+    fill.position.set(Math.sin(165 * D2R) * 1000, 170, -Math.cos(165 * D2R) * 1000); R.scene.add(fill);
+
+    const shot = await AKT.snapshot(R);
+    if (!shot.ok) return false;
+    const msk = await RB.coverage(AKT, THREE, R, [land, trees]);
+    RB.underSky(cx, msk, sky);
+    /* thin lens: the range at infinity sharp, the near drifts soft (9 device px at the bottom edge) */
+    RB.rowBlur(cx, y => {
+      const ang = -CAM.pitch * D2R + Math.atan((y - 675) / F);
+      if (ang <= 0.0004) return 0;
+      const d = 2 / Math.tan(ang);
+      return d > 30000 ? 0 : Math.min(9, 9 * (1 / d - 1 / 30000) / (1 / 14 - 1 / 30000));
+    }, [0, 2, 5, 9]);
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.05, saturation: 1.0, contrast: 1.03, filmic: false });
+    /* the summit, from the gazetteer point through the live camera */
+    const dn = RB.local(CAM, -151.0062617, 63.0691018, 6190);
+    const v = new THREE.Vector3(dn[0], dn[1], dn[2]).project(cam);
+    window.__akAssert = window.__akAssert || [];
+    window.__akAssert.push({ what: "Denali's summit lands at y 590 to 620, the right-third focal point", expect: 605, actual: (1 - v.y) * 675, tol: 15, unit: 'px' });
+    window.__akMotifs = (window.__akMotifs || []).concat([{ what: "Denali's summit catching first light", rect: [Math.round((v.x + 1) * 540) - 60, Math.round((1 - v.y) * 675) - 6, 120, 40] }]);
+    return true;
+  }
+
+  function cpu2d() {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sky, 0, 0);
+    const v = RB.view(CAM, { y0: 590, h: 760, sun, steps: 800, near: 12 });
+    const img = cx.getImageData(0, 1180, 2160, 1520), d = img.data;
+    for (let y = 0; y < 1520; y++) for (let x = 0; x < 2160; x++) {
+      const k = (y >> 1) * 1080 + (x >> 1); if (v.sky[k]) continue;
+      const L = 0.22 + 0.6 * v.lit[k], hz = 1 - Math.exp(-v.dist[k] * 0.0000045), o = (y * 2160 + x) * 4;
+      d[o] = 120 * L * (1 - hz) + 59 * hz; d[o + 1] = 140 * L * (1 - hz) + 90 * hz; d[o + 2] = 180 * L * (1 - hz) + 140 * hz;
+    }
+    cx.putImageData(img, 0, 1180);
+  }
+
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+</script>
+</body></html>
