@@ -1,0 +1,1205 @@
+{
+ "transcript_usd": 173.67,
+ "cli_total_usd": null,
+ "outside_transcripts_usd": null,
+ "price_rows_to_check": [],
+ "unpriced_models": [],
+ "calls": 2621,
+ "review_usd": 19.42,
+ "review_share": 0.112,
+ "review_cap": 0.1,
+ "fact_check_usd": 6.72,
+ "main_context": {
+  "peak": 302327,
+  "mean": 181983,
+  "compactions": [
+   {
+    "at": "2026-12-29T08:15:11.190Z",
+    "pre_tokens": 304473,
+    "post_tokens": 22271,
+    "trigger": "auto"
+   },
+   {
+    "at": "2026-12-29T10:09:45.775Z",
+    "pre_tokens": 306809,
+    "post_tokens": 23874,
+    "trigger": "auto"
+   }
+  ]
+ },
+ "by_phase": {
+  "before first phase": {
+   "calls": 8,
+   "usd": 1.32,
+   "input": 16,
+   "write_5m": 63742,
+   "write_1h": 77088,
+   "read": 423296,
+   "output": 2145,
+   "thinking": 334,
+   "web_search": 0
+  },
+  "0": {
+   "calls": 11,
+   "usd": 0.51,
+   "input": 21,
+   "write_5m": 20703,
+   "write_1h": 2749,
+   "read": 990928,
+   "output": 7476,
+   "thinking": 1416,
+   "web_search": 0
+  },
+  "1": {
+   "calls": 4,
+   "usd": 0.15,
+   "input": 9,
+   "write_5m": 6485,
+   "write_1h": 0,
+   "read": 419628,
+   "output": 1529,
+   "thinking": 468,
+   "web_search": 0
+  },
+  "2": {
+   "calls": 99,
+   "usd": 5.01,
+   "input": 197,
+   "write_5m": 551579,
+   "write_1h": 6816,
+   "read": 5565796,
+   "output": 47884,
+   "thinking": 11239,
+   "web_search": 0
+  },
+  "3.7": {
+   "calls": 168,
+   "usd": 8.69,
+   "input": 329,
+   "write_5m": 415592,
+   "write_1h": 59248,
+   "read": 17780041,
+   "output": 116034,
+   "thinking": 25017,
+   "web_search": 0
+  },
+  "3": {
+   "calls": 26,
+   "usd": 2.98,
+   "input": 52,
+   "write_5m": 261172,
+   "write_1h": 4698,
+   "read": 1922640,
+   "output": 54046,
+   "thinking": 11106,
+   "web_search": 0
+  },
+  "3.5": {
+   "calls": 54,
+   "usd": 2.48,
+   "input": 104,
+   "write_5m": 112394,
+   "write_1h": 2351,
+   "read": 5952460,
+   "output": 32346,
+   "thinking": 10319,
+   "web_search": 0
+  },
+  "4.6": {
+   "calls": 35,
+   "usd": 1.76,
+   "input": 66,
+   "write_5m": 56033,
+   "write_1h": 0,
+   "read": 5180360,
+   "output": 21997,
+   "thinking": 5395,
+   "web_search": 0
+  },
+  "3.55": {
+   "calls": 3,
+   "usd": 0.12,
+   "input": 6,
+   "write_5m": 2494,
+   "write_1h": 0,
+   "read": 453138,
+   "output": 1006,
+   "thinking": 91,
+   "web_search": 0
+  },
+  "3.56": {
+   "calls": 218,
+   "usd": 11.26,
+   "input": 432,
+   "write_5m": 607258,
+   "write_1h": 13678,
+   "read": 29714844,
+   "output": 86694,
+   "thinking": 24862,
+   "web_search": 0
+  },
+  "13.7": {
+   "calls": 181,
+   "usd": 12.54,
+   "input": 359,
+   "write_5m": 689441,
+   "write_1h": 49393,
+   "read": 26497271,
+   "output": 130515,
+   "thinking": 36500,
+   "web_search": 0
+  },
+  "5": {
+   "calls": 100,
+   "usd": 13.02,
+   "input": 193,
+   "write_5m": 832142,
+   "write_1h": 46181,
+   "read": 13468467,
+   "output": 240934,
+   "thinking": 151195,
+   "web_search": 0
+  },
+  "6": {
+   "calls": 449,
+   "usd": 33.4,
+   "input": 908,
+   "write_5m": 2156844,
+   "write_1h": 141112,
+   "read": 55690228,
+   "output": 430301,
+   "thinking": 193676,
+   "web_search": 0
+  },
+  "8": {
+   "calls": 1177,
+   "usd": 74.86,
+   "input": 2496,
+   "write_5m": 4931375,
+   "write_1h": 260037,
+   "read": 118975634,
+   "output": 991569,
+   "thinking": 365490,
+   "web_search": 0
+  },
+  "11": {
+   "calls": 79,
+   "usd": 5.08,
+   "input": 157,
+   "write_5m": 365501,
+   "write_1h": 11742,
+   "read": 7896965,
+   "output": 50051,
+   "thinking": 17652,
+   "web_search": 0
+  },
+  "12": {
+   "calls": 9,
+   "usd": 0.49,
+   "input": 18,
+   "write_5m": 19728,
+   "write_1h": 368,
+   "read": 1035312,
+   "output": 6639,
+   "thinking": 2680,
+   "web_search": 0
+  }
+ },
+ "by_agent": {
+  "main": {
+   "calls": 152,
+   "usd": 22.84,
+   "input": 305,
+   "write_5m": 0,
+   "write_1h": 675461,
+   "read": 26985589,
+   "output": 103593,
+   "thinking": 11047,
+   "web_search": 0
+  },
+  "phase-runner": {
+   "calls": 1272,
+   "usd": 72.7,
+   "input": 2584,
+   "write_5m": 4472316,
+   "write_1h": 0,
+   "read": 158124216,
+   "output": 935374,
+   "thinking": 311978,
+   "web_search": 0,
+   "spawns": 34
+  },
+  "scout": {
+   "calls": 467,
+   "usd": 24.39,
+   "input": 934,
+   "write_5m": 1551641,
+   "write_1h": 0,
+   "read": 56997896,
+   "output": 261293,
+   "thinking": 72391,
+   "web_search": 0,
+   "spawns": 10
+  },
+  "fact-checker": {
+   "calls": 62,
+   "usd": 6.72,
+   "input": 124,
+   "write_5m": 805158,
+   "write_1h": 0,
+   "read": 3078464,
+   "output": 103739,
+   "thinking": 31934,
+   "web_search": 0,
+   "spawns": 8
+  },
+  "treatment-director": {
+   "calls": 39,
+   "usd": 6.34,
+   "input": 78,
+   "write_5m": 556014,
+   "write_1h": 0,
+   "read": 3751089,
+   "output": 140525,
+   "thinking": 106726,
+   "web_search": 0,
+   "spawns": 3
+  },
+  "caption-director": {
+   "calls": 21,
+   "usd": 3.02,
+   "input": 42,
+   "write_5m": 365813,
+   "write_1h": 0,
+   "read": 1123532,
+   "output": 48370,
+   "thinking": 40078,
+   "web_search": 0,
+   "spawns": 3
+  },
+  "caption-critic": {
+   "calls": 7,
+   "usd": 0.82,
+   "input": 14,
+   "write_5m": 114254,
+   "write_1h": 0,
+   "read": 374794,
+   "output": 8598,
+   "thinking": 5662,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "copywriter": {
+   "calls": 5,
+   "usd": 0.87,
+   "input": 10,
+   "write_5m": 116614,
+   "write_1h": 0,
+   "read": 183427,
+   "output": 12611,
+   "thinking": 8648,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "velocity-producer": {
+   "calls": 379,
+   "usd": 16.34,
+   "input": 766,
+   "write_5m": 866230,
+   "write_1h": 0,
+   "read": 29964777,
+   "output": 300842,
+   "thinking": 133770,
+   "web_search": 0,
+   "spawns": 9
+  },
+  "pixel-critic": {
+   "calls": 102,
+   "usd": 8.57,
+   "input": 264,
+   "write_5m": 969508,
+   "write_1h": 0,
+   "read": 4421370,
+   "output": 141795,
+   "thinking": 45533,
+   "web_search": 0,
+   "spawns": 12
+  },
+  "naive-viewer": {
+   "calls": 6,
+   "usd": 0.33,
+   "input": 12,
+   "write_5m": 47656,
+   "write_1h": 0,
+   "read": 128539,
+   "output": 3433,
+   "thinking": 375,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "critic-swipe": {
+   "calls": 9,
+   "usd": 0.84,
+   "input": 18,
+   "write_5m": 110319,
+   "write_1h": 0,
+   "read": 424790,
+   "output": 10222,
+   "thinking": 4591,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "critic-craft": {
+   "calls": 9,
+   "usd": 1.19,
+   "input": 18,
+   "write_5m": 137232,
+   "write_1h": 0,
+   "read": 551680,
+   "output": 19458,
+   "thinking": 12211,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "room-moderator": {
+   "calls": 4,
+   "usd": 0.26,
+   "input": 8,
+   "write_5m": 26270,
+   "write_1h": 0,
+   "read": 44031,
+   "output": 6029,
+   "thinking": 1802,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "director": {
+   "calls": 17,
+   "usd": 1.03,
+   "input": 34,
+   "write_5m": 76638,
+   "write_1h": 0,
+   "read": 723137,
+   "output": 25324,
+   "thinking": 10831,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "video-judge": {
+   "calls": 52,
+   "usd": 5.49,
+   "input": 104,
+   "write_5m": 622312,
+   "write_1h": 0,
+   "read": 3921790,
+   "output": 79508,
+   "thinking": 52655,
+   "web_search": 0,
+   "spawns": 4
+  },
+  "flow-critic": {
+   "calls": 7,
+   "usd": 0.53,
+   "input": 20,
+   "write_5m": 65911,
+   "write_1h": 0,
+   "read": 207092,
+   "output": 7849,
+   "thinking": 2919,
+   "web_search": 0,
+   "spawns": 1
+  },
+  "scorer": {
+   "calls": 11,
+   "usd": 1.39,
+   "input": 28,
+   "write_5m": 188597,
+   "write_1h": 0,
+   "read": 960795,
+   "output": 12603,
+   "thinking": 4289,
+   "web_search": 0,
+   "spawns": 1
+  }
+ },
+ "by_model": {
+  "claude-opus-5-6": {
+   "calls": 152,
+   "usd": 22.84,
+   "input": 305,
+   "write_5m": 0,
+   "write_1h": 675461,
+   "read": 26985589,
+   "output": 103593,
+   "thinking": 11047,
+   "web_search": 0
+  },
+  "claude-opus-5-5": {
+   "calls": 2469,
+   "usd": 150.83,
+   "input": 5058,
+   "write_5m": 11092483,
+   "write_1h": 0,
+   "read": 264981419,
+   "output": 2117573,
+   "thinking": 846393,
+   "web_search": 0
+  }
+ },
+ "phase_marks": [
+  {
+   "phase": "0",
+   "t": 1798524268.601909,
+   "at": "2026-12-29T06:04:28+00:00"
+  },
+  {
+   "phase": "1",
+   "t": 1798524408.025244,
+   "at": "2026-12-29T06:06:48+00:00"
+  },
+  {
+   "phase": "2",
+   "t": 1798524447.282377,
+   "at": "2026-12-29T06:07:27+00:00"
+  },
+  {
+   "phase": "3.7",
+   "t": 1798524803.061154,
+   "at": "2026-12-29T06:13:23+00:00"
+  },
+  {
+   "phase": "3",
+   "t": 1798525567.672559,
+   "at": "2026-12-29T06:26:07+00:00"
+  },
+  {
+   "phase": "3.5",
+   "t": 1798526057.078414,
+   "at": "2026-12-29T06:34:17+00:00"
+  },
+  {
+   "phase": "4.6",
+   "t": 1798526325.079837,
+   "at": "2026-12-29T06:38:45+00:00"
+  },
+  {
+   "phase": "3.55",
+   "t": 1798526523.352017,
+   "at": "2026-12-29T06:42:03+00:00"
+  },
+  {
+   "phase": "3.56",
+   "t": 1798526538.055009,
+   "at": "2026-12-29T06:42:18+00:00"
+  },
+  {
+   "phase": "13.7",
+   "t": 1798527598.772586,
+   "at": "2026-12-29T06:59:58+00:00"
+  },
+  {
+   "phase": "5",
+   "t": 1798529913.987521,
+   "at": "2026-12-29T07:38:33+00:00"
+  },
+  {
+   "phase": "6",
+   "t": 1798531648.681809,
+   "at": "2026-12-29T08:07:28+00:00"
+  },
+  {
+   "phase": "8",
+   "t": 1798534420.366235,
+   "at": "2026-12-29T08:53:40+00:00"
+  },
+  {
+   "phase": "11",
+   "t": 1798539796.608756,
+   "at": "2026-12-29T10:23:16+00:00"
+  },
+  {
+   "phase": "12",
+   "t": 1798540274.197662,
+   "at": "2026-12-29T10:31:14+00:00"
+  }
+ ],
+ "run_id": "2026-12-28",
+ "session": "658976bb-0143-562f-9483-f8aea11b6a4b",
+ "remote_session": "session_0169DKhhASzqRr2KFJeYu16t",
+ "generated_at": "2026-12-29T10:31:53+00:00",
+ "spawns_costliest": [
+  {
+   "agent": "phase-runner",
+   "description": "Phase 7 art build",
+   "calls": 169,
+   "usd": 13.32,
+   "peak_context": 303934,
+   "output": 181619,
+   "images_read": 27,
+   "tool_result_est_tokens": 185500,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/.claude/skills/carousel-engine/SKILL.md",
+     "chars": 84422,
+     "images": 0,
+     "est_tokens": 21105
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+     "chars": 68128,
+     "images": 0,
+     "est_tokens": 17032
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/out/2026-12-28/storyboard.md",
+     "chars": 53240,
+     "images": 0,
+     "est_tokens": 13310
+    },
+    {
+     "tool": "Read",
+     "input": "/root/.claude/projects/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b/tool-results/bdfsyjb0a.txt",
+     "chars": 42681,
+     "images": 0,
+     "est_tokens": 10670
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Art fix round 1, engraved slides",
+   "calls": 171,
+   "usd": 10.05,
+   "peak_context": 303396,
+   "output": 126052,
+   "images_read": 52,
+   "tool_result_est_tokens": 145719,
+   "heaviest": [
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28; python3 -c \" import json for f,keep in [('pixel_r1_s02-03.json',[2]),('p",
+     "chars": 27860,
+     "images": 0,
+     "est_tokens": 6965
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat assets/js/akrailbelt.js",
+     "chars": 23234,
+     "images": 0,
+     "est_tokens": 5808
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat prompts/run/phase_8.md",
+     "chars": 15028,
+     "images": 0,
+     "est_tokens": 3757
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 1,56p prompts/run/START.md; sed -n 580,712p prompts/run/START.md",
+     "chars": 12703,
+     "images": 0,
+     "est_tokens": 3175
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Art fix round 1, 3D slides",
+   "calls": 76,
+   "usd": 5.55,
+   "peak_context": 266617,
+   "output": 79366,
+   "images_read": 21,
+   "tool_result_est_tokens": 77363,
+   "heaviest": [
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/briefs/results && cat pixel_r1_s01.json; python3 -c \" import json for f i",
+     "chars": 24291,
+     "images": 0,
+     "est_tokens": 6072
+    },
+    {
+     "tool": "Bash",
+     "input": "sed -n 140,417p assets/js/akrailbelt.js",
+     "chars": 15360,
+     "images": 0,
+     "est_tokens": 3840
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/slides_src && sed -n 1,252p slide-03.html",
+     "chars": 15314,
+     "images": 0,
+     "est_tokens": 3828
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28 && cat slides_src/build.py; cat slides_src/slide-01.html",
+     "chars": 13936,
+     "images": 0,
+     "est_tokens": 3484
+    }
+   ]
+  },
+  {
+   "agent": "scout",
+   "description": "Widening velocity sweep 3",
+   "calls": 79,
+   "usd": 5.38,
+   "peak_context": 276254,
+   "output": 49378,
+   "images_read": 10,
+   "tool_result_est_tokens": 127012,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/root/.claude/projects/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b/tool-results/webfetch-179852848",
+     "chars": 294,
+     "images": 10,
+     "est_tokens": 16073
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told.json",
+     "chars": 60619,
+     "images": 0,
+     "est_tokens": 15154
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told_deck.txt",
+     "chars": 30118,
+     "images": 0,
+     "est_tokens": 7529
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/scouts/sweep-2.json",
+     "chars": 23509,
+     "images": 0,
+     "est_tokens": 5877
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Phase 5 synthesis and storyboard",
+   "calls": 38,
+   "usd": 4.47,
+   "peak_context": 279035,
+   "output": 90647,
+   "images_read": 0,
+   "tool_result_est_tokens": 86346,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+     "chars": 68128,
+     "images": 0,
+     "est_tokens": 17032
+    },
+    {
+     "tool": "Bash",
+     "input": "sed -n 3,160p runs/2026-12-27/storyboard.md | cut -c1-600",
+     "chars": 25633,
+     "images": 0,
+     "est_tokens": 6408
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/out/2026-12-28/treatments/treatment-3-field-documentarian.md",
+     "chars": 24094,
+     "images": 0,
+     "est_tokens": 6023
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/out/2026-12-28/treatments/treatment-2-systems-illustrator.md",
+     "chars": 23105,
+     "images": 0,
+     "est_tokens": 5776
+    }
+   ]
+  },
+  {
+   "agent": "scout",
+   "description": "Velocity sweep scout 1",
+   "calls": 83,
+   "usd": 4.42,
+   "peak_context": 240123,
+   "output": 37070,
+   "images_read": 0,
+   "tool_result_est_tokens": 107448,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told.json",
+     "chars": 60619,
+     "images": 0,
+     "est_tokens": 15154
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told_deck.txt",
+     "chars": 30118,
+     "images": 0,
+     "est_tokens": 7529
+    },
+    {
+     "tool": "WebFetch",
+     "input": "",
+     "chars": 12138,
+     "images": 0,
+     "est_tokens": 3034
+    },
+    {
+     "tool": "WebFetch",
+     "input": "",
+     "chars": 12072,
+     "images": 0,
+     "est_tokens": 3018
+    }
+   ]
+  },
+  {
+   "agent": "scout",
+   "description": "Velocity sweep scout 2",
+   "calls": 91,
+   "usd": 4.4,
+   "peak_context": 216102,
+   "output": 38507,
+   "images_read": 0,
+   "tool_result_est_tokens": 99214,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told.json",
+     "chars": 60619,
+     "images": 0,
+     "est_tokens": 15154
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/velocity-worktree/out/velocity/told_deck.txt",
+     "chars": 30118,
+     "images": 0,
+     "est_tokens": 7529
+    },
+    {
+     "tool": "WebFetch",
+     "input": "",
+     "chars": 23184,
+     "images": 0,
+     "est_tokens": 5796
+    },
+    {
+     "tool": "WebFetch",
+     "input": "",
+     "chars": 10980,
+     "images": 0,
+     "est_tokens": 2745
+    }
+   ]
+  },
+  {
+   "agent": "velocity-producer",
+   "description": "Deck Reel build stage, new voice",
+   "calls": 81,
+   "usd": 4.37,
+   "peak_context": 178785,
+   "output": 91622,
+   "images_read": 6,
+   "tool_result_est_tokens": 41207,
+   "heaviest": [
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 181,215p prompts/velocity_routine.md; sed -n 337,515p knowledge/PRODUCER_KIT.md",
+     "chars": 19197,
+     "images": 0,
+     "est_tokens": 4799
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat out/2026-12-28/room/beats.json; grep -n -i 'craft plan' -A40 out/2026-12-28/storybo",
+     "chars": 11667,
+     "images": 0,
+     "est_tokens": 2916
+    },
+    {
+     "tool": "Bash",
+     "input": "cat /home/user/alaskaaicarousels/out/2026-12-28/briefs/6-10-velocity-producer-1.md; echo ======; cat /home/user/alaskaai",
+     "chars": 11489,
+     "images": 0,
+     "est_tokens": 2872
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 25,120p knowledge/PRODUCER_KIT.md; sed -n 145,170p knowledge/PRODUCER_KIT.md",
+     "chars": 10606,
+     "images": 0,
+     "est_tokens": 2651
+    }
+   ]
+  },
+  {
+   "agent": "velocity-producer",
+   "description": "Deck Reel fix pass",
+   "calls": 67,
+   "usd": 3.28,
+   "peak_context": 162466,
+   "output": 59849,
+   "images_read": 5,
+   "tool_result_est_tokens": 48339,
+   "heaviest": [
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/room; python3 -c \" import json;d=json.load(open('scene_plan.json')) print",
+     "chars": 22681,
+     "images": 0,
+     "est_tokens": 5670
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat out/2026-12-28/room/handoff.md; python3 scripts/director_room.py status 2026-12-28;",
+     "chars": 18262,
+     "images": 0,
+     "est_tokens": 4565
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/room/build; sed -n 200,420p custom/V147Grid.tsx",
+     "chars": 12345,
+     "images": 0,
+     "est_tokens": 3086
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 86,117p knowledge/PRODUCER_KIT.md; sed -n 337,415p knowledge/PRODUCER_KIT.md",
+     "chars": 11397,
+     "images": 0,
+     "est_tokens": 2849
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Phases 3.5 to 3.6 rebuild",
+   "calls": 69,
+   "usd": 3.09,
+   "peak_context": 165286,
+   "output": 31064,
+   "images_read": 0,
+   "tool_result_est_tokens": 53846,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+     "chars": 68128,
+     "images": 0,
+     "est_tokens": 17032
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/prompts/run/phase_3_5.md",
+     "chars": 12787,
+     "images": 0,
+     "est_tokens": 3196
+    },
+    {
+     "tool": "Bash",
+     "input": "python3 - <<'EOF' import json ids=\"\"\"air-force-eul-ai-data-centers enstar-cook-inlet-gas-storage ratepayer-protection-pl",
+     "chars": 10984,
+     "images": 0,
+     "est_tokens": 2746
+    },
+    {
+     "tool": "Bash",
+     "input": "python3 - <<'EOF' import json ids=\"\"\"air-force-eul-ai-data-centers enstar-cook-inlet-gas-storage ratepayer-protection-pl",
+     "chars": 10081,
+     "images": 0,
+     "est_tokens": 2520
+    }
+   ]
+  },
+  {
+   "agent": "velocity-producer",
+   "description": "Deck Reel build pass 2",
+   "calls": 49,
+   "usd": 2.63,
+   "peak_context": 142887,
+   "output": 51085,
+   "images_read": 12,
+   "tool_result_est_tokens": 50766,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/out/2026-12-28/room/build/custom/V147Grid.tsx",
+     "chars": 25313,
+     "images": 0,
+     "est_tokens": 6328
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/room; python3 -c \" import json;p=json.load(open('scene_plan.json')) print",
+     "chars": 18865,
+     "images": 0,
+     "est_tokens": 4716
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28; cat room/handoff.md; ls room briefs briefs/results; python3 /home/user/a",
+     "chars": 13631,
+     "images": 0,
+     "est_tokens": 3407
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 412,515p knowledge/PRODUCER_KIT.md",
+     "chars": 8383,
+     "images": 0,
+     "est_tokens": 2095
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Claims check and Phase 4",
+   "calls": 45,
+   "usd": 2.61,
+   "peak_context": 185665,
+   "output": 33009,
+   "images_read": 0,
+   "tool_result_est_tokens": 64836,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+     "chars": 68128,
+     "images": 0,
+     "est_tokens": 17032
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 212,410p prompts/velocity_routine.md",
+     "chars": 15954,
+     "images": 0,
+     "est_tokens": 3988
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat prompts/run/phase_3.md prompts/run/phase_4.md prompts/run/phase_4_6.md",
+     "chars": 13303,
+     "images": 0,
+     "est_tokens": 3325
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; sed -n 1,130p prompts/velocity_routine.md",
+     "chars": 11351,
+     "images": 0,
+     "est_tokens": 2837
+    }
+   ]
+  },
+  {
+   "agent": "treatment-director",
+   "description": "Treatment: field documentarian",
+   "calls": 14,
+   "usd": 2.4,
+   "peak_context": 216532,
+   "output": 50957,
+   "images_read": 0,
+   "tool_result_est_tokens": 118849,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/knowledge/TECHNIQUE_LIBRARY.md",
+     "chars": 127787,
+     "images": 0,
+     "est_tokens": 31946
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/out/2026-12-28/claims.json",
+     "chars": 113510,
+     "images": 0,
+     "est_tokens": 28377
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/knowledge/FIELD_NOTES.md",
+     "chars": 55280,
+     "images": 0,
+     "est_tokens": 13820
+    },
+    {
+     "tool": "Read",
+     "input": "/home/user/alaskaaicarousels/assets/geo/ak-gazetteer.json",
+     "chars": 31558,
+     "images": 0,
+     "est_tokens": 7889
+    }
+   ]
+  },
+  {
+   "agent": "velocity-producer",
+   "description": "Fix facts, render final Reel",
+   "calls": 59,
+   "usd": 2.2,
+   "peak_context": 118388,
+   "output": 36156,
+   "images_read": 7,
+   "tool_result_est_tokens": 40835,
+   "heaviest": [
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; cat out/2026-12-28/room/handoff.md; ls out/2026-12-28/briefs/ out/2026-12-28/briefs/res",
+     "chars": 27578,
+     "images": 0,
+     "est_tokens": 6894
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28; sed -n '/[Ss]tep 3/,$p' briefs/6-14-velocity-producer-1.md | head -80; e",
+     "chars": 12673,
+     "images": 0,
+     "est_tokens": 3168
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels; grep -n -i 'step\\|^[0-9]' out/2026-12-28/briefs/6-14-velocity-producer-1.md | head -40;",
+     "chars": 11411,
+     "images": 0,
+     "est_tokens": 2852
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28/room/build; sed -n 250,285p custom/V147Grid.tsx; echo =====; sed -n 370,4",
+     "chars": 10519,
+     "images": 0,
+     "est_tokens": 2629
+    }
+   ]
+  },
+  {
+   "agent": "phase-runner",
+   "description": "Phases 11 to 12: ship deck",
+   "calls": 44,
+   "usd": 2.13,
+   "peak_context": 155436,
+   "output": 22287,
+   "images_read": 0,
+   "tool_result_est_tokens": 56193,
+   "heaviest": [
+    {
+     "tool": "Read",
+     "input": "/root/.claude/projects/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b/tool-results/beuuatadu.txt",
+     "chars": 68128,
+     "images": 0,
+     "est_tokens": 17032
+    },
+    {
+     "tool": "Bash",
+     "input": "cat prompts/run/phase_11.md",
+     "chars": 25534,
+     "images": 0,
+     "est_tokens": 6383
+    },
+    {
+     "tool": "Bash",
+     "input": "cd /home/user/alaskaaicarousels/out/2026-12-28 && head -c 3500 selection.md; echo; echo =====; grep -n -iE 'hero|atmosph",
+     "chars": 25350,
+     "images": 0,
+     "est_tokens": 6337
+    },
+    {
+     "tool": "Bash",
+     "input": "cat prompts/run/phase_12.md; echo ======; cat out/2026-12-28/ship_plan.md",
+     "chars": 16653,
+     "images": 0,
+     "est_tokens": 4163
+    }
+   ]
+  }
+ ],
+ "main_heaviest_results": [
+  {
+   "tool": "Read",
+   "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+   "chars": 68128,
+   "images": 0,
+   "est_tokens": 17032
+  },
+  {
+   "tool": "Read",
+   "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+   "chars": 68128,
+   "images": 0,
+   "est_tokens": 17032
+  },
+  {
+   "tool": "Read",
+   "input": "/home/user/alaskaaicarousels/prompts/run/START.md",
+   "chars": 68128,
+   "images": 0,
+   "est_tokens": 17032
+  },
+  {
+   "tool": "Bash",
+   "input": "tail -n 60 /home/user/alaskaaicarousels/out/2026-12-28/HANDOFF.md",
+   "chars": 13764,
+   "images": 0,
+   "est_tokens": 3441
+  },
+  {
+   "tool": "Bash",
+   "input": "cat prompts/rules/run.md",
+   "chars": 12964,
+   "images": 0,
+   "est_tokens": 3241
+  },
+  {
+   "tool": "Bash",
+   "input": "cd /home/user/alaskaaicarousels; S=/tmp/claude-0/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b/scrat",
+   "chars": 12695,
+   "images": 0,
+   "est_tokens": 3173
+  },
+  {
+   "tool": "Bash",
+   "input": "cat prompts/run/phase_0.md prompts/run/phase_1.md; ls out ledger runs | tail -150",
+   "chars": 10041,
+   "images": 0,
+   "est_tokens": 2510
+  },
+  {
+   "tool": "Bash",
+   "input": "cd /home/user/alaskaaicarousels; cat out/2026-12-28/room/handoff.md | tail -60; cat out/2026-12-28/room/build/takes_resu",
+   "chars": 8752,
+   "images": 0,
+   "est_tokens": 2188
+  },
+  {
+   "tool": "Bash",
+   "input": "cd /home/user/alaskaaicarousels; python3 /tmp/claude-0/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b",
+   "chars": 7527,
+   "images": 0,
+   "est_tokens": 1881
+  },
+  {
+   "tool": "Bash",
+   "input": "cd /home/user/alaskaaicarousels; F=/tmp/claude-0/-home-user-alaskaaicarousels/658976bb-0143-562f-9483-f8aea11b6a4b/scrat",
+   "chars": 7082,
+   "images": 0,
+   "est_tokens": 1770
+  }
+ ],
+ "line": "The calls in this run's transcripts cost $173.67 up to this report, $22.84 in the main loop and $150.83 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were phase 8 at $74.86, phase 6 at $33.40, phase 5 at $13.02. The main context peaked at 302K tokens with 2 compactions. Review agents took $19.42, 11 percent of the transcripts, against the owner's cap of 10 percent, OVER THE CAP. Fact checks took $6.72."
+}
