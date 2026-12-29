@@ -29,7 +29,13 @@
    ],
    "note": "scout gate exit 1 (no lead-eligible); fallback sweep found S1 DMV Amendment One 2026-12-23"
   },
-  "claims": "pending",
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/claims.json"
+   ],
+   "note": "claims_check PASS 85/85 usable, 67 primary; 11 stories surviving (S1 lead DMV)"
+  },
   "docket": "pending",
   "gas_watch": {
    "status": "done",
