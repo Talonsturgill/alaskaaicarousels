@@ -1,0 +1,88 @@
+{
+ "sha256": "1704cb26bc79252bdc8f9a7f60aa736a61eddcd5f8938f469894e21f7b21c70b",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/2026-12-28/room/build/final_voice_only.mp4",
+  "voice_only": true,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 30.98,
+   "integrated_lufs": -16.1,
+   "lra": 3.7,
+   "true_peak_dbtp": -2.1,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.1,
+   "first_second_lufs": -14.9,
+   "first_1_5_seconds_lufs": -15.3,
+   "longest_silence_seconds": 0.7,
+   "voice_map": "reel.json",
+   "voiced_seconds": 26.62,
+   "voiced_span": [
+    0.22,
+    28.92
+   ]
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/2026-12-28/room/build/final_voice_only.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 31.0,
+   "samples": 62,
+   "mean_frame_change": 9.59,
+   "mean_change_after_pan_zoom": 10.35,
+   "cuts": 8,
+   "compositions": 8,
+   "composition_seconds": [
+    2.5,
+    2.0,
+    6.0,
+    2.5,
+    3.5,
+    6.0,
+    1.5,
+    6.0
+   ],
+   "dominant_share": 0.194,
+   "live_motion_median": 0.0501,
+   "live_motion_mean": 0.056,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 1.0,
+   "opening_live_motion_median": 0.066
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/2026-12-28/room/build/final_voice_only.mp4.sheet.jpg"
+ }
+}

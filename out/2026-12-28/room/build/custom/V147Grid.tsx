@@ -4,6 +4,7 @@ import type {Cam, FilmData, NShot} from '../core';
 import {World} from '../World';
 import type {RScene} from '../World';
 import {SERIF} from '../props/props';
+import {SETS} from '../sets/sets';
 import {AK_GEO_PATH, akProject, akHeight} from '../../lib/akgeo';
 
 // No.147, round room rebuild. Every text box sits inside x 120 to 900, y 240 to 1110, at 48 px or more.
@@ -491,6 +492,9 @@ const Console: React.FC<{film: FilmData; shot: NShot; f: number}> = ({film, shot
 };
 
 // ---------------------------------------------------------------- the reader and the comment window
+// a set with no layers, so a second World draws the actors alone
+const BLANK = 'v147blank';
+if (!SETS[BLANK]) SETS[BLANK] = () => [];
 const Window: React.FC<{film: FilmData; f: number}> = ({film, f}) => {
   const tm = T(film);
   const k60 = EASE.decel(ramp(f, tm('l5', 'sixty', -0.05), sec(0.3)));
@@ -499,8 +503,8 @@ const Window: React.FC<{film: FilmData; f: number}> = ({film, f}) => {
   const x1 = 870;
   return (
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-      {/* the card ends just under its bar, so the reader's hand stays in view below it when she taps on 'days' */}
-      <rect x={510} y={360} width={400} height={365} rx={18} fill={NAVY0} />
+      {/* the card runs down to y 870, so the reader's hand lands on it, under its bar, when she taps on 'days' (24.42 s) */}
+      <rect x={510} y={360} width={400} height={510} rx={18} fill={NAVY0} />
       <g opacity={k60} transform={`translate(0 ${18 * (1 - k60)})`}>
         <text x={x0} y={530} fill={GOLD} fontFamily={SERIF} fontWeight={600} fontSize={150}>60</text>
         <text x={x0} y={635} fill={WHITE} fontFamily={SERIF} fontWeight={600} fontSize={90}>DAYS</text>
@@ -542,6 +546,10 @@ const V147Grid: React.FC<Props> = ({film, shot, frame, cam, scene}) => {
       <World sc={scene} f={frame} cam={cam} angle={shot.angle} film={film} />
       <Desk />
       <Window film={film} f={f} />
+      {/* the reader again with no set behind her, clipped to her reaching arm, so her hand draws over the card she taps */}
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, clipPath: 'inset(300px 0px 846px 470px)'}}>
+        <World sc={{...scene, spec: {...scene.spec, set: BLANK}}} f={frame} cam={cam} angle={shot.angle} film={film} />
+      </div>
     </>
   );
   // craft rule 7 (illustrative is labelled) at 52 px type; the kit's own tag is hidden (kit.tag "")

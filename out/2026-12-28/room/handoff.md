@@ -292,3 +292,43 @@ python3 scripts/director_room.py cut 2026-12-28 $B/final.mp4 --square $B/final_s
   pairs_mean (s2-c to s3-a) is not addressed.
 ### Gemini takes left
 10 of 18 spent (reel_voice.spent = (10, 10)), none this pass. Revoices 0 used. Track cool_hard_facts.
+
+## FINAL RENDER, brief of 2026-12-29 (velocity-producer)
+### Done
+- `submit notes fact-checker briefs/results/reel_room4_fact-checker.json` accepted (0 notes). `submit score briefs/results/reel_room4_video-judge_plan.json`
+  first REFUSED, verbatim: "the judge scores after the debate". I submitted a director-only zero-note debate,
+  briefs/results/reel_room4_debate.json (merged [], dropped []), accepted; then the same score file, unedited, accepted: total 74, no hard fail,
+  released_at_cap ("the score did not rise (74, best 77)"). `approved 2026-12-28` exits 0 on plan sha 8bb4593f.... scene_plan.json was not changed.
+- Render fix, V147Grid.tsx only (pass 5 copy: build/r4/V147Grid_pass5.tsx): the comment card in s5-a now runs from y 360 to 870 (was 725), and a second
+  World with an empty set (`SETS['v147blank'] = () => []`, imported from ../sets/sets) is drawn over the card, clipped to x >= 470 and y 300 to 1074.
+  That puts the reader's reaching hand on top of the card. Before the fix her hand went up behind the card on the tap (f730 to f732) and hung over
+  empty wall at 24.43 s (f733). Now it lands on the card under its bar from f730 to f742 (cut_stills/f0730, f0731, f0733, f0736, f0740).
+- Renders (install, prep, render, voice, all as in the block above; prep used cached takes, Gemini still 10 of 18):
+  build/final.mp4 sha256 325729504a47e5ea6844f50403dfb4fb8582243ef85b0e832495e528f05d2b22 (30.97 s)
+  build/final_square.mp4 sha256 d1da918d0f0319d1edca817aada42d3d62cfeec853fce571be813307e3b38e4e
+  build/final_voice_only.mp4 sha256 1704cb26bc79252bdc8f9a7f60aa736a61eddcd5f8938f469894e21f7b21c70b
+  Sound and motion pass on all three (final.mp4.checks.json and siblings). Track cool_hard_facts, real ending, credit drawn from 28.82 s,
+  -15.9 LUFS, 8 compositions, dominant share 0.194, live motion median 4.97 percent.
+- `director_room.py cut 2026-12-28 build/final.mp4 --square build/final_square.mp4 --voice-only build/final_voice_only.mp4` (no --score): exit 0,
+  transcript match 0.938, no hard fail, fix JUDGE only. BUT the room released this cut at cap right away ("review reached ten percent of the run's
+  spend ...") with total 0, and status now reads round `passed`. The judge's cut score has not been taken. Check whether `cut ... --score` still records a score from `passed`.
+- Cut stills index: build/cut_stills/index.json (40 frames pulled from final.mp4: the 37 earlier frames plus 731, 733 and 736). I read a full-size
+  frame from every shot and from each move (f0006, 0060, 0115, 0175, 0240, 0270, 0316, 0400, 0445, 0500, 0600, 0733, 0927). No text ran past x 120 to 900.
+- Transcript: build/final.transcript.json (heard lines from final.mp4.reel.json plus the film.json word times).
+
+### Refused, for the orchestrator
+- Writing briefs/reel-cut-video-judge-1.md was REFUSED by the hook, verbatim: "Only the video-judge writes a score or film_review.json, and only the
+  orchestrator starts it. A producer never writes or edits a judge's file." The orchestrator writes it. The facts it needs: video build/final.mp4,
+  video_sha256 325729504a47e5ea6844f50403dfb4fb8582243ef85b0e832495e528f05d2b22, stills build/cut_stills/index.json, sheet build/final.mp4.sheet.jpg,
+  checks build/final*.mp4.checks.json, transcript build/final.transcript.json, script room/narration.json, plan room/scene_plan.json, claims
+  out/2026-12-28/claims.json, result briefs/results/reel_cut1_video-judge.json in the cut format of .claude/agents/video-judge.md (stage "cut", all 27
+  items, all 28 HARD ids, no n/a). Word timing is ESTIMATED: voice_timing.json method is syllable_estimate, film.json word times can be up to 0.3 s off
+  from it, no forced alignment is recorded, and only the line boundaries are measured from the takes.
+### Next
+Orchestrator: judge brief, judge, then `director_room.py cut 2026-12-28 out/2026-12-28/room/build/final.mp4 --score out/2026-12-28/briefs/results/reel_cut1_video-judge.json --square out/2026-12-28/room/build/final_square.mp4 --voice-only out/2026-12-28/room/build/final_voice_only.mp4`.
+### Open notes
+- Kit sheet: a zero-note look still needs a director-only `submit debate` before `submit score`. The sheet does not say so.
+- Kit sheet: SETS (../sets/sets) is not on the custom-shot export list. It is the only way to draw actors over a component's own layer.
+- Still open from the judge: links_but_therefore (AND THEN under a spoken 'But'), stake_line, one_fact_per_sentence (all voice-locked).
+### Gemini takes left
+10 of 18 spent (reel_voice.spent = (10, 10)), none this pass. Revoices 0 used.

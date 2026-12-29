@@ -210,3 +210,11 @@
 - 09 (slides_src/slide-09.html): third DEM transect at 5 km (crest ~y 1075, FG[0]; spruce now FG[2]); snow-light falloff blur 48 px offset 52 (was 18/44, made vertical seams); one full-width footer gradient y 1220-1350 #050B1A 0 to 0.7 after the grade. Largest flat run now ~95 px.
 - Rendered 08 and 09 only (--only-exact), viewed full size and crops. qa all nine: 0 fails, 2 WARN (06 "it", 07 mesh edge). BUILD RECONCILIATION: 08 and 09 rows added (03 drift-snow row already present). assemble: vector 15.0 MB, 9 slides, contact sheet and thumbs fresh. copy_sync PASS. gate_status synced: only ship_gate FAIL (unscored).
 - run_state revision_rounds 5 (cap). briefs/10-1-scorer-1.md updated: 08/09 fixes postdate pixel r4, the scorer inspects those renders itself. NEXT: Phase 10 step 1, start the scorer.
+## Phase 11 and 12 (phase runner, 2026-12-29 about 10:45Z)
+- Shipped: runs/2026-12-28/ (9 WebP, og.jpg, carousel.pdf untouched by shrink, reviews/flow_review.json, automation_retro.md, cost.json), assets/js/akrailbelt.js, ledgers (topics, artwork, instincts +2, captions), FIELD_NOTES, TECHNIQUE_LIBRARY, MACHINE_QUEUE +2 (7 tonight). Site built at 2026-12-29 after merging main's 3 new commits (generated conflicts took main's side, rebuilt); all site checks PASS, seo 32 WARNs.
+- PR #748 opened ready via REST, 10 CI checks green on 3c269313a, ledger_guard PASS, merged to main as 2dc3a8275. Spot URLs slide-01.webp and carousel.pdf 200 on main.
+- gate_status --require and --verify-pasted exit 0 (WARN: qa, tonal_arc, gas_watch_live upstream, cron_health upstream).
+- Not run: Phase 11 step 3a prune_runs --apply (deletes other dates' runs/; auto mode denied, brief forbids). No docket alerts due.
+- run_state: every phase through upgrade done; gmail and retro pending; deck_reel pending (out/2026-12-28/room/, follow-up commit to main after the producer finishes).
+- Cost: review 11.2 percent, over the 10 percent cap (pixel-critic $8.57, video-judge $5.49), named in the retro.
+- NEXT: Phase 13 (Gmail draft) per ship_plan.md; velocity 0 of 3 made, report plainly.

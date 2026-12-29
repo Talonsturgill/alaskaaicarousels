@@ -1,6 +1,6 @@
 # Automation retro, 2026-12-28 (No.147)
 
-DRAFT written before Phase 8 closed (owner, December 29th: "Hustle up and ship"). The pixel
+Drafted before Phase 8 closed (owner, December 29th: "Hustle up and ship"). The pixel
 rounds, flow review, score and deck Reel sections below are owed and get filled in by the
 Phase 12 runner before the merge. Everything above that line is final.
 
@@ -44,7 +44,7 @@ when the weekly pass runs (due by January 3rd) or earlier if a queue item reache
    story, and it went to the deck. The fallback ladder has no CAUSES entry for "no fresh story
    anywhere", so rule 7 ("three every night") and "never pad with a stale story" conflict with no
    written tie-break. The main session holds the decision; a late sweep after the December 29th
-   Federal Register posting is planned. Queued as a runbook gap.
+   Federal Register posting is planned. Queued as a runbook hole.
 7. Phase 3.6, fixed in-run: scripts/gaswatch_pagecheck.py compared against the UTC date, so it
    went red every Alaska evening. It now uses the Alaska date (commit 7d9175698). Sign-off PASS
    371 pages, 18 checks.
@@ -80,13 +80,50 @@ when the weekly pass runs (due by January 3rd) or earlier if a queue item reache
     the gates. Gates are not skipped. This is ladder rung (c) if review rounds are cut, and the
     email says so.
 
-## Owed after Phase 8 to 10 (fill in before the merge)
+## After Phase 8 to 10 (filled by the Phase 12 runner, 2026-12-29)
 
-- Pixel rounds run, defects fixed, and anything a later gate or the scorer caught.
-- Flow review result and whether runs/2026-12-28/reviews/flow_review.json shipped.
-- Score, weakest criterion, ship_gate result, and craft cycle owed if art is under 8.5.
-- Deck Reel: rounds, Gemini takes billed, sound_check and motion_check results.
-- Velocity: how many of the 3 shipped and on which rung.
+- Editing rounds: 5, the cap, not the one fix round the live direction asked for. Fix r1 on all
+  nine; r2 on 01 03 06 and 04 07 08 09; the owed craft cycle on 03 07 08 09; a final fix on 03 07
+  08 09 after pixel r3; and a fix on 08 and 09 after pixel r4. Pixel critics read r1 to r4.
+- NO CRITIC RE-READ OF 08 AND 09'S LAST FIX. Round 5 changed 08 (graded key mask, 8192 shadow map,
+  bias and normalBias) and 09 (third DEM transect, snow-light falloff, footer gradient) after
+  pixel r4. The scorer read both renders itself at a 1600 px display, could not crop to 100
+  percent, and named 09's foreground as visibly flatter vector work than the rest of the deck.
+  Queued: a code check that names a frame whose render postdates its newest pixel verdict.
+- 07 and 08 moved from RB.cut engraving to lit akthree terrain in the craft cycle (the engraving
+  read dim and slat-like on range faces). qa at ship: 0 fails, 2 WARNs (06 ragged "it", known;
+  07 mesh edge at x 0.04 y 0.97). tonal_arc WARN (7 of 9 frames inside L* 18.3 to 26.1).
+- Flow review: one flow critic read, before the craft cycle on 03 07 08 09, so it judged the
+  earlier 07 and 08. It shipped as runs/2026-12-28/reviews/flow_review.json.
+- Score: 8.895 against the 7.7 threshold, no hard fails, ship_gate PASS at the 5-round cap.
+  Weakest criterion story arc and swipe momentum 7.5 (07's in and out list recaps 04 and 05).
+  Artwork craft 8.0, under 8.5: the craft cycle owed was run (round 3), and the cap ended it.
+- Standing offender tonight: story arc is STALE in trend_check (weakest 2 of 10, last worked
+  2026-07-30) and was the weakest criterion. DEFERRED to the weekly pass (due by January 3rd),
+  queued with the shipped flow reviews as its evidence. Legibility (STALE, never worked) scored
+  8.5 tonight and stays deferred as written above.
+- Deck Reel: still rendering at ship in out/2026-12-28/room/ (a producer owns it). Rounds, Gemini
+  takes, sound_check and motion_check are not in yet. Recorded pending in run_state; it lands in
+  a follow-up commit after this merge.
+- Velocity: 0 of the 3 owed posts were made tonight. Four sweeps found no fresh story, and the one
+  fresh story (the DOE rule, sweep 3) went to the deck. Reported plainly; queued as the ladder
+  tie-break item below.
+- Gas Watch: upstream outage. CINGSA's dashboard still shows its December 27th posting with a
+  malformed injection capacity cell ("0]"); the collector keeps those rates unavailable and
+  gaswatch.yml stays red. gas_watch_live and cron_health rows WARN, documented as an upstream
+  blocker, re-audited at 2026-12-29T09:04Z.
+- Phase 11: origin/main moved 3 commits during the run; merged in, generated docs/ conflicts took
+  main's side, site rebuilt at 2026-12-29 (main's stamp). seo_check 0 problems, 32 WARNs (titles
+  over 60 and descriptions under 70 on docket and watch pages, none tonight's article).
+  shrink_pdfs declined carousel.pdf (safe outcome). Step 3a prune_runs --apply was not run: it
+  deletes from other dates' runs/, which this runner may not touch, and auto mode refused it.
+  No docket alerts due.
+
+- Cost (run_cost.py report, up to 10:31Z): $173.67 in transcripts, review $19.42 = 11.2 percent,
+  OVER the owner's 10 percent cap. From by_agent: pixel-critic $8.57 (four rounds), video-judge
+  $5.49 (three Reel plan scores), scorer $1.39, critic-craft $1.19, critic-swipe $0.84, and the
+  flow, caption and naive-viewer readers for the rest. The pixel rounds past the third are what
+  pushed it over; the queued round-budget item is the bounded answer.
 
 ## Queued tonight in knowledge/MACHINE_QUEUE.md
 
@@ -95,5 +132,7 @@ when the weekly pass runs (due by January 3rd) or earlier if a queue item reache
 - velocity ladder has no rung or CAUSES entry for a night with no fresh story (deviation 6).
 - deck Reel brief.json fact_check credits a checker who never read it (deviation 10).
 - geo_check forces line-end labels off gazetteer names on non-plan views (deviation 12).
+- review rounds: round 5 changed 08 and 09 after the last critic read (above).
+- trend: story arc STALE and tonight's weakest, for the weekly pass (above).
 
 No upgrades tonight (weekly pass not due).
