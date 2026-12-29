@@ -1,0 +1,172 @@
+{
+ "verdict": "revise",
+ "arc_assessment": "The sequence keeps its promise. 01's '69 kV, now names Alaska' is paid at once by 02's gold-word quote, 03 grounds it in a real 138 kV line, 04 sets the limit, 05 turns to the SI clause, 06 rests at Healy, 07 and 08 hand over the keepables, and 09 lands the named-versus-undefined close with one ask. The escalation peaks early at 05 and then flattens, because 07 restates 04 and 05 as a list before 08's calendar earns new ground, so the back third feels like a recap rather than a climb.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "the cased line runs off the right edge from the WILLOW END dot, and the gold 'Alaska' sets up the obvious next question: says where?",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "the quote proves Alaska is named, and the reader now wants to know which Alaska line clears 69 kV; the line continues at y 772 into a lit frame",
+   "strength": "strong"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "'twice the floor' invites the catch, which 04's 'Only' delivers; the brightness drop from 03 to 04 reads as a turn",
+   "strength": "weak"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "the solid AFTER branch exits right and 05 forks it; the kicker 'SI is spelled Super Intelligence' is the deck's AI hook",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "the solid branch exits at y 806 and 06 picks it up against the lit southern sky, so the breather reads as arriving somewhere",
+   "strength": "weak"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "pull": "nothing on 06 asks a question. 'Every mile clears the floor' closes a loop, and 07's list repeats 04 and 05",
+   "strength": "weak"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "pull": "the dates on 07 ('after August 26th') point toward a calendar, but no element on 07 teases it",
+   "strength": "weak"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "pull": "the window bar's phantom dashes run off the right edge with no end tick. 'The open window' pulls toward the ask",
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "polish",
+   "where": "chain 01 to 09",
+   "problem": "The chain holds: entries and exits read 812/790, 790/772, 772/790, 790/790, 790/806, 806/784, 784/790, 790/790, 790 to the end, with no visible step at any seam on the sheet. 09's end moved to the skyline near y 975 (per the reconciliation, not 1188), and the HEALY END label floats about 60 px right of the tick and slightly above it, so the deck's single terminal mark looks unlabelled at 432 px.",
+   "fix": "Set HEALY END flush under or beside the terminal tick at (300, ~975), on the line's side."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 05 to 06",
+   "problem": "05's fork leaves the solid branch exiting right, and 06 picks up one line, which is correct. The phantom branch's dead-end at (884, 866) is small and reads as a stray dash at contact-sheet scale.",
+   "fix": "Give the dead-end tick the same cap weight as 04's August 26th tick so the two decisions read as one family."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "major",
+   "where": "slides 02 to 05",
+   "problem": "Four text-heavy frames in a row: a four-line quote plus body on 02, then 4, 5 and 6 lines of 32 px body on 03, 04 and 05. That breaks 'no three dense slides in a row'. 03's lit ground helps, but the reading load climbs through 05 with no rest until 06.",
+   "fix": "Cut 03's body to two lines (drop or shorten the 345 kV sentence into a label) so 03 becomes the light frame between 02 and 04."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 07 to 08",
+   "problem": "Two keepables back to back, both all-caps list typography. The breather at 06 lands as planned, and 09 is light.",
+   "fix": "None needed if 03 is lightened."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "polish",
+   "where": "counters 01 to 09",
+   "problem": "Transcribed: 01 / 09, 02 / 09, 03 / 09, 04 / 09, 05 / 09, 06 / 09, 07 / 09, 08 / 09, 09 / 09, each with the gold tick under the page digits, at the same position on every frame. Coordinates: Willow 61°45'N 150°02'W on 01 to 04, Healy 63°51'N 148°58'W on 05 to 09, per the table. Correct.",
+   "fix": "None."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 07 and 08",
+   "problem": "Only these two frames run without a kicker. Every other content frame carries the mono-caps kicker at cap-top 108, so 07 and 08 headlines start higher (about y 150 rather than 190) and the top band visibly jumps on the sheet.",
+   "fix": "Add kickers ('THE SCOPE LIST . PROPOSED RULE', 'THE CALENDAR . PROPOSED RULE') so the headline baseline holds across 02 to 08."
+  },
+  {
+   "severity": "polish",
+   "where": "shared physics",
+   "problem": "One palette and one line voice throughout. The light holds south and low on 01, 03, 04 and 06, gold is spent only on Alaska, the counter ticks and 09's stars, and nothing looks pasted in. 04's noon blue is the most saturated cobalt in the deck and sits slightly apart from 05's plate, but within the arc.",
+   "fix": "None."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 7,
+  "why": "A reader who got through 04's date test and 05's SI turn meets a list on 07 that repeats both in bullets, and the 06 breather has already resolved the line. That is the first frame that gives no new fact, and dropping to the bottom of a recap is where a swiper leaves. The 08 calendar and 09 ask, the deck's civic payoff, sit behind it.",
+  "fix": "Give 07 one new fact above the line (the behind-the-meter data-center row, C98/C99, is the only new claim) and lead with it as the headline. Or end 06 on a question ('So what's in?') that 07 answers."
+ },
+ "craft": {
+  "predicted_artwork_score": 6.8,
+  "weakest_frames": [
+   {
+    "slide": 7,
+    "score": 5.5,
+    "cause": "b",
+    "problem": "The largest object is a bare sky gradient: about 55 percent of the frame is untextured cobalt behind the IN list. The promised 'engraved perspective relief of the range from 06's camera' ships as one near-black silhouette ridge and a few horizontal white dashes. The lower third under the OUT list and the footnote is a flat dark plate with faint scanline banding. It fails the zoom test outright and caps the deck at 7 on its own.",
+    "fix": "Draw the range below the line properly: a real lit-crest and lee engraved relief filling y 870 to 1350, reserved only under each OUT row's text box rather than under the whole block, so the ground reads at 432 px."
+   },
+   {
+    "slide": 9,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "Everything below the skyline (y ~1000 to 1350, a third of the frame) is an eventless graded black. The 'faint snow light on its foot' isn't visible, and the skyline is a thin outline with no modelled land under it.",
+    "fix": "Model the foreground land: snow-light grading on the near slopes and a few silhouetted spruce at the HEALY END foot, so the lower third has a lit plane and the line's end has ground to land on."
+   },
+   {
+    "slide": 6,
+    "score": 7.0,
+    "cause": "c",
+    "problem": "The contre-jour ridges are the best PBR modelling in the deck, but the 40 percent below the line is a flat purple-grey plain with sparse speckled spruce that reads as noise at 432 px, a dead lower third.",
+    "fix": "Pull the camera lower or tilt it up so a backlit near ridge with rim-lit crest and long north-running shadow fills the foreground below the line."
+   },
+   {
+    "slide": 8,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The BP-1 block sits on a findable feathered dark rectangle (the reserve plus lee shade plus blurred plate settle) that cuts the massif in half. Below it, the engraving's horizontal lay and spruce comb produce scanline striping toward the frame foot.",
+    "fix": "Drop the rectangular settle and let the BP-1 lines sit in the massif's own lee face, with the burin lay stopping per line box as on 02, so no rectangle edge is findable."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     2,
+     4,
+     5,
+     7,
+     8
+    ],
+    "problem": "RB.cut draws the ground on five frames, and on the sheet it splits into two twins. 02 and 05 are the same contour-lay plan drawing (same swirl, same weight, a different DEM), and 04 and 08 are the same horizontal-lay Denali massif seen from Willow with the same spruce-comb foreground: the same view drawn twice. 07 carries the same horizontal lay at near-zero contrast. No single mark-making exceeds three frames, but a scorer will read 'five of nine frames are the same engraving'. The reuse census's AKFIELD.calmFixtures on all nine is fixtures only and isn't cause a.",
+    "fix": "Change 08's ground, the duplicate view: render the dusk Denali massif through akthree (the 01/03/06 system) so RB.cut drops to four frames and the 04/08 twin disappears. If only one change fits, make it this one."
+   },
+   {
+    "cause": "e",
+    "slides": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "problem": "The tonal census passes: L* 19, 20, 41, 26, 20, 26, 16, 17, 6, peak 03, darkest 09, span 35.0. The arc I see matches it, with one rise at 03 and a slow cool to 09. Density doesn't follow, though: 07 and 09 are both under-drawn, so the back half reads as thinning rather than cooling.",
+    "fix": "Covered by the 07 and 09 fixes."
+   }
+  ],
+  "masterful_depth_frame": 3
+ },
+ "score_0_10": 7.0
+}

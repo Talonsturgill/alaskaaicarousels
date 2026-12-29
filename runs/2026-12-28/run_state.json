@@ -1,0 +1,153 @@
+{
+  "run_date": "2026-12-28",
+  "carousel_no": 147,
+  "effort": "medium",
+  "branch": "tsturg/amazing-newton-ybgeoi",
+  "date_note": "Firing woke 2026-12-29 06:05 UTC = 2026-12-28 21:05 AKST (Monday). run_guard reported CLEAR for the Anchorage date 2026-12-28; runs/2026-12-28/ does not exist.",
+  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+  "model_note": "model_guard.py passed clean (main session): nothing put back.",
+  "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/plan.md",
+        "out/2026-12-28/run_state.json"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [],
+      "note": "2 searches; nothing new (LinkedIn: no confirmed December change; text-wrap balance already a recorded null). FIELD_NOTES unchanged."
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/scouts/",
+        "out/2026-12-28/fallback_sweep.json",
+        "out/2026-12-28/findings_merged.json"
+      ],
+      "note": "scout gate exit 1 (no lead-eligible); fallback sweep found S1 DMV Amendment One 2026-12-23"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/claims.json"
+      ],
+      "note": "claims_check PASS 85/85 usable, 67 primary; 11 stories surviving (S1 lead DMV)"
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json",
+        "ledger/governor_ai.json",
+        "docs/"
+      ],
+      "note": "3.5: 20 items re-verified (budget 20, nothing deferred); updates RHTP Year 2 fall awards, Beluga-Healy AEA page, CIPLink RFI 27025 closed; watch.json failed none, candidates triaged and dropped; agency_watch 0 candidates. 3.55 no bill summaries owed, moved empty. 3.56 governor checked, nothing moved. 3.6 rebuild after docket: sign-off PASS 371/18, pagecheck PASS, browser suites all PASS."
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/cron_health.json",
+        "out/2026-12-28/cron_incidents.json",
+        "out/2026-12-28/gaswatch_health.json",
+        "out/2026-12-28/gaswatch_incident.json",
+        "out/2026-12-28/site_signoff.txt",
+        "out/2026-12-28/view_scorecard.txt"
+      ],
+      "note": "3.7 scorecard done (EXPLOIT day). 3.6 sign-off done before 3.5 docket; rebuild docs and re-run site_signoff after the docket update."
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/selection.md",
+        "out/2026-12-28/candidates.json",
+        "out/2026-12-28/freshness.json",
+        "out/2026-12-28/story_guard.json",
+        "runs/2026-12-28/view_choices.json"
+      ],
+      "note": "LEAD S12 doe-bulk-power-rule-alaska (DOE proposed rule FR Doc 2026-26453, UPDATE of No.54). claims C86 to C110 appended, claims_check PASS 110/110. NO_DECK.md revoked (S12 survived). story_guard override recorded."
+    },
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/treatments/",
+        "out/2026-12-28/storyboard.md",
+        "out/2026-12-28/selection.md",
+        "out/2026-12-28/room/"
+      ],
+      "note": "winner treatment 3 (field documentarian) rebuilt on four rendering systems, no hardware drawn; organs from 1 and 2; dossier_check PASS 9/9. Deck Reel room open (lane deck, cap 3); producer briefs after Phase 6 copy.json."
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/copy.json",
+        "out/2026-12-28/caption.txt",
+        "out/2026-12-28/caption_report.json",
+        "out/2026-12-28/copy_changes_for_art.md"
+      ]
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/slides/",
+        "out/2026-12-28/slides_src/",
+        "out/2026-12-28/render/",
+        "assets/js/akrailbelt.js"
+      ],
+      "note": "9 slides, qa PASS 0 warns, bespoke PASS, copy.json swapped"
+    },
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/briefs/results/pixel_r1_s01.json",
+        "out/2026-12-28/briefs/results/pixel_r4_s03-07-08-09.json"
+      ],
+      "note": "5 editing rounds (cap). Pixel critics r1 to r4; the last fix on 08 and 09 after pixel r4 had no critic re-read (the scorer read those renders itself)."
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/flow_review.json"
+      ],
+      "note": "flow critic read the deck before the craft cycle on 03 07 08 09."
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/final/"
+      ],
+      "note": "after the pixel r4 fix on 08 and 09; vector 15.0 MB, 9 slides"
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-28/score_report.json"
+      ],
+      "note": "8.895 against 7.7, ship gate PASS, no hard fails."
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-28/",
+        "docs/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/captions.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md",
+        "assets/js/akrailbelt.js"
+      ],
+      "note": "Site built at 2026-12-29 (main stamp). Step 3a prune_runs skipped: it deletes from runs/ of other dates, which this runner may not touch (auto mode denied). No docket alerts due."
+    },
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending"
+  },
+  "revision_rounds": 5,
+  "deck_reel": {
+    "status": "pending",
+    "note": "Deck Reel still rendering in out/2026-12-28/room/ (producer owns it); lands in a follow-up commit after this merge."
+  }
+}

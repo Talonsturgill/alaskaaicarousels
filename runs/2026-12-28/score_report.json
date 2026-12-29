@@ -1,0 +1,155 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I read caption.txt, copy.json post_copy, first_comment, instagram_caption and every slide line, and found no U+2014 or U+2013. Hyphens only ('170-mile', 'ON-TIME', 'BP-1', 'on-site'). copy_sync_check reports 'no curly quote or em or en dash in the rendered text', and caption_check PASS."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "None in the caption, first comment or the nine renders. The gold 4-point Polaris glyph on 09 is drawn SVG art, not an emoji codepoint."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "Every factual slide line in copy.json carries IDs from C86 to C110, and all of those are fetched:true primary sources in claims.json. Spot checks: 08's '$306,442' is C105 (3,400 x $90.13 checks), 08's 'JANUARY 27TH, 2027' is C101, 03's '345 kV line' is C110 framed as AEA's description, and 06's 'Every mile of it clears the floor' is C108 and C109. The lines with no claim ('Every date so far,', 'as the draft draws it.') state no fact. Two soft spots I'm noting, not failing: C96 (SI undefined) rests on an absence reading at confidence 0.88, and 'PUBLISHED' on 08 rests on the public-inspection publication_date (C86)."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "I transcribed all nine renders myself and they match copy.json: '69 kV / DOE's draft rule / now names Alaska.', the 02 quote word for word with '(69 kilovolts)' kept together, 'SI is spelled Super Intelligence', 'LLMs used solely for data analysis, for that alone', '200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR', 'Should DOE define / SI before the rule is final?'. The only diffs are the deliberate ones in BUILD RECONCILIATION (WILLOW END, HEALY END, 03's inset note split over two lines). No misspellings."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "qa.py has 0 fails and gate_status shows 0 overflow warnings. By eye: 04's two-line AFTER label clears the tick, 08's rail labels keep their 24 px spacing (asserted) and no leader crosses a label, 03's inset labels sit inside the plate, and 09's tag 'THE DIPPER TONIGHT, AND 60 DAYS ON' ends just short of the far ridge line, close but not touching."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "All headlines, bodies and rows sit on graded sky or dark lee ground. 07's OUT rows are on dark ground (pixel r4 says at least 7:1), 08's BP-1 block is on the dark lowland, and 03's text is on sky. The weakest spots are the data-decorative footer fixtures on 04 (over busy engraved lay) and 03 (dark ink on bright snow). Both are still legible, and neither is primary text."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "9 slides (assemble_report slides: 9)."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "machine_qa.json verdict WARN with 0 fails. The two WARNs are 06's planned break at 'it' and 07's mesh edge at frame x 0.04, y 0.97, which is under the dark shade and not visible. assemble_report pdf_mode is 'vector', 15.0 MB, titled 'DOE's Draft Grid Rule Names Alaska and Leaves SI Undefined'."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "This is an UPDATE of No.54 (2026-09-09), which is 110 days back and outside the window anyway. The new development is material: DOE's proposed rule, filed December 28th. The cover kicker reads 'UPDATE OF NO.54', and gate_status freshness is PASS (primary event -1 day)."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The last 4 are THE STUDY MODEL ON A SECTION PLINTH (143), THE FIELD YEAR TIME-SLICE (144), THE ANNUNCIATOR LEDGER (145) and THE SHEET OVER THE LAND (146). This deck is THE LINE ACROSS THE SHORT DAY, a ground-level corridor with one chained drawn line, which is structurally distinct. ledger_guard PASS, and bespoke_check median similarity is 0.099."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "caption_check PASS (74 brand phrases loaded, 85 copy fields checked) and word_ban reports 0 banned words. I scanned by eye too: no 'gap', 'matters', 'pattern' or 'cannot'. The bare dates take ordinals and drop the year, and '2027' appears only where it does work. Apostrophes judged by codepoint per quote_census_r2: every mark is U+0022 or U+0027. The curly-looking ones on 02, 03 and 08 are in Space Grotesk, which the census flags as 'drawn slanted', so they aren't findings."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "Exactly 3 hashtags: #AlaskaEnergy #Railbelt #BulkPowerSystem. No URL in post_copy. The URLs live only in first_comment."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "None in the renders, copy or caption. C100's '[INSERT DATE 60 DAYS...]' placeholder is the source's own text, and the deck correctly prints '60 DAYS AFTER PUBLICATION' with no date. One process note, not a deck artifact: the storyboard says assets/js/akrailbelt.js 'is not yet committed'."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "'69 kV' at about 220 px plus 'DOE's draft rule / now names Alaska.' with gold Alaska is 11 words, a specific number and the word added, and reads at 432 and at 160. Denali's rose summit is a real, visibly Alaskan focal point, not a cliche. It's held from 9 because '69 kV' alone means little to a general LinkedIn reader, and the bottom 40 percent is low-event dark drift snow that spends thumb area on nothing."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 7.5,
+   "weight": 0.14,
+   "notes": "The chained line (812/790 through to the terminus on 09) makes the contact sheet one composed sequence, and 02 pays the cover instantly with the verbatim sentence. 05 to 06 and 08 to 09 hand off well. The flow critic's weak junctions remain: 03 to 04, and 06 to 07, where the breather closes a loop and 07's IN/OUT list largely restates 04 and 05. 07 is still the predicted bail point, because only the C98/C99 rows are new there. The kickers added to 07 and 08 fixed the top-band jump."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 8,
+   "weight": 0.16,
+   "notes": "Four real systems. 03 is the masterful depth frame: warm low-sun drift snow, long blue cast shadows, instanced spruce falling off with distance, a hazed range. 06 is genuine contre-jour with rose rim light. 01's rose summit sits over spruce occlusion. 08's re-render now reads as a lit dusk massif: at full view the lit patches fade rather than stencil, and I couldn't find the r4 acne combs at the left peak's lee face (x 195-240, y 975-1005) at display scale. I had no crop tool, so that reading is from a 1600 px view, not 100 percent. What charges the score: 09's new third band does fill y 995-1165 and the footer gradient is seamless, but the foreground is now stacked flat vector bands with hairline rims, a cut-paper look below the rest of the deck. 06's lower 40 percent is a flat purple-grey plain with sparse speckle spruce. 04's lower plain is horizontal scanline lay that reads as noise at full size. 02 and 05 are visible twins (the same contour-plan engraving). tonal_arc WARNs a plateau: 7 of 9 frames sit at L* 18 to 26."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8.5,
+   "weight": 0.14,
+   "notes": "The line IS the Intertie as a quantity. Phantom left and solid right of the August 26th tick encode C94 against C93. The fork, with a solid branch running out and a phantom branch dead-ending, encodes C95 against C97. The line divides IN from OUT on 07. 08's axis is to scale at 4.4 px a day, with a 264 px window and a phantom cap and no end date. 09's phantom Dipper sits 59.1 degrees round Polaris as '60 days on' without a printed date. A stranger could guess 'a power line from Willow to Healy and a rule'. It's held from 9 because 01, 03 and 06 encode no figure in the art itself."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8.5,
+   "weight": 0.12,
+   "notes": "Willow, Healy, Denali, the Susitna, AEA's Intertie and the Railbelt, with real DEM terrain, real December sun angles and gazetteer coordinates on every frame. The flag stars close it. The geography is honest: ends only, no invented route. The one imported beat is that the story is a federal rule with no Alaska voice (no utility, no AEA reaction), which the honesty rules require but which keeps it from 'feeling seen'."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Most frames add a new verified specific: the verbatim definition, 170 miles and 138 kV against AEA's 345 kV label, the date test, the SI preamble language, the C98 and C99 behind-the-meter rows, and 08's 178 replies, January 27th webinar, 200 respondents, 3,400 hours and $306,442. Body counts sit in range. The repeated beats are 06 (a declared breather that re-states 03) and 07, whose rows largely recap 04 and 05."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 8,
+   "weight": 0.08,
+   "notes": "Hero, atmosphere, hook archetype (THE WORD WRITTEN IN), continuity (chained line plus palette arc) and type pairing (Fraunces plus Space Grotesk, no mono on content) all diverge from the ledger window, and the dials are justified in the storyboard. The deep navy and cobalt base sits close to 146's sea-smoke navy, and within the deck RB.cut engraving still carries three frames (02, 04, 05)."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8.5,
+   "weight": 0.07,
+   "notes": "Body is 32 px everywhere and labels are 26 px minimum. Counters with the gold tick are on all nine, inside safe zones. Vector PDF is 15.0 MB with a title. Headlines read at 432 px. The squeaker is the data-decorative footer fixtures on 04 sitting over busy engraved lay."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 8,
+   "weight": 0.05,
+   "notes": "The hook is 89 characters, number first ('94 pages ... don't define it'), and the caption is 857 characters with 0.74 commas per 100. The closing question is real and debatable (advisory software with a human call: does it 'materially govern'?). The deck-summary line is present but mechanical ('fill the deck in that order'), and 'Start with one line / Pull back / Now zoom back in' is stagey scaffolding."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Present: post copy, exactly 3 hashtags, a primary-first source comment, document title, Instagram caption, aftercare, editor notes, 9 thumbs, contact sheet and vector PDF. Not yet verifiable at scoring: the Gmail draft, and image and PDF URLs that resolve only after merge. The hashtag set is reused from No.54 and the copywriter flagged it for confirmation. akrailbelt.js is uncommitted per the storyboard, so the render isn't reproducible from main until it lands."
+  }
+ ],
+ "calculation": "(8x0.14)+(7.5x0.14)+(8x0.16)+(8.5x0.14)+(8.5x0.12)+(8x0.10)+(8x0.08)+(8.5x0.07)+(8x0.05)+(8x0.10) = 1.12+1.05+1.28+1.19+1.02+0.80+0.64+0.595+0.40+0.80 = 8.895",
+ "weighted_total": 8.895,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Story arc & swipe momentum",
+ "one_sentence_fix": "Lead slide 07 with its one new fact (the behind-the-meter data-center rows, C98 and C99) as the headline, so the in/out list pays a new beat instead of recapping 04 and 05, which removes the predicted bail point.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The foreground under the skyline (y about 995 to 1350) is now three stacked flat vector bands with 1 px rim lines and uniform fills. It reads as cut paper, with no slope-lit snow modelling inside each bench, so the close is the least-crafted ground in a deck whose other grounds are rendered.",
+   "fix": "Shade each bench fill by its DEM slope and aspect (a vertical crest-to-foot gradient plus RB.ramp lit or lee tone per column from the transect normals) so every bench carries a lit snow shoulder and a dark lee hollow, instead of one flat tone under a hairline."
+  },
+  {
+   "slide": 6,
+   "problem": "Below the line (y about 820 to 1350, about 40 percent of the frame) the Healy flats are a near-uniform purple-grey plain with sparse speckled spruce that reads as noise at 432 px. It's a dead lower third under the deck's best ridge modelling.",
+   "fix": "Lower the camera pitch about 2 degrees, or move the post so a near backlit bench with a rim-lit crest and a long shadow running toward the lens fills y 1000 to 1250, and cluster the spruce into stands rather than an even speckle."
+  },
+  {
+   "slide": 4,
+   "problem": "The near plain under the range (y about 1080 to 1350) is horizontal engraved lay with comb-like spruce ticks that reads as scanline striping at full size, and the footer fixtures sit on it.",
+   "fix": "Raise the minimum stroke length in the near rows, swell lay width by N.L so the lowland shows lit and lee relief instead of uniform rules, and give each footer fixture a soft 32 px feathered reserve."
+  }
+ ],
+ "editor_notes_for_email": "Ships at round 5 against the 7.7 ladder threshold with a plain-sum total of 8.895; no hard fails. Things to know before posting: (1) The last fixes on 08 (graded key mask, 8192 shadow map) and 09 (third ridge band, footer gradient) have had no pixel critic re-read. I read both renders myself at a 1600 px display and couldn't crop to 100 percent: 08's lit snow now fades rather than stencils, and 09's empty band is filled, but 09's foreground is visibly flatter vector work than the rest of the deck. (2) 'SI isn't defined' rests on C96, an absence finding at 0.88 confidence. Every SI and LLM sentence is attributed to DOE's preamble, and SI is never glossed as AI. (3) No comment deadline date is printed anywhere. The window is '60 days after publication' because the public-inspection copy carried a placeholder and the published issue couldn't be read. (4) 345 kV appears once, as AEA's own description; the line operates at 138 kV per AEA. (5) The hashtags are reused from No.54 and were flagged for confirmation. (6) assets/js/akrailbelt.js is reported uncommitted. It must land with the run so main can reproduce the renders. (7) Gas Watch stays WARN on CINGSA's malformed dashboard cell (upstream). (8) Suggested slot: Tuesday December 29th morning, the rule's publication day. Files: /home/user/alaskaaicarousels/out/2026-12-28/render/slide-01.png to slide-09.png, /home/user/alaskaaicarousels/out/2026-12-28/final/assemble_report.json, /home/user/alaskaaicarousels/out/2026-12-28/copy.json."
+}

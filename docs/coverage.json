@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "video:2026-12-28-override-asked-signer-not-named",
+   "format": "video",
+   "date": "2026-12-28",
+   "title": "Override Asked. Signer Not Named.",
+   "url": "https://alaskaaihq.com/videos/#2026-12-28-override-asked-signer-not-named",
+   "covers": [
+    "record:myalaska-agentic-ai-rfi"
+   ]
+  },
+  {
    "id": "velocity:2026-12-23-velocity-2",
    "format": "velocity",
    "date": "2026-12-23",
@@ -180,6 +190,16 @@
   }
  ],
  "covered": {
+  "record:myalaska-agentic-ai-rfi": [
+   {
+    "story": "video:2026-12-28-override-asked-signer-not-named",
+    "format": "video",
+    "date": "2026-12-28",
+    "title": "Override Asked. Signer Not Named.",
+    "url": "https://alaskaaihq.com/videos/#2026-12-28-override-asked-signer-not-named",
+    "how": "explicit"
+   }
+  ],
   "record:myalaska-ai-chatbot-payments": [
    {
     "story": "velocity:2026-12-05-velocity-1",
@@ -372,17 +392,6 @@
  "updates": [],
  "leads": [
   {
-   "key": "record:myalaska-agentic-ai-rfi",
-   "type": "agency record",
-   "title": "myAlaska agentic AI request for information",
-   "agency": "Department of Administration",
-   "amount": null,
-   "date": "2026-11-30",
-   "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
-   "source": "http://notice.alaska.gov/221842",
-   "fresh": false
-  },
-  {
    "key": "record:sourcewell-ai-readiness-cooperative",
    "type": "agency record",
    "title": "Sourcewell AI readiness cooperative solicitation",
@@ -494,9 +503,9 @@
   }
  ],
  "counts": {
-  "stories": 302,
+  "stories": 304,
   "leads": 25,
-  "covered": 14,
-  "open": 11
+  "covered": 15,
+  "open": 10
  }
 }

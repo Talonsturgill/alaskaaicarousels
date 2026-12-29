@@ -9971,3 +9971,12 @@ refuses a plain WebFetch from this container (HTTP 403), same as
   hachured relief: build it as an opt-in `flow` mode in akhachure (contour seeds, uphill RK2 at 5 px, the
   three stops, a separation mask at the line spacing), verify it on No.146's 03 DEM window against tonight's
   render, and keep the cell mode byte-identical for every slide that does not ask for it.
+
+## 2026-12-28 (No.147, DOE's draft grid rule names Alaska)
+- A federal draft that writes "Alaska" into a definition shipped at 8.895 against 7.7 as an UPDATE of No.54. No.54 said nobody had said Alaska is in; the cover said the one word the new text adds (69 kV, now names Alaska) and 02 paid it with the sentence itself, Alaska in gold.
+- The lead arrived late. Selection was NO LEAD for most of the night (the only fresh finalist repeated a velocity post), and the DOE rule came in from velocity sweep 3. A scout sweep that keeps running after selection can still hand the deck its lead.
+- Kept honest under pressure: no comment deadline date printed (the window is 60 days after publication), SI never glossed as AI, 345 kV only as AEA's own description with 138 kV as what it operates at.
+- Five editing rounds, the cap. The fix on 08 and 09 after pixel r4 had no critic re-read, and the scorer still named 09's foreground as flatter vector work than the rest of the deck. Stop changing art one round before the cap so the shipped fix is read.
+- Engraving on a range's faces read dim and slat-like on 07 and 08, and both moved to lit akthree terrain in the craft cycle. In plan view (02, 05) the engraving held.
+- Weakest criterion was story arc (7.5): 07's in and out list recapped 04 and 05. Lead a keepable list with its one new fact (here the behind-the-meter data center rows) so it pays a beat.
+- Velocity: four sweeps found no fresh story and the three owed posts were not made tonight. Gas Watch stayed WARN on CINGSA's malformed dashboard cell, an upstream outage.
