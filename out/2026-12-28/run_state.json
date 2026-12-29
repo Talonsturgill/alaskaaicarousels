@@ -49,7 +49,18 @@
    ],
    "note": "3.7 scorecard done (EXPLOIT day). 3.6 sign-off done before 3.5 docket; rebuild docs and re-run site_signoff after the docket update."
   },
-  "selection": "pending",
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/selection.md",
+    "out/2026-12-28/candidates.json",
+    "out/2026-12-28/freshness.json",
+    "out/2026-12-28/story_guard.json",
+    "out/2026-12-28/NO_DECK.md",
+    "runs/2026-12-28/view_choices.json"
+   ],
+   "note": "NO LEAD: S1 DMV is a repeat of velocity 2026-12-25-velocity-1 (posted Dec 26 on all 10 platforms); fallback ladder rerun found nothing inside 5 days; NO_DECK.md proposed"
+  },
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",
