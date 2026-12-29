@@ -1,5 +1,25 @@
 [
  {
+  "id": "doe-bulk-power-rule-alaska",
+  "headline": "UPDATE of No.54: DOE's draft grid security rule writes Alaska in at 69 kV, and AI built into grid control can count as covered gear",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
   "id": "dmv-knowledge-test-ai-monitoring",
   "headline": "Alaska's DMV says its next online driver knowledge test may be watched by AI, with a photo every 25 to 30 seconds today",
   "verdict": "partial",
@@ -27,13 +47,13 @@
     "share": 0.31,
     "shared": [
      "num:9645",
-     "name:testing",
      "name:amendment",
-     "name:knowledge",
      "name:dmv",
+     "name:knowledge",
+     "name:testing",
      "name:administration",
-     "name:online",
-     "name:photo"
+     "name:photo",
+     "name:online"
     ],
     "text": "Alaska DMV at-home test fails you on a second violation Alaska's DMV knowledge test can be taken at home, where a photo is taken every 25 to"
    },
@@ -46,8 +66,8 @@
     "share": 0.29,
     "shared": [
      "num:9645",
-     "name:knowledge",
      "name:dmv",
+     "name:knowledge",
      "name:online",
      "word:mostly",
      "word:tests",
@@ -64,13 +84,13 @@
     "share": 0.57,
     "shared": [
      "num:9645",
-     "name:knowledge",
      "name:dmv",
-     "name:online",
+     "name:knowledge",
      "name:photo",
-     "word:mostly",
+     "name:online",
      "word:seconds",
-     "word:watched"
+     "word:watched",
+     "word:mostly"
     ],
     "text": "Alaska DMV home tests fail on a second flag, watched more by AI Alaska DMV knowledge tests taken at home are monitored mostly by AI, with a "
    }

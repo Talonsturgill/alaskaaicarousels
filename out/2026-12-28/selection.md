@@ -101,3 +101,34 @@ Velocity lane: all three editions (2026-12-28-velocity-1, -2, -3) logged `story_
 printed "drop this story for this edition and take the next verified candidate from Phase 1 (widen the pool if none
 is left). The edition still posts today." No rung lets fewer than three through. One widening sweep scout is briefed
 at out/2026-12-28/briefs/4_6-2-scout-1.md on routes the first two sweeps did not touch.
+
+## Reopened for the DOE bulk-power system rule (runner 8, 2026-12-29, after velocity sweep 3)
+Decision: LEAD (pending the claims gate). doe-bulk-power-rule-alaska (S12), an UPDATE of No.54. The main session
+ruled the "fourth story" condition in NO_DECK.md a runner's proposal, not a runbook rule. NO_DECK.md is kept until
+claims_check passes on S12, then deleted.
+- Source: /home/user/velocity-worktree/out/velocity/scouts/sweep-3.json. DOE proposed rule "Securing the United
+  States Bulk-Power System" (RIN 1901-AB79, FR Doc. 2026-26453), filed for public inspection December 28th,
+  published December 29th. Names "Alaska, Hawaii, and the Territories" in the 69 kV definition; an SI application
+  that governs control systems can be a covered associated article; LLMs used only for data analysis are out.
+- freshness_gate.py --pool: LEAD-OK (publication 1 day after the run date, inside the one day time zone slack).
+  freshness_gate.py with role lead: PASS, freshness.json rewritten. DMV's role "lead" removed (REPEAT, never rides).
+- story_guard.py candidates: CLEAR on every platform, story_guard.json rewritten.
+- Seven day rule by meaning: the last 7 days of posts (briefs/_recent_posts.txt, ledger/velocity.json, the
+  velocity worktree's told files) carry no DOE grid rule, EO 14421, foreign grid equipment or Intertie story.
+  Nearest neighbours are different stories: Cook Inlet LNG FERC scoping (December 24th to 26th), the Eielson
+  microreactor grid tie (December 24th to 25th), the Part 108 drone rule (December 27th to 28th). CLEAR.
+- dedupe_check.py: exit 0. Strongest match No.54 (2026-09-09, 111 days, LIKELY DUPLICATE in the 91 to 120 day
+  matching scan), read in full: it told that EO 14421 neither includes nor excludes Alaska ("nobody has said
+  Alaska is in"), RFI comments closed October 9th. Material new development: DOE's rule now writes Alaska into
+  the definition, adds the SI control-system clause, a 60 day comment window and a January 27th webinar. The deck
+  runs as an UPDATE of No.54 and says so on the cover. Soft overlaps only inside 30 days (No.134, No.130).
+- beat_weight.py rank (2026-12-28): 1. doe-bulk-power-rule-alaska 10.342 (energy_data_centers, stakes power and
+  money, follows lift 2.14, can_lead true, 69 kV, date ahead 2027-01-27); 2. dmv 9.0 (REPEAT, out); 3. fnsb 8.0;
+  4. petersburg 8.0; 5. alaska-met 7.842; 6. noaa-ums 7.5; 7. surveillance-pricing 7.0; 8. chugach 6.342;
+  9. seismic 3.373. Pick the top one. Runner-up for the lead: none LEAD-OK and clear. Secondaries inside 14 days:
+  chugach-rate-filing-ta596 (Railbelt rates, no AI) and the FNSB and Petersburg data center moratoria could ride.
+- coverage.py: no tracker key for this rule (not an agency record, notice, payment or bill). agency_stories.json:
+  not an agency AI record.
+- runs/2026-12-28/view_choices.json rewritten: the follows levers (energy_data_centers, number hook) go to the deck.
+- Fact-checker brief: briefs/3-2-fact-checker-1.md, writes claims_s12.json (C86 up); the next runner appends it
+  to claims.json (existing 85 claims unchanged, sha256 in briefs/_claims_before_s12.json copy) and runs claims_check.

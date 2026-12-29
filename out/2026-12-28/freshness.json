@@ -6,8 +6,16 @@
  "problems": [],
  "stories": [
   {
-   "id": "dmv-knowledge-test-ai-monitoring",
+   "id": "doe-bulk-power-rule-alaska",
    "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": -1,
+   "new_development_age": -1
+  },
+  {
+   "id": "dmv-knowledge-test-ai-monitoring",
+   "role": "candidate",
    "ok": true,
    "reasons": [],
    "primary_event_age": 5
@@ -65,6 +73,7 @@
  ],
  "rejected": [],
  "eligible": [
+  "doe-bulk-power-rule-alaska",
   "dmv-knowledge-test-ai-monitoring",
   "chugach-rate-filing-ta596",
   "noaa-ums-awards-saildrone",
@@ -74,5 +83,5 @@
   "alaska-met-toolkit-dataset",
   "seismic-alarm-triage-paper"
  ],
- "lead": "dmv-knowledge-test-ai-monitoring"
+ "lead": "doe-bulk-power-rule-alaska"
 }

@@ -45,3 +45,22 @@
 - 13.5 done: agency_story.py candidates (run in a temporary worktree at origin/main, so this checkout never switched branch): cap_spent false, shortlist 0, below_bar 1 (law-outside-counsel-torts-rfi, told by velocity). Saved out/agency/candidates.json. Logged `none`; PR #747 (claude/agency-story-log-2026-12-28-2201) checks green, squash-merged to main as eee96d2a3.
 - Social preflight of the lane skipped: no social write was owed. Phase 14 line: "Agency lane: none, 1 below the bar (already told). Comment playbook: 0 sideways, nothing sent."
 - Run branch must rebase or merge origin/main (now eee96d2a3) before its own PR.
+## Phase 4.6, velocity Phase 1 "Rank by" (runner 7)
+- Sweeps 1 and 2 read: 0 stories + 1 low-confidence op-ed. Op-ed (Alaska Watchman, Dec 28, myAlaska agentic AI, 5 safeguards) verified at source, then DROPPED: velocity.py check likely_repeat vs 2026-12-05-velocity-1; an op-ed is no major development (rule 8). DMV repeat; RHTP and deck finalists stale.
+- Files: VW out/velocity/candidates.json, beat_rank.json; ladder.json in each of out/velocity/2026-12-28-velocity-{1,2,3}/ (story_failed -> replace_story, "widen the pool if none is left").
+- OPN walked to 226375: nothing newer than 226347 (Dec 28, no AI). Two WebSearch, nothing dated Dec 23+.
+- Deck: NO LEAD final, written in selection.md (section "Settled after the velocity sweeps"). NO_DECK.md unchanged.
+- Widening scout brief: out/2026-12-28/briefs/4_6-2-scout-1.md -> save JSON verbatim to /home/user/velocity-worktree/out/velocity/scouts/sweep-3.json.
+- NEXT: velocity Phase 1 "Rank by" again with sweep-3.json (candidates.json, beat_weight --velocity, the three checks, pick.md, per-edition freshness_gate), then Phase 2 fact-checker briefs. Window is source_date 2026-12-23 to 2026-12-29.
+- OPEN: if sweep 3 is empty too, no rung allows fewer than three and no CAUSES entry covers "no fresh story"; the main session must decide (owner-facing conflict between rule 7 "three every night" and "Never pad with an unverified or stale story").
+## Main session decision after sweep 3 (2026-12-29 about 07:45Z)
+- LEAD FOUND: DOE proposed rule "Securing the United States Bulk-Power System" (FR Doc 2026-26453, filed December 28th, published December 29th), sweep-3.json. It names Alaska (69 kV and up) and covers "SI applications" built into control systems. UPDATE of No.54.
+- It goes to the DECK, not a velocity slot: the deck is the run's deliverable (NON-NEGOTIABLE 8). The "fourth story" condition in NO_DECK.md was a runner's proposal, not a runbook rule, and does not bind.
+- Velocity still owes 3. No story yet. One more sweep runs late in this run, after the December 29th Federal Register posts (13:45Z). Never padded.
+## Phase 4 reopened for the DOE bulk-power rule, Phase 3 brief (runner 8)
+- S12 added to findings_merged.json (tier 1, lead_eligible, update_of No.54) and candidates.json as doe-bulk-power-rule-alaska, role lead (DMV role removed). Backups of the old files in the session scratchpad only.
+- Gates: freshness pool LEAD-OK, freshness (lead) PASS, freshness.json rewritten; story_guard CLEAR all platforms, story_guard.json rewritten; seven day rule by meaning CLEAR (no DOE grid/EO 14421/Intertie story in 7 days); dedupe exit 0, No.54 read in full (111 days), UPDATE framing; beat_weight top 10.342 (energy_data_centers, stakes power+money, can_lead). major_development field set in the candidate.
+- Recorded in selection.md (section "Reopened for the DOE bulk-power system rule"). view_choices.json rewritten (levers to the deck), committed on tsturg/amazing-newton-ybgeoi.
+- Fact-checker brief: out/2026-12-28/briefs/3-2-fact-checker-1.md -> writes out/2026-12-28/claims_s12.json (C86 up). Snapshot of the 85 existing claims: out/2026-12-28/briefs/_claims_before_s12.json.
+- NEXT: append claims_s12.json claims to claims.json (existing 85 byte-identical in content), add S12 to stories_surviving, set candidate "claims" ids, claims_check.py --date 2026-12-28; if S12 survives delete NO_DECK.md (script), record story_guard override (edition 2026-12-28, url from major_development), run_state selection done, checkpoint; then Phase 5. If S12 dies, NO LEAD stands.
+- Velocity still owes 3; sweep-3's only story went to the deck.

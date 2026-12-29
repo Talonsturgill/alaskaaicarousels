@@ -2,7 +2,7 @@
  "run_date": "2026-12-28",
  "lead_window_from": "2026-12-23",
  "story_window_from": "2026-12-14",
- "note": "Scouts found no lead-eligible story; S1 comes from the runner's fallback sweep (out/2026-12-28/fallback_sweep.json) against the docket queue. Every other story is a candidate for the non-lead slots only.",
+ "note": "Scouts found no lead-eligible story; S1 comes from the runner's fallback sweep (out/2026-12-28/fallback_sweep.json) against the docket queue. Every other story is a candidate for the non-lead slots only. S12 (DOE bulk-power system proposed rule, published December 29th) added after velocity sweep 3; it is the deck lead candidate, an UPDATE of No.54.",
  "stories": [
   {
    "merged_id": "S1",
@@ -1086,6 +1086,157 @@
     "confidence": "low",
     "is_in_window": true,
     "background_context": false
+   },
+   "copies": []
+  },
+  {
+   "merged_id": "S12",
+   "tier": 1,
+   "lead_eligible": true,
+   "beats": [
+    "power",
+    "policy"
+   ],
+   "primary": {
+    "story_title": "DOE's draft grid-security rule writes Alaska in, and says AI running a control room can count as covered equipment",
+    "summary_2_sentences": "The Energy Department's proposed rule 'Securing the United States Bulk-Power System' (RIN 1901-AB79, docket DOE-HQ-2026-1123, FR Doc. 2026-26453, 94 pages, signed December 22nd by Andrew McClure, filed for public inspection December 28th, published December 29th) puts Executive Order 14421 into effect. DOE could block foreign-produced grid equipment bought after August 26th, 2026, along with its software, firmware and updates, or allow it under a license with mitigation conditions. Its proposed definition covers transmission lines of 69 kV or more 'located in the contiguous United States, Alaska, Hawaii, and the Territories', and the August 26th order itself never names Alaska. It also says 'an SI application integrated into operational control systems that directly performs or materially governs the operation' of grid equipment could be a covered 'associated article', while large language models used solely for data analysis are outside scope.",
+    "why_it_matters_to_alaskans": "POWER and MONEY. The Railbelt's backbone line, AEA's 170-mile Alaska Intertie from Willow to Healy, runs at 138 kV, about twice the rule's 69 kV floor. So any foreign-made relays, control systems, inverters or battery storage that Railbelt utilities and AEA bought after August 26th, plus the software and updates that run them, could face DOE review, and Super Intelligence (AI) software built into grid control would be inside the rule. Backup generators, batteries and UPS systems at a data center are out of scope when they serve only on-site needs. Other data center equipment is neither in nor out just because it sits behind the meter, which matters to the large-load proposals Alaska keeps getting. This is an UPDATE of No.54 (September 9th, 'The Sentence That Isn't in Executive Order 14421', which is more than 90 days back). The material new development is that the implementing rule now names Alaska in its own definition. Public comment runs 60 days, and DOE holds a webinar January 27th.",
+    "the_numbers": [
+     {
+      "value": "69 kV",
+      "what": "transmission lines rated at 69 kilovolts or more are expressly in scope, in the definition that names 'the contiguous United States, Alaska, Hawaii, and the Territories'",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "138 kV",
+      "what": "operating voltage of AEA's 170-mile Alaska Intertie between Willow and Healy, which was built for 345 kV",
+      "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie"
+     },
+     {
+      "value": "August 26th, 2026",
+      "what": "the rule covers transactions started after this date (the day EO 14421 was signed) and sets no requirements for equipment acquired or installed before it",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "60 days",
+      "what": "comment period after Federal Register publication (the public inspection copy leaves the date as a placeholder; 60 days from December 29th is February 27th, 2027, to be confirmed against the published FR text)",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "January 27th, 2027, 2:00 p.m. EST",
+      "what": "DOE public webinar on the proposal",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "178 timely, 3 late",
+      "what": "responses to DOE's September 9th RFI (91 FR 57322), data centers among the commenters",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "200 respondents, 3,400 hours, about $306,442",
+      "what": "DOE's yearly paperwork estimate for new Form BP-1 (465 responses at a blended $90.13 an hour)",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "$1,000,000 and 20 years",
+      "what": "maximum criminal fine and prison term for individuals under IEEPA, cited in proposed 964.43(b)",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt"
+     },
+     {
+      "value": "94 pages",
+      "what": "length of the proposed rule as filed for public inspection",
+      "source_url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json"
+     }
+    ],
+    "visual_potential": "One Railbelt map in code from the gazetteer: the Intertie drawn as a line from Willow to Healy, labeled 138 kV, over a 69 kV threshold line, so the reader can see the state clearing the bar the rule sets. Inside a substation box, the gear the rule lists (relay, control system, inverter, battery), and on one panel a small 'SI' chip marked 'counts if it governs operation', next to a crossed-out chip marked 'data analysis only'. A two-date timeline runs from August 26th (order signed, no Alaska) to December 29th (rule published, Alaska named), with the January 27th webinar and the end of the 60-day comment window ahead.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-29",
+     "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+     "what": "DOE proposed rule 'Securing the United States Bulk-Power System' (RIN 1901-AB79, FR Doc. 2026-26453), filed for public inspection December 28th at 8:45 a.m. ET and published in the December 29th Federal Register. It names Alaska in its bulk-power system definition and brings SI applications built into control systems into scope."
+    },
+    "new_development": {
+     "kind": "publication",
+     "date": "2026-12-29",
+     "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+     "what": "Told No.54 (September 9th) was about Executive Order 14421, whose bulk-power system definition does not name Alaska (verified at govinfo FR-2026-08-31). DOE's implementing proposal now writes 'Alaska, Hawaii, and the Territories' into the definition and adds the SI (AI) control-system clause."
+    },
+    "sources": [
+     {
+      "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "outlet": "Federal Register, public inspection raw text (DOE proposed rule, read in full in two passes)",
+      "pub_date": "2026-12-28",
+      "author": "U.S. Department of Energy, Office of Cybersecurity, Energy Security, and Emergency Response (Andrew McClure, Director)",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+      "outlet": "Federal Register public inspection API record",
+      "pub_date": "2026-12-28",
+      "author": "Office of the Federal Register",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+      "outlet": "Federal Register via govinfo (Executive Order 14421, August 26th, 2026)",
+      "pub_date": "2026-08-31",
+      "author": "The White House",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18370/securing-the-united-states-bulk-power-system",
+      "outlet": "Federal Register (DOE RFI, 91 FR 57322)",
+      "pub_date": "2026-09-09",
+      "author": "U.S. Department of Energy",
+      "primary_source": true
+     },
+     {
+      "url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+      "outlet": "Alaska Energy Authority",
+      "pub_date": "undated",
+      "author": "Alaska Energy Authority",
+      "primary_source": true
+     }
+    ],
+    "entities": [
+     "U.S. Department of Energy",
+     "Office of Cybersecurity, Energy Security, and Emergency Response",
+     "Andrew McClure",
+     "Executive Order 14421",
+     "Federal Register",
+     "Alaska Energy Authority",
+     "Alaska Intertie",
+     "Railbelt",
+     "Willow",
+     "Healy",
+     "Golden Valley Electric Association",
+     "Chugach Electric Association",
+     "Matanuska Electric Association"
+    ],
+    "keywords": [
+     "bulk-power system rule",
+     "RIN 1901-AB79",
+     "DOE-HQ-2026-1123",
+     "10 CFR part 964",
+     "foreign-produced grid equipment",
+     "associated article",
+     "Super Intelligence in control systems",
+     "69 kV",
+     "Alaska named in definition",
+     "behind-the-meter data center equipment",
+     "60-day comment period",
+     "January 27th webinar",
+     "IEEPA penalties"
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false,
+    "found_by": "velocity widening sweep 3 (/home/user/velocity-worktree/out/velocity/scouts/sweep-3.json), promoted to the deck by the main session 2026-12-29",
+    "update_of": {
+     "carousel_no": 54,
+     "run_date": "2026-09-09",
+     "headline": "The Sentence That Isn't in Executive Order 14421"
+    }
    },
    "copies": []
   }

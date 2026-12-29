@@ -1,6 +1,6 @@
 {
   "run_date": "2026-12-28",
-  "story": "Carousel No.147 lead, Alaska DMV says it will accept AI-assisted monitoring for its online driver knowledge test (ITB 2027-0200-0183 Amendment One), with S2 to S11 as supporting candidates",
+  "story": "Carousel No.147 lead S12: DOE's proposed rule Securing the United States Bulk-Power System (RIN 1901-AB79, FR Doc. 2026-26453) names Alaska in its bulk-power system definition and brings SI control-system applications into scope, an UPDATE of No.54; S1 to S11 carried as background (S1 DMV is a repeat and does not lead)",
   "source_fetch_summary": {
     "webfetch_calls": 19,
     "distinct_urls_fetched": 18,
@@ -1201,6 +1201,356 @@
       "confidence": 0.93,
       "needs_softening": false,
       "notes": "Story S11. This is automation research on Alaska data, not AI and not a deployment."
+    },
+    {
+      "id": "C86",
+      "claim": "The Energy Department's proposed rule Securing the United States Bulk-Power System was filed for public inspection on December 28th and scheduled for publication in the December 29th Federal Register.",
+      "value": "December 29th",
+      "verbatim": "\"filed_at\": \"2026-12-28T08:45:00.000-05:00\", \"publication_date\": \"2026-12-29\", \"type\": \"Proposed Rule\", \"title\": \"Securing the United States Bulk-Power System\"",
+      "source_url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+      "source_outlet": "Office of the Federal Register, public inspection API",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. Primary event date 2026-12-29 (Federal Register publication; filed for public inspection 2026-12-28). Lead-eligible (on or after 2026-12-23). Agency field reads 'Energy Department', document_number '2026-26453'. The verbatim strings are the JSON field values as returned, joined in one line. The published FR page could not be read this run (govinfo returned Page Not Found; federalregister.gov document page redirected to an unblock page), so publication is confirmed by the public inspection record's publication_date, not by the issue itself."
+    },
+    {
+      "id": "C87",
+      "claim": "The rule was filed for public inspection at 8.45 in the morning Eastern time on December 28th.",
+      "value": "8:45 a.m. Eastern",
+      "verbatim": "\"filed_at\": \"2026-12-28T08:45:00.000-05:00\"",
+      "source_url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+      "source_outlet": "Office of the Federal Register, public inspection API",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. Offset -05:00 is Eastern Standard Time. The claim sentence avoids a colon in the time per the house rule; render as 8:45 a.m. ET in prose."
+    },
+    {
+      "id": "C88",
+      "claim": "The proposed rule runs 94 pages as filed for public inspection.",
+      "value": "94 pages",
+      "verbatim": "\"num_pages\": 94",
+      "source_url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+      "source_outlet": "Office of the Federal Register, public inspection API",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Story S12. Page count of the public inspection PDF, not the printed Federal Register pages. The record's docket_numbers field is an empty array and no RIN or signer fields appear in it."
+    },
+    {
+      "id": "C89",
+      "claim": "The proposed rule carries the regulatory identifier RIN 1901-AB79.",
+      "value": "RIN 1901-AB79",
+      "verbatim": "RIN 1901-AB79",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. Header of the raw text, first half (characters 0 to 100000)."
+    },
+    {
+      "id": "C90",
+      "claim": "The rule's proposed definition of the bulk-power system includes transmission lines rated at 69 kilovolts or more located in the contiguous United States, Alaska, Hawaii and the Territories.",
+      "value": "69 kilovolts",
+      "verbatim": "The term includes transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Story S12. Proposed 10 CFR 964.2, read in the second half (offset 100000). Returned as two consecutive verbatim segments joined here. Full definition as returned: 'Bulk-power system means: (1) Facilities and control systems necessary for operating an interconnected electric energy transmission network or any portion thereof; and (2) Electric energy from generation facilities needed to maintain electric system reliability. The term includes transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States but does not include facilities used in the local distribution of electric energy.' Note the exact wording is 'the Territories of the United States', not 'the Territories' alone."
+    },
+    {
+      "id": "C91",
+      "claim": "Executive Order 14421's definition of the bulk-power system does not name Alaska, Hawaii or the Territories.",
+      "value": "69 kV",
+      "verbatim": "The term ``bulk-power system'' means a system that: (i) facilities and control systems necessary for operating an interconnected electric energy transmission network (or any portion thereof); and (ii) electric energy from generation facilities needed to maintain electric system reliability. For the purpose of this order, this definition includes transmission lines rated at 69,000 volts (69 kV) or more, but does not include facilities used in the local distribution of electric energy.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+      "source_outlet": "Federal Register via govinfo (Executive Order 14421)",
+      "source_is_primary": true,
+      "date_of_source": "2026-08-31",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "Story S12. Background source, newly used for today's claim. ABSENCE CLAIM. The full order text (Sections 1 through 7, signature block, filing line; 91 FR 55995 to 55999) was read in both calls, and both searched every occurrence of 'Alaska', 'Hawaii' and 'Territor' (covering Territory and Territories). Neither call found any of the three strings anywhere in the order. The verbatim is Sec. 5(a) in full, returned by the second call as five consecutive segments joined here. The verbatim exceeds 40 words because the brief asks for the definition in full. The grammar ('means a system that: (i) facilities') is the order's own. Confidence is below 0.95 because absence was established by the fetch tool's reading of the page, not by a local string search."
+    },
+    {
+      "id": "C92",
+      "claim": "Executive Order 14421 is dated August 26th.",
+      "value": "August 26th",
+      "verbatim": "Executive Order 14421 of August 26, 2026",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+      "source_outlet": "Federal Register via govinfo (Executive Order 14421)",
+      "source_is_primary": true,
+      "date_of_source": "2026-08-31",
+      "fetched": true,
+      "confidence": 0.96,
+      "needs_softening": false,
+      "notes": "Story S12. Background. Title 'Declaring a National Emergency To Secure the United States Bulk-Power System'; signature line 'THE WHITE HOUSE, August 26, 2026.' Published in 91 FR 55995 (Monday, August 31st)."
+    },
+    {
+      "id": "C93",
+      "claim": "The proposed rule covers transactions initiated after August 26th.",
+      "value": "August 26th",
+      "verbatim": "Covered transaction means an acquisition, importation, transfer, or installation initiated after August 26, 2026,",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Story S12. Proposed 964.2, second half. Corroborated in the Summary (first half) 'reviewing transactions initiated after August 26, 2026'. Proposed 964.3(e) adds that a renewal or modification after that date can initiate a new transaction where it creates a new or materially expanded binding obligation, while routine performance of a pre-August 26th commitment does not."
+    },
+    {
+      "id": "C94",
+      "claim": "DOE says the proposed rule sets no requirements for equipment acquired or installed before August 26th.",
+      "value": "August 26th",
+      "verbatim": "The proposed rule does not establish requirements for equipment acquired or installed before August 26, 2026.",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Story S12. Preamble, first half, from the targeted repeat. Proposed 964.28(d) adds that an order on a transaction involving previously installed equipment 'may not independently require removal, replacement, or disconnection of the existing equipment.'"
+    },
+    {
+      "id": "C95",
+      "claim": "The rule says an SI application built into operational control systems that directly performs or materially governs the operation of grid equipment may qualify as a covered associated article.",
+      "value": "associated article",
+      "verbatim": "By contrast, an SI application integrated into operational control systems that directly performs or materially governs the operation of identifiable bulk-power system electric equipment may qualify as an associated article",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.92,
+      "needs_softening": true,
+      "notes": "Story S12. Preamble, first half, targeted repeat, three verbatim segments joined. The sentence ends ', provided the remaining requirements of proposed § 964.3 are satisfied.' so the deck must keep the conditional ('may qualify', 'if other conditions are met'). This is preamble language only. The second-half read of the regulatory text found no SI or Super Intelligence language in proposed part 964 itself. Do not say 'covered equipment' without the hedge."
+    },
+    {
+      "id": "C96",
+      "claim": "The rule spells out SI as Super Intelligence and does not define the term in its proposed regulatory definitions.",
+      "value": "Super Intelligence (SI)",
+      "verbatim": "For example, general-purpose Super Intelligence (SI) applications, including large language models",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.88,
+      "needs_softening": false,
+      "notes": "Story S12. First occurrence of 'Super Intelligence (SI)' in the preamble per the targeted repeat. The second-half read reported that the 964.2 definitions contain no SI or Super Intelligence term. The rule never glosses SI as 'artificial intelligence' in what was read; the scout's '(AI)' gloss is the publication's, not DOE's. Absence of a definition rests on the fetch tool's reading."
+    },
+    {
+      "id": "C97",
+      "claim": "The rule says general-purpose SI applications, including large language models used solely for data analysis, would not be in scope merely because they process grid information.",
+      "value": "large language models",
+      "verbatim": "general-purpose Super Intelligence (SI) applications, including large language models used solely for data analysis, would not be within the scope of the proposed rule merely because they process information relating to the bulk-power system.",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.92,
+      "needs_softening": true,
+      "notes": "Story S12. Preamble, first half, targeted repeat, three segments joined. Soft spot is the word 'merely'. The text does not say such tools are excluded outright, only that processing grid information alone does not bring them in. Avoid 'exempt'; prefer 'not covered just because'."
+    },
+    {
+      "id": "C98",
+      "claim": "Backup generators, battery storage and uninterruptible power supply systems behind the meter at data centers are outside the rule's scope when they serve only on-site needs and perform no grid function.",
+      "value": "uninterruptible power supply systems",
+      "verbatim": "Backup generators, battery energy storage systems, uninterruptible power supply systems, and associated equipment located behind a customer meter at military installations, intelligence facilities, hospitals, data centers,",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Story S12. Proposed 964.3(d)(3), second half. The sentence continues 'or other end-use facilities are outside the scope of this part when used solely to serve on-site electricity needs or maintain facility resilience and when such equipment does not perform or directly support an identifiable bulk-power-system function.' Both conditions must be kept."
+    },
+    {
+      "id": "C99",
+      "claim": "The rule says equipment behind a customer meter at a data center is not included or excluded solely because of that location.",
+      "value": "behind a customer meter",
+      "verbatim": "Equipment located behind a customer meter, including at a data center or other critical infrastructure facility, is not included or excluded solely because of that location.",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Story S12. Proposed part 964 regulatory text, second half. Preamble (first half) adds that DOE would assess whether such equipment performs or directly supports an identifiable bulk-power-system function."
+    },
+    {
+      "id": "C100",
+      "claim": "Written comments are due 60 days after the rule's publication in the Federal Register.",
+      "value": "60 days",
+      "verbatim": "Written comments must be received on or before [INSERT DATE 60 DAYS AFTER DATE OF PUBLICATION IN THE FEDERAL",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": true,
+      "notes": "Story S12. DATES section. The public inspection copy carries a placeholder, and the published issue could not be read this run, so the actual deadline date is NOT verified. Arithmetic gives February 27th, 2027 (60 days from December 29th), but the deck must not print a deadline date as DOE's. Say 'about 60 days' or 'comments due 60 days after publication'."
+    },
+    {
+      "id": "C101",
+      "claim": "DOE will hold a public webinar on the proposal on January 27th, 2027 at 2 p.m. Eastern.",
+      "value": "January 27th, 2027",
+      "verbatim": "DOE will hold a public meeting via webinar on January 27, 2027, at 2:00 PM EST.",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. DATES section, first half. 2:00 p.m. EST is 10 a.m. Alaska Standard Time."
+    },
+    {
+      "id": "C102",
+      "claim": "DOE received 178 timely submissions and three late submissions to its September 9th request for information.",
+      "value": "178 timely submissions",
+      "verbatim": "DOE received 178 timely submissions and three late submissions from a broad range of stakeholders, including electric utilities and grid operators;",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. Preceding sentence 'On September 9, 2026, DOE published a Request for Information (RFI) concerning implementation of E.O. 14421.' The commenter list includes 'data centers and large electricity consumers'. The RFI page itself (91 FR 57322) was not fetched; the date rests on this rule's own statement."
+    },
+    {
+      "id": "C103",
+      "claim": "DOE estimates 200 respondents a year for its new Form BP-1.",
+      "value": "200 respondents",
+      "verbatim": "Annual Estimated Number of Respondents: 200 unique respondents;",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": true,
+      "notes": "Story S12. Paperwork Reduction Act section, Bulk-Power System Request Form (DOE Form BP-1). Also 'Annual Estimated Number of Total Responses: 465;'. A DOE estimate, so say 'DOE estimates'."
+    },
+    {
+      "id": "C104",
+      "claim": "DOE estimates Form BP-1 will take 3,400 burden hours a year.",
+      "value": "3,400 hours",
+      "verbatim": "Annual Estimated Number of Burden Hours: 3,400;",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": true,
+      "notes": "Story S12. Estimate. Sanity check against C105: 3,400 x $90.13 = $306,442, which matches."
+    },
+    {
+      "id": "C105",
+      "claim": "DOE puts the yearly respondent labor cost of Form BP-1 at $306,442.",
+      "value": "$306,442",
+      "verbatim": "The estimated annual respondent labor cost associated with the 3,400 burden hours is $306,442 based on a provisional blended labor rate of $90.13 per hour;",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": true,
+      "notes": "Story S12. Estimate at a 'provisional' rate; the figure is exact, so 'about $306,442' is unnecessary, but keep 'DOE estimates'."
+    },
+    {
+      "id": "C106",
+      "claim": "Proposed section 964.43(b) says a willful violation can bring a fine of up to $1,000,000 or, for a natural person, up to 20 years in prison, or both.",
+      "value": "$1,000,000",
+      "verbatim": "to implement Executive Order 14421 may, upon conviction, be fined not more than $1,000,000 or, if a natural person, imprisoned for not more than 20 years, or both,",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Story S12. Proposed 964.43(b) 'Criminal penalties', second half, ending 'as provided in 50 U.S.C. 1705(c).' These are IEEPA statutory maximums restated, not new DOE penalties. The preamble Section II.I words it as 'criminal fines of up to $1 million and, for individuals, imprisonment of up to 20 years, or both.'"
+    },
+    {
+      "id": "C107",
+      "claim": "The proposed rule was signed on December 22nd by Andrew McClure, Director of DOE's Office of Cybersecurity, Energy Security, and Emergency Response.",
+      "value": "December 22nd",
+      "verbatim": "This document of the Department of Energy was signed on December 22, 2026, by Andrew McClure, Director of the Office of Cybersecurity, Energy Security, and Emergency Response.",
+      "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "source_outlet": "Federal Register public inspection copy, U.S. Department of Energy proposed rule",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-28",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Story S12. Signing authority block, second half. Signed for administrative purposes in Washington, DC on December 23rd by Treena V. Garrett, Federal Register Liaison Officer."
+    },
+    {
+      "id": "C108",
+      "claim": "AEA's Alaska Intertie is a 170-mile transmission line between Willow and Healy.",
+      "value": "170-mile",
+      "verbatim": "The Alaska Intertie transmission line is a 170-mile long, 345 kilovolt (kV) transmission line between Willow and Healy owned by the Alaska Energy Authority (AEA)",
+      "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+      "source_outlet": "Alaska Energy Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Story S12. Background. The page is undated (footer '© Copyright 2026 by AEA'); date_of_source is the access date. Verbatim returned as two adjoining segments joined here."
+    },
+    {
+      "id": "C109",
+      "claim": "AEA says the Alaska Intertie operates at 138 kV, about twice the rule's 69 kV floor.",
+      "value": "138 kV",
+      "verbatim": "operates at 138 kV",
+      "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+      "source_outlet": "Alaska Energy Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "Story S12. Background. 'About twice' is arithmetic against C90 (138 / 69 = 2.0, exactly twice). Whether any particular Intertie equipment is covered still depends on the transaction and the rule's other conditions; the line clearing the voltage bar is not the same as its gear being reviewed."
+    },
+    {
+      "id": "C110",
+      "claim": "AEA describes the Alaska Intertie as a 345 kilovolt transmission line.",
+      "value": "345 kilovolt",
+      "verbatim": "a 170-mile long, 345 kilovolt (kV) transmission line",
+      "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+      "source_outlet": "Alaska Energy Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": true,
+      "notes": "Story S12. Background. The page does not use the words 'built for' or 'designed for' 345 kV. It calls the line a 345 kV line that operates at 138 kV. Phrase as 'a 345 kV line that runs at 138 kV, according to AEA', not 'built for 345 kV'."
     }
   ],
   "stories_surviving": [
@@ -1214,28 +1564,131 @@
     "S8: Petersburg adopts data center moratorium naming AI computing, 5 to 2 (update of No.123)",
     "S9: Alaska MET Toolkit 20 TB hourly weather dataset for machine-learning training",
     "S10: AOOS Ocean Technology Day brings about 90 students to ROVs and a glider (no AI element)",
-    "S11: Sensors paper tests automated earthquake alarm triage on Alaska stations (no learned model)"
+    "S11: Sensors paper tests automated earthquake alarm triage on Alaska stations (no learned model)",
+    "S12: DOE's proposed bulk-power system rule names Alaska in its definition and says an SI application governing grid control systems may qualify as a covered associated article"
   ],
   "killed": [
-    {"claim": "S1. A dollar budget figure for ITB 2027-0200-0183.", "why": "The amendment cites 'ITB Sec. 1.02 Budget' with no figure, and the one OnlinePublicNotices keyword search found no notice page for the ITB."},
-    {"claim": "S1. The February 26th, 2027 date is a DMV systems integration deadline.", "why": "The State's own answers say there are no DMV systems to integrate with; the milestone is access to five years of past test data (see C13)."},
-    {"claim": "S1. The State said the current test is 'all AI generated'.", "why": "That phrase is a bidder's words in Question 41, not the State's answer."},
-    {"claim": "S3. The seven awardees share a $74.9 million ceiling.", "why": "Not in the SAM.gov award notices. Only source is ExecutiveBiz relaying DroneXL, no primary or independent second source reached."},
-    {"claim": "S3. Each awardee is guaranteed at least $2,000 in orders.", "why": "Same single secondhand source (ExecutiveBiz citing DroneXL); not in the SAM notices."},
-    {"claim": "S3. The awards run up to five and a half years including a six-month option.", "why": "Only in ExecutiveBiz; not in the SAM notices; no second source."},
-    {"claim": "S3. DriX vessels cut Alaska pollock survey time 40 percent.", "why": "The fetched AFSC text says 'uncrewed surface vehicles' and does not name DriX. The figure survives unnamed as C29."},
-    {"claim": "S3. A Saildrone Voyager from Dutch Harbor completed a three-month, about 3,600 nautical mile NOAA Arctic mission.", "why": "Robotics and Automation News page not fetched this run; background only."},
-    {"claim": "S4. Boldyn Networks installed BaseNet.", "why": "Neither fetched page (Stars and Stripes, KUAC via KTOO) names Boldyn Networks."},
-    {"claim": "S5. The 35th Legislature convenes January 19th, 2027.", "why": "Cited to the ADN op-ed, which does not contain it."},
-    {"claim": "S5. The op-ed describes 'AI-enabled individualized pricing'.", "why": "No fetched sentence says this; 'individualized' appears only in a hyperlink URL."},
-    {"claim": "S7. Ordinance 2026-42 expires June 30th, 2028, and its size thresholds.", "why": "Ordinance text not reached in the fetched agenda or the first 100,000 characters of the packet."},
-    {"claim": "S7. The consent agenda passed on December 17th, introducing Ordinance 2026-42.", "why": "Outcome not confirmed; action memo was empty per the scout and no minutes were fetched."},
-    {"claim": "S8. SEAPA's board unanimously refused to sell surplus hydropower on December 2nd, with demand up about 5% a year.", "why": "KFSK December 15th page not fetched this run; background only."},
-    {"claim": "S8. Mazzella Alaska LLC is the developer of the 2 MW cannery project.", "why": "Company name not in the fetched KFSK response or the ordinance; site and feed survive as C65."},
-    {"claim": "S8. The utility director said there is 'no permanent Alaska model ordinance'.", "why": "Not verbatim on any fetched page; the verified wording is C67."},
-    {"claim": "S8. Bob Martin voted for the full ban because of the input he received.", "why": "The causal framing is not in the fetched text; the quote alone survives as C69."},
-    {"claim": "S9. The model misses a low-level jet at 250 to 300 m at Utqiagvik.", "why": "Height not in the fetched text; the unspecified-height version survives as C77."},
-    {"claim": "S11. About 7,020 km from the Kazakhstan reference station to Alaska.", "why": "Not returned in the fetched portion of the paper."},
-    {"claim": "S11. The Alaska Earthquake Center counts 37,827 earthquakes so far in 2026.", "why": "No source URL in the findings and not fetched."}
-  ]
+    {
+      "claim": "S1. A dollar budget figure for ITB 2027-0200-0183.",
+      "why": "The amendment cites 'ITB Sec. 1.02 Budget' with no figure, and the one OnlinePublicNotices keyword search found no notice page for the ITB."
+    },
+    {
+      "claim": "S1. The February 26th, 2027 date is a DMV systems integration deadline.",
+      "why": "The State's own answers say there are no DMV systems to integrate with; the milestone is access to five years of past test data (see C13)."
+    },
+    {
+      "claim": "S1. The State said the current test is 'all AI generated'.",
+      "why": "That phrase is a bidder's words in Question 41, not the State's answer."
+    },
+    {
+      "claim": "S3. The seven awardees share a $74.9 million ceiling.",
+      "why": "Not in the SAM.gov award notices. Only source is ExecutiveBiz relaying DroneXL, no primary or independent second source reached."
+    },
+    {
+      "claim": "S3. Each awardee is guaranteed at least $2,000 in orders.",
+      "why": "Same single secondhand source (ExecutiveBiz citing DroneXL); not in the SAM notices."
+    },
+    {
+      "claim": "S3. The awards run up to five and a half years including a six-month option.",
+      "why": "Only in ExecutiveBiz; not in the SAM notices; no second source."
+    },
+    {
+      "claim": "S3. DriX vessels cut Alaska pollock survey time 40 percent.",
+      "why": "The fetched AFSC text says 'uncrewed surface vehicles' and does not name DriX. The figure survives unnamed as C29."
+    },
+    {
+      "claim": "S3. A Saildrone Voyager from Dutch Harbor completed a three-month, about 3,600 nautical mile NOAA Arctic mission.",
+      "why": "Robotics and Automation News page not fetched this run; background only."
+    },
+    {
+      "claim": "S4. Boldyn Networks installed BaseNet.",
+      "why": "Neither fetched page (Stars and Stripes, KUAC via KTOO) names Boldyn Networks."
+    },
+    {
+      "claim": "S5. The 35th Legislature convenes January 19th, 2027.",
+      "why": "Cited to the ADN op-ed, which does not contain it."
+    },
+    {
+      "claim": "S5. The op-ed describes 'AI-enabled individualized pricing'.",
+      "why": "No fetched sentence says this; 'individualized' appears only in a hyperlink URL."
+    },
+    {
+      "claim": "S7. Ordinance 2026-42 expires June 30th, 2028, and its size thresholds.",
+      "why": "Ordinance text not reached in the fetched agenda or the first 100,000 characters of the packet."
+    },
+    {
+      "claim": "S7. The consent agenda passed on December 17th, introducing Ordinance 2026-42.",
+      "why": "Outcome not confirmed; action memo was empty per the scout and no minutes were fetched."
+    },
+    {
+      "claim": "S8. SEAPA's board unanimously refused to sell surplus hydropower on December 2nd, with demand up about 5% a year.",
+      "why": "KFSK December 15th page not fetched this run; background only."
+    },
+    {
+      "claim": "S8. Mazzella Alaska LLC is the developer of the 2 MW cannery project.",
+      "why": "Company name not in the fetched KFSK response or the ordinance; site and feed survive as C65."
+    },
+    {
+      "claim": "S8. The utility director said there is 'no permanent Alaska model ordinance'.",
+      "why": "Not verbatim on any fetched page; the verified wording is C67."
+    },
+    {
+      "claim": "S8. Bob Martin voted for the full ban because of the input he received.",
+      "why": "The causal framing is not in the fetched text; the quote alone survives as C69."
+    },
+    {
+      "claim": "S9. The model misses a low-level jet at 250 to 300 m at Utqiagvik.",
+      "why": "Height not in the fetched text; the unspecified-height version survives as C77."
+    },
+    {
+      "claim": "S11. About 7,020 km from the Kazakhstan reference station to Alaska.",
+      "why": "Not returned in the fetched portion of the paper."
+    },
+    {
+      "claim": "S11. The Alaska Earthquake Center counts 37,827 earthquakes so far in 2026.",
+      "why": "No source URL in the findings and not fetched."
+    },
+    {
+      "claim": "The rule was published at 91 FR (volume and page) in the December 29th Federal Register.",
+      "why": "Published issue not reachable this run. govinfo FR-2026-12-29/html/2026-26453.htm returned Page Not Found, and the federalregister.gov document URL redirected (302) to unblock.federalregister.gov, which was not fetched. No FR volume or page citation appears in the public inspection record or raw text."
+    },
+    {
+      "claim": "Comments are due February 27th, 2027.",
+      "why": "The public inspection text carries a placeholder '[INSERT DATE 60 DAYS AFTER DATE OF PUBLICATION...' and the published text could not be read. The date is arithmetic only. Use C100 (60 days) instead."
+    },
+    {
+      "claim": "Comments go to docket DOE-HQ-2026-1123 (and the ADDRESSES instructions for submitting them).",
+      "why": "No verbatim sentence was captured. The first raw-text response mentioned the docket number only in its own paraphrase, the public inspection API record's docket_numbers field is empty, and the published page was unreachable. Killed under the brief's verbatim rule. The docket number can still be checked at regulations.gov in a later pass."
+    },
+    {
+      "claim": "The rule's regulatory text (proposed part 964) contains the SI application and large language model language.",
+      "why": "The second-half read of the regulatory text found no SI, Super Intelligence or large language model wording. The SI sentences live in the preamble only (C95, C96, C97). The deck must say 'DOE says in the proposal', not 'the rule text says'."
+    },
+    {
+      "claim": "The Alaska Intertie was built for 345 kV.",
+      "why": "AEA's page does not say 'built for' or 'designed for'. It calls the line a 345 kV transmission line that operates at 138 kV. Replaced by the softened C110."
+    },
+    {
+      "claim": "SI means artificial intelligence (the scout's gloss 'Super Intelligence (AI)').",
+      "why": "The rule spells out SI as Super Intelligence and was not seen glossing it as artificial intelligence. Any AI gloss is the publication's own reading and should be attributed as such."
+    }
+  ],
+  "source_fetch_summary_s12": {
+    "webfetch_calls": 9,
+    "distinct_urls_fetched": 6,
+    "repeat_reasons": [
+      {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+        "reason": "Second call with offset 100000 to read the second half of the 177,334-character rule (signature block and proposed 10 CFR part 964 regulatory text), as the brief allows."
+      },
+      {
+        "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+        "reason": "Third call, targeted at the first half. The first response paraphrased the SI, language-model, August 26th, penalty and Form BP-1 sentences under a quote-length limit, so the full sentences were retrieved as verbatim segments before any claim was accepted."
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+        "reason": "First response quoted only the opening of the bulk-power system definition under a quote-length limit. One targeted repeat retrieved the full definition verbatim and re-ran the absence search for Alaska, Hawaii and Territor."
+      }
+    ]
+  }
 }

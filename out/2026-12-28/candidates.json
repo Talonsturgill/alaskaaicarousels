@@ -1,328 +1,421 @@
 [
- {
-  "id": "dmv-knowledge-test-ai-monitoring",
-  "headline": "Alaska's DMV says its next online driver knowledge test may be watched by AI, with a photo every 25 to 30 seconds today",
-  "summary": "Amendment One to ITB 2027-0200-0183 (December 23rd) says the State will accept AI-assisted monitoring photos at the start and at random points through the test, subject to State IT review. Today's at-home test snaps a photo every 25 to 30 seconds; Alaska ran 9,645 online tests in 2026; bids open January 4th, go-live March 29th, $15 fee cap.",
-  "editorial": 7.5,
-  "verified": true,
-  "number": "9,645 online tests",
-  "date_ahead": "2027-01-04",
-  "stakes": [
-   "money"
-  ],
-  "who": "Every Alaskan who takes the driver knowledge test online at home, 9,645 of them in 2026, and their $15 fee.",
-  "source_date": "2026-12-23",
-  "claims": [
-   "C01",
-   "C02",
-   "C03",
-   "C04",
-   "C05",
-   "C06",
-   "C07",
-   "C08",
-   "C09",
-   "C10",
-   "C11",
-   "C12",
-   "C13",
-   "C14",
-   "C15",
-   "C16",
-   "C17",
-   "C18"
-  ],
-  "entities": [
-   "Alaska DMV",
-   "Department of Administration",
-   "ITB 2027-0200-0183",
-   "Neumo DMV",
-   "knowledge test"
-  ],
-  "keywords": [
-   "AI-assisted monitoring",
-   "online proctoring",
-   "driver knowledge test",
-   "photo every 25 to 30 seconds",
-   "invitation to bid",
-   "Amendment One"
-  ],
-  "merged_id": "S1",
-  "primary_event": {
-   "kind": "notice",
-   "date": "2026-12-23",
-   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
-   "what": "Amendment One to ITB 2027-0200-0183 / 02-106-27 Knowledge Testing issued, 62 bidder questions answered, State accepts AI-assisted monitoring photos (Q5) and describes current proctoring as mostly AI recorded (Q40, Q41)"
+  {
+    "id": "doe-bulk-power-rule-alaska",
+    "headline": "UPDATE of No.54: DOE's draft grid security rule writes Alaska in at 69 kV, and AI built into grid control can count as covered gear",
+    "summary": "DOE's proposed rule 'Securing the United States Bulk-Power System' (FR Doc. 2026-26453, published December 29th) defines the system as 69 kV lines 'in the contiguous United States, Alaska, Hawaii, and the Territories'; EO 14421 named no Alaska. The Alaska Intertie runs at 138 kV, about twice the floor; equipment bought after August 26th is in scope, comments run 60 days and DOE holds a January 27th webinar.",
+    "editorial": 8.0,
+    "verified": true,
+    "number": "69 kV",
+    "date_ahead": "2027-01-27",
+    "stakes": [
+      "power",
+      "money"
+    ],
+    "who": "Railbelt electric members of Chugach, MEA, GVEA, HEA and Seward, and AEA, whose 138 kV Intertie and any foreign-made grid gear or control software bought after August 26th fall under the rule.",
+    "beat": "energy_data_centers",
+    "source_date": "2026-12-29",
+    "claims": [
+      "C86",
+      "C87",
+      "C88",
+      "C89",
+      "C90",
+      "C91",
+      "C92",
+      "C93",
+      "C94",
+      "C95",
+      "C96",
+      "C97",
+      "C98",
+      "C99",
+      "C100",
+      "C101",
+      "C102",
+      "C103",
+      "C104",
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "C109",
+      "C110"
+    ],
+    "entities": [
+      "U.S. Department of Energy",
+      "Office of Cybersecurity, Energy Security, and Emergency Response",
+      "Andrew McClure",
+      "Executive Order 14421",
+      "Federal Register",
+      "Alaska Energy Authority",
+      "Alaska Intertie",
+      "Railbelt",
+      "Willow",
+      "Healy",
+      "Golden Valley Electric Association",
+      "Chugach Electric Association",
+      "Matanuska Electric Association"
+    ],
+    "keywords": [
+      "bulk-power system rule",
+      "RIN 1901-AB79",
+      "DOE-HQ-2026-1123",
+      "10 CFR part 964",
+      "foreign-produced grid equipment",
+      "associated article",
+      "Super Intelligence in control systems",
+      "69 kV",
+      "Alaska named in definition",
+      "behind-the-meter data center equipment",
+      "60-day comment period",
+      "January 27th webinar",
+      "IEEPA penalties"
+    ],
+    "merged_id": "S12",
+    "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-29",
+      "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+      "what": "DOE proposed rule 'Securing the United States Bulk-Power System' (RIN 1901-AB79, FR Doc. 2026-26453), filed for public inspection December 28th at 8:45 a.m. ET and published in the December 29th Federal Register. It names Alaska in its bulk-power system definition and brings SI applications built into control systems into scope."
+    },
+    "new_development": {
+      "kind": "publication",
+      "date": "2026-12-29",
+      "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "what": "Told No.54 (September 9th) was about Executive Order 14421, whose bulk-power system definition does not name Alaska (verified at govinfo FR-2026-08-31). DOE's implementing proposal now writes 'Alaska, Hawaii, and the Territories' into the definition and adds the SI (AI) control-system clause."
+    },
+    "major_development": {
+      "date": "2026-12-29",
+      "url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+      "what": "DOE's implementing proposed rule (FR Doc. 2026-26453) names Alaska in its bulk-power system definition and brings SI applications that govern grid control systems into scope.",
+      "why": "No.54 (September 9th) told that EO 14421 neither included nor excluded Alaska. The rule now answers that question in writing and adds a new AI clause, a 60 day comment window and a January 27th webinar."
+    },
+    "update_of": "No.54 (2026-09-09)",
+    "role": "lead"
   },
-  "role": "lead"
- },
- {
-  "id": "chugach-rate-filing-ta596",
-  "headline": "Chugach asks the RCA for 7.09 percent more on base rates from February 1st, comments due January 5th",
-  "summary": "RCA notice December 22nd: Chugach re-enters Simplified Rate Filing, retail base +7.09 percent, Seward wholesale +6.13 percent, residential energy charge $0.16182 to $0.17278 per kWh. No AI element in the filing.",
-  "editorial": 4.0,
-  "verified": true,
-  "number": "7.09 percent",
-  "date_ahead": "2027-01-05",
-  "stakes": [
-   "power",
-   "money"
-  ],
-  "who": "Chugach members in Anchorage and the Kenai.",
-  "source_date": "2026-12-22",
-  "claims": [
-   "C19",
-   "C20",
-   "C21",
-   "C22",
-   "C23",
-   "C24",
-   "C25",
-   "C26"
-  ],
-  "entities": [
-   "Chugach Electric",
-   "RCA",
-   "TA596-8"
-  ],
-  "keywords": [
-   "rate increase",
-   "Simplified Rate Filing"
-  ],
-  "merged_id": "S2",
-  "primary_event": {
-   "kind": "notice",
-   "date": "2026-12-22",
-   "url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315",
-   "what": "RCA public notice of Chugach Electric tariff filing TA596-8: re-entry to Simplified Rate Filing, retail +7.09%, Seward wholesale +6.13%, comments due January 5th, 2027"
-  }
- },
- {
-  "id": "noaa-ums-awards-saildrone",
-  "headline": "NOAA signs seven drone-boat makers, Saildrone among them, for uncrewed ocean work",
-  "summary": "NOAA posted seven UMS Support Services award notices December 21st (1305M226R0029). NOAA says uncrewed vehicles on Alaska pollock surveys cover the same area in 40 percent less time.",
-  "editorial": 6.0,
-  "verified": true,
-  "number": "seven awardees",
-  "stakes": [
-   "fish_and_resources"
-  ],
-  "who": "Alaska pollock survey work and the Bering Sea fleets that rely on it.",
-  "source_date": "2026-12-21",
-  "claims": [
-   "C27",
-   "C28",
-   "C29",
-   "C30"
-  ],
-  "entities": [
-   "NOAA",
-   "Saildrone",
-   "OMAO"
-  ],
-  "keywords": [
-   "uncrewed surface vehicles",
-   "pollock survey"
-  ],
-  "merged_id": "S3",
-  "primary_event": {
-   "kind": "contract",
-   "date": "2026-12-21",
-   "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
-   "what": "NOAA OMAO/UxSOC posted seven Award Notices for UMS Support Services (1305M226R0029), including Saildrone Inc notice af5e047b9bbb4beaa4bd10092453ae56"
-  }
- },
- {
-  "id": "surveillance-pricing-bill-intent",
-  "headline": "Two Anchorage House members say they will bring an AI surveillance pricing bill to the 35th Legislature",
-  "summary": "Reps. Galvin and Hall wrote December 17th that they will advance legislation on AI and privacy, citing Article I, Section 22. No bill text yet.",
-  "editorial": 5.5,
-  "verified": true,
-  "number": "Article I, Section 22",
-  "stakes": [
-   "money"
-  ],
-  "who": "Alaska shoppers.",
-  "source_date": "2026-12-17",
-  "claims": [
-   "C40",
-   "C41",
-   "C42",
-   "C43",
-   "C44"
-  ],
-  "entities": [
-   "Alyse Galvin",
-   "Carolyn Hall"
-  ],
-  "keywords": [
-   "surveillance pricing",
-   "privacy"
-  ],
-  "merged_id": "S5",
-  "primary_event": {
-   "kind": "publication",
-   "date": "2026-12-17",
-   "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
-   "what": "Reps. Galvin and Hall published a signed statement that they will advance legislation against AI-enabled surveillance pricing and emergency price spikes in the coming session."
-  }
- },
- {
-  "id": "fnsb-data-center-moratorium-intro",
-  "headline": "UPDATE: Fairbanks Ordinance 2026-42, the 'AI Data Center Moratorium', gets a January 14th public hearing",
-  "summary": "Introduced December 17th on consent, Committee of the Whole January 7th, hearing January 14th, 2027.",
-  "editorial": 6.5,
-  "verified": true,
-  "number": "January 14th",
-  "date_ahead": "2027-01-14",
-  "stakes": [
-   "power",
-   "land",
-   "local_fight"
-  ],
-  "who": "Fairbanks North Star Borough residents and Golden Valley members.",
-  "source_date": "2026-12-17",
-  "claims": [
-   "C50",
-   "C51",
-   "C52",
-   "C53",
-   "C54",
-   "C55"
-  ],
-  "entities": [
-   "Fairbanks North Star Borough",
-   "Ordinance 2026-42"
-  ],
-  "keywords": [
-   "data center moratorium"
-  ],
-  "merged_id": "S7",
-  "primary_event": {
-   "kind": "notice",
-   "date": "2026-12-17",
-   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
-   "what": "FNSB Assembly December 17th agenda item 18.c: Ordinance 2026-42 introduced on consent and advanced to a January 14th, 2027 public hearing"
+  {
+    "id": "dmv-knowledge-test-ai-monitoring",
+    "headline": "Alaska's DMV says its next online driver knowledge test may be watched by AI, with a photo every 25 to 30 seconds today",
+    "summary": "Amendment One to ITB 2027-0200-0183 (December 23rd) says the State will accept AI-assisted monitoring photos at the start and at random points through the test, subject to State IT review. Today's at-home test snaps a photo every 25 to 30 seconds; Alaska ran 9,645 online tests in 2026; bids open January 4th, go-live March 29th, $15 fee cap.",
+    "editorial": 7.5,
+    "verified": true,
+    "number": "9,645 online tests",
+    "date_ahead": "2027-01-04",
+    "stakes": [
+      "money"
+    ],
+    "who": "Every Alaskan who takes the driver knowledge test online at home, 9,645 of them in 2026, and their $15 fee.",
+    "source_date": "2026-12-23",
+    "claims": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18"
+    ],
+    "entities": [
+      "Alaska DMV",
+      "Department of Administration",
+      "ITB 2027-0200-0183",
+      "Neumo DMV",
+      "knowledge test"
+    ],
+    "keywords": [
+      "AI-assisted monitoring",
+      "online proctoring",
+      "driver knowledge test",
+      "photo every 25 to 30 seconds",
+      "invitation to bid",
+      "Amendment One"
+    ],
+    "merged_id": "S1",
+    "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-23",
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+      "what": "Amendment One to ITB 2027-0200-0183 / 02-106-27 Knowledge Testing issued, 62 bidder questions answered, State accepts AI-assisted monitoring photos (Q5) and describes current proctoring as mostly AI recorded (Q40, Q41)"
+    }
   },
-  "new_development": {
-   "kind": "notice",
-   "date": "2026-12-17",
-   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
-   "what": "No.125 (November 26th) said the start waited on the Assembly. The ordinance is now formally introduced with a hearing date"
+  {
+    "id": "chugach-rate-filing-ta596",
+    "headline": "Chugach asks the RCA for 7.09 percent more on base rates from February 1st, comments due January 5th",
+    "summary": "RCA notice December 22nd: Chugach re-enters Simplified Rate Filing, retail base +7.09 percent, Seward wholesale +6.13 percent, residential energy charge $0.16182 to $0.17278 per kWh. No AI element in the filing.",
+    "editorial": 4.0,
+    "verified": true,
+    "number": "7.09 percent",
+    "date_ahead": "2027-01-05",
+    "stakes": [
+      "power",
+      "money"
+    ],
+    "who": "Chugach members in Anchorage and the Kenai.",
+    "source_date": "2026-12-22",
+    "claims": [
+      "C19",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26"
+    ],
+    "entities": [
+      "Chugach Electric",
+      "RCA",
+      "TA596-8"
+    ],
+    "keywords": [
+      "rate increase",
+      "Simplified Rate Filing"
+    ],
+    "merged_id": "S2",
+    "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-22",
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=226315",
+      "what": "RCA public notice of Chugach Electric tariff filing TA596-8: re-entry to Simplified Rate Filing, retail +7.09%, Seward wholesale +6.13%, comments due January 5th, 2027"
+    }
+  },
+  {
+    "id": "noaa-ums-awards-saildrone",
+    "headline": "NOAA signs seven drone-boat makers, Saildrone among them, for uncrewed ocean work",
+    "summary": "NOAA posted seven UMS Support Services award notices December 21st (1305M226R0029). NOAA says uncrewed vehicles on Alaska pollock surveys cover the same area in 40 percent less time.",
+    "editorial": 6.0,
+    "verified": true,
+    "number": "seven awardees",
+    "stakes": [
+      "fish_and_resources"
+    ],
+    "who": "Alaska pollock survey work and the Bering Sea fleets that rely on it.",
+    "source_date": "2026-12-21",
+    "claims": [
+      "C27",
+      "C28",
+      "C29",
+      "C30"
+    ],
+    "entities": [
+      "NOAA",
+      "Saildrone",
+      "OMAO"
+    ],
+    "keywords": [
+      "uncrewed surface vehicles",
+      "pollock survey"
+    ],
+    "merged_id": "S3",
+    "primary_event": {
+      "kind": "contract",
+      "date": "2026-12-21",
+      "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
+      "what": "NOAA OMAO/UxSOC posted seven Award Notices for UMS Support Services (1305M226R0029), including Saildrone Inc notice af5e047b9bbb4beaa4bd10092453ae56"
+    }
+  },
+  {
+    "id": "surveillance-pricing-bill-intent",
+    "headline": "Two Anchorage House members say they will bring an AI surveillance pricing bill to the 35th Legislature",
+    "summary": "Reps. Galvin and Hall wrote December 17th that they will advance legislation on AI and privacy, citing Article I, Section 22. No bill text yet.",
+    "editorial": 5.5,
+    "verified": true,
+    "number": "Article I, Section 22",
+    "stakes": [
+      "money"
+    ],
+    "who": "Alaska shoppers.",
+    "source_date": "2026-12-17",
+    "claims": [
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C44"
+    ],
+    "entities": [
+      "Alyse Galvin",
+      "Carolyn Hall"
+    ],
+    "keywords": [
+      "surveillance pricing",
+      "privacy"
+    ],
+    "merged_id": "S5",
+    "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-17",
+      "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "what": "Reps. Galvin and Hall published a signed statement that they will advance legislation against AI-enabled surveillance pricing and emergency price spikes in the coming session."
+    }
+  },
+  {
+    "id": "fnsb-data-center-moratorium-intro",
+    "headline": "UPDATE: Fairbanks Ordinance 2026-42, the 'AI Data Center Moratorium', gets a January 14th public hearing",
+    "summary": "Introduced December 17th on consent, Committee of the Whole January 7th, hearing January 14th, 2027.",
+    "editorial": 6.5,
+    "verified": true,
+    "number": "January 14th",
+    "date_ahead": "2027-01-14",
+    "stakes": [
+      "power",
+      "land",
+      "local_fight"
+    ],
+    "who": "Fairbanks North Star Borough residents and Golden Valley members.",
+    "source_date": "2026-12-17",
+    "claims": [
+      "C50",
+      "C51",
+      "C52",
+      "C53",
+      "C54",
+      "C55"
+    ],
+    "entities": [
+      "Fairbanks North Star Borough",
+      "Ordinance 2026-42"
+    ],
+    "keywords": [
+      "data center moratorium"
+    ],
+    "merged_id": "S7",
+    "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-17",
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "what": "FNSB Assembly December 17th agenda item 18.c: Ordinance 2026-42 introduced on consent and advanced to a January 14th, 2027 public hearing"
+    },
+    "new_development": {
+      "kind": "notice",
+      "date": "2026-12-17",
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "what": "No.125 (November 26th) said the start waited on the Assembly. The ordinance is now formally introduced with a hearing date"
+    }
+  },
+  {
+    "id": "petersburg-data-center-moratorium",
+    "headline": "Petersburg's data center moratorium passed 5 to 2 and names artificial intelligence computing",
+    "summary": "Ordinance 2026-24A adopted December 14th, through September 30th, 2027, applies to pending applications.",
+    "editorial": 6.5,
+    "verified": true,
+    "number": "5 to 2",
+    "stakes": [
+      "power",
+      "land",
+      "local_fight"
+    ],
+    "who": "Petersburg residents and its grid.",
+    "source_date": "2026-12-14",
+    "claims": [
+      "C56",
+      "C57",
+      "C58",
+      "C59",
+      "C60",
+      "C61",
+      "C62",
+      "C63",
+      "C64",
+      "C65",
+      "C66",
+      "C67",
+      "C68",
+      "C69"
+    ],
+    "entities": [
+      "Petersburg Borough",
+      "Ordinance 2026-24A"
+    ],
+    "keywords": [
+      "data center moratorium"
+    ],
+    "merged_id": "S8",
+    "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-14",
+      "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+      "what": "Petersburg Borough Assembly adopted Ordinance 2026-24A, a borough-wide moratorium on data center permits through September 30th, 2027, by 5 to 2. The ordinance text was read in full. The vote date and tally come from KFSK, because the signature block in the posted PDF is blank."
+    }
+  },
+  {
+    "id": "alaska-met-toolkit-dataset",
+    "headline": "A 20 TB hourly weather record for Alaska, built for machine-learning training",
+    "summary": "ESSD paper December 14th: hourly 2 km grid 2019 to 2025, 18 heights, validated at 159 sites, public on AWS.",
+    "editorial": 5.5,
+    "verified": true,
+    "number": "20 TB",
+    "stakes": [
+      "power"
+    ],
+    "who": "Alaska wind, grid and forecast work.",
+    "source_date": "2026-12-14",
+    "claims": [
+      "C70",
+      "C71",
+      "C72",
+      "C73",
+      "C74",
+      "C75",
+      "C76",
+      "C77"
+    ],
+    "entities": [
+      "Alaska MET Toolkit",
+      "ESSD"
+    ],
+    "keywords": [
+      "weather dataset",
+      "machine learning"
+    ],
+    "merged_id": "S9",
+    "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-14",
+      "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+      "what": "ESSD 18, 9607 to 9630 published (received August 21st, accepted December 8th), DOI 10.5194/essd-18-9607-2026; data DOI 10.25984/3441605"
+    }
+  },
+  {
+    "id": "seismic-alarm-triage-paper",
+    "headline": "Alaska's seismic network becomes a test bed for automated alarm triage",
+    "summary": "Sensors paper December 15th: 540 days, 17,126 alarm episodes; the rule contains no learned model.",
+    "editorial": 3.5,
+    "verified": true,
+    "number": "17,126 alarm episodes",
+    "stakes": [],
+    "who": "Alaska Earthquake Center.",
+    "source_date": "2026-12-15",
+    "claims": [
+      "C82",
+      "C83",
+      "C84",
+      "C85"
+    ],
+    "entities": [
+      "Alaska Earthquake Center",
+      "Sensors"
+    ],
+    "keywords": [
+      "earthquake alarm"
+    ],
+    "merged_id": "S11",
+    "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-15",
+      "url": "https://www.mdpi.com/1424-8220/26/24/7940",
+      "what": "Sensors 26(24) 7940 published (accepted December 12th), DOI 10.3390/s26247940"
+    }
   }
- },
- {
-  "id": "petersburg-data-center-moratorium",
-  "headline": "Petersburg's data center moratorium passed 5 to 2 and names artificial intelligence computing",
-  "summary": "Ordinance 2026-24A adopted December 14th, through September 30th, 2027, applies to pending applications.",
-  "editorial": 6.5,
-  "verified": true,
-  "number": "5 to 2",
-  "stakes": [
-   "power",
-   "land",
-   "local_fight"
-  ],
-  "who": "Petersburg residents and its grid.",
-  "source_date": "2026-12-14",
-  "claims": [
-   "C56",
-   "C57",
-   "C58",
-   "C59",
-   "C60",
-   "C61",
-   "C62",
-   "C63",
-   "C64",
-   "C65",
-   "C66",
-   "C67",
-   "C68",
-   "C69"
-  ],
-  "entities": [
-   "Petersburg Borough",
-   "Ordinance 2026-24A"
-  ],
-  "keywords": [
-   "data center moratorium"
-  ],
-  "merged_id": "S8",
-  "primary_event": {
-   "kind": "vote",
-   "date": "2026-12-14",
-   "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
-   "what": "Petersburg Borough Assembly adopted Ordinance 2026-24A, a borough-wide moratorium on data center permits through September 30th, 2027, by 5 to 2. The ordinance text was read in full. The vote date and tally come from KFSK, because the signature block in the posted PDF is blank."
-  }
- },
- {
-  "id": "alaska-met-toolkit-dataset",
-  "headline": "A 20 TB hourly weather record for Alaska, built for machine-learning training",
-  "summary": "ESSD paper December 14th: hourly 2 km grid 2019 to 2025, 18 heights, validated at 159 sites, public on AWS.",
-  "editorial": 5.5,
-  "verified": true,
-  "number": "20 TB",
-  "stakes": [
-   "power"
-  ],
-  "who": "Alaska wind, grid and forecast work.",
-  "source_date": "2026-12-14",
-  "claims": [
-   "C70",
-   "C71",
-   "C72",
-   "C73",
-   "C74",
-   "C75",
-   "C76",
-   "C77"
-  ],
-  "entities": [
-   "Alaska MET Toolkit",
-   "ESSD"
-  ],
-  "keywords": [
-   "weather dataset",
-   "machine learning"
-  ],
-  "merged_id": "S9",
-  "primary_event": {
-   "kind": "publication",
-   "date": "2026-12-14",
-   "url": "https://essd.copernicus.org/articles/18/9607/2026/",
-   "what": "ESSD 18, 9607 to 9630 published (received August 21st, accepted December 8th), DOI 10.5194/essd-18-9607-2026; data DOI 10.25984/3441605"
-  }
- },
- {
-  "id": "seismic-alarm-triage-paper",
-  "headline": "Alaska's seismic network becomes a test bed for automated alarm triage",
-  "summary": "Sensors paper December 15th: 540 days, 17,126 alarm episodes; the rule contains no learned model.",
-  "editorial": 3.5,
-  "verified": true,
-  "number": "17,126 alarm episodes",
-  "stakes": [],
-  "who": "Alaska Earthquake Center.",
-  "source_date": "2026-12-15",
-  "claims": [
-   "C82",
-   "C83",
-   "C84",
-   "C85"
-  ],
-  "entities": [
-   "Alaska Earthquake Center",
-   "Sensors"
-  ],
-  "keywords": [
-   "earthquake alarm"
-  ],
-  "merged_id": "S11",
-  "primary_event": {
-   "kind": "publication",
-   "date": "2026-12-15",
-   "url": "https://www.mdpi.com/1424-8220/26/24/7940",
-   "what": "Sensors 26(24) 7940 published (accepted December 12th), DOI 10.3390/s26247940"
-  }
- }
 ]
