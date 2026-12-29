@@ -36,7 +36,15 @@
    ],
    "note": "claims_check PASS 85/85 usable, 67 primary; 11 stories surviving (S1 lead DMV)"
   },
-  "docket": "pending",
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "ledger/governor_ai.json",
+    "docs/"
+   ],
+   "note": "3.5: 20 items re-verified (budget 20, nothing deferred); updates RHTP Year 2 fall awards, Beluga-Healy AEA page, CIPLink RFI 27025 closed; watch.json failed none, candidates triaged and dropped; agency_watch 0 candidates. 3.55 no bill summaries owed, moved empty. 3.56 governor checked, nothing moved. 3.6 rebuild after docket: sign-off PASS 371/18, pagecheck PASS, browser suites all PASS."
+  },
   "gas_watch": {
    "status": "done",
    "artifacts": [
