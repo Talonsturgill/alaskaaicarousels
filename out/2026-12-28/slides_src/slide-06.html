@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:160px;width:704px;height:180px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:84px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#tag{left:96px;top:370px;letter-spacing:.08em}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-breather data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it, here the page tick only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t kick" id="kicker">{{6.kicker}}</div>
+<div class="t" id="head">{{6.headline}}</div>
+<div class="t kick" id="tag">{{6.tag}}</div>
+<div class="t mono" id="count"><span id="pg">06</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>{{fx.site}}</div>
+<div class="t mono coord" data-decorative>{{fx.coord_healy}}</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script type="module">
+@@JS@@
+</script>
+</body></html>

@@ -97,3 +97,24 @@
 - LOCKED: out/2026-12-28/caption.txt (857 chars, hook 89, caption_check PASS, report caption_report.json and caption_room/caption_report-C.json), caption_room/candidate-C.summary (deck summary), caption_room/instagram-C.txt (44 words). caption_gate 0 blocks on li/fb/threads/tiktok/ig.
 - Copywriter brief: out/2026-12-28/briefs/6-4-copywriter-1.md. Copywriter is Read-only: main session saves its JSON verbatim to out/2026-12-28/copywriter.json.
 - NEXT: Phase 6 step 5/6: build copy.json from copywriter.json (post_copy == caption.txt byte for byte, caption_meta, search_title, instagram_caption, voice false), style_lint first_comment, caption_check --copy LAST; then run_state copy done + checkpoint; then deck Reel producer SCRIPT brief.
+## Phase 6 steps 5 and 6, deck Reel SCRIPT brief (runner 14)
+- Copywriter's four slide_copy_corrections ACCEPTED (02 body, 04 body, 07 headline line 2, 07 OUT row 3), each checked against C91 to C98. Listed WAS/NOW for the art step in out/2026-12-28/copy_changes_for_art.md (slides not touched).
+- LOCKED: out/2026-12-28/copy.json (post_copy == caption.txt, caption_meta, search_title, search_description, instagram_caption, voice false, aftercare list, slides[] from storyboard + corrections, 82 fields). No editor_notes_for_email yet (Phase 9/13 owes it).
+- style_lint clean on every copy field; caption_check --ledger --deck-summary --copy PASS (857 chars, hook 89, 0 fails 0 warns), report out/2026-12-28/caption_report.json (run LAST).
+- run_state copy done; checkpoint saved (claude/checkpoint-2026-12-28).
+- Deck Reel producer SCRIPT brief: out/2026-12-28/briefs/6-6-velocity-producer-1.md (writes room brief/beats, narration.json, room/handoff.md). Then the fact-checker signs narration.json, then a NEW build producer.
+- OPEN: copy_sync_check fails until the art step applies copy_changes_for_art.md. Hashtags reuse No.54's set (brand.yaml lists none).
+## Lead's check of C96 (hook claim "don't define it")
+- Both halves of the rule text re-read (WebFetch, offsets 0 and 100000): proposed 964.2 defines about 30 terms, none is SI or Super Intelligence; the two SI sentences sit in preamble II.A only. Hook stands. The regulatory text ends complete at 964.44.
+## Phase 6 deck Reel, SCRIPT sign-off brief (runner 15)
+- Producer SCRIPT stage done: room/brief.json + beats.json submitted (round voice), narration.json lint --film clean 86 words, unsigned. lines_sha256 as written a93dd64b...e8fe87.
+- room/brief.json's fact_check credits the Phase 3 checker, who never saw it: the new checker must state yes/no on brief.json (C95 text vs quote "associated article", C108 quote's 345 kV) and on the five lines, ruling on line 1 "puts ... inside" (rule only proposed) and line 3 "may be covered".
+- Brief: out/2026-12-28/briefs/6-7-fact-checker-1.md. Result: out/2026-12-28/briefs/results/deck_reel_script_sign_1.json (by fact-checker-2, per-line verdicts, `now` replacements).
+- NEXT runner: apply the result (replace lines with `now` text, fix brief.json per `fixes` and set its fact_check.by to the new checker if it signs), lint --film, set narration.json fact_check {by, lines_sha256 = scene_plan.sha_of(lines), open_flags []}, checkpoint, then the BUILD producer brief (voice once, submit voice). If brief.json signs no, resolve the fixes before voicing.
+- Untracked assets/js/akrailbelt.js left untouched (art step).
+## Phase 6 deck Reel, SCRIPT signed, BUILD brief (runner 16)
+- fact-checker-2 signed brief.json (3 fixes) and lines (1 to 3 replaced, 4 and 5 pass). narration.json now carries fact_check {by fact-checker-2, lines_sha256 56d446e4775503902f593195fad8326554b11a6aaf8c27555894b2f3581c1dc0 = sha_of(checker's lines), open_flags []}; lint --film clean 87 words.
+- hook_stake changed to "Alaska transmission" (line 1's "lines" falls at token 10, H3); hook_options[0] = new line 1, option 2 hedged.
+- room/brief.json corrected in place (C95 text, proposition, payoff_frame, fact_check.by fact-checker-2); beats.json summaries 1 to 3 and payoff_frame aligned. Room is in round voice so submit brief can't rerun; no room state touched.
+- OPEN: claims.json C95 `claim` still says "The rule says ... covered associated article" (checker: preamble, no "covered"). Not edited here; copy/caption already say "may qualify". Phase 7/9 or the main session decides whether to correct the claim text.
+- BUILD producer brief: out/2026-12-28/briefs/6-8-velocity-producer-1.md (voice once, submit voice, plan, music --lane deck, preflight, animatic, STOP at round room for the full panel).

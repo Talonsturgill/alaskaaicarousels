@@ -1,0 +1,46 @@
+{"by": "fact-checker-2",
+ "brief_json": {
+  "signs": true,
+  "claims_checked": ["C86", "C90", "C91", "C92", "C93", "C94", "C95", "C96", "C97", "C100", "C101", "C108", "C109"],
+  "fixes": [
+   {"id": "C95", "field": "text",
+    "was": "The rule says an SI application built into operational control systems that directly performs or materially governs the operation of grid equipment may qualify as a covered associated article.",
+    "now": "DOE says in the proposal's preamble that an SI application integrated into operational control systems that directly performs or materially governs the operation of grid equipment may qualify as an associated article, provided the rule's other scope requirements are met.",
+    "why": "Source has no word 'covered'. Fetched today, the sentence reads 'may qualify as an associated article, provided the remaining requirements of proposed § 964.3 are satisfied.' It is preamble language. The regulatory text has no SI language, so 'The rule says' and 'covered' both overstate it. Quote unchanged."},
+   {"id": "proposition", "field": "proposition",
+    "was": "DOE's draft grid security rule now names Alaska and reaches AEA's 138 kV Intertie, yet it never defines the Super Intelligence applications it says may be covered.",
+    "now": "DOE's draft grid security rule names Alaska in its 69 kV or more definition, which AEA's 138 kV Intertie clears, yet its definitions never define the Super Intelligence applications it says may qualify.",
+    "why": "'reaches' the Intertie reads as review of its equipment. C109 notes say clearing the voltage bar is not the same as the gear being reviewed. 'may be covered' overstates C95 for the same reason as the C95 fix."},
+   {"id": "payoff_frame", "field": "payoff_frame",
+    "was": "The open comment window, sixty days after publication with no end date printed, and the January 27th webinar, over the line ending at Healy.",
+    "now": "The comment window, sixty days after publication with no end date printed in the inspection copy, and the January 27th webinar, over the line ending at Healy.",
+    "why": "On the run date (December 28th) the rule was only on public inspection. Its publication date was December 29th (C86), so the window had not opened. The missing end date belongs to the public inspection copy (C100), not to the published issue, which was never read."}
+  ],
+  "note": "All 13 ids match claims.json word for word in text, quote and source_url. C86, C91 and C92 carry unrefetched because their wording is identical. Checked at source today: the raw text at offset 0 has C95 to C97, C100, C101 and the C93 and C94 preamble. At offset 100000 it has C90's definition verbatim, 'Covered transaction means ... initiated after August 26, 2026,' and the 964.2 list of terms. That list includes 'Associated article' but no 'Super Intelligence', 'SI' or 'artificial intelligence' term anywhere in the regulatory text, which supports C96's absence half. The C96 quote proves only the spelling. The absence rests on the fetch tool's reading. The AEA page says '170-mile long, 345 kilovolt (kV) transmission line between Willow and Healy owned by the Alaska Energy Authority (AEA) and operates at 138 kV' and never says 'built for' or 'designed for'. C108's text drops 345 correctly, and its verbatim quote stays as the record. C109 says 'about twice', but 138/69 is exactly 2. That is harmless."
+ },
+ "lines": [
+  {"n": 1, "verdict": "fix",
+   "why": "'Sixty-nine kilovolts' drops 'or more' from C90. That reads as a single voltage, not a floor, and line 2's 'that floor' leans on it. 'puts ... inside' states as done what is only proposed (C86, a Proposed Rule on public inspection), even with 'draft' in the line. The replacement keeps the number in the first six words, puts Alaska at word 7 and transmission lines at words 8 and 9, and runs 17 words.",
+   "now": "Sixty-nine kilovolts or more would put Alaska transmission lines inside the Energy Department's draft grid security rule."},
+  {"n": 2, "verdict": "fix",
+   "why": "'twice that floor' is true (138/69 is exactly 2, C109). But with 'So AEA says' up front, the line reads as if AEA spoke because of the rule and as if the doubling were AEA's own statement. The replacement makes 'So' govern the consequence, credits only the 138 to AEA ('operates at 138 kV') and keeps C108's endpoints. It runs 18 words.",
+   "now": "So the Willow to Healy Intertie, at one hundred thirty-eight kilovolts per AEA, sits at twice that floor."},
+  {"n": 3, "verdict": "fix",
+   "why": "'may be covered' is not faithful. Source says 'may qualify as an associated article, provided the remaining requirements of proposed § 964.3 are satisfied'. Dropping 'integrated into operational control systems' widens it to any SI that governs equipment. The replacement keeps the control-system limit, the source's own verb and the condition. It runs 18 words.",
+   "now": "Still, DOE says in the proposal a Super Intelligence application inside grid control systems may qualify, with conditions."},
+  {"n": 4, "verdict": "pass",
+   "why": "Fetched today, the 964.2 definitions list has no Super Intelligence or SI term, and SI appears nowhere in the regulatory text (C96). The line is limited to 'list of definitions', so it is true as written. Exempt from the 'DOE says in the proposal' opener as regulatory text.",
+   "now": null},
+  {"n": 5, "verdict": "pass",
+   "why": "Source says 'Written comments must be received on or before [INSERT DATE 60 DAYS AFTER DATE OF PUBLICATION IN THE FEDERAL REGISTER]'. The line gives no calendar date, which is faithful (C100). Source also says 'DOE will hold a public meeting via webinar on January 27, 2027, at 2:00 PM EST' (C101). Nobody is said to act because of anything, so 'So' carries no false causation.",
+   "now": null}
+ ],
+ "signs_lines": true,
+ "lines_sha256_as_written": null,
+ "open_flags": [],
+ "fetches": [
+  {"url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt", "ok": true},
+  {"url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt (offset 100000, targeted repeat: first response covered characters 0 to 100000 of 177334, and the 964.2 definitions are in the remainder)", "ok": true},
+  {"url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie", "ok": true}
+ ]
+}

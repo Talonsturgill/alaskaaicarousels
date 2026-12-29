@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:160px;width:760px;height:176px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#bsolid{right:96px;top:706px;color:#F4F8FF}
+#bphantom{right:96px;top:894px}
+#body{left:96px;top:372px;width:740px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;line-height:44px;color:#E1E8F2;font-variant-numeric:tabular-nums lining-nums}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it, here the page tick only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t kick" id="kicker">IN THE PREAMBLE . SI IS SPELLED SUPER INTELLIGENCE</div>
+<div class="t" id="head">Software that runs<br>the gear may count.</div>
+<div class="t" id="body">DOE says in the proposal that an SI application built into control systems that materially governs grid equipment may qualify. Large language models used solely for data analysis, it adds, would not be in scope merely because they process grid information.</div>
+<div class="t lab" id="bsolid">GOVERNS EQUIPMENT . MAY QUALIFY</div>
+<div class="t lab" id="bphantom">ANALYSIS ONLY . NOT IN FOR THAT ALONE</div>
+<div class="t lab" id="lh">HEALY</div>
+<div class="t mono" id="count"><span id="pg">05</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>alaskaaihq.com</div>
+<div class="t mono coord" data-decorative>63°51'N 148°58'W</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksnow.js"></script>
+<script src="@@ASSETS@@/js/akengrave.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 05, THE TURN. The AI clause has no shape, so no frame pictures it: its
+ * only image is a branch of the line. At x 560 the line forks. The solid branch
+ * runs on and exits right (an SI application that materially governs equipment
+ * may qualify); the phantom branch bends down and dead-ends on the ground at
+ * (884, 866) in an open tick (analysis alone doesn't bring it in). Below, the
+ * Healy country in plan from the denali DEM, engraved white-line like 02's
+ * Willow sheet: the lay runs level on the flats, bends over every ridge, and
+ * swells on the faces turned to the low southern sun. */
+const SEED = RB.SEED + 5;
+const FORK = RB.CHAIN[5].fork, END = [884, 866];
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 76, max: 84, maxLines: 2, authored: true });
+  if ($('body').offsetHeight > 6 * 44 + 1) $('body').style.width = '836px';
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@', ['ak-denali-dem', 'ak-corridor149-dem']);
+
+  /* ---- noon-blue sky ------------------------------------------------------ */
+  const g = cx.createLinearGradient(0, 0, 0, 860);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.8, '#1F3A6A'); g.addColorStop(0.93, '#2E4C80'); g.addColorStop(1, '#0B1B3A');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+
+  /* ---- the plan: Healy left of centre, 26 m a design px ------------------- */
+  const PL = RB.plan({ lon0: -148.9661111, lat0: 63.8569444, k: 4300, x0: 400, y0: 1090 });
+  const RG = [0, 820, 1080, 530];
+  const raw = RB.raster(RG, 3, (x, y) => { const q = PL.inv(x, y); return RB.heightAt(q[0], q[1]); });
+  const ras = RB.smooth(RB.raster(RG, 3, (x, y) => raw.at(x, y)), 5, 2);
+  const EX = 2.2 / PL.mPerPx, TILT = -0.55;
+  const H = PL.fwd(-148.9661111, 63.8569444);
+  put('lh', H[0] + 16, H[1] - 14);
+  const boxes = AKENGRAVE.boxesFor('#lh, #bphantom, .site, .coord');
+  boxes.push([H[0] - 12, H[1] - 12, 24, 24], [END[0] - 16, END[1] - 16, 32, 32]);
+
+  /* the phantom branch, laid out first so the burin stops short of it */
+  const c = RB.CHAIN[5], yF = RB.lineY(c, FORK, 0, 1080);
+  const P0 = [FORK, yF], P1 = [FORK + 110, yF + 4], P2 = END;
+  const ph = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), d = t * t;
+    ph.push([a * P0[0] + b * P1[0] + d * P2[0], a * P0[1] + b * P1[1] + d * P2[1]]);
+  }
+  for (let i = 0; i < ph.length; i += 3) boxes.push([ph[i][0] - 6, ph[i][1] - 6, 12, 12]);
+  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+  const og = off.getContext('2d'); og.scale(2, 2);
+  og.fillStyle = '#0B1B3A'; og.fillRect(RG[0], RG[1], RG[2], RG[3]);
+  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 270, elDeg: 26 } });
+  eng.reserve(boxes);
+  const form = (x, y) => ras.at(x, y) * EX + TILT * (y - 820);
+  eng.surface(og, {
+    region: RG, form, tone: () => 1,
+    budget: { main: 5.0, cross: 0, dots: false }, wMax: 2.8,
+    inkLo: '#3B5A8C', inkHi: '#D8E2EE', feather: 24, seed: 'even', seedDeg: 90, landformIntended: true
+  });
+  og.globalCompositeOperation = 'destination-in';
+  const fm = og.createLinearGradient(0, 812, 0, 900);
+  fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.5, 'rgba(0,0,0,0.7)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
+  og.fillStyle = fm; og.fillRect(0, 812, 1080, 538);
+  og.globalCompositeOperation = 'source-over';
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  cx.fillStyle = '#E6EDF6'; cx.strokeStyle = '#0A1426'; cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(H[0], H[1], 5, 0, Math.PI * 2); cx.fill(); cx.stroke();
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.12 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the fork ------------------------------------------------------------ */
+  RB.stroke(cx, ph, { dash: [10, 7], color: '#7F93B1', width: 3, casing: '#0A1426' });
+  /* the open terminal tick, perpendicular to the branch's last run */
+  const q = ph[ph.length - 2], dx = END[0] - q[0], dy = END[1] - q[1], dl = Math.hypot(dx, dy);
+  const nx = -dy / dl * 9, ny = dx / dl * 9;
+  RB.stroke(cx, [[END[0] - nx, END[1] - ny], [END[0] + nx, END[1] + ny]], { color: '#7F93B1', width: 3, casing: '#0A1426' });
+  const pts = RB.line(cx, 5);
+  RB.declareLine(5, pts);
+  cx.fillStyle = '#E6EDF6'; cx.strokeStyle = '#0A1426'; cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(FORK, yF, 5, 0, Math.PI * 2); cx.fill(); cx.stroke();
+
+  RB.declareMap(PL.spec, [{ place: 'Healy', label: 'HEALY', at: H }]);
+  const kr = $('kicker').getBoundingClientRect(), bd = $('body').getBoundingClientRect(), bs = $('bsolid').getBoundingClientRect();
+  window.__akAssert = (window.__akAssert || []).concat([
+    { what: 'the fork sits at x 560 on the line', expect: FORK, actual: ph[0][0], tol: 0.5, unit: 'px' },
+    { what: 'the phantom branch dead-ends at (884, 866): x', expect: 884, actual: ph[ph.length - 1][0], tol: 0.5, unit: 'px' },
+    { what: 'the phantom branch dead-ends at (884, 866): y', expect: 866, actual: ph[ph.length - 1][1], tol: 0.5, unit: 'px' },
+    { what: 'the kicker fits the 888 px column', expect: 0, actual: Math.max(0, kr.right - 984), tol: 0, unit: 'px' },
+    { what: 'the body ends above the solid branch label by 40 px', expect: 0, actual: Math.max(0, bd.bottom - (bs.top - 40)), tol: 0, unit: 'px' }
+  ]);
+  window.__akMotifs = (window.__akMotifs || []).concat([
+    { what: 'the phantom branch and its dead end', rect: [FORK, Math.floor(yF - 4), END[0] - FORK + 12, Math.ceil(END[1] - yF + 14)] },
+    { what: 'the Healy dot', rect: [Math.round(H[0] - 8), Math.round(H[1] - 8), 16, 16] }
+  ]);
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function put(id, x, y) { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; }
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+
+</script>
+</body></html>

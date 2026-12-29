@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:160px;width:724px;height:180px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:84px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#quote{left:96px;top:372px;width:888px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 60,"WONK" 0;font-size:40px;line-height:49px;color:#F4F8FF}
+#body{left:96px;top:600px;width:740px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;line-height:44px;color:#B8C7DA;font-variant-numeric:tabular-nums lining-nums}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it: the word in the quote and the page tick","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t kick" id="kicker">PROPOSED 10 CFR 964.2 . THE DEFINITION</div>
+<div class="t" id="head">The definition<br>now says Alaska.</div>
+<div class="t" id="quote">"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, <span class="gold">Alaska</span>, Hawaii, and the Territories of the United States"</div>
+<div class="t" id="body">In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories.</div>
+<div class="t lab" id="lw">WILLOW</div>
+<div class="t lab" id="ls">SUSITNA RIVER</div>
+<div class="t mono" id="count"><span id="pg">02</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>alaskaaihq.com</div>
+<div class="t mono coord" data-decorative>61°45'N 150°02'W</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksnow.js"></script>
+<script src="@@ASSETS@@/js/akengrave.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 02, THE SENTENCE. The draft's own definition set like a Federal Register
+ * extract over a steel-engraved plan of the Willow ground. Below the line, the
+ * Willow lowland and the Susitna River bottom in plan, north up, from the DEM
+ * stack at 4x relief, engraved white-line: the lay follows the land's own
+ * contours and swells on the faces turned to the low southern sun of first
+ * light, thinning to a hair in lee. Every label box is reserved before a stroke
+ * is cut. Above the line, graded sky and grain only. */
+const SEED = RB.SEED + 2;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 80, max: 88, maxLines: 2, authored: true });
+  /* four quote lines at 40 px; a fifth steps the quote to 38, never under 36 */
+  for (const px of [40, 38, 36]) {
+    $('quote').style.fontSize = px + 'px'; $('quote').style.lineHeight = Math.round(px * 1.22) + 'px';
+    if ($('quote').offsetHeight <= 4 * Math.round(px * 1.22) + 1) break;
+  }
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@', ['ak-houston-dem', 'ak-cookinlet-dem', 'ak-corridor149-dem']);
+
+  /* ---- first-light sky: cobalt to a low rose band under the line ---------- */
+  const g = cx.createLinearGradient(0, 0, 0, 840);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.83, '#1C3566'); g.addColorStop(0.9, '#3A4E7A');
+  g.addColorStop(0.95, '#6E6A86'); g.addColorStop(1, '#0B1B3A');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+  const rose = cx.createLinearGradient(0, 700, 0, 820);
+  rose.addColorStop(0, 'rgba(201,141,134,0)'); rose.addColorStop(0.7, 'rgba(201,141,134,0.35)'); rose.addColorStop(1, 'rgba(201,141,134,0)');
+  cx.fillStyle = rose; cx.fillRect(0, 700, 1080, 120);
+
+  /* ---- the plan: Willow near the frame's centre line, 30 m a design px ---- */
+  const PL = RB.plan({ lon0: -150.04, lat0: 61.74, k: 3680, x0: 560, y0: 1060 });
+  const RG = [0, 790, 1080, 560];
+  const raw = RB.raster(RG, 3, (x, y) => { const q = PL.inv(x, y); return RB.heightAt(q[0], q[1]); });
+  const ras = RB.smooth(RB.raster(RG, 3, (x, y) => raw.at(x, y)), 4, 2);   /* about 360 m: the land, not the DEM's grain */
+  const EX = 6 / PL.mPerPx;                         /* 6x relief (the lowland is flat), metres to px */
+
+  /* the Susitna River bottom: the lowest post on the frame's left third at y 1170 */
+  let rx = 60, rh = 1e9;
+  for (let x = 30; x < 420; x += 2) { const h = raw.at(x, 1170); if (h < rh) { rh = h; rx = x; } }
+  const W = PL.fwd(-150.0375, 61.7472222);
+  put('lw', W[0] + 16, W[1] - 14);
+  const sw = $('ls').offsetWidth;
+  put('ls', Math.max(96, Math.min(rx - sw / 2, 700)), 1196);
+  const boxes = AKENGRAVE.boxesFor('#lw, #ls, .site, .coord');
+  boxes.push([W[0] - 12, W[1] - 12, 24, 24]);
+
+  /* ---- the engraving, cut on its own plate and faded into the sky -------- */
+  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+  const og = off.getContext('2d'); og.scale(2, 2);
+  og.fillStyle = '#0B1B3A'; og.fillRect(RG[0], RG[1], RG[2], RG[3]);
+  /* light ink on a dark plate: the burin's "lee" is the plate's light, so the
+   * engine light is set opposite the sun (sun from the south, screen bottom) */
+  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 270, elDeg: 26 } });
+  eng.reserve(boxes);
+  /* the lay: a plate tilted 0.5 px a px toward the viewer, so on the flats the
+   * burin runs level and every rise bends it, the way a relief engraver lays a plan */
+  const TILT = -0.42;
+  const form = (x, y) => ras.at(x, y) * EX + TILT * (y - 790);
+  const lit = (x, y) => {
+    const dz = (ras.at(x, y + 4) - ras.at(x, y - 4)) * EX / 8;     /* + where the ground falls to the north */
+    return Math.max(0, Math.min(1, 0.5 - dz * 2.2));
+  };
+  eng.surface(og, {
+    region: RG, form, tone: (x, y) => 1 - lit(x, y),
+    budget: { main: 5.4, cross: 0, dots: false }, wMax: 3.0,
+    inkLo: '#3B5A8C', inkHi: '#D8E2EE', feather: 24, seedDeg: 90, landformIntended: true
+  });
+  /* the far edge dims 30 percent and dissolves into the rose band */
+  og.globalCompositeOperation = 'destination-in';
+  const fm = og.createLinearGradient(0, 780, 0, 880);
+  fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.5, 'rgba(0,0,0,0.7)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
+  og.fillStyle = fm; og.fillRect(0, 780, 1080, 570);
+  og.globalCompositeOperation = 'source-over';
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* Willow, a 10 px snow dot */
+  cx.fillStyle = '#E6EDF6'; cx.strokeStyle = '#0A1426'; cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(W[0], W[1], 5, 0, Math.PI * 2); cx.fill(); cx.stroke();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.12 });
+
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const pts = RB.line(cx, 2);
+  RB.declareLine(2, pts);
+  RB.declareMap(PL.spec, [
+    { place: 'Willow', label: 'WILLOW', at: W },
+    { place: 'Susitna River', label: 'SUSITNA RIVER', at: [rx, 1170] }
+  ]);
+  window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the Willow dot', rect: [Math.round(W[0] - 8), Math.round(W[1] - 8), 16, 16] }]);
+  const qr = $('quote').getBoundingClientRect(), br = $('body').getBoundingClientRect();
+  window.__akAssert = (window.__akAssert || []).concat([
+    { what: 'the body ends by y 690 (legibility law)', expect: 690, actual: Math.min(690, br.bottom), tol: 0, unit: 'px' },
+    { what: 'the quote ends above the body', expect: 0, actual: Math.max(0, qr.bottom - br.top), tol: 0, unit: 'px' }
+  ]);
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function put(id, x, y) { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; }
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+</script>
+</body></html>

@@ -1,13 +1,129 @@
 {
-  "_note": "Every reader-facing slide string for No.147, held in one place. build.py fills {{n.key}} tokens in slides_src/slide-NN.html and writes slides/slide-NN.html. A headline is an array of authored lines. [[Alaska]] marks the gold word (the rule naming Alaska). When copy.json lands, its slide_copy_corrections are applied here and the deck is rebuilt; the art never changes.",
-  "1": {"kicker": "UPDATE OF NO.54", "numeral": "69 kV", "headline": ["DOE's draft rule", "now names [[Alaska]]."], "label": "WILLOW END", "wordmark": "ALASKA.AI", "counter": "01 / 09"},
-  "2": {"kicker": "PROPOSED 10 CFR 964.2 . THE DEFINITION", "headline": ["The definition", "now says [[Alaska]]."], "quote": "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, [[Alaska]], Hawaii, and the Territories of the United States\"", "body": "In August, Executive Order 14421 named none of the three.", "label_willow": "WILLOW", "label_susitna": "SUSITNA RIVER", "counter": "02 / 09"},
-  "3": {"kicker": "AEA'S ALASKA INTERTIE", "headline": ["One 170-mile line", "runs at 138 kV."], "body": "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.", "inset_willow": "WILLOW", "inset_healy": "HEALY", "inset_denali": "DENALI", "inset_note": "ENDS ONLY . ROUTE NOT DRAWN", "counter": "03 / 09"},
-  "4": {"kicker": "THE DATE TEST . PROPOSED RULE", "headline": ["Only transactions", "after August 26th."], "body": "The proposal covers acquisitions, imports, transfers and installations initiated after August 26th. DOE says it sets no requirements for equipment acquired or installed before then, so gear already on the Railbelt sits left of this line.", "axis_date": "AUGUST 26TH", "axis_before": "BEFORE . NO REQUIREMENTS", "axis_after": "AFTER . TRANSACTIONS THE PROPOSAL COVERS", "counter": "04 / 09"},
-  "5": {"kicker": "IN THE PREAMBLE . SI IS SPELLED SUPER INTELLIGENCE", "headline": ["Software that runs", "the gear may count."], "body": "DOE says in the proposal that an SI application built into control systems that materially governs grid equipment may qualify. Large language models used solely for data analysis, it adds, would not be in scope merely because they process grid information.", "branch_solid": "GOVERNS EQUIPMENT . MAY QUALIFY", "branch_phantom": "ANALYSIS ONLY . NOT IN FOR THAT ALONE", "label_healy": "HEALY", "counter": "05 / 09"},
-  "6": {"kicker": "HEALY, LOOKING SOUTH, LATE DECEMBER", "headline": ["Every mile of it", "clears the floor."], "tag": "138 KV LINE . 69 KV FLOOR", "counter": "06 / 09"},
-  "7": {"headline": ["What's in, what's out,", "in DOE's own words."], "in_head": "IN, PER THE PROPOSAL", "in_rows": ["Lines rated 69 kV or more in [[Alaska]]", "Transactions initiated after August 26th", "SI that materially governs grid gear may qualify"], "out_head": "OUT, PER THE PROPOSAL", "out_rows": ["Gear acquired or installed before August 26th", "LLMs used solely for data analysis, for that alone", "Data center backup behind the meter serving only the site"], "foot": "LOCATION BEHIND THE METER DECIDES NOTHING BY ITSELF", "counter": "07 / 09"},
-  "8": {"headline": ["Every date so far,", "and the open window."], "r1_date": "AUGUST 26TH", "r1_event": "EO 14421 . COVERED TRANSACTIONS START", "r2_date": "SEPTEMBER 9TH", "r2_event": "DOE ASKS . 178 ON-TIME REPLIES", "r3_date": "DECEMBER 22ND TO 29TH", "r3_event": "SIGNED . FILED . PUBLISHED", "r4_date": "JANUARY 27TH, 2027", "r4_event": "DOE WEBINAR, 2 P.M. EASTERN", "window": "COMMENTS . 60 DAYS AFTER PUBLICATION", "block_head": "FORM BP-1 . DOE'S YEARLY ESTIMATE", "block_row": "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR", "counter": "08 / 09"},
-  "9": {"headline": ["[[Alaska]] is named.", "SI isn't defined."], "ask": ["Should DOE define SI", "before the rule is final?"], "tag": "THE DIPPER TONIGHT, AND 60 DAYS ON", "label": "HEALY END", "wordmark": "ALASKA.AI", "counter": "09 / 09"},
-  "fixtures": {"site": "alaskaaihq.com", "coord_willow": "61\u00b045'N 150\u00b002'W", "coord_healy": "63\u00b051'N 148\u00b058'W"}
+ "_note": "Every reader-facing slide string for No.147, held in one place. build.py fills {{n.key}} tokens in slides_src/slide-NN.html and writes slides/slide-NN.html. A headline is an array of authored lines. [[Alaska]] marks the gold word (the rule naming Alaska). When copy.json lands, its slide_copy_corrections are applied here and the deck is rebuilt; the art never changes.",
+ "1": {
+  "kicker": "UPDATE OF NO.54",
+  "numeral": "69 kV",
+  "headline": [
+   "DOE's draft rule",
+   "now names [[Alaska]]."
+  ],
+  "label": "WILLOW END",
+  "wordmark": "ALASKA.AI",
+  "counter": "01 / 09"
+ },
+ "2": {
+  "kicker": "PROPOSED 10 CFR 964.2 . THE DEFINITION",
+  "headline": [
+   "The definition",
+   "now says Alaska."
+  ],
+  "quote": "\"transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, [[Alaska]], Hawaii, and the Territories of the United States\"",
+  "body": "In August, Executive Order 14421's definition didn't name Alaska, Hawaii or the Territories.",
+  "label_willow": "WILLOW",
+  "label_susitna": "SUSITNA RIVER",
+  "counter": "02 / 09"
+ },
+ "3": {
+  "kicker": "AEA'S ALASKA INTERTIE",
+  "headline": [
+   "One 170-mile line",
+   "runs at 138 kV."
+  ],
+  "body": "The Alaska Energy Authority says its Intertie between Willow and Healy operates at 138 kV, twice the proposal's 69 kV floor. AEA also calls it a 345 kV line.",
+  "inset_willow": "WILLOW",
+  "inset_healy": "HEALY",
+  "inset_denali": "DENALI",
+  "inset_note": "ENDS ONLY . ROUTE NOT DRAWN",
+  "counter": "03 / 09"
+ },
+ "4": {
+  "kicker": "THE DATE TEST . PROPOSED RULE",
+  "headline": [
+   "Only transactions",
+   "after August 26th."
+  ],
+  "body": "The proposal covers acquisitions, imports, transfers and installations initiated after August 26th. DOE says it sets no requirements for equipment acquired or installed before then, so that gear sits left of this line.",
+  "axis_date": "AUGUST 26TH",
+  "axis_before": "BEFORE . NO REQUIREMENTS",
+  "axis_after": "AFTER . TRANSACTIONS THE PROPOSAL COVERS",
+  "counter": "04 / 09"
+ },
+ "5": {
+  "kicker": "IN THE PREAMBLE . SI IS SPELLED SUPER INTELLIGENCE",
+  "headline": [
+   "Software that runs",
+   "the gear may count."
+  ],
+  "body": "DOE says in the proposal that an SI application built into control systems that materially governs grid equipment may qualify. Large language models used solely for data analysis, it adds, would not be in scope merely because they process grid information.",
+  "branch_solid": "GOVERNS EQUIPMENT . MAY QUALIFY",
+  "branch_phantom": "ANALYSIS ONLY . NOT IN FOR THAT ALONE",
+  "label_healy": "HEALY",
+  "counter": "05 / 09"
+ },
+ "6": {
+  "kicker": "HEALY, LOOKING SOUTH, LATE DECEMBER",
+  "headline": [
+   "Every mile of it",
+   "clears the floor."
+  ],
+  "tag": "138 KV LINE . 69 KV FLOOR",
+  "counter": "06 / 09"
+ },
+ "7": {
+  "headline": [
+   "What's in, what's out,",
+   "as the draft draws it."
+  ],
+  "in_head": "IN, PER THE PROPOSAL",
+  "in_rows": [
+   "Lines rated 69 kV or more in [[Alaska]]",
+   "Transactions initiated after August 26th",
+   "SI that materially governs grid gear may qualify"
+  ],
+  "out_head": "OUT, PER THE PROPOSAL",
+  "out_rows": [
+   "Gear acquired or installed before August 26th",
+   "LLMs used solely for data analysis, for that alone",
+   "Data center backup behind the meter, on-site use only, no grid function"
+  ],
+  "foot": "LOCATION BEHIND THE METER DECIDES NOTHING BY ITSELF",
+  "counter": "07 / 09"
+ },
+ "8": {
+  "headline": [
+   "Every date so far,",
+   "and the open window."
+  ],
+  "r1_date": "AUGUST 26TH",
+  "r1_event": "EO 14421 . COVERED TRANSACTIONS START",
+  "r2_date": "SEPTEMBER 9TH",
+  "r2_event": "DOE ASKS . 178 ON-TIME REPLIES",
+  "r3_date": "DECEMBER 22ND TO 29TH",
+  "r3_event": "SIGNED . FILED . PUBLISHED",
+  "r4_date": "JANUARY 27TH, 2027",
+  "r4_event": "DOE WEBINAR, 2 P.M. EASTERN",
+  "window": "COMMENTS . 60 DAYS AFTER PUBLICATION",
+  "block_head": "FORM BP-1 . DOE'S YEARLY ESTIMATE",
+  "block_row": "200 RESPONDENTS . 3,400 HOURS . $306,442 IN LABOR",
+  "counter": "08 / 09"
+ },
+ "9": {
+  "headline": [
+   "[[Alaska]] is named.",
+   "SI isn't defined."
+  ],
+  "ask": [
+   "Should DOE define SI",
+   "before the rule is final?"
+  ],
+  "tag": "THE DIPPER TONIGHT, AND 60 DAYS ON",
+  "label": "HEALY END",
+  "wordmark": "ALASKA.AI",
+  "counter": "09 / 09"
+ },
+ "fixtures": {
+  "site": "alaskaaihq.com",
+  "coord_willow": "61°45'N 150°02'W",
+  "coord_healy": "63°51'N 148°58'W"
+ }
 }

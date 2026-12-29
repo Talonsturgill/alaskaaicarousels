@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1B3A}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.t{position:absolute;z-index:3}
+.gold{color:#FFC72C}
+.kick{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;text-transform:uppercase;color:#B8C7DA;white-space:nowrap}
+#kicker{left:96px;top:113px}
+#head{left:96px;top:160px;width:760px;height:176px;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-.02em;color:#F4F8FF}
+#body{left:96px;top:372px;width:740px;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:32px;line-height:44px;color:#E1E8F2;font-variant-numeric:tabular-nums lining-nums}
+.lab{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:26px;line-height:30px;letter-spacing:.06em;color:#B8C7DA;white-space:nowrap}
+#ldate{top:710px;color:#F4F8FF}
+#lbefore{left:96px;top:814px}
+#lafter{right:96px;top:814px;width:440px;white-space:normal;text-wrap:balance;text-align:right}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:85px;font-size:24px;line-height:24px;color:#B8C7DA;white-space:nowrap}
+#tick{position:absolute;z-index:3;height:3px;background:#FFC72C}
+.site{left:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+.coord{right:96px;top:1284px;font-size:20px;line-height:20px;color:#6F8294}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"Alaska as the rule names it, here the page tick only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t kick" id="kicker">{{4.kicker}}</div>
+<div class="t" id="head">{{4.headline}}</div>
+<div class="t" id="body">{{4.body}}</div>
+<div class="t lab" id="ldate">{{4.axis_date}}</div>
+<div class="t lab" id="lbefore">{{4.axis_before}}</div>
+<div class="t lab" id="lafter">{{4.axis_after}}</div>
+<div class="t mono" id="count"><span id="pg">04</span> / 09</div>
+<div id="tick"></div>
+<div class="t mono site" data-decorative>{{fx.site}}</div>
+<div class="t mono coord" data-decorative>{{fx.coord_willow}}</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksnow.js"></script>
+<script src="@@ASSETS@@/js/akengrave.js"></script>
+<script src="@@ASSETS@@/js/akfield.js"></script>
+<script src="@@ASSETS@@/js/akrailbelt.js"></script>
+<script>
+/* SLIDE 04, THE DATE TEST. The line is a time axis here, straight at y 790:
+ * phantom left of the August 26th tick (gear before it, no requirements), solid
+ * cased snow right of it (the transactions the proposal covers). Below it, the
+ * Willow lowland from 01's own camera, pitched up so the range's foot lands at
+ * the ground's top edge: a column-marched view of the DEM stack, engraved
+ * white-line, the lay running level across the flats and piling along every
+ * ridge silhouette, each stroke's width set by the real noon sun on that patch
+ * of ground (RB.litLay). */
+const SEED = RB.SEED + 4;
+const TX = 540;                                     /* the August 26th tick [design] */
+const CAM = { lat: 61.7472, lon: -150.0375, alt: 64, brg: 341, vfov: 14, pitch: 3.5 };
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 76, max: 84, maxLines: 2, authored: true });
+  if ($('body').offsetHeight > 5 * 44 + 1) $('body').style.width = '820px';   /* the measure widens, never the size down */
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  fixtures();
+  const dl = $('ldate'); dl.style.left = Math.round(TX - dl.offsetWidth / 2) + 'px';
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  await RB.load('@@ASSETS@@');
+  CAM.alt = RB.heightAt(CAM.lon, CAM.lat) + 2;
+  const sun = RB.sun(CAM.lat, CAM.lon, '2026-12-29T13:00-09:00');
+
+  /* ---- noon-blue sky, the horizon haze where the ground begins ------------- */
+  const g = cx.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, '#0B1B3A'); g.addColorStop(0.78, '#1F3A6A'); g.addColorStop(0.93, '#2E4C80'); g.addColorStop(1, '#3B5A8C');
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+
+  /* ---- the view: 01's camera, the ground from y 850 down ------------------- */
+  const Y0 = 846;
+  const v = RB.view(CAM, { y0: Y0, h: 1350 - Y0, sun, near: 20, far: 200000, steps: 1800 });
+  const at = (A, x, y) => { const i = Math.max(0, Math.min(1079, x | 0)), j = Math.max(0, Math.min(v.h - 1, (y - Y0) | 0)); return A[j * 1080 + i]; };
+  let top = 1350;                                   /* the highest ground row */
+  for (let k = 0; k < v.sky.length; k++) if (!v.sky[k]) { top = Y0 + Math.floor(k / 1080); break; }
+  const RG = [0, Y0, 1080, 1350 - Y0];
+
+  const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+  const og = off.getContext('2d'); og.scale(2, 2);
+  /* the plate is the ground's own coverage: sky pixels stay sky */
+  const pl = og.createImageData(2160, (1350 - Y0) * 2), pd = pl.data;
+  for (let y = 0; y < (1350 - Y0) * 2; y++) for (let x = 0; x < 2160; x++) {
+    if (v.sky[(y >> 1) * 1080 + (x >> 1)]) continue;
+    const o = (y * 2160 + x) * 4; pd[o] = 11; pd[o + 1] = 27; pd[o + 2] = 58; pd[o + 3] = 255;
+  }
+  og.putImageData(pl, 0, Y0 * 2);
+  const eng = AKENGRAVE.create({ seed: SEED, light: { azDeg: 90, elDeg: 24 } });
+  eng.reserve(AKENGRAVE.boxesFor('#lafter, .site, .coord'));
+  /* the lay: level on the flats, bent hard at every silhouette (distance jumps) */
+  const form = (x, y) => { const d = at(v.dist, x, y); return at(v.sky, x, y) ? 0.5 * y - 60 * Math.log(250000) : 0.5 * y - 60 * Math.log(Math.max(20, d)); };
+  RB.litLay(eng, (x, y) => {
+    if (at(v.sky, x, y)) return 0;
+    const l = at(v.lit, x, y), d = at(v.dist, x, y);
+    /* spruce stands and open bog on the flats, in ground metres, so they recede */
+    let m = 1;
+    if (d < 30000) { const u = (x - 540) / v.f * d; m = 0.55 + 0.45 * Math.max(0, Math.min(1, AK.fbm2(u / 700, d / 380, { octaves: 4 }) * 1.6 + 0.5)); }
+    return Math.min(1, 0.3 + 1.1 * l) * (d > 60000 ? 0.75 : 1) * m;
+  });
+  eng.surface(og, {
+    region: RG, form, tone: () => 1,
+    budget: { main: 4.6, cross: 0, dots: false }, wMax: 2.4,
+    inkLo: '#C9D4E2', inkHi: '#3B5A8C', feather: 22, seed: 'even', seedDeg: 90, landformIntended: true
+  });
+  /* the sky stays sky: strokes are cut only where the ground is */
+  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700;
+  const mg = mk.getContext('2d'); mg.putImageData(pl, 0, Y0 * 2);
+  og.globalCompositeOperation = 'destination-in'; og.setTransform(1, 0, 0, 1, 0, 0); og.drawImage(mk, 0, 0);
+  /* far rows dim 30 percent for recession */
+  og.setTransform(2, 0, 0, 2, 0, 0);
+  const fm = og.createLinearGradient(0, top, 0, top + 120);
+  fm.addColorStop(0, 'rgba(0,0,0,0.55)'); fm.addColorStop(1, 'rgba(0,0,0,1)');
+  og.fillStyle = fm; og.fillRect(0, Y0, 1080, 1350 - Y0);
+  og.globalCompositeOperation = 'source-over';
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.02, vignette: 0.1 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the axis: phantom before the tick, solid after it ------------------- */
+  const ptsA = [[0, 790], [TX, 790]], ptsB = [[TX, 790], [1080, 790]];
+  RB.stroke(cx, ptsA, { dash: [14, 8], color: '#5F7391', width: 3, noCase: true });
+  RB.stroke(cx, ptsB, {});
+  /* the plumb, phantom, from the axis into the ground */
+  RB.stroke(cx, [[TX, 796], [TX, Math.max(top + 40, 990)]], { dash: [4, 6], color: '#5F7391', width: 1.5, noCase: true });
+  /* the tick rises 34 px, cased like the line */
+  RB.stroke(cx, [[TX, 790], [TX, 756]], {});
+  const pts = []; for (let x = 0; x <= 1080; x += 4) pts.push([x, 790]);
+  RB.declareLine(4, pts);
+  const lb = $('lbefore').getBoundingClientRect(), la = $('lafter').getBoundingClientRect(), bd = $('body').getBoundingClientRect();
+  window.__akAssert = (window.__akAssert || []).concat([
+    { what: 'the August 26th tick sits at its designed x', expect: TX, actual: ptsB[0][0], tol: 0.5, unit: 'px' },
+    { what: 'BEFORE label ends left of the tick by 16 px', expect: 0, actual: Math.max(0, lb.right - (TX - 16)), tol: 0, unit: 'px' },
+    { what: 'AFTER label starts right of the tick by 16 px', expect: 0, actual: Math.max(0, (TX + 16) - la.left), tol: 0, unit: 'px' },
+    { what: 'the body ends by y 690 (legibility law)', expect: 0, actual: Math.max(0, bd.bottom - 690), tol: 0, unit: 'px' }
+  ]);
+  window.__akMotifs = (window.__akMotifs || []).concat([{ what: 'the August 26th tick', rect: [TX - 6, 752, 12, 42] }]);
+  AKFIELD.calmFixtures(cx, { selector: '.site, .coord' });
+  return true;
+
+  function fixtures() {
+    const pg = $('pg').getBoundingClientRect(), t = $('tick');
+    t.style.left = pg.left + 'px'; t.style.top = (pg.bottom + 4) + 'px'; t.style.width = pg.width + 'px';
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,118 @@
+{
+ "producer": "velocity-producer-1",
+ "lane": "deck",
+ "proposition": "DOE's draft grid security rule names Alaska in its 69 kV or more definition, which AEA's 138 kV Intertie clears, yet its definitions never define the Super Intelligence applications it says may qualify.",
+ "viewer": "A Railbelt Alaskan who pays a power bill and has never read a Federal Register notice, scrolling LinkedIn on a phone.",
+ "payoff_frame": "The comment window, sixty days after publication with no end date printed in the inspection copy, and the January 27th webinar, over the line ending at Healy.",
+ "mandatories": [
+  "Say draft or proposed in line 1",
+  "Every SI sentence opens DOE says in the proposal",
+  "SI is Super Intelligence, never glossed as AI",
+  "Comments are 60 days after publication, no calendar date",
+  "Intertie operates at 138 kV per AEA, never built or designed for 345",
+  "No route, towers, substations or right-of-way shown",
+  "No utility reaction, cost, penalties or affected equipment list",
+  "Nothing says existing gear must be removed"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C86",
+   "text": "The Energy Department's proposed rule Securing the United States Bulk-Power System was filed for public inspection on December 28th and scheduled for publication in the December 29th Federal Register.",
+   "source_url": "https://www.federalregister.gov/api/v1/public-inspection-documents/2026-26453.json",
+   "quote": "\"filed_at\": \"2026-12-28T08:45:00.000-05:00\", \"publication_date\": \"2026-12-29\", \"type\": \"Proposed Rule\", \"title\": \"Securing the United States Bulk-Power System\""
+  },
+  {
+   "id": "C90",
+   "text": "The rule's proposed definition of the bulk-power system includes transmission lines rated at 69 kilovolts or more located in the contiguous United States, Alaska, Hawaii and the Territories.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "The term includes transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States"
+  },
+  {
+   "id": "C91",
+   "text": "Executive Order 14421's definition of the bulk-power system does not name Alaska, Hawaii or the Territories.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+   "quote": "The term ``bulk-power system'' means a system that: (i) facilities and control systems necessary for operating an interconnected electric energy transmission network (or any portion thereof); and (ii) electric energy from generation facilities needed to maintain electric system reliability. For the purpose of this order, this definition includes transmission lines rated at 69,000 volts (69 kV) or more, but does not include facilities used in the local distribution of electric energy."
+  },
+  {
+   "id": "C92",
+   "text": "Executive Order 14421 is dated August 26th.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-31/html/2026-17843.htm",
+   "quote": "Executive Order 14421 of August 26, 2026"
+  },
+  {
+   "id": "C93",
+   "text": "The proposed rule covers transactions initiated after August 26th.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "Covered transaction means an acquisition, importation, transfer, or installation initiated after August 26, 2026,"
+  },
+  {
+   "id": "C94",
+   "text": "DOE says the proposed rule sets no requirements for equipment acquired or installed before August 26th.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "The proposed rule does not establish requirements for equipment acquired or installed before August 26, 2026."
+  },
+  {
+   "id": "C95",
+   "text": "DOE says in the proposal's preamble that an SI application integrated into operational control systems that directly performs or materially governs the operation of grid equipment may qualify as an associated article, provided the rule's other scope requirements are met.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "By contrast, an SI application integrated into operational control systems that directly performs or materially governs the operation of identifiable bulk-power system electric equipment may qualify as an associated article"
+  },
+  {
+   "id": "C96",
+   "text": "The rule spells out SI as Super Intelligence and does not define the term in its proposed regulatory definitions.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "For example, general-purpose Super Intelligence (SI) applications, including large language models"
+  },
+  {
+   "id": "C97",
+   "text": "The rule says general-purpose SI applications, including large language models used solely for data analysis, would not be in scope merely because they process grid information.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "general-purpose Super Intelligence (SI) applications, including large language models used solely for data analysis, would not be within the scope of the proposed rule merely because they process information relating to the bulk-power system."
+  },
+  {
+   "id": "C100",
+   "text": "Written comments are due 60 days after the rule's publication in the Federal Register.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "Written comments must be received on or before [INSERT DATE 60 DAYS AFTER DATE OF PUBLICATION IN THE FEDERAL"
+  },
+  {
+   "id": "C101",
+   "text": "DOE will hold a public webinar on the proposal on January 27th, 2027 at 2 p.m. Eastern.",
+   "source_url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/453.txt",
+   "quote": "DOE will hold a public meeting via webinar on January 27, 2027, at 2:00 PM EST."
+  },
+  {
+   "id": "C108",
+   "text": "AEA's Alaska Intertie is a 170-mile transmission line between Willow and Healy.",
+   "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+   "quote": "The Alaska Intertie transmission line is a 170-mile long, 345 kilovolt (kV) transmission line between Willow and Healy owned by the Alaska Energy Authority (AEA)"
+  },
+  {
+   "id": "C109",
+   "text": "AEA says the Alaska Intertie operates at 138 kV, about twice the rule's 69 kV floor.",
+   "source_url": "https://akenergyauthority.org/What-We-Do/Railbelt-Energy/Alaska-Intertie",
+   "quote": "operates at 138 kV"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker-2",
+  "signed": [
+   "C86",
+   "C90",
+   "C91",
+   "C92",
+   "C93",
+   "C94",
+   "C95",
+   "C96",
+   "C97",
+   "C100",
+   "C101",
+   "C108",
+   "C109"
+  ],
+  "open_flags": [],
+  "note": "Signed by fact-checker-2 (briefs/6-7-fact-checker-1.md, result briefs/results/deck_reel_script_sign_1.json): C95 text, proposition and payoff_frame corrected per its fixes; claims re-checked at source on December 29th. Replaces the earlier credit to the Phase 3 checker, who never read this brief."
+ }
+}
