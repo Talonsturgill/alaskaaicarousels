@@ -19,3 +19,11 @@
 - Merged findings: out/2026-12-28/findings_merged.json, S1 (lead, DMV) + S2..S11 scouts' stories deduped (Petersburg x4 -> S8, Fairbanks x2 -> S7, Chena x2 -> S6). Petersburg KTOO Dec 28 only reports the Dec 14 vote.
 - run_cost phase 3 marked; run_state research done. Fact-checker brief: out/2026-12-28/briefs/3-1-fact-checker-1.md, writes out/2026-12-28/claims.json.
 - NEXT: Phase 3 "Then run claims_check.py --date 2026-12-28" (and save checkpoint); then Phase 3.5. automation_retro.md should note the scouts' zero-lead night and that the lead came from the docket queue.
+## Phase 3 tail, Phase 4, Phase 4.6 start (runner 4)
+- P3: claims_check PASS (85/85 usable, 67 primary); run_state claims done; checkpoint saved.
+- P4: candidates.json (8 finalists), freshness.json, story_guard.json, selection.md written. S1 DMV is a REPEAT: velocity 2026-12-25-velocity-1 told Amendment One on all 10 platforms Dec 26 (guard only matched 3). Fallback ladder rerun (about 10 WebSearch, about 15 WebFetch) found nothing fresh. NO LEAD: out/2026-12-28/NO_DECK.md proposed (BLOCKER line), revocable if a 4th fresh story turns up.
+- runs/2026-12-28/view_choices.json written (mode exploit, levers go to velocity). UNTRACKED/UNCOMMITTED, for the git-owning runner: runs/2026-12-28/view_choices.json. Copy candidates.json and freshness.json into runs/ at ship.
+- P4.6: run_cost phase 4.6 marked; velocity.py owed 3. Worktree /home/user/velocity-worktree (detached origin/main 52d821652); Phase 0 done there (plan, connected.json, told.json, told_deck.txt, recent_posts.txt). No queue entry for 12-28.
+- Velocity also needs primary events on/after 2026-12-23; none known untold. Two sweep scout briefs: out/2026-12-28/briefs/4_6-1-scout-{1,2}.md; save each JSON verbatim to /home/user/velocity-worktree/out/velocity/scouts/sweep-{1,2}.json.
+- NEXT: velocity_routine.md Phase 1 from "Rank by" with the sweep results (candidates.json, beat_weight --velocity, checks, pick.md), deck lead reconsidered if 4+ fresh. coverage key for DMV: record:dmv-knowledge-test-ai-monitoring.
+- automation_retro.md owes: scouts' zero-lead night; fallback runner missed the velocity ledger when calling S1 "NOT COVERED" (coverage.py does not read ledger/velocity.json); story_guard matched the Dec 26 DMV post on only 3 of 10 platforms.
