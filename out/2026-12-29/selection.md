@@ -63,3 +63,15 @@ governor-energy-working-group (no titles or AI on the release; the Koplin data c
 ## View call
 EXPLOIT day. The follows beat (energy_data_centers) has no lead-eligible story, so the beat stays maritime;
 number hook (1.65 percent first) and film for the deck Reel. runs/2026-12-29/view_choices.json.
+
+## Phase 5 synthesis (showrunner, three treatments judged)
+
+- Treatments: 1 cartographer THE HUNDRED WATERLINES, 2 cinematographer THE LONG TAKE AT THE DOCK, 3 editorial essayist THE LEADER ROW (out/2026-12-29/treatments/).
+- Judged on art craft first (artwork craft is the window's most frequent weakest criterion, and flat text frames are where it is lost), then arc, then feasibility on this engine.
+- WINNER: treatment 1. It is the only lens that puts modelled art on every text frame (06 quote, 07 clause, 08 card) and its core marks are proven engine work: the exact distance transform in akstack.js, d3.contours, akengrave intaglio, akhachure, akthree DEM relief. Treatment 3 is a text deck by its own admission. Treatment 2 needs nine seamless akthree tiles and a new prop kit, the highest render risk of the three, and one failed tile breaks the deck.
+- Cut from 1: the oblique panorama (Adak is outside every committed DEM, geo_check risk, the deck's biggest render risk); windows on one conic at one scale replace it, with edge-tease and the gold waterline as the devices. The derived fee lines as 03's headline (moved to one pending line on 08 and sent to the fact-checker as C76 and C77). "The notice says AI once" (C72 says "only"; the headline is "The fee notice's only AI is the Aleutian Islands.").
+- From 2: the billing lag as its own frame (03) and its thesis; the price card's unit separation (halibut and sablefish boxed apart, no shared bars); one real akthree scene as the masterful depth frame (07, the Kodiak plaster relief).
+- From 3: the loop "They take effect January 1st. The bill doesn't."; dot-bars on one shared scale; the verdict as the plan's own quoted clause.
+- Arc: turn on 04 (the money question answered, then the notice's only AI is the Aleutian Islands). Every frame one new fact, BUT or THEREFORE links in storyboard.md, no recap frame, 08 opens on the cod gear spread.
+- Copy guards held: the fee funds observers and EM systems in partial coverage (C04) and nothing else is said about what it pays for; video is the plan's word (C69); the AI project is one of five, pending staff (C65 to C67), never funded or started; no camera, screen or detection drawn anywhere.
+- Feedback experiment: none ([]).
