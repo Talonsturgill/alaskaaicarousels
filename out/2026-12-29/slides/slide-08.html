@@ -124,8 +124,14 @@ window.renderReady = (async () => {
   const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
   const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
   WL.grooves(sx, F, { n: 100, a0: 0.45, a1: 0.04 });
-  const landPlate = WL.relief(F, { z: 1.5, hyps: 1400, ao: 0.35, smooth: 5 });
-  WL.lift(sx, landPlate, {});
+  /* the land behind the card (Phase 8, note 7): at 600 px per 100 km the DEM
+   * upsamples soft, so the plate is graded down and its snow lift taken off:
+   * a quiet, dark ground the card sits on, never brighter than the card. The
+   * full-tone plate is kept only for the terrace band's soft-light pass. */
+  const landPlate = WL.relief(F, { z: 1.5, hyps: 1400, ao: 0.35, smooth: 5, region: [0, 1000, 1080, 350] });
+  const quietPlate = WL.relief(F, { z: 1.2, hyps: 99999, ao: 0.3, smooth: 5,
+    ramp: [[0, '#03070C'], [0.45, '#08111A'], [0.7, '#0E1A25'], [0.9, '#16232F'], [1, '#1E2D3A']] });
+  WL.lift(sx, quietPlate, { ambient: 0.2, drop: 0.45 });
 
   /* ---- the terraced shore in the bottom band ------------------------------ */
   const REG = [0, 1000, 1080, 350], S = 2, MW = REG[2] * S, MH = REG[3] * S, md = new Uint8Array(MW * MH);

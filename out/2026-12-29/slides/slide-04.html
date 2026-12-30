@@ -116,8 +116,10 @@ window.renderReady = (async () => {
 
   /* ---- after the grade ---------------------------------------------------- */
   const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-  const goldIso = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 4 })[0].rings;
-  const ring = goldIso.filter(r => inRing(pu, r));
+  /* the gold rings Unalaska Island alone (Phase 8, note 9): the shared field's
+   * 1.65 isoline merged across the Fox Islands and read as a bounded subarea,
+   * which no signed claim gives. One island's own distance field instead. */
+  const ring = WL.islandRings(F, pu, WL.PITCH * WL.FEE, { minArea: 4 }).filter(r => inRing(pu, r));
   WL.gold(svg, WL.svgD(ring), { width: 1.5 });
   /* the legend box: 1 px border, a double top rule */
   WL.svgEl(svg, 'rect', { x: LB[0] + 0.5, y: LB[1] + 0.5, width: LB[2], height: LB[3], fill: '#07101A', 'fill-opacity': 0.55, stroke: P.furn, 'stroke-width': 1 });

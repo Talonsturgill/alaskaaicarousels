@@ -98,14 +98,18 @@ window.renderReady = (async () => {
     const x = (gx + rnd()) * CELL, y = (gy + rnd()) * CELL;
     const hv = hsm.at((x - F.gx0) / F.cell, (y - F.gy0) / F.cell);
     if (hv >= -2) continue;
-    const q = Math.min(1, -hv / 3000), dens = 0.05 + 0.85 * Math.pow(q, 0.55);
-    if (q > 0.5) cDeep++; else if (q < 0.1) cShal++;
+    /* Phase 8 (note 2): density capped at 0.5 so the deep slope never saturates
+     * into speckle, and the soundings stop at the neatline */
+    const rim = Math.max(0, Math.min(1, (1034 - x) / 40, (1304 - y) / 40, (x - 46) / 40));
+    const q = Math.min(1, -hv / 3000), dens = Math.min(0.5, 0.05 + 0.6 * Math.pow(q, 0.6)) * rim;
+    /* the density law is measured inside the neatline (rim 1) */
+    if (rim >= 0.999) { if (q > 0.5) cDeep++; else if (q < 0.1) cShal++; }
     if (rnd() > dens) continue;
-    if (q > 0.5) kDeep++; else if (q < 0.1) kShal++;
+    if (rim >= 0.999) { if (q > 0.5) kDeep++; else if (q < 0.1) kShal++; }
     dots.push([x, y, q]);
   }
   for (const [x, y, q] of dots) {
-    sx.globalAlpha = 0.42 + 0.4 * q;
+    sx.globalAlpha = 0.4 + 0.3 * q;
     sx.fillStyle = q > 0.55 ? '#C9D5DC' : P.silver;
     sx.beginPath(); sx.arc(x, y, 0.6 + 0.4 * q, 0, Math.PI * 2); sx.fill();
   }

@@ -61,3 +61,14 @@ export function goldSweep(name: string, k: number, cx: number, cy: number, opaci
 export function hair(name: string, opacity = 1) {
   return h(Img, {src: staticFile(`v148/${name}_hair.png`), style: {position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity}});
 }
+
+/** A hanging work light swinging on its hook: a soft pool of light that sways across the scene. */
+export function swingLight(frame: number, o: {id: string; cx: number; cy: number; amp?: number; r?: number; color?: string; op?: number; period?: number; blend?: string}) {
+  const {id, cx, cy, amp = 260, r = 520, color = '#FFE2A8', op = 0.28, period = 2.6, blend = 'screen'} = o;
+  const x = cx + amp * Math.sin((frame / 30) * (2 * Math.PI / period));
+  return h('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0, mixBlendMode: blend as any}},
+    h('defs', null, h('radialGradient', {id: `sw-${id}`, cx: x, cy, r, gradientUnits: 'userSpaceOnUse'},
+      h('stop', {offset: 0, stopColor: color, stopOpacity: op}),
+      h('stop', {offset: 1, stopColor: color, stopOpacity: 0}))),
+    h('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: `url(#sw-${id})`}));
+}

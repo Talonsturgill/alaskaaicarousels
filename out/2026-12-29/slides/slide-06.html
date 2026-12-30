@@ -88,10 +88,43 @@ window.renderReady = (async () => {
   const svg = $('chart'), kmEl = $('km');
   const ndl = [960, 1060], bar = [690, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
-  WL.knockout(sea, WL.lineRects('#count, #quote, #mono, #loop', 28)
+  const RES = WL.lineRects('#count, #quote, #mono, #loop', 28)
     .concat(WL.rectsOf('#lk, #rl, #km, #site, #coord').map(r => r.concat([10])))
-    .concat([[RX[0] - 22, RY - 22, RX[4] - RX[0] + 44, 44, 8], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]));
+    .concat([[RX[0] - 22, RY - 22, RX[4] - RX[0] + 44, 44, 8], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]);
+  WL.knockout(sea, RES);
   WL.seaPlate(cx, { foot: 0.2 });
+  /* the seabed under the quiet water (Phase 8, note 5): the Kodiak shelf, its
+   * break and the slope toward the trench as stepped depth tints between
+   * smoothed isobaths, a sounding chart's layer tints, strongest in the lower
+   * 40 percent so the breather is modelled water, not a void */
+  {
+    const Fs = Object.assign({}, F, { h: WL.boxBlur(F.h, F.cols, F.rows, 5) });
+    /* the abyssal floor off Kodiak sits at 4,000 to 5,400 m (DEM samples at 55.5 to 56 N),
+     * so the isobaths step every 250 m below 3,000 m: the trench wall and the
+     * seamounts on the floor read as engraved rings, a second quiet landform */
+    const ISO = [-200, -1000, -2000, -3000, -3500, -3750, -4000, -4250, -4500, -4750, -5000, -5250];
+    const tint = ISO.map((v, i) => { const t = i / (ISO.length - 1), c0 = [19, 34, 48], c1 = [11, 21, 32]; return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * t)).join(',') + ')'; });
+    const bc = document.createElement('canvas'); bc.width = 2160; bc.height = 2700;
+    const bx = bc.getContext('2d'); bx.setTransform(2, 0, 0, 2, 0, 0);
+    bx.fillStyle = 'rgb(10,19,29)'; bx.fillRect(0, 0, 1080, 1350);
+    const lev = WL.isolines(Fs, 'h', ISO.slice().reverse(), { smooth: 3, minArea: 40 });
+    lev.forEach((L, i) => { bx.beginPath(); WL.tracePath(bx, L.rings); bx.fillStyle = tint[ISO.length - 1 - i]; bx.fill('evenodd'); });
+    /* each isobath: a 0.6 px hairline, and a lit lip toward the key on the shelf side */
+    const lc = document.createElement('canvas'); lc.width = 2160; lc.height = 2700;
+    const lx = lc.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0);
+    lev.forEach(L => { lx.beginPath(); WL.tracePath(lx, L.rings); lx.lineJoin = 'round';
+      lx.strokeStyle = 'rgba(2,5,9,0.5)'; lx.lineWidth = 1.2; lx.save(); lx.translate(0.6, 0.6); lx.stroke(); lx.restore();
+      lx.strokeStyle = '#9FB2C0'; lx.globalAlpha = 0.4; lx.lineWidth = 0.6; lx.stroke(); lx.globalAlpha = 1; });
+    /* the isobath hairlines stop short of type like every mark; the tints run under it */
+    WL.knockout(lc, RES, { irregular: 0.3 });
+    bx.save(); bx.setTransform(1, 0, 0, 1, 0, 0); bx.drawImage(lc, 0, 0); bx.restore();
+    /* weight: faint under the quote, full in the lower 40 percent */
+    bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalCompositeOperation = 'destination-in';
+    const gw = bx.createLinearGradient(0, 2 * 620, 0, 2 * 1000);
+    [[0, 0.2], [0.35, 0.35], [0.7, 0.75], [1, 1]].forEach(([t, a]) => gw.addColorStop(t, 'rgba(0,0,0,' + a + ')'));
+    bx.fillStyle = gw; bx.fillRect(0, 0, 2160, 2700);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+  }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, contrast: 1.03, vignette: 0.14 });

@@ -2,37 +2,43 @@
  "run_date": "2026-12-29",
  "stories": [
   {
-   "id": "dol-joint-employer-ai-hr-software",
-   "headline": "March 1st 2027: a final Labor Department rule says licensing AI human resources software to a franchisee does not by itself make a franchisor a joint employer",
-   "summary": "The Department of Labor's final joint employer rule (FR Doc. 2026-26468, published December 29th, effective March 1st 2027) lists licensing technology such as AI human resources software or a labor-scheduling tool among practices that by themselves do not make joint employer status more or less likely, and it declined commenters' request to count algorithmic management and AI-driven management tools as evidence of employer control. It decides who owes unpaid wages under the FLSA, FMLA and MSPA, which reach Alaska workers at franchises and staffing agencies.",
-   "editorial": 4.5,
-   "verified": false,
-   "number": "March 1st 2027",
-   "date_ahead": "2027-03-01",
+   "id": "railbelt-grid-siting-ml-hicss60",
+   "headline": "Nearly threefold: on a grid model based on the Alaska Railbelt, where new solar and wind connect changes how much blackout risk falls",
+   "summary": "A HICSS-60 conference paper (Newman, Carreras, Hay, Reynolds; deposited in UH ScholarSpace December 27th) runs the OPA blackout model on a 1102-bus grid based on the Alaska Railbelt: every candidate site lowers blackout risk, but the benefit varies nearly threefold with location, and a seasonally complementary solar-wind mix does best. Its machine learning half finds whether a failure spreads is close to unpredictable (five methods near AUROC 0.61 against a 0.71 ceiling), while how much it costs is more learnable (a graph neural network reaches 0.94 on a separate meshed 800-bus grid).",
+   "editorial": 6.0,
+   "verified": true,
+   "number": "nearly threefold",
+   "date_ahead": null,
    "stakes": [
-    "jobs",
-    "money"
+    "power"
    ],
-   "who": "Alaska workers at franchise restaurants, hotels and staffing agencies who try to recover unpaid wages from more than one company under federal wage law.",
-   "beat": "government_policy",
-   "source_date": "2026-12-29",
+   "who": "Alaskans on the Railbelt grid depend on where new solar and wind connect, and this model of that grid finds the blackout benefit varies nearly threefold by site.",
+   "beat": "science",
+   "source_date": "2026-12-27",
    "entities": [
-    "U.S. Department of Labor",
-    "Wage and Hour Division"
+    "HICSS-60",
+    "Hawaii International Conference on System Sciences",
+    "David Newman",
+    "Benjamin Carreras",
+    "Brian Hay",
+    "Jose-Miguel Reynolds",
+    "Alaska Railbelt"
    ],
    "keywords": [
-    "joint employer",
-    "AI human resources software",
-    "algorithmic management",
-    "franchise",
-    "staffing agency",
-    "FLSA"
+    "cascading failure",
+    "blackout risk",
+    "generation siting",
+    "graph neural network",
+    "machine learning",
+    "OPA model",
+    "solar-wind mix",
+    "AUROC"
    ],
    "primary_event": {
-    "kind": "notice",
-    "date": "2026-12-29",
-    "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26468.htm",
-    "what": "DOL publishes its final joint employer rule under the FLSA, FMLA and MSPA (FR Doc. 2026-26468), effective March 1st 2027"
+    "kind": "publication",
+    "date": "2026-12-27",
+    "url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+    "what": "HICSS-60 proceedings paper deposited in University of Hawaii ScholarSpace (dc.date.accessioned 2026-12-27T17:46:15Z; formal issue date 2027-01-05)"
    },
    "role": "lead"
   }

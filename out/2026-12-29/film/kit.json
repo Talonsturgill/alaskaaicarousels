@@ -56,6 +56,16 @@
      }
     },
     {
+     "id": "es3b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
      "id": "es4a",
      "type": "chip",
      "x": 540,
@@ -154,7 +164,15 @@
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "waits"
+      "word": "January"
+     }
+    },
+    {
+     "prop": "es3b",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "eight"
      }
     },
     {
@@ -170,7 +188,7 @@
      "act": "show",
      "at": {
       "line": "l4",
-      "word": "Aleutian"
+      "word": "Islands"
      }
     },
     {
@@ -178,7 +196,7 @@
      "act": "show",
      "at": {
       "line": "l5",
-      "word": "kind"
+      "word": "project"
      }
     },
     {
@@ -186,7 +204,7 @@
      "act": "show",
      "at": {
       "line": "l5",
-      "word": "different"
+      "word": "AI"
      }
     },
     {
@@ -194,7 +212,7 @@
      "act": "show",
      "at": {
       "line": "l6",
-      "word": "pending"
+      "word": "five"
      }
     },
     {
@@ -202,7 +220,7 @@
      "act": "show",
      "at": {
       "line": "l6",
-      "word": "resources"
+      "word": "pending"
      }
     }
    ]
@@ -215,23 +233,27 @@
   },
   "s1-b": {
    "scene": "plate",
-   "component": "V148Notice"
+   "component": "V148Dock"
   },
   "s2-a": {
    "scene": "plate",
-   "component": "V148Price"
+   "component": "V148Scale"
   },
   "s2-b": {
    "scene": "plate",
-   "component": "V148Price"
+   "component": "V148Tote"
   },
   "s3-a": {
    "scene": "plate",
    "component": "V148Lag"
   },
+  "s3-b": {
+   "scene": "plate",
+   "component": "V148Invoice"
+  },
   "s4-a": {
    "scene": "plate",
-   "component": "V148Abbrev"
+   "component": "V148Find"
   },
   "s4-b": {
    "scene": "plate",
@@ -251,10 +273,10 @@
   },
   "s6-b": {
    "scene": "plate",
-   "component": "V148Cover"
+   "component": "V148Rings"
   }
  },
- "captions": false,
+ "captions": true,
  "tag": "",
  "grade": {
   "warmth": 0.0,

@@ -19,7 +19,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 #site{left:96px;top:1284px}
 #coord{right:96px;top:1284px}
 #km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
-#head{left:96px;top:164px;width:888px;height:320px;font-size:96px}
+#head{left:96px;top:164px;width:888px;height:210px;font-size:96px}
 #body{left:96px;top:500px;width:780px}
 #loop{left:96px;width:860px}
 
@@ -30,7 +30,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 <div id="grain"></div>
 <div class="t mono" id="count">07 / 09</div>
 <div class="t mono" id="kicker" data-copy="kicker">THE CLAUSE</div>
-<div class="t disp" id="head" data-copy="headline">"Pending availability<br>of staff<br>resources."</div>
+<div class="t disp" id="head" data-copy="headline">"Pending availability<br>of staff resources."</div>
 <div class="t body" id="body" data-copy="body">That clause leads the plan's list of all five projects, the AI one included. The prices are set to the cent. The AI project waits on staff.</div>
 <div class="t loop" id="loop" data-copy="loop">What is set fits on one card.</div>
 <div class="t lab" id="lk">KODIAK</div>
@@ -62,7 +62,7 @@ const $ = id => document.getElementById(id);
 const toW = (lon, lat) => [(lon - C0[0]) * KX, -(lat - C0[1]) * KZ];
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText($('head'), { min: 84, max: 98, maxLines: 3, authored: true });
+  AK.fitText($('head'), { min: 80, max: 98, maxLines: 2, authored: true });
   $('body').style.top = Math.round($('head').getBoundingClientRect().bottom + 24) + 'px';
   $('loop').style.top = Math.round($('body').getBoundingClientRect().bottom + 16) + 'px';
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
@@ -73,11 +73,11 @@ window.renderReady = (async () => {
 
   /* ---- the sea's waterlines: distance to land on a 2048 grid over 400 km ---- */
   const T = 2048, SPAN = 400, KPP = SPAN / T;            /* km per texel */
-  const inside = new Uint8Array(T * T);
+  const inside = new Uint8Array(T * T), HT = new Float32Array(T * T).fill(-100);
   for (let v = 0; v < T; v++) for (let u = 0; u < T; u++) {
     const x = -SPAN / 2 + (u + 0.5) * KPP, z = -SPAN / 2 + (v + 0.5) * KPP;
     const lon = C0[0] + x / KX, lat = C0[1] - z / KZ;
-    if (lon > M.west && lon < M.east && lat > M.south && lat < M.north && D.sample(lon, lat) > 0) inside[v * T + u] = 1;
+    if (lon > M.west && lon < M.east && lat > M.south && lat < M.north) { const hv = D.sample(lon, lat); HT[v * T + u] = hv; if (hv > 0) inside[v * T + u] = 1; }
   }
   /* islands under 2 km2 dropped, as on every other frame */
   { const lab = new Int32Array(T * T), stack = []; let id = 0;
@@ -89,11 +89,16 @@ window.renderReady = (async () => {
   const PITCH = 1.5 / KPP;                                 /* texels per waterline */
   const tex = document.createElement('canvas'); tex.width = T; tex.height = T;
   { const tx = tex.getContext('2d'), img = tx.createImageData(T, T), d = img.data;
-    const sea = [10, 21, 33], ink = [196, 210, 218];
+    /* Phase 8 (note 6): the plane's land texels are plaster, with a coverage read off the
+     * DEM's own continuous height (not the binary mask), so where the relief meets the
+     * plane the coast is smooth plaster, never a black texel staircase */
+    const sea = [10, 21, 33], ink = [196, 210, 218], pla = [201, 211, 217];
     for (let s = 0; s < T * T; s++) {
       const q = dist[s] / PITCH; let a = 0;
       if (!inside[s] && q > 0.5 && q < 60.5) { const f = Math.abs(q - Math.round(q)) * PITCH; a = Math.max(0, 1 - f / 1.2) * (0.7 - 0.6 * (q / 60)); }
-      d[s * 4] = sea[0] + (ink[0] - sea[0]) * a; d[s * 4 + 1] = sea[1] + (ink[1] - sea[1]) * a; d[s * 4 + 2] = sea[2] + (ink[2] - sea[2]) * a; d[s * 4 + 3] = 255;
+      const cov = Math.max(0, Math.min(1, (HT[s] + 8) / 16));
+      for (let c = 0; c < 3; c++) { const sv = sea[c] + (ink[c] - sea[c]) * a; d[s * 4 + c] = sv + (pla[c] - sv) * cov; }
+      d[s * 4 + 3] = 255;
     }
     tx.putImageData(img, 0, 0); }
 
@@ -111,8 +116,11 @@ window.renderReady = (async () => {
       for (let k = 0; k < pos.count; k++) {
         const x = pos.getX(k) + cx0, z = pos.getZ(k) + cz0;
         const lon = C0[0] + x / KX, lat = C0[1] - z / KZ, e = 0.004;
-        const h0 = D.sample(lon, lat), h = h0 > 0 ? Math.max(1, (2 * h0 + D.sample(lon + e, lat) + D.sample(lon - e, lat) + D.sample(lon, lat + e * 0.55) + D.sample(lon, lat - e * 0.55)) / 6) : h0;
-        pos.setXYZ(k, x, h > 0 ? h / 1000 * VX : Math.max(-0.4, h / 1000 * VX), z);
+        const h0 = D.sample(lon, lat), h = h0 > 0 ? (2 * h0 + D.sample(lon + e, lat) + D.sample(lon - e, lat) + D.sample(lon, lat + e * 0.55) + D.sample(lon, lat - e * 0.55)) / 6 : h0;
+        /* Phase 8 (note 6): one continuous height through the coast, with a 20 m tanh lift either
+         * side of zero, so the relief crosses the sea plane along the DEM's own interpolated
+         * coast (no step at the shore, no mesh-grid staircase, no z-fight on the lowland) */
+        pos.setXYZ(k, x, Math.max(-0.4, h / 1000 * VX + 0.02 * Math.tanh(h / 5)), z);
       }
       geo.computeVertexNormals();
       const plaster = new THREE.MeshStandardMaterial({ color: 0xC9D3D9, roughness: 0.92, metalness: 0 });
@@ -201,7 +209,7 @@ window.renderReady = (async () => {
 
   WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count') });
   const n0 = project(isl[0], 0, isl[1]), n1 = project(isl[0], 0, isl[1] - 20);
-  WL.needle(svg, 960, 1190, Math.atan2(n1[0] - n0[0], n0[1] - n1[1]) * 180 / Math.PI);
+  WL.needle(svg, 975, 640, Math.atan2(n1[0] - n0[0], n0[1] - n1[1]) * 180 / Math.PI);
 
   window.__akMotifs = [{ what: 'Kodiak Island, the lit plaster relief model', rect: [380, 820, 320, 160], canvas: 'canvas#art' }];
   const ic = project(isl[0], 0, isl[1]);

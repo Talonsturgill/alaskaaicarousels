@@ -312,7 +312,7 @@ Per-frame craft checks: the largest land or sea object runs off at least two edg
 1. **Beat.** The verdict, in the plan's own clause. Inherits: read the clause in front of the list. New fact: "Pending availability of staff resources" leads the list of all five (C66, C67). Plants: what is set fits on one card. Link out THEREFORE.
 2. **COPY**
 - kicker `THE CLAUSE` 10 chars
-- headline, a straight-quoted verbatim, three lines `"Pending availability` / `of staff` / `resources."` (C66), 40 chars
+- headline, a straight-quoted verbatim, two lines `"Pending availability` / `of staff resources."` (C66), 40 chars (Phase 8, showrunner note 6: was three lines)
 - body `That clause leads the plan's list of all five projects, the AI one included. The prices are set to the cent. The AI project waits on staff.` (C66, C67, C65, C09 to C16), 140 chars, 27 words
 - open loop, last line `What is set fits on one card.` (no fact), 29 chars
 - place label `KODIAK` (gazetteer, projected through the camera)

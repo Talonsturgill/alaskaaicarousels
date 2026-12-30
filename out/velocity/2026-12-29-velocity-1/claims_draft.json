@@ -1,0 +1,216 @@
+{
+ "run_date": "2026-12-29",
+ "story": "railbelt-grid-siting-ml-hicss60. A HICSS-60 paper deposited December 27th models a 1102-bus grid based on the Alaska Railbelt: every new generation site lowers blackout risk but the benefit varies nearly threefold, and machine learning finds a cascade's spread close to unpredictable",
+ "source_fetch_summary": {
+  "fetches": [
+   "curl DSpace REST pid/find (200, item 2caf2038-3a91-4f09-9c22-a5b88a5b4334, read whole)",
+   "curl bundles and bitstreams (0381.pdf, 813,800 bytes)",
+   "curl and WebFetch of the PDF content URL: both returned a Cloudflare Turnstile page, so ONLY the abstract and metadata were read"
+  ],
+  "abstract_verbatim": "Electric power grids are critical infrastructure and increasingly heterogeneous, raising two questions. First, where should new renewable generation be sited so reliability is not degraded? Using the OPA model on a 1102-bus grid based on the Alaska Railbelt, we rank candidate sites by blackout risk. Every site lowers risk, but the benefit varies nearly threefold with location; at the best sites a seasonally complementary solar–wind mix lowers risk furthest and uses added capacity most effectively. Second, can machine learning predict a line outage’s consequence from the pre-contingency state? Whether a failure propagates is close to unpredictable: five methods cluster near AUROC 0.61 against a measured ceiling of 0.71. What it costs is more learnable: on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94, modestly above gradient boosting (0.93). These preliminary results motivate testing graph surrogates for rapid screening of operating actions and network changes."
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "The paper is titled Generation Siting for Grid Reliability, Optimization Modeling and an ML Approach to Cascading Failure Risk.",
+   "value": "title",
+   "verbatim": "Generation Siting for Grid Reliability: Optimization Modeling and an ML Approach to Cascading Failure Risk",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "dc.title. Quote the title with its own colon only inside a quoted citation; captions paraphrase it."
+  },
+  {
+   "id": "C02",
+   "claim": "The paper's authors are David Newman, Benjamin Carreras, Brian Hay and Jose-Miguel Reynolds.",
+   "value": "4 authors",
+   "verbatim": "Newman, David || Carreras, Benjamin || Hay, Brian || Reynolds, Jose-Miguel",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "dc.contributor.author. The record lists NO affiliations. Never print a university or employer for any author unless a new signed claim carries it."
+  },
+  {
+   "id": "C03",
+   "claim": "The paper is part of the Proceedings of the 60th Hawaii International Conference on System Sciences.",
+   "value": "HICSS-60",
+   "verbatim": "Proceedings of the 60th Hawaii International Conference on System Sciences",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "dc.relation.ispartof. A conference paper (dc.type Conference Paper), 10 pages."
+  },
+  {
+   "id": "C04",
+   "claim": "The paper was deposited in the University of Hawaii ScholarSpace repository on December 27th, with a formal issue date of January 5th, 2027.",
+   "value": "December 27th",
+   "verbatim": "dc.date.accessioned: 2026-12-27T17:46:15Z; dc.date.issued: 2027-01-05",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "The primary event is the December 27th deposit. Say 'posted December 27th' or 'out December 27th'. The January 5th, 2027 date is the proceedings issue date, never 'published' as if past."
+  },
+  {
+   "id": "C05",
+   "claim": "The authors ran the OPA model on a 1102-bus grid based on the Alaska Railbelt and ranked candidate generation sites by blackout risk.",
+   "value": "1,102 buses",
+   "verbatim": "Using the OPA model on a 1102-bus grid based on the Alaska Railbelt, we rank candidate sites by blackout risk.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Always 'a grid model based on the Railbelt' or 'a 1,102-bus model based on the Railbelt', never 'the Railbelt grid' as if it were the real network data. The number of candidate sites is NOT in the abstract; never print a site count."
+  },
+  {
+   "id": "C06",
+   "claim": "In the model every candidate site lowers blackout risk, but the benefit varies nearly threefold with location.",
+   "value": "nearly threefold",
+   "verbatim": "Every site lowers risk, but the benefit varies nearly threefold with location;",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "The lead number. 'Nearly threefold', never 'three times' or '3x' rounded up as exact. Never invent which places are best: the abstract names no site."
+  },
+  {
+   "id": "C07",
+   "claim": "At the best sites a seasonally complementary solar and wind mix lowers risk furthest and uses added capacity most effectively.",
+   "value": "solar-wind mix",
+   "verbatim": "at the best sites a seasonally complementary solar–wind mix lowers risk furthest and uses added capacity most effectively.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Verbatim has an en dash in 'solar–wind' on the source; copy writes 'solar and wind' or 'solar-wind' with a hyphen. 'Seasonally complementary' is the paper's phrase; do not explain the season mechanism beyond it."
+  },
+  {
+   "id": "C08",
+   "claim": "The paper asks whether machine learning can predict a line outage's consequence from the grid's state before the outage.",
+   "value": "ML question",
+   "verbatim": "Second, can machine learning predict a line outage’s consequence from the pre-contingency state?",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "This is the AI element: supervised machine learning predicting cascade consequences. Never a question hook in copy: state it."
+  },
+  {
+   "id": "C09",
+   "claim": "Whether a failure propagates is close to unpredictable, with five methods clustering near AUROC 0.61 against a measured ceiling of 0.71.",
+   "value": "AUROC 0.61 vs 0.71",
+   "verbatim": "Whether a failure propagates is close to unpredictable: five methods cluster near AUROC 0.61 against a measured ceiling of 0.71.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The abstract does NOT say which grid this test used (Railbelt-based or another). Never say it was on the Railbelt model. AUROC needs a plain gloss: 0.5 is a coin flip and 1.0 is perfect is general knowledge NOT in this source; if used, the fact-checker must sign it or copy says 'a score where 0.5 is chance' only once signed."
+  },
+  {
+   "id": "C10",
+   "claim": "How much a failure costs is more learnable, and on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94.",
+   "value": "AUROC 0.94",
+   "verbatim": "What it costs is more learnable: on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94,",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "0.94 is on a SEPARATE meshed 800-bus grid, NOT the Railbelt model, and predicts what a failure costs, not whether it spreads. Any line carrying 0.94 says 'on a separate 800-bus test grid'."
+  },
+  {
+   "id": "C11",
+   "claim": "The graph neural network scored modestly above gradient boosting, which reached 0.93.",
+   "value": "0.93",
+   "verbatim": "modestly above gradient boosting (0.93).",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Same 800-bus grid as C10."
+  },
+  {
+   "id": "C12",
+   "claim": "The authors call these preliminary results.",
+   "value": "preliminary",
+   "verbatim": "These preliminary results motivate testing graph surrogates for rapid screening of operating actions and network changes.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Copy must carry 'preliminary' or 'early results' wherever a result is stated as a finding."
+  },
+  {
+   "id": "C13",
+   "claim": "The record tags the paper with graph neural networks, interpretable machine learning and power-grid resilience.",
+   "value": "subjects",
+   "verbatim": "Resilient Networks || cascading failure || graph neural networks || interpretable machine learning || opa || power-grid resilience",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-27",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "dc.subject. Supports calling it machine learning research."
+  }
+ ],
+ "stories_surviving": [
+  "railbelt-grid-siting-ml-hicss60"
+ ],
+ "killed": [
+  {
+   "claim": "The 0.94 graph neural network result is on the Railbelt model.",
+   "why": "The abstract says 'on a meshed 800-bus grid'. It is a separate grid."
+  },
+  {
+   "claim": "The 0.61 result was measured on the Railbelt model.",
+   "why": "The abstract does not say which grid; the full PDF is behind Cloudflare and unread."
+  },
+  {
+   "claim": "Any author is at UAF or any other named institution.",
+   "why": "The record lists no affiliations; the scout's UAF link came from an unopened search snippet."
+  },
+  {
+   "claim": "The model is the real Railbelt network or uses utility data.",
+   "why": "The source says 'based on the Alaska Railbelt' only."
+  },
+  {
+   "claim": "A count of candidate sites, generators, or which towns are the best sites.",
+   "why": "Not in the abstract."
+  },
+  {
+   "claim": "AI predicts blackouts accurately on the Railbelt.",
+   "why": "The abstract says whether a failure propagates is close to unpredictable (0.61); 0.94 is cost on another grid."
+  },
+  {
+   "claim": "Any Alaska utility, the Railbelt Reliability Council or the RCA uses or commissioned this work.",
+   "why": "Nothing in the source says so."
+  }
+ ]
+}

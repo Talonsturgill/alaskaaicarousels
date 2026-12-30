@@ -4,9 +4,7 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "ragged display line: line 1 of 2 in 'NMFS just set the 2027 prices it's charged o' ends 'set' -- a two or three letter word left at the line end. It reads at 45.5px, so the break is the first thing a feed sees. Author the break with <br> before 'the' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "busy art under text (bg edge density 0.05) beneath 'UNALASKA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'DUTCH HARBOR' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "ragged display line: line 1 of 2 in 'NMFS just set the 2027 prices it's charged o' ends 'set' -- a two or three letter word left at the line end. It reads at 45.5px, so the break is the first thing a feed sees. Author the break with <br> before 'the' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
       "motifs": [
         "'Unalaska Island, the raised land plate inside its gold isoline': canvas 83.4 dE, page 114.3 dE, 98% of its rect is clear of opaque DOM (div#ld.t stands on the rest)"
@@ -34,9 +32,7 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "busy art under text (bg edge density 0.05) beneath 'UNIMAK ISLAND' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "art touching glyphs (3% of the ring around 'UNIMAK ISLAND', spanning 37%) -- pixel critic verify the label is not crossed",
-        "busy art under text (bg edge density 0.04) beneath 'SHISHALDIN VOLCANO' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "art touching glyphs (3% of the ring around 'UNIMAK ISLAND', spanning 32%) -- pixel critic verify the label is not crossed"
       ],
       "motifs": [
         "'Unimak Island, the engraved white-line land surface': canvas 79.9 dE, page 82.9 dE, 100% of its rect is clear of opaque DOM"
@@ -62,7 +58,7 @@
         "outside safe zone: 'JANUARY 1ST, 2027' at 54,1070 230x56 (margin 80px)"
       ],
       "motifs": [
-        "'the stippled Pacific slope south of the Peninsula': canvas 62.1 dE, page 75.3 dE, 98% of its rect is clear of opaque DOM (div#km.t stands on the rest)"
+        "'the stippled Pacific slope south of the Peninsula': canvas 51.1 dE, page 73.3 dE, 98% of its rect is clear of opaque DOM (div#km.t stands on the rest)"
       ],
       "scales": [
         "'the billing timeline, January 1st 2027 to February 15th 2028' runs 0 days from January 1st 2027 at 300 to 410 days from January 1st 2027 at 960; 16 declared mark(s), and the band's census finds no others"
@@ -89,11 +85,10 @@
       "warns": [
         "leader reaches across the frame: the leader for 'the Aleutian Islands label anchor' is drawn 370 design px long (from (440,710) to (340.5,1066) at 74 degrees), past the 360 px comfort band and a third of the frame width. Check at 432 px that it still reads as a pointer and not as a drawn feature; if the label can move closer to its subject, move it",
         "ragged display line: line 1 of 2 in 'The fee notice's only AI is the Aleutian Isl' ends 'AI' -- a two or three letter word left at the line end. It reads at 83px, so the break is the first thing a feed sees. Author the break with <br> before 'is' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "busy art under text (bg edge density 0.03) beneath 'ALEUTIAN ISLANDS' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'UNALASKA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "canvas mark near reserved text: line 1 of 2 at (96,135) of 'The fee notice's only AI is the Aleutian' carries 400 px^2 of hard-edged canvas ink (densest 40px window 3.4%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "motifs": [
-        "'the merged waterline field around the eastern chain': canvas 76.9 dE, page 112.6 dE, 95% of its rect is clear of opaque DOM (div#lu.t stands on the rest)"
+        "'the merged waterline field around the eastern chain': canvas 76.9 dE, page 94.4 dE, 95% of its rect is clear of opaque DOM (div#lu.t stands on the rest)"
       ],
       "leaders": [
         "leader 'the Aleutian Islands label anchor' lands 18.0px from its target",
@@ -114,7 +109,10 @@
     {
       "file": "slide-05.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "canvas mark near reserved text: line 1 of 2 at (96,138) of 'In the plan's words, EM here usually mea' carries 99 px^2 of hard-edged canvas ink (densest 40px window 2.1%) while this block's other lines sit on clean paper (0.1%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "canvas mark near reserved text: line 2 of 2 at (96,206) of 'In the plan's words, EM here usually mea' carries 110 px^2 of hard-edged canvas ink (densest 40px window 2.8%) while this block's other lines sit on clean paper (0.2%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
+      ],
       "motifs": [
         "'the engraved volcano front of the Alaska Peninsula': canvas 68.8 dE, page 72.3 dE, 100% of its rect is clear of opaque DOM"
       ],
@@ -132,11 +130,11 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 42% of this slide's own average craft density (top 79% / mid 32% / bottom 17% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
+        "top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 82% / mid 43% / bottom 36% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
         "ragged display line: line 2 of 3 in '\"Scaling AI tools to Modernize Data Collecti' ends 'of' -- an article, conjunction or preposition left hanging at the line end. It reads at 43.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Electronic' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
       "motifs": [
-        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 73.2 dE, page 74.5 dE, 100% of its rect is clear of opaque DOM"
+        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 73.4 dE, page 74.6 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "quote '\"Scaling AI tools to Modernize Data Collecti' fits 3/3 lines at 43.5px"
@@ -152,7 +150,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'Kodiak Island, the lit plaster relief model': canvas 33.5 dE, page 35.4 dE, 100% of its rect is clear of opaque DOM"
+        "'Kodiak Island, the lit plaster relief model': canvas 33.8 dE, page 35.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'Kodiak, the GNIS point projected through the camera' lands 2.8px from its target",
@@ -160,7 +158,7 @@
         "leader 'Kodiak, the GNIS point projected through the camera' is drawn 34 px at 62 degrees, inside the pointer band"
       ],
       "fits": [
-        "head '\"Pending availabilityof staffresources.\"' fits 3/3 lines at 97.5px"
+        "head '\"Pending availabilityof staff resources.\"' fits 2/2 lines at 97.5px"
       ],
       "asserts": [
         "'the island centre lands at y 880 through the camera' holds: 880 vs 881.503 px (within 40)",
@@ -173,7 +171,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the terraced Kachemak shore': canvas 10.0 dE, page 70.5 dE, 77% of its rect is clear of opaque DOM (div#lk.t stands on the rest)"
+        "'the terraced Kachemak shore': canvas 2.7 dE, page 70.6 dE, 77% of its rect is clear of opaque DOM (div#lk.t stands on the rest)"
       ],
       "leaders": [
         "leader 'Homer, the GNIS point' lands 0.0px from its target",
@@ -197,7 +195,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the hachured mountain front above Cordova': canvas 20.0 dE, page 19.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the hachured mountain front above Cordova': canvas 18.7 dE, page 19.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'Cordova, the GNIS point' lands 0.0px from its target",
@@ -215,7 +213,7 @@
     }
   ],
   "fails": 0,
-  "warns": 13,
+  "warns": 10,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

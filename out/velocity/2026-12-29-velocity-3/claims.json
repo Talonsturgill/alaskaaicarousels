@@ -1,0 +1,328 @@
+{
+ "run_date": "2026-12-29",
+ "story": "ak-quake-transfer-test-zenodo. A single-author December 29th preprint froze six earthquake forecasting models on California data and tested them on 7,181 Alaska forecast points with no retraining: tiny gains over the ETAS baseline that the author attributes to damping false alarms, with the neural nets gaining least and falling below the baseline on deep quakes",
+ "source_fetch_summary": {
+  "fetches": [
+   "curl Zenodo API record 25757428 (metadata, description, file list)",
+   "curl manuscript PDF (705,036 bytes, 15 pages), pdftotext -layout, read: title page, abstract, sections 1, 2.1, 2.2, Table 2, Alaska S1 paragraph, discussion, AI disclosure"
+  ],
+  "wording_conflict_resolved": "The record's 'all six California-frozen models were positive overall' and 'both PyTorch sequence models scored negatively' are about different slices: Table 2 shows the neural nets at +0.00907 and +0.00901 on ALL Alaska windows, and the negatives (-0.01972, -0.01906) are on the 2,402 deep (>= 40 km) trigger windows only (manuscript section 4). The run brief's line 'the neural nets scored below the baseline' is TRUE ONLY for deep triggers."
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "The preprint was published on Zenodo on December 29th.",
+   "value": "December 29th",
+   "verbatim": "publication_date: 2026-12-29; created: 2026-12-29T14:13:53.906335+00:00; resource_type: Preprint",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Zenodo API fields (publication_date, created, resource_type subtype preprint). The manuscript title page also reads 'December 29, 2026'. Primary event date."
+  },
+  {
+   "id": "C02",
+   "claim": "The preprint has a single author, Robert Kadlec of Masaryk University in Brno, Czech Republic.",
+   "value": "1 author",
+   "verbatim": "Robert Kadlec Masaryk University, Brno, Czech Republic",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Manuscript title page; Zenodo creators lists the same single creator and affiliation. Not an Alaska institution."
+  },
+  {
+   "id": "C03",
+   "claim": "It is a self-deposited preprint, not a peer-reviewed journal article.",
+   "value": "preprint",
+   "verbatim": "resource_type: {'title': 'Preprint', 'type': 'publication', 'subtype': 'preprint'}",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Zenodo resource type. No journal, review or acceptance is named anywhere in the record or manuscript. Copy says 'a preprint, not peer reviewed'."
+  },
+  {
+   "id": "C04",
+   "claim": "The models were built and frozen strictly on 1990 to 2018 California earthquakes.",
+   "value": "1990 to 2018",
+   "verbatim": "freeze six incremental architectures strictly on 1990–2018 California seismicity (378,913 events, M ≥ 1.5)",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Verbatim keeps the source's en dash; copy writes '1990 to 2018'. 378,913 California events, magnitude 1.5 and up."
+  },
+  {
+   "id": "C05",
+   "claim": "The frozen models were then tested on Alaska data with zero refitting.",
+   "value": "zero refitting",
+   "verbatim": "2014–2026 Alaska (109,135 harvested events; 70,077 inside the evaluation window) holdouts with zero refitting.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The Alaska data is USGS ComCat, magnitude 2.0 and up (manuscript section 2.1). 109,135 events harvested 2014 to 2026."
+  },
+  {
+   "id": "C06",
+   "claim": "The Alaska test covered 7,181 forecast points from 2019 to 2026.",
+   "value": "7,181",
+   "verbatim": "unseen Alaska (7,181 landmarks, 2019–2026)",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The paper calls them 'landmarks': each is a moment after an Alaska quake of magnitude 3 or more (or a small cluster) where the model forecasts the next 7 days (C07). Copy may say 'forecast points' or 'moments after an Alaska quake'. Evaluation window April 1st, 2019 to December 4th, 2026."
+  },
+  {
+   "id": "C07",
+   "claim": "Each forecast asks whether a magnitude 4 or larger quake follows within 7 days and 25 kilometers.",
+   "value": "7 days, 25 km",
+   "verbatim": "targets evaluate strictly (t0 , t0 + 7 d] within 25 km at all depths: T1_m40 (Mmax ≥ 4.0)",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Section 2.2, active cluster landmarks; a landmark is emitted when an event is M ≥ 3.0 or M ≥ 2.0 with a cluster of 5. On Alaska, 371 of the 7,181 windows had such a quake (C08)."
+  },
+  {
+   "id": "C08",
+   "claim": "In the Alaska test 371 of the 7,181 windows had a magnitude 4 or larger quake follow.",
+   "value": "371",
+   "verbatim": "n = 7,181, 371 M ≥ 4.0 and 326 escalation positives",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Section 4, Alaska transfer paragraph."
+  },
+  {
+   "id": "C09",
+   "claim": "On unseen California data from 2019 to 2026 all six frozen models scored below the standard ETAS statistical baseline.",
+   "value": "6 of 6 below",
+   "verbatim": "all six frozen incremental architectures scored negatively against B0_ETAS_ENSEMBLE on both active-cluster T1 holdout targets",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "California result. ETAS is the standard Epidemic-Type Aftershock Sequence statistical model (named in the record). The author writes the three primary California claims were falsified (C10)."
+  },
+  {
+   "id": "C10",
+   "claim": "The author writes that all three primary California claims were falsified.",
+   "value": "3 of 3 falsified",
+   "verbatim": "All three primary incremental California claims falsified",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Use 'the paper's own test failed its main California claims'."
+  },
+  {
+   "id": "C11",
+   "claim": "On Alaska, all six California-frozen models scored positive overall against the baseline.",
+   "value": "6 of 6 positive",
+   "verbatim": "all six California-frozen M ≥ 2.0 models were positive overall",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The sign flips from California. The best, Core8, scored +0.02738 (C12). Never 'beat' as a big win: the gains are small (C13, C14)."
+  },
+  {
+   "id": "C12",
+   "claim": "The best feature model, Core8, gained +0.02738 on Alaska, positive in all 4 two-year blocks.",
+   "value": "+0.02738",
+   "verbatim": "Core8 +0.02738, 4/4 biennial blocks spanning [+0.0099, +0.0395]",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Units are nats per positive event (information gain), unexplainable on screen. Prefer C14's plain comparison or ROC."
+  },
+  {
+   "id": "C13",
+   "claim": "On the Alaska test the two neural network models gained far less than the feature models, +0.00907 and +0.00901 against Core8's +0.02738.",
+   "value": "+0.009 vs +0.027",
+   "verbatim": "M_PyTorch_SeqOnly −0.00032 0.7796 −0.00132 0.7151 −0.00216 0.7427 +0.00907 0.7653",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Table 2, AK T1_m40 column is the last pair (+0.00907, ROC 0.7653). AttnNet's row ends '+0.00901 0.7652'. Overall on Alaska the neural nets were ABOVE the baseline, only by about a third of Core8's gain. Never say they scored below the baseline overall."
+  },
+  {
+   "id": "C14",
+   "claim": "On Alaska the baseline's ROC score was 0.7634 and the best model's was 0.7689.",
+   "value": "0.7634 to 0.7689",
+   "verbatim": "B0_ETAS_ENSEMBLE +0.00000 0.7799 +0.00000 0.7170 +0.00000 0.7427 +0.00000 0.7634",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.92,
+   "notes": "Table 2 last column. M_Core8_Phys row ends '+0.02738 0.7689'; M_Phys_G24 '+0.02829 0.7704' is the highest ROC. A difference in the third decimal place: say 'a sliver'. If ROC is shown, a gloss of what ROC means needs a signed claim."
+  },
+  {
+   "id": "C15",
+   "claim": "For deep Alaska triggers, 40 kilometers down or more, both neural network models scored below the baseline.",
+   "value": "2,402 deep triggers",
+   "verbatim": "both PyTorch sequence models scored negatively (−0.01972 and −0.01906)",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "This is the ONLY place the neural nets were negative on Alaska: the 2,402 trigger windows at 40 km depth or more (manuscript: 'For deep Alaska triggers (≥ 40 km, n = 2,402 ...'). Every line saying the neural nets lost names the deep subset."
+  },
+  {
+   "id": "C16",
+   "claim": "For those deep triggers the linear feature models scored about +0.10.",
+   "value": "+0.09991",
+   "verbatim": "Core8 +0.09991, G2 +0.10398",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Deep subset, n = 2,402 windows, 60 with an M4+ target."
+  },
+  {
+   "id": "C17",
+   "claim": "Core8's gain on deep triggers came entirely from the 2,342 windows where no big quake followed, while the 60 windows with one lost ground.",
+   "value": "2,342 vs 60",
+   "verbatim": "arises exclusively from the 2,342 negative (non-target) windows (+9.962 nats), whereas the 60 positive target windows incur a net loss of −3.967 nats",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "In plain words: it got better by lowering the alarm when nothing came, not by seeing quakes coming (C18). Scoped to Core8 on the deep subset; the author says the other two linear models show the same split."
+  },
+  {
+   "id": "C18",
+   "claim": "The author calls this false-alarm suppression rather than anticipating quakes.",
+   "value": "false alarms",
+   "verbatim": "documenting negative-window false-alarm probability suppression under transferred baselines rather than positive-event anticipation.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The author's own reading. Attribute it: 'the author writes'."
+  },
+  {
+   "id": "C19",
+   "claim": "The author says the Alaska result is descriptive only, because no Alaska-fitted baseline was built.",
+   "value": "descriptive",
+   "verbatim": "S1 is strictly descriptive and documents negative-window calibration adjustment rather than improved positive-event anticipation.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "source_outlet": "Manuscript PDF Seismo2_CA_AK_MicroETAS_v1_0_0.pdf on the same Zenodo record (15 pages)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Also: 'no local depth-aware Alaska ETAS baseline was refitted'. Copy must carry a caveat that the Alaska test used a baseline carried over from California."
+  },
+  {
+   "id": "C20",
+   "claim": "Automated AI assistants helped write the code, audit it and prepare the manuscript.",
+   "value": "AI-assisted",
+   "verbatim": "Automated AI assistants supported code implementation, automated dual-family technical auditing, and manuscript preparation under human author direction and verification.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Disclose in the first comment or caption body: the paper itself was written with AI help."
+  },
+  {
+   "id": "C21",
+   "claim": "The models include multi-scale 1D convolutional and multi-head self-attention neural networks.",
+   "value": "neural nets",
+   "verbatim": "multi-scale dilated 1D-CNN and multi-head self-attention networks over up to the 32 most recent causal events",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The AI element. 'The two neural nets' = M_PyTorch_SeqOnly and M_PyTorch_AttnNet."
+  },
+  {
+   "id": "C22",
+   "claim": "The earthquake data comes from the USGS ComCat catalog.",
+   "value": "USGS ComCat",
+   "verbatim": "archived USGS ComCat catalogs (doi:10.5066/F7MS3QZH)",
+   "source_url": "https://zenodo.org/records/25757428",
+   "source_outlet": "Zenodo record 10.5281/zenodo.25757428 (author-deposited preprint, record description)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "USGS is the data source only; USGS had no role in the study. Never imply USGS or the Alaska Earthquake Center endorsed or used it."
+  }
+ ],
+ "stories_surviving": [
+  "ak-quake-transfer-test-zenodo"
+ ],
+ "killed": [
+  {
+   "claim": "The neural nets scored below the baseline on Alaska.",
+   "why": "False overall: Table 2 has them at +0.00907 and +0.00901. Negative only on deep triggers (C15)."
+  },
+  {
+   "claim": "AI can or cannot predict Alaska earthquakes.",
+   "why": "The paper tests 7-day M4+ forecasts after a trigger quake, retrospectively, descriptive only (C19). No general prediction claim."
+  },
+  {
+   "claim": "USGS, the Alaska Earthquake Center or any Alaska agency took part in, uses or reviewed this work.",
+   "why": "Not in the source; ComCat is only the data."
+  },
+  {
+   "claim": "The study was peer reviewed or published in a journal.",
+   "why": "Zenodo preprint, self-deposited."
+  },
+  {
+   "claim": "The Alaska models beat the baseline by a large margin, or 'improved forecasts' in plain terms.",
+   "why": "ROC 0.7634 to 0.7689; the author says the gain is false-alarm suppression, not anticipation."
+  },
+  {
+   "claim": "Any specific Alaska fault, town or quake named as tested.",
+   "why": "The holdout is a box 51 to 66 N, 170 to 130 W; no place is named."
+  }
+ ]
+}

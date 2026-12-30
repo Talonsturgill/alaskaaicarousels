@@ -84,7 +84,7 @@ window.renderReady = (async () => {
   const hc = document.createElement('canvas'); hc.width = 2160; hc.height = 2700;
   const hx = hc.getContext('2d'); hx.setTransform(2, 0, 0, 2, 0, 0);
   const hs = AKPOST.field(WL.boxBlur(F.h, F.cols, F.rows, 2), F.cols, F.rows);
-  const HR = [0, 560, 1080, 790];
+  const HR = [0, 470, 1080, 880];
   const stats = AK.hachureField(hx, { x: HR[0], y: HR[1], w: HR[2], h: HR[3], scale: 2, seed: 20261229,
     height: (u, v) => { const x = HR[0] + u * HR[2], y = HR[1] + v * HR[3]; return Math.max(0, Math.min(1, hs.at((x - F.gx0) / F.cell, (y - F.gy0) / F.cell) / 2600)); },
     cell: 7, lenScale: 2.0, passes: 4, sunAz: 315, sunEl: 35, sunJitter: 9, color: '#03070C', alpha: 0.30, minWidth: 0.3, maxWidth: 2.4,
@@ -96,7 +96,8 @@ window.renderReady = (async () => {
   sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pc[0], pc[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
   /* night falls over the chart above y 650 */
   sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'destination-in';
-  const gn = sx.createLinearGradient(0, 2 * 600, 0, 2 * 760); gn.addColorStop(0, 'rgba(0,0,0,0)'); gn.addColorStop(1, 'rgba(0,0,0,1)');
+  const gn = sx.createLinearGradient(0, 2 * 540, 0, 2 * 820);
+  [[0, 0], [0.15, 0.03], [0.3, 0.1], [0.45, 0.24], [0.6, 0.45], [0.75, 0.68], [0.9, 0.9], [1, 1]].forEach(([t, a]) => gn.addColorStop(t, 'rgba(0,0,0,' + a + ')'));
   sx.fillStyle = gn; sx.fillRect(0, 0, 2160, 2700); sx.restore();
 
   const svg = $('chart'), kmEl = $('km'), bar = [690, 1236];

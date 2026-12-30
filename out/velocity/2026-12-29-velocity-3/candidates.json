@@ -1,0 +1,42 @@
+{
+ "run_date": "2026-12-29",
+ "stories": [
+  {
+   "id": "ak-quake-transfer-test-zenodo",
+   "headline": "7,181 Alaska forecasts, zero retraining: a California-trained earthquake model edged the baseline by a sliver, and its author says it learned to lower false alarms",
+   "summary": "A single-author preprint posted to Zenodo December 29th (Robert Kadlec, Masaryk University; not peer reviewed; AI-assisted) froze six forecasting models, two of them neural networks, on 1990 to 2018 California quakes and tested them with no retraining on 7,181 Alaska forecast points from 2019 to 2026 (will a magnitude 4 or larger follow within 7 days and 25 km). On California's own later data all six lost to the standard ETAS baseline; on Alaska all six edged it by small margins (ROC 0.7634 to 0.7689 at best), the neural nets gained least and fell below it on deep quakes, and the author attributes the gain to suppressing false alarms rather than anticipating quakes.",
+   "editorial": 5.0,
+   "verified": true,
+   "number": "7,181",
+   "date_ahead": null,
+   "stakes": [
+    "land"
+   ],
+   "who": "Alaskans, whose 109,135 catalogued quakes since 2014 fed this test, learn a California-trained forecast model gained only a sliver on Alaska data.",
+   "beat": "science",
+   "source_date": "2026-12-29",
+   "entities": [
+    "Robert Kadlec",
+    "Masaryk University",
+    "USGS ComCat",
+    "Zenodo"
+   ],
+   "keywords": [
+    "earthquake forecasting",
+    "ETAS baseline",
+    "neural network",
+    "attention model",
+    "frozen model",
+    "Alaska seismicity",
+    "false alarm"
+   ],
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-29",
+    "url": "https://zenodo.org/records/25757428",
+    "what": "Preprint v1.0.0 posted to Zenodo (DOI 10.5281/zenodo.25757428) with its 15-page manuscript"
+   },
+   "role": "lead"
+  }
+ ]
+}
