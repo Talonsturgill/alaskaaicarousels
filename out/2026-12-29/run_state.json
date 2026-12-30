@@ -1,109 +1,111 @@
 {
-  "run_date": "2026-12-29",
-  "carousel_no": 148,
-  "effort": "medium",
-  "branch": "tsturg/amazing-newton-737gtq",
-  "date_note": "Firing woke 2026-12-30 06:05 UTC = 2026-12-29 21:05 AKST (Tuesday). run_guard reported CLEAR for the Anchorage date 2026-12-29; runs/2026-12-29/ does not exist.",
-  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
-  "model_note": "model_guard.py passed clean (main session): nothing put back.",
-  "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
-  "phases": {
-    "wake": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-29/plan.md",
-        "out/2026-12-29/run_state.json"
-      ]
-    },
-    "craft_refresh": {
-      "status": "done",
-      "artifacts": [
-        "knowledge/FIELD_NOTES.md"
-      ],
-      "note": "3 searches, 1 fetch (403). One entry: parallel transition structure (Hullman 2013, 2017) for the story arc weakness; LinkedIn nothing new."
-    },
-    "research": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-29/scouts/",
-        "out/2026-12-29/sweep_ladder.json",
-        "out/2026-12-29/findings_merged.json"
-      ],
-      "gate": "freshness_gate scouts PASS (6 EMPTY_DECLARED, lead-eligible 1)"
-    },
-    "claims": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-29/claims.json"
-      ],
-      "note": "claims_check PASS 64/64, 6 stories survive"
-    },
-    "docket": {
-      "status": "done",
-      "artifacts": [
-        "ledger/docket.json"
-      ],
-      "note": "6 worklist items refreshed, observer fee milestone added, FNSB action memo cited"
-    },
-    "gas_watch": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-29/cron_health.json",
-        "out/2026-12-29/cron_incidents.json",
-        "out/2026-12-29/gaswatch_health.json",
-        "out/2026-12-29/gaswatch_incident.json",
-        "out/2026-12-29/site_signoff.txt",
-        "out/2026-12-29/site_signoff_post35.txt",
-        "out/2026-12-29/gaswatch_pagecheck_post35.txt",
-        "out/2026-12-29/browser_suites_post35.txt"
-      ],
-      "lines": [
-        "SITE SIGN-OFF: WARN, 373 pages, 18 checks, UNFIXED gaswatch.jsonl is current (upstream, CINGSA still on its December 27th posting)",
-        "GAS WATCH: WARN, read 2026-12-27, 147 days on record, chart present",
-        "GAS WATCH LIVE: FAIL, checked 2026-12-30T06:30:53Z, upstream blocker (CINGSA dashboard still Last Updated 12/27/2026 16:00, malformed injection capacity cell), gaswatch_incident.json written",
-        "CRON HEALTH: FAIL, 9 scheduled workflows checked, gaswatch.yml only, upstream CINGSA staleness after the self-test defect was repaired (PR #750), cron_incidents.json written",
-        "SITE FIXES: gaswatch_build.py page self-test templated on live[-1], an unverified record with no reconciliation block, and aborted every collection from December 29th 10:39 UTC. Fixed on a maintenance branch with regression checks, PR #750 merged, collection resumed and committed the December 29th unverified record"
-      ],
-      "note": "rebuilt docs after Phase 3.5 docket (6d1755056): site_build 370 pages, site_signoff WARN only gaswatch.jsonl upstream (CINGSA Dec 27th), gaswatch_pagecheck WARN read Dec 27th, browser suites ALL PASS"
-    },
-    "selection": {
-      "status": "in_progress",
-      "note": "lead nmfs-observer-fee-2027-prices (UPDATE of No.127), conditional on claims top-up (AI link from final ADP)",
-      "artifacts": [
-        "out/2026-12-29/candidates.json",
-        "out/2026-12-29/freshness.json",
-        "out/2026-12-29/story_guard.json",
-        "out/2026-12-29/selection.md",
-        "runs/2026-12-29/view_choices.json"
-      ]
-    },
-    "directors_room": "pending",
-    "copy": "pending",
-    "art_build": "pending",
-    "pixel_review": "pending",
-    "flow_review": "pending",
-    "assemble": "pending",
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending",
-    "bill_tracker": {
-      "status": "done",
-      "note": "15 bills, every summary current, moved empty, failed empty, last_success 2026-12-30T01:21:21Z"
-    },
-    "governor_check": {
-      "status": "done",
-      "note": "nothing moved, checked logged 2026-12-29"
-    },
-    "view_scorecard": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-29/view_scorecard.txt",
-        "ledger/views/scorecard.json",
-        "docs/views.json"
-      ],
-      "note": "EXPLOIT day; view_choices.json is written in Phase 4 once the beat is chosen"
-    }
+ "run_date": "2026-12-29",
+ "carousel_no": 148,
+ "effort": "medium",
+ "branch": "tsturg/amazing-newton-737gtq",
+ "date_note": "Firing woke 2026-12-30 06:05 UTC = 2026-12-29 21:05 AKST (Tuesday). run_guard reported CLEAR for the Anchorage date 2026-12-29; runs/2026-12-29/ does not exist.",
+ "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+ "model_note": "model_guard.py passed clean (main session): nothing put back.",
+ "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/plan.md",
+    "out/2026-12-29/run_state.json"
+   ]
+  },
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [
+    "knowledge/FIELD_NOTES.md"
+   ],
+   "note": "3 searches, 1 fetch (403). One entry: parallel transition structure (Hullman 2013, 2017) for the story arc weakness; LinkedIn nothing new."
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/scouts/",
+    "out/2026-12-29/sweep_ladder.json",
+    "out/2026-12-29/findings_merged.json"
+   ],
+   "gate": "freshness_gate scouts PASS (6 EMPTY_DECLARED, lead-eligible 1)"
+  },
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/claims.json"
+   ],
+   "note": "claims_check PASS 64/64, 6 stories survive"
+  },
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json"
+   ],
+   "note": "6 worklist items refreshed, observer fee milestone added, FNSB action memo cited"
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/cron_health.json",
+    "out/2026-12-29/cron_incidents.json",
+    "out/2026-12-29/gaswatch_health.json",
+    "out/2026-12-29/gaswatch_incident.json",
+    "out/2026-12-29/site_signoff.txt",
+    "out/2026-12-29/site_signoff_post35.txt",
+    "out/2026-12-29/gaswatch_pagecheck_post35.txt",
+    "out/2026-12-29/browser_suites_post35.txt"
+   ],
+   "lines": [
+    "SITE SIGN-OFF: WARN, 373 pages, 18 checks, UNFIXED gaswatch.jsonl is current (upstream, CINGSA still on its December 27th posting)",
+    "GAS WATCH: WARN, read 2026-12-27, 147 days on record, chart present",
+    "GAS WATCH LIVE: FAIL, checked 2026-12-30T06:30:53Z, upstream blocker (CINGSA dashboard still Last Updated 12/27/2026 16:00, malformed injection capacity cell), gaswatch_incident.json written",
+    "CRON HEALTH: FAIL, 9 scheduled workflows checked, gaswatch.yml only, upstream CINGSA staleness after the self-test defect was repaired (PR #750), cron_incidents.json written",
+    "SITE FIXES: gaswatch_build.py page self-test templated on live[-1], an unverified record with no reconciliation block, and aborted every collection from December 29th 10:39 UTC. Fixed on a maintenance branch with regression checks, PR #750 merged, collection resumed and committed the December 29th unverified record"
+   ],
+   "note": "rebuilt docs after Phase 3.5 docket (6d1755056): site_build 370 pages, site_signoff WARN only gaswatch.jsonl upstream (CINGSA Dec 27th), gaswatch_pagecheck WARN read Dec 27th, browser suites ALL PASS"
+  },
+  "selection": {
+   "status": "done",
+   "note": "lead nmfs-observer-fee-2027-prices (UPDATE of No.127). Claims top-up C65 to C75 signed and merged; claims_check PASS 75/75. AI link is context only: ADP project intends to support pending staff.",
+   "artifacts": [
+    "out/2026-12-29/candidates.json",
+    "out/2026-12-29/freshness.json",
+    "out/2026-12-29/story_guard.json",
+    "out/2026-12-29/selection.md",
+    "runs/2026-12-29/view_choices.json",
+    "out/2026-12-29/claims_topup.json",
+    "out/2026-12-29/claims.json"
+   ]
+  },
+  "directors_room": "pending",
+  "copy": "pending",
+  "art_build": "pending",
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending",
+  "bill_tracker": {
+   "status": "done",
+   "note": "15 bills, every summary current, moved empty, failed empty, last_success 2026-12-30T01:21:21Z"
+  },
+  "governor_check": {
+   "status": "done",
+   "note": "nothing moved, checked logged 2026-12-29"
+  },
+  "view_scorecard": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/view_scorecard.txt",
+    "ledger/views/scorecard.json",
+    "docs/views.json"
+   ],
+   "note": "EXPLOIT day; view_choices.json is written in Phase 4 once the beat is chosen"
   }
+ }
 }
