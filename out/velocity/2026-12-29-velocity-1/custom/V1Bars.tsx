@@ -33,7 +33,7 @@ const V1Bars: React.FC<Props> = ({film, shot, frame}) => {
         <g transform="rotate(-1.5 540 760)">
           <rect x={90} y={300} width={900} height={900} rx={10} fill={C.paper} />
           {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <line key={i} x1={90} y1={380 + i * 92} x2={990} y2={380 + i * 92} stroke="#c9d6e6" strokeWidth={3} />)}
-          <text x={150} y={400} fontFamily={SANS} fontSize={54} fontWeight={800} fill={C.ink}>DROP IN BLACKOUT RISK</text>
+          <text x={150} y={400} fontFamily={SANS} fontSize={48} fontWeight={800} fill={C.ink}>DROP IN BLACKOUT RISK</text>
           <text x={150} y={500} fontFamily={SANS} fontSize={48} fontWeight={700} fill="#3f4656">ONE SITE</text>
           <g transform="translate(160 560)"><Tile x={0} y={0} s={0.6} f={f} /></g>
           <rect x={190} y={530} width={unit * a} height={60} rx={6} fill={C.teal} />
@@ -42,8 +42,8 @@ const V1Bars: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={190} y={710} width={unit * a * 0.25 + (700 - unit * 0.25) * b * a} height={60} rx={6} fill={C.teal} />
           {b >= 1 ? <circle cx={ex} cy={740} r={14 + 10 * (1 - clamp01((f - three) / sec(0.3)))} fill={C.ink} opacity={0.8} /> : null}
           <g opacity={lab} transform={`translate(0 ${(1 - lab) * 16})`}>
-            <text x={150} y={930} fontFamily={SANS} fontSize={110} fontWeight={900} fill={C.red}>NEARLY</text>
-            <text x={150} y={1060} fontFamily={SANS} fontSize={110} fontWeight={900} fill={C.red}>THREEFOLD</text>
+            <text x={150} y={930} fontFamily={SANS} fontSize={100} fontWeight={900} fill={C.red}>NEARLY</text>
+            <text x={150} y={1050} fontFamily={SANS} fontSize={100} fontWeight={900} fill={C.red}>THREEFOLD</text>
           </g>
         </g>
       <g transform={`translate(${190 + (240 * Math.min(1, (frame - shot.from) / 12) * 0.25 + 0)} 0)`} opacity={0} />

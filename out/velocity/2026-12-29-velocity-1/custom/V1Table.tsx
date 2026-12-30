@@ -69,7 +69,7 @@ const V1Table: React.FC<Props> = ({film, shot, frame}) => {
             <rect x={150} y={860} width={750} height={218} rx={10} fill={C.paper} stroke="#2a2016" strokeWidth={4} />
             {stamp > 0 ? (
               <g opacity={stamp} transform={`translate(560 913) scale(${sq}) translate(-560 -913)`}>
-                <rect x={250} y={878} width={620} height={70} rx={8} fill="rgba(241,233,216,0.6)" stroke={C.red} strokeWidth={6} />
+                <rect x={270} y={878} width={580} height={70} rx={8} fill="rgba(241,233,216,0.6)" stroke={C.red} strokeWidth={6} />
                 <text x={560} y={934} textAnchor="middle" fontFamily={SANS} fontSize={60} fontWeight={900} fill={C.red} letterSpacing={2}>PRELIMINARY</text>
               </g>
             ) : null}
@@ -79,13 +79,13 @@ const V1Table: React.FC<Props> = ({film, shot, frame}) => {
         ) : null}
         {!first ? <g transform="rotate(-2 525 970)">
             {tool > 0 ? (() => {
-              const A = armPts(1180 + toolDx, 640 + toolDy * 0.5, 560 + toolDx, 752 + toolDy, 330, 330, 1);
+              const A = armPts(1180 + toolDx, 560 + toolDy * 0.5, 560 + toolDx, 752 + toolDy, 400, 400, 1);
               return (
                 <g>
                   <g transform={`translate(${toolDx} ${toolDy})`}>
-                    <rect x={262} y={858} width={596} height={50} rx={8} fill="#5a3a22" />
-                    <rect x={250} y={904} width={620} height={46} rx={6} fill="#8e2a22" />
-                    <rect x={535} y={776} width={50} height={86} rx={10} fill="#8d6140" />
+                    <rect x={290} y={872} width={540} height={36} rx={8} fill="#5a3a22" />
+                    <rect x={270} y={904} width={580} height={46} rx={6} fill="#8e2a22" />
+                    <rect x={538} y={780} width={44} height={96} rx={10} fill="#8d6140" />
                     <ellipse cx={560} cy={762} rx={62} ry={34} fill="#a8754c" />
                   </g>
                   <Arm sx={A.sx} sy={A.sy} ex={A.ex} ey={A.ey} hx={A.hx} hy={A.hy} w={58} sleeve="#4d5566" cuff="#f4f1ea" grip={1} />

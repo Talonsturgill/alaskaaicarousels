@@ -36,11 +36,11 @@ const V1Over: React.FC<Props> = ({film, shot, frame}) => {
   // the planner seen from straight above: head, shoulders and a jointed arm reaching across the table
   const bx = 540 + 0.35 * (hand[0] - 540), by = 1440;
   const AR = armPts(bx + 190, by - 40, hand[0], hand[1] + 30, 470, 460, 1);
-  const AL = armPts(bx - 190, by - 40, bx - 330, by - 420, 470, 460, -1);
+  const AL = armPts(bx - 190, by - 40, bx - 400, by - 250, 470, 460, -1);
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'hidden'}}>
       <svg width={1080} height={1920}>
-        <rect x={0} y={0} width={1080} height={1920} fill={C.table} />
+        <rect x={0} y={0} width={1080} height={1920} fill="#b08a5e" />
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d={`M-20 ${200 + i * 200} Q540 ${170 + i * 200} 1100 ${210 + i * 200}`} stroke={C.tableEdge} strokeWidth={4} fill="none" opacity={0.4} />)}
         {SP.map(([x, y], k) => <Wire key={'s' + k} x1={P[SPI[k]][0]} y1={P[SPI[k]][1]} x2={x} y2={y} f={f} w={9} />)}
         {P.slice(1).map((p, i) => <Wire key={i} x1={P[i][0]} y1={P[i][1]} x2={p[0]} y2={p[1]} f={f} w={11} />)}

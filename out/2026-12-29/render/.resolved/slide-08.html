@@ -1,0 +1,265 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="file:///home/user/alaskaaicarousels/assets/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+.disp{font-family:"Manrope",sans-serif;font-weight:560;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.body{font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
+.loop{font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
+.water{font-family:"Manrope",sans-serif;font-weight:300;font-size:26px;line-height:28px;letter-spacing:.12em;color:#A7B4BC;white-space:nowrap}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+#head{left:96px;top:150px;width:888px;height:170px;font-size:72px;line-height:1.04}
+.cm{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+#ctitle{left:120px;top:372px;font-size:28px;line-height:30px;font-weight:500;letter-spacing:.08em;color:#F4F8FF}
+#cunit{left:120px;top:414px;font-size:26px;line-height:28px;font-weight:400;color:#A7B4BC}
+#cfee{left:120px;top:466px;font-size:24px;line-height:26px;font-weight:400;color:#A7B4BC}
+.gh{font-size:24px;line-height:27px;font-weight:500;color:#A7B4BC;text-align:right;top:508px}
+.rl{left:120px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:36px;letter-spacing:.04em;color:#F4F8FF;white-space:nowrap}
+.fig{font-size:36px;line-height:40px;font-weight:500;color:#F4F8FF;text-align:right;font-variant-numeric:tabular-nums}
+.bx{left:144px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:36px;color:#F4F8FF;white-space:nowrap}
+#feeline{left:120px;top:888px;width:840px;font-family:"Manrope",sans-serif;font-weight:400;font-size:30px;line-height:40px;color:#F4F8FF}
+#feeline .g{color:#FFC72C}
+#src{left:120px;width:840px;font-family:"Manrope",sans-serif;font-weight:400;font-size:26px;line-height:32px;color:#A7B4BC}
+
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, 1.65 percent of ex-vessel value: the card header rule and the two fee figures","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="count">08 / 09</div>
+<div class="t mono" id="kicker" data-copy="kicker">THE PRICE CARD</div>
+<div class="t disp" id="head" data-copy="headline">Cod by pelagic trawl, $0.31.<br>By non-pelagic trawl, $0.38.</div>
+<div class="t cm" id="ctitle">2027 STANDARD PRICES, ALASKA-WIDE</div>
+<div class="t cm" id="cunit">GROUNDFISH, PER POUND, ROUND WEIGHT</div>
+<div class="t cm" id="cfee">FEE 1.65 PERCENT OF EX-VESSEL VALUE</div>
+<div class="t cm gh" id="g1">HOOK-AND-LINE,<br>POT OR JIG</div>
+<div class="t cm gh" id="g2">NON-PELAGIC<br>TRAWL</div>
+<div class="t cm gh" id="g3">PELAGIC<br>TRAWL</div>
+<div class="t rl" id="rp">POLLOCK</div>
+<div class="t cm fig" id="p1">$0.12</div><div class="t cm fig" id="p2">$0.10</div><div class="t cm fig" id="p3">$0.11</div>
+<div class="t rl" id="rc">PACIFIC COD</div>
+<div class="t cm fig" id="c1">$0.37</div><div class="t cm fig" id="c2">$0.38</div><div class="t cm fig" id="c3">$0.31</div>
+<div class="t bx" id="bh">HALIBUT $9.05, HEADED AND GUTTED WEIGHT</div>
+<div class="t bx" id="bs">SABLEFISH $2.33, ROUND WEIGHT</div>
+<div class="t" id="feeline" data-copy="fee_line">At 1.65 percent, the fee on a round-weight pound of pollock is <span class="g">under a fifth of a cent</span>. On a round-weight pound of Pacific cod, it's <span class="g">under two thirds of a cent</span>.</div>
+<div class="t" id="src" data-copy="sources">Groundfish from CFEC gross revenue files, 2023 to 2025. Halibut and sablefish from the 2026 IFQ Buyer Report.</div>
+<div class="t lab" id="lh">HOMER</div>
+<div class="t lab" id="lsd">SELDOVIA</div>
+<div class="t water" id="lk">KACHEMAK BAY</div>
+<div class="t fix" id="site" data-decorative style="color:#A7B4BC">alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative style="color:#A7B4BC">59°36'N 151°20'W</div>
+
+<script src="file:///home/user/alaskaaicarousels/assets/js/noise.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/d3.v7.min.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akgeo.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akcorridor.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akcolor.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/aktype.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akpost.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akstack.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akwaterline.js"></script>
+<script>
+/* SLIDE 08, THE KEEPABLE. The price card set into the cartouche of the
+ * Kachemak chart, the shore below cut from stacked card: AKSTACK.terrace on
+ * the land mask, 14 sheets stepping down into the bay at the deck's 6 px
+ * waterline pitch, lit by the module's heightfield shadow march (lamp az 305,
+ * el 26, ten degrees off the deck key, stated). Dot-bars at one dot per cent,
+ * 5 px pitch, one shared scale across both groundfish rows; halibut and
+ * sablefish sit in their own box with no bar (different weight bases, C71). */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 8;
+const KB = [-151.3475, 59.6091667], AT = [430, 1180], PX100 = 600;
+const CARD = [96, 350, 888, 744];
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 64, max: 76, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
+  /* columns: figures right-aligned at x 560, 760, 960 */
+  const COLR = [560, 760, 960], ROWY = { p: 596, c: 688 };
+  ['g1', 'g2', 'g3'].forEach((id, i) => put(id, COLR[i] - $(id).offsetWidth, 508));
+  put('rp', 120, ROWY.p + 2); put('rc', 120, ROWY.c + 2);
+  ['p1', 'p2', 'p3'].forEach((id, i) => put(id, COLR[i] - $(id).offsetWidth, ROWY.p));
+  ['c1', 'c2', 'c3'].forEach((id, i) => put(id, COLR[i] - $(id).offsetWidth, ROWY.c));
+  const BOX = [120, 772, 840, 98];
+  put('bh', 144, BOX[1] + 10); put('bs', 144, BOX[1] + 52);
+  $('src').style.top = Math.round($('feeline').getBoundingClientRect().bottom + 10) + 'px';
+
+  const art = $('art'), cx = art.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+  const G = await WL.load('file:///home/user/alaskaaicarousels/assets', ['ak-kachemak-dem', 'ak-npacific-dem']);
+  await new Promise(r => setTimeout(r, 0));
+  const proj = WL.chart(G.state, KB, AT, PX100);
+  const F = WL.field(proj, WL.sampler([G.dem['ak-kachemak-dem'], G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 400, minKm2: 0.05, px100: PX100 });
+  const ph = AKGeo.place(proj, G.gaz, 'Homer', 'HOMER'), ps = AKGeo.place(proj, G.gaz, 'Seldovia', 'SELDOVIA');
+  const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0 || F.dAt(xx, yy) < 30) return false; return true; };
+  const hit = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+  const cardR = [CARD[0], CARD[1], CARD[2], CARD[3]];
+  const near = (p, id, cands, avoid) => { for (const [dx, dy] of cands) { const r = [p[0] + dx, p[1] + dy, $(id).offsetWidth, $(id).offsetHeight]; if (seaBox(...r, 5) && !hit(r, cardR, 16) && avoid.every(a => !hit(r, a, 12)) && r[1] + r[3] < 1270 && r[0] > 70 && r[0] + r[2] < 1010) return r; } return null; };
+  const rh = near(ph, 'lh', [[-110, -36], [-120, -24], [-110, 14], [-120, -2], [-100, 30], [-130, 40]], []) || [ph[0] - 110, ph[1] + 14, $('lh').offsetWidth, $('lh').offsetHeight];
+  put('lh', rh[0], rh[1]);
+  const rs = near(ps, 'lsd', [[16, -40], [-150, -40], [16, -60], [-150, -60], [24, -24], [-160, -20]], [rh]) || [ps[0] + 16, ps[1] - 40, $('lsd').offsetWidth, $('lsd').offsetHeight];
+  put('lsd', rs[0], rs[1]);
+  const seaFrac = (x, y, w, h) => { let n = 0, k = 0; for (let yy = y; yy <= y + h; yy += 3) for (let xx = x; xx <= x + w; xx += 3) { n++; if (F.hAt(xx, yy) <= 0) k++; } return k / n; };
+  let rk = null, best = 0;
+  for (let y = 1110; y <= 1250; y += 4) for (let x = 240; x <= 460; x += 6) {
+    const r = [x, y, $('lk').offsetWidth, $('lk').offsetHeight]; const ll = proj.invert([x + r[2] / 2, y + r[3] / 2]);
+    if (!(ll[0] < -151.22 && ll[0] > -151.85 && ll[1] > 59.36 && ll[1] < 59.72) || hit(r, rh, 14) || hit(r, rs, 14) || hit(r, cardR, 16) || [ph, ps].some(p => hit(r, [p[0] - 6, p[1] - 6, 12, 12], 14))) continue;   /* round 3: town points clear the water name by 14 px */
+    const f = seaFrac(...r); if (f > best) { best = f; rk = r; }
+  }
+  rk = rk || [Math.round(proj([-151.5, 59.56])[0]) - 120, Math.round(proj([-151.5, 59.56])[1]) - 14, $('lk').offsetWidth, $('lk').offsetHeight]; put('lk', rk[0], rk[1]);
+  AKGeo.place(proj, G.gaz, 'Kachemak Bay', 'KACHEMAK BAY', { at: [rk[0] + rk[2] / 2, rk[1] + rk[3] / 2] });
+
+  /* ---- round 2: the shore as stacked cut card -----------------------------
+   * One two-sided terrace, written for this frame: the coast's signed distance
+   * (inland +, seaward -) quantised to 6 px sheets, 14 stepping down into the
+   * water and 8 stepping up inland, each riser a soft 1.6 px wall, each sheet
+   * t = 2.8 px thick. Lit by a heightfield shadow march from the module's lamp
+   * (az 305, el 26) with a cavity term on the floors, so every sheet shows a lit
+   * lip, a dark lee and an occluded floor. No sheet carries a stroke. Seaward
+   * sheets fall in value (atmosphere); past the 14th sheet the floor carries the
+   * deck's waterlines. Region y 330 to 1350, the full width, so it runs off the
+   * left, right and bottom edges and up both sides of the card. */
+  const REG = [0, 330, 1080, 1020], SS = 2, MW = REG[2] * SS, MH = REG[3] * SS;
+  const landM = new Uint8Array(MW * MH), seaM = new Uint8Array(MW * MH);
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) { const on = F.hAt(REG[0] + (i + 0.5) / SS, REG[1] + (j + 0.5) / SS) > 0; landM[j * MW + i] = on ? 1 : 0; seaM[j * MW + i] = on ? 0 : 1; }
+  const dSea = AKSTACK.edt(landM, MW, MH), dLand = AKSTACK.edt(seaM, MW, MH);
+  const NS = 14, NL = 8, SW = 6, TK = 2.8, WALL = 1.6;
+  const sm = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  /* the signed distance is smoothed once (5x5 twice) so no riser follows the
+   * mask's device-pixel stair: the coast edge is clean */
+  let sdv = new Float32Array(MW * MH);
+  for (let k = 0; k < sdv.length; k++) sdv[k] = landM[k] ? (dLand[k] - 0.5) / SS : -(dSea[k] - 0.5) / SS;
+  sdv = AKSTACK.boxBlur(AKSTACK.boxBlur(sdv, MW, MH, 2), MW, MH, 2);
+  const Ht = new Float32Array(MW * MH), lev = new Float32Array(MW * MH);
+  for (let k = 0; k < Ht.length; k++) { let h = 0; for (let b = -NS; b < NL; b++) h += sm(-WALL / 2, WALL / 2, sdv[k] - b * SW); lev[k] = h; Ht[k] = h * TK; }
+  const HB = AKSTACK.boxBlur(Ht, MW, MH, 12);
+  const LA = 305 * Math.PI / 180, LE = 19 * Math.PI / 180,   /* round 3: lower lamp, longer cast */
+  Lv = [Math.cos(LE) * Math.sin(LA), -Math.cos(LE) * Math.cos(LA), Math.sin(LE)];
+  const hx = Lv[0] / Math.hypot(Lv[0], Lv[1]), hy = Lv[1] / Math.hypot(Lv[0], Lv[1]), tanE = Math.tan(LE), HMAX = (NS + NL) * TK;
+  const hash = (i, j) => { let h = (i * 374761393 + j * 668265263 + SEED * 97) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+  const FLAT = [[CARD[0], CARD[1], CARD[2], CARD[3], 28, 40]];
+  const LBL = WL.rectsOf('#lh, #lsd, #lk, #site, #coord');   /* lit lips are capped to the flat value under labels: no lighter patch, no bright line through type */
+  const tc = document.createElement('canvas'); tc.width = 2160; tc.height = 2700;
+  const tx = tc.getContext('2d'), img = tx.createImageData(MW, MH), od = img.data;
+  const deepC = [6, 12, 19], seaTop = [40, 54, 66], seaLow = [12, 21, 30], landLo = [38, 50, 61], landHi = [52, 65, 77];   /* round 3: top sheet a shade under #3A4A57 */
+  let litLip = 0, leeN = 0;
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const k = y * MW + x, h0 = Ht[k];
+    const xl = x > 0 ? Ht[k - 1] : h0, xr = x < MW - 1 ? Ht[k + 1] : h0, yu = y > 0 ? Ht[k - MW] : h0, yd = y < MH - 1 ? Ht[k + MW] : h0;
+    const dhx = (xr - xl) * SS / 2, dhy = (yd - yu) * SS / 2, nl = 1 / Math.sqrt(dhx * dhx + dhy * dhy + 1);
+    const lam = Math.max(0, (-dhx * Lv[0] - dhy * Lv[1] + Lv[2]) * nl) / Lv[2];
+    let maxEx = 0;
+    for (let st = 1; ; st++) { const rise = st * 0.8 / SS * tanE; if (h0 + rise > HMAX) break;
+      const sx = Math.round(x + hx * st * 0.8), sy = Math.round(y + hy * st * 0.8); if (sx < 0 || sy < 0 || sx >= MW || sy >= MH) break;
+      const ex = Ht[sy * MW + sx] - (h0 + rise); if (ex > maxEx) { maxEx = ex; if (ex > 0.9 * TK) break; } }
+    const shade = 1 - sm(0, 0.6 * TK, maxEx);
+    const cav = Math.max(0, Math.min(1, (HB[k] - h0) / (2.2 * TK)));
+    let I = (0.26 * (1 - 0.65 * cav) * (0.55 + 0.45 * shade) + 0.74 * lam * (0.12 + 0.88 * shade));   /* round 3: deeper cast shadow */
+    const L0 = lev[k], c = L0 < 0.5 ? deepC : L0 <= NS ? seaLow.map((v, i) => v + (seaTop[i] - v) * Math.pow((L0 - 0.5) / (NS - 0.5), 1.3)) : landLo.map((v, i) => v + (landHi[i] - v) * (L0 - NS) / NL);
+    /* round 3: the terraces stand 28 px off the card: inside that band each sheet
+     * keeps its own flat lit value but loses its lip and cast shadow (feathered 28 to
+     * 40 px). Under labels only the bright lips are capped (no lighter patch,
+     * which printed as a plate); the footers also read by colour (#A7B4BC) */
+    { const dxp = REG[0] + (x + 0.5) / SS, dyp = REG[1] + (y + 0.5) / SS; let f = 0;
+      for (const q of FLAT) { const ddx = Math.max(q[0] - dxp, 0, dxp - q[0] - q[2]), ddy = Math.max(q[1] - dyp, 0, dyp - q[1] - q[3]); f = Math.max(f, 1 - sm(q[4], q[5], Math.hypot(ddx, ddy))); }
+      if (f > 0) I = I * (1 - f) + 0.95 * f;
+      let g = 0; for (const q of LBL) { const ddx = Math.max(q[0] - dxp, 0, dxp - q[0] - q[2]), ddy = Math.max(q[1] - dyp, 0, dyp - q[1] - q[3]); g = Math.max(g, 1 - sm(4, 14, Math.hypot(ddx, ddy))); }
+      if (g > 0) { const cap = 0.26 * (1 - 0.65 * cav) + 0.74 * 0.9; if (I > cap) I = I * (1 - g) + cap * g; } }
+    const gr = L0 > NS + 0.5 ? (hash(x, y) - 0.5) * 7 : 0;   /* paper tooth, device px, land sheets only */
+    const o = k * 4; od[o] = Math.min(255, c[0] * I + gr); od[o + 1] = Math.min(255, c[1] * I + gr); od[o + 2] = Math.min(255, c[2] * I + gr); od[o + 3] = 255;
+    if (lam > 1.1 && shade > 0.9) litLip++; if (shade < 0.3) leeN++;
+  }
+  tx.putImageData(img, REG[0] * SS, REG[1] * SS);
+  /* the lamp pool, centred (700, 1250), so the shadows read on a lit ground */
+  tx.save(); tx.setTransform(2, 0, 0, 2, 0, 0); tx.globalCompositeOperation = 'screen'; AKSTACK.pool(tx, 700, 1330, 520, 240, [43, 59, 72], 0.16);   /* round 3: lower, cooler pool */ tx.restore();
+  /* round 3: the top land sheet is flat paper (no soft hillshade, which read as an
+   * upscaled photo); its tooth is a per-device-pixel grain in the sheet loop */
+  /* the top edge of the region dissolves into the chart under the headline */
+  tx.save(); tx.globalCompositeOperation = 'destination-in';
+  const gf = tx.createLinearGradient(0, 660, 0, 800); gf.addColorStop(0, 'rgba(0,0,0,0)'); gf.addColorStop(1, 'rgba(0,0,0,1)');
+  tx.fillStyle = gf; tx.fillRect(0, 0, 2160, 2700); tx.restore();
+  /* above the region: the quiet land plate behind the headline */
+  const quietPlate = WL.relief(F, { z: 1.2, hyps: 99999, ao: 0.3, smooth: 5, region: [0, 0, 1080, 420],
+    ramp: [[0, '#03070C'], [0.45, '#08111A'], [0.7, '#0E1A25'], [0.9, '#16232F'], [1, '#1E2D3A']] });
+
+  /* the line layer: the deck's waterlines, only on the floor past the 14th
+   * sheet, plus the town points; it alone is knocked out around type */
+  const lines = document.createElement('canvas'); lines.width = 2160; lines.height = 2700;
+  const sx = lines.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, from: NS + 2, a0: 0.24, a1: 0.04, alphaAt: (idx, a) => 0.24 - 0.20 * (idx - NS - 2) / (100 - NS - 2) });
+  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'destination-in';
+  { const fm = document.createElement('canvas'); fm.width = 2160; fm.height = 2700; const fx = fm.getContext('2d'), fi = fx.createImageData(MW, MH);
+    for (let k = 0; k < MW * MH; k++) fi.data[k * 4 + 3] = Math.round(255 * sm(-NS * SW + 2, -NS * SW - 8, sdv[k]));
+    fx.fillStyle = '#000'; fx.fillRect(0, 0, 2160, REG[1] * SS); fx.putImageData(fi, REG[0] * SS, REG[1] * SS); sx.drawImage(fm, 0, 0); }
+  sx.restore();
+  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2;
+  [ph, ps].forEach(p => { sx.beginPath(); sx.arc(p[0], p[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke(); });
+
+  const ndl = [980, 1196];
+  /* module v2 knockout, the line layer only; the terraces and plates are never masked */
+  const KO = WL.koMask(WL.lineRects('#count, #kicker, #head', 28)
+    .concat(WL.rectsOf('#lh, #lsd, #lk, #site, #coord').map(r => r.concat([10])))
+    .concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4]]), { seed: SEED });
+  WL.koApply(lines, KO);
+  WL.seaPlate(cx, { foot: 0.2 });
+  WL.lift(cx, quietPlate, { ambient: 0.2, drop: 0.45 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tc, 0, 0); cx.drawImage(lines, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.04, contrast: 1.03, vignette: 0.1 });
+  /* the card is an opaque plate: no art is painted where it can't be seen */
+  cx.fillStyle = '#07101A'; cx.fillRect(CARD[0] + 1, CARD[1] + 1, CARD[2] - 2, CARD[3] - 2);
+
+  /* ---- after the grade: the cartouche, the gold rule, the dot-bars -------- */
+  const svg = $('chart');
+  WL.svgEl(svg, 'rect', { x: CARD[0] + 0.5, y: CARD[1] + 0.5, width: CARD[2] - 1, height: CARD[3] - 1, fill: '#07101A', stroke: P.furn, 'stroke-width': 1 });
+  [[CARD[1] - 4.5, 0.5], [CARD[1] + CARD[3] + 3.5, 0.5]].forEach(([y, w]) => WL.svgEl(svg, 'line', { x1: CARD[0], y1: y, x2: CARD[0] + CARD[2], y2: y, stroke: P.furn, 'stroke-width': w }));
+  /* the svg plate sits under the DOM type (z-index), above the canvas */
+  WL.svgEl(svg, 'line', { x1: 120, y1: 455, x2: 960, y2: 455, stroke: P.gold, 'stroke-width': 2 });
+  WL.svgEl(svg, 'rect', { x: BOX[0] + 0.5, y: BOX[1] + 0.5, width: BOX[2], height: BOX[3], fill: 'none', stroke: P.furn, 'stroke-width': 1 });
+  WL.svgEl(svg, 'line', { x1: 120, y1: 664.5, x2: 960, y2: 664.5, stroke: P.furn, 'stroke-width': 0.5, 'stroke-opacity': 0.7 });
+  /* the price bars (round 2): one solid 6 px round-capped bar per figure, 5 px
+   * per cent on one shared scale, the cap included in the length, left-aligned
+   * in its column; the headline pair (cod by non-pelagic and pelagic trawl) in
+   * snow, the other four silver at 0.7 */
+  const cents = { p: [12, 10, 11], c: [37, 38, 31] }, barLen = { p: [], c: [] };
+  for (const row of ['p', 'c']) cents[row].forEach((n, i) => {
+    const x0 = COLR[i] - 190, y = ROWY[row] + 50, L = n * 5;
+    const hot = row === 'c' && (i === 1 || i === 2);
+    /* a hairline track to 38 cents, so each bar reads as a measure on the shared scale */
+    WL.svgEl(svg, 'line', { x1: x0, y1: y, x2: x0 + 190, y2: y, stroke: P.furn, 'stroke-width': 1, 'stroke-opacity': 0.35 });
+    WL.svgEl(svg, 'line', { x1: x0 + 3, y1: y, x2: x0 + L - 3, y2: y, stroke: hot ? P.snow : P.silver, 'stroke-opacity': hot ? 1 : 0.7, 'stroke-width': 6, 'stroke-linecap': 'round', 'data-bar': row + i });
+    barLen[row].push(L);
+  });
+  const measured = row => [...svg.querySelectorAll('line[data-bar^="' + row + '"]')].reduce((a, e) => a + (+e.getAttribute('x2') - +e.getAttribute('x1') + 6) / 5, 0);
+  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count'), field: F });
+  WL.needle(svg, ndl[0], ndl[1], WL.north(proj, KB));
+  const lead = (r, p, name, label) => {
+    const f = [p[0] < r[0] ? r[0] - 4 : (p[0] > r[0] + r[2] ? r[0] + r[2] + 4 : p[0]), p[0] >= r[0] && p[0] <= r[0] + r[2] ? (p[1] < r[1] ? r[1] - 3 : r[1] + r[3] + 3) : r[1] + r[3] / 2];
+    WL.svgEl(svg, 'line', { x1: f[0], y1: f[1], x2: p[0], y2: p[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+    return { target: name, at: p, to: p, from: f, label };
+  };
+  window.__akLeaders = [lead(rh, ph, 'Homer, the GNIS point', 'HOMER'), lead(rs, ps, 'Seldovia, the GNIS point', 'SELDOVIA')];
+  window.__akMotifs = [{ what: 'the terraced Kachemak shore', rect: [120, 1140, 300, 110], canvas: 'canvas#art' }];
+  window.__akAssert = [
+    { what: 'pollock bars measure 5 px per cent, caps included: 12, 10, 11 cents', expect: 33, actual: measured('p'), tol: 0.01, unit: 'cents' },
+    { what: 'Pacific cod bars measure 5 px per cent, caps included: 37, 38, 31 cents', expect: 106, actual: measured('c'), tol: 0.01, unit: 'cents' },
+    { what: 'the terraces carry lit lips: lip pixels as a percent of the band, at least 1', expect: 1, actual: Math.min(1, litLip / (MW * MH * 0.01)), tol: 0, unit: 'ratio', dbg: litLip / (MW * MH) },
+    { what: 'the terraces carry cast shadow: shadowed pixels as a percent of the band, at least 1', expect: 1, actual: Math.min(1, leeN / (MW * MH * 0.01)), tol: 0, unit: 'ratio', dbg: leeN / (MW * MH) },
+    { what: 'the sources foot ends inside the card', expect: 0, actual: Math.max(0, $('src').getBoundingClientRect().bottom - (CARD[1] + CARD[3] - 8)), tol: 0, unit: 'px' }
+  ];
+  return true;
+})();
+
+</script>
+</body></html>

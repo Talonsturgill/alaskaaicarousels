@@ -75,9 +75,11 @@ export function swingLight(frame: number, o: {id: string; cx: number; cy: number
 
 /** A drawn lamp swinging on its cord from (px, py); the glow is centred on its bulb, so the light has a source. */
 export function lamp(frame: number, o: {show?: boolean; id: string; px: number; py: number; len?: number; amp?: number; period?: number; r?: number; op?: number; color?: string; shade?: string; page?: boolean}) {
-  const {id, px, py, len = 260, period = 2.6, r = 560, op = 0.3, color = '#FFE2A8', shade = '#1A2733', page = false} = o;
+  const {id, px, py, len = 260, period: _p = 2.6, r = 560, op = 0.3, color = '#FFE2A8', shade = '#1A2733', page = false} = o;
   // plan 4: the lamp hangs still and is drawn only where a shot asks for it (show); elsewhere its light falls from off frame
-  const amp = o.show ? 3 : 0;
+  // the light still drifts a little (a boat and a dock move), slow and small, so nothing swings into the action
+  const amp = o.show ? 3 : 5;
+  const period = Math.max(_p, 4.2);
   const a = (amp * Math.PI / 180) * Math.sin((frame / 30) * (2 * Math.PI / period));
   const bx = px + len * Math.sin(a), by = py + len * Math.cos(a);
   const deg = -a * 180 / Math.PI;

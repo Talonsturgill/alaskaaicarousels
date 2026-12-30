@@ -15,8 +15,8 @@ const V1Shrug: React.FC<Props> = ({film, shot, frame}) => {
   const l = 0.5 + 0.5 * w, r = 0.5 - 0.5 * w;
   // hands in screen space, kept so both cards sit inside x 120 to 900 on every frame
   const toL = (X: number, Y: number): [number, number] => [(X - 540) / 1.8 + 10, (Y - 1100) / 1.8];
-  const L = toL(310 + 14 * l, 650 - 40 * l - 40 * shrug);
-  const R = toL(750 - 14 * r, 640 - 40 * r - 40 * shrug);
+  const L = toL(300 + 14 * l, 580 - 30 * l - 40 * shrug);
+  const R = toL(760 - 14 * r, 570 - 30 * r - 40 * shrug);
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'hidden'}}>
       <svg width={1080} height={1920}>
@@ -24,7 +24,7 @@ const V1Shrug: React.FC<Props> = ({film, shot, frame}) => {
         <circle cx={540} cy={640} r={430} fill="#24414a" />
         <g transform="translate(540 1100) scale(1.8) translate(-540 -1100)">
           <Model x={530} y={1100} f={f} plate="ML MODEL" shrug={shrug} tilt={-8 * shrug} lens={0.2 - 0.2 * shrug}
-            armL={ik(L[0] + 92, L[1] + 140 + 22 * shrug, 90, 84, -1)} armR={ik(R[0] - 92, R[1] + 140 + 22 * shrug, 90, 84, 1)}
+            armL={ik(L[0] + 92, L[1] + 140 + 22 * shrug, 90, 84, 1)} armR={ik(R[0] - 92, R[1] + 140 + 22 * shrug, 90, 84, -1)}
             heldL={<g transform="scale(0.55)"><Card text="SPREADS" w={300} fs={52} /></g>}
             heldR={<g transform="scale(0.55)"><Card text="STAYS" w={300} fs={52} /></g>} />
         </g>

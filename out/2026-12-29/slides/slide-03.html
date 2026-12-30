@@ -249,7 +249,7 @@ window.renderReady = (async () => {
     { what: 'the loop line ends above y 700', expect: 0, actual: Math.max(0, lb2.bottom - 700), tol: 0, unit: 'px' },
     { what: 'the soundings: dot density on the shallow shelf (under 120 m) is above the density seaward (over 400 m)', expect: 1, actual: (cDeep && cShal && kShal / cShal > kDeep / cDeep) ? 1 : 0, tol: 0, unit: 'bool' },
     { what: 'the gold peels off the Pacific coast along the 1.65 isoline before it turns square', expect: 1, actual: peeled ? 1 : 0, tol: 0, unit: 'bool' },
-    { what: 'the gold leaves the Pacific coast within 40 km west of Port Moller, across the Peninsula', expect: 0, actual: Math.max(0, Math.abs(gsm[0][0] - pp[0]) / F.ppk - 40), tol: 0, unit: 'px' }
+    { what: 'the gold leaves the Pacific coast within 40 km west of Port Moller, across the Peninsula', expect: 0, actual: Math.max(0, Math.abs(X0 - pp[0]) / F.ppk - 40), tol: 0, unit: 'px' }
   ];
   return true;
 })();

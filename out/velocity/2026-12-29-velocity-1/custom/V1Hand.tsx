@@ -19,7 +19,7 @@ const V1Hand: React.FC<Props> = ({film, shot, frame}) => {
   // the planner leans in from behind the table: shoulder, elbow and hand are his, never an arm from off frame
   const PX = 300, PY = 560, PS = 1.6;
   const shx = PX + 58 * PS, shy = PY - 150 * PS;
-  const hx = 560 + (tx + 20 - 560) * reach + lift * 150, hy = 380 + (ty - 40 - 380) * reach - lift * 230;
+  const hx = 540 + (tx + 20 - 540) * reach + lift * 150, hy = 470 + (ty - 40 - 470) * reach - lift * 150;
   const A = armPts(shx, shy, hx, hy, 170, 165, -1);
   const placed = f >= add;
   const relight = (i: number) => (i === 0 || i === 5) ? 1 : landK(f, add + sec(0.12 * Math.abs(i - 2)), 0.25);

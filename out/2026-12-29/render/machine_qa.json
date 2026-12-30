@@ -58,10 +58,7 @@
     },
     {
       "file": "slide-03.html",
-      "fails": [
-        "stale render, /home/user/alaskaaicarousels/out/2026-12-29/slides/slide-03.html (this slide's HTML) has been edited since slide-03.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa",
-        "stale render, assets/js/akwaterline.js (the shared asset it loads) has been edited since slide-03.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
-      ],
+      "fails": [],
       "warns": [],
       "motifs": [
         "'the stippled Pacific slope south of the Peninsula': canvas 64.7 dE, page 86.4 dE, 88% of its rect is clear of opaque DOM (div#t0.t stands on the rest)"
@@ -84,21 +81,19 @@
         "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270 px (within 6)",
         "'the loop line ends above y 700' holds: 0 vs 0 px (within 0)",
         "'the soundings: dot density on the shallow shelf (under 120 m) is above the density seaward' holds: 1 vs 1 bool (within 0)",
+        "'the gold peels off the Pacific coast along the 1.65 isoline before it turns square' holds: 1 vs 1 bool (within 0)",
         "'the gold leaves the Pacific coast within 40 km west of Port Moller, across the Peninsula' holds: 0 vs 0 px (within 0)"
       ]
     },
     {
       "file": "slide-04.html",
-      "fails": [
-        "stale render, /home/user/alaskaaicarousels/out/2026-12-29/slides/slide-04.html (this slide's HTML) has been edited since slide-04.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa",
-        "canvas mark inside reserved text: line 2 of 2 at (96,209) of 'The fee notice's only AI is the Aleutian' carries 194 px^2 of hard-edged canvas ink (densest 40px window 7.3%) while this block's other lines sit on clean paper (0.2%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
-      ],
+      "fails": [],
       "warns": [
         "ragged display line: line 1 of 2 in 'The fee notice's only AI is the Aleutian Isl' ends 'AI' -- a two or three letter word left at the line end. It reads at 78.5px, so the break is the first thing a feed sees. Author the break with <br> before 'is' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "canvas mark near reserved text: line 1 of 2 at (96,129) of 'The fee notice's only AI is the Aleutian' carries 132 px^2 of hard-edged canvas ink (densest 40px window 4.1%) while this block's other lines sit on clean paper (0.2%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
+        "canvas mark near reserved text: line 2 of 2 at (96,209) of 'The fee notice's only AI is the Aleutian' carries 78 px^2 of hard-edged canvas ink (densest 40px window 3.7%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "motifs": [
-        "'the merged waterline field around the eastern chain': canvas 80.2 dE, page 93.5 dE, 95% of its rect is clear of opaque DOM (div#lu.t stands on the rest)"
+        "'the merged waterline field around the eastern chain': canvas 78.4 dE, page 93.3 dE, 96% of its rect is clear of opaque DOM (div#lu.t stands on the rest)"
       ],
       "leaders": [
         "leader 'the Aleutian Islands label, top edge' lands 0.0px from its target",
@@ -112,7 +107,7 @@
         "head 'The fee notice's only AIis the Aleutian Isla' fits 2/2 lines at 78.5px"
       ],
       "asserts": [
-        "'the scale bar prints 500 KM as 450 px; the projection measures 500 km at the bar' holds: 450 vs 450.007 px (within 12)",
+        "'the scale bar prints 500 KM as 450 px; the projection measures 500 km at the bar' holds: 450 vs 450.008 px (within 12)",
         "'the gold isoline closes around Unalaska' holds: 1 vs 1 rings (within 0)",
         "'no land is drawn west of the DEM edge at -176.0' holds: 0 vs 0 cells (within 0)"
       ]
@@ -231,7 +226,7 @@
       ]
     }
   ],
-  "fails": 5,
+  "fails": 1,
   "warns": 7,
   "verdict": "FAIL",
   "reuse": {

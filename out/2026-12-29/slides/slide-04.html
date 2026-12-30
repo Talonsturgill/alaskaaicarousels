@@ -121,7 +121,7 @@ window.renderReady = (async () => {
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
   const KO = WL.koMask(WL.lineRects('#count, #kicker, #head, #body, #loop, #leg', 28)
     .concat(WL.rectsOf('#la, #lu, #km, #site, #coord').map(r => r.concat([10])))
-    .concat([[LB[0], LB[1], LB[2], LB[3], 16], [ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0] - 6, bar[1] - 6, BARPX + 12, 12, 4]]), { seed: SEED });
+    .concat([[LB[0], LB[1], LB[2], LB[3], 16], [ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0] - 6, bar[1] - 6, BARPX + 12, 12, 4]]), { seed: SEED, thin: 0.9 });  /* round 3: the thin zone erases to 0.9, as on 03, so no groove sits hard inside the headline line boxes */
   WL.koApply(gv, KO); WL.koApply(cs, KO);
   WL.shadowCut(gv, plate, { off: 3, blur: 5, k: 0.6 });
   WL.seaPlate(cx, { foot: 0.3 });
