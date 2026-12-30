@@ -1,9 +1,12 @@
-{"reviewer": "video-judge", "rounds": 1,
- "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+{"reviewer": "video-judge", "rounds": 2,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
  "notes": {
-  "clean_lettering": "f1000.png 33.33s: the PRELIMINARY stamp's border cuts through the bottom of POSTED DECEMBER 27TH for the whole payoff hold. f0920.png 30.67s: the stamp block hides DECEMBER, leaving POSTED ... R 27TH. f0520.png 17.33s: the SPREADS card has run off the left edge and reads PREADS. f0160.png 5.33s: the arm covers ANOTHER SITE. square_sheet.jpg last cell: the credit box covers PRELIMINARY",
-  "polish": "f0120.png 4.0s and f0160.png 5.33s: the planner's arm is a long brown tube coming in from off frame, with no shoulder. f0920.png 30.67s: the stamp moves by itself with no hand while the planner holds the block. f0680.png 22.67s: the mesh card sits under the ILLUSTRATION tag",
-  "story_specific": "the long Railbelt-shaped chain with spurs, 1,102 BUSES, a separate 800-BUS mesh card and the conference paper card are this story's own. The ML robots stay tied to the paper's spreads or stays question",
-  "linkedin_frame": "judged from square_sheet.jpg alone (the index lists no full-size square frame). Its first cell reads as a still: planner, chain, dark stretch",
-  "numbers_match": "1,102 (C05), nearly threefold (C06, bars 240 against 700 px), 0.61 and 0.5 (C09, C14), 800-bus and 0.94 (C10) and December 27th (C04) all match the voice and the claims"
+  "linkedin_frame": "square/f0000.png: the LinkedIn first frame catches the planner mid-blink with his eyes drawn shut. It carries no number or stake, only the lit chain and ILLUSTRATION. It is also the vertical frame pillarboxed between blurred side bars (x 0 to 62 and 1018 to 1080), not a square composition",
+  "polish": "f0000.png: frame 0 of the vertical cut is also mid-blink. f0175.png and f0210.png (5.8 to 7.0s): the ILLUSTRATION tag sits over the notebook's top edge. f0735.png to f0875.png (24.5 to 29.2s): the tag butts onto the SEPARATE 800-BUS GRID card. The ML MODEL, GRAPH MODEL, AUROC and PERFECT labels are about 43 to 46 px, under the 48 px floor (f0350, f0805, f0630)",
+  "clean_lettering": "every word is spelled right and unwarped. The look 1 faults are fixed: SPREADS stays whole (f0420), POSTED DECEMBER 27TH is clear under the stamp (f0980), and ANOTHER SITE is uncovered (f0175). pin-01.jpg is clean",
+  "story_specific": "the Railbelt-shaped chain with houses, 1,102 BUSES, the separate 800-bus mesh card and the conference paper card are this story's own. The robots carry the paper's SPREADS/STAYS question",
+  "numbers_match": "1,102 (C05), nearly threefold (C06; bars about 240 px against 700 px), 0.61 placed correctly on a 0.5 to 1.0 ruler and CHANCE 0.5 (C09, C14), 800-bus and 0.94 (C10), December 27th (C04). Pin headline matches C06",
+  "true_geography": "no map is drawn and no place is plotted. The only place word is the Railbelt label, which matches C05",
+  "voice_natural": "the heard list matches the script. 'rail belt' and 'sight' are homophones of the right words",
+  "captions_earned": "3 to 4 word chunks under the picture, never blocks of narration"
  }}

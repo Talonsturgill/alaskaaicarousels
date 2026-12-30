@@ -1,0 +1,21 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-29-velocity-1",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_1",
+ "platform": "linkedin",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-29-velocity-1/cut/film2_square.mp4",
+   "sha256": "9e436bd4c46e53c80f6b2404970afc6ff1b18081c06684269db2552e8d3fc60b"
+  }
+ ],
+ "title": "A 1,102-bus grid model based on the Alaska Railbelt finds that where new generation connects shifts its blackout benefit nearly threefold. The work is a HICSS-60 conference paper by David Newman, Benjamin Carreras, Brian Hay and Jose-Miguel Reynolds, posted to UH ScholarSpace on December 27th. The authors ran the OPA blackout model on that grid model and ranked candidate sites for new power by blackout risk. Every site lowered risk. The size of the drop still varied nearly threefold with location. At the best sites a seasonally complementary solar and wind mix lowered risk furthest and used the added capacity most effectively.\n\nFor Alaska this is a siting question. On this grid model the same new solar or wind project can do far more good in one place than in another. The abstract names no sites and gives no count of them.\n\nThe second half asks whether machine learning can predict what a single line outage will do. Whether a failure spreads came out close to unpredictable. Five methods clustered near an AUROC of 0.61 against a measured ceiling of 0.71 on a scale where 0.5 is chance. What a failure costs was more learnable. On a separate meshed 800-bus grid a graph neural network reached 0.94 and gradient boosting reached 0.93.\n\nThe authors call these results preliminary and say they motivate testing graph models next. The proceedings carry an issue date of January 5th, 2027.",
+ "options": {
+  "target_linkedin_page_id": "117084989",
+  "first_comment": "Get a free email when the public can still weigh in on Alaska AI decisions https://alaskaaihq.com/subscribe/?c=li"
+ }
+}

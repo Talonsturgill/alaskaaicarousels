@@ -10,8 +10,10 @@ type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScen
 // printed in 90 px on its face. It drops from inside the safe area, so no text ever crosses y 240.
 const V148Invoice: React.FC<Props> = ({film, shot, frame}) => {
   const eightF = wf(film, 'l2', 'eight');
-  const fall = EASE.accel(clamp01((frame - (eightF - sec(0.32))) / sec(0.32)));
-  const show = clamp01((frame - (eightF - sec(0.42))) / sec(0.1));
+  // the envelope flutters down from the top of frame through the shot and drops the last stretch into the glove on "eight"
+  const fall = EASE.inOut(clamp01((frame - shot.from) / Math.max(1, eightF - shot.from)));
+  const show = clamp01((frame - shot.from) / sec(0.12));
+  const flut = frame < eightF ? (1 - fall) : 0;
   const t = Math.max(0, (frame - eightF) / 30);
   const dip = frame >= eightF ? 16 * Math.exp(-t * 7) * Math.cos(t * 20) : 0;
   const ey = 250 + (470 - 250) * fall + dip;
@@ -46,7 +48,7 @@ const V148Invoice: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={560} y={caught ? 930 : 944} width={52} height={22} rx={11} fill="#5B4A36" stroke={C.silver} strokeWidth={3}
             transform={`rotate(${caught ? -30 : -55} 600 950)`} />
         </g>
-        <g opacity={show} transform={`translate(130 ${ey}) rotate(${-4 + 4 * fall} 385 260)`}>
+        <g opacity={show} transform={`translate(${130 + 46 * flut * Math.sin((frame - shot.from) / 5)} ${ey}) rotate(${-4 + 4 * fall + 9 * flut * Math.sin((frame - shot.from) / 4)} 385 260)`}>
           <rect x={0} y={0} width={770} height={540} fill={C.paper} stroke={C.lip} strokeWidth={3} />
           <path d="M0 0 L385 120 L770 0" fill="none" stroke="#9aa5ad" strokeWidth={3} />
           <text x={28} y={210} fontFamily={MONO} fontSize={48} fontWeight={700} fill={C.ink}>INVOICE</text>

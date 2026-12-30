@@ -1,0 +1,22 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-29-velocity-1",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_1",
+ "platform": "youtube",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-29-velocity-1/cut/film2.mp4",
+   "sha256": "cc531cdae6beb2804edf9b266c3e7539fefedd9005118273e57485da4cef996e"
+  }
+ ],
+ "title": "Where new power connects on an Alaska grid model shifts blackout risk",
+ "options": {
+  "youtube_title": "Where new power connects on an Alaska grid model shifts blackout risk",
+  "youtube_description": "A 1,102-bus grid model based on the Alaska Railbelt finds that where new generation connects shifts its blackout benefit nearly threefold. Every site tested lowered risk. Machine learning did only a bit better than chance at guessing which outages spread, with five methods near AUROC 0.61 where 0.5 is chance. On a separate 800-bus grid a graph neural network scored 0.94 at predicting what a failure costs. The authors call these results preliminary. HICSS-60 conference paper posted December 27th.",
+  "privacyStatus": "public"
+ }
+}

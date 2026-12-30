@@ -1,0 +1,48 @@
+{
+ "kind": "director_room",
+ "version": 1,
+ "edition": "2026-12-29-velocity-2",
+ "lane": "velocity",
+ "round": "plan",
+ "attempt": 1,
+ "debate_round": 0,
+ "cut_round": 0,
+ "suspicious": false,
+ "plan_sha": null,
+ "voice_sha": "4788f72157b2410452fd6ed3c5efa31f260878f6cafdea6ceade8b058c0e6cd0",
+ "plan_verdict": null,
+ "final": {},
+ "history": [
+  {
+   "at": "2026-12-30T10:10:13Z",
+   "round": "brief",
+   "event": "init",
+   "lane": "velocity"
+  },
+  {
+   "at": "2026-12-30T10:10:27Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 17
+  },
+  {
+   "at": "2026-12-30T10:12:07Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
+  },
+  {
+   "at": "2026-12-30T10:17:29Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "4788f72157b2410452fd6ed3c5efa31f260878f6cafdea6ceade8b058c0e6cd0",
+   "seconds": 27.94,
+   "notes": []
+  }
+ ],
+ "review_round": 0,
+ "cuts": [],
+ "panel": "judge",
+ "deadline_utc": "2026-12-30T13:10:13Z",
+ "voice_lines": 5
+}

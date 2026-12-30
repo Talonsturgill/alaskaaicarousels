@@ -1,0 +1,146 @@
+{
+ "producer": "velocity-producer-2 (script stage, brief 4.6-5-velocity-producer-2)",
+ "proposition": "Sitka's draft Ordinance 2026-32, on the Assembly's December 29th agenda for first reading, would pause data center applications for 12 months because the ordinance says AI is driving data center growth and one megawatt on its all-hydro island grid serves 100 to 300 homes.",
+ "viewer": "A Sitka or Southeast Alaska resident scrolling LinkedIn or Facebook who pays for city power and has heard AI data centers want huge amounts of electricity, but never pictured what one megawatt means in homes.",
+ "payoff_frame": "The Sitka island grid from frame 0 returns with its homes lit, the 12-month calendar shows the pause with January 12th marked for final reading, the Assembly gavel rests unstruck (no outcome shown), and the camera settles back on frame 0 for the loop.",
+ "mandatories": [
+  "Say and show 'was on the Assembly's December 29th agenda for first reading'; never 'took up', 'passed', 'voted', 'approved' or 'enacted'; final reading only as scheduled for January 12th",
+  "A temporary pause or moratorium, never a ban; 12 months, one 6-month extension at most if shown (C05)",
+  "The AI element is the ordinance's own words (C06), said by 6 seconds; no AI company, project or Sitka data center is proposed, never imply one",
+  "1 MW = 100 to 300 homes and 20 percent load growth are the ordinance's findings, attributed on screen (C09, C08); no bar lengths or quantities the claims do not give",
+  "Captions ON in both cuts, the burned spoken-word captions synced to the voice and true to it",
+  "Every label, caption line and number inside the platform safe box in BOTH cuts (9:16 and the square or 4:5 kit cut); run the safe-box check on each cut; stamps inside their borders",
+  "Map labels only from assets/geo/ak-gazetteer.json through scripts/geo_check.py (Sitka gnis 1414736); the map is code; visibly unlike velocity-1: no transmission network art, no bus graph",
+  "Figures at 35 percent of the frame or more, hands doing the word (a resident flipping a switch, a clerk stamping PAUSED on an application); nothing half empty",
+  "No unscored director_room.py cut: every cut goes through the room's scoring",
+  "Every label at 48 px or more; music ends on the track's real last bar"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "Sitka Ordinance 2026-32 would put a temporary moratorium on the establishment, construction and expansion of data centers on zoned and unzoned lands in the City and Borough of Sitka.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "AN ORDINANCE OF THE CITY AND BOROUGH OF SITKA INSTATING A TEMPORARY MORATORIUM ON THE ESTABLISHMENT, CONSTRUCTION, AND EXPANSION OF DATA CENTERS ON ZONED AND UNZONED LANDS WITHIN THE CITY AND BOROUGH OF SITKA"
+  },
+  {
+   "id": "C02",
+   "text": "The ordinance was on the Sitka Assembly's December 29th agenda for first reading.",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf?x80884",
+   "quote": "New Business First Reading D ORD 26-32 Instating a temporary moratorium on the establishment, construction, and expansion of data centers"
+  },
+  {
+   "id": "C03",
+   "text": "The ordinance schedules its second and final reading for January 12th, 2027.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "2nd and final reading: 01/12/27"
+  },
+  {
+   "id": "C04",
+   "text": "The ordinance is sponsored by Assembly members Katie Riley and Scott Saline.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "From: Assembly Members Riley and Saline"
+  },
+  {
+   "id": "C05",
+   "text": "The sponsors propose a 12-month moratorium with an option for one 6-month extension.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "the sponsors propose a 12-month temporary moratorium with an option for a 6-month extension"
+  },
+  {
+   "id": "C06",
+   "text": "The ordinance says machine learning and artificial intelligence spurred rapid growth in data center construction.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "The development of machine learning and artificial intelligence (AI) have spurred rapid growth and expansion in the data center construction sector recently."
+  },
+  {
+   "id": "C07",
+   "text": "The ordinance states Sitka has an islanded electric microgrid supplied entirely by hydroelectric power.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "Sitka has an islanded electric microgrid supplied entirely by hydroelectric power and limited developable land."
+  },
+  {
+   "id": "C08",
+   "text": "A 2023 study cited in the ordinance projects Sitka's electric load may grow about 20 percent within 5 to 10 years, with possible shortfalls in low-water years.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "projects that electric load may grow approximately 20 percent within 5 to 10 years, with potential shortfalls in low-water years"
+  },
+  {
+   "id": "C09",
+   "text": "The ordinance finds one megawatt of load can serve 100 to 300 high-demand homes, so a single data center could use capacity needed for existing customers.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "one megawatt of electric load can conservatively serve 100 to 300 high-demand homes, so a single data center could use capacity needed for existing customers, new housing, and the electrification of heating and transportation;"
+  },
+  {
+   "id": "C10",
+   "text": "While in effect, the ordinance would bar any Sitka official, employee, board or commission from accepting, processing or approving a data center application, including an electric service request.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "shall accept, process, or approve any application, permit, or other approval to establish, construct, expand, or operate a data center on zoned or unzoned lands within the City and Borough of Sitka. This includes a conditional use permit, a building permit, a change of use, an electric service request"
+  },
+  {
+   "id": "C11",
+   "text": "Computer equipment that mainly serves a business, institution or public agency's own on-site operations would be exempt.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "This ordinance does not apply to (1) computer equipment that primarily serves the on-site operations of a business, institution, or public agency located on the same premises;"
+  },
+  {
+   "id": "C12",
+   "text": "During the moratorium the Administrator would direct the Electric Department to analyze the system's capacity to serve large new loads.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "the Administrator shall direct the Electric Department to prepare an analysis of the electric system's capacity to serve large new loads"
+  },
+  {
+   "id": "C13",
+   "text": "On October 21st the Sitka Planning Commission voted 4 to 0 to recommend prohibiting data centers in all zones.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225750&GUID=C589C927-9B03-4829-8762-33EF2B5FEB04",
+   "quote": "moved to recommend approval of the draft ordinance as written, but prohibiting data centers in all zones instead of allowing them by conditional use"
+  },
+  {
+   "id": "C14",
+   "text": "At that October 21st meeting, 11 of the 16 people who testified supported prohibiting data centers in all zones.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225750&GUID=C589C927-9B03-4829-8762-33EF2B5FEB04",
+   "quote": "11 of the 16 commenters who testified at the meeting supported prohibition of data centers in all zones"
+  },
+  {
+   "id": "C15",
+   "text": "Petersburg and Houston recently adopted temporary data center moratoriums, according to the sponsors' memo.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "The communities of Petersburg and Houston, Alaska recently adopted a temporary moratorium on data centers"
+  },
+  {
+   "id": "C16",
+   "text": "The ordinance requires the Administrator to report to the Assembly on the status of the work by December 15th, 2027.",
+   "source_url": "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF",
+   "quote": "The Administrator shall report to the Assembly on the status of this work by December 15, 2027."
+  },
+  {
+   "id": "C17",
+   "text": "The Assembly meeting with the ordinance on its agenda was set for 6 p.m. on December 29th in Assembly Chambers.",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf?x80884",
+   "quote": "Tuesday, December 29, 2026 6:00 PM Assembly Chambers"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (4.6-5-fact-checker-2, signed claims.json look 2)",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17"
+  ],
+  "open_flags": []
+ }
+}

@@ -3,10 +3,10 @@
  "version": 1,
  "edition": "2026-12-29-velocity-3",
  "lane": "velocity",
- "round": "render",
+ "round": "passed",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 1,
+ "cut_round": 2,
  "suspicious": false,
  "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
  "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
@@ -19,7 +19,57 @@
   "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
   "at": "2026-12-30T10:05:57Z"
  },
- "final": {},
+ "final": {
+  "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e": {
+   "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+   "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
+   "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+   "total": 71,
+   "hard_fails": [
+    "C1",
+    "D2",
+    "P4"
+   ],
+   "cut_round": 2,
+   "at": "2026-12-30T10:23:51Z",
+   "released_at_cap": true,
+   "review_round": 2
+  },
+  "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e": {
+   "sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e",
+   "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
+   "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+   "total": 71,
+   "hard_fails": [
+    "C1",
+    "D2",
+    "P4"
+   ],
+   "cut_round": 2,
+   "at": "2026-12-30T10:23:51Z",
+   "released_at_cap": true,
+   "review_round": 2,
+   "variant": "voice_only",
+   "film_sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e"
+  },
+  "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9": {
+   "sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9",
+   "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
+   "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+   "total": 71,
+   "hard_fails": [
+    "C1",
+    "D2",
+    "P4"
+   ],
+   "cut_round": 2,
+   "at": "2026-12-30T10:23:51Z",
+   "released_at_cap": true,
+   "review_round": 2,
+   "variant": "square",
+   "film_sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e"
+  }
+ },
  "history": [
   {
    "at": "2026-12-30T08:39:04Z",
@@ -119,9 +169,22 @@
    "at": "2026-12-30T10:05:57Z",
    "round": "render",
    "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-30T10:23:51Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+   "total": 71,
+   "hard": [
+    "C1",
+    "D2",
+    "P4"
+   ],
+   "review_round": 2
   }
  ],
- "review_round": 1,
+ "review_round": 2,
  "cuts": [
   {
    "sha256": "471d62ed352b900a524cda6e27365cbab25c7b053e804d01d36e505fb4bfa5c2",
@@ -138,6 +201,27 @@
    "review_round": 1,
    "at": "2026-12-30T09:38:15Z",
    "fixes": 1
+  },
+  {
+   "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+   "video": "out/velocity/2026-12-29-velocity-3/cut2/film2.mp4",
+   "voice_only_sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e",
+   "voice_only": "out/velocity/2026-12-29-velocity-3/cut2/film2_voiceonly.mp4",
+   "square_sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9",
+   "square": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
+   "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
+   "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+   "total": 71,
+   "hard_fails": [
+    "C1",
+    "D2",
+    "P4"
+   ],
+   "cut_round": 2,
+   "review_round": 2,
+   "at": "2026-12-30T10:23:50Z",
+   "fixes": 10,
+   "scored": true
   }
  ],
  "panel": "judge",

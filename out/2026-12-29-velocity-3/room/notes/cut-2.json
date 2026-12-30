@@ -1,0 +1,102 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-29-velocity-3/cut2/film2.mp4",
+ "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+ "voice_only_sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e",
+ "voice_only": "out/velocity/2026-12-29-velocity-3/cut2/film2_voiceonly.mp4",
+ "square_sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9",
+ "square": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
+ "plan_sha": "19f2e4d70d51bbc159499d0ee21843c78b82ccf1c798d899d09481ceb7f3ebf1",
+ "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+ "total": 71,
+ "bar": 85,
+ "hard_fails": [
+  "C1",
+  "D2",
+  "P4"
+ ],
+ "transcript_match": 0.988,
+ "fixes": [
+  {
+   "rule": "P4",
+   "problem": "judge hard fail P4: The seismograph strip across y 1330 to 1790 and the six figures under the boards are on screen but named in no props_and_labels or characters entry (scene_plan s1a lists akmap, lbl-7181, lbl-stake; s5b akmap, lbl-ai, stamp-d). Name what words each carries or remove it",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "C1",
+   "problem": "judge hard fail C1: Six forecasters stand under the board in both shots, but scene_plan s2b and s3b list characters: [], so the appearances carry no line, accent word, verb, objective or obstacle. Either give them the line's action (slump on 'lost' 9.17s, lift on 'beat' 13.98s) and list them, or cut them from those shots",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "D2",
+   "problem": "judge hard fail D2: Their only action is idling: same pose and position in f0245 to f0350 and f0455 to f0560 while the voice says they lost, then beat the baseline. The cards on the board act, the characters don't",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q1, Q3 and Q4 are yes: f0000 is the Alaska test box with a live seismograph trace, dots flare by f0035 (1.17s), six figures on CALIFORNIA by f0070 (2.33s). Q2 is no. The only stake, AN M4 WITHIN 7 DAYS, OR A FALSE ALARM?, seats at 1.699s (scene_plan lbl-stake) and the cut comes at 2.02s, so a 9 word question gets 0.3s on screen (square_sheet2 f0060 is the only frame that shows it, and no vertical still does). The words by 3.0s ('to a new test') name no consequence for anyone in Alaska)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (No line says what a better or worse forecast means for anyone (narration.json lines 1 to 5). The only loser is 'all six models' against a baseline at 9.17s; no person or place in Alaska gains or loses)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l5 (25.61 to 31.47s) packs four facts in one sentence: single author, preprint, written with AI help, descriptive only. l2 (5.54s) packs later California quakes, all six lost, two main tests and the paper's baseline)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the 19.2 to 25.6s turn reads only through the captions: f0630 and f0665 are twelve amber lamps with M4 WITHIN 7 DAYS, 25 KM and NO M4: ODDS DOWN, and f0735 is a pen on a red ring with AN M4 FOLLOWED. Jargon labels (ZERO WEIGHTS REFIT f0490, ROC SCORE f0560) make it a read, not an ease)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (The six forecasters are on screen through s2b (8.02 to 12.42s, f0245 to f0350) and s3b (14.42 to 19.22s, f0455 to f0560), standing under the board, but both shots list characters: [] in scene_plan, so those appearances have no verb, objective or obstacle, and they do nothing on 'lost' or 'beat that same baseline'. The listed appearances (models raise cards s1b, author points s4a, taps s4b) do make sense)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (The six under the board hold the same pose and position across f0245, f0280, f0315 and f0350 (8.17 to 11.67s) and again f0455 to f0560 (15.17 to 18.67s): no visible breath or shift in 3.5s, a frozen hold, not a moving one)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (83 words over 0.16 to 31.4s of voice is 159 wpm, under the 160 floor (the brief says the voice was locked over budget). The pause before l5 (24.9 to 25.64s) is there)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-30T10:23:50Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-29-velocity-3/cut2/film2.mp4",
+  "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+  "voice_only": "out/velocity/2026-12-29-velocity-3/cut2/film2_voiceonly.mp4",
+  "voice_only_sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e",
+  "square": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
+  "square_sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9",
+  "total": 71,
+  "hard_fails": [
+   "C1",
+   "D2",
+   "P4"
+  ]
+ },
+ "next": "passed"
+}

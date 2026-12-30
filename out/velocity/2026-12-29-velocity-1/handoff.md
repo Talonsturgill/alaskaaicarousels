@@ -1,22 +1,32 @@
-# handoff 2026-12-29-velocity-1 (script stage done)
+# handoff 2026-12-29-velocity-1 (FIX stage, round 1 notes, STOPPED for the judge; `cut` NOT run, per fix_brief)
+Earlier stages: handoff_script.md (script), handoff_build.md (build).
 
 ## Done and locked
-- Room initialised (lane velocity). brief.json submitted (14 claims, all signed in fact_check), beats.json submitted (5 beats, links BUT, BUT, BUT, BUT). Room round: voice.
-- narration.json written, lint `--film` clean, 86 words, 6 lines, pause_before_s 0.7 on line 6. hook_who "Railbelt", hook_stake "blackout". claims_by_line set.
-- lines_sha256 (unsigned yet): c4c9cbe2442fd612577e04d7dbe179db9e90e3feec62a2383c9f41d8f1e710eb
-- Fact-checker sign-off brief: /home/user/alaskaaicarousels/out/2026-12-29/briefs/4.6-4-fact-checker-1.md
+- Voice, script and claims are the same as before (lines_sha256 63633b38...). No Gemini takes: spent('2026-12-29-velocity-1') stays at (12, 38).
+- Plan: build/scene_plan.json, made by build/gen.py (round-1 copies are saved as *_round1.*). validate PASS (notes T6, P2, R7). Preflight 97 (bar 92), --animatic film2.mp4 included.
+- Cuts (build/cuts.json): s1c 5.63, s3a 11.61, s5a 22.50, s6 29.40. These are J cuts, so the turn words Still and But lead the new pictures. 7 of 9 cuts are still on the beat grid.
+- Cut: cut/film2.mp4 sha256 cc531cdae6beb2804edf9b266c3e7539fefedd9005118273e57485da4cef996e
+  cut/film2_square.mp4 9e436bd4c46e53c80f6b2404970afc6ff1b18081c06684269db2552e8d3fc60b
+  cut/film2_voiceonly.mp4 fdc59941e52d0ca0dee3dab161e4a9054fb946e0f28e238625f12dc33042ed71
+  sound_check and motion_check pass on all three. Music is lfm_cant_stop_my_feet; music_log "kept", so no new play was logged.
+- Judge frames: cut/judge2/f####.png (every 35 frames plus f1049) and cut/judge2/square/ (10 frames), with an index.json in each. Square sheet: cut/square_sheet2.jpg.
 
-## Next step (director_room.py status)
-Fact-checker signs narration.json (fact_check {by, lines_sha256, open_flags: []}). Then a NEW build producer voices it ONCE
-(`deck_reel.py --film x --measure --copy copy.json --out x`; copy.json does not exist yet and must sit beside narration.json),
-then `submit voice narration.json result.json`.
+## What changed (custom/*.tsx)
+- T4: the s3b cards are placed by an arm solver inside x 120 to 900. ONE LINE OUT is centred at x 680. The notebook title and NEARLY THREEFOLD are smaller. The ruler ends at x 840, with 1.0 PERFECT drawn right-aligned at x 895.
+- Lettering: the s6 card is redrawn. The PRELIMINARY stamp lands at the top of the card, above CONFERENCE PAPER / POSTED DECEMBER 27TH, and never touches them. The card leaves at 33.25 s, before the credit appears, so nothing sits under the credit in the tall cut or the square.
+- Arms: the long tube arms are gone. In s1b the planner leans in from behind the table, with shoulder, elbow and hand. s1c has no hand. s2 shows the planner from straight above (head, shoulders, a jointed arm that pulls back on a foreshortened path). In s5a his hand slides the 800-bus card in. s6: the authors' hand, in a grey sleeve with an elbow, holds a rubber stamp, presses on "early", lifts and leaves sideways.
+- Stake, shown only in the picture: small houses on the spurs go dark with the stretch on "blackout" in s1a and light back up when the block is placed in s1b.
+- 11.2 s: the cut now lands at 11.61, and the ML model and its board switch on at "machine". s4 title: PREDICTION SCORE / AUROC. 1.0 PERFECT comes from claim C14.
+- Plan text: s5b entrance is E1. Each cast member has its own objective and obstacle. The planner's role now covers setting the grids down. New cast entry: authors (l6, "the authors"), who do the stamping, so the planner keeps his own job.
+
+## Next step
+Room status: round cut, review_round 1, round_cap 2, next "render again and run cut". I did not run `submit plan` or `submit animatic`, because the room did not ask for them. room/scene_plan.json is still the round-1 plan, and build/scene_plan.json is the plan this cut was made from.
+The orchestrator runs: director_room.py cut 2026-12-29-velocity-1 out/velocity/2026-12-29-velocity-1/cut/film2.mp4 --stem out/velocity/2026-12-29-velocity-1/cut/film2.mp4.voice.flac --voice-only out/velocity/2026-12-29-velocity-1/cut/film2_voiceonly.mp4 --square out/velocity/2026-12-29-velocity-1/cut/film2_square.mp4 (add --score after the judge reads it).
 
 ## Open notes
-- status prints round_cap 2 after beats (init printed 3); the build producer should check it.
-- Line 1 says "a Railbelt model" (lint needs a number in 6 words, "threefold" is not counted; H3 needs Railbelt and blackout by 3.15 s). Fact-checker rules on it.
-- Pace risk: 86 words at Sulafat's ~159 wpm plus gaps lands near 34 s; A11 wants 160 to 185 wpm and L3 35 s at most. If the measure reads slow, trim, don't add.
-- Picture notes for the build: acting characters (a grid planner placing a new site on the model grid, an ML forecaster reading a meter that stops near 0.61 between chance 0.5 and the 0.71 ceiling); 0.94 only on its own separate 800-bus grid card; PRELIMINARY on screen at the payoff; the map labels no network extent; no DOE, 69 kV, Intertie or Willow to Healy art; keep apart from velocity-3's map framing and palette; labels 48 px or more; music ends on the track's real last bar.
-- Caption writers must not claim: the real Railbelt network or utility data, which grid the 0.61 used, 0.94 on the Railbelt, affiliations, a site count or best site, a utility or the RCA using it, "published", "coin flip", "three times".
+- Caption cards for long chunks, e.g. "spread, it does only" and "Still, on a separate", run about x 100 to 925. They were not flagged in round 1, but they are the kit's captions and sit outside the safe box.
+- The houses are illustrative. Captions must not claim homes or customers count, or anything else round 1 listed.
+- The pin (pin-01.jpg) has not changed.
 
 ## Gemini takes
-0 spent of 14 planned (post cap 18). reel_voice.spent: (0, 0) in the worktree (its RUN_ID differs; the deck's 11 are not shown).
+Post 12 of 18. Run file 38 of 60.

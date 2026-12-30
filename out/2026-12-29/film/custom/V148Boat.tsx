@@ -44,7 +44,7 @@ const V148Boat: React.FC<Props> = ({film, shot, frame}) => {
     const tx = 124, ty = 644; // the OBSERVERS tag, under the fee card and clear of her
     return (
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: C.plate, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${1.1 + 0.03 * creep})`, transformOrigin: '520px 940px'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${1.1 + 0.03 * creep}) rotate(${1.0 * Math.sin(frame / 24)}deg)`, transformOrigin: '520px 940px'}}>
           <Deck frame={frame} id="obs" horizon={820} rail={900} />
           <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
             {/* the mast and boom the deck light hangs from */}
@@ -62,7 +62,7 @@ const V148Boat: React.FC<Props> = ({film, shot, frame}) => {
             {/* the observer kneels at the board; on "observers" she slides the fish to the stop and reads its length */}
             <Fig id="obs1" x={820} y={1080} s={1.18} face={-1}
               pose={{hardhat: true, vest: '#C8A23A', breath: frame, kneel: 1, lean: 30 + 6 * act, head: -26 + 6 * act, turn: 0.5,
-                rS: 70 + 14 * act, rE: 10 - 6 * act, lS: 40 + 16 * act, lE: 40, item: 'tablet'}} />
+                rS: 70 + 14 * act + 5 * (1 - act) * Math.sin(frame / 3), rE: 10 - 6 * act, lS: 40 + 16 * act, lE: 40, item: 'tablet'}} />
             </g>
           </svg>
           {L.body}
@@ -92,7 +92,7 @@ const V148Boat: React.FC<Props> = ({film, shot, frame}) => {
   const cx = 820, cy = 600; // the camera lens
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: C.plate, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(1.1) translate(${-14 * drift}px, 0)`, transformOrigin: '540px 900px'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(1.1) translate(${-14 * drift}px, 0) rotate(${1.0 * Math.sin(frame / 24)}deg)`, transformOrigin: '540px 900px'}}>
         <Deck frame={frame} id="em" horizon={700} rail={820} />
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           {/* wheelhouse at the right, its boom out over the deck with the deck light and the camera */}

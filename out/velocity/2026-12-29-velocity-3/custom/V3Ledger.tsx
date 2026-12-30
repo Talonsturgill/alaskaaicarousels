@@ -105,7 +105,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     extra = (
       <>
         <g opacity={fromK(frame, bF + 2, 0.3)}><Tag x={370} y={790} text="PAPER'S BASELINE" size={48} color="#DDE3E8" /></g>
-        <g opacity={r * (1 - roc)}><Tag x={510} y={930} text="ZERO WEIGHTS REFIT" size={56} anchor="middle" color={C.ice} /></g>
+        <g opacity={r * (1 - fromK(frame, sF, 0.25))}><Tag x={510} y={930} text="ZERO WEIGHTS REFIT" size={56} anchor="middle" color={C.ice} /></g>
         <g opacity={roc}>
           <Tag x={510} y={880} text="ROC SCORE" size={48} anchor="middle" color={C.dim} plate={false} />
           <Tag x={150} y={945} text="BASELINE" size={48} color={C.snow} plate={false} />

@@ -116,12 +116,16 @@ window.renderReady = (async () => {
     THREE = await import('@@ASSETS@@/js/three.module.min.js');
     AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
     if (AKT.webglOK()) {
-      R = AKT.setup(art, { w: 1080, h: 1350, supersample: 2, exposure: 1.18, bg: 0x03070C });
-      R.scene.fog = new THREE.FogExp2(0x03070C, 0.0029);
+      /* round 4 (craft cycle): exposure down about a stop (1.18 to 0.92 with a brighter, lower key) so the plaster holds its midtones */
+      R = AKT.setup(art, { w: 1080, h: 1350, supersample: 2, exposure: 0.92, bg: 0x03070C });
+      /* round 4: denser, aerial haze, so the far coast recedes */
+      R.scene.fog = new THREE.FogExp2(0x03070C, 0.0036);
       /* the relief: 375 by 417 segments, every second DEM post */
-      const NX = 374, NZ = 416, WX = (M.east - M.west) * KX, WZ = (M.north - M.south) * KZ;
+      /* round 4: every DEM post (750 by 833), not every second one */
+      const NX = M.cols - 1, NZ = M.rows - 1, WX = (M.east - M.west) * KX, WZ = (M.north - M.south) * KZ;
       const geo = new THREE.PlaneGeometry(WX, WZ, NX, NZ); geo.rotateX(-Math.PI / 2);
       const pos = geo.attributes.position, cx0 = ((M.west + M.east) / 2 - C0[0]) * KX, cz0 = -(((M.north + M.south) / 2) - C0[1]) * KZ;
+      const HS = new Float32Array(pos.count), H0 = new Float32Array(pos.count);
       for (let k = 0; k < pos.count; k++) {
         const x = pos.getX(k) + cx0, z = pos.getZ(k) + cz0;
         const lon = C0[0] + x / KX, lat = C0[1] - z / KZ, e = 0.007;
@@ -129,8 +133,18 @@ window.renderReady = (async () => {
         /* a filled lake or pit inside the coast sits 6 m up, never under the sea plane */
         if (h0 <= 0 && landAt(x, z)) h0 = 6;
         const nb = (a, b) => { const v = D.sample(a, b); return v > 0 ? v : 0; };
-        const h = h0 > 0 ? (4 * h0 + nb(lon + e, lat) + nb(lon - e, lat) + nb(lon, lat + e * 0.55) + nb(lon, lat - e * 0.55)
-          + nb(lon + e, lat + e * 0.55) + nb(lon - e, lat - e * 0.55) + nb(lon + e, lat - e * 0.55) + nb(lon - e, lat + e * 0.55)) / 12 : h0;
+        H0[k] = h0;
+        HS[k] = h0 > 0 ? (8 * h0 + nb(lon + e, lat) + nb(lon - e, lat) + nb(lon, lat + e * 0.55) + nb(lon, lat - e * 0.55)
+          + nb(lon + e, lat + e * 0.55) + nb(lon - e, lat - e * 0.55) + nb(lon + e, lat - e * 0.55) + nb(lon - e, lat + e * 0.55)) / 16 : h0;
+      }
+      /* round 4 (craft cycle): EXAGGERATION ON THE REAL RIDGES. The height splits
+       * into its massif (a 2.5 km box blur) and its detail. The massif, the spine,
+       * the ridgelines and the fjord troughs between them, is raised to 4.4x; the
+       * detail, the hummocks that printed as uniform bumps, drops to 2.1x. */
+      const HP = Float32Array.from(HS, v => v > 0 ? v : 0), HL = WL.boxBlur(WL.boxBlur(HP, NX + 1, NZ + 1, 4), NX + 1, NZ + 1, 4);
+      for (let k = 0; k < pos.count; k++) {
+        const x = pos.getX(k) + cx0, z = pos.getZ(k) + cz0, h0 = H0[k], hs = HS[k];
+        const h = hs > 0 ? Math.max(Math.min(hs, 3), HL[k] * 1.47 + (hs - HL[k]) * 0.7) : hs;
         /* Phase 8 (note 6): one continuous height through the coast, with a 20 m tanh lift either
          * side of zero, so the relief crosses the sea plane along the DEM's own interpolated
          * coast (no step at the shore, no mesh-grid staircase, no z-fight on the lowland) */
@@ -146,14 +160,15 @@ window.renderReady = (async () => {
       const far = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ color: 0x07101A, roughness: 0.6 }));
       far.rotateX(-Math.PI / 2); far.position.y = -0.6; far.userData.coplanar = true; AKT.add(R, far, { cast: false });
       /* light: key from azimuth 315 at elevation 22 */
-      const az = 315 * Math.PI / 180, el = 22 * Math.PI / 180, tgt = [33.9, 0, 38.9];
-      const key = new THREE.DirectionalLight(0xffffff, 3.1);   /* round 3: the deck's lit peak */
+      /* round 4: a lower raking key, elevation 16 */
+      const az = 315 * Math.PI / 180, el = 16 * Math.PI / 180, tgt = [33.9, 0, 38.9];
+      const key = new THREE.DirectionalLight(0xfff6ec, 3.4);   /* round 3: the deck's lit peak */
       key.position.set(tgt[0] + 400 * Math.cos(el) * Math.sin(az), 400 * Math.sin(el), tgt[2] - 400 * Math.cos(el) * Math.cos(az));
       key.target.position.set(tgt[0], 0, tgt[2]); R.scene.add(key.target);
       key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
       const sc = key.shadow.camera; sc.left = -190; sc.right = 190; sc.top = 190; sc.bottom = -190; sc.near = 10; sc.far = 900; sc.updateProjectionMatrix();
       R.scene.add(key);
-      R.scene.add(new THREE.HemisphereLight(0x6A7E8E, 0x0A121A, 1.05));
+      R.scene.add(new THREE.HemisphereLight(0x5E7384, 0x0A121A, 0.8));
       /* camera 150 km southwest of the island centre, 54.6 km up, fov 40 */
       const cam = R.camera; cam.fov = 40; cam.near = 1; cam.far = 3000;
       /* round 2: 265 km out on the same southwest bearing, 16 degrees up, so the
@@ -200,6 +215,12 @@ window.renderReady = (async () => {
       const gy = ux.createLinearGradient(0, 0, 0, 140); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(1, 'rgba(0,0,0,1)'); ux.fillStyle = gy; ux.fillRect(0, 0, 2160, hS);
       const gx = ux.createLinearGradient(2000, 0, 2160, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)'); ux.fillStyle = gx; ux.fillRect(0, 0, 2160, hS);
       cx.drawImage(up, 0, y0s); }
+    /* round 4: distance haze. A cool air glow rises to the horizon and lies over
+     * the far water and the far coast, then clears toward the lens, so the frame
+     * reads in depth: near ridges crisp, far coast in the air */
+    { const hz = cx.createLinearGradient(0, 760, 0, 2300);
+      hz.addColorStop(0, 'rgba(34,50,64,0)'); hz.addColorStop(0.42, 'rgba(34,50,64,0.62)'); hz.addColorStop(0.62, 'rgba(34,50,64,0.38)'); hz.addColorStop(1, 'rgba(34,50,64,0)');
+      cx.save(); cx.globalCompositeOperation = 'screen'; cx.fillStyle = hz; cx.fillRect(0, 0, 2160, 2700); cx.restore(); }
     /* the lens falls off toward the bottom edge: a full-width gradient to the
      * plate ground (never darker than it), so the footer reads on fog */
     { const g = cx.createLinearGradient(0, 2380, 0, 2700); g.addColorStop(0, 'rgba(3,7,12,0)'); g.addColorStop(0.6, 'rgba(3,7,12,0.45)'); g.addColorStop(1, 'rgba(3,7,12,0.78)');
@@ -207,7 +228,7 @@ window.renderReady = (async () => {
       /* and off the near right corner, where the island's southeast tail comes
        * closest to the lens: a radial falloff to the ground keeps that lobe from
        * outshining the focal ridge */
-      const rg = cx.createRadialGradient(2160, 2700, 0, 2160, 2700, 900); rg.addColorStop(0, 'rgba(3,7,12,0.62)'); rg.addColorStop(0.55, 'rgba(3,7,12,0.3)'); rg.addColorStop(1, 'rgba(3,7,12,0)');
+      const rg = cx.createRadialGradient(2160, 2700, 0, 2160, 2700, 900); rg.addColorStop(0, 'rgba(3,7,12,0.5)'); rg.addColorStop(0.55, 'rgba(3,7,12,0.22)'); rg.addColorStop(1, 'rgba(3,7,12,0)');
       cx.fillStyle = rg; cx.fillRect(0, 0, 2160, 2700); }
   } else {
     /* fallback: the same island as a lit 2D relief plate, the same layout */
@@ -233,7 +254,8 @@ window.renderReady = (async () => {
     WL.koApply(k, KO7);
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tone, 0, 0); cx.drawImage(k, 0, 0); }
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.04, vignette: 0.12 });
+  /* round 4: a graded vignette and a cool lift in the shadows, warm gain on the plaster */
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.4, contrast: 1.06, vignette: 0.2, lift: [0.004, 0.010, 0.018], gain: [1.01, 1.0, 0.98] });
 
   /* ---- after the grade: gold isoline and the dashed pending ring, projected ---- */
   const svg = $('chart');

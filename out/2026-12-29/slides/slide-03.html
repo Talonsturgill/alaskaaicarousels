@@ -22,7 +22,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 #head{left:96px;top:156px;width:830px;height:170px;font-size:80px}
 #body{left:96px;top:356px;width:790px}
 #loop{left:96px;width:860px}
-.tl{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.08em;color:#F4F8FF;white-space:nowrap}
+.tl{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:24px;line-height:28px;letter-spacing:.05em;color:#F4F8FF;white-space:nowrap}
 
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the fee, its course line from 2027 landings to the February 15th, 2028 due date","state":"present"}]' data-scale='[{"what":"the billing timeline, January 1st 2027 to February 15th 2028","axis":"x","unit":"days from January 1st 2027","from":[380,0],"to":[960,410],"band":[1134,1142],"marks":[{"at":380.0,"means":"January 1st 2027, prices take effect"},{"at":423.9,"means":"February 1st 2027"},{"at":463.5,"means":"March 1st 2027"},{"at":507.3,"means":"April 1st 2027"},{"at":549.8,"means":"May 1st 2027"},{"at":593.6,"means":"June 1st 2027"},{"at":636.0,"means":"July 1st 2027"},{"at":679.9,"means":"August 1st 2027"},{"at":723.8,"means":"September 1st 2027"},{"at":766.2,"means":"October 1st 2027"},{"at":810.0,"means":"November 1st 2027"},{"at":852.5,"means":"December 1st 2027"},{"at":896.3,"means":"January 1st 2028"},{"at":916.1,"means":"January 15th 2028, invoices sent"},{"at":940.2,"means":"February 1st 2028"},{"at":960.0,"means":"February 15th 2028, fees due"}]}]'>
@@ -79,8 +79,9 @@ window.renderReady = (async () => {
   /* timeline labels */
   const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [x, y, e.offsetWidth, e.offsetHeight]; };
   const xD = d => X0 + d * PXD;
-  $('t0').style.width = '230px'; $('t0').style.whiteSpace = 'normal'; $('t0').style.textAlign = 'right';
-  const r0 = put('t0', X0 - 10 - 230, TY + 22)  /* below the track: above it the label sat on the Peninsula */, r1 = put('t1', xD(379) - $('t1').offsetWidth, TY - 40), r2 = put('t2', X1 - $('t2').offsetWidth, TY + 22);
+  /* round 4: JANUARY 1ST, 2027 on ONE line, set on the track's own line and ending
+   * 12 px short of the turn, so the date leads into the course it starts */
+  const r0 = put('t0', X0 - 12 - $('t0').offsetWidth, TY - 14), r1 = put('t1', xD(379) - $('t1').offsetWidth, TY - 40), r2 = put('t2', X1 - $('t2').offsetWidth, TY + 22);
   /* place labels: PORT MOLLER on the Bering water beside its point, BRISTOL BAY further out */
   let rp = null; for (const [dx, dy] of [[-210, -40], [-230, -72], [-190, -96], [-250, -20], [-170, -120]]) { const r = [pp[0] + dx, pp[1] + dy, $('lp').offsetWidth, $('lp').offsetHeight]; if (seaBox(...r, 6) && r[1] > $('loop').getBoundingClientRect().bottom + 22) { rp = r; break; } }
   rp = rp || [pp[0] + 24, pp[1] - 48, $('lp').offsetWidth, $('lp').offsetHeight]; put('lp', rp[0], rp[1]);
@@ -200,7 +201,7 @@ window.renderReady = (async () => {
   const yg = gsm[gsm.length - 1][1];
 
   const svg = $('chart'), kmEl = $('km');
-  const ndl = [940, 1000], bar = [680, 1236];
+  const ndl = [940, 1000], bar = [X1 - PX100, 1226];  /* round 4: the bar sits inside the timeline reserve, under the due date */
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
   const KO = WL.koMask(WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
     .concat(WL.rectsOf('#lp, #lb, #km, #site, #coord, #t0, #t1, #t2').map(r => r.concat([10])))
@@ -211,10 +212,23 @@ window.renderReady = (async () => {
   { const kx = KO.getContext('2d'); kx.save(); kx.setTransform(2, 0, 0, 2, 0, 0); kx.filter = 'blur(3px)'; kx.strokeStyle = '#000'; kx.lineCap = 'round'; kx.lineWidth = 20;
     kx.beginPath(); kx.moveTo(X0 + 8, TY + 5); kx.lineTo(1090, TY + 5); kx.stroke(); kx.restore(); }
   WL.koApply(st, KO); WL.koApply(gv, KO); WL.koApply(cs, KO);
+  /* ROUND 4, THE TIMELINE RESERVE: a feathered band from 62 px over the track to
+   * under the scale bar, where the chart quiets so the dated course reads alone.
+   * Stipple goes almost entirely, waterlines and coast strokes thin hard, and the
+   * islet plates sink toward the sea's tone (still there, just recessive). The
+   * edge is blurred 34 px and broken by value noise, so it reads as falloff. */
+  const RV0 = TY - 62, RV1 = bar[1] + 30;
+  const rv = document.createElement('canvas'); rv.width = 2160; rv.height = 2700;
+  { const m = document.createElement('canvas'); m.width = 2160; m.height = 2700; const mx = m.getContext('2d'); mx.setTransform(2, 0, 0, 2, 0, 0);
+    const rn = AK.rng(SEED + 41); mx.fillStyle = '#000';
+    for (let x = -40; x <= 1120; x += 8) { const j0 = (rn() - 0.5) * 18, j1 = (rn() - 0.5) * 18; mx.fillRect(x, RV0 + j0, 9, RV1 - RV0 - j0 + j1); }
+    const rx = rv.getContext('2d'); rx.filter = 'blur(68px)'; rx.drawImage(m, 0, 0); rx.filter = 'none'; rx.drawImage(rv, 0, 0); }
+  WL.koApply(st, rv, 0.94); WL.koApply(gv, rv, 0.8); WL.koApply(cs, rv, 0.86);
   /* and a chart's course-line halo through the islet plates: the band from 6 px over
    * the track to its tick feet, so the measured band holds the gold and its declared ticks only */
   { const px = plate.getContext('2d'); px.save(); px.setTransform(2, 0, 0, 2, 0, 0); px.globalCompositeOperation = 'destination-out'; px.filter = 'blur(1.5px)';
     px.strokeStyle = '#000'; px.lineWidth = 22; px.lineCap = 'butt'; px.beginPath(); px.moveTo(X0 + 4, TY + 5); px.lineTo(1090, TY + 5); px.stroke(); px.restore(); }
+  WL.koApply(plate, rv, 0.74);
   WL.shadowCut(gv, plate, { off: 7, blur: 12, k: 0.6 }); WL.shadowCut(st, plate, { off: 7, blur: 12, k: 0.5 });
   WL.seaPlate(cx, { foot: 0.25 });
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(st, 0, 0); cx.drawImage(gv, 0, 0); cx.restore();
@@ -239,7 +253,7 @@ window.renderReady = (async () => {
   WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: pp[0], y2: pp[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
   window.__akLeaders = [{ target: 'Port Moller, the GNIS point', at: pp, to: pp, from: lf, label: 'PORT MOLLER' }];
 
-  window.__akMotifs = [{ what: 'the stippled Pacific slope south of the Peninsula', rect: [120, 1180, 840, 90], canvas: 'canvas#art' }];
+  window.__akMotifs = [{ what: 'the stippled Pacific slope south of the Peninsula', rect: [700, 860, 330, 190], canvas: 'canvas#art' }];
   const lb2 = $('loop').getBoundingClientRect();
   window.__akAssert = [
     { what: 'February 15th 2028 is day 410 at x 960', expect: X1, actual: xD(DAYS), tol: 0.5, unit: 'px' },

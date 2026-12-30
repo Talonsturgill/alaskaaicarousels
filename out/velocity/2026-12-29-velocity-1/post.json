@@ -1,0 +1,87 @@
+{
+ "edition_id": "2026-12-29-velocity-1",
+ "headline": "1,102-bus grid model based on the Alaska Railbelt finds siting benefit varies nearly threefold",
+ "angle": "A HICSS-60 conference paper posted December 27th runs the OPA blackout model on a 1,102-bus grid model based on the Alaska Railbelt: every candidate site for new generation lowers blackout risk, the benefit varies nearly threefold with location, and machine learning barely beats chance at guessing which outages spread (AUROC near 0.61), while cost is more learnable on a separate 800-bus grid (0.94).",
+ "stakes": [
+  "power"
+ ],
+ "who": "Alaskans on the Railbelt grid depend on where new solar and wind connect, and this model based on that grid finds the blackout benefit varies nearly threefold by site.",
+ "source_date": "2026-12-27",
+ "lands": {
+  "linkedin": "2026-12-30T18:45:00Z",
+  "facebook": "2026-12-30T19:30:00Z",
+  "bluesky": "2026-12-30T17:30:00Z",
+  "x": "2026-12-30T14:15:00Z",
+  "telegram": "2026-12-30T16:30:00Z",
+  "youtube": "2026-12-30T14:00:00Z",
+  "instagram": "2026-12-30T17:45:00Z",
+  "pinterest": "2026-12-30T20:00:00Z",
+  "tiktok": "2026-12-30T20:30:00Z",
+  "threads": "2026-12-30T16:00:00Z"
+ },
+ "map": null,
+ "entities": [
+  "David Newman",
+  "Benjamin Carreras",
+  "Brian Hay",
+  "Jose-Miguel Reynolds",
+  "HICSS-60",
+  "University of Hawaii ScholarSpace",
+  "Alaska Railbelt",
+  "OPA model"
+ ],
+ "keywords": [
+  "Railbelt",
+  "grid model",
+  "blackout risk",
+  "generation siting",
+  "cascading failure",
+  "machine learning",
+  "graph neural network",
+  "AUROC",
+  "solar and wind"
+ ],
+ "sources": [
+  "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-29-velocity-1, build and fix stages)",
+  "copy": "velocity-producer build stage captions; claim check and one LinkedIn line fix (removed unclaimed 'long and thin grid like the Railbelt') by phase-runner P4"
+ },
+ "film_review": "out/velocity/2026-12-29-velocity-1/film_review.json",
+ "readback": {
+  "linkedin": "ok",
+  "facebook": "ok",
+  "bluesky": "ok",
+  "x": "ok",
+  "telegram": "ok",
+  "youtube": "ok",
+  "instagram": "ok",
+  "pinterest": "ok",
+  "tiktok": "ok",
+  "threads": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "lfm_cant_stop_my_feet",
+ "voice": "Sulafat",
+ "x": "2026-12-30T14:15:00Z",
+ "room": {
+  "video_sha256": "cc531cdae6beb2804edf9b266c3e7539fefedd9005118273e57485da4cef996e",
+  "square_sha256": "9e436bd4c46e53c80f6b2404970afc6ff1b18081c06684269db2552e8d3fc60b",
+  "total": 80,
+  "cut_round": 3,
+  "note": "released at cap (review ten percent cap), hard fail T5 small labels 43 to 46 px, disclosed"
+ }
+}

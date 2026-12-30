@@ -56,7 +56,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
  * the five EM projects (C67); only the fifth is labelled. Gold is a 1 px
  * hairline isoline. Key light azimuth 315. */
 const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 6;
-const KI = [-153.4833333, 57.3961111], AT = [200, 140], PX100 = 270;
+const KI = [-153.4833333, 57.3961111], AT = [330, 210], PX100 = 220;
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -103,7 +103,7 @@ window.renderReady = (async () => {
   AKGeo.place(proj, G.gaz, 'Kodiak Island', 'KODIAK ISLAND', { at: [lk[0] + lk[2] / 2, lk[1] + lk[3] / 2] });
   /* the legend strip: five rings */
   const RY = 1185, RX = [120, 220, 320, 420, 520];
-  put('rl', 556, RY - 14);
+  put('rl', 566, RY - 14);
   const svg = $('chart'), kmEl = $('km');
   const ndl = [960, 1060], bar = [690, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
@@ -119,47 +119,59 @@ window.renderReady = (async () => {
 
   const lines = document.createElement('canvas'); lines.width = 2160; lines.height = 2700;
   const sx = lines.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 180, a0: 0.34, a1: 0.08 });
-  handOff(lines, true);
+  /* round 4: the waterlines run the whole sea, coast to frame foot, and the
+   * depth weights them below (see the seabed block), one line system */
+  WL.grooves(sx, F, { n: 190, a0: 0.34, a1: 0.08, alphaAt: (i) => 0.34 - 0.17 * Math.pow((i - 1) / 189, 0.8) });
   WL.seaPlate(cx, { foot: 0.2 });
-  /* the seabed: stepped depth tints between smoothed isobaths, each step about
-   * 2 L* apart, from the shelf (rgb 22,37,51) down to the abyssal floor
-   * (rgb 5,10,16), weighted in by the same hand-off */
-  const ISO = [-200, -1000, -2000, -3000, -3500, -4000, -4250, -4500, -4750, -5000, -5250];
+  /* ROUND 4, THE SEABED AS A CHART (craft cycle). The stepped tint blobs are
+   * gone. The lower water is one crisp contour system read from real soundings
+   * (the North Pacific DEM, lightly smoothed): every isobath a hairline weighted
+   * by depth, the shelf and the shelf break heaviest and brightest, the abyssal
+   * plain finest and faintest, index contours (every 1000 m and the 200 m break)
+   * engraved with a floor and a lit lip. Under it a continuous depth tone with
+   * no step edge anywhere. The upper water keeps the coast waterlines. */
+  const ISO = [-50, -100, -150, -200, -300, -400, -500, -750, -1000, -1250, -1500, -1750, -2000, -2250, -2500, -2750, -3000, -3250, -3500, -3750, -4000, -4250, -4500, -4750, -5000, -5250, -5500, -5750, -6000, -6250, -6500, -6750, -7000];
+  const INDEX = [-200, -1000, -2000, -3000, -4000, -5000, -6000, -7000];
   {
-    const Fs = Object.assign({}, FN, { h: WL.boxBlur(FN.h, FN.cols, FN.rows, 5) });
-    /* round 3: the steps carry the floor, so they are wider (about 3.5 L* apart) */
-    const tint = ISO.map((v, i) => { const t = i / (ISO.length - 1), c0 = [26, 43, 58], c1 = [3, 6, 10]; return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * Math.pow(t, 1.5))).join(',') + ')'; });
+    const Fs = Object.assign({}, FN, { h: WL.boxBlur(FN.h, FN.cols, FN.rows, 2) });
+    /* the depth tone, quarter resolution, blurred: shelf rgb 22,37,51 to deep rgb 5,10,16 */
+    const tc = document.createElement('canvas'); tc.width = 270; tc.height = 338;
+    const tx = tc.getContext('2d'), ti = tx.createImageData(270, 338);
+    for (let j = 0; j < 338; j++) for (let i = 0; i < 270; i++) {
+      const h = Fs.hAt(i * 4 + 2, j * 4 + 2), d = Math.max(0, Math.min(7000, -h)), t = Math.pow(d / 7000, 0.55);
+      const c0 = [22, 37, 51], c1 = [5, 10, 16], k = (j * 270 + i) * 4;
+      for (let q = 0; q < 3; q++) ti.data[k + q] = Math.round(c0[q] + (c1[q] - c0[q]) * t);
+      ti.data[k + 3] = 255;
+    }
+    tx.putImageData(ti, 0, 0);
+    /* weight by depth: the waterlines keep full strength on the shelf and ease
+     * to 55 percent over the abyssal floor, only where the hand-off reaches */
+    { const mc = document.createElement('canvas'); mc.width = 270; mc.height = 338; const mx = mc.getContext('2d'), mi = mx.createImageData(270, 338);
+      for (let j = 0; j < 338; j++) for (let i = 0; i < 270; i++) { const h = Fs.hAt(i * 4 + 2, j * 4 + 2), d = Math.max(0, Math.min(7000, -h)), t = Math.pow(d / 7000, 0.7), w = wY(j * 4 + 2); mi.data[(j * 270 + i) * 4 + 3] = Math.round(255 * (1 - w * 0.45 * t)); }
+      mx.putImageData(mi, 0, 0);
+      const lq = lines.getContext('2d'); lq.save(); lq.setTransform(1, 0, 0, 1, 0, 0); lq.globalCompositeOperation = 'destination-in'; lq.imageSmoothingQuality = 'high'; lq.filter = 'blur(6px)'; lq.drawImage(mc, 0, 0, 2160, 2700); lq.restore(); }
     const bc = document.createElement('canvas'); bc.width = 2160; bc.height = 2700;
-    const bx = bc.getContext('2d'); bx.setTransform(2, 0, 0, 2, 0, 0);
-    bx.fillStyle = 'rgb(24,40,54)'; bx.fillRect(0, 0, 1080, 1350);
-    const lev = WL.isolines(Fs, 'h', ISO.slice().reverse(), { smooth: 3, minArea: 40, crop: [-40, -40, 1120, 1390] });
-    lev.forEach((L, i) => { bx.beginPath(); WL.tracePath(bx, L.rings); bx.fillStyle = tint[ISO.length - 1 - i]; bx.fill('evenodd'); });
+    const bx = bc.getContext('2d'); bx.imageSmoothingQuality = 'high'; bx.filter = 'blur(10px)'; bx.drawImage(tc, -40, -40, 2240, 2780); bx.filter = 'none';
     handOff(bc, false);
-    /* round 3: each tint step is feathered over about 4 px, so no step ends on a raw fill edge */
-    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.filter = 'blur(4px)'; cx.drawImage(bc, 0, 0); cx.filter = 'none'; cx.restore();
-    /* each isobath engraved: a plate-shadow floor, a 0.75 px hairline at 0.6
-     * and a 0.5 px lit lip offset toward the key at 0.25 */
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+    /* the contours */
+    const lev = WL.isolines(Fs, 'h', ISO, { smooth: 3, minArea: 60, minLen: 90, crop: [-40, -40, 1120, 1390] });
     const L0 = WL.lightVec(WL.KEY.az, WL.KEY.el), lxo = L0[0] / Math.hypot(L0[0], L0[1]) * 0.6, lyo = L0[1] / Math.hypot(L0[0], L0[1]) * 0.6;
     const lc = document.createElement('canvas'); lc.width = 2160; lc.height = 2700;
-    const lx = lc.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0); lx.lineJoin = 'round';
-    /* round 3: every step casts a soft floor shadow on the deeper side (drawn
-     * into the tint layer, so it is tone, not a stroke), and only the four main
-     * isobaths (-200, -1000, -2000, -3000) are engraved, at half alpha */
-    { const sh = document.createElement('canvas'); sh.width = 2160; sh.height = 2700; const shx = sh.getContext('2d'); shx.setTransform(2, 0, 0, 2, 0, 0);
-      shx.filter = 'blur(3px)'; shx.lineJoin = 'round';
-      lev.forEach(L => { shx.beginPath(); WL.tracePath(shx, L.rings); shx.strokeStyle = 'rgba(1,3,6,0.75)'; shx.lineWidth = 4; shx.save(); shx.translate(-lxo * 3, -lyo * 3); shx.stroke(); shx.restore(); });
-      shx.filter = 'none'; handOff(sh, false);
-      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sh, 0, 0); cx.restore(); }
-    const MAIN = [-200, -1000, -2000, -3000];
-    lev.filter(L => MAIN.includes(L.value)).forEach(L => { lx.beginPath(); WL.tracePath(lx, L.rings);
-      lx.strokeStyle = 'rgba(2,5,9,0.3)'; lx.lineWidth = 1.2; lx.save(); lx.translate(-lxo, -lyo); lx.stroke(); lx.restore();
-      lx.strokeStyle = '#9FB2C0'; lx.globalAlpha = 0.34; lx.lineWidth = 0.75; lx.stroke();
-      lx.save(); lx.translate(lxo, lyo); lx.strokeStyle = '#DCE6EC'; lx.globalAlpha = 0.12; lx.lineWidth = 0.5; lx.stroke(); lx.restore(); lx.globalAlpha = 1; });
-    /* no hairline enters the five legend rings: each ring (r + 6) is cut hard */
-    lx.save(); lx.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lx.beginPath(); lx.arc(x, RY, 24, 0, Math.PI * 2); lx.fill(); }); lx.restore();
+    const lx = lc.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0); lx.lineJoin = 'round'; lx.lineCap = 'round';
+    lev.filter(L => INDEX.includes(L.value) || L.value === -100).forEach(L => {
+      const d = -L.value, t = Math.max(0, Math.min(1, Math.log(d / 50) / Math.log(140))), idx = INDEX.includes(L.value);
+      const w = (1.15 - 0.45 * t), a = (0.62 - 0.26 * t);
+      lx.beginPath(); WL.tracePath(lx, L.rings);
+      lx.strokeStyle = 'rgba(2,5,9,' + Math.min(0.8, a * 1.4).toFixed(3) + ')'; lx.lineWidth = w + 0.6; lx.save(); lx.translate(-lxo, -lyo); lx.stroke(); lx.restore();
+      lx.strokeStyle = '#B4C4CF'; lx.globalAlpha = a; lx.lineWidth = w; lx.stroke();
+      if (idx) { lx.save(); lx.translate(lxo * 0.7, lyo * 0.7); lx.strokeStyle = '#DCE6EC'; lx.globalAlpha = a * 0.45; lx.lineWidth = 0.5; lx.stroke(); lx.restore(); }
+      lx.globalAlpha = 1;
+    });
+    lx.save(); lx.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lx.beginPath(); lx.arc(x, RY, 16.5, 0, Math.PI * 2); lx.fill(); }); lx.restore();
     handOff(lc, false);
     sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.drawImage(lc, 0, 0); sx.restore();
+    window.__isoCount = lev.map(L => L.value + ':' + L.rings.length).join(' ');
   }
   const plate = WL.relief(F, { z: 2.6, hyps: 1300, ao: 0.4, smooth: 1 });
   WL.lift(cx, plate, {});
@@ -171,9 +183,9 @@ window.renderReady = (async () => {
    * feather; the rings, needle and bar small soft reserves, never a pill */
   const KO = WL.koMask(WL.lineRects('#count, #quote, #mono, #loop', 28)
     .concat(WL.rectsOf('#lk, #rl, #km, #site, #coord').map(r => r.concat([10])))
-    .concat(RX.map(x => [x - 20, RY - 20, 40, 40, 4])).concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0], bar[1] - 6, PX100, 12, 4]]), { seed: SEED });
+    .concat(RX.map(x => [x - 22, RY - 22, 44, 44, 4])).concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0], bar[1] - 6, PX100, 12, 4]]), { seed: SEED });
   WL.koApply(lines, KO);
-  { const lq = lines.getContext('2d'); lq.save(); lq.setTransform(2, 0, 0, 2, 0, 0); lq.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lq.beginPath(); lq.arc(x, RY, 24, 0, Math.PI * 2); lq.fill(); }); lq.restore(); }
+  { const lq = lines.getContext('2d'); lq.save(); lq.setTransform(2, 0, 0, 2, 0, 0); lq.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lq.beginPath(); lq.arc(x, RY, 16.5, 0, Math.PI * 2); lq.fill(); }); lq.restore(); }
   /* a hard floor: no stroke fragment fainter than 5 percent survives the fade */
   { const lc2 = lines.getContext('2d'), im = lc2.getImageData(0, 0, 2160, 2700), d = im.data; for (let k = 3; k < d.length; k += 4) if (d[k] < 13) d[k] = 0; lc2.putImageData(im, 0, 0); }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(lines, 0, 0); cx.restore();
@@ -185,14 +197,20 @@ window.renderReady = (async () => {
   const gr = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20, crop: [-24, -24, 1128, 1398] })[0].rings.filter(r => inRing(kc, r));
   /* the hairline stops short of type, like every other mark */
   WL.svgEl(svg, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1, 'stroke-linejoin': 'round', mask: WL.koSvg(svg, KO) });
-  RX.forEach(x => WL.svgEl(svg, 'circle', { cx: x, cy: RY, r: 18, fill: 'none', stroke: P.silver, 'stroke-width': 1.25 }));
+  /* round 4: the five rings drawn as hydrographic marks, each a hollow
+   * position circle with four cardinal ticks and a centre fix, strung on one
+   * dotted transect line, so the legend reads as part of the chart */
+  for (let i = 0; i < RX.length - 1; i++) WL.svgEl(svg, 'line', { x1: RX[i] + 31, y1: RY, x2: RX[i + 1] - 31, y2: RY, stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.55, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' });
+  RX.forEach(x => { WL.svgEl(svg, 'circle', { cx: x, cy: RY, r: 18, fill: 'none', stroke: P.silver, 'stroke-width': 1.25 });
+    [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([u, v]) => WL.svgEl(svg, 'line', { x1: x + u * 22, y1: RY + v * 22, x2: x + u * 28, y2: RY + v * 28, stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.8 }));
+    WL.svgEl(svg, 'circle', { cx: x, cy: RY, r: 1.6, fill: P.silver, 'fill-opacity': 0.85 }); });
   WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, [-153.0, 56.5]));
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
 
   window.__akMotifs = [{ what: 'Kodiak Island, the lifted land plate in the top-left corner', rect: [Math.max(0, kc[0] - 80), Math.max(0, kc[1] - 80), 160, 120], canvas: 'canvas#art' }];
   window.__akAssert = [
-    { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
+    { what: 'the scale bar prints 100 KM as ' + PX100 + ' px; the projection measures 100 km at the bar', expect: PX100, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
     { what: 'five rings for the five EM projects NMFS intends to support', expect: 5, actual: svg.querySelectorAll('circle[r="18"]').length, tol: 0, unit: 'rings' },
     { what: 'the gold hairline closes around Kodiak Island', expect: 1, actual: Math.min(1, gr.length), tol: 0, unit: 'rings' }
   ];

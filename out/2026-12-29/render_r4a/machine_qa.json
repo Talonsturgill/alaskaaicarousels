@@ -1,0 +1,53 @@
+{
+  "slides": [
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 2 of 3 in '\"Scaling AI tools to Modernize Data Collecti' ends 'of' -- an article, conjunction or preposition left hanging at the line end. It reads at 41.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Electronic' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 73.5 dE, page 79.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "quote '\"Scaling AI tools to Modernize Data Collecti' fits 3/3 lines at 41.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 220 px; the projection measures 100 km at the bar' holds: 220 vs 220 px (within 6)",
+        "'five rings for the five EM projects NMFS intends to support' holds: 5 vs 5 rings (within 0)",
+        "'the gold hairline closes around Kodiak Island' holds: 1 vs 1 rings (within 0)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'Kodiak Island, the lit plaster relief model': canvas 39.4 dE, page 39.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Kodiak, the GNIS point projected through the camera' lands 2.8px from its target",
+        "leader 'Kodiak, the GNIS point projected through the camera' meets its label 4.0px away",
+        "leader 'Kodiak, the GNIS point projected through the camera' is drawn 34 px at 63 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head '\"Pending availabilityof staff resources.\"' fits 2/2 lines at 97.5px"
+      ],
+      "asserts": [
+        "'the island centre lands at y 880 through the camera' holds: 880 vs 902.076 px (within 40)",
+        "'the gold isoline closes around Kodiak Island' holds: 1 vs 1 rings (within 0)",
+        "'the island far coast (top of the gold ring) sits at or below y 720, under the text zone' holds: 0 vs 0 px (within 0)",
+        "'the akthree frame rendered (no black frame)' holds: 1 vs 1 bool (within 0)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 2,
+    "helpers": [],
+    "functions": []
+  }
+}

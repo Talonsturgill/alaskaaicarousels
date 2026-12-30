@@ -75,8 +75,8 @@
   "motion": {
     "seconds_sampled": 33.0,
     "samples": 66,
-    "mean_frame_change": 8.17,
-    "mean_change_after_pan_zoom": 9.06,
+    "mean_frame_change": 8.18,
+    "mean_change_after_pan_zoom": 9.07,
     "cuts": 8,
     "compositions": 9,
     "composition_seconds": [
@@ -91,8 +91,8 @@
       5.5
     ],
     "dominant_share": 0.212,
-    "live_motion_median": 0.054,
-    "live_motion_mean": 0.0603,
+    "live_motion_median": 0.0541,
+    "live_motion_mean": 0.0605,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
     "opening_first_second_motion": 0.047,
@@ -110,5 +110,5 @@
   "square_path": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
   "voice_only_check": "pass",
   "voice_only_path": "out/velocity/2026-12-29-velocity-3/cut2/film2_voiceonly.mp4",
-  "sha256": "484e5fb9d2119e355a025ef2376a3291e5657e7ea534aa33ac5c65aef2d43da7"
+  "sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e"
 }

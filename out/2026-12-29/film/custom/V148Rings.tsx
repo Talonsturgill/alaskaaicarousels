@@ -73,10 +73,17 @@ const V148Rings: React.FC<Props> = ({film, shot, frame}) => {
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: C.plate, overflow: 'hidden'}}>
       {/* the payoff sits on frame 0's own engraved chart, dimmed, so the replay opens on the same ground */}
       <div style={{position: 'absolute', left: 0, top: CHAIN_DY, width: 1080, height: 1920}}>
-        {plate('chain', frame, {cx: 700, cy: 840, key: 'r6b', dim: 0.35})}
+        {plate('chain', frame, {cx: 700, cy: 840, key: 'r6b', dim: 0.15})}
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <rect x={0} y={0} width={1080} height={1240} fill={C.plate} opacity={0.55} />
+        <defs>
+          <linearGradient id="r6top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={C.plate} stopOpacity={1} />
+            <stop offset="1" stopColor={C.plate} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <rect x={0} y={0} width={1080} height={1240} fill={C.plate} opacity={0.3} />
+        <rect x={0} y={0} width={1080} height={300} fill="url(#r6top)" />
         <text x={150} y={400} fontFamily={MONO} fontSize={48} fontWeight={700} fill={C.text2}>EM PROJECTS, 2027 PLAN</text>
         <g transform={`translate(470 550) scale(${breathe}) translate(-470 -550)`}>
           {XS.map((x, i) => <Ring key={i} x={x} y={550} r={60} k={1} dash={dash} spin={spin} ai={i === 4} />)}

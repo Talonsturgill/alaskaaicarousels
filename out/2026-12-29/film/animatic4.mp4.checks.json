@@ -1,5 +1,5 @@
 {
- "sha256": "83529a16fe96c193767adb379e14b8f6b52e7e7523f86b0d8449de4b3cdede76",
+ "sha256": "5248035cb518f9ed0b9e3fa3c7d5ac9de71e0bd5e7bcdee55a60b98b6dec00ca",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -57,22 +57,20 @@
   "version": 3,
   "file": "out/2026-12-29/film/animatic4.mp4",
   "kind": "film",
-  "verdict": "fail",
-  "failures": [
-   "once pan and zoom are taken out, a median 3.6% of the frame moves, want at least 4%: nothing in the picture is animated"
-  ],
+  "verdict": "pass",
+  "failures": [],
   "measurements": {
    "seconds_sampled": 35.5,
    "samples": 71,
-   "mean_frame_change": 11.53,
-   "mean_change_after_pan_zoom": 12.19,
-   "cuts": 12,
+   "mean_frame_change": 11.84,
+   "mean_change_after_pan_zoom": 12.5,
+   "cuts": 13,
    "compositions": 11,
    "composition_seconds": [
     2.0,
     3.5,
     4.0,
-    2.0,
+    1.5,
     3.0,
     2.0,
     4.5,
@@ -82,8 +80,8 @@
     4.5
    ],
    "dominant_share": 0.141,
-   "live_motion_median": 0.0363,
-   "live_motion_mean": 0.0552,
+   "live_motion_median": 0.0404,
+   "live_motion_mean": 0.0571,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.04,

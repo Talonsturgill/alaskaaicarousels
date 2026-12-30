@@ -45,7 +45,7 @@ const V148Lag: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={580} y={1077} width={306} height={173} fill="#13202B" stroke={C.lip} strokeWidth={2} />
           <line x1={580} y1={1163} x2={886} y2={1163} stroke={C.lip} strokeWidth={1} opacity={0.5} />
           {/* seated, elbows on knees, facing the start of the year; on "bill" he lifts his wrist and looks at it */}
-          <Fig id="b1l" x={760} y={1250} s={1.8} face={-1}
+          <Fig id="b1l" x={760} y={1250 - (frame >= waitsF ? 7 * Math.abs(Math.sin((frame - waitsF) / 2.2)) : 0)} s={1.8} face={-1}
             pose={{cap: true, sit: 1, breath: frame, lean: 22 - 8 * watch, head: -18 + 4 * watch - 2 * (1 - watch), turn: 0.3,
               lS: 52 + 62 * watch, lE: 70 + 40 * watch, rS: 40, rE: 64, item: 'none', watch: true}} />
         </svg>
