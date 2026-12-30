@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-30T08:00:55Z",
+  "checked_at": "2026-12-30T20:20:05Z",
   "provider": "Publisher feeds and news indexes",
-  "response_sha256": "c1b8013daa5cc9d2a3bddadcc8ba5ddf0beb825e5aaf94f2634c3c9ad6339968",
+  "response_sha256": "2cec84399d6cef3a37ad7a5f98b63b67fcdd1e9488958a26200c1a845cb33657",
   "articles": [
     {
       "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
@@ -17,6 +17,13 @@
       "first_seen_at": "2026-12-21T19:41:50Z",
       "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
       "feed": "https://www.ktoo.org/feed/?paged=2"
+    },
+    {
+      "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+      "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+      "first_seen_at": "2026-12-30T14:00:33Z",
+      "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+      "feed": "https://www.ktoo.org/feed/"
     }
   ],
   "selected": {
@@ -27,89 +34,13 @@
     "feed": "https://www.ktoo.org/feed/?paged=2",
     "publisher": "KTOO",
     "coverage": 1,
-    "score": 0.002737,
+    "score": 0.001917,
     "priority": 4
   },
   "expires_at": "2027-01-04T19:41:50Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-30T07:23:00Z",
-      "selected": {
-        "title": "Southeast Alaska hydropower company declines sale to data center developer",
-        "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
-        "first_seen_at": "2026-12-21T19:41:50Z",
-        "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
-        "feed": "https://www.ktoo.org/feed/?paged=2",
-        "publisher": "KTOO",
-        "coverage": 1,
-        "score": 0.002737,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Southeast Alaska hydropower company declines sale to data center developer",
-          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
-          "first_seen_at": "2026-12-21T19:41:50Z",
-          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.002737,
-          "priority": 4
-        },
-        {
-          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-          "first_seen_at": "2026-12-17T23:29:34Z",
-          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.000191,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-30T13:23:00Z",
-      "selected": {
-        "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-        "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-        "first_seen_at": "2026-12-17T23:29:34Z",
-        "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-        "feed": "https://www.ktoo.org/feed/?paged=2",
-        "publisher": "KTOO",
-        "coverage": 1,
-        "score": 0.000163,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-          "first_seen_at": "2026-12-17T23:29:34Z",
-          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.000163,
-          "priority": 4
-        },
-        {
-          "title": "Southeast Alaska hydropower company declines sale to data center developer",
-          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
-          "first_seen_at": "2026-12-21T19:41:50Z",
-          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.002344,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-30T19:23:00Z",
       "selected": {
@@ -120,7 +51,7 @@
         "feed": "https://www.ktoo.org/feed/?paged=2",
         "publisher": "KTOO",
         "coverage": 1,
-        "score": 0.001971,
+        "score": 0.001917,
         "priority": 4
       },
       "stories": [
@@ -132,8 +63,19 @@
           "feed": "https://www.ktoo.org/feed/?paged=2",
           "publisher": "KTOO",
           "coverage": 1,
-          "score": 0.001971,
+          "score": 0.001917,
           "priority": 4
+        },
+        {
+          "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+          "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+          "first_seen_at": "2026-12-30T14:00:33Z",
+          "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.833027,
+          "priority": 1
         },
         {
           "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
@@ -143,7 +85,7 @@
           "feed": "https://www.ktoo.org/feed/?paged=2",
           "publisher": "KTOO",
           "coverage": 1,
-          "score": 0.000137,
+          "score": 0.000134,
           "priority": 4
         }
       ]
@@ -151,27 +93,27 @@
     {
       "starts_at": "2026-12-31T01:23:00Z",
       "selected": {
-        "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-        "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-        "first_seen_at": "2026-12-17T23:29:34Z",
-        "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-        "feed": "https://www.ktoo.org/feed/?paged=2",
+        "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+        "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+        "first_seen_at": "2026-12-30T14:00:33Z",
+        "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+        "feed": "https://www.ktoo.org/feed/",
         "publisher": "KTOO",
         "coverage": 1,
-        "score": 0.000116,
-        "priority": 4
+        "score": 0.720004,
+        "priority": 1
       },
       "stories": [
         {
-          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-          "first_seen_at": "2026-12-17T23:29:34Z",
-          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+          "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+          "first_seen_at": "2026-12-30T14:00:33Z",
+          "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+          "feed": "https://www.ktoo.org/feed/",
           "publisher": "KTOO",
           "coverage": 1,
-          "score": 0.000116,
-          "priority": 4
+          "score": 0.720004,
+          "priority": 1
         },
         {
           "title": "Southeast Alaska hydropower company declines sale to data center developer",
@@ -183,21 +125,120 @@
           "coverage": 1,
           "score": 0.001657,
           "priority": 4
+        },
+        {
+          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+          "first_seen_at": "2026-12-17T23:29:34Z",
+          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.000116,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-31T07:23:00Z",
+      "selected": {
+        "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+        "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+        "first_seen_at": "2026-12-17T23:29:34Z",
+        "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+        "feed": "https://www.ktoo.org/feed/?paged=2",
+        "publisher": "KTOO",
+        "coverage": 1,
+        "score": 9.7e-05,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+          "first_seen_at": "2026-12-17T23:29:34Z",
+          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 9.7e-05,
+          "priority": 4
+        },
+        {
+          "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+          "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+          "first_seen_at": "2026-12-30T14:00:33Z",
+          "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.605449,
+          "priority": 1
+        },
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.001394,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-31T13:23:00Z",
+      "selected": {
+        "title": "Southeast Alaska hydropower company declines sale to data center developer",
+        "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "first_seen_at": "2026-12-21T19:41:50Z",
+        "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+        "feed": "https://www.ktoo.org/feed/?paged=2",
+        "publisher": "KTOO",
+        "coverage": 1,
+        "score": 0.001172,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.001172,
+          "priority": 4
+        },
+        {
+          "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs",
+          "url": "https://www.ktoo.org/2026/12/30/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs/",
+          "first_seen_at": "2026-12-30T14:00:33Z",
+          "summary": "In October, the U.S. Department of Energy selected Atautchikun, a subsidiary of NANA Regional Corporation, for a $2.3 million grant to design the project. Supporters say the project could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where rates have shot up to more than four times what many urban Alaskans pay.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.50912,
+          "priority": 1
+        },
+        {
+          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+          "first_seen_at": "2026-12-17T23:29:34Z",
+          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 8.2e-05,
+          "priority": 4
         }
       ]
     }
   ],
   "history": [
-    {
-      "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
-      "title": "Alaska state government payment system taken down amid multi-state cyberattack",
-      "shown_at": "2026-12-22T01:23:00Z"
-    },
-    {
-      "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
-      "title": "Southeast Alaska hydropower company declines sale to data center developer",
-      "shown_at": "2026-12-22T07:23:00Z"
-    },
     {
       "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
       "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
@@ -347,6 +388,16 @@
       "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
       "title": "Southeast Alaska hydropower company declines sale to data center developer",
       "shown_at": "2026-12-30T07:23:00Z"
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+      "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+      "shown_at": "2026-12-30T13:23:00Z"
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+      "title": "Southeast Alaska hydropower company declines sale to data center developer",
+      "shown_at": "2026-12-30T19:23:00Z"
     }
   ],
   "feeds": [
@@ -354,29 +405,33 @@
       "url": "https://www.ktoo.org/feed/",
       "status": "ok",
       "items": 20,
-      "sha256": "c73593b28b3fd82a4991ee8147b8e367f449e9d2521a8d666984d6c4c5acaaef"
+      "sha256": "f33e0bc08b0acf94dbe78e765a765424c7e6a5c4885c0931e372bb4054454fe2"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=2",
       "status": "unavailable",
       "http_status": 520,
-      "retry_at": "2026-12-30T20:00:40Z",
+      "retry_at": "2026-12-31T20:20:01Z",
       "reason": "HTTP Error 520: <none>"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=3",
       "status": "unavailable",
       "http_status": 520,
-      "retry_at": "2026-12-30T20:00:40Z",
+      "retry_at": "2026-12-31T20:20:01Z",
       "reason": "HTTP Error 520: <none>"
     },
     {
       "url": "https://www.akbizmag.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 10,
+      "sha256": "a20291eae17aeb3255f5c25b896c8357f3ad76b6de700b1d286dd76d42081823"
     },
     {
       "url": "https://www.akbizmag.com/feed/?paged=2",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 10,
+      "sha256": "3ed16ac30db022efd705e0e6caa78611cb0048b191519d2e64308f9a8e65faca"
     },
     {
       "url": "https://alaska-native-news.com/feed/",
@@ -392,21 +447,20 @@
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "unavailable",
-      "retry_at": "2026-12-31T08:00:40Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-31T08:00:40Z"
     },
     {
       "url": "https://www.sciencedaily.com/rss/top/technology.xml",
       "status": "ok",
       "items": 60,
-      "sha256": "b7a62f86849ca01ca7d965bee9e9c157b6dd9c971109f59ddf02db6065e72ecc"
+      "sha256": "9751a40fff74576c03b8fab46f89f9c2a2d599669187fb36e135408b66f8213b"
     },
     {
       "url": "https://www.uaf.edu/news/",
-      "status": "unavailable",
-      "retry_at": "2026-12-30T14:00:40Z",
-      "reason": "<urlopen error timed out>"
+      "status": "ok",
+      "items": 22,
+      "sha256": "bd15e6e0ae6a3251cf3b0daf5340cc698065eab2a6abb88d89813c9ab96778f9"
     },
     {
       "url": "https://www.ktoo.org/author/kucb/feed/",
@@ -416,24 +470,27 @@
     },
     {
       "url": "https://www.juneauempire.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "56f72fbc773f26247dbc807c5af9734e96336513470944edcf0a6214d646a962"
     },
     {
       "url": "https://www.homernews.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "dd0d7346256c1430ec8e34fc883db923143a9f46d18a07aae99cd2daebd0c098"
     },
     {
       "url": "https://thecordovatimes.com/feed/",
       "status": "unavailable",
-      "retry_at": "2026-12-30T20:00:40Z",
+      "retry_at": "2026-12-31T20:20:01Z",
       "reason": "not well-formed (invalid token): line 1, column 119"
     },
     {
       "url": "https://www.nomenugget.net/rss.xml",
-      "status": "unavailable",
-      "http_status": 429,
-      "retry_at": "2026-12-30T14:00:40Z",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "status": "ok",
+      "items": 10,
+      "sha256": "48c9eed6a3aa4eadbec1b07c3172020733ffb5d81e28f3c981d73b08e857d64b"
     },
     {
       "url": "https://alaskaseagrant.org/feed/",
@@ -442,18 +499,18 @@
   ],
   "feed_state": {
     "https://www.ktoo.org/feed/": {
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "c73593b28b3fd82a4991ee8147b8e367f449e9d2521a8d666984d6c4c5acaaef",
-      "etag": "\"532132d9b81d5d8ac980731c88bfb206\"",
-      "last_modified": "Wed, 30 Dec 2026 02:37:26 GMT"
+      "sha256": "f33e0bc08b0acf94dbe78e765a765424c7e6a5c4885c0931e372bb4054454fe2",
+      "etag": "\"da917d1cd7b90395949c3b87efeb3536\"",
+      "last_modified": "Wed, 30 Dec 2026 18:23:53 GMT"
     },
     "https://www.ktoo.org/feed/?paged=2": {
       "etag": "\"d66dbbcff51aa8b30606127570cd9838\"",
       "last_modified": "Tue, 29 Dec 2026 01:59:00 GMT",
-      "retry_at": "2026-12-30T20:00:40Z",
-      "failures": 2,
+      "retry_at": "2026-12-31T20:20:01Z",
+      "failures": 3,
       "ok_at": "2026-12-29T08:25:57Z",
       "sha256": "1b988a7568b3349841907147eaa293b3f3487c0c88aad93b2227791dc5ce10c6",
       "parser_version": 2
@@ -461,36 +518,36 @@
     "https://www.ktoo.org/feed/?paged=3": {
       "etag": "\"d66dbbcff51aa8b30606127570cd9838\"",
       "last_modified": "Tue, 29 Dec 2026 01:59:00 GMT",
-      "retry_at": "2026-12-30T20:00:40Z",
-      "failures": 2,
+      "retry_at": "2026-12-31T20:20:01Z",
+      "failures": 3,
       "ok_at": "2026-12-29T08:25:57Z",
       "sha256": "af52ef218d34df9a75f33cd78592f22c0e95f69f9d5f051328cd5a6e2b7ea9d3",
       "parser_version": 2
     },
     "https://www.akbizmag.com/feed/": {
-      "etag": "W/\"2df06fecdf7101daec53b582e7dbc015\"",
-      "last_modified": "Mon, 28 Dec 2026 18:20:50 GMT",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
-      "ok_at": "2026-12-30T08:00:40Z",
-      "sha256": "e01c14ebbc7704ed47b34916b3157e8f716adecd228136c3f43dbf9784673019",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "a20291eae17aeb3255f5c25b896c8357f3ad76b6de700b1d286dd76d42081823",
+      "etag": "W/\"c0d6e68b010c8ac367ef02bb86e60605\"",
+      "last_modified": "Wed, 30 Dec 2026 20:11:38 GMT"
     },
     "https://www.akbizmag.com/feed/?paged=2": {
-      "etag": "W/\"2df06fecdf7101daec53b582e7dbc015\"",
-      "last_modified": "Mon, 28 Dec 2026 18:20:50 GMT",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
-      "ok_at": "2026-12-30T08:00:40Z",
-      "sha256": "fc0f08ff1998b6dcd35d5158c129b9e82c75846e2a0ff1f99f8fe71236dd44a6",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "3ed16ac30db022efd705e0e6caa78611cb0048b191519d2e64308f9a8e65faca",
+      "etag": "W/\"c0d6e68b010c8ac367ef02bb86e60605\"",
+      "last_modified": "Wed, 30 Dec 2026 20:11:38 GMT"
     },
     "https://alaska-native-news.com/feed/": {
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "675fff91a573fa87d5ec2d0fcde90176b7e29703678cece5f91b50352ca28b9a"
     },
     "https://alaska-native-news.com/category/science/feed/": {
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "7d2718eff893be338fd2e4b432d1079c0199c6e72878743218a5913145fcbf37"
@@ -504,64 +561,62 @@
       "parser_version": 2
     },
     "https://www.sciencedaily.com/rss/top/technology.xml": {
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "b7a62f86849ca01ca7d965bee9e9c157b6dd9c971109f59ddf02db6065e72ecc",
-      "last_modified": "Tue, 29 Dec 2026 23:18:30 GMT"
+      "sha256": "9751a40fff74576c03b8fab46f89f9c2a2d599669187fb36e135408b66f8213b",
+      "last_modified": "Wed, 30 Dec 2026 16:10:25 GMT"
     },
     "https://www.uaf.edu/news/": {
-      "failures": 1,
-      "ok_at": "2026-12-29T20:51:10Z",
-      "sha256": "bd15e6e0ae6a3251cf3b0daf5340cc698065eab2a6abb88d89813c9ab96778f9",
+      "ok_at": "2026-12-30T20:20:01Z",
+      "failures": 0,
       "parser_version": 3,
-      "retry_at": "2026-12-30T14:00:40Z"
+      "sha256": "bd15e6e0ae6a3251cf3b0daf5340cc698065eab2a6abb88d89813c9ab96778f9"
     },
     "https://www.ktoo.org/author/kucb/feed/": {
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "358340eab7c0d433c12df7e3487ff7571c75ca7cdafd50d54c1c31245e7d68ba",
-      "etag": "\"532132d9b81d5d8ac980731c88bfb206\"",
-      "last_modified": "Wed, 30 Dec 2026 02:37:26 GMT"
+      "etag": "\"db5f0b3a15cee2f9d4a80e90ceea4849\"",
+      "last_modified": "Wed, 30 Dec 2026 14:00:33 GMT"
     },
     "https://www.juneauempire.com/feed/": {
-      "etag": "\"d80c9ed6b3e48cfbf1a27f97d30483e1\"",
-      "last_modified": "Tue, 29 Dec 2026 18:15:41 GMT",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
-      "ok_at": "2026-12-30T08:00:40Z",
-      "sha256": "a3ee736487899a63c8afdc747262d3e3b2c6701c67c8d69e59c35b51e655d87d",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "56f72fbc773f26247dbc807c5af9734e96336513470944edcf0a6214d646a962",
+      "etag": "\"2beb41a26b06898411a33f441970ee3d\"",
+      "last_modified": "Wed, 30 Dec 2026 18:32:53 GMT"
     },
     "https://www.homernews.com/feed/": {
-      "etag": "\"db63a1b22ae52368462cda241729d1be\"",
-      "last_modified": "Tue, 29 Dec 2026 14:30:04 GMT",
+      "ok_at": "2026-12-30T20:20:01Z",
       "failures": 0,
-      "ok_at": "2026-12-30T08:00:40Z",
-      "sha256": "40d335f44ccd71d83054b85b881da2da8834039f7dee15fc5f00855933a34b19",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "dd0d7346256c1430ec8e34fc883db923143a9f46d18a07aae99cd2daebd0c098",
+      "etag": "\"8f1ebce4adb9a949023a7b3fc4045f3e\"",
+      "last_modified": "Wed, 30 Dec 2026 13:30:19 GMT"
     },
     "https://thecordovatimes.com/feed/": {
       "etag": "\"d4d8596de84ce5d1d7ed422727948771\"",
       "last_modified": "Tue, 29 Dec 2026 01:48:12 GMT",
-      "retry_at": "2026-12-30T20:00:40Z",
-      "failures": 2,
+      "retry_at": "2026-12-31T20:20:01Z",
+      "failures": 3,
       "ok_at": "2026-12-29T08:25:57Z",
       "sha256": "60ffd511be7ececf3337eecd20eb906e90fc64a44829bd6af5a1e4a5f8004742",
       "parser_version": 2
     },
     "https://www.nomenugget.net/rss.xml": {
-      "failures": 1,
-      "ok_at": "2026-12-29T20:51:10Z",
-      "sha256": "e305bc8b484bf83f4c160fa8f966b0a40dbbb056fb4d5277d8ea0dbe2187abf1",
+      "ok_at": "2026-12-30T20:20:01Z",
+      "failures": 0,
       "parser_version": 2,
-      "retry_at": "2026-12-30T14:00:40Z"
+      "sha256": "48c9eed6a3aa4eadbec1b07c3172020733ffb5d81e28f3c981d73b08e857d64b"
     },
     "https://alaskaseagrant.org/feed/": {
       "etag": "\"32583ca4709d4429ccc0f2354985d4a1\"",
       "last_modified": "Thu, 24 Dec 2026 00:48:16 GMT",
       "failures": 0,
-      "ok_at": "2026-12-30T08:00:40Z",
+      "ok_at": "2026-12-30T20:20:01Z",
       "sha256": "d14a37d2266560a0de07685cb59b62f336769f4033e0af6b471d3faa28215766",
       "parser_version": 2
     }
