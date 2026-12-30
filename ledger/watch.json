@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T21:23:44Z",
- "for_date": "2026-12-29",
+ "generated": "2026-12-30T20:50:24Z",
+ "for_date": "2026-12-30",
  "session": "34",
  "counted": {
   "basis_bills": 857,
@@ -8,7 +8,7 @@
   "fedreg_federal-energy-regulatory-commission": 3,
   "fedreg_land-management-bureau": 4,
   "fedreg_air-force-department": 0,
-  "fedreg_energy-department": 4,
+  "fedreg_energy-department": 5,
   "fedreg_army-department": 0
  },
  "bills": [
@@ -319,6 +319,19 @@
    "agencies": [
     "Energy Department",
     "Federal Energy Regulatory Commission"
+   ]
+  },
+  {
+   "source": "federal-register",
+   "why": "the US DOE notice on beat",
+   "doc": "2026-26453",
+   "title": "Securing the United States Bulk-Power System",
+   "type": "Proposed Rule",
+   "published": "2026-12-29",
+   "comments_close_on": "2027-03-01",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26453/securing-the-united-states-bulk-power-system",
+   "agencies": [
+    "Energy Department"
    ]
   },
   {
