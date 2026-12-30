@@ -1,0 +1,26 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {
+  "story_specific": "pass",
+  "no_slideshow": "fail",
+  "clean_lettering": "pass",
+  "no_generic_people": "pass",
+  "true_geography": "pass",
+  "numbers_match": "pass",
+  "voice_natural": "pass",
+  "captions_earned": "pass",
+  "linkedin_frame": "pass",
+  "polish": "fail"
+ },
+ "notes": {
+  "story_specific": "The fee notice and its AI = footnote (f0645), the engraved Aleutian chart (f0000, f1068), the plan's real project title (f0850) and the five rings (f1005) are this story's own documents and place.",
+  "no_slideshow": "14.516 to 17.155 (judge/f0446.png, f0490.png, same in square/f0446.png and the pin sheet): a near-still deck under a slow truck while ELECTRONIC MONITORING (EM), EM SYSTEM and PARTIAL COVERAGE, FEE FUNDED land on the words the voice is saying, a text card read aloud. Matches rubric adds_beyond_words.",
+  "clean_lettering": "Every string checked on full frames is spelled right and unmirrored: INVOICED TO BUYERS AND PROCESSORS (f0070), JANUARY 15TH 2028 (f0266), ALEUTIAN ISLANDS SUBAREA (f0645), the full Scaling AI tools title (f0850), the MacLeod credit (f1068).",
+  "no_generic_people": "Buyers, observer, reader's hand and NMFS official each act on their line (f0118 pins the notice, f0410 measures a fish, f0600 taps the footnote, f0738 sets the plan down); flat code silhouettes, not stock or generated faces.",
+  "true_geography": "One map, the chain plate; its only label ALEUTIAN ISLANDS sits on the plotted point (f0660) per film/map_chain.json and the gazetteer; no ring or fill.",
+  "numbers_match": "1.65 PERCENT, 2027, JANUARY 15TH 2028, 2028 postmark and FIVE EM PROJECTS match the narration and C03, C06, C67.",
+  "voice_natural": "Heard list matches the script, NMFS, NOAA and Aleutian said right (reel.json heard); Sulafat read at 161 wpm.",
+  "captions_earned": "Captions run as 2 to 4 word chunks (f0070, f0968); labels add who and what (processors, subarea, the plan title) beyond the voice.",
+  "linkedin_frame": "square/f0000.png reads as a still at feed size: AI = ? and 1.65 PERCENT, nothing cut by the square crop.",
+  "polish": "f0700 and f0738 (23.3 to 24.6s): the NMFS official, the shot's actor, is cut in half by the right frame edge. f0800 (26.667s): the reader's hand is a brown oval with a stub that covers the title words. square/f0732.png: blurred pillar strips at x 0 to 62 and 1018 to 1080 show a ghost copy of the official. f0446: the s3-b deck is mostly empty. Not AI slop, but it doesn't yet stand beside the daily film."
+ }
+}

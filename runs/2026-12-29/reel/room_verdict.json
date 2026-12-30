@@ -1,0 +1,88 @@
+{
+ "edition": "2026-12-29",
+ "lane": "deck",
+ "judge": "video-judge",
+ "released": "at the deck Reel round cap (3), best cut, no hard fails",
+ "final_cut": {
+  "stage": "cut",
+  "cut_round": 1,
+  "video": "out/2026-12-29/film/reel148.mp4",
+  "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+  "voice_only_sha256": "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6",
+  "voice_only": "out/2026-12-29/film/reel148_pin.mp4",
+  "square_sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8",
+  "square": "out/2026-12-29/film/reel148_square.mp4",
+  "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+  "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+  "total": 81,
+  "bar": 85,
+  "hard_fails": [],
+  "transcript_match": 0.934,
+  "fixes": [
+   {
+    "rule": "one_fact_per_sentence",
+    "problem": "judge: no on One new fact per sentence (l1 (0.052 to 5.73) packs three new facts: the 1.65 percent rate, that buyers are charged, and that it is the 2027 fee. l6 (29.24 to 34.171) carries two: one of five projects, and support pending staff resources. The voice is locked, so this stays lost unless re-voiced.)",
+    "route": "beats",
+    "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+   },
+   {
+    "rule": "adds_beyond_words",
+    "problem": "judge: no on Every shot adds something beyond its words (s3-b, 14.516 to 17.155 (f0446.png at 14.867s, f0490.png at 16.333s): the picture is a bare sorting table with three outline fish and a cropped wheelhouse block; everything else is four text boxes. ELECTRONIC MONITORING (EM) and EM SYSTEM land while the voice says 'electronic monitoring', and PARTIAL COVERAGE, FEE FUNDED while it says 'partial coverage'. Say EM, print EM: the shot adds nothing a viewer couldn't get from the words. FIX: show what an EM system is on this boat in the notice's own terms (a box wired to a sensor on the rail, an EM unit logging a haul, no camera or video per the killed claim), with one short label, and drop ELECTRONIC MONITORING (EM) since the voice says it.)",
+    "route": "remix",
+    "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+   },
+   {
+    "rule": "verb_objective_obstacle",
+    "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s6-b nmfs: the plan's verb is 'lowers her hand and drops her eyes to the clause' on 'staff' (peak 33.32), with her hand 'held out low toward them' at the open. In the cut her hand is already down at her side at 31.333 (f0940.png) and the pose is unchanged at 32.267 (f0968.png), 33.5 (f1005.png) and 35.6 (f1068.png). The verb is never performed, so the payoff's only character just stands. FIX: open s6-b with her hand out toward the rings (carrying s6-a's gesture, f0930.png) and lower it with the eye drop on 'staff', at least 6 frames off the underline (33.56).)",
+    "route": "plan",
+    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+   },
+   {
+    "rule": "downbeats_real_ending",
+    "problem": "judge: no on Music edits on downbeats and a real ending (The plan says real_ending true, back-timed from the end of the file (skip_s 155.835, fade_s 0), but the render's own record film/reel148.mp4.reel.json says \"real_ending\": false with drop_at_s null for this exact file (sha af12dc8a...). This judge can't hear the last 2s to settle it, and when in doubt the answer is no. FIX: have deck_reel record the real ending for this render (or show the track length equals skip_s plus 35.633), so the record and the plan agree.)",
+    "route": "remix",
+    "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+   },
+   {
+    "rule": "length_l3",
+    "problem": "judge: no on Length within L3 (Runtime 35.633s (sound check 35.65s), over the 35s ceiling of the L3 default. FIX: trim 0.7s or more, for example the tail after 'resources' (34.171 to 35.633) down to about 0.8s.)",
+    "route": "plan",
+    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+   }
+  ],
+  "pass": false,
+  "review_round": 3,
+  "at": "2026-12-30T11:08:43Z",
+  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+  "released_at_cap": true,
+  "released": {
+   "video": "out/2026-12-29/film/reel148.mp4",
+   "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+   "voice_only": "out/2026-12-29/film/reel148_pin.mp4",
+   "voice_only_sha256": "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6",
+   "square": "out/2026-12-29/film/reel148_square.mp4",
+   "square_sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8",
+   "total": 81,
+   "hard_fails": []
+  },
+  "next": "passed",
+  "state": "/home/user/alaskaaicarousels/out/2026-12-29/room/state.json"
+ },
+ "index_entries": {
+  "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16": {
+   "state": "/home/user/alaskaaicarousels/out/2026-12-29/room/state.json",
+   "edition": "2026-12-29",
+   "at": "2026-12-30T11:08:44Z"
+  },
+  "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8": {
+   "state": "/home/user/alaskaaicarousels/out/2026-12-29/room/state.json",
+   "edition": "2026-12-29",
+   "at": "2026-12-30T11:08:44Z"
+  },
+  "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6": {
+   "state": "/home/user/alaskaaicarousels/out/2026-12-29/room/state.json",
+   "edition": "2026-12-29",
+   "at": "2026-12-30T11:08:44Z"
+  }
+ }
+}

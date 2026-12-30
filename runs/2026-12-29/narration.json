@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+  "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
+  "Still, that money is what pays for observers and electronic monitoring in partial coverage.",
+  "Yet in the fee's federal notice, the only AI stands for the Aleutian Islands.",
+  "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
+  "But it's one of five projects NOAA intends to support, pending availability of staff resources."
+ ],
+ "hook_options": [
+  "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+  "One point six five percent, invoiced to Alaska buyers, is the twenty twenty seven observer fee.",
+  "One point six five percent on halibut and groundfish is charged to Alaska buyers for observers."
+ ],
+ "hook_who": "Alaska buyers",
+ "hook_stake": "charged",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.6
+ ],
+ "claims_by_line": [
+  [
+   "C03",
+   "C06",
+   "C07"
+  ],
+  [
+   "C06",
+   "C68"
+  ],
+  [
+   "C04",
+   "C68"
+  ],
+  [
+   "C72",
+   "C01"
+  ],
+  [
+   "C65",
+   "C69",
+   "C72",
+   "C04"
+  ],
+  [
+   "C65",
+   "C66",
+   "C67"
+  ]
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "AI": "say the two letters, A I, crisply"
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "674f6e9224d1f5ce9fe4e022609a1f0baa9477961709696e17633dd59ebc808c",
+  "open_flags": [],
+  "signoff": "room/factcheck_signoff3.json"
+ }
+}

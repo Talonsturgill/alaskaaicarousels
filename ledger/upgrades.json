@@ -4498,6 +4498,33 @@
    "trigger": "Week digest to 2026-12-27 printed 0 runs for every flow critic cause, weakest-frame and cross-frame, while Artwork craft was trend_check's top stale offender (3 of 7, mean 7.5): the review is persisted to untracked out/<date>/ and never copied to runs/. With the fix the same week reads 2 of 6 reviewed, cause d 2 runs 5 frames, b and c 2 runs each, cross-frame a and e 2 runs 8 frames each.",
    "verification": "week_digest --self-test all passed (new: a review in runs/<d>/reviews/ and one in out/<d>/ are counted, a run with none is named and 'Flow reviews read: 2 of 3' printed; the old reader has no such path and counts 0 for both); live digest for 2026-12-27 shows 2 of 6 reviewed and names 2026-12-22, 23, 24 and 26; runbook_split --check current; tests/test_owner_rules.py 37 passed. render.py + qa.py on out/2026-12-27/slides (9 OK, qa WARN 0 fails, same verdict as runs/2026-12-27/machine_qa.json) and examples/demo-deck (4 OK, qa WARN 0 fails), rendered to scratch",
    "rollback": "git revert the upgrade(2026-12-27) weekly pass commit"
+  },
+  {
+   "run_date": "2026-12-29",
+   "kind": "fix",
+   "commit": "36965fa9d",
+   "area": "scripts",
+   "files": [
+    "scripts/director_room.py"
+   ],
+   "change": "director_room cut: a run without the judge's --score spends no review round, is recorded scored false, and is never the cut released at the cap; a cap with no judged cut tells the producer to get a score instead of releasing.",
+   "trigger": "No.148 velocity: a scoreless `cut` check run spent a review round (round_cap 2, so the next look was the cap) and its unjudged cut with a clipped card outranked a judged 80-point cut, because no score read as no hard fails. Same defect as queue items 2026-12-17 (release record) and 2026-12-25 (cut rounds), now closed.",
+   "verification": "director_room.py --self-test passed, with a new case: an unscored cut beside a judged 80-point cut with a hard fail, _best_cut picks the judged one and a list of only the unscored cut releases nothing; re-run in Phase 12 alongside sound_check, agent_guard and machine_due self-tests and tests/test_owner_rules.py (37 passed). No engine or render path touched, so render.py and qa.py were not rerun.",
+   "rollback": "git revert 36965fa9d"
+  },
+  {
+   "run_date": "2026-12-29",
+   "kind": "fix",
+   "commit": "c89d0ddaa",
+   "area": "knowledge",
+   "files": [
+    "knowledge/PRODUCER_KIT.md",
+    "knowledge/MACHINE_QUEUE.md"
+   ],
+   "change": "PRODUCER_KIT corrected from the refusals No.148's producers met, each checked against the script: `video_kit.py voice --film film.json --silent silent.mp4`, `reel_voice.py --lint FILE`, motion_check --sheet PATH, round_cap 2 at the review share, never `cut` without a score, the last line's 1.3 s tail, prep's word drift and take versus line span, the room's note rubric ids and FACT-only fact-checker notes, voice_takes on a new folder re-voicing every line, --square-window 168:1080 with no side bars, on-screen digits spelled when the voice speaks them, whole animatics and one per plan sha.",
+   "trigger": "No.148 handoffs: out/2026-12-29/room/handoff.md, handoff_plan3.md, handoff_plan4.md and the velocity-1 and -3 handoff_build.md and handoff_fix.md (refusal texts quoted in each); the sheet named `voice --film V.mp4 --silent` and a bare `--sheet`, and said round cap 3.",
+   "verification": "Each line read against its source: video_kit.py voice() and argparse, reel_voice.py and motion_check.py argparse, director_room round_cap and ROUND_FLOORS, submit_notes NOTE_RULE and the FACT check, submit_animatic, cut and _best_cut, deck_reel film mode (take + 0.3 against the next start, last scene ends at length - 1.0) and square_filter (fw 1080 at h 1080), video_kit prep align and line_end_problems (LINE_END_TOL 0.15), film_preflight label FACT (digits only), voice_takes.run (voice_all into job/takes). agent-guard workflow sheet check, agent_guard --self-test 44/44, sound_check --self-test passed; machine_due reads 176 open, 0 repeat offenders.",
+   "rollback": "git revert the upgrade(2026-12-29) commit"
   }
  ],
  "scan_log": [

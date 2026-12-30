@@ -5530,6 +5530,46 @@
         "weighted_total": 8.895,
         "artwork": 8
       }
+    },
+    {
+      "run_date": "2026-12-29",
+      "carousel_no": 148,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE HUNDRED WATERLINES, Admiralty waterlining computed exactly (land mask from the committed DEM, exact Euclidean distance transform, isolines at a fixed 6 px pitch) on nine windows of one chart of one coast, Unalaska east to Cordova, the turn pulling back to the whole chain",
+      "atmosphere": "NEW: RAKING LIGHT ON AN ENGRAVED PLATE, one key at azimuth 315 elevation 35 on a copperplate sea in plate black, grooves with lit lips, open water going quiet with depth",
+      "depth_technique": "plan-view raised land plates with hillshade and drop shadow over waterline grooves (01, 02, 04, 05, 09); bathymetric stipple by depth (03); depth-weighted waterlines and index isobaths (06); lit akthree plaster relief of Kodiak with fog and depth of field (07); DEM height-band terraces under a lamp pool (08)",
+      "line_voice": "instrument",
+      "continuity_device": "motif:the gold waterline at 1.65 pitches",
+      "continuity_devices": [
+        "motif:the gold waterline, the fee's isoline, changing shape every frame",
+        "edge-tease in art and words",
+        "the north needle turned to local north, Polaris on 09"
+      ],
+      "hook_archetype": "NEW: THE RATE ON A NEW BASE (a standing rate as the cover numeral and the one new thing it is charged on)",
+      "palette_family": "NEW: ENGRAVER'S SILVER ON PLATE BLACK, ONE GOLD WATERLINE",
+      "type_pairing": "Manrope variable + JetBrains Mono",
+      "narrative_structure": "update and tour along one coast: the rate, the new prices, the billing lag, the turn (AI is a place), the plan's EM video, the five projects breather, the staff clause, the keepable price card, the ask",
+      "variance_dials": {
+        "design_variance": 2,
+        "visual_density": 5,
+        "type_temperature": 2
+      },
+      "techniques": [
+        "akwaterline.js chart bench (WL.field, WL.isolines, WL.grooves, WL.relief, WL.raise, WL.knockout, WL.needle)",
+        "exact distance-field waterlining via AKSTACK.edt",
+        "per-device-pixel hillshade through B-spline DEM sampling",
+        "text-line knockout thinning the waterline field",
+        "akstipple bathymetric stipple by depth",
+        "akthree plaster relief with FogExp2 and depth of field",
+        "DEM height-band terraces"
+      ],
+      "new_techniques_logged": [
+        "akwaterline.js THE HUNDRED WATERLINES chart bench (TECHNIQUE_LIBRARY, NEW 2026-12-29)"
+      ],
+      "scores": {
+        "weighted_total": 8.525,
+        "artwork": 7.5
+      }
     }
   ]
 }
