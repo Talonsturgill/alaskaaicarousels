@@ -13,13 +13,12 @@ const BX = 540, BY = 700; // in scene px; the scene is drawn 150 px lower // blo
 
 const V2Block: React.FC<Props> = ({film, shot, frame}) => {
   const mF = wf(film, 'l1', 'megawatt');
-  const sF = wf(film, 'l1', "Sitka's");
   const drop = landK(frame, mF, 0.35, EASE.accel);
   const after = (frame - mF) / 30;
   const squash = after >= 0 ? 1 - 0.08 * Math.exp(-after * 10) * Math.cos(after * 40) : 1;
-  const by = BY - (1 - drop) * 520;
+  // seen from overhead, the block drops toward its slot: big and near, then seated. It never crosses the labels.
+  const near = 1 + 0.3 * (1 - drop);
   const glow = fromK(frame, mF, 1.1, EASE.inOut);
-  const src = fromK(frame, sF, 0.35);
   const cam = EASE.inOut(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
   const camY = lerp(-30, 10, cam) + 150;
   const walls = [C.wall1, C.wall2, C.wall3, C.wall4, C.wall5];
@@ -71,7 +70,7 @@ const V2Block: React.FC<Props> = ({film, shot, frame}) => {
         {/* the 1 MW block: a pad-mounted power block with its own number, dropping into its slot */}
         <ellipse cx={BX} cy={BY + 92} rx={190 * (0.4 + 0.6 * drop)} ry={26} fill="#000" opacity={0.35 * drop} />
         <rect x={BX - 200} y={BY + 70} width={400} height={30} fill="#3A3F4A" stroke="#0B0F16" strokeWidth={3} />
-        <g transform={`translate(${BX} ${by + 80}) scale(${1 / squash} ${squash}) translate(${-BX} ${-(BY + 80)})`}>
+        <g opacity={drop > 0 ? 1 : 0} transform={`translate(${BX} ${BY - 15}) scale(${near}) translate(${-BX} ${-(BY - 15)}) translate(${BX} ${BY + 80}) scale(${1 / squash} ${squash}) translate(${-BX} ${-(BY + 80)})`}>
           <rect x={BX - 170} y={BY - 110} width={340} height={190} rx={12} fill="#5F7F69" stroke="#0B0F16" strokeWidth={4} />
           <rect x={BX - 150} y={BY - 92} width={300} height={154} rx={8} fill="#4C6B56" />
           {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={BX - 150 + i * 52} y={BY - 128} width={30} height={22} rx={4} fill="#8A949E" stroke="#0B0F16" strokeWidth={2.5} />)}
@@ -82,10 +81,9 @@ const V2Block: React.FC<Props> = ({film, shot, frame}) => {
       <Illo />
       <Tag x={150} y={560} text="100 TO 300" size={104} color={C.gold} />
       <Tag x={150} y={648} text="HOMES" size={64} color={C.snow} />
-      <g opacity={src} transform={`translate(0 ${(1 - src) * 12})`}>
-        <Tag x={150} y={1028} text="SITKA DRAFT ORDINANCE" size={50} color={C.snow} />
-        <Tag x={150} y={1094} text="FINDING B" size={50} color={C.dim} />
-      </g>
+      <Tag x={150} y={1028} text="SITKA DRAFT LAW" size={52} color={C.snow} />
+      <Tag x={150} y={1096} text="DATA CENTER PAUSE" size={52} color={C.gold} />
+
     </svg>
   );
 };

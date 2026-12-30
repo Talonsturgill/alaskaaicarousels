@@ -1,0 +1,806 @@
+{
+ "film_id": "2026-12-29-velocity-2",
+ "edition": "2026-12-29-velocity-2",
+ "fps": 30,
+ "proposition": "Sitka's draft law finds one megawatt runs 100 to 300 homes, so on an island grid run all on hydro it would pause data center permits for 12 months, and the Assembly decides.",
+ "payoff_frame": "The resident taps JAN. 12 on the notice by her door on the lit street from frame 0, and the street holds.",
+ "hook_question": "Why would Sitka pause data centers?",
+ "hook_answered_at_s": 15.537,
+ "voice": {
+  "sha256": "4788f72157b2410452fd6ed3c5efa31f260878f6cafdea6ceade8b058c0e6cd0",
+  "timing": "out/2026-12-29-velocity-2/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "one hundred to three hundred homes",
+  "on_screen_s": 1.217,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "resident",
+  "named_in_line": "l1",
+  "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
+  "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need."
+ },
+ "cast": [
+  {
+   "cast_id": "resident",
+   "role": "A Sitka resident whose home runs on the island's hydro grid, drawn for this story without a likeness",
+   "named_in_line": "l1",
+   "named_words": "homes"
+  },
+  {
+   "cast_id": "clerk",
+   "role": "A Sitka city clerk who would apply the draft's pause at the counter, no real likeness",
+   "named_in_line": "l4",
+   "named_words": "permit"
+  },
+  {
+   "cast_id": "member",
+   "role": "An Assembly member at the dais, no real likeness",
+   "named_in_line": "l5",
+   "named_words": "Assembly"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Sitka's draft law finds one megawatt can run 100 to 300 homes.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One hundred to three hundred homes can run on one megawatt, Sitka's draft law finds.",
+     "start_s": 0.15,
+     "end_s": 4.63,
+     "accent_word": "homes",
+     "accent_word_s": 1.609,
+     "claim_ids": [
+      "C09",
+      "C01"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 2.2,
+       "purpose": "Puts a Sitka home and what it runs on in front of the viewer first",
+       "what_the_viewer_sees": "A Sitka street of wooden houses at dusk under a spruce ridge; a resident on her porch flips the switch on 'homes', her porch lamp and windows bloom, her heat pump fan spins, and the glow runs down the street; 100 TO 300 HOMES seats, then HEAT, LIGHT, POWER.",
+       "what_it_adds_beyond_the_words": "What a home on this grid runs on: heat, light and power, on a real Southeast street of wooden houses.",
+       "action": {
+        "who": "resident",
+        "verb": "flips her porch switch",
+        "peak_s": 1.217,
+        "peak_word": "homes"
+       },
+       "characters": [
+        {
+         "cast_id": "resident",
+         "acts_on_words": "homes",
+         "verb": "flips her porch switch",
+         "peak_s": 1.217,
+         "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
+         "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need.",
+         "entrance": "E1",
+         "entrance_why": "Already on her porch with her hand at the switch when the film opens"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-range",
+         "carries_words": "one hundred to three hundred homes",
+         "text_on_screen": "100 TO 300 HOMES",
+         "at_s": 0.783
+        },
+        {
+         "id": "lbl-stake",
+         "carries_words": "homes can run",
+         "text_on_screen": "HEAT, LIGHT, POWER",
+         "at_s": 1.617
+        },
+        {
+         "id": "street",
+         "carries_words": "homes"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Drawing the eye to her lit door",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The glow keeps running down the street across the cut into the rows of homes.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "light switch click",
+         "at_s": 1.217,
+         "why": "Her switch is the first thing that acts.",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "100 to 300 homes",
+       "scene": "story",
+       "framing": "wide"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 2.2,
+       "duration_s": 3.0,
+       "purpose": "Shows the unit the draft measures in: one megawatt block feeding a whole neighborhood",
+       "what_the_viewer_sees": "Rows of lit homes recede toward the ridge; one power block marked 1 MW drops into its slot on 'megawatt' and its glow runs out along the lines through every row; SITKA DRAFT ORDINANCE, FINDING B seats as the source.",
+       "what_it_adds_beyond_the_words": "Where the number comes from: Finding B of Sitka's draft ordinance, and what one block feeds.",
+       "action": {
+        "who": "1 MW block",
+        "verb": "drops into its slot and lights the rows",
+        "peak_s": 2.483,
+        "peak_word": "megawatt"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "block",
+         "carries_words": "one megawatt",
+         "text_on_screen": "1 MW"
+        },
+        {
+         "id": "lbl-range2",
+         "carries_words": "one hundred to three hundred homes",
+         "text_on_screen": "100 TO 300 HOMES"
+        },
+        {
+         "id": "lbl-src",
+         "carries_words": "Sitka's draft law finds",
+         "text_on_screen": "SITKA DRAFT ORDINANCE, FINDING B",
+         "at_s": 3.317
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow crane down",
+        "motivated_by": "Following the glow from the block out to the rows",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The warm glow of the rows becomes the lamp over her kitchen table.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "One megawatt",
+       "scene": "story",
+       "framing": "wide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But the draft says AI and machine learning spurred rapid growth in data center building.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But AI and machine learning spurred rapid growth in building data centers, the draft says.",
+     "start_s": 4.93,
+     "end_s": 10.17,
+     "accent_word": "learning",
+     "accent_word_s": 6.094,
+     "claim_ids": [
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 5.2,
+       "duration_s": 1.5,
+       "purpose": "Shows the resident reading the draft's own reason, with AI named in its words",
+       "what_the_viewer_sees": "At her kitchen table under the lamp she holds the draft up by its edges; artificial intelligence (AI) is set in red and pulses on 'AI', machine learning is marked in highlighter, and she draws the page in toward us on 'learning'.",
+       "what_it_adds_beyond_the_words": "The reason is the ordinance's own sentence, quoted, not ours: ORDINANCE 2026-32, PURPOSE.",
+       "action": {
+        "who": "resident",
+        "verb": "draws the page in toward her",
+        "peak_s": 6.23,
+        "peak_word": "learning"
+       },
+       "characters": [
+        {
+         "cast_id": "resident",
+         "acts_on_words": "learning",
+         "verb": "draws the page in toward her",
+         "peak_s": 6.23,
+         "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
+         "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need.",
+         "entrance": "E1",
+         "entrance_why": "Already seated with the page held up when the cut lands"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "AI and machine learning",
+         "text_on_screen": "ORDINANCE 2026-32"
+        },
+        {
+         "id": "hl",
+         "carries_words": "machine learning",
+         "text_on_screen": "MACHINE LEARNING"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Leaning in toward the line she marks",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The page is still coming toward us at the cut, and the horizon's cranes are already slewing.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "AI and machine learning",
+       "scene": "story",
+       "framing": "medium close"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 6.7,
+       "duration_s": 4.0,
+       "purpose": "Shows what rapid growth in building data centers looks like, away from Sitka",
+       "what_the_viewer_sees": "Far across dark water, cranes swing and windowless data center halls rise one after another along a shore with no Sitka in sight; NO SITKA PROJECT NAMED seats on 'draft'.",
+       "what_it_adds_beyond_the_words": "The growth is elsewhere: the draft names no Sitka project and no company.",
+       "action": {
+        "who": "cranes",
+        "verb": "raise data center halls one after another",
+        "peak_s": 7.93,
+        "peak_word": "building"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "halls",
+         "carries_words": "building data centers"
+        },
+        {
+         "id": "lbl-none",
+         "carries_words": "the draft says",
+         "text_on_screen": "NO SITKA PROJECT NAMED",
+         "at_s": 9.63
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow truck right",
+        "motivated_by": "Following the line of halls as they rise",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The camera's rightward truck carries into the map's drift toward Sitka.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Rapid growth, the draft says",
+       "scene": "story",
+       "framing": "wide",
+       "hold": "The halls keep rising while the source note seats."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "So on Sitka's islanded, all hydro grid, one data center could take what homes need.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "So on Sitka's grid, an island run all on hydro, one data center could take what homes need.",
+     "start_s": 10.47,
+     "end_s": 17.0,
+     "accent_word": "island",
+     "accent_word_s": 12.168,
+     "claim_ids": [
+      "C07",
+      "C09"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 10.7,
+       "duration_s": 2.0,
+       "purpose": "Places Sitka on the Alaska map and closes its grid into an island loop",
+       "what_the_viewer_sees": "Alaska drawn in code; a pin drops on Sitka on 'Sitka's', then a closed ring draws around it on 'island' with no line leaving it; ISLANDED MICROGRID seats.",
+       "what_it_adds_beyond_the_words": "Where Sitka sits, in Southeast Alaska, and that its grid ties to no other: the draft's own word, microgrid.",
+       "action": {
+        "who": "grid ring",
+        "verb": "closes around Sitka",
+        "peak_s": 12.403,
+        "peak_word": "island"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "akmap",
+         "carries_words": "Sitka's grid"
+        },
+        {
+         "id": "pin-sitka",
+         "carries_words": "Sitka's",
+         "text_on_screen": "SITKA",
+         "at_s": 11.103
+        },
+        {
+         "id": "lbl-iso",
+         "carries_words": "grid",
+         "text_on_screen": "ISLANDED MICROGRID",
+         "at_s": 11.703
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push",
+        "motivated_by": "Closing on Sitka as the ring draws",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The ring's glow carries into the loop line that runs from the dam.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Sitka's grid, an island",
+       "scene": "story",
+       "framing": "overhead"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 12.7,
+       "duration_s": 4.8,
+       "purpose": "Shows the whole island grid fed by hydro and the data center that could draw from it",
+       "what_the_viewer_sees": "A dam spills and its powerhouse turbine spins on 'hydro'; one closed line loops from it around the town's lit homes; a dashed, empty outline of one data center draws on the loop on 'center', COULD seats on 'could', dashed sparks drift toward it on 'take', and A POSSIBILITY, NOT A PROJECT seats on 'need'.",
+       "what_it_adds_beyond_the_words": "All the power comes from the dam on one loop, and the data center is a dashed possibility, not a building.",
+       "action": {
+        "who": "dam turbine",
+        "verb": "spins as the spillway pours",
+        "peak_s": 13.637,
+        "peak_word": "hydro"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "dam",
+         "carries_words": "all on hydro"
+        },
+        {
+         "id": "loop",
+         "carries_words": "Sitka's grid"
+        },
+        {
+         "id": "outline",
+         "carries_words": "one data center"
+        },
+        {
+         "id": "lbl-could",
+         "carries_words": "could",
+         "text_on_screen": "COULD",
+         "at_s": 15.537
+        },
+        {
+         "id": "lbl-poss",
+         "carries_words": "what homes need",
+         "text_on_screen": "A POSSIBILITY, NOT A PROJECT",
+         "at_s": 16.67
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow pull back",
+        "motivated_by": "Widening from the dam to take in the loop and the homes it feeds",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The drifting sparks run toward the right edge as the cut lands on the clerk's counter.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "turbine hum swells",
+         "at_s": 13.637,
+         "why": "The dam is the island's only power.",
+         "kind": "rumble",
+         "gain_db": -29
+        }
+       ],
+       "caption_chunk": "All on hydro",
+       "scene": "story",
+       "framing": "wide",
+       "hold": "The loop holds while the dashed outline draws and the sparks drift."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "That's why the draft would pause each data center permit, a power request included, for 12 months.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "That's why it would pause each data center permit, even a request for power, for twelve months.",
+     "start_s": 17.3,
+     "end_s": 22.62,
+     "accent_word": "pause",
+     "accent_word_s": 18.187,
+     "claim_ids": [
+      "C10",
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 17.5,
+       "duration_s": 2.4,
+       "purpose": "Shows the pause as an act: the clerk stamps a data center permit",
+       "what_the_viewer_sees": "At the city counter a clerk brings her rubber stamp down on a DATA CENTER PERMIT form on 'pause', PAUSED printing inside its border; on 'permit' she slides it onto the tray.",
+       "what_it_adds_beyond_the_words": "The pause stops the paperwork at the counter, before anything is built.",
+       "action": {
+        "who": "clerk",
+        "verb": "brings her stamp down on the permit",
+        "peak_s": 18.2,
+        "peak_word": "pause"
+       },
+       "characters": [
+        {
+         "cast_id": "clerk",
+         "acts_on_words": "pause",
+         "verb": "brings her stamp down on the permit",
+         "peak_s": 18.2,
+         "objective": "Apply the draft's pause to every data center filing that reaches her counter.",
+         "obstacle": "The pause is still a draft, so each filing needs its own stamp.",
+         "entrance": "E1",
+         "entrance_why": "Already at her counter with the stamp raised when the cut lands, the draft's reason still in the air"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "form1",
+         "carries_words": "data center permit",
+         "text_on_screen": "DATA CENTER PERMIT"
+        },
+        {
+         "id": "stamp1",
+         "carries_words": "pause",
+         "text_on_screen": "PAUSED"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Moving in on her hands as the stamp falls",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The stamped form slides right across the counter as the cut lands closer on her.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp on paper",
+         "at_s": 18.2,
+         "why": "The pause lands as a stamp.",
+         "kind": "stamp",
+         "gain_db": -25
+        }
+       ],
+       "caption_chunk": "Pause each permit",
+       "scene": "story",
+       "framing": "medium"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 19.9,
+       "duration_s": 3.6333,
+       "purpose": "Shows the pause reaching even a request for power, and how long it runs",
+       "what_the_viewer_sees": "Closer on the clerk: an ELECTRIC SERVICE REQUEST form; her stamp comes down on 'power', PAUSED inside its border; behind her a twelve-part ring fills on 'twelve' and 12 MONTHS seats.",
+       "what_it_adds_beyond_the_words": "Even a hookup request would wait, and the ring shows the length the draft sets.",
+       "action": {
+        "who": "clerk",
+        "verb": "stamps the electric service request",
+        "peak_s": 21.1,
+        "peak_word": "power"
+       },
+       "characters": [
+        {
+         "cast_id": "clerk",
+         "acts_on_words": "power",
+         "verb": "stamps the electric service request",
+         "peak_s": 21.1,
+         "objective": "Apply the draft's pause to every data center filing that reaches her counter.",
+         "obstacle": "The pause is still a draft, so each filing needs its own stamp.",
+         "entrance": "E1",
+         "entrance_why": "Carried across the cut at the same counter, the next form already under her hand"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "form2",
+         "carries_words": "a request for power",
+         "text_on_screen": "ELECTRIC SERVICE REQUEST"
+        },
+        {
+         "id": "stamp2",
+         "carries_words": "power",
+         "text_on_screen": "PAUSED"
+        },
+        {
+         "id": "ring",
+         "carries_words": "twelve months",
+         "text_on_screen": "12 MONTHS",
+         "at_s": 21.9
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push",
+        "motivated_by": "Holding close on her hands and the ring behind",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The ring's last segment lights as the cut opens on the chamber.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "second stamp",
+         "at_s": 21.1,
+         "why": "The second filing gets its own stamp.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Even a request for power",
+       "scene": "story",
+       "framing": "close",
+       "hold": "The ring fills and holds on 12 MONTHS."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Now the Assembly decides, with the final reading set for January 12th.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Now the Assembly decides, and the draft sets its final reading for January twelfth.",
+     "start_s": 23.32,
+     "end_s": 27.94,
+     "accent_word": "decides",
+     "accent_word_s": 24.347,
+     "claim_ids": [
+      "C02",
+      "C03"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 23.5333,
+       "duration_s": 1.6667,
+       "purpose": "Shows who decides: an Assembly member takes up the draft at the dais",
+       "what_the_viewer_sees": "The Assembly chamber dais under its windows; an agenda card DEC. 29 AGENDA, FIRST READING seats; the member lifts the draft on 'decides', the gavel resting unstruck.",
+       "what_it_adds_beyond_the_words": "It was on the December 29th agenda for first reading, and no outcome is shown.",
+       "action": {
+        "who": "member",
+        "verb": "lifts the draft off the dais",
+        "peak_s": 24.22,
+        "peak_word": "decides"
+       },
+       "characters": [
+        {
+         "cast_id": "member",
+         "acts_on_words": "decides",
+         "verb": "lifts the draft off the dais",
+         "peak_s": 24.22,
+         "objective": "Bring the draft to the Assembly's own vote.",
+         "obstacle": "The outcome is not decided, and the final reading is weeks away.",
+         "entrance": "E1",
+         "entrance_why": "Already seated at the dais with a hand on the draft when the cut lands"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "agenda",
+         "carries_words": "the Assembly",
+         "text_on_screen": "DEC. 29 AGENDA, FIRST READING",
+         "at_s": 23.687
+        },
+        {
+         "id": "gavel",
+         "carries_words": "decides"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Leaning toward the draft in the member's hands",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The draft's page lifts out of frame and the cut lands on the paper on her door.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "The Assembly decides",
+       "scene": "story",
+       "framing": "medium"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 25.2,
+       "duration_s": 4.1,
+       "purpose": "Lands the date on the same street the film opened on, then holds",
+       "what_the_viewer_sees": "Back on her porch on the lit street from the first frame; the notice by her door now reads JAN. 12; FINAL READING seats on 'final', her finger lands on the date on 'twelfth' and a ring draws round it, then she lowers her hand and the street holds.",
+       "what_it_adds_beyond_the_words": "The final reading is scheduled, not decided, and the homes are the same ones the film began with.",
+       "action": {
+        "who": "resident",
+        "verb": "taps the date on her notice",
+        "peak_s": 27.52,
+        "peak_word": "twelfth"
+       },
+       "characters": [
+        {
+         "cast_id": "resident",
+         "acts_on_words": "twelfth",
+         "verb": "taps the date on her notice",
+         "peak_s": 27.52,
+         "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
+         "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need.",
+         "entrance": "E1",
+         "entrance_why": "Already on her porch beside the notice when the cut lands, as in frame 0"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "street",
+         "carries_words": "the draft"
+        },
+        {
+         "id": "lbl-final",
+         "carries_words": "final reading",
+         "text_on_screen": "FINAL READING",
+         "at_s": 25.92
+        },
+        {
+         "id": "notice",
+         "carries_words": "January twelfth",
+         "text_on_screen": "JAN. 12"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "Holding still on the street for the payoff",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The street, the porch and her lit house are frame 0's, so the film loops.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "marker squeak and chime",
+         "at_s": 27.52,
+         "why": "The circled date is the answer the film ends on.",
+         "kind": "chime",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "Final reading, January 12th",
+       "scene": "story",
+       "framing": "wide",
+       "hold": "Payoff hold on the circled date and the lit street to the last frame."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "romos_helios",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "title": "Helios",
+  "bpm": 120.0,
+  "skip_s": 190.8,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.21,
+   0.71,
+   1.21,
+   1.71,
+   2.21,
+   2.71,
+   3.21,
+   3.71,
+   4.21,
+   4.71,
+   5.21,
+   5.71,
+   6.21,
+   6.71,
+   7.21,
+   7.71,
+   8.21,
+   8.71,
+   9.21,
+   9.71,
+   10.21,
+   10.71,
+   11.21,
+   11.71,
+   12.21,
+   12.71,
+   13.21,
+   13.71,
+   14.21,
+   14.71,
+   15.21,
+   15.71,
+   16.21,
+   16.71,
+   17.21,
+   17.71,
+   18.21,
+   18.71,
+   19.21,
+   19.71,
+   20.21,
+   20.71,
+   21.21,
+   21.71,
+   22.21,
+   22.71,
+   23.21,
+   23.71,
+   24.21,
+   24.71,
+   25.21,
+   25.71,
+   26.21,
+   26.71,
+   27.21,
+   27.71,
+   28.21,
+   28.71,
+   29.21
+  ],
+  "downbeats": [
+   0.71,
+   2.71,
+   4.71,
+   6.71,
+   8.71,
+   10.71,
+   12.71,
+   14.71,
+   16.71,
+   18.71,
+   20.71,
+   22.71,
+   24.71,
+   26.71,
+   28.71
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The resident's porch on the lit street returns in frame 0's framing, homes lit, so the film loops."
+ },
+ "length_s": 29.3,
+ "kit": "out/velocity/2026-12-29-velocity-2/kit.json",
+ "key_idea_metaphors": {
+  "candidates": [
+   "One power block feeding rows of homes, the unit the draft counts in",
+   "A closed loop line around the island, fed only by the dam, with a dashed outline that could draw from it",
+   "A counter stamp that stops each filing, a power request included"
+  ],
+  "chosen": "A closed loop line around the island, fed only by the dam, with a dashed outline that could draw from it",
+  "why": "The draft's key idea is a fixed island supply that one large load could take from. A closed loop with one source shows the limit without inventing a size, and the outline stays dashed because no Sitka data center is proposed. The block and the stamp carry the number and the act around it."
+ },
+ "notes": "Weighed three pictures for the key idea (above). Every label is 48 px or more and sits inside x 124 to 896 and y 300 to 1230 on every frame, inside the square window y 160 to 1240. On-screen numbers are only those spoken (100 TO 300, 1 MW, 12 MONTHS, JAN. 12) plus DEC. 29 from the agenda and the ordinance number. No size, bar length or house count is drawn as data."
+}

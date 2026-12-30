@@ -52,7 +52,7 @@ const V148Plan: React.FC<Props> = ({film, shot, frame}) => {
           ) : null}
           {/* the plan page, set down on "project" */}
           {set > 0 ? (
-            <g opacity={clamp01(set * 2.5)} transform={`translate(${(1 - settle(set)) * 120 + 30} ${(1 - settle(set)) * 140}) rotate(2 690 620)`}>
+            <g opacity={clamp01(set * 2.5)} transform={`translate(${(1 - settle(set)) * 120 - 14} ${(1 - settle(set)) * 140}) rotate(2 690 620)`}>
               <rect x={510} y={360} width={370} height={540} fill={C.paper} />
               <text x={530} y={420} fontFamily={MONO} fontSize={48} fontWeight={700} fill="#4b5964">NMFS</text>
               {['FINAL 2027', 'ANNUAL', 'DEPLOYMENT', 'PLAN'].map((t, i) => (
@@ -61,7 +61,7 @@ const V148Plan: React.FC<Props> = ({film, shot, frame}) => {
               {Array.from({length: 5}).map((_, i) => <rect key={i} x={530} y={740 + i * 30} width={270 - ((i * 41) % 70)} height={12} fill="#c3ccd2" />)}
             </g>
           ) : null}
-          <Fig id="nm" x={1040} y={1236} s={1.75} face={-1}
+          <Fig id="nm" x={1084} y={1236} s={1.75} face={-1}
             pose={{tie: true, breath: frame, stance: 0.4, lean: 4 + 14 * set - 12 * back, head: -10 - 8 * set + 8 * back, turn: 0.5,
               rS: 64 + 30 * set - 70 * back, rE: 74 - 60 * set + 40 * back, lS: -6, lE: 12,
               item: placed ? 'none' : 'page', coat: '#121E2B'}} />
@@ -111,7 +111,7 @@ const V148Plan: React.FC<Props> = ({film, shot, frame}) => {
         {/* the reader's highlighter runs over "AI tools" on "AI", the sleeve out of the bottom right of frame */}
         {(() => {
           const arr = landK(frame, aiF - sec(0.04), 0.4) * (1 - fromK(frame, vidF + sec(0.2), 1.0, EASE.inOut));
-          const hx = 940 + (336 - 940) * arr + 188 * hi + (frame >= monF ? 260 * br : 0), hy = 1260 + (742 - 1260) * arr + py + (frame >= monF ? 190 * br : 0);
+          const hx = 940 + (336 - 940) * arr + 188 * hi + (frame >= monF ? 400 * br : 0), hy = 1260 + (742 - 1260) * arr + py + (frame >= monF ? 440 * br : 0);
           return (
             <g>
               <path d={`M${hx + 140} ${hy + 200} L${hx + 900} ${hy + 1100} L${hx + 1200} ${hy + 800} L${hx + 300} ${hy + 120} Z`} fill="#0E1A27" stroke={C.silver} strokeWidth={4} />

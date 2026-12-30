@@ -135,10 +135,11 @@ export const Fig: React.FC<{x: number; y: number; s?: number; face?: 1 | -1; pos
         {upper(0, ink, true)}
         {vest ? <path d={`M-44 ${shY + 18} L-20 ${shY - 6} L-6 ${shY + 60} L18 ${shY - 6} L46 ${shY + 18} L44 ${hipY + 24} L-40 ${hipY + 24} Z`} fill={vest} opacity={0.92} /> : null}
         {vest ? <line x1={-42} y1={shY + 92} x2={46} y2={shY + 92} stroke={C.snow} strokeWidth={6} opacity={0.85} /> : null}
+        <path d={`M50 ${shY + 8} L54 ${hipY + 34}`} stroke={C.lip} strokeWidth={2} opacity={0.6} />
+        {watch ? armG(-18, near, 6, C.silver) : null}
+        {armG(-18, near, 0, ink)}
         {tie ? <line x1={4} y1={shY - 2} x2={4} y2={shY + 78} stroke={C.gold} strokeWidth={4} /> : null}
         {tie ? <rect x={-8} y={shY + 76} width={24} height={30} fill={C.paper} /> : null}
-        <path d={`M50 ${shY + 8} L54 ${hipY + 34}`} stroke={C.lip} strokeWidth={2} opacity={0.6} />
-        {armG(-18, near, 0, ink)}
         {watch ? (() => {
           const wx = near.ex + (near.hx - near.ex) * 0.72, wy = near.ey + (near.hy - near.ey) * 0.72;
           return (

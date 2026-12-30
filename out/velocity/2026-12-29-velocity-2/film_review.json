@@ -1,0 +1,15 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "fail", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "fail", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "story_specific": "s2b, 6.7 to 10.7s (judge/f0210.png, f0280.png, f0315.png): generic windowless halls and cranes on a shore. This stand-in could front any data center story, and only the label NO SITKA PROJECT NAMED ties it to this one. Square sheet cell 4 shows the same. Rubric adds_beyond_words also fails",
+  "no_slideshow": "Every scene stages an action: block drop, page, halls rising, pin, turbine and outline, two stamps, the draft lifted, the date circled. motion_check passes with live motion median 0.089",
+  "clean_lettering": "f0070.png (2.333s): the 1 MW block sits behind the 100 TO 300 label, so '1MW' is half hidden on its word. f0875.png (29.167s): FINAL READING fades as a ghost over the houses. f0665.png: the clerk's arm end pokes out past the S of MONTHS. Spelling is right everywhere. Rubric moving_holds_one_focal also fails",
+  "no_generic_people": "The clerk's arms in f0630.png, f0665.png and f0700.png (21.0 to 23.3s): the left elbow is thrown out to the frame edge and the right arm folds back over the shoulder to reach the stamp, an uncanny broken limb. The handoff calls them stiff. The resident's arms bow out from her hips at f0000.png. Rubric verb_objective_obstacle also fails",
+  "true_geography": "f0350.png: SITKA pinned in the Southeast panhandle from the gazetteer. geo_check OK per map.json",
+  "numbers_match": "100 TO 300, 1 MW, 12 MONTHS, JAN. 12, DEC. 29 and ORDINANCE 2026-32 all match the narration and C02, C03, C05, C09. Nothing says passed. The pin's '100 to 300' matches C09",
+  "voice_natural": "The heard transcript matches the script word for word, and Sitka is heard right in all three places",
+  "captions_earned": "Captions are rolling chunks of three or four words, and the labels add the ordinance number, Finding B, NO SITKA PROJECT NAMED, DEC. 29 AGENDA and A POSSIBILITY, NOT A PROJECT",
+  "linkedin_frame": "Square cell 1 is a composed still that reads at feed size: the resident on her porch with the street behind. Minor: in square cell 3 (s2a) her bun touches the top edge",
+  "polish": "Below the brand film. The payoff gesture misses: at f0840.png (28.0s) she points at her own hip, not at JAN. 12. Other faults: the clerk's broken arms (f0665.png), label collisions (f0070.png), the stand-in halls (f0280.png), and the credit landing 0.27s after the payoff ring (f0840.png). pin-01.jpg itself is clean and specific: the island loop, the dam, 100 to 300"
+ }
+}

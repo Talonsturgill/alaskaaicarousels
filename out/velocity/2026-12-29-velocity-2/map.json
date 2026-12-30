@@ -1,0 +1,43 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 2096.380022073456,
+  "translate": [
+   710.6712395753118,
+   781.8305352479498
+  ]
+ },
+ "labels": [
+  {
+   "place": "Sitka",
+   "text": "SITKA",
+   "x": 1076.48,
+   "y": 472.66
+  },
+  {
+   "place": "Houston",
+   "text": "HOUSTON",
+   "x": 783.07,
+   "y": 354.1
+  },
+  {
+   "place": "Petersburg",
+   "text": "PETERSBURG",
+   "x": 1124.37,
+   "y": 467.18
+  }
+ ],
+ "note": "V2Map draws AK_GEO_PATH at x -260, y 560, width 1200; Sitka by akProject from the gazetteer; the pin sits on that point and the SITKA text is set 40 px left and 68 px above it; the camera zooms to 1.22 about the Sitka point, so the point never moves. V2Paused (s2b) draws the same map at the same origin and width, pins Houston and Petersburg by akProject from the gazetteer at those points (labels set 40 px left and 72 px above each pin), and zooms 0.94 to 1.0 about the Sitka point."
+}

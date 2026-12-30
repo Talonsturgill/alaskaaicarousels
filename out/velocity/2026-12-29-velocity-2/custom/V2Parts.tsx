@@ -60,12 +60,44 @@ const quad = (p: V, q: V, w1: number, w2: number) => {
 };
 
 export type Item = 'none' | 'stamp' | 'marker' | 'highlighter' | 'page';
-export type Arm = {to: V; hand?: 'open' | 'grip' | 'point' | 'flat'; item?: Item; bend?: number};
+export type Arm = {to: V; hand?: 'open' | 'grip' | 'point' | 'flat'; item?: Item; bend?: number; elbow?: 'low' | 'hang'; tip?: number};
+
+/** Elbow solve. 'low' takes the two-bone answer whose elbow hangs lower (a real elbow points down, never up past the
+ *  shoulder); 'hang' lets the upper arm hang at the side and foreshortens the forearm toward a near target, the way
+ *  a forearm reaches forward onto a counter. `tip` aims the fingertip (that far past the wrist) at `to`. */
+const solveArm = (sh: V, arm: Arm, side: 1 | -1) => {
+  const L1 = 150, L2 = 138;
+  const one = (t: V) => {
+    if (!arm.elbow) return ik(sh, t, L1, L2, (arm.bend ?? 1) * side);
+    const A = ik(sh, t, L1, L2, 1), B = ik(sh, t, L1, L2, -1);
+    const r = A.e.y >= B.e.y ? A : B;
+    if (arm.elbow === 'low') return r;
+    const d = Math.hypot(t.x - sh.x, t.y - sh.y);
+    const k = Math.max(0, Math.min(1, (d / (L1 + L2) - 0.5) / 0.35));
+    const ang = Math.PI / 2 - side * 0.22;
+    let ex = sh.x + L1 * Math.cos(ang) * (1 - k) + r.e.x * k - sh.x * k;
+    let ey = sh.y + L1 * Math.sin(ang) * (1 - k) + r.e.y * k - sh.y * k;
+    const L = Math.hypot(ex - sh.x, ey - sh.y) || 1;
+    ex = sh.x + ((ex - sh.x) * L1) / L; ey = sh.y + ((ey - sh.y) * L1) / L;
+    let wx = t.x, wy = t.y;
+    const fl = Math.hypot(wx - ex, wy - ey);
+    if (fl > L2) { wx = ex + ((wx - ex) * L2) / fl; wy = ey + ((wy - ey) * L2) / fl; }
+    return {e: {x: ex, y: ey}, w: {x: wx, y: wy}};
+  };
+  let r = one(arm.to);
+  if (arm.tip) {
+    for (let i = 0; i < 8; i++) {
+      const th = Math.atan2(r.w.y - r.e.y, r.w.x - r.e.x);
+      r = one({x: arm.to.x - arm.tip * Math.cos(th), y: arm.to.y - arm.tip * Math.sin(th)});
+    }
+  }
+  return r;
+};
 
 /** Arm drawn from a shoulder to a wrist target with a two-bone solve. One silhouette: an outline pass under a fill
  *  pass, so the sleeve reads as one tapered shape with a rounded elbow, a cuff and a hand with a thumb and fingers. */
-const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string}> = ({sh, arm, look, side, id}) => {
-  const {e, w} = ik(sh, arm.to, 150, 138, (arm.bend ?? 1) * side);
+const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string; grip?: boolean}> = ({sh, arm, look, side, id, grip = false}) => {
+  const {e, w} = solveArm(sh, arm, side);
   const th = (Math.atan2(w.y - e.y, w.x - e.x) * 180) / Math.PI;
   const hand = arm.hand || 'open';
   const item = arm.item || 'none';
@@ -104,6 +136,15 @@ const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string}> = 
       </g>
     );
   };
+  if (grip) {
+    return (
+      <g transform={`translate(${w.x} ${w.y}) rotate(${th})`}>
+        {handShape(6, out)}
+        {handShape(0, sk)}
+        <path d="M40 -10 L50 -10 M40 2 L50 2 M40 14 L50 14" stroke={out} strokeWidth={2.2} opacity={0.5} />
+      </g>
+    );
+  }
   return (
     <g>
       {shape(7, out)}
@@ -140,7 +181,7 @@ export type Pose = {left?: Arm; right?: Arm; lookX?: number; lookY?: number; smi
 
 /** A person drawn for this story, feet at (x, y), 720 px tall at s = 1. Arms reach for points given in the
  *  figure's own px (origin at the feet, y up negative); hands carry the stressed action. */
-export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pose: Pose; frame: number; id: string; legs?: boolean; handsOnly?: boolean}> = ({x, y, s = 1, look, pose, frame, id, legs = true, handsOnly = false}) => {
+export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pose: Pose; frame: number; id: string; legs?: boolean; handsOnly?: boolean; gripsOnly?: boolean}> = ({x, y, s = 1, look, pose, frame, id, legs = true, handsOnly = false, gripsOnly = false}) => {
   const out = '#0B0F16';
   const breathe = Math.sin(frame / 22) * 2.5;
   const lean = pose.lean || 0;
@@ -150,17 +191,17 @@ export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pos
   const right: Arm = pose.right || {to: {x: 120, y: -330}, hand: 'open'};
   const hx = 0, hy = -650 + breathe;
   const lx = Math.max(-1, Math.min(1, pose.lookX || 0)), ly = Math.max(-1, Math.min(1, pose.lookY || 0));
-  const blink = pose.blink ?? ((frame % 97) < 3);
+  const blink = pose.blink ?? (((frame + 40) % 97) < 3);
   const sm = pose.smile ?? 0.4;
   const brow = pose.brow ?? 0;
   const mo = pose.mouthOpen ?? 0;
   const hair = look.hair;
-  if (handsOnly) {
+  if (handsOnly || gripsOnly) {
     return (
       <g transform={`translate(${x} ${y}) scale(${s})`}>
         <g transform={`rotate(${lean} 0 -360)`}>
-          <ArmG sh={shL} arm={left} look={look} side={-1} id={`${id}-l`} />
-          <ArmG sh={shR} arm={right} look={look} side={1} id={`${id}-r`} />
+          <ArmG sh={shL} arm={left} look={look} side={-1} id={`${id}-l`} grip={gripsOnly} />
+          <ArmG sh={shR} arm={right} look={look} side={1} id={`${id}-r`} grip={gripsOnly} />
         </g>
       </g>
     );

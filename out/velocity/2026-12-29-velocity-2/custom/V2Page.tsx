@@ -7,45 +7,37 @@ import {House, Illo, Person, RESIDENT} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-// s2a: at her kitchen table she holds the draft up by its lower corners: its purpose sentence, quoted (claim C06).
-//      Her highlighter, already moving at the cut, finishes "intelligence (AI)" on "AI", then rises one line and runs
-//      across "machine learning", landing on "learning". Her hands work from below the lines, so no word is covered.
-const PX = 540, PY = 1500, PS = 1.5;
-const PG = {x: 170, y: 700, w: 740, h: 440};
+// s2a: at her kitchen table she holds the draft up by its side edges: its purpose sentence, quoted (claim C06),
+//      "machine learning" already marked in her highlighter and "artificial intelligence (AI)" in red. The red line
+//      pulses on "AI"; on "learning" she draws the page in toward her and us. Her hands stay on the margins.
+const PX = 540, PY = 1550, PS = 1.5;
+const PG = {x: 170, y: 690, w: 740, h: 430};
 const FS = 60;
 const LN = [
-  {t: 'The development of', y: 840},
-  {t: 'machine learning and', y: 912},
-  {t: 'artificial', y: 984},
-  {t: 'intelligence (AI)', y: 1056},
+  {t: 'The development of', y: 850},
+  {t: 'machine learning and', y: 922},
+  {t: 'artificial', y: 994},
+  {t: 'intelligence (AI)', y: 1066},
 ];
 const toFig = (x: number, y: number) => ({x: (x - PX) / PS, y: (y - PY) / PS});
-const cw = FS * 0.5; // serif advance per character, set exactly with textLength
+const cw = 30;
 
 const V2Page: React.FC<Props> = ({film, shot, frame}) => {
   const aF = wf(film, 'l2', 'AI');
   const lF = wf(film, 'l2', 'learning');
-  const x0 = PG.x + 44;
-  // stroke 1: under "intelligence (AI)", landing on "AI"
-  const s1 = landK(frame, aF, 0.3, EASE.inOut);
-  const s1x1 = x0 + 'intelligence (AI)'.length * cw;
-  // stroke 2: "machine learning", landing on "learning"
-  const s2 = landK(frame, lF, 0.45, EASE.inOut);
-  const s2x1 = x0 + 'machine learning'.length * cw;
-  const back = fromK(frame, lF + 4, 0.45, EASE.inOut);
-  let tip: {x: number; y: number};
-  if (frame < aF) tip = {x: lerp(x0 + 200, s1x1, s1), y: LN[3].y + 14};
-  else if (frame < lF - 14) {
-    const k = clamp01((frame - aF) / Math.max(1, lF - 14 - aF));
-    tip = {x: lerp(s1x1, x0, EASE.inOut(k)), y: lerp(LN[3].y + 14, LN[1].y + 14, EASE.inOut(k))};
-  } else tip = {x: lerp(x0, s2x1, s2), y: LN[1].y + 14};
-  tip = {x: lerp(tip.x, PG.x + 90, back), y: lerp(tip.y, PG.y + PG.h - 20, back)};
-  const wrist = {x: tip.x - 28 * PS, y: tip.y - 66 * PS};
+  const x0 = PG.x + 50;
+  const pulse = frame >= aF ? Math.exp(-(frame - aF) / 8) : 0;
+  const pull = landK(frame, lF, 0.4, EASE.inOut);   // she draws the page in, landing ON "learning"
+  const ps = 1 + 0.07 * pull, pdy = -26 * pull;
+  const cx = PG.x + PG.w / 2, cy = PG.y + PG.h / 2;
+  const P = (x: number, y: number) => ({x: cx + (x - cx) * ps, y: cy + (y - cy) * ps + pdy});
+  const hl0 = P(PG.x - 6, PG.y + 250), hr0 = P(PG.x + PG.w + 6, PG.y + 250);
   const pose = {
-    left: {to: toFig(wrist.x, wrist.y), hand: 'grip' as const, item: 'highlighter' as const, bend: -1},
-    right: {to: toFig(PG.x + PG.w - 40, PG.y + PG.h - 10), hand: 'grip' as const, bend: 1},
-    lookX: lerp(-0.6, 0.0, back), lookY: 1, smile: 0.15, brow: lerp(0.2, 0.7, s2),
+    left: {to: toFig(hl0.x - 30, hl0.y), hand: 'grip' as const, bend: -1},
+    right: {to: toFig(hr0.x - 20, hr0.y), hand: 'grip' as const, bend: -1},
+    lookX: 0, lookY: 1, smile: lerp(0.1, 0.25, pull), brow: lerp(0.2, 0.75, pull),
   };
+  const sw = 'machine learning'.length * cw;
   const tilt = Math.sin(frame / 40) * 0.5;
   const hl = (y: number, xa: number, xb: number) => <rect x={xa - 4} y={y - FS * 0.8} width={Math.max(0, xb - xa + 8)} height={FS * 1.0} fill={C.hi} opacity={0.8} />;
   return (
@@ -74,9 +66,9 @@ const V2Page: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={0} y={0} width={1080} height={1920} fill="url(#v2p-lamp)" />
         <Person x={PX} y={PY} s={PS} look={RESIDENT} pose={pose} frame={frame} id="res-p" legs={false} />
         {/* the table */}
-        <rect x={-40} y={1180} width={1160} height={760} fill="#6E4A31" />
-        {Array.from({length: 7}).map((_, i) => <line key={i} x1={-40} y1={1260 + i * 110} x2={1120} y2={1260 + i * 110} stroke="#4E321F" strokeWidth={4} />)}
-        <rect x={-40} y={1174} width={1160} height={14} fill="#8A6142" />
+        <rect x={-40} y={1140} width={1160} height={860} fill="#6E4A31" />
+        {Array.from({length: 8}).map((_, i) => <line key={i} x1={-40} y1={1220 + i * 110} x2={1120} y2={1220 + i * 110} stroke="#4E321F" strokeWidth={4} />)}
+        <rect x={-40} y={1134} width={1160} height={14} fill="#8A6142" />
         <g>
           <ellipse cx={900} cy={1420} rx={80} ry={22} fill="#000" opacity={0.3} />
           <rect x={840} y={1300} width={120} height={120} rx={14} fill="#3E7C8A" stroke="#0B0F16" strokeWidth={3} />
@@ -91,19 +83,19 @@ const V2Page: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={560} y={1560} width={260} height={40} rx={20} fill="#2A2A30" transform="rotate(6 690 1580)" />
         </g>
         {/* the page in her hands: the ordinance's own sentence */}
-        <g transform={`rotate(${tilt} ${PG.x + PG.w / 2} ${PG.y + PG.h / 2})`}>
+        <g transform={`translate(0 ${pdy}) translate(${cx} ${cy}) scale(${ps}) rotate(${tilt}) translate(${-cx} ${-cy})`}>
           <rect x={PG.x + 8} y={PG.y + 12} width={PG.w} height={PG.h} fill="#000" opacity={0.3} />
           <rect x={PG.x} y={PG.y} width={PG.w} height={PG.h} fill={C.paper} stroke="#B8AE98" strokeWidth={2} />
-          <text x={x0} y={PG.y + 66} fontFamily={SANS} fontSize={50} fontWeight={800} fill={C.paperInk} textLength={17 * 30} lengthAdjust="spacingAndGlyphs">ORDINANCE 2026-32</text>
-          <line x1={x0} y1={PG.y + 90} x2={PG.x + PG.w - 44} y2={PG.y + 90} stroke="#B8AE98" strokeWidth={3} />
-          {frame >= aF - 9 ? hl(LN[3].y, x0, lerp(x0, s1x1, frame >= aF ? 1 : s1)) : null}
-          {s2 > 0 ? hl(LN[1].y, x0, lerp(x0, s2x1, s2)) : null}
+          <text x={x0} y={PG.y + 62} fontFamily={SANS} fontSize={50} fontWeight={800} fill={C.paperInk} textLength={510} lengthAdjust="spacingAndGlyphs">ORDINANCE 2026-32</text>
+          <line x1={x0} y1={PG.y + 84} x2={PG.x + PG.w - 36} y2={PG.y + 84} stroke="#B8AE98" strokeWidth={3} />
+          {hl(LN[1].y, x0, x0 + sw)}
+          {pulse > 0.02 ? <rect x={x0 - 10} y={LN[2].y - FS * 0.85} width={'intelligence (AI)'.length * cw + 20} height={LN[3].y - LN[2].y + FS * 1.1} rx={10} fill="#B3261E" opacity={0.16 * pulse} /> : null}
           {LN.map((l, i) => (
             <text key={i} x={x0} y={l.y} fontFamily={SERIF} fontSize={FS} textLength={l.t.length * cw} lengthAdjust="spacingAndGlyphs"
               fill={i >= 2 ? '#B3261E' : C.paperInk} fontWeight={i >= 2 ? 800 : 400}>{l.t}</text>
           ))}
         </g>
-        <Person x={PX} y={PY} s={PS} look={RESIDENT} pose={pose} frame={frame} id="res-p2" handsOnly />
+        <Person x={PX} y={PY} s={PS} look={RESIDENT} pose={pose} frame={frame} id="res-p2" gripsOnly />
       </g>
       <Illo />
     </svg>

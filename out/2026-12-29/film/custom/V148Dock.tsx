@@ -18,6 +18,11 @@ const V148Dock: React.FC<Props> = ({film, shot, frame}) => {
   const lift = landK(frame, buyersF, 0.4);
   const reach = landK(frame, twF, 0.45);
   const pinned = frame >= twF;
+  // plan 5: on "fee" the near buyer lowers his clipboard and turns to the pinned notice, and the far buyer steps his arm
+  // back down from the post: real motion in the hold, no camera shake
+  const feeF = wf(film, 'l1', 'fee');
+  const turn = landK(frame, feeF, 0.6);
+  const back = fromK(frame, feeF, 0.7);
   const push = EASE.standard(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
   const s = 1 + 0.04 * push;
   const H = 780;
@@ -41,8 +46,8 @@ const V148Dock: React.FC<Props> = ({film, shot, frame}) => {
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           {/* the far buyer pins the notice on "twenty" */}
           <Fig id="b2" x={760} y={1050} s={1.24} face={-1}
-            pose={{cap: true, breath: frame, stance: 0.5, lean: 4 - 10 * reach, head: 4 + 16 * reach, turn: 0.4,
-              rS: 25 + 125 * reach, rE: 40 - 34 * reach, lS: -10 + 8 * reach, lE: 20, item: pinned ? 'none' : 'page'}} />
+            pose={{cap: true, breath: frame, stance: 0.5, lean: 4 - 10 * reach + 6 * back, head: 4 + 16 * reach - 12 * back, turn: 0.4,
+              rS: 25 + 125 * reach - 145 * back, rE: 40 - 34 * reach + 14 * back, lS: -10 + 8 * reach, lE: 20, item: pinned ? 'none' : 'page'}} />
           {pinned ? (
             <g>
               <rect x={616} y={576} width={258} height={198} fill={C.paper} />
@@ -54,8 +59,8 @@ const V148Dock: React.FC<Props> = ({film, shot, frame}) => {
           ) : null}
           {/* the near buyer, leaning on the rail, turns and lifts his clipboard on "buyers" */}
           <Fig id="b1" x={300} y={1236} s={1.72} face={1}
-            pose={{cap: true, breath: frame + 30, stance: 0.6, lean: 10 - 12 * lift, head: -16 + 26 * lift, turn: 0.7 * lift,
-              rS: 40 + 58 * lift, rE: 70 - 30 * lift, lS: 30 - 36 * lift, lE: 50 - 40 * lift, item: 'clipboard'}} />
+            pose={{cap: true, breath: frame + 30, stance: 0.6, lean: 10 - 12 * lift + 8 * turn, head: -16 + 26 * lift - 18 * turn, turn: 0.7 * lift - 0.5 * turn,
+              rS: 40 + 20 * lift - 30 * turn, rE: 70 + 30 * lift - 60 * turn, lS: 30 - 36 * lift, lE: 50 - 40 * lift, item: 'clipboard'}} />
         </svg>
         {L.body}
       </div>

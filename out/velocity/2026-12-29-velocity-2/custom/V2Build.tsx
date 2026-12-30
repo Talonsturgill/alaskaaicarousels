@@ -3,22 +3,22 @@ import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {C, fromK, lerp, rnd, wf} from './V2Kit';
-import {Tag} from './V2Parts';
+import {Illo, Tag} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s2b: far across dark water, tower cranes swing and windowless data center halls rise one after another
 //      (the centre hall tops out on "building"); NO SITKA PROJECT NAMED seats on "draft". No place is named.
 const HALLS = [
-  {x: 60, w: 210, h: 210, word: 'growth'}, {x: 300, w: 250, h: 250, word: 'building'}, {x: 580, w: 230, h: 230, word: 'data'},
-  {x: 840, w: 220, h: 220, word: 'centers'}, {x: 1090, w: 240, h: 240, word: 'says'},
+  {x: 40, w: 220, h: 300, word: 'growth'}, {x: 330, w: 260, h: 360, word: 'building'}, {x: 660, w: 240, h: 320, word: 'data'},
+  {x: 970, w: 230, h: 300, word: 'centers'}, {x: 1270, w: 250, h: 340, word: 'says'},
 ];
-const BASE = 930;
+const BASE = 1100;
 
 const V2Build: React.FC<Props> = ({film, shot, frame}) => {
   const dF = wf(film, 'l2', 'draft');
   const k = EASE.inOut(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
-  const camX = lerp(0, -230, k);
+  const camX = lerp(0, -420, k);
   const n = fromK(frame, dF, 0.35);
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
@@ -45,22 +45,27 @@ const V2Build: React.FC<Props> = ({film, shot, frame}) => {
           const hh = h.h * r;
           const top = BASE - 20 - hh;
           const done = rise >= 1;
-          // the crane beside each hall swings its jib in and lowers the last roof unit as the hall tops out
-          const cx = h.x + h.w + 30;
-          const jib = lerp(-0.6, 0.15, EASE.inOut(clamp01((frame - (tw - 30)) / 24))) + Math.sin(frame / 25 + i) * 0.03;
-          const jl = 260;
-          const jx = cx + Math.cos(Math.PI + jib) * 0 - jl * Math.cos(jib);
-          const hookX = cx - jl * 0.8 * Math.cos(jib);
-          const hookY = done ? lerp(top - 40, BASE - 480, fromK(frame, tw, 0.6)) : top - 40;
+          // the tower crane beside each hall slews its jib and lowers the last roof unit as the hall tops out
+          const cx = h.x + h.w + 34;
+          const mastTop = BASE - 600 - (i % 3) * 50;
+          const slew = lerp(0.95, 0.12, EASE.inOut(clamp01((frame - (tw - 34)) / 26))) + Math.sin(frame / 25 + i) * 0.04;
+          const jl = 220 * Math.cos(slew);
+          const crane = i % 2 === 0;
+          const hookX = cx - jl * 0.85;
+          const hookY = done ? lerp(top - 30, mastTop + 60, fromK(frame, tw, 0.7)) : top - 30;
           return (
             <g key={i}>
-              {/* crane mast and jib */}
-              <rect x={cx - 10} y={BASE - 520} width={20} height={500} fill="#E3A63A" stroke="#0B0F16" strokeWidth={2} />
-              {Array.from({length: 12}).map((_, j) => <line key={j} x1={cx - 10} y1={BASE - 520 + j * 42} x2={cx + 10} y2={BASE - 498 + j * 42} stroke="#7A5A1E" strokeWidth={3} />)}
-              <line x1={cx + 70} y1={BASE - 520} x2={jx} y2={BASE - 520 - jl * Math.sin(jib) * 0.2} stroke="#E3A63A" strokeWidth={12} strokeLinecap="round" />
-              <rect x={cx + 50} y={BASE - 540} width={50} height={30} fill="#6C7688" />
-              <line x1={hookX} y1={BASE - 516} x2={hookX} y2={hookY} stroke="#11151C" strokeWidth={3} />
-              <rect x={hookX - 30} y={hookY} width={60} height={26} fill={done ? '#11151C' : '#8A97A8'} opacity={done ? 0.0 : 1} />
+              {crane ? <g>
+              <rect x={cx - 11} y={mastTop} width={22} height={BASE - 20 - mastTop} fill="#E3A63A" stroke="#0B0F16" strokeWidth={2} />
+              {Array.from({length: 15}).map((_, j) => <line key={j} x1={cx - 11} y1={mastTop + j * 42} x2={cx + 11} y2={mastTop + 22 + j * 42} stroke="#7A5A1E" strokeWidth={3} />)}
+              <rect x={cx - jl} y={mastTop - 8} width={jl + 90} height={16} fill="#E3A63A" stroke="#0B0F16" strokeWidth={2} />
+              <path d={`M${cx} ${mastTop - 50} L${cx - jl} ${mastTop - 8} M${cx} ${mastTop - 50} L${cx + 90} ${mastTop - 8}`} stroke="#7A5A1E" strokeWidth={3} />
+              <rect x={cx - 6} y={mastTop - 54} width={12} height={46} fill="#E3A63A" />
+              <rect x={cx + 54} y={mastTop + 8} width={40} height={34} fill="#6C7688" stroke="#0B0F16" strokeWidth={2} />
+              <rect x={cx - 26} y={mastTop + 8} width={34} height={30} fill="#BFD3E0" stroke="#0B0F16" strokeWidth={2} />
+              <line x1={hookX} y1={mastTop + 8} x2={hookX} y2={hookY} stroke="#11151C" strokeWidth={3} />
+              {!done ? <rect x={hookX - 34} y={hookY} width={68} height={26} fill="#8A97A8" stroke="#0B0F16" strokeWidth={2} /> : <path d={`M${hookX - 8} ${hookY} q 8 16 16 0`} stroke="#11151C" strokeWidth={3} fill="none" />}
+              </g> : null}
               {/* the hall: windowless, ribbed, rooftop fans spinning once it is done */}
               {hh > 2 ? (
                 <g>
@@ -78,7 +83,7 @@ const V2Build: React.FC<Props> = ({film, shot, frame}) => {
               ) : null}
               {/* reflection */}
               {hh > 2 ? <rect x={h.x} y={BASE + 6} width={h.w} height={hh * 0.8} fill="#5E6C80" opacity={0.18} /> : null}
-              <rect x={cx - 10} y={BASE + 6} width={20} height={300} fill="#E3A63A" opacity={0.1} />
+              {crane ? <rect x={cx - 10} y={BASE + 6} width={20} height={300} fill="#E3A63A" opacity={0.1} /> : null}
             </g>
           );
         })}
@@ -89,8 +94,9 @@ const V2Build: React.FC<Props> = ({film, shot, frame}) => {
         const x = ((rnd(i) * 1300 + frame * (1 + rnd(i + 5))) % 1300) - 110;
         return <rect key={i} x={x} y={y} width={60 + rnd(i + 2) * 120} height={4} fill="#9CB0CC" opacity={0.12 + 0.12 * rnd(i + 7)} />;
       })}
+      <Illo />
       <g opacity={n} transform={`translate(0 ${(1 - n) * 14})`}>
-        <Tag x={150} y={420} text="NO SITKA PROJECT NAMED" size={54} color={C.gold} />
+        <Tag x={150} y={560} text="NO SITKA PROJECT NAMED" size={54} color={C.gold} />
       </g>
     </svg>
   );

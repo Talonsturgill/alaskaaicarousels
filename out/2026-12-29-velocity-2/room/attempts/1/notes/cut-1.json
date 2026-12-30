@@ -1,0 +1,51 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-29-velocity-2/reel.mp4",
+ "sha256": "841f575143b13721647d3ca0df367b01718c1822b3f0a2c79689d8b10e58811a",
+ "voice_only_sha256": "fbc0f922d15cd01662f6166ff19a24a89ae341f2ca0461e14017119f620b1f80",
+ "voice_only": "out/velocity/2026-12-29-velocity-2/reel_voice_only.mp4",
+ "square_sha256": null,
+ "square": null,
+ "plan_sha": "0dba946486f81d7585da80a5ca2dab5f4519a905cbc8adc4168d1540298dfd2e",
+ "voice_sha": "4788f72157b2410452fd6ed3c5efa31f260878f6cafdea6ceade8b058c0e6cd0",
+ "total": 74,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.987,
+ "fixes": [
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (By 3.0s (judge/f0070.png, 2.333s) the voice has said only 'One hundred to three hundred homes can run on one megawatt'. Sitka is first heard at about 3.5s (f0105.png), and data centers and the pause come at 8.2s and 18.2s. Muted at 3s the frame shows a woman on a porch, then rows of houses with 100 TO 300 HOMES and a falling 1 MW block. Q1 (what is this about, in one specific sentence) and Q3 (what question am I waiting on) both fail. The plan's hook_question 'Why would Sitka pause data centers?' is not open until l2 and l3. Q4 passes (a face at frame 0, f0000.png))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l4 (17.3 to 22.62s) carries three facts: the pause on each permit, electric service requests included, and 12 months. l5 (23.32 to 27.94s) carries two: the Assembly decides, and the final reading is January 12th. The handoff concedes l1 lost this item at preflight)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s2b, 6.7 to 10.7s (f0210.png, f0280.png): windowless halls and cranes under 'building data centers' say data centers and show data centers. The only addition is the text label NO SITKA PROJECT NAMED at 9.63s (f0315.png), not anything in the picture. s5b's promised addition (her finger on the date) does not happen: at f0840.png (28.0s) her hand points at her own hip)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s5b's verb 'taps the date on her notice' (peak 27.52s) is not played. At f0840.png (28.0s) her forearm crosses in front of the notice and the finger points down and right at her own hip, away from JAN. 12, and the ring draws by itself. The same pose stands in for 'flips her porch switch' at s1a (f0035.png, 1.167s), and no switch is seen to flip. The clerk's arms in s4b (f0630.png, f0665.png) bend into an impossible chicken wing, so the stamp action reads as broken)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (At f0070.png (2.333s) the 1 MW block falls behind the still-seated 100 TO 300 HOMES label, so two focal elements share one spot and '1MW' is hidden 0.15s before 'megawatt' (2.48s). At f0665.png and f0700.png (22.17 to 23.33s) the clerk's stamp arm rises through the MONTHS tag while the 12 ring holds, so three things compete on one hold)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-30T11:11:42Z"
+}

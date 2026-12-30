@@ -30,6 +30,18 @@ const V148Chain: React.FC<Props> = ({film, shot, frame}) => {
         </div>
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        {/* the plate's top edge fades into the ground (no hard band), as on the payoff */}
+        <defs>
+          <linearGradient id="chtop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={C.plate} stopOpacity={1} />
+            <stop offset="0.35" stopColor={C.plate} stopOpacity={1} />
+            <stop offset="1" stopColor={C.plate} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <rect x={0} y={0} width={1080} height={300} fill="url(#chtop)" />
+        {/* the footnote from the notice rides at the top: the leader's source */}
+        <rect x={124} y={252} width={640} height={78} fill={C.plate} stroke={C.gold} strokeWidth={2} />
+        <text x={146} y={308} fontFamily={MONO} fontSize={48} fontWeight={700} fill={C.snow}><tspan fill={C.gold}>AI</tspan>{TXT.slice(2)}</text>
         {lead > 0 ? <line x1={lx} y1={ly} x2={lx + (ex - lx) * lead} y2={ly + (ey - ly) * lead} stroke={C.gold} strokeWidth={3} /> : null}
         {lead >= 1 ? <circle cx={ex} cy={ey} r={9} fill={C.snow} stroke={C.gold} strokeWidth={3} /> : null}
         <g opacity={lab} transform={`translate(0 ${(1 - lab) * 12})`}>

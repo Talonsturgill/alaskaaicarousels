@@ -22,14 +22,17 @@ const V148Lag: React.FC<Props> = ({film, shot, frame}) => {
   const janF = wf(film, 'l2', 'January');
   const check = landK(frame, billF, 0.3);
   const checkOff = fromK(frame, janF, 0.4);
-  const watch = check; // he keeps his eyes on the watch: no swap back
+  // he reads the watch until the bill is under way, then on "out" lowers it and looks up to follow the bill along the year
+  const look = landK(frame, wf(film, 'l2', 'out'), 0.5);
+  const watch = check * (1 - look);
   const fill = EASE.inOut(clamp01((frame - waitsF) / Math.max(1, invF - sec(0.1) - waitsF)));
   const travel = EASE.inOut(clamp01((frame - invF) / Math.max(1, janF - invF)));
   const arrived = frame >= janF;
   const date = landK(frame, janF, 0.2);
   const ex = dx(0) + (dx(379) - dx(0)) * travel;
   const s = 1 + 0.02 * EASE.standard(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
-  const L = lamp(frame, {show: true, id: 'lag', px: 420, py: 760, len: 120, amp: 20, period: 2.8, r: 520, op: 0.34});
+  // plan 5: no lamp (P4). The knee bounces once on "waits" and then the figure holds still.
+  const kb = frame >= waitsF && frame < waitsF + sec(0.4) ? 9 * Math.sin(Math.PI * (frame - waitsF) / sec(0.4)) : 0;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: C.plate, overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${s})`, transformOrigin: '700px 900px'}}>
@@ -37,19 +40,15 @@ const V148Lag: React.FC<Props> = ({film, shot, frame}) => {
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           <path d="M-40 1080 L1120 1080 L1120 1920 L-40 1920 Z" fill="#0B141D" />
           <path d="M-40 1080 L1120 1080" stroke={C.lip} strokeWidth={1.5} opacity={0.6} />
-          {/* a gallows post for the lamp, the crate, and the waiting buyer under the far end of the year */}
-          <path d="M330 1080 L330 760 L420 760" fill="none" stroke="#3A4A55" strokeWidth={8} />
         </svg>
-        {L.glow}
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           <rect x={580} y={1077} width={306} height={173} fill="#13202B" stroke={C.lip} strokeWidth={2} />
           <line x1={580} y1={1163} x2={886} y2={1163} stroke={C.lip} strokeWidth={1} opacity={0.5} />
           {/* seated, elbows on knees, facing the start of the year; on "bill" he lifts his wrist and looks at it */}
-          <Fig id="b1l" x={760} y={1250 - (frame >= waitsF ? 7 * Math.abs(Math.sin((frame - waitsF) / 2.2)) : 0)} s={1.8} face={-1}
-            pose={{cap: true, sit: 1, breath: frame, lean: 22 - 8 * watch, head: -18 + 4 * watch - 2 * (1 - watch), turn: 0.3,
-              lS: 52 + 62 * watch, lE: 70 + 40 * watch, rS: 40, rE: 64, item: 'none', watch: true}} />
+          <Fig id="b1l" x={760} y={1250 - kb} s={1.8} face={-1}
+            pose={{cap: true, sit: 1, breath: frame, lean: 22 - 8 * watch, head: -18 + 4 * watch - 2 * (1 - watch) + 26 * look, turn: 0.3,
+              lS: 52 + 8 * watch, lE: 70 + 22 * watch, rS: 30, rE: 30, item: 'none', watch: true}} />
         </svg>
-        {L.body}
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         {/* the track */}

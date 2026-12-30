@@ -4,13 +4,13 @@ import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {AK_GEO_PATH, akProject} from '../../lib/akgeo';
 import {C, SANS, fromK, landK, lerp, rnd, wf} from './V2Kit';
-import {Tag} from './V2Parts';
+import {Illo, Tag} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s3a: Alaska in code (akgeo). The pin drops on Sitka (gazetteer gnis 1414736: 57.0530556 N, 135.33 W) on
 //      "Sitka's"; a closed ring draws around it on "island" with no line leaving it; ISLANDED MICROGRID seats.
-const MX = -40, MY = 470, MW = 1000;
+const MX = -260, MY = 560, MW = 1200;
 const SITKA: [number, number] = [-135.33, 57.0530556];
 
 const V2Map: React.FC<Props> = ({film, shot, frame}) => {
@@ -20,7 +20,7 @@ const V2Map: React.FC<Props> = ({film, shot, frame}) => {
   const pin = landK(frame, sF, 0.3, EASE.accel);
   const bounce = frame >= sF ? Math.exp(-(frame - sF) / 5) * Math.sin((frame - sF) / 2) * 10 : 0;
   const ring = landK(frame, iF, 0.5, EASE.inOut);
-  const lbl = fromK(frame, iF + 8, 0.35);
+  const lbl = fromK(frame, wf(film, 'l3', 'grid'), 0.35);
   const k = EASE.inOut(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
   const zs = lerp(1, 1.22, k);
   const s = MW / 1000;
@@ -55,8 +55,9 @@ const V2Map: React.FC<Props> = ({film, shot, frame}) => {
           <text x={px - 40} y={py - 68} textAnchor="end" fontFamily={SANS} fontSize={60} fontWeight={800} fill={C.snow}>SITKA</text>
         </g>
       </g>
+      <Illo />
       <g opacity={lbl} transform={`translate(0 ${(1 - lbl) * 14})`}>
-        <Tag x={150} y={1080} text="ISLANDED MICROGRID" size={58} color={C.gold} />
+        <Tag x={150} y={560} text="ISLANDED MICROGRID" size={58} color={C.gold} />
       </g>
     </svg>
   );

@@ -1,0 +1,29 @@
+
+Error: Maximum for --concurrency is 4 (number of cores on this system)
+    at Object.resolveConcurrency (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/renderer/dist/get-concurrency.js:20:15)
+    at getRenderDefaults (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/get-render-defaults.js:16:52)
+    at bundleOnCli (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/setup-cache.js:159:69)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async bundleOnCliOrTakeServeUrl (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/setup-cache.js:35:21)
+    at async renderVideoFlow (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/render-flows/render.js:140:53)
+    at async render (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/render.js:122:5)
+    at async cli (/home/user/velocity-worktree/out/velocity/engine-v2/video-engine/node_modules/@remotion/cli/dist/index.js:95:13)
+Traceback (most recent call last):
+  File "/home/user/velocity-worktree/scripts/video_kit.py", line 859, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/velocity-worktree/scripts/video_kit.py", line 847, in main
+    print(render(a.engine, a.film, a.out, a.concurrency))
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/velocity-worktree/scripts/video_kit.py", line 569, in render
+    remotion(engine, ["render", "src/kit-index.ts", "PlanFilm", str(out.resolve()), f"--props={film.resolve()}",
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      "--codec=h264", "--crf=18", f"--concurrency={concurrency}", "--muted"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/velocity-worktree/scripts/video_kit.py", line 515, in remotion
+    subprocess.run(["npx", "remotion", *args], cwd=engine, env=browser_env(), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['npx', 'remotion', 'render', 'src/kit-index.ts', 'PlanFilm', '/home/user/velocity-worktree/out/velocity/2026-12-29-velocity-2/render/silent.mp4', '--props=/home/user/velocity-worktree/out/velocity/2026-12-29-velocity-2/film.json', '--codec=h264', '--crf=18', '--concurrency=6', '--muted']' returned non-zero exit status 1.

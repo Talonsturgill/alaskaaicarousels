@@ -59,13 +59,17 @@ const V148Rings: React.FC<Props> = ({film, shot, frame}) => {
     );
   }
   // s6-b, the payoff hold, then the hard match cut into frame 0
+  // One signal per word (plan 5). "pending": only the clause lands, with the chime. "availability": the five rings
+  // turn dashed and start to turn. "staff": the official lowers her hand and drops her eyes to the clause.
+  // "resources": the underline. Each change sits at least 6 frames from the next.
+  const avF = wf(film, 'l6', 'availability');
   const penF = wf(film, 'l6', 'pending');
+  const staffF = wf(film, 'l6', 'staff');
   const resF = wf(film, 'l6', 'resources');
-  // she presented the row in s6-a; on "pending" she lowers her hand and drops her eyes to the clause
-  const drop = landK(frame, penF, 0.45);
+  const drop = landK(frame, staffF, 0.3);
   const cl = landK(frame, penF, 0.22);
-  const dash = fromK(frame, penF, 0.5);
-  const spin = frame >= penF ? -(frame - penF) * 2.4 : 0; // the dashed rings turn like a wait: pending
+  const dash = fromK(frame, avF, 0.4);
+  const spin = frame >= avF ? -(frame - avF) * 2.4 : 0; // the dashed rings turn like a wait: pending
   const breathe = 1 + 0.008 * Math.sin((frame - shot.from) / 18);
   const XS = [180, 325, 470, 615, 760];
   const LP = lamp(frame, {id: 'r6b', px: 470, py: 120, len: 80, amp: 20, period: 3.2, r: 640, op: 0.2});
@@ -96,7 +100,7 @@ const V148Rings: React.FC<Props> = ({film, shot, frame}) => {
         </g>
         <Fig id="nm6b" x={968} y={1240} s={1.7} face={-1}
           pose={{tie: true, breath: frame, stance: 0.4, lean: 8 - 4 * drop, head: 6 - 22 * drop, turn: 0.6,
-            lS: 60 - 62 * drop, lE: 10 + 6 * drop, rS: 6, rE: 14, coat: '#121E2B'}} />
+            lS: 25 - 27 * drop, lE: 10 + 6 * drop, rS: 6, rE: 14, coat: '#121E2B'}} />
       </svg>
       {LP.glow}
       {LP.body}

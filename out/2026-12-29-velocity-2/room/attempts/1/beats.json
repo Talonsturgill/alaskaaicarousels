@@ -1,0 +1,69 @@
+{
+ "payoff_frame": "The Sitka island grid from frame 0 returns with its homes lit, the 12-month calendar shows the pause with January 12th marked for final reading, the Assembly gavel rests unstruck (no outcome shown), and the camera settles back on frame 0 for the loop.",
+ "safe_box_check": "Run the safe-box check on BOTH cuts (9:16 and the kit's square or 4:5): every label, caption line, number and stamp inside the platform safe box and inside its own border, captions ON and synced in both.",
+ "beats": [
+  {
+   "id": "B1",
+   "lines": [
+    0
+   ],
+   "summary": "Sitka's draft law finds one megawatt can serve 100 to 300 homes, so a resident's lit house is the unit of the story.",
+   "traces_to": [
+    "C09",
+    "C01"
+   ],
+   "link_to_next": "BUT",
+   "picture": "Cold open on a Sitka street of houses at dusk; a resident (35 percent of frame or more) flips a switch and homes light one by one as a counter climbs 100 to 300 against a single 1 MW block; on-screen credit 'Sitka draft ordinance, finding B'. No bar lengths beyond the 1 MW block and the 100 to 300 range."
+  },
+  {
+   "id": "B2",
+   "lines": [
+    1
+   ],
+   "summary": "But the ordinance itself says AI and machine learning spurred rapid growth in data center building.",
+   "traces_to": [
+    "C06"
+   ],
+   "link_to_next": "THEREFORE",
+   "picture": "The ordinance page slides in and the purpose sentence highlights word by word on 'AI' and 'machine learning' (real quoted text, lettered cleanly); no AI company, no server farm in Sitka, no invented project."
+  },
+  {
+   "id": "B3",
+   "lines": [
+    2
+   ],
+   "summary": "So on Sitka's islanded, all-hydro grid, one data center could use capacity existing homes need.",
+   "traces_to": [
+    "C07",
+    "C09"
+   ],
+   "link_to_next": "THEREFORE",
+   "picture": "Code map: Sitka plotted from assets/geo/ak-gazetteer.json (gnis 1414736) via geo_check.py, its grid drawn as one closed island loop fed by a hydro icon, no line to the mainland; a hypothetical 'one data center' outline (labeled 'could', dashed) pulls the home lights dim. No transmission network art, no bus graph, unlike velocity-1."
+  },
+  {
+   "id": "B4",
+   "lines": [
+    3
+   ],
+   "summary": "That's why the ordinance would pause every data center application, an electric service request included, for 12 months.",
+   "traces_to": [
+    "C10",
+    "C05"
+   ],
+   "link_to_next": "BUT",
+   "picture": "A city clerk (35 percent of frame or more) stamps PAUSED on a data center application and an electric service request; a 12-month calendar ring fills; stamp sits inside its border. The word is pause or moratorium, never ban."
+  },
+  {
+   "id": "B5",
+   "lines": [
+    4
+   ],
+   "summary": "Now the Assembly decides, with the ordinance on its December 29th agenda for first reading and its final reading scheduled for January 12th.",
+   "traces_to": [
+    "C02",
+    "C03"
+   ],
+   "picture": "Payoff hold after the 0.7 s pause: Assembly chamber, gavel resting unstruck, agenda card 'Dec. 29 first reading' and calendar mark 'Jan. 12 final reading'; no outcome shown; camera settles back to frame 0's lit homes for the loop."
+  }
+ ]
+}

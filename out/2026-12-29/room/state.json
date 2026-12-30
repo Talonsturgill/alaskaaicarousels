@@ -3,10 +3,10 @@
  "version": 1,
  "edition": "2026-12-29",
  "lane": "deck",
- "round": "render",
+ "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
  "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
  "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
@@ -28,7 +28,45 @@
   "released_at_cap": true,
   "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)"
  },
- "final": {},
+ "final": {
+  "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16": {
+   "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+   "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+   "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+   "total": 81,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-30T11:08:44Z",
+   "released_at_cap": true,
+   "review_round": 3
+  },
+  "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6": {
+   "sha256": "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6",
+   "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+   "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+   "total": 81,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-30T11:08:44Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "voice_only",
+   "film_sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+  },
+  "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8": {
+   "sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8",
+   "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+   "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+   "total": 81,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-30T11:08:44Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "square",
+   "film_sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+  }
+ },
  "history": [
   {
    "at": "2026-12-30T06:42:58Z",
@@ -256,10 +294,37 @@
     "P4"
    ],
    "review_round": 2
+  },
+  {
+   "at": "2026-12-30T11:08:44Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+   "total": 81,
+   "hard": [],
+   "review_round": 3
   }
  ],
- "review_round": 2,
- "cuts": [],
+ "review_round": 3,
+ "cuts": [
+  {
+   "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+   "video": "out/2026-12-29/film/reel148.mp4",
+   "voice_only_sha256": "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6",
+   "voice_only": "out/2026-12-29/film/reel148_pin.mp4",
+   "square_sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8",
+   "square": "out/2026-12-29/film/reel148_square.mp4",
+   "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+   "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+   "total": 81,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 3,
+   "at": "2026-12-30T11:08:43Z",
+   "fixes": 5,
+   "scored": true
+  }
+ ],
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "832186d26e7148a2e67077a01ddc07d29ec04660019a373d5144f2da92e260b3",

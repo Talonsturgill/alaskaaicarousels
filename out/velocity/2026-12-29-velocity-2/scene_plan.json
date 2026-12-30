@@ -3,7 +3,7 @@
  "edition": "2026-12-29-velocity-2",
  "fps": 30,
  "proposition": "Sitka's draft law finds one megawatt runs 100 to 300 homes, so on an island grid run all on hydro it would pause data center permits for 12 months, and the Assembly decides.",
- "payoff_frame": "The resident circles JAN. 12 on the notice by her door on the lit street from frame 0, and the street holds.",
+ "payoff_frame": "The resident taps JAN. 12 on the notice by her door on the lit street from frame 0, and the street holds.",
  "hook_question": "Why would Sitka pause data centers?",
  "hook_answered_at_s": 15.537,
  "voice": {
@@ -64,10 +64,10 @@
       {
        "shot_id": "s1a",
        "start_s": 0.0,
-       "duration_s": 2.3,
+       "duration_s": 2.2,
        "purpose": "Puts a Sitka home and what it runs on in front of the viewer first",
-       "what_the_viewer_sees": "A Sitka street of wooden houses at dusk under a spruce ridge; a resident on her porch flips the switch on 'homes', her porch lamp and windows bloom, her heat pump fan spins, and the glow runs down the street; 100 TO 300 HOMES seats, then HEAT, LIGHT, POWER.",
-       "what_it_adds_beyond_the_words": "What a home on this grid runs on: heat, light and power, on a real Southeast street of wooden houses.",
+       "what_the_viewer_sees": "A Sitka street of wooden houses at dusk under a spruce ridge; the notice by her door reads SITKA DRAFT LAW, DATA CENTER PAUSE from frame 0; the resident reaches over and flips her porch switch up on 'homes', her porch lamp and windows bloom, her heat pump fan spins, and the glow runs down the street; 100 TO 300 HOMES seats.",
+       "what_it_adds_beyond_the_words": "Whose story and what is at stake before the number lands: a Sitka draft law to pause data centers, and the heat, light and power of the home it protects.",
        "action": {
         "who": "resident",
         "verb": "flips her porch switch",
@@ -88,16 +88,15 @@
        ],
        "props_and_labels": [
         {
+         "id": "notice0",
+         "carries_words": "homes",
+         "text_on_screen": "SITKA DRAFT LAW, DATA CENTER PAUSE"
+        },
+        {
          "id": "lbl-range",
          "carries_words": "one hundred to three hundred homes",
          "text_on_screen": "100 TO 300 HOMES",
          "at_s": 0.783
-        },
-        {
-         "id": "lbl-stake",
-         "carries_words": "homes can run",
-         "text_on_screen": "HEAT, LIGHT, POWER",
-         "at_s": 1.617
         },
         {
          "id": "street",
@@ -128,11 +127,11 @@
       },
       {
        "shot_id": "s1b",
-       "start_s": 2.3,
-       "duration_s": 2.8333,
+       "start_s": 2.2,
+       "duration_s": 3.0,
        "purpose": "Shows the unit the draft measures in: one megawatt block feeding a whole neighborhood",
-       "what_the_viewer_sees": "Rows of lit homes recede toward the ridge; one power block marked 1 MW drops into its slot on 'megawatt' and its glow runs out along the lines through every row; SITKA DRAFT ORDINANCE, FINDING B seats as the source.",
-       "what_it_adds_beyond_the_words": "Where the number comes from: Finding B of Sitka's draft ordinance, and what one block feeds.",
+       "what_the_viewer_sees": "Rows of lit homes recede toward the ridge, seen from above; one power block marked 1 MW drops toward the camera into its slot on 'megawatt', clear of the 100 TO 300 HOMES label, and its glow runs out along the lines through every row; SITKA DRAFT LAW, DATA CENTER PAUSE holds at the foot of the frame from the cut.",
+       "what_it_adds_beyond_the_words": "What one block feeds, and that the number comes from the draft law that would pause data centers.",
        "action": {
         "who": "1 MW block",
         "verb": "drops into its slot and lights the rows",
@@ -154,8 +153,7 @@
         {
          "id": "lbl-src",
          "carries_words": "Sitka's draft law finds",
-         "text_on_screen": "SITKA DRAFT ORDINANCE, FINDING B",
-         "at_s": 3.317
+         "text_on_screen": "SITKA DRAFT LAW, DATA CENTER PAUSE"
         }
        ],
        "camera": {
@@ -193,14 +191,14 @@
      "shots": [
       {
        "shot_id": "s2a",
-       "start_s": 5.1333,
-       "duration_s": 1.5667,
+       "start_s": 5.2,
+       "duration_s": 1.5,
        "purpose": "Shows the resident reading the draft's own reason, with AI named in its words",
-       "what_the_viewer_sees": "At her kitchen table under the lamp she holds the draft's Purpose page up to read; the line artificial intelligence (AI) is set in red, and her highlighter runs across machine learning on 'learning'.",
+       "what_the_viewer_sees": "At her kitchen table under the lamp she holds the draft up by its edges; artificial intelligence (AI) is set in red and pulses on 'AI', machine learning is marked in highlighter, and she draws the page in toward us on 'learning'.",
        "what_it_adds_beyond_the_words": "The reason is the ordinance's own sentence, quoted, not ours: ORDINANCE 2026-32, PURPOSE.",
        "action": {
         "who": "resident",
-        "verb": "runs her highlighter across the words",
+        "verb": "draws the page in toward her",
         "peak_s": 6.23,
         "peak_word": "learning"
        },
@@ -208,12 +206,12 @@
         {
          "cast_id": "resident",
          "acts_on_words": "learning",
-         "verb": "runs her highlighter across the words",
+         "verb": "draws the page in toward her",
          "peak_s": 6.23,
          "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
          "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need.",
          "entrance": "E1",
-         "entrance_why": "Already seated with the page up, highlighter ready, when the cut lands"
+         "entrance_why": "Already seated with the page held up when the cut lands"
         }
        ],
        "props_and_labels": [
@@ -224,7 +222,8 @@
         },
         {
          "id": "hl",
-         "carries_words": "machine learning"
+         "carries_words": "machine learning",
+         "text_on_screen": "MACHINE LEARNING"
         }
        ],
        "camera": {
@@ -233,7 +232,7 @@
         "motivated_by": "Leaning in toward the line she marks",
         "easing": "inOut"
        },
-       "carry_into_next_cut": "Her highlighter keeps moving right across the cut, and the horizon's cranes swing the same way.",
+       "carry_into_next_cut": "The page is still coming toward us at the cut, and the horizon's cranes are already slewing.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "AI and machine learning",
@@ -244,20 +243,37 @@
        "shot_id": "s2b",
        "start_s": 6.7,
        "duration_s": 4.0,
-       "purpose": "Shows what rapid growth in building data centers looks like, away from Sitka",
-       "what_the_viewer_sees": "Far across dark water, cranes swing and windowless data center halls rise one after another along a shore with no Sitka in sight; NO SITKA PROJECT NAMED seats on 'draft'.",
-       "what_it_adds_beyond_the_words": "The growth is elsewhere: the draft names no Sitka project and no company.",
+       "purpose": "Shows the data center growth already reaching Alaska towns that paused it",
+       "what_the_viewer_sees": "Alaska drawn in code, its coast still tracing as the cut lands; a gold pin with a pause mark drops on Houston on 'growth' and another on Petersburg on 'building', each with its gazetteer label; PAUSES ADOPTED seats on 'data' and NO SITKA PROJECT NAMED on 'draft'; the map pushes in toward Southeast.",
+       "what_it_adds_beyond_the_words": "The draft notes that Petersburg and Houston recently adopted temporary moratoriums, so Sitka would not be the first Alaska town to pause; the draft names no Sitka project.",
        "action": {
-        "who": "cranes",
-        "verb": "raise data center halls one after another",
+        "who": "map pins",
+        "verb": "drop on Houston and Petersburg",
         "peak_s": 7.93,
         "peak_word": "building"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "halls",
+         "id": "akmap2",
          "carries_words": "building data centers"
+        },
+        {
+         "id": "pin-houston",
+         "carries_words": "rapid growth",
+         "text_on_screen": "HOUSTON",
+         "at_s": 7.463
+        },
+        {
+         "id": "pin-petersburg",
+         "carries_words": "building data centers",
+         "text_on_screen": "PETERSBURG"
+        },
+        {
+         "id": "lbl-adopted",
+         "carries_words": "data centers",
+         "text_on_screen": "PAUSES ADOPTED",
+         "at_s": 8.43
         },
         {
          "id": "lbl-none",
@@ -267,18 +283,18 @@
         }
        ],
        "camera": {
-        "angle": "wide",
-        "move": "slow truck right",
-        "motivated_by": "Following the line of halls as they rise",
+        "angle": "overhead",
+        "move": "slow push",
+        "motivated_by": "Pushing toward Southeast, where the next shot finds Sitka",
         "easing": "inOut"
        },
-       "carry_into_next_cut": "The camera's rightward truck carries into the map's drift toward Sitka.",
+       "carry_into_next_cut": "The same map and the same push carry straight into the Sitka pin.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "Rapid growth, the draft says",
        "scene": "story",
-       "framing": "wide",
-       "hold": "The halls keep rising while the source note seats."
+       "framing": "overhead",
+       "hold": "The map keeps pushing while the pins and labels seat."
       }
      ]
     }
@@ -304,7 +320,7 @@
       {
        "shot_id": "s3a",
        "start_s": 10.7,
-       "duration_s": 2.2,
+       "duration_s": 2.0,
        "purpose": "Places Sitka on the Alaska map and closes its grid into an island loop",
        "what_the_viewer_sees": "Alaska drawn in code; a pin drops on Sitka on 'Sitka's', then a closed ring draws around it on 'island' with no line leaving it; ISLANDED MICROGRID seats.",
        "what_it_adds_beyond_the_words": "Where Sitka sits, in Southeast Alaska, and that its grid ties to no other: the draft's own word, microgrid.",
@@ -328,9 +344,9 @@
         },
         {
          "id": "lbl-iso",
-         "carries_words": "an island",
+         "carries_words": "grid",
          "text_on_screen": "ISLANDED MICROGRID",
-         "at_s": 12.683
+         "at_s": 11.703
         }
        ],
        "camera": {
@@ -348,8 +364,8 @@
       },
       {
        "shot_id": "s3b",
-       "start_s": 12.9,
-       "duration_s": 4.6,
+       "start_s": 12.7,
+       "duration_s": 4.8,
        "purpose": "Shows the whole island grid fed by hydro and the data center that could draw from it",
        "what_the_viewer_sees": "A dam spills and its powerhouse turbine spins on 'hydro'; one closed line loops from it around the town's lit homes; a dashed, empty outline of one data center draws on the loop on 'center', COULD seats on 'could', dashed sparks drift toward it on 'take', and A POSSIBILITY, NOT A PROJECT seats on 'need'.",
        "what_it_adds_beyond_the_words": "All the power comes from the dam on one loop, and the data center is a dashed possibility, not a building.",
@@ -631,11 +647,11 @@
        "start_s": 25.2,
        "duration_s": 4.1,
        "purpose": "Lands the date on the same street the film opened on, then holds",
-       "what_the_viewer_sees": "Back on her porch on the lit street from the first frame; FINAL READING seats on 'final', she writes JAN. 12 on the notice by her door on 'January' and circles it on 'twelfth', then the street holds.",
+       "what_the_viewer_sees": "Back on her porch on the lit street from the first frame; the notice by her door now reads JAN. 12, with FINAL READING printing above it on 'final'; she reaches over, her fingertip lands on the 12 on 'twelfth' as a ring draws round the date, then she lowers her hand and the street holds.",
        "what_it_adds_beyond_the_words": "The final reading is scheduled, not decided, and the homes are the same ones the film began with.",
        "action": {
         "who": "resident",
-        "verb": "circles the date on her notice",
+        "verb": "taps the date on her notice",
         "peak_s": 27.52,
         "peak_word": "twelfth"
        },
@@ -643,12 +659,12 @@
         {
          "cast_id": "resident",
          "acts_on_words": "twelfth",
-         "verb": "circles the date on her notice",
+         "verb": "taps the date on her notice",
          "peak_s": 27.52,
          "objective": "Keep her home's heat, light and power running on Sitka's island grid.",
          "obstacle": "The island's hydro power is all the grid has, and one data center could take what homes need.",
          "entrance": "E1",
-         "entrance_why": "Already on her porch with the marker at the notice when the cut lands"
+         "entrance_why": "Already on her porch beside the notice when the cut lands, as in frame 0"
         }
        ],
        "props_and_labels": [
@@ -665,8 +681,7 @@
         {
          "id": "notice",
          "carries_words": "January twelfth",
-         "text_on_screen": "JAN. 12",
-         "at_s": 26.92
+         "text_on_screen": "JAN. 12"
         }
        ],
        "camera": {
@@ -698,10 +713,94 @@
   }
  ],
  "music": {
-  "track_id": "pending",
+  "track_id": "romos_helios",
   "in_at_frame": 0,
   "ending": "The track's real ending lands on the last frame.",
-  "edits_on_downbeats": false
+  "edits_on_downbeats": true,
+  "title": "Helios",
+  "bpm": 120.0,
+  "skip_s": 190.8,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.21,
+   0.71,
+   1.21,
+   1.71,
+   2.21,
+   2.71,
+   3.21,
+   3.71,
+   4.21,
+   4.71,
+   5.21,
+   5.71,
+   6.21,
+   6.71,
+   7.21,
+   7.71,
+   8.21,
+   8.71,
+   9.21,
+   9.71,
+   10.21,
+   10.71,
+   11.21,
+   11.71,
+   12.21,
+   12.71,
+   13.21,
+   13.71,
+   14.21,
+   14.71,
+   15.21,
+   15.71,
+   16.21,
+   16.71,
+   17.21,
+   17.71,
+   18.21,
+   18.71,
+   19.21,
+   19.71,
+   20.21,
+   20.71,
+   21.21,
+   21.71,
+   22.21,
+   22.71,
+   23.21,
+   23.71,
+   24.21,
+   24.71,
+   25.21,
+   25.71,
+   26.21,
+   26.71,
+   27.21,
+   27.71,
+   28.21,
+   28.71,
+   29.21
+  ],
+  "downbeats": [
+   0.71,
+   2.71,
+   4.71,
+   6.71,
+   8.71,
+   10.71,
+   12.71,
+   14.71,
+   16.71,
+   18.71,
+   20.71,
+   22.71,
+   24.71,
+   26.71,
+   28.71
+  ]
  },
  "ending": {
   "last_line_id": "l5",

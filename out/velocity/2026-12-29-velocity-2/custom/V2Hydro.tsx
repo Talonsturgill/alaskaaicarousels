@@ -3,7 +3,7 @@ import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {C, SANS, fromK, landK, lerp, rnd, wf} from './V2Kit';
-import {House, Tag} from './V2Parts';
+import {House, Illo, Tag} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -49,8 +49,8 @@ const V2Hydro: React.FC<Props> = ({film, shot, frame}) => {
         </linearGradient>
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="#10223A" />
-      <g transform={`translate(540 900) scale(${zs}) translate(-540 -900)`}>
-        <rect x={-100} y={0} width={1300} height={640} fill="url(#v2h-sky)" />
+      <g transform={`translate(0 200) translate(540 900) scale(${zs}) translate(-540 -900)`}>
+        <rect x={-100} y={-300} width={1300} height={940} fill="url(#v2h-sky)" />
         <path d="M-100 560 L80 330 L230 450 L380 300 L560 470 L760 340 L960 480 L1200 380 L1200 700 L-100 700 Z" fill={C.mtn2} />
         <path d="M360 322 L380 300 L402 324 L390 330 L380 318 L370 334 Z M740 362 L760 340 L782 366 L770 370 L760 356 L750 372 Z" fill="#DCE4EE" />
         {/* the island: shoreline, sea all around, no line leaves it */}
@@ -101,12 +101,13 @@ const V2Hydro: React.FC<Props> = ({film, shot, frame}) => {
           return <circle key={`s${i}`} cx={p.x} cy={p.y - 8 * near} r={7} fill="none" stroke={C.ice} strokeWidth={3} strokeDasharray="4 4" opacity={take * (0.3 + 0.6 * near)} />;
         }) : null}
       </g>
+      <Illo />
       <g opacity={could} transform={`translate(0 ${(1 - could) * 12})`}>
-        <Tag x={560} y={622} text="COULD" size={72} color={C.ice} />
+        <Tag x={560} y={822} text="COULD" size={72} color={C.ice} />
       </g>
       <g opacity={poss} transform={`translate(0 ${(1 - poss) * 12})`}>
-        <Tag x={150} y={410} text="A POSSIBILITY," size={60} color={C.snow} />
-        <Tag x={150} y={490} text="NOT A PROJECT" size={60} color={C.snow} />
+        <Tag x={150} y={560} text="A POSSIBILITY," size={60} color={C.snow} />
+        <Tag x={150} y={640} text="NOT A PROJECT" size={60} color={C.snow} />
       </g>
     </svg>
   );
