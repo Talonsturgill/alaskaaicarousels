@@ -31,8 +31,20 @@
       ],
       "gate": "freshness_gate scouts PASS (6 EMPTY_DECLARED, lead-eligible 1)"
     },
-    "claims": "pending",
-    "docket": "pending",
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-29/claims.json"
+      ],
+      "note": "claims_check PASS 64/64, 6 stories survive"
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "6 worklist items refreshed, observer fee milestone added, FNSB action memo cited"
+    },
     "gas_watch": {
       "status": "done",
       "artifacts": [
