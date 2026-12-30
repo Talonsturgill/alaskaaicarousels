@@ -1,0 +1,243 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'Unalaska Island, the raised land plate inside its gold isoline': canvas 85.0 dE, page 112.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Unalaska, the GNIS point' lands 0.0px from its target",
+        "leader 'Dutch Harbor, the GNIS point' lands 0.0px from its target",
+        "leader 'Unalaska, the GNIS point' meets its label 3.0px away",
+        "leader 'Dutch Harbor, the GNIS point' meets its label 4.4px away",
+        "leader 'Unalaska, the GNIS point' is drawn 139 px at 90 degrees, inside the pointer band",
+        "leader 'Dutch Harbor, the GNIS point' is drawn 87 px at 70 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "n1 '1.65' fits 1/1 lines at 213.5px",
+        "n2 'percent.' fits 1/1 lines at 123.5px",
+        "sub 'The 2027 observer fee noticesays AI. It mean' fits 2/2 lines at 45.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270.001 px (within 6)",
+        "'the gold isoline closes around Unalaska Island' holds: 1 vs 1 rings (within 0)",
+        "'the gold ring stays inside x 40 to 1040 (closed on the frame)' holds: 0 vs 0 px (within 0)",
+        "'the subline ends above the knockout at y 700' holds: 0 vs 0 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'Unimak Island, the engraved white-line land surface': canvas 63.1 dE, page 60.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Shishaldin Volcano, the GNIS summit point' lands 4.0px from its target",
+        "leader 'Unimak Island, land inside the GNIS extent' lands 0.0px from its target",
+        "leader 'Shishaldin Volcano, the GNIS summit point' meets its label 4.0px away",
+        "leader 'Unimak Island, land inside the GNIS extent' meets its label 4.0px away",
+        "leader 'Shishaldin Volcano, the GNIS summit point' is drawn 158 px at 90 degrees, inside the pointer band",
+        "leader 'Unimak Island, land inside the GNIS extent' is drawn 70 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'Halibut $9.05.Sablefish $2.33.' fits 2/2 lines at 99.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270 px (within 6)",
+        "'the body ends above the loop line' holds: 0 vs 0 px (within 0)",
+        "'the gold isoline found Shishaldin inside it' holds: 1 vs 1 rings (within 0)",
+        "'SHISHALDIN VOLCANO clears every coast and the gold by 28 px' holds: 0 vs 0 px (within 0)",
+        "'UNIMAK ISLAND clears every coast and the gold by 28 px' holds: 0 vs 0 px (within 0)",
+        "'the UNIMAK ISLAND leader lands on Unimak inside the 38 km extent' holds: 0 vs 0 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the stippled Pacific slope south of the Peninsula': canvas 76.6 dE, page 83.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the billing timeline, January 1st 2027 to February 15th 2028' runs 0 days from January 1st 2027 at 380 to 410 days from January 1st 2027 at 960; 16 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'Port Moller, the GNIS point' lands 0.0px from its target",
+        "leader 'Port Moller, the GNIS point' meets its label 4.0px away",
+        "leader 'Port Moller, the GNIS point' is drawn 69 px at 57 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'The bill for 2027 landingscomes in 2028.' fits 2/2 lines at 74px"
+      ],
+      "asserts": [
+        "'February 15th 2028 is day 410 at x 960' holds: 960 vs 960 px (within 0.5)",
+        "'January 15th 2028 is day 379, 31 days before the due date' holds: 916.1 vs 916.146 px (within 0.6)",
+        "'the course line meets no land between the Pacific coast and the track' holds: 0 vs 0 samples (within 0)",
+        "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270 px (within 6)",
+        "'the loop line ends above y 700' holds: 0 vs 0 px (within 0)",
+        "'the soundings: dot density on the shallow shelf (under 120 m) is above the density seaward' holds: 1 vs 1 bool (within 0)",
+        "'the gold peels off the Pacific coast along the 1.65 isoline before it turns square' holds: 1 vs 1 bool (within 0)",
+        "'the gold leaves the Pacific coast within 40 km west of Port Moller, across the Peninsula' holds: 0 vs 0 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 1 of 2 in 'The fee notice's only AI is the Aleutian Isl' ends 'AI' -- a two or three letter word left at the line end. It reads at 78.5px, so the break is the first thing a feed sees. Author the break with <br> before 'is' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
+        "canvas mark near reserved text: line 2 of 2 at (96,209) of 'The fee notice's only AI is the Aleutian' carries 78 px^2 of hard-edged canvas ink (densest 40px window 3.7%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
+      ],
+      "motifs": [
+        "'the merged waterline field around the eastern chain': canvas 78.4 dE, page 93.3 dE, 96% of its rect is clear of opaque DOM (div#lu.t stands on the rest)"
+      ],
+      "leaders": [
+        "leader 'the Aleutian Islands label, top edge' lands 0.0px from its target",
+        "leader 'Unalaska, the GNIS point' lands 0.0px from its target",
+        "leader 'the Aleutian Islands label, top edge' meets its label 26.9px away",
+        "leader 'Unalaska, the GNIS point' meets its label 3.6px away",
+        "leader 'the Aleutian Islands label, top edge' is drawn 357 px at 87 degrees, inside the pointer band",
+        "leader 'Unalaska, the GNIS point' is drawn 52 px at 67 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'The fee notice's only AIis the Aleutian Isla' fits 2/2 lines at 78.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 500 KM as 450 px; the projection measures 500 km at the bar' holds: 450 vs 450.008 px (within 12)",
+        "'the gold isoline closes around Unalaska' holds: 1 vs 1 rings (within 0)",
+        "'no land is drawn west of the DEM edge at -176.0' holds: 0 vs 0 cells (within 0)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "canvas mark near reserved text: line 2 of 2 at (96,206) of 'In the plan's words, EM here usually mea' carries 147 px^2 of hard-edged canvas ink (densest 40px window 2.1%) while this block's other lines sit on clean paper (0.1%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
+      ],
+      "motifs": [
+        "'the engraved volcano front of the Alaska Peninsula': canvas 47.6 dE, page 49.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'In the plan's words,EM here usually means vi' fits 2/2 lines at 67px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 300 px; the projection measures 100 km at the bar' holds: 300 vs 300 px (within 7)",
+        "'the burin lay is wider on lit faces than in lee' holds: 1 vs 1 bool (within 0)",
+        "'the gold is one continuous Pacific-side stroke that leaves through the right edge' holds: 1 vs 1 bool (within 0)",
+        "'the burin lay never closes on itself (phi rises down every column)' holds: 0 vs 0 cells (within 0)",
+        "'the loop line ends above y 700' holds: 0 vs 0 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 2 of 3 in '\"Scaling AI tools to Modernize Data Collecti' ends 'of' -- an article, conjunction or preposition left hanging at the line end. It reads at 41.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Electronic' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 73.5 dE, page 79.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "quote '\"Scaling AI tools to Modernize Data Collecti' fits 3/3 lines at 41.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 220 px; the projection measures 100 km at the bar' holds: 220 vs 220 px (within 6)",
+        "'five rings for the five EM projects NMFS intends to support' holds: 5 vs 5 rings (within 0)",
+        "'the gold hairline closes around Kodiak Island' holds: 1 vs 1 rings (within 0)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'Kodiak Island, the lit plaster relief model': canvas 39.4 dE, page 39.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Kodiak, the GNIS point projected through the camera' lands 2.8px from its target",
+        "leader 'Kodiak, the GNIS point projected through the camera' meets its label 4.0px away",
+        "leader 'Kodiak, the GNIS point projected through the camera' is drawn 34 px at 63 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head '\"Pending availabilityof staff resources.\"' fits 2/2 lines at 97.5px"
+      ],
+      "asserts": [
+        "'the island centre lands at y 880 through the camera' holds: 880 vs 902.076 px (within 40)",
+        "'the gold isoline closes around Kodiak Island' holds: 1 vs 1 rings (within 0)",
+        "'the island far coast (top of the gold ring) sits at or below y 720, under the text zone' holds: 0 vs 0 px (within 0)",
+        "'the akthree frame rendered (no black frame)' holds: 1 vs 1 bool (within 0)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the terraced Kachemak shore': canvas 66.6 dE, page 64.1 dE, 80% of its rect is clear of opaque DOM (div#lk.t stands on the rest)"
+      ],
+      "leaders": [
+        "leader 'Homer, the GNIS point' lands 0.0px from its target",
+        "leader 'Seldovia, the GNIS point' lands 0.0px from its target",
+        "leader 'Homer, the GNIS point' meets its label 3.7px away",
+        "leader 'Seldovia, the GNIS point' meets its label 3.7px away",
+        "leader 'Homer, the GNIS point' is drawn 34 px at 85 degrees, inside the pointer band",
+        "leader 'Seldovia, the GNIS point' is drawn 46 px at 44 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'Cod by pelagic trawl, $0.31.By non-pelagic t' fits 2/2 lines at 70.5px"
+      ],
+      "asserts": [
+        "'pollock bars measure 5 px per cent, caps included: 12, 10, 11 cents' holds: 33 vs 33 cents (within 0.01)",
+        "'Pacific cod bars measure 5 px per cent, caps included: 37, 38, 31 cents' holds: 106 vs 106 cents (within 0.01)",
+        "'the terraces carry lit lips: lip pixels as a percent of the band, at least 1' holds: 1 vs 1 ratio (within 0)",
+        "'the terraces carry cast shadow: shadowed pixels as a percent of the band, at least 1' holds: 1 vs 1 ratio (within 0)",
+        "'the Homer Spit is land along its line on the chart (fraction of samples), at least 0.9' holds: 1 vs 1 bool (within 0)",
+        "'every map label ends above y 1262, clear of the 80 px bottom margin' holds: 0 vs 0 px (within 0)",
+        "'the sources foot ends inside the card' holds: 0 vs 0 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the hachured mountain front above Cordova': canvas 24.9 dE, page 28.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Cordova, the GNIS point' lands 0.0px from its target",
+        "leader 'Cordova, the GNIS point' meets its label 4.0px away",
+        "leader 'Cordova, the GNIS point' is drawn 55 px at 44 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'Save the 2027 price card.' fits 1/1 lines at 78.5px"
+      ],
+      "asserts": [
+        "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270 px (within 6)",
+        "'hachure width follows slope: the widest stroke is over twice the narrowest (akhachure widt' holds: 1 vs 1 bool (within 0)",
+        "'the gold isoline closes around Cordova' holds: 1 vs 1 rings (within 0)",
+        "'PRINCE WILLIAM SOUND sits on the Sound: label box at least 80 percent water' holds: 1 vs 1 bool (within 0)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKPOST.field",
+        "slides": [
+          2,
+          3,
+          5,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

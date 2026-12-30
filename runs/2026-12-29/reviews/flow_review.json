@@ -1,0 +1,187 @@
+{
+ "verdict": "revise",
+ "arc_assessment": "The sequence keeps its promise. The cover's rate is paid on 02 by the two prices, the lag on 03 sets up the real turn on 04 (the notice's only AI is the Aleutian Islands), and the deck escalates through 05 to 07 to the plan's own clause before landing on a card you can keep and a single ask. The words carry the arc better than the pictures do: the art's one lit peak (07) doesn't out-light 05, so the cold verdict beat doesn't read as the deck's physical climax on the contact sheet.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "the rate with no price yet; Unimak's plate is cut by the right edge, and 02 opens on it",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "'They take effect January 1st, 2027. The bill doesn't.' plus the gold isoline left open at the right edge",
+   "strength": "strong"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "'So what does that fee pay for?' plus the gold track running off the right edge",
+   "strength": "strong"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "'The artificial kind is in a different NMFS document.'",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "'The same plan lists an AI project for that video.' plus the gold coast segment exiting right",
+   "strength": "strong"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "pull": "'Read the clause in front of the list.' with five identical hollow rings that ask what they share",
+   "strength": "strong"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "pull": "'What is set fits on one card.'",
+   "strength": "strong"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "pull": "only the card's foot; nothing in the art leads into 09, and the card already feels like the end",
+   "strength": "weak"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "polish",
+   "where": "slide 02, right third",
+   "problem": "Past Isanotski Strait the open gold isoline wanders into the Peninsula's inlets. At x 1150 to 1600 and y 1100 to 1400 (display coordinates) it reads as a gold scribble rather than one clean open ring cut by the edge.",
+   "fix": "Apply 04's keep predicate to the gold so it follows Unimak's own ring and exits right in one stroke, and leave the Peninsula's inner bays ungilded."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 03, track start",
+   "problem": "The gold course starts as a vertical drop from open water among the islets at about (565, 1535) display. It doesn't visibly leave Port Moller's coast, so the state 'the waterline straightens into the track' is lost.",
+   "fix": "Draw the first 40 to 60 px of the course as the actual 1.65 isoline peeling off the coast before it turns square."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 07, needle",
+   "problem": "The projected needle at (975, 640) lies almost horizontal, floating in the fog. It reads as a stray glyph, not as north.",
+   "fix": "Check the projected north vector; if it is correct, anchor the needle at the relief's edge, or drop it to the lower right as on every other frame."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 09, neatline",
+   "problem": "The side neatlines end at different heights (the right one near display y 665, the left near y 875) where the night fade begins. That reads as an accident.",
+   "fix": "End both sides at the same y, or fade them with the night grade."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "polish",
+   "where": "slide 06 breather",
+   "problem": "The lower half isn't quiet. It is a field of bright isobath blobs with bullseyes (around display (1090, 1420) and (820, 1860)), busier than 04, and the planned stepped tints don't read. The rest beat lands in the copy but not in the art.",
+   "fix": "Drop the isobath hairline alpha by about half, keep only -200, -1000, -2000 and -3000, and let the tint steps carry the floor."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 03 to 05",
+   "problem": "The alternation holds (03 dense, 04 medium, 05 dense), but 05 is visually the loudest frame in the deck and sits right before the breather, so 04 to 05 feels like a spike rather than a build.",
+   "fix": "Calm 05 (see craft): with that change the order becomes medium, dense, quiet, peak."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "major",
+   "where": "slide 05",
+   "problem": "05 is the only frame where land and sea are the same material: silver line-work at the same weight, with no raised hillshade plate. Burin and waterline strokes also run straight through the headline and body. Every other frame keeps the knockout ('the way chart lines break around lettering'), so 05 breaks both the legibility law and the deck's physics.",
+   "fix": "Restore the knockout v2 thin zone on 05's line layer under the type, and lift the land plate (WL.raise plus the relief ramp at 0.7) so land reads as a raised lit mass and the sea grooves recede."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 08",
+   "problem": "The lamp pool makes 08 noticeably bluer and lighter than the plate-black family. The terraces read as concentric fingerprint rings, not stacked card, so the frame looks closest to coming from another deck.",
+   "fix": "Pull the pool down about 5 L* and cool it toward #2B3B48, and add the cast shadow's dark side so the sheets read as layers."
+  },
+  {
+   "severity": "polish",
+   "where": "counters",
+   "problem": "Transcribed: 01 / 09, 02 / 09, 03 / 09, 04 / 09, 05 / 09, 06 / 09, 07 / 09, 08 / 09, 09 / 09. All increment correctly and sit at the same top-right position. The wordmark appears only on 01 (top left) and 09 (lockup), which is acceptable.",
+   "fix": "None."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 5,
+  "why": "This is the densest frame, and the line-work runs under the body text, so at phone size the 26-word body is hard to read. It also arrives right after the turn, and the payoff ('EM means video') is the least surprising fact in the deck. A reader who got through 04 for the AI twist meets a wall of texture and a definition.",
+  "fix": "Knock out the type zone and quiet the field (craft fix 1). Copy can stay."
+ },
+ "craft": {
+  "predicted_artwork_score": 7.0,
+  "weakest_frames": [
+   {
+    "slide": 5,
+    "score": 6.0,
+    "cause": "b",
+    "problem": "The largest object, the Alaska Peninsula, is the least legible as an object. The burin lay and the sea waterlines share one weight and one value, so the land never separates. The level-course field leaves wormy moire swirls (display x 1200 to 1600, y 500 to 1000). The lines cross the type, and the frame's L* 14.5 is the deck's brightest, which steals the peak from 07.",
+    "fix": "Make the land a raised lit plate (WL.raise plus relief at 0.7, the burin over it at reduced alpha), drop the sea grooves to the shared falloff, and restore the knockout under the type. That alone pulls 05 to about L* 10."
+   },
+   {
+    "slide": 6,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "Below the loop line the frame is bright isobath outlines with bullseyes, plus an unexplained flat blue diagonal wedge at the left (display y 1100 to 1450). The stepped depth tints meant to model the floor don't read, so the lower half is busy without being modelled.",
+    "fix": "Make the tint steps visible (a wider value range between steps, a floor shadow on each), cut the hairlines to the four main isobaths at half alpha, and remove or blend the blue wedge."
+   },
+   {
+    "slide": 8,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The terraces read as fingerprint or contour-ring texture with bullseyes (display (80, 560) and the right edge at y 1150), not as cut-paper sheets, and the lamp pool flattens their shadows.",
+    "fix": "Lengthen and darken the marched cast shadow and lower the pool so each sheet's lit lip and dark lee read at thumb size."
+   },
+   {
+    "slide": 9,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The hachure field reads as fur at full size, with uniform short strokes all over and no hierarchy between ridge and lee, and the upper 45 percent is empty plate.",
+    "fix": "Make the hachures longer and stroke-aligned to the fall line with real weight change (thin and sparse on lit faces, heavy in lee). The empty sky is the planned quiet and can stay."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "e",
+    "slides": [
+     5,
+     7,
+     9
+    ],
+    "problem": "The tonal census WARNs on both counts, and the miss it names is the one I see. Measured L*: 01 9, 02 10, 03 11, 04 9, 05 14.5, 06 6, 07 11.7, 08 12.5, 09 5.8. 05 is the brightest frame, while the declared lit peak 07 is only third and ties 08 and 03. The plaster relief fills less than half the frame and sits on black fog, so the deck has no single lit frame.",
+    "fix": "Move two frames. First, LIFT 07 to about L* 18 to 20: raise the plaster exposure and key intensity, and pull the camera in so the relief rises to about y 650 under the loop line, or lift the fog floor slightly. Second, LOWER 05 to about L* 10 with the 05 fix above. If the plateau still WARNs, darken 09's chart band further (target about L* 4) so the close clears the band at the bottom."
+   },
+   {
+    "cause": "a",
+    "slides": [
+     1,
+     2,
+     4,
+     9
+    ],
+    "problem": "The reuse census lists AKPOST.field on 02, 03, 05 and 09. On the sheet, 03 (thinned under stipple) and 05 (burin) don't read as the same drawing. The inline waterline field the census can't see does read as the same drawing on 01, 02, 04 and 09: open sea of identical grooves at the same pitch and alpha, with the land mark as the only difference. It is the declared shared ground, but at contact-sheet scale four of nine frames share one texture over most of their area.",
+    "fix": "Give 01 and 09 a distinct sea treatment (09 at the lowest key with wider pitch, 01 with the gold-banded near field emphasised), so only 02 and 04 carry the plain field."
+   },
+   {
+    "cause": "c",
+    "slides": [
+     1,
+     4
+    ],
+    "problem": "01's lower right (display x 900 to 1500, y 1450 to 1900) and 04's middle band (y 850 to 1300) are bare waterline field with no event. This is acceptable as atmosphere, but the scorer's flat-lower-third test bites on 01.",
+    "fix": "On 01, place Unalaska so its plate and the gold reach lower and further right (centre about (500, 1000) layout), or carry Umnak and the field's lit lips into the corner."
+   }
+  ],
+  "masterful_depth_frame": 7
+ },
+ "score_0_10": 7.5,
+ "notes_for_showrunner": "Worth one more round, in order of effect. 1) Slide 05: raised land plate, knockout restored under the type, sea grooves dropped to the shared falloff. This fixes the weakest frame, the legibility break, the bail point and half the tonal WARN in one change. 2) Slide 07: lift the relief exposure and pull the camera in so 07 measures about L* 18 or more and is clearly the brightest frame. 3) Slide 06: make the stepped tints read and thin the isobath blobs so the breather is quiet. 4) Slide 08: deepen the terrace cast shadow and lower the lamp pool. Then polish: tame the 02 gold scribble and use hachure weight hierarchy on 09. I had no write tool, so /home/user/alaskaaicarousels/out/2026-12-29/flow_review.json was NOT written; write this JSON there. Round count: 2 of 5 used, below the cap, so the art shortfall (predicted 7.0 against the 8.5 bar) earns a revise."
+}

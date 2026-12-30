@@ -3412,6 +3412,30 @@
       "evidence": "No.147 slides 07 and 08 were rebuilt from engraving to lit akthree massifs in the craft cycle; 02 and 05 kept the engraving in plan view, where it read.",
       "confidence": 0.35,
       "last_confirmed": "2026-12-28"
+    },
+    {
+      "id": "parallel-runners-own-render-dirs",
+      "learned": "2026-12-29",
+      "instinct": "TWO ART RUNNERS NEVER RENDER INTO ONE DIRECTORY: each renders into its own (render_r4a, render_r4b) and the main pass re-renders all frames once into render/ before qa and assemble.",
+      "evidence": "No.148 rounds 2 and 3: a shared render dir lost .resolved and clobbered render_report.json, so qa reported false STALE; round 4 with separate dirs came back bit-identical in one full re-render.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-29"
+    },
+    {
+      "id": "craft-cycle-fix-composition-not-texture",
+      "learned": "2026-12-29",
+      "instinct": "A CRAFT CYCLE THAT ONLY RE-TEXTURES HOLDS THE ART SCORE: fix the frame's composition (an empty half, a clipped system) first, since that is what the scorer names.",
+      "evidence": "No.148 round 4 rebuilt textures on 06, 07, 08 and 03 and art stayed 7.5; the re-score's first complaint was still 06's empty lower 45 percent and 07's gold clipped at the frame.",
+      "confidence": 0.4,
+      "last_confirmed": "2026-12-29"
+    },
+    {
+      "id": "third-dem-map-deck-costs-variety",
+      "learned": "2026-12-29",
+      "instinct": "AFTER TWO NAVY DEM-MAP DECKS WITH A GOLD LINE, THE THIRD SCORES VARIETY 6 HOWEVER NEW ITS HERO: break palette family and medium, not only the hero name.",
+      "evidence": "No.148 passed every artwork.json divergence rule and still scored variety 6 as the third straight navy DEM map with a gold line after No.146 and No.147.",
+      "confidence": 0.45,
+      "last_confirmed": "2026-12-29"
     }
   ]
 }

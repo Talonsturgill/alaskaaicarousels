@@ -1,0 +1,62 @@
+{
+ "run_date": "2026-12-29",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "nmfs-observer-fee-2027-prices",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0,
+   "new_development_age": 0
+  },
+  {
+   "id": "aoos-ocean-tech-day",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  },
+  {
+   "id": "taps-permafrost-landslide-asme",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 12
+  },
+  {
+   "id": "governor-energy-working-group",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  },
+  {
+   "id": "fy28-baseline-budget-oit",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  },
+  {
+   "id": "fnsb-data-center-moratorium-update",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 12
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "nmfs-observer-fee-2027-prices",
+  "aoos-ocean-tech-day",
+  "taps-permafrost-landslide-asme",
+  "governor-energy-working-group",
+  "fy28-baseline-budget-oit",
+  "fnsb-data-center-moratorium-update"
+ ],
+ "lead": "nmfs-observer-fee-2027-prices"
+}
