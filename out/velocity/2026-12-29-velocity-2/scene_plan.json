@@ -186,7 +186,8 @@
      "accent_word": "learning",
      "accent_word_s": 6.094,
      "claim_ids": [
-      "C06"
+      "C06",
+      "C15"
      ],
      "shots": [
       {
@@ -244,8 +245,8 @@
        "start_s": 6.7,
        "duration_s": 4.0,
        "purpose": "Shows the data center growth already reaching Alaska towns that paused it",
-       "what_the_viewer_sees": "Alaska drawn in code, its coast still tracing as the cut lands; a gold pin with a pause mark drops on Houston on 'growth' and another on Petersburg on 'building', each with its gazetteer label; PAUSES ADOPTED seats on 'data' and NO SITKA PROJECT NAMED on 'draft'; the map pushes in toward Southeast.",
-       "what_it_adds_beyond_the_words": "The draft notes that Petersburg and Houston recently adopted temporary moratoriums, so Sitka would not be the first Alaska town to pause; the draft names no Sitka project.",
+       "what_the_viewer_sees": "Alaska drawn in code, its coast still tracing as the cut lands; a gold pin with a pause mark drops on Houston on 'growth' and another on Petersburg on 'building', each with its gazetteer label; the source line SPONSORS' MEMO seats over PAUSES ADOPTED on 'data' and NO SITKA PROJECT NAMED on 'draft'; the map pushes in toward Southeast.",
+       "what_it_adds_beyond_the_words": "The sponsors' memo (C15) notes that Petersburg and Houston recently adopted temporary moratoriums, so Sitka would not be the first Alaska town to pause, and the screen credits the memo; the draft names no Sitka project.",
        "action": {
         "who": "map pins",
         "verb": "drop on Houston and Petersburg",
@@ -268,6 +269,11 @@
          "id": "pin-petersburg",
          "carries_words": "building data centers",
          "text_on_screen": "PETERSBURG"
+        },
+        {
+         "id": "lbl-memo",
+         "carries_words": "data centers",
+         "text_on_screen": "SPONSORS' MEMO"
         },
         {
          "id": "lbl-adopted",
@@ -431,7 +437,7 @@
   },
   {
    "beat_id": "b4",
-   "summary": "That's why the draft would pause each data center permit, a power request included, for 12 months.",
+   "summary": "That's why the draft would pause each data center permit, a power request included, for the 12 months its sponsors' memo proposes.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -511,7 +517,7 @@
        "duration_s": 3.6333,
        "purpose": "Shows the pause reaching even a request for power, and how long it runs",
        "what_the_viewer_sees": "Closer on the clerk: an ELECTRIC SERVICE REQUEST form; her stamp comes down on 'power', PAUSED inside its border; behind her a twelve-part ring fills on 'twelve' and 12 MONTHS seats.",
-       "what_it_adds_beyond_the_words": "Even a hookup request would wait, and the ring shows the length the draft sets.",
+       "what_it_adds_beyond_the_words": "Even a hookup request would wait, and the ring shows the 12 months its sponsors' memo proposes (C05).",
        "action": {
         "who": "clerk",
         "verb": "stamps the electric service request",

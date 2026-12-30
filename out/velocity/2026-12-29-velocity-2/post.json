@@ -1,0 +1,128 @@
+{
+ "edition_id": "2026-12-29-velocity-2",
+ "headline": "100 to 300 homes per megawatt in Sitka's draft data center pause",
+ "angle": "Sitka's DRAFT Ordinance 2026-32 would pause data center permits, electric service requests included. It finds one megawatt can serve 100 to 300 high-demand homes on an islanded, all-hydro microgrid and names machine learning and AI as the reason data center construction grew. First reading was on the Assembly's December 29th agenda; the final reading is set for January 12th, 2027. Nothing has passed and no Sitka data center is proposed. The 12 months (one 6-month extension) and the Petersburg and Houston pauses are the sponsors' memo's.",
+ "stakes": [
+  "power",
+  "land",
+  "local_fight"
+ ],
+ "who": "Sitka households and ratepayers on an islanded hydro grid, whose capacity the draft says one data center could take.",
+ "source_date": "2026-12-29",
+ "lands": {
+  "x": "2026-12-30T23:15:00Z",
+  "youtube": "2026-12-30T22:00:00Z",
+  "threads": "2026-12-31T00:15:00Z",
+  "facebook": "2026-12-30T23:30:00Z",
+  "tiktok": "2026-12-31T01:15:00Z",
+  "telegram": "2026-12-30T21:00:00Z",
+  "instagram": "2026-12-30T22:30:00Z",
+  "pinterest": "2026-12-30T23:00:00Z",
+  "bluesky": "2026-12-30T22:00:00Z",
+  "linkedin": "2026-12-30T21:45:00Z"
+ },
+ "map": {
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 2096.380022073456,
+   "translate": [
+    710.6712395753118,
+    781.8305352479498
+   ]
+  },
+  "labels": [
+   {
+    "place": "Sitka",
+    "text": "SITKA",
+    "x": 1076.48,
+    "y": 472.66
+   },
+   {
+    "place": "Houston",
+    "text": "HOUSTON",
+    "x": 783.07,
+    "y": 354.1
+   },
+   {
+    "place": "Petersburg",
+    "text": "PETERSBURG",
+    "x": 1124.37,
+    "y": 467.18
+   }
+  ]
+ },
+ "entities": [
+  "City and Borough of Sitka",
+  "Sitka Assembly",
+  "Katie Riley",
+  "Scott Saline",
+  "Sitka Planning Commission",
+  "Ordinance 2026-32"
+ ],
+ "keywords": [
+  "Sitka",
+  "data center",
+  "moratorium",
+  "hydro",
+  "microgrid",
+  "megawatt",
+  "AI"
+ ],
+ "sources": [
+  "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-29-velocity-2, script, build and fix stages)",
+  "copy": "velocity-producer build stage captions; claim check by phase-runner P4 (12 months attributed to the sponsors on every platform that states it; Instagram trimmed to 55 words; Pinterest title keyword first with Alaska, description 3 sentences; YouTube credit link removed for the link gate); towns not placed by region in words because claims.json (C15) gives no region"
+ },
+ "film_review": "out/velocity/2026-12-29-velocity-2/film_review.json",
+ "readback": {
+  "x": "ok",
+  "youtube": "ok",
+  "threads": "ok",
+  "facebook": "ok",
+  "tiktok": "ok",
+  "telegram": "ok",
+  "instagram": "ok",
+  "pinterest": "ok",
+  "bluesky": "ok",
+  "linkedin": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "romos_helios",
+ "voice": "Sulafat",
+ "x": "2026-12-30T23:15:00Z",
+ "room": {
+  "video_sha256": "fe5fd655ef9a6e1ff28d0df9beed024491ffce8e7fe3b55c75f88a19b9034dc3",
+  "square_sha256": "a556dee35ff31c9705b2868651ad1436cdb805e2afd8c3e7372e26eea07f98a7",
+  "voice_only_sha256": "0b60b31785a01e97decf1b8c66c5abb8d48d947072ad94668fd3288edb115017",
+  "total": 85,
+  "cut_round": 1,
+  "review_round": 2,
+  "note": "PASSED at 85, no hard fails; square and voice-only cuts recorded. The AI tells review (film_review.json) FAILED 4 of 10 checks at its round cap and the film shipped with them: clean_lettering (music credit drawn over a ghost caption at 28.0 s, the notice pin on the E of READING, coastline through a fading label in the square), no_generic_people (the clerk's stamp floats unheld, a forearm and an elbow fold back), true_geography (the PETERSBURG label sits under the Houston pin and HOUSTON floats with no pin under it, 8.2 to 10.5 s), polish (not yet beside the brand film). Disclosed."
+ }
+}

@@ -55,3 +55,13 @@ deck No.148, velocity 1 to 3 and the 2026-12-29 film were not checked: they have
   The main checkout's prompts/run/ is regenerated from it at the next runbook_split.
 - Phase 14 line: "Nightly check: runbook voice band fixed (PR #753). Velocity 0 of 3 on 12-28 (no story,
   in retro). Gas watch upstream CINGSA stale (incident filed). Deck Reel 31 s against the stale '60 s' item, left for the owner."
+
+## Final-runner pass (2026-12-30 about 11:45 to 12:05Z), velocity-2 excluded
+- 13.8 `caption_audit.py run --hours 30` (apply): 0 fixed, 0 needs-writer, 0 not-editable; ledger/caption_audit.json unchanged, no captions commit.
+- 13.85 `platform_coverage.py report --days 7`: every edition 10/10 (No.148, velocity-1, -3, film 12-29 included) except 2026-12-22 X missing. Not healed: no Reel file or room verdict for 12-22 survives (same as the 12-25 runner found); a still breaks format_mix on X. Needs a room re-render (agents) or ages out of the window.
+- Landed so far of tonight's: only the deck Telegram (11:31Z). Everything else is queued (deck 12-30 17:00Z to 12-31 05:00Z, velocity-1 from 14:00Z, velocity-3 from 20:00Z, film from 15:30Z).
+- Media: reel148 tall/square 35.6 s with audio, SHAs in room_verdicts; velocity-1 film2 35.0 s, velocity-3 film2 32.8 s, sound and motion pass, voice over music 22.4 / 22.2 dB, verdicts in the worktree's room_verdicts. Film 12-29 hosted master 56.9 s with audio (under 60 s). Pinterest: deck pin-01.jpg, velocity pins stills, film dispatch_master_pinterest.mp4 (silence not probeable here).
+- Deck voice: Sulafat, 23.0 dB, voice -15.8 LUFS, checks pass. Music: Covert Affair (deck), lfm_cant_stop_my_feet CC0 (v1), Cipher2 (v3, credited), romos_helios (v2); no back to back repeats in plays.json. Deck captions carry no music credit: correct by the delivery rule (credit drawn on picture from 34.17 s, "Do not copy ... music credits into post copy").
+- X: max 7 in any rolling 24 h through 12-31 04:30Z (8 with velocity-2), min gap 75 min. story_guard recent: no same-platform repeat. Velocity-1 (Railbelt OPA grid paper) is a distinct story from the film (AURORA-AI microgrids).
+- Gmail: no copyright, Rights Manager or claim mail in the last day.
+- Still to check after landing: per-platform success, LinkedIn first comments, Bluesky/Threads replies, live captions (item 18) for posts landing 14:00Z onward.

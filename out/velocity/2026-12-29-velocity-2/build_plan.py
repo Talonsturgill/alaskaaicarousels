@@ -140,11 +140,12 @@ shots = {
              carry="The page is still coming toward us at the cut, and the horizon's cranes are already slewing.",
              cap="AI and machine learning", framing="medium close"),
         shot("s2b", "Shows the data center growth already reaching Alaska towns that paused it",
-             "Alaska drawn in code, its coast still tracing as the cut lands; a gold pin with a pause mark drops on Houston on 'growth' and another on Petersburg on 'building', each with its gazetteer label; PAUSES ADOPTED seats on 'data' and NO SITKA PROJECT NAMED on 'draft'; the map pushes in toward Southeast.",
-             "The draft notes that Petersburg and Houston recently adopted temporary moratoriums, so Sitka would not be the first Alaska town to pause; the draft names no Sitka project.",
+             "Alaska drawn in code, its coast still tracing as the cut lands; a gold pin with a pause mark drops on Houston on 'growth' and another on Petersburg on 'building', each with its gazetteer label; the source line SPONSORS' MEMO seats over PAUSES ADOPTED on 'data' and NO SITKA PROJECT NAMED on 'draft'; the map pushes in toward Southeast.",
+             "The sponsors' memo (C15) notes that Petersburg and Houston recently adopted temporary moratoriums, so Sitka would not be the first Alaska town to pause, and the screen credits the memo; the draft names no Sitka project.",
              "map pins", "drop on Houston and Petersburg", "building", 1,
              props=[lab("akmap2", "building data centers"), lab("pin-houston", "rapid growth", "HOUSTON", rw(1, "growth")),
                     lab("pin-petersburg", "building data centers", "PETERSBURG"),
+                    lab("lbl-memo", "data centers", "SPONSORS' MEMO"),
                     lab("lbl-adopted", "data centers", "PAUSES ADOPTED", rw(1, "data")),
                     lab("lbl-none", "the draft says", "NO SITKA PROJECT NAMED", rw(1, "draft"))],
              angle="overhead", move="slow push", why_cam="Pushing toward Southeast, where the next shot finds Sitka",
@@ -189,7 +190,7 @@ shots = {
              cap="Pause each permit"),
         shot("s4b", "Shows the pause reaching even a request for power, and how long it runs",
              "Closer on the clerk: an ELECTRIC SERVICE REQUEST form; her stamp comes down on 'power', PAUSED inside its border; behind her a twelve-part ring fills on 'twelve' and 12 MONTHS seats.",
-             "Even a hookup request would wait, and the ring shows the length the draft sets.",
+             "Even a hookup request would wait, and the ring shows the 12 months its sponsors' memo proposes (C05).",
              "clerk", "stamps the electric service request", "power", 3,
              chars=[ch("clerk", "power", "stamps the electric service request", 3, K_OBJ, K_OBS,
                        "Carried across the cut at the same counter, the next form already under her hand")],
@@ -231,7 +232,7 @@ claims = narr["claims_by_line"]
 summ = ["Sitka's draft law finds one megawatt can run 100 to 300 homes.",
         "But the draft says AI and machine learning spurred rapid growth in data center building.",
         "So on Sitka's islanded, all hydro grid, one data center could take what homes need.",
-        "That's why the draft would pause each data center permit, a power request included, for 12 months.",
+        "That's why the draft would pause each data center permit, a power request included, for the 12 months its sponsors' memo proposes.",
         "Now the Assembly decides, with the final reading set for January 12th."]
 links = ["BUT", "THEREFORE", "THEREFORE", "BUT", "END"]
 beats = []
@@ -241,7 +242,7 @@ for i in range(5):
     aw, li = accent[lid]
     beats.append({"beat_id": f"b{i+1}", "summary": summ[i], "link_to_next": links[i],
                   "lines": [{"line_id": lid, "text": ln["text"], "start_s": ln["start_s"], "end_s": ln["end_s"],
-                             "accent_word": aw, "accent_word_s": w(li, aw), "claim_ids": claims[i], "shots": shots[lid]}]})
+                             "accent_word": aw, "accent_word_s": w(li, aw), "claim_ids": claims[i] + (["C15"] if lid == "l2" and "C15" not in claims[i] else []), "shots": shots[lid]}]})
 music = {"track_id": "pending", "in_at_frame": 0, "ending": "The track's real ending lands on the last frame.", "edits_on_downbeats": False}
 if old:
     music = old["music"]

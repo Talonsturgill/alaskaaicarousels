@@ -1,0 +1,43 @@
+{
+ "edition": "2026-12-29-velocity-2",
+ "sent": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube",
+  "pinterest"
+ ],
+ "skipped": {
+  "bluesky": "already sent",
+  "facebook": "already sent",
+  "linkedin": "already sent",
+  "telegram": "already sent",
+  "youtube": "already sent",
+  "threads": "already sent",
+  "x": "already sent",
+  "tiktok": "already sent",
+  "instagram": "already sent"
+ },
+ "refused": [],
+ "readback": {
+  "x": "ok",
+  "youtube": "ok",
+  "threads": "ok",
+  "facebook": "ok",
+  "tiktok": "ok",
+  "telegram": "ok",
+  "instagram": "ok",
+  "pinterest": "ok",
+  "bluesky": "ok",
+  "linkedin": "ok"
+ },
+ "x": {
+  "room": true,
+  "slot": "already sent"
+ }
+}

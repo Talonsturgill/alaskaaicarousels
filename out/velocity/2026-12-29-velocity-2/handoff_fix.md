@@ -12,16 +12,21 @@ Room walked forward from the escalation: beats resubmitted, voice resubmitted (s
 - s4a/s4b V2Clerk: low elbows; s4b clerk smaller (scale 1.5), ring and MONTHS moved up and right, print at 0.6 of the form, the stamp settles low to the right after "power", never near MONTHS.
 - s2a V2Page: resident 50 px lower, bun clear of the square's top edge.
 
+## Attribution fix (after the round-2 render, same round)
+- s2b V2Paused: the source line SPONSORS' MEMO (mono 48 px, ice, plated) seats with PAUSES ADOPTED on "data" as one group and holds to the cut (about 2.3 s); PAUSES ADOPTED moved to y 632, NO SITKA PROJECT NAMED to y 732, clear of HOUSTON and the caption card, inside the square window.
+- Plan: s2b gets prop lbl-memo, its what_the_viewer_sees and what_it_adds now credit the sponsors' memo (C15), and line l2's claim_ids are C06, C15. The b4 summary and s4b's what_it_adds no longer say the draft sets the 12 months: they credit the sponsors' memo (C05). Plan sha 2a02f7b3..., validate PASS (0 hard, 4 notes), preflight 97, new animatic measured, `approved` exits 0. 0 Gemini takes, music_log "kept".
+- Not fixable in the picture: the signed line l4 says "it would pause ... for twelve months", and that 12 months is C05 (the memo). The screen's 12 MONTHS carries no draft attribution.
+
 ## Files (out/velocity/2026-12-29-velocity-2/)
-- reel.mp4 4a95dea69a75626c91b10842e0ab1752c10b275b8600714bbaae2eb4cfb08db0 (29.3 s; sound pass, motion pass; music_log "kept", no second play logged)
-- reel_square.mp4 b082b2368c24f77f5e53e816378ee1352a9b81afc351f3caeea9d9ebc731947d (window 330:1080; sound pass, motion pass)
-- reel_voice_only.mp4 99e86c5db1dafb0f84a0e9e1fec14b366239aea7056c002e72806a4e146936f9 (voice-only sound pass, motion pass)
+- reel.mp4 fe5fd655ef9a6e1ff28d0df9beed024491ffce8e7fe3b55c75f88a19b9034dc3 (29.3 s; sound pass, motion pass; music_log "kept", no second play logged)
+- reel_square.mp4 a556dee35ff31c9705b2868651ad1436cdb805e2afd8c3e7372e26eea07f98a7 (window 330:1080; sound pass, motion pass)
+- reel_voice_only.mp4 0b60b31785a01e97decf1b8c66c5abb8d48d947072ad94668fd3288edb115017 (voice-only sound pass, motion pass)
 - pin-01.jpg unchanged (e9344189...), it shows none of the changed shots.
 - judge2/ (every 35 frames) and judge2/square/ (every 88), both indexed; square_sheet.jpg refreshed; judge2_brief.md.
 - render/silent.mp4, render/animatic.mp4 (no-log). Track romos_helios, unchanged.
 
 ## Refusal to note for the sheet
-- The PreToolUse hook refuses even a plain `cp film_review.json film_review_round1.json` by a producer, so judge2_brief.md asks the judge to make that copy first.
+- The PreToolUse hook refuses even a plain `cp film_review.json film_review_round1.json` by a producer, and a room checkpoint already holds round 1, so nobody makes that copy; judge2_brief.md no longer asks for it.
 
 ## Cut command (orchestrator, with the judge's file)
 python3 scripts/director_room.py cut 2026-12-29-velocity-2 out/velocity/2026-12-29-velocity-2/reel.mp4 --score out/velocity/2026-12-29-velocity-2/cut_score2.json --stem out/velocity/2026-12-29-velocity-2/reel.mp4.voice.flac --voice-only out/velocity/2026-12-29-velocity-2/reel_voice_only.mp4 --square out/velocity/2026-12-29-velocity-2/reel_square.mp4
