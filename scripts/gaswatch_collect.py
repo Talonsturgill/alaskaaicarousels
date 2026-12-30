@@ -29,13 +29,15 @@ boring, cheap, and indifferent to whether the day's story was any good.
 Exit codes, so .github/workflows/gaswatch.yml can tell the cases apart:
   0  wrote a verified record, or skipped because one already stands for the day
   1  unexpected error, nothing written
-  2  wrote an unverified record, a fetch failed or the source is stale
+  2  wrote an unverified record because a fetch or parse failed
   3  an unverified record already stands for this date and this attempt also
      failed, so nothing was written
   4  source stale inside an explicitly announced shut-in window; warn, keep
      storage unverified and resume failures on the announced return date
   5  storage verified, but some CINGSA capacity fields are unavailable; retain
      the independent storage reading and surface the source error
+  6  source fetched and parsed, but CINGSA has not posted a new reading, so
+     storage stays unverified. Nothing here is broken; warn and keep collecting
 
 Run:
   python3 scripts/gaswatch_collect.py --self-test     # hermetic, no network
@@ -1538,6 +1540,9 @@ def main():
     date, cingsa, verified, stale, flags, probes = build_record(
         model, records, now, ak_today, args.snapshot_dir)
     paused = maintenance_pause(cingsa, flags, ak_today)
+    # A page that loads and parses but has not moved is CINGSA not posting, not a
+    # broken collector. A failed fetch or parse keeps its own failure status.
+    quiet = stale and cingsa.get("fetch_status") == "ok"
     partial_status = 5 if verified and cingsa.get("field_errors") else 0
     if cingsa.get("field_errors"):
         print("CINGSA fields unavailable: " + ", ".join(cingsa["field_errors"]),
@@ -1568,7 +1573,7 @@ def main():
         for probe in probes:
             if probe.status != "ok":
                 print(f"  {probe.name}, {probe.status}, {probe.error}")
-        return 4 if paused else 3
+        return 4 if paused else (6 if quiet else 3)
 
     record = finish_record(date, cingsa, verified, flags, probes, model,
                            records, now, prior)
@@ -1589,7 +1594,7 @@ def main():
             for probe in probes:
                 if probe.status != "ok":
                     print(f"  {probe.name}, {probe.status}, {probe.error}")
-            return 4 if paused else 3
+            return 4 if paused else (6 if quiet else 3)
         action = "trueup"
         detail = resolved_trueups
 
@@ -1611,7 +1616,7 @@ def main():
 
     if args.dry_run:
         print(json.dumps(record, indent=2))
-        return partial_status if verified else (4 if paused else 2)
+        return partial_status if verified else (4 if paused else (6 if quiet else 2))
 
     append_record(args.ledger, record)
 
@@ -1649,7 +1654,7 @@ def main():
     if not verified:
         print("  record written UNVERIFIED. No number was carried forward.",
               file=sys.stderr)
-        return 4 if paused else 2
+        return 4 if paused else (6 if quiet else 2)
     return partial_status
 
 

@@ -228,7 +228,7 @@ class CingsaFieldTests(unittest.TestCase):
 
     def test_stale_partial_source_keeps_current_measurements_empty(self):
         self.now += timedelta(days=3)
-        self.assertEqual(self.run_collector(), 2)
+        self.assertEqual(self.run_collector(), 6)
         record = gc.read_ledger(str(self.ledger))[-1]
         self.assertFalse(record["verified"])
         self.assertEqual(record["cingsa"]["data_status"], "unavailable")

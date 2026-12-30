@@ -90,9 +90,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(gw.source_status(series, self.now.date())["state"], "announced_maintenance")
         self.assertEqual(gw.figures(series, model)["peak_forecast_date"], "2026-09-17")
 
-    def test_return_date_still_fails_a_stale_source(self):
+    def test_quiet_source_past_its_return_date_warns_and_stays_unverified(self):
         self.now = datetime(2026, 9, 21, 23, tzinfo=timezone.utc)
-        self.assertEqual(self.run_collector(), 2)
+        self.assertEqual(self.run_collector(), 6)  # CINGSA has not posted; nothing broke
+        self.assertEqual(self.run_collector(), 6)  # a second look says the same
         last = gc.standing(gc.read_ledger(str(self.ledger)), "2026-09-21")
         self.assertFalse(last["verified"])
         self.assertNotIn("announced_maintenance_window", last["flags"])
