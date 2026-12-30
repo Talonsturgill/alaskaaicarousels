@@ -44,12 +44,37 @@
     for (var i = 0; i < dems.length; i++) D[dems[i]] = await global.AKCOR.loadDEM(A, dems[i]);
     return { state: st, gaz: gaz, dem: D };
   };
-  /* first DEM in the list that covers the point wins; NaN off every DEM */
-  WL.sampler = function (list) {
+  /* round 3: a uniform cubic B-spline over a DEM's posts, for SHADING only.
+   * The loader's monotone cubic (Steffen) holds the posts exactly but flattens
+   * its tangents at every local extremum, so a slope read off it per device
+   * pixel prints the z7 cells as square blocks. The B-spline is C2 and never
+   * shows the grid; it smooths by about one post, which the hillshade wants
+   * and the coast (still taken from the field) never sees. */
+  WL.bspline = function (dem) {
+    var m = dem.meta, at = dem.at;
+    var wt = function (t, w) { var t2 = t * t, t3 = t2 * t, u = 1 - t; w[0] = u * u * u / 6; w[1] = (3 * t3 - 6 * t2 + 4) / 6; w[2] = (-3 * t3 + 3 * t2 + 3 * t + 1) / 6; w[3] = t3 / 6; };
+    var wx = [0, 0, 0, 0], wy = [0, 0, 0, 0];
     return function (lon, lat) {
+      var fi = (lon - m.west) / m.dlon, fj = (m.north - lat) / m.dlat, i = Math.floor(fi), j = Math.floor(fj);
+      wt(fi - i, wx); wt(fj - j, wy);
+      var s = 0;
+      for (var b = 0; b < 4; b++) { var r = 0; for (var a = 0; a < 4; a++) r += wx[a] * at(i - 1 + a, j - 1 + b); s += wy[b] * r; }
+      return s;
+    };
+  };
+  /* first DEM in the list that covers the point wins; NaN off every DEM.
+   * fn.shade is the same choice through WL.bspline, which WL.relief uses */
+  WL.sampler = function (list) {
+    var fn = function (lon, lat) {
       for (var i = 0; i < list.length; i++) if (list[i].inside(lon, lat)) return list[i].sample(lon, lat);
       return NaN;
     };
+    var bs = list.map(function (d) { return WL.bspline(d); });
+    fn.shade = function (lon, lat) {
+      for (var i = 0; i < list.length; i++) if (list[i].inside(lon, lat)) return bs[i](lon, lat);
+      return NaN;
+    };
+    return fn;
   };
 
   /* round 3: a fine DEM over a coarse one with no seam. Inside `fine`, the
@@ -58,15 +83,20 @@
   WL.blendSampler = function (fine, coarse, ramp) {
     ramp = ramp || 0.04;
     var m = fine.meta;
-    return function (lon, lat) {
-      var hc = coarse.inside(lon, lat) ? coarse.sample(lon, lat) : NaN;
-      if (!fine.inside(lon, lat)) return hc;
-      var e = Math.min(lon - m.west, m.east - lon, (lat - m.south) * 1.7, (m.north - lat) * 1.7);
-      var w = Math.max(0, Math.min(1, e / ramp)); w = w * w * (3 - 2 * w);
-      var hf = fine.sample(lon, lat);
-      if (hc !== hc) return hf;
-      return hf * w + hc * (1 - w);
+    var mk = function (fs, cs) {
+      return function (lon, lat) {
+        var hc = coarse.inside(lon, lat) ? cs(lon, lat) : NaN;
+        if (!fine.inside(lon, lat)) return hc;
+        var e = Math.min(lon - m.west, m.east - lon, (lat - m.south) * 1.7, (m.north - lat) * 1.7);
+        var w = Math.max(0, Math.min(1, e / ramp)); w = w * w * (3 - 2 * w);
+        var hf = fs(lon, lat);
+        if (hc !== hc) return hf;
+        return hf * w + hc * (1 - w);
+      };
     };
+    var fn = mk(fine.sample, coarse.sample);
+    fn.shade = mk(WL.bspline(fine), WL.bspline(coarse));
+    return fn;
   };
 
   /* ---- projection at a stated scale -------------------------------------- */
@@ -349,7 +379,8 @@
      * box blur on top), so a z7 DEM printed as a stretched raster with
      * blooming streaks. Now, when the field carries its projection and
      * sampler (every WL.field since round 3), each device pixel gets its own
-     * height straight from the DEM's monotone cubic, and the slope is the
+     * height straight from the DEM (through the sampler's .shade, a cubic
+     * B-spline, when it has one; o.shade overrides), and the slope is the
      * central difference of those heights, one device px apart. No canvas is
      * scaled up and no blur is applied; o.smooth is ignored in this mode.
      * The coast (coverage) still comes from the field, so it matches the
@@ -358,6 +389,7 @@
     var HD = null, mpd = 1000 / (F.ppk * 2);
     if (o.device !== false && F.sample && F.proj) {
       HD = new Float32Array(W * H); HD.fill(NaN);
+      var shadeS = o.shade || F.sample.shade || F.sample;
       var LS = 8, lc = Math.ceil(W / LS) + 2, lr = Math.ceil(H / LS) + 2, LO = new Float64Array(lc * lr), LA = new Float64Array(lc * lr);
       for (var lj = 0; lj < lr; lj++) for (var li = 0; li < lc; li++) { var q0 = F.proj.invert([(px0 + li * LS) / 2, (py0 + lj * LS) / 2]); LO[lj * lc + li] = q0[0]; LA[lj * lc + li] = q0[1]; }
       for (var yy = 0; yy < H; yy++) {
@@ -367,7 +399,7 @@
           var tx = xx / LS, ti = Math.floor(tx), tu = tx - ti, qq = tj * lc + ti;
           var lon2 = (LO[qq] * (1 - tu) + LO[qq + 1] * tu) * (1 - tv) + (LO[qq + lc] * (1 - tu) + LO[qq + lc + 1] * tu) * tv;
           var lat2 = (LA[qq] * (1 - tu) + LA[qq + 1] * tu) * (1 - tv) + (LA[qq + lc] * (1 - tu) + LA[qq + lc + 1] * tu) * tv;
-          var hs2 = F.sample(lon2, lat2);
+          var hs2 = shadeS(lon2, lat2);
           HD[yy * W + xx] = (hs2 !== hs2 || hs2 < 0 || hs2 > 9000) ? 0 : hs2;
         }
       }
