@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+.disp{font-family:"Manrope",sans-serif;font-weight:560;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.body{font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
+.loop{font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
+.water{font-family:"Manrope",sans-serif;font-weight:300;font-size:26px;line-height:28px;letter-spacing:.12em;color:#A7B4BC;white-space:nowrap}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+#head{left:96px;top:380px;width:888px;height:100px;font-size:76px;white-space:nowrap}
+#wm{left:96px;top:540px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:40px;line-height:44px;letter-spacing:.12em;color:#F4F8FF;white-space:nowrap}
+
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee isoline at Cordova faded to 30 percent, and the brand Polaris where the needle was","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="count">09 / 09</div>
+<div class="t disp" id="head" data-copy="headline">Save the 2027 price card.</div>
+<div class="t" id="wm">ALASKA.AI</div>
+<div class="t lab" id="lc">CORDOVA</div>
+<div class="t water" id="lp">PRINCE WILLIAM SOUND</div>
+<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative>60°33'N 145°45'W</div>
+<div class="t" id="km" data-decorative>100 KM</div>
+
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akcorridor.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstack.js"></script>
+<script src="@@ASSETS@@/js/akwaterline.js"></script>
+<script src="@@ASSETS@@/js/akhachure.js"></script>
+<script>
+/* SLIDE 09, THE CLOSE. The last sheet of the folio at night: the mountain
+ * front above Cordova in slope-and-aspect hachure (akhachure), strokes running
+ * down the fall line, wide and dark in lee and thin on the lit northwest
+ * faces, on a mid-tone hillshade plate; the night falls over the chart above
+ * y 650 so the ask sits on plate black. Cordova's isoline closes and fades to
+ * 30 percent; the needle becomes the gold Polaris beside the wordmark. */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 9;
+const CD = [-145.7575, 60.5427778], AT = [420, 1000], PX100 = 270;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 68, max: 80, maxLines: 1 });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
+  const art = $('art'), cx = art.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  await new Promise(r => setTimeout(r, 0));
+  const proj = WL.chart(G.state, CD, AT, PX100);
+  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
+  const pc = AKGeo.place(proj, G.gaz, 'Cordova', 'CORDOVA');
+  const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
+  const hit = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+  let rc = null; for (const [dx, dy] of [[18, 16], [18, 30], [-130, 20], [-140, 34], [20, 46], [-120, 50]]) { const r = [pc[0] + dx, pc[1] + dy, $('lc').offsetWidth, $('lc').offsetHeight]; if (seaBox(...r, 5)) { rc = r; break; } }
+  rc = rc || [pc[0] + 18, pc[1] + 18, $('lc').offsetWidth, $('lc').offsetHeight]; put('lc', rc[0], rc[1]);
+  let rp = null; for (let y = 1000; y <= 1180 && !rp; y += 6) for (let x = 90; x <= 400; x += 10) { const r = [x, y, $('lp').offsetWidth, $('lp').offsetHeight]; const ll = proj.invert([x + r[2] / 2, y + r[3] / 2]); if (seaBox(...r, 8) && !hit(r, rc, 14) && ll[0] > -148.9 && ll[1] > 60.1) { rp = r; break; } }
+  rp = rp || [120, 1060, $('lp').offsetWidth, $('lp').offsetHeight]; put('lp', rp[0], rp[1]);
+  AKGeo.place(proj, G.gaz, 'Prince William Sound', 'PRINCE WILLIAM SOUND', { at: [rp[0] + rp[2] / 2, rp[1] + rp[3] / 2] });
+
+  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
+  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, a0: 0.35, a1: 0.03 });
+  const plate = WL.relief(F, { z: 2.0, hyps: 2600, ao: 0.3, smooth: 3,
+    ramp: [[0, '#080F17'], [0.5, '#16232E'], [0.8, '#24333F'], [1, '#3E4F5C']], snow: '#52636F' });
+  /* the hachure field, drawn dark into the lit plate, down the fall line */
+  const hc = document.createElement('canvas'); hc.width = 2160; hc.height = 2700;
+  const hx = hc.getContext('2d'); hx.setTransform(2, 0, 0, 2, 0, 0);
+  const hs = AKPOST.field(WL.boxBlur(F.h, F.cols, F.rows, 2), F.cols, F.rows);
+  const HR = [0, 560, 1080, 790];
+  const stats = AK.hachureField(hx, { x: HR[0], y: HR[1], w: HR[2], h: HR[3], scale: 2, seed: 20261229,
+    height: (u, v) => { const x = HR[0] + u * HR[2], y = HR[1] + v * HR[3]; return Math.max(0, Math.min(1, hs.at((x - F.gx0) / F.cell, (y - F.gy0) / F.cell) / 2600)); },
+    cell: 7, lenScale: 2.0, passes: 4, sunAz: 315, sunEl: 35, sunJitter: 9, color: '#03070C', alpha: 0.30, minWidth: 0.3, maxWidth: 2.4,
+    probes: [{ name: 'lit northwest faces', x: 300, y: 760, w: 200, h: 120 }, { name: 'lee faces', x: 600, y: 760, w: 200, h: 120 }] });
+  const pl = plate.getContext('2d'); pl.save(); pl.setTransform(1, 0, 0, 1, 0, 0); pl.globalCompositeOperation = 'source-atop'; pl.drawImage(hc, 0, 0); pl.restore();
+  WL.lift(sx, plate, {});
+  const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
+  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.75; sx.lineWidth = 1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pc[0], pc[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
+  /* night falls over the chart above y 650 */
+  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'destination-in';
+  const gn = sx.createLinearGradient(0, 2 * 600, 0, 2 * 760); gn.addColorStop(0, 'rgba(0,0,0,0)'); gn.addColorStop(1, 'rgba(0,0,0,1)');
+  sx.fillStyle = gn; sx.fillRect(0, 0, 2160, 2700); sx.restore();
+
+  const svg = $('chart'), kmEl = $('km'), bar = [690, 1236];
+  kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
+  WL.knockout(sea, WL.lineRects('#count, #head, #wm', 28)
+    .concat(WL.rectsOf('#lc, #lp, #km, #site, #coord').map(r => r.concat([10])))
+    .concat([[bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]));
+  WL.seaPlate(cx, { foot: 0.15 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.3, contrast: 1.03, vignette: 0.2 });
+
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const gr = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20, crop: [-24, -24, 1128, 1398] })[0].rings.filter(r => inRing(pc, r));
+  const mk = WL.svgEl(svg, 'mask', { id: 'cm' }); WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
+  WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 720, fill: '#000' });
+  WL.rectsOf('#lc, #lp, #km, #site, #coord').forEach(r => WL.svgEl(mk, 'rect', { x: r[0] - 10, y: r[1] - 10, width: r[2] + 20, height: r[3] + 20, fill: '#000' }));
+  WL.svgEl(svg, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1.5, 'stroke-opacity': 0.3, 'stroke-linejoin': 'round', mask: 'url(#cm)' });
+  /* the Polaris: a 4-point star, 36 px, at the wordmark's right */
+  const wb = $('wm').getBoundingClientRect(), px = wb.right + 34, py = wb.top + wb.height / 2, R = 18, r = 4.7;
+  let d = ''; for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (px + Math.cos(a) * rr).toFixed(2) + ' ' + (py + Math.sin(a) * rr).toFixed(2); }
+  WL.svgEl(svg, 'path', { d: d + 'Z', fill: P.gold });
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
+  const lf = [pc[0] < rc[0] ? rc[0] - 4 : rc[0] + rc[2] + 4, rc[1] + rc[3] / 2];
+  WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: pc[0], y2: pc[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+  window.__akLeaders = [{ target: 'Cordova, the GNIS point', at: pc, to: pc, from: lf, label: 'CORDOVA' }];
+  window.__akMotifs = [{ what: 'the hachured mountain front above Cordova', rect: [460, 760, 360, 160], canvas: 'canvas#art' }];
+  window.__akAssert = [
+    { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
+    { what: 'hachure width follows slope: the widest stroke is over twice the narrowest (akhachure widthRatio)', expect: 1, actual: stats.widthRatio > 2 ? 1 : 0, tol: 0, unit: 'bool' },
+    { what: 'the gold isoline closes around Cordova', expect: 1, actual: Math.min(1, gr.length), tol: 0, unit: 'rings' }
+  ];
+  return true;
+})();
+
+</script>
+</body></html>

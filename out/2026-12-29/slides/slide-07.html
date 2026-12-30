@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+.disp{font-family:"Manrope",sans-serif;font-weight:560;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.body{font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
+.loop{font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
+.water{font-family:"Manrope",sans-serif;font-weight:300;font-size:26px;line-height:28px;letter-spacing:.12em;color:#A7B4BC;white-space:nowrap}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+#head{left:96px;top:164px;width:888px;height:320px;font-size:96px}
+#body{left:96px;top:500px;width:780px}
+#loop{left:96px;width:860px}
+
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, 1.65 percent of ex-vessel value, the isoline 1.65 waterline pitches off the Kodiak coast","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="count">07 / 09</div>
+<div class="t mono" id="kicker" data-copy="kicker">THE CLAUSE</div>
+<div class="t disp" id="head" data-copy="headline">"Pending availability<br>of staff<br>resources."</div>
+<div class="t body" id="body" data-copy="body">That clause leads the plan's list of all five projects, the AI one included. The prices are set to the cent. The AI project waits on staff.</div>
+<div class="t loop" id="loop" data-copy="loop">What is set fits on one card.</div>
+<div class="t lab" id="lk">KODIAK</div>
+<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative>57°47'N 152°24'W</div>
+
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akcorridor.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstack.js"></script>
+<script src="@@ASSETS@@/js/akwaterline.js"></script>
+<script>
+/* SLIDE 07, THE VERDICT. Kodiak Island as a plaster relief model on the
+ * hydrographic office's table: the z10 DEM at 6x vertical exaggeration in
+ * akthree, matte plaster lit by a raking key from azimuth 315 at elevation 22,
+ * shadow-mapped lee, exp2 aerial fog grading the far sea to plate black behind
+ * the quote, the near coast softened. World units km, x east, y up, z south.
+ * The sea carries this coast's waterlines (1.5 km pitch) as its texture; the
+ * gold isoline (1.65 pitches) and the dashed "pending" ring (the 16th
+ * waterline) are traced in world coordinates and projected into SVG. */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 7;
+const C0 = [-154.05, 57.7505], KX = 59.4, KZ = 111.2, VX = 3;
+const ISL = [-153.4833, 57.3961];
+const $ = id => document.getElementById(id);
+const toW = (lon, lat) => [(lon - C0[0]) * KX, -(lat - C0[1]) * KZ];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 84, max: 98, maxLines: 3, authored: true });
+  $('body').style.top = Math.round($('head').getBoundingClientRect().bottom + 24) + 'px';
+  $('loop').style.top = Math.round($('body').getBoundingClientRect().bottom + 16) + 'px';
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const art = $('art');
+  const D = await AKCOR.loadDEM('@@ASSETS@@', 'ak-kodiak-dem');
+  const G = await WL.load('@@ASSETS@@', []);
+  const M = D.meta;
+
+  /* ---- the sea's waterlines: distance to land on a 2048 grid over 400 km ---- */
+  const T = 2048, SPAN = 400, KPP = SPAN / T;            /* km per texel */
+  const inside = new Uint8Array(T * T);
+  for (let v = 0; v < T; v++) for (let u = 0; u < T; u++) {
+    const x = -SPAN / 2 + (u + 0.5) * KPP, z = -SPAN / 2 + (v + 0.5) * KPP;
+    const lon = C0[0] + x / KX, lat = C0[1] - z / KZ;
+    if (lon > M.west && lon < M.east && lat > M.south && lat < M.north && D.sample(lon, lat) > 0) inside[v * T + u] = 1;
+  }
+  /* islands under 2 km2 dropped, as on every other frame */
+  { const lab = new Int32Array(T * T), stack = []; let id = 0;
+    for (let s = 0; s < T * T; s++) if (inside[s] && !lab[s]) { id++; const cells = []; stack.push(s); lab[s] = id;
+      while (stack.length) { const c = stack.pop(); cells.push(c); const cu = c % T, cv = (c / T) | 0;
+        for (const [du, dv] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nu = cu + du, nv = cv + dv; if (nu < 0 || nv < 0 || nu >= T || nv >= T) continue; const n = nv * T + nu; if (inside[n] && !lab[n]) { lab[n] = id; stack.push(n); } } }
+      if (cells.length * KPP * KPP < 2) cells.forEach(c => { inside[c] = 0; }); } }
+  const dist = AKSTACK.edt(inside, T, T);                  /* texels */
+  const PITCH = 1.5 / KPP;                                 /* texels per waterline */
+  const tex = document.createElement('canvas'); tex.width = T; tex.height = T;
+  { const tx = tex.getContext('2d'), img = tx.createImageData(T, T), d = img.data;
+    const sea = [10, 21, 33], ink = [196, 210, 218];
+    for (let s = 0; s < T * T; s++) {
+      const q = dist[s] / PITCH; let a = 0;
+      if (!inside[s] && q > 0.5 && q < 60.5) { const f = Math.abs(q - Math.round(q)) * PITCH; a = Math.max(0, 1 - f / 1.2) * (0.7 - 0.6 * (q / 60)); }
+      d[s * 4] = sea[0] + (ink[0] - sea[0]) * a; d[s * 4 + 1] = sea[1] + (ink[1] - sea[1]) * a; d[s * 4 + 2] = sea[2] + (ink[2] - sea[2]) * a; d[s * 4 + 3] = 255;
+    }
+    tx.putImageData(img, 0, 0); }
+
+  let shotOK = false, R = null, THREE = null, AKT = null;
+  try {
+    THREE = await import('@@ASSETS@@/js/three.module.min.js');
+    AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+    if (AKT.webglOK()) {
+      R = AKT.setup(art, { w: 1080, h: 1350, supersample: 2, exposure: 1.0, bg: 0x03070C });
+      R.scene.fog = new THREE.FogExp2(0x03070C, 0.0029);
+      /* the relief: 375 by 417 segments, every second DEM post */
+      const NX = 374, NZ = 416, WX = (M.east - M.west) * KX, WZ = (M.north - M.south) * KZ;
+      const geo = new THREE.PlaneGeometry(WX, WZ, NX, NZ); geo.rotateX(-Math.PI / 2);
+      const pos = geo.attributes.position, cx0 = ((M.west + M.east) / 2 - C0[0]) * KX, cz0 = -(((M.north + M.south) / 2) - C0[1]) * KZ;
+      for (let k = 0; k < pos.count; k++) {
+        const x = pos.getX(k) + cx0, z = pos.getZ(k) + cz0;
+        const lon = C0[0] + x / KX, lat = C0[1] - z / KZ, e = 0.004;
+        const h0 = D.sample(lon, lat), h = h0 > 0 ? Math.max(1, (2 * h0 + D.sample(lon + e, lat) + D.sample(lon - e, lat) + D.sample(lon, lat + e * 0.55) + D.sample(lon, lat - e * 0.55)) / 6) : h0;
+        pos.setXYZ(k, x, h > 0 ? h / 1000 * VX : Math.max(-0.4, h / 1000 * VX), z);
+      }
+      geo.computeVertexNormals();
+      const plaster = new THREE.MeshStandardMaterial({ color: 0xC9D3D9, roughness: 0.92, metalness: 0 });
+      AKT.add(R, new THREE.Mesh(geo, plaster));
+      const st = new THREE.CanvasTexture(tex); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
+      const seaM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: st, roughness: 0.6, metalness: 0 });
+      const seaP = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), seaM); seaP.rotateX(-Math.PI / 2); seaP.position.y = 0.0;
+      AKT.add(R, seaP, { cast: false });
+      const far = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ color: 0x07101A, roughness: 0.6 }));
+      far.rotateX(-Math.PI / 2); far.position.y = -0.6; far.userData.coplanar = true; AKT.add(R, far, { cast: false });
+      /* light: key from azimuth 315 at elevation 22 */
+      const az = 315 * Math.PI / 180, el = 22 * Math.PI / 180, tgt = [33.9, 0, 38.9];
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(tgt[0] + 400 * Math.cos(el) * Math.sin(az), 400 * Math.sin(el), tgt[2] - 400 * Math.cos(el) * Math.cos(az));
+      key.target.position.set(tgt[0], 0, tgt[2]); R.scene.add(key.target);
+      key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+      const sc = key.shadow.camera; sc.left = -190; sc.right = 190; sc.top = 190; sc.bottom = -190; sc.near = 10; sc.far = 900; sc.updateProjectionMatrix();
+      R.scene.add(key);
+      R.scene.add(new THREE.HemisphereLight(0x5A6E7E, 0x0A121A, 0.7));
+      /* camera 150 km southwest of the island centre, 54.6 km up, fov 40 */
+      const cam = R.camera; cam.fov = 40; cam.near = 1; cam.far = 3000;
+      cam.position.set(-114.6, 76.4, 187.4); cam.lookAt(tgt[0], 0, tgt[2]);
+      cam.setViewOffset(1080, 1350, 0, -205, 1080, 1350); cam.updateProjectionMatrix();
+      const shot = await AKT.snapshot(R);
+      shotOK = shot.ok;
+    }
+  } catch (e) { console.warn('akthree path failed: ' + e.message); shotOK = false; }
+
+  const cx = art.getContext('2d');
+  let project;
+  if (shotOK) {
+    project = (x, y, z) => { const p = AKT.projectPoint(R, x, y, z); return [p.x, p.y]; };
+    /* depth of field: the near coast below y 1120 softens toward the bottom edge */
+    const soft = document.createElement('canvas'); soft.width = 2160; soft.height = 2700;
+    const so = soft.getContext('2d'); so.filter = 'blur(10px)'; so.drawImage(art, 0, 0); so.filter = 'none';
+    so.globalCompositeOperation = 'destination-in';
+    const gm = so.createLinearGradient(0, 2240, 0, 2700); gm.addColorStop(0, 'rgba(0,0,0,0)'); gm.addColorStop(1, 'rgba(0,0,0,1)');
+    so.fillStyle = gm; so.fillRect(0, 0, 2160, 2700);
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(soft, 0, 0);
+  } else {
+    /* fallback: the same island as a lit 2D relief plate, the same layout */
+    const proj = WL.chart(G.state, ISL, [540, 900], 300);
+    const F = WL.field(proj, WL.sampler([D]), { cell: 1.5, pad: 400, minKm2: 2, px100: 300 });
+    const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
+    const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+    WL.grooves(sx, F, { n: 60, a0: 0.4, a1: 0.04 });
+    WL.lift(sx, WL.relief(F, { z: 2.6, hyps: 1300, ao: 0.4, smooth: 2 }), {});
+    WL.seaPlate(cx, { foot: 0.2 }); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0);
+    project = (x, y, z) => proj([C0[0] + x / KX, C0[1] - z / KZ]);
+  }
+  /* no relief or groove under any text rect: the fog is near black there, and the knockout makes sure */
+  { const k = document.createElement('canvas'); k.width = 2160; k.height = 2700; const kx = k.getContext('2d'); kx.drawImage(art, 0, 0);
+    WL.knockout(k, WL.lineRects('#count, #kicker, #head, #body, #loop', 28).concat(WL.rectsOf('#site, #coord, #lk').map(r => r.concat([10]))));
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#03070C'; cx.fillRect(0, 0, 2160, 2700); cx.drawImage(k, 0, 0); }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.04, vignette: 0.12 });
+
+  /* ---- after the grade: gold isoline and the dashed pending ring, projected ---- */
+  const svg = $('chart');
+  const isl = toW(...ISL), iu = (isl[0] + SPAN / 2) / KPP, iv = (isl[1] + SPAN / 2) / KPP;
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const negd = Float32Array.from(dist, v => -v);
+  /* rings of the land-plus-offset region (distance <= th): the outer ring of each polygon is the isoline */
+  const ringsAt = (th) => d3.contours().size([T, T]).contour(negd, -th).coordinates.map(poly => poly[0]).filter(r => inRing([iu, iv], r));
+  /* hidden-line test: march the sight line from the camera to the sea point over the heightfield */
+  const camP = shotOK ? [R.camera.position.x, R.camera.position.y, R.camera.position.z] : null;
+  const seen = (x, z) => { if (!camP) return true; for (let k = 1; k < 120; k++) { const t = k / 120, px = camP[0] + (x - camP[0]) * t, py = camP[1] + (0.05 - camP[1]) * t, pz = camP[2] + (z - camP[2]) * t; const lon = C0[0] + px / KX, lat = C0[1] - pz / KZ; if (lon > M.west && lon < M.east && lat > M.south && lat < M.north) { const h = D.sample(lon, lat); if (h > 0 && h / 1000 * VX > py + 0.02) return false; } } return true; };
+  const toScreen = (r) => r.map(p => project(-SPAN / 2 + p[0] * KPP, 0.05, -SPAN / 2 + p[1] * KPP));
+  const pathOf = (rings) => rings.map(r => { let d = '', pen = false; r.forEach(p => { const x = -SPAN / 2 + p[0] * KPP, z = -SPAN / 2 + p[1] * KPP; const q = project(x, 0.05, z); if (seen(x, z) && q[1] > -50 && q[1] < 1500) { d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; } else pen = false; }); return d; }).join('');
+  /* KODIAK: the GNIS point projected through the camera; a chart is fitted so the declared point is the same screen point */
+  const kw = toW(-152.4072222, 57.79), kp = project(kw[0], D.sample(-152.4072222, 57.79) / 1000 * VX, kw[1]);
+  const kproj = WL.chart(G.state, [-152.4072222, 57.79], kp, 120);
+  const pk = AKGeo.place(kproj, G.gaz, 'Kodiak', 'KODIAK');
+  const lk = $('lk'); const lr = [Math.round(pk[0] + 22), Math.round(pk[1] - 52), lk.offsetWidth, lk.offsetHeight];
+  lk.style.left = lr[0] + 'px'; lk.style.top = lr[1] + 'px';
+  WL.svgEl(svg, 'circle', { cx: pk[0], cy: pk[1], r: 3, fill: P.snow, stroke: P.plate, 'stroke-width': 1.2 });
+  const lf = [lr[0] - 4, lr[1] + lr[3] / 2 + 6];
+  WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: pk[0] + 2, y2: pk[1] - 2, stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+  window.__akLeaders = [{ target: 'Kodiak, the GNIS point projected through the camera', at: pk, to: [pk[0] + 2, pk[1] - 2], from: lf, label: 'KODIAK' }];
+
+  const mk = WL.svgEl(svg, 'mask', { id: 'tm' }); WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
+  WL.lineRects('#count, #kicker, #head, #body, #loop', 24).concat(WL.rectsOf('#lk, #site, #coord').map(r => r.concat([10]))).forEach(r => WL.svgEl(mk, 'rect', { x: r[0] - r[4], y: r[1] - r[4], width: r[2] + 2 * r[4], height: r[3] + 2 * r[4], fill: '#000' }));
+  const gold = ringsAt(PITCH * WL.FEE), pend = ringsAt(PITCH * 16);
+  WL.svgEl(svg, 'path', { d: pathOf(pend), fill: 'none', stroke: '#7E8E98', 'stroke-width': 1.5, 'stroke-dasharray': '12 12', mask: 'url(#tm)' });
+  WL.svgEl(svg, 'path', { d: pathOf(gold), fill: 'none', stroke: P.gold, 'stroke-width': 2, 'stroke-linejoin': 'round', mask: 'url(#tm)' });
+
+  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count') });
+  const n0 = project(isl[0], 0, isl[1]), n1 = project(isl[0], 0, isl[1] - 20);
+  WL.needle(svg, 960, 1190, Math.atan2(n1[0] - n0[0], n0[1] - n1[1]) * 180 / Math.PI);
+
+  window.__akMotifs = [{ what: 'Kodiak Island, the lit plaster relief model', rect: [380, 820, 320, 160], canvas: 'canvas#art' }];
+  const ic = project(isl[0], 0, isl[1]);
+  window.__akAssert = [
+    { what: 'the island centre lands at y 880 through the camera', expect: 880, actual: ic[1], tol: 40, unit: 'px' },
+    { what: 'the gold isoline closes around Kodiak Island', expect: 1, actual: Math.min(1, gold.length), tol: 0, unit: 'rings' },
+    { what: 'the akthree frame rendered (no black frame)', expect: 1, actual: shotOK ? 1 : 0, tol: 0, unit: 'bool' }
+  ];
+  return true;
+})();
+
+</script>
+</body></html>

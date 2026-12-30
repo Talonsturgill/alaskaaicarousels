@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+#head{left:96px;top:156px;width:720px;height:206px;font-family:"Manrope",sans-serif;font-weight:560;font-size:96px;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+#body{left:96px;top:398px;width:780px;font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
+#loop{left:96px;top:566px;width:860px;font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, 1.65 percent of ex-vessel value, the isoline 9.9 px off the coast","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="count">02 / 09</div>
+<div class="t mono" id="kicker" data-copy="kicker">2027 STANDARD PRICES</div>
+<div class="t" id="head" data-copy="headline">Halibut $9.05.<br>Sablefish $2.33.</div>
+<div class="t" id="body" data-copy="body">Those are the 2027 Alaska-wide standard prices for the observer fee. Halibut is priced by headed and gutted weight, sablefish by round weight.</div>
+<div class="t" id="loop" data-copy="loop">They take effect January 1st, 2027. The bill doesn't.</div>
+<div class="t lab" id="lu">UNIMAK ISLAND</div>
+<div class="t lab" id="ls">SHISHALDIN VOLCANO</div>
+<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative>54°46'N 164°11'W</div>
+<div class="t" id="km" data-decorative>100 KM</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akcorridor.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstack.js"></script>
+<script src="@@ASSETS@@/js/akwaterline.js"></script>
+<script>
+/* SLIDE 02, THE TWO PRICES PEOPLE KNOW. Unimak Island engraved white-line:
+ * a lifted lay, every line a level course across the plate pushed up by the
+ * land under it, so the lines climb Shishaldin's cone and the island's ridges.
+ * Width and ink are the Lambert term under the deck's key (azimuth 315,
+ * elevation 35, lit from the upper left): the lay swells to 1.7 px on the lit
+ * northwest faces and thins to a 0.2 px hair in lee on the southeast faces.
+ * The prices are type only: halibut and sablefish sit on different weight
+ * bases (C71), so nothing draws them as lengths. */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 2;
+const CENTER = [-164.2, 54.77], AT = [480, 920], PX100 = 270;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 88, max: 100, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  $('loop').style.top = Math.round($('body').getBoundingClientRect().bottom + 18) + 'px';
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  await new Promise(r => setTimeout(r, 0));
+  const proj = WL.chart(G.state, CENTER, AT, PX100);
+  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
+  const hs = AKPOST.field(WL.boxBlur(F.h, F.cols, F.rows, 2), F.cols, F.rows);
+  const cellM = F.cell / F.ppk * 1000;
+  const L = WL.lightVec(WL.KEY.az, WL.KEY.el);
+  const toG = (x, y) => [(x - F.gx0) / F.cell, (y - F.gy0) / F.cell];
+  const lit = (x, y) => {
+    const g = toG(x, y), gr = hs.grad(g[0], g[1]), hx = gr[0] / cellM * 3.2, hy = gr[1] / cellM * 3.2;
+    return (-hx * L[0] - hy * L[1] + L[2]) / Math.sqrt(hx * hx + hy * hy + 1);
+  };
+
+  /* labels: Shishaldin's summit point with a leader; the island name over the sea inside its extent */
+  const ps = AKGeo.place(proj, G.gaz, 'Shishaldin Volcano', 'SHISHALDIN VOLCANO');
+  const seaBox = (x, y, w, h) => { for (let yy = y - 8; yy <= y + h + 8; yy += 3) for (let xx = x - 8; xx <= x + w + 8; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
+  const eS = $('ls'), eU = $('lu');
+  let rs = null;
+  for (let dy = 100; dy <= 240 && !rs; dy += 10) for (const dx of [-140, -80, -200, -20]) { const r = [ps[0] + dx, ps[1] + dy, eS.offsetWidth, eS.offsetHeight]; if (seaBox(...r)) { rs = r; break; } }
+  rs = rs || [ps[0] - 140, ps[1] + 150, eS.offsetWidth, eS.offsetHeight];
+  eS.style.left = rs[0] + 'px'; eS.style.top = rs[1] + 'px';
+  /* UNIMAK ISLAND over Unimak Bight's open water north of the island, still inside its extent */
+  let ru = null, ruLand = null;
+  const kc = proj([-164.078, 54.762]), K40 = 40 * PX100 / 100 * 0.92;
+  const clearOf = r => !(r[0] < rs[0] + rs[2] + 14 && rs[0] < r[0] + r[2] + 14 && r[1] < rs[1] + rs[3] + 14 && rs[1] < r[1] + r[3] + 14) && Math.hypot(r[0] + r[2] / 2 - ps[0], r[1] + r[3] / 2 - ps[1]) > 70 && r[1] > 690;
+  for (let dy = -K40; dy <= K40 && !ru; dy += 8) for (let dx = -K40; dx <= K40; dx += 12) {
+    if (Math.hypot(dx, dy) > K40) continue;
+    const r = [kc[0] + dx - eU.offsetWidth / 2, kc[1] + dy - eU.offsetHeight / 2, eU.offsetWidth, eU.offsetHeight];
+    if (!clearOf(r)) continue;
+    if (seaBox(...r)) { ru = r; break; }
+    if (!ruLand) ruLand = r;
+  }
+  ru = ru || ruLand || [kc[0] - eU.offsetWidth / 2, kc[1] + 60, eU.offsetWidth, eU.offsetHeight];
+  ru = ru.map(Math.round);
+  eU.style.left = ru[0] + 'px'; eU.style.top = ru[1] + 'px';
+  AKGeo.place(proj, G.gaz, 'Unimak Island', 'UNIMAK ISLAND', { at: [ru[0] + ru[2] / 2, ru[1] + ru[3] / 2] });
+
+  /* ---- the engraved sea, then the plate ------------------------------------ */
+  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
+  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, a0: 0.5, a1: 0.04 });
+  const plate = WL.relief(F, { z: 2.2, smooth: 3, ao: 0.3, hyps: 2400,
+    ramp: [[0, '#03060A'], [0.5, '#0A131D'], [0.75, '#121F2B'], [1, '#22323F']], snow: '#2E3E4B' });
+  WL.lift(sx, plate, {});
+
+  /* ---- THE LIFTED LAY ------------------------------------------------------
+   * phi(x, y) = (y' - k h) / pitch, y' the plate's level axis tilted 8 degrees
+   * to run along the chain; every integer level of phi is one burin line. */
+  const tilt = -8 * Math.PI / 180, pitch = 3.2, K = 0.016;   /* design px of lift per metre */
+  const lay = document.createElement('canvas'); lay.width = 2160; lay.height = 2700;
+  const lx = lay.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0);
+  { const c0 = 1.5, W = Math.ceil(1104 / c0), H = Math.ceil(1374 / c0), phi = new Float64Array(W * H);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const x = -12 + i * c0, y = -12 + j * c0, g = toG(x, y), hv = Math.max(0, hs.at(g[0], g[1]));
+      phi[j * W + i] = (y * Math.cos(tilt) - x * Math.sin(tilt) - K * hv) / pitch;
+    }
+    let lo = 1e9, hi = -1e9; for (const v of phi) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    const th = []; for (let v = Math.ceil(lo); v <= Math.floor(hi); v++) th.push(v + 0.5);
+    const gen = d3.contours().size([W, H]).smooth(true);
+    const ink = [d3.rgb('#4E606C'), d3.rgb('#DCE6EC')];
+    lx.lineCap = 'round';
+    for (const t of th) {
+      const g = gen.contour(phi, t);
+      for (const poly of g.coordinates) for (const ring of poly) {
+        let prev = null;
+        for (let m = 0; m < ring.length; m++) {
+          const x = -12 + (ring[m][0] - 0.5) * c0, y = -12 + (ring[m][1] - 0.5) * c0;
+          const gq = toG(x, y), hv = hs.at(gq[0], gq[1]);
+          if (prev && hv > 4 && prev[2] > 4) {
+            const mx = (x + prev[0]) / 2, my = (y + prev[1]) / 2, l = Math.max(0, Math.min(1, (lit(mx, my) - 0.18) / 0.82));
+            const cov = Math.min(1, Math.min(hv, prev[2]) / 30);
+            const w = 0.2 + 1.3 * Math.pow(l, 1.4);
+            lx.strokeStyle = `rgba(${Math.round(ink[0].r + (ink[1].r - ink[0].r) * l)},${Math.round(ink[0].g + (ink[1].g - ink[0].g) * l)},${Math.round(ink[0].b + (ink[1].b - ink[0].b) * l)},${(0.35 + 0.65 * l) * cov})`;
+            lx.lineWidth = w; lx.beginPath(); lx.moveTo(prev[0], prev[1]); lx.lineTo(x, y); lx.stroke();
+          }
+          prev = [x, y, hv];
+        }
+      }
+    }
+  }
+  /* the lay is cut into the plate only: masked by the plate's own coverage */
+  lx.save(); lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'destination-in'; lx.drawImage(plate, 0, 0); lx.restore();
+  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.drawImage(lay, 0, 0); sx.restore();
+  const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
+  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.9; sx.lineWidth = 1.25; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+  /* Shishaldin, a 6 px snow triangle at its summit point */
+  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1;
+  sx.beginPath(); sx.moveTo(ps[0], ps[1] - 4.5); sx.lineTo(ps[0] + 3.6, ps[1] + 2.4); sx.lineTo(ps[0] - 3.6, ps[1] + 2.4); sx.closePath(); sx.fill(); sx.stroke();
+
+  const svg = $('chart'), kmEl = $('km');
+  const ndl = [940, 1150], bar = [680, 1236];
+  kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
+  WL.knockout(sea, WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
+    .concat(WL.rectsOf('#lu, #ls, #km, #site, #coord').map(r => r.concat([9])))
+    .concat([[ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]));
+
+  WL.seaPlate(cx, { foot: 0.3 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.03, vignette: 0.14 });
+
+  /* gold: Unimak's 1.65 isoline, merged with the Peninsula's and so OPEN where the right edge cuts it */
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const gr = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20, crop: [-24, -24, 1080 + 40, 1374] })[0].rings.filter(r => inRing(ps, r));
+  WL.gold(svg, WL.svgD(gr), { width: 2 });
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.needle(svg, ndl[0], ndl[1], WL.north(proj, CENTER));
+  WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
+  const f2 = [rs[0] + 40, rs[1] - 4];
+  WL.svgEl(svg, 'line', { x1: f2[0], y1: f2[1], x2: ps[0], y2: ps[1] + 4, stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+  window.__akLeaders = [{ target: 'Shishaldin Volcano, the GNIS summit point', at: ps, to: [ps[0], ps[1] + 4], from: f2, label: 'SHISHALDIN VOLCANO' }];
+
+  let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+  coast.filter(r => r.length > 200).forEach(r => r.forEach(p => { if (Math.hypot(p[0] - ps[0], p[1] - ps[1]) < 200) { bx0 = Math.min(bx0, p[0]); by0 = Math.min(by0, p[1]); bx1 = Math.max(bx1, p[0]); by1 = Math.max(by1, p[1]); } }));
+  window.__akMotifs = [{ what: 'Unimak Island, the engraved white-line land surface', rect: [Math.round(ps[0] - 60), Math.round(ps[1] - 40), 120, 80], canvas: 'canvas#art' }];
+  const lb = $('loop').getBoundingClientRect(), bb = $('body').getBoundingClientRect();
+  window.__akAssert = [
+    { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
+    { what: 'the body ends above the loop line', expect: 0, actual: Math.max(0, bb.bottom - lb.top + 6), tol: 0, unit: 'px' },
+    { what: 'the gold isoline found Shishaldin inside it', expect: 1, actual: Math.min(1, gr.length), tol: 0, unit: 'rings' }
+  ];
+  return true;
+})();
+</script>
+</body></html>

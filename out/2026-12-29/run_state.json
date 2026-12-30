@@ -98,7 +98,15 @@
    ],
    "note": "caption = caption_candidates/director-3.json (rewrite after verdict-round1 neither), caption_check --copy PASS 881 chars; 3 copywriter slide corrections (02, 03, 08) folded into storyboard.md, dossier_check PASS 9/9"
   },
-  "art_build": "pending",
+  "art_build": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/slides/",
+    "out/2026-12-29/render/",
+    "assets/js/akwaterline.js"
+   ],
+   "note": "9 slides built from copy.json verbatim (copy_sync PASS 74 strings); render 9/9 OK; qa.py exit 0 (warns only: authored breaks on 04/06, breather 06 top-loaded, busy art under map labels); bespoke PASS median 0.204; 07 akthree relief snapshot ok. C76/C77 signed, fee line on 08 with round-weight. Phase 8 gates aggregate_check (no aggregates.json) and plan_drift (storyboard claims index stale vs copy.json, 13 drifts) still FAIL, untouched."
+  },
   "pixel_review": "pending",
   "flow_review": "pending",
   "assemble": "pending",

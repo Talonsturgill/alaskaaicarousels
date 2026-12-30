@@ -1,0 +1,132 @@
+{
+ "unalaska": {
+  "name": "unalaska",
+  "k": 17201.7,
+  "tx": 2677.9469427628596,
+  "ty": 2296.461855612729,
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 17201.7,
+   "translate": [
+    2677.9469427628596,
+    2296.461855612729
+   ]
+  }
+ },
+ "chain": {
+  "name": "chain",
+  "k": 5733.9,
+  "tx": 1467.8818618564114,
+  "ty": 1337.2458892537911,
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 5733.9,
+   "translate": [
+    1467.8818618564114,
+    1337.2458892537911
+   ]
+  }
+ },
+ "portmoller": {
+  "name": "portmoller",
+  "k": 17201.7,
+  "tx": 1481.8224669793542,
+  "ty": 2647.0323015771564,
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 17201.7,
+   "translate": [
+    1481.8224669793542,
+    2647.0323015771564
+   ]
+  }
+ },
+ "kodiak": {
+  "name": "kodiak",
+  "k": 12742.0,
+  "tx": 238.20717225608638,
+  "ty": 1971.2304408446796,
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 12742.0,
+   "translate": [
+    238.20717225608638,
+    1971.2304408446796
+   ]
+  }
+ },
+ "kachemak": {
+  "name": "kachemak",
+  "k": 17201.7,
+  "tx": 173.54775569081704,
+  "ty": 3291.5414556671362,
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 17201.7,
+   "translate": [
+    173.54775569081704,
+    3291.5414556671362
+   ]
+  }
+ }
+}

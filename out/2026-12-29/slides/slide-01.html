@@ -8,12 +8,12 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 #grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
 .t{position:absolute;z-index:4;color:#F4F8FF}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
-#mark{left:96px;top:86px;font-size:22px;line-height:22px;letter-spacing:.08em;color:#A7B4BC}
-#count{right:96px;top:86px;font-size:22px;line-height:22px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#mark{left:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.08em;color:#A7B4BC}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
 #kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
-#n1{left:90px;top:136px;width:680px;height:230px;font-family:"Manrope",sans-serif;font-weight:600;font-size:230px;line-height:.92;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-#n2{left:96px;top:382px;width:680px;height:130px;font-family:"Manrope",sans-serif;font-weight:600;font-size:120px;line-height:1;letter-spacing:-.025em;white-space:nowrap}
-#sub{left:96px;top:548px;width:780px;height:104px;font-family:"Manrope",sans-serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-.01em}
+#n1{left:90px;top:192px;width:680px;height:205px;font-family:"Manrope",sans-serif;font-weight:600;font-size:212px;line-height:.92;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#n2{left:96px;top:420px;width:680px;height:130px;font-family:"Manrope",sans-serif;font-weight:600;font-size:120px;line-height:1;letter-spacing:-.025em;white-space:nowrap}
+#sub{left:96px;top:580px;width:780px;height:104px;font-family:"Manrope",sans-serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-.01em}
 .lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap;text-transform:uppercase}
 .fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
 #site{left:96px;top:1284px}
@@ -29,7 +29,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 <div class="t mono" id="kicker" data-copy="kicker">UPDATE</div>
 <div class="t" id="n1" data-copy="numeral_1">1.65</div>
 <div class="t" id="n2" data-copy="numeral_2">percent.</div>
-<div class="t" id="sub" data-copy="subline">NMFS just set the 2027<br>prices it's charged on.</div>
+<div class="t" id="sub" data-copy="subline">NMFS just set<br>the 2027 prices it's charged on.</div>
 <div class="t lab" id="lu">UNALASKA</div>
 <div class="t lab" id="ld">DUTCH HARBOR</div>
 <div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
@@ -56,7 +56,7 @@ const CENTER = [-166.75, 53.85], AT = [430, 930], PX100 = 270;
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText($('n1'), { min: 210, max: 240, maxLines: 1 });
+  AK.fitText($('n1'), { min: 200, max: 214, maxLines: 1 });
   AK.fitText($('n2'), { min: 110, max: 124, maxLines: 1 });
   AK.fitText($('sub'), { min: 40, max: 46, maxLines: 2, authored: true });
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
@@ -145,7 +145,7 @@ window.renderReady = (async () => {
   window.__akAssert = [
     { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
     { what: 'the gold isoline closes around Unalaska Island', expect: 1, actual: ring.length, tol: 0, unit: 'rings' },
-    { what: 'the subline ends above the knockout at y 660', expect: 0, actual: Math.max(0, sb.bottom - 660), tol: 0, unit: 'px' }
+    { what: 'the subline ends above the knockout at y 700', expect: 0, actual: Math.max(0, sb.bottom - 700), tol: 0, unit: 'px' }
   ];
   return true;
 })();

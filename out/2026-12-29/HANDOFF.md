@@ -61,3 +61,7 @@
 - storyboard.md now carries the 3 corrections (02 loop "January 1st, 2027", 03 label JANUARY 1ST, 2027, 08 round-weight fee line +40 px, sources foot down; C76/C77 marked SIGNED). dossier_check PASS 9/9. run_state copy done, checkpoint saved. Phase 6 DONE.
 - Art runner (P7) can start now from copy.json + storyboard.md.
 - Deck Reel: room at round brief. Brief out/2026-12-29/briefs/6-5-velocity-producer-1.md (SCRIPT stage, like 12-28's 6-6). Next after it: fact-checker signs room/brief.json + narration.json (brief to write from room/handoff.md, as 12-28's 6-7), then a NEW build producer (as 12-28's 6-8).
+- Deck Reel room (runner): factcheck_signoff applied. narration lines 2 and 6 = checker's replacements word for word ("round weight" on sablefish; "five projects NOAA intends to support"). lint clean 91 words. lines_sha256 4e4a41a0...5331 recorded with fact_check by fact-checker. Proposition = checker's suggested sentence; beat b6 aligned to line 6.
+- director_room: brief signed (15 claims) and beats (6) submitted; room at round `voice`, cap 3, full panel. Gemini 0 of 18.
+- `reel_voice.py --lint` takes the narration.json FILE path; a directory path crashes (IsADirectoryError). The 6-5 brief named the directory form. Fix the kit sheet in the P12 retro.
+- Brief out/2026-12-29/briefs/6-6-velocity-producer-1.md (BUILD: voice, plan, animatic; STOP at round `room` for the panel). The P7 art runner's files are untouched.

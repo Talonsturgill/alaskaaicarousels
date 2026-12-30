@@ -1,0 +1,19 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the map was wrong, because shot s4-b paints the whole Aleutian chain, Unalaska included, as the AI subarea, and nothing we signed says where that subarea's boundary runs. Another wrote in that EM is video and sensors, not just video.",
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 4, s4-b, 18.92s to 22.0s (purpose, what_the_viewer_sees, what_it_adds_beyond_the_words)",
+   "evidence": "C72 signs only the abbreviation, verbatim \"AI = Aleutian Islands subarea\" (Table 1 footnote 3, Table 2 footnote 2). No claim signs the subarea's extent or boundary. The plan says \"AI is the Aleutian Islands subarea, the whole chain\" and \"The size and place of the subarea\", and has the leader draw to the chain wrapped in merged waterlines.",
+   "note": "The map asserts an extent the source sheet doesn't support. Keep the legend AI = ALEUTIAN ISLANDS SUBAREA and the ALEUTIAN ISLANDS label at its gazetteer point. Drop \"the whole chain\" and \"size and place of the subarea\" from the plan, and don't fill, outline or wrap the chain as the subarea. The leader goes to the label only."},
+  {"id": "f2", "rubric": "FACT", "where": "line 5, s5-b, 27.385s, prop em",
+   "evidence": "C69 verbatim \"In the North Pacific, EM is usually specifically referencing video imagery and sensors to provide catch and discard information and compliance monitoring after video review.\" The on-screen tag reads EM IN THE PLAN: VIDEO.",
+   "note": "The tag drops \"usually\" and \"sensors\", so it states EM is video and nothing else. Change it to EM IN THE PLAN: USUALLY VIDEO, or EM IN THE PLAN: VIDEO AND SENSORS. The spoken \"monitoring video\" is fine, since the project title C65 says \"Electronic Monitoring Videos\"."},
+  {"id": "f3", "rubric": "FACT", "where": "line 3, s3-a, 11.72s to 17.16s, props t0, t0b, t2",
+   "evidence": "Line l3 cites claim_ids [C06, C68], but the shot prints JANUARY 1ST, 2027 / PRICES START (C05, verbatim \"The standard prices take effect on January 1, 2027.\") and FEBRUARY 15TH, 2028  FEES DUE (C07, verbatim \"Fees are due to NMFS on or before February 15, 2028.\").",
+   "note": "Both strings are true but have no claim id where they appear. Add C05 and C07 to l3's claim_ids, or to the props, so every on-screen fact carries its claim. Leave the dates and wording as they are."},
+  {"id": "f4", "rubric": "FACT", "where": "line 4, s4-a, 17.16s to 18.92s (what_the_viewer_sees, purpose, prop key)",
+   "evidence": "C72 notes place the only \"AI\" in \"Table 1 footnote 3 and Table 2 footnote 2\". The plan draws it lighting up in the notice's \"abbreviation key in mono\" and calls it \"an abbreviation in its own key\".",
+   "note": "The notice has no abbreviation key. The letters are in price-table footnotes. Show them as a footnote line under a table (no \"KEY\" heading), and change the plan text to \"a footnote in its price tables\". The ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE strip is supported by C72 and stays."},
+  {"id": "f5", "rubric": "FACT", "where": "cast[0].role and protagonist (plan text, carried into captions or copy)",
+   "evidence": "C06 verbatim \"NMFS will send invoices to processors and registered buyers subject to the fee\". C76 notes \"Do not say who pays it (the notice's invoices go to processors and registered buyers, C06; any split with vessels was not verified).\" The plan's cast role reads \"processors and registered buyers who pay the fee\".",
+   "note": "On screen, BILLED TO BUYERS and the spoken \"billed to Alaska buyers\" are supported. The plan's \"who pay the fee\" isn't, and it must not reach a caption, card or description. Change the role to \"processors and registered buyers the fee is invoiced to\"."}
+ ]}

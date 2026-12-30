@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+.disp{font-family:"Manrope",sans-serif;font-weight:560;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.body{font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
+.loop{font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
+.water{font-family:"Manrope",sans-serif;font-weight:300;font-size:26px;line-height:28px;letter-spacing:.12em;color:#A7B4BC;white-space:nowrap}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+#head{left:96px;top:150px;width:860px;height:180px;font-size:82px}
+#body{left:96px;top:360px;width:800px}
+#loop{left:96px;width:860px}
+#leg{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;line-height:30px;color:#F4F8FF;white-space:nowrap}
+
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, 1.65 percent of ex-vessel value, the isoline 9.9 px off the Unalaska coast where the deck began","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="count">04 / 09</div>
+<div class="t mono" id="kicker" data-copy="kicker">THE NOTICE</div>
+<div class="t disp" id="head" data-copy="headline">The fee notice's only AI<br>is the Aleutian Islands.</div>
+<div class="t body" id="body" data-copy="body">The fee funds observers and electronic monitoring systems in partial coverage. The notice never mentions artificial intelligence.</div>
+<div class="t loop" id="loop" data-copy="loop">The artificial kind is in a different NMFS document.</div>
+<div class="t" id="leg" data-copy="legend">AI = Aleutian Islands subarea</div>
+<div class="t lab" id="la" style="letter-spacing:.12em">ALEUTIAN ISLANDS</div>
+<div class="t lab" id="lu">UNALASKA</div>
+<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative>53°00'N 169°30'W</div>
+<div class="t" id="km" data-decorative>500 KM</div>
+
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akcorridor.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstack.js"></script>
+<script src="@@ASSETS@@/js/akwaterline.js"></script>
+<script>
+/* SLIDE 04, THE TURN. The chart pulls back to the whole chain at 90 px per
+ * 100 km. The primary mark is the merged waterline field: a hundred grooves at
+ * 6 px pitch around every island that meet on the medial lines between them
+ * and nest into one envelope, lit lips toward the key (azimuth 315), alpha
+ * falling seaward. The notice's own footnote abbreviation sits in a chart
+ * legend box with a silver leader down to the Aleutian Islands. Gold only on
+ * the Unalaska isoline. No land west of the DEM's -176.0 edge. */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 4;
+const CENTER = [-169.5, 53.0], AT = [540, 1000], PX100 = 90;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 76, max: 86, maxLines: 2, authored: true });
+  $('body').style.top = Math.round($('head').getBoundingClientRect().bottom + 26) + 'px';
+  $('loop').style.top = Math.round($('body').getBoundingClientRect().bottom + 16) + 'px';
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const art = $('art'), cx = art.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  await new Promise(r => setTimeout(r, 0));
+  const proj = WL.chart(G.state, CENTER, AT, PX100);
+  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, minKm2: 2, px100: PX100 });
+  const pu = AKGeo.place(proj, G.gaz, 'Unalaska', 'UNALASKA');
+  const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
+  const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
+  const hit = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+
+  /* the legend box: the notice's footnote, as a chart's abbreviation table */
+  const lw = $('leg').offsetWidth + 40, lh = $('leg').offsetHeight + 40;
+  const loopB = $('loop').getBoundingClientRect().bottom;
+  const LB = [440, Math.round(Math.max(loopB + 70, 640)), lw, lh];
+  put('leg', LB[0] + 20, LB[1] + 22);
+  /* ALEUTIAN ISLANDS on the water south of the chain, below-left of the box */
+  let ra = null;
+  for (let y = 1070; y <= 1190 && !ra; y += 6) for (let x = 200; x <= 420; x += 10) { const r = [x, y, $('la').offsetWidth, $('la').offsetHeight]; if (seaBox(...r, 10)) { ra = r; break; } }
+  ra = ra || [260, 1110, $('la').offsetWidth, $('la').offsetHeight]; put('la', ra[0], ra[1]);
+  const aAt = [ra[0] + ra[2] / 2, ra[1] + ra[3] / 2];
+  AKGeo.place(proj, G.gaz, 'Aleutian Islands', 'ALEUTIAN ISLANDS', { at: aAt });
+  /* UNALASKA beside its point, on water, clear of the box */
+  let ru = null;
+  for (const [dx, dy] of [[24, 18], [24, 34], [30, -44], [-150, 26], [-160, 44], [40, 50], [-140, -50]]) { const r = [pu[0] + dx, pu[1] + dy, $('lu').offsetWidth, $('lu').offsetHeight]; if (seaBox(...r, 5) && !hit(r, LB, 16) && !hit(r, ra, 16) && r[0] + r[2] < 1000) { ru = r; break; } }
+  ru = ru || [pu[0] + 24, pu[1] + 24, $('lu').offsetWidth, $('lu').offsetHeight]; put('lu', ru[0], ru[1]);
+
+  /* ---- the merged waterline field (the primary mark) ---------------------- */
+  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
+  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, a0: 0.6, a1: 0.05, width: 0.8 });
+  const plate = WL.relief(F, { z: 3.4, hyps: 1400, ao: 0.35, smooth: 1 });
+  WL.lift(sx, plate, { ambient: 0.3, drop: 0.7 });
+  const coast = WL.isolines(F, 'h', [0.5], { minArea: 4 })[0].rings;
+  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.85; sx.lineWidth = 1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pu[0], pu[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
+
+  const svg = $('chart'), kmEl = $('km');
+  const ndl = [960, 1150], bar = [560, 1236], BARPX = 450;
+  kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
+  WL.knockout(sea, WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
+    .concat(WL.rectsOf('#la, #lu, #km, #site, #coord').map(r => r.concat([10])))
+    .concat([[LB[0], LB[1], LB[2], LB[3], 28], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, BARPX + 12, 16, 6]]));
+  WL.seaPlate(cx, { foot: 0.3 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.04, contrast: 1.03, vignette: 0.12 });
+
+  /* ---- after the grade ---------------------------------------------------- */
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const goldIso = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 4 })[0].rings;
+  const ring = goldIso.filter(r => inRing(pu, r));
+  WL.gold(svg, WL.svgD(ring), { width: 1.5 });
+  /* the legend box: 1 px border, a double top rule */
+  WL.svgEl(svg, 'rect', { x: LB[0] + 0.5, y: LB[1] + 0.5, width: LB[2], height: LB[3], fill: '#07101A', 'fill-opacity': 0.55, stroke: P.furn, 'stroke-width': 1 });
+  WL.svgEl(svg, 'line', { x1: LB[0], y1: LB[1] - 3.5, x2: LB[0] + LB[2] + 1, y2: LB[1] - 3.5, stroke: P.furn, 'stroke-width': 0.5 });
+  WL.neatline(svg, proj, { tick: 1, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.needle(svg, ndl[0], ndl[1], WL.north(proj, CENTER));
+  WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 500);
+  /* leaders: legend to the Aleutian Islands label, Unalaska label to its point */
+  const lf = [LB[0], LB[1] + LB[3]], lt = [aAt[0], ra[1] - 4];
+  WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: lt[0], y2: lt[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.9 });
+  const uf = [pu[0] < ru[0] ? ru[0] - 4 : ru[0] + ru[2] + 4, ru[1] + ru[3] / 2];
+  WL.svgEl(svg, 'line', { x1: uf[0], y1: uf[1], x2: pu[0], y2: pu[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+  window.__akLeaders = [
+    { target: 'the Aleutian Islands label anchor', at: aAt, to: lt, from: lf, label: 'AI = Aleutian Islands subarea' },
+    { target: 'Unalaska, the GNIS point', at: pu, to: pu, from: uf, label: 'UNALASKA' }
+  ];
+  window.__akMotifs = [{ what: 'the merged waterline field around the eastern chain', rect: [600, 830, 400, 300], canvas: 'canvas#art' }];
+  window.__akAssert = [
+    { what: 'the scale bar prints 500 KM as 450 px; the projection measures 500 km at the bar', expect: BARPX, actual: WL.pxPerKm(proj, proj.invert([bar[0] + BARPX / 2, bar[1]])) * 500, tol: 12, unit: 'px' },
+    { what: 'the gold isoline closes around Unalaska', expect: 1, actual: ring.length, tol: 0, unit: 'rings' },
+    { what: 'no land is drawn west of the DEM edge at -176.0', expect: 0, actual: (() => { let n = 0; for (let y = 700; y < 1350; y += 6) for (let x = 0; x < 1080; x += 6) { const ll = proj.invert([x, y]); if (ll[0] < -176.0 && F.hAt(x, y) > 0) n++; } return n; })(), tol: 0, unit: 'cells' }
+  ];
+  return true;
+})();
+
+</script>
+</body></html>

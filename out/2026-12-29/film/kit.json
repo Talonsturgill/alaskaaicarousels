@@ -1,0 +1,265 @@
+{
+ "scenes": {
+  "plate": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "es1a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es1b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es2a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es2b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es3a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es4a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es4b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es5a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es5b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es6a",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    },
+    {
+     "id": "es6b",
+     "type": "chip",
+     "x": 540,
+     "y": 3000,
+     "args": {
+      "text": "",
+      "fill": "#07101A"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "es1a",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "percent"
+     }
+    },
+    {
+     "prop": "es1b",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "prices"
+     }
+    },
+    {
+     "prop": "es2a",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "five"
+     }
+    },
+    {
+     "prop": "es2b",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "three"
+     }
+    },
+    {
+     "prop": "es3a",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "waits"
+     }
+    },
+    {
+     "prop": "es4a",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "AI"
+     }
+    },
+    {
+     "prop": "es4b",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "Aleutian"
+     }
+    },
+    {
+     "prop": "es5a",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "kind"
+     }
+    },
+    {
+     "prop": "es5b",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "different"
+     }
+    },
+    {
+     "prop": "es6a",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "pending"
+     }
+    },
+    {
+     "prop": "es6b",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "resources"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "plate",
+   "component": "V148Cover"
+  },
+  "s1-b": {
+   "scene": "plate",
+   "component": "V148Notice"
+  },
+  "s2-a": {
+   "scene": "plate",
+   "component": "V148Price"
+  },
+  "s2-b": {
+   "scene": "plate",
+   "component": "V148Price"
+  },
+  "s3-a": {
+   "scene": "plate",
+   "component": "V148Lag"
+  },
+  "s4-a": {
+   "scene": "plate",
+   "component": "V148Abbrev"
+  },
+  "s4-b": {
+   "scene": "plate",
+   "component": "V148Chain"
+  },
+  "s5-a": {
+   "scene": "plate",
+   "component": "V148Plan"
+  },
+  "s5-b": {
+   "scene": "plate",
+   "component": "V148Plan"
+  },
+  "s6-a": {
+   "scene": "plate",
+   "component": "V148Rings"
+  },
+  "s6-b": {
+   "scene": "plate",
+   "component": "V148Cover"
+  }
+ },
+ "captions": false,
+ "tag": "",
+ "grade": {
+  "warmth": 0.0,
+  "vignette": 0.3,
+  "grain": 0.03,
+  "bloom": 0.15
+ }
+}

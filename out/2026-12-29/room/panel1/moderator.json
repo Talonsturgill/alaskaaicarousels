@@ -1,0 +1,138 @@
+{
+ "moderator": "room-moderator",
+ "merged_groups": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "issue": "FACT, fixed and not open to debate. Shot s4-b shows the whole Aleutian chain, Unalaska included, as the AI subarea, but C72 signs only the abbreviation. Drop 'the whole chain' and 'size and place of the subarea' from the plan. Do not fill, outline or wrap the chain as the subarea. The leader goes to the ALEUTIAN ISLANDS gazetteer label only.",
+   "priority": 1
+  },
+  {
+   "note_ids": [
+    "fact-checker:f4"
+   ],
+   "issue": "FACT, fixed and not open to debate. The fee notice has no abbreviation key. The letters AI sit in price-table footnotes (C72). In s4-a, show them as a footnote line under a table with no KEY heading, and change the plan text to 'a footnote in its price tables'. The ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE strip stays.",
+   "priority": 2
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2"
+   ],
+   "issue": "FACT, fixed and not open to debate. The s5-b tag EM IN THE PLAN: VIDEO drops 'usually' and 'sensors' from C69. Change it to EM IN THE PLAN: USUALLY VIDEO or EM IN THE PLAN: VIDEO AND SENSORS. The spoken 'monitoring video' stays.",
+   "priority": 3
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "issue": "FACT, fixed and not open to debate. In s3-a, JANUARY 1ST, 2027 PRICES START and FEBRUARY 15TH, 2028 FEES DUE are on screen with no claim id. Add C05 and C07 to l3's claim_ids or to the props. The wording does not change.",
+   "priority": 4
+  },
+  {
+   "note_ids": [
+    "fact-checker:f5"
+   ],
+   "issue": "FACT, fixed and not open to debate. The plan's cast role 'processors and registered buyers who pay the fee' goes beyond C06 and C76. Change it to 'processors and registered buyers the fee is invoiced to' and keep it out of every caption, card and description.",
+   "priority": 5
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "naive-viewer:n1",
+    "naive-viewer:n2",
+    "naive-viewer:n5"
+   ],
+   "issue": "The hook has no stake and no seed. Frame 0 shows a fee rate in trade jargon ('ex-vessel value', 'observer fee'), and the word 'AI' is not spoken until 17.76s. The film's one surprise (n5 calls the Aleutian Islands turn the moment it landed) is not hinted at in the first 3s, so the hook promises a duller film than the one that follows. The voice is locked, so any fix has to be in the picture or the text on screen.",
+   "priority": 6
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "critic-swipe:s5",
+    "critic-craft:c5",
+    "critic-craft:c4",
+    "naive-viewer:n7"
+   ],
+   "issue": "The payoff is cut in the middle of its own clause. s6-a cuts at 32.85s, inside 'staff' (the line ends at 33.49s), so the payoff gets about 1.85s and its last words play over the opening 1.65 PERCENT chart. Then s6-b runs 1.36s past the last word with no new meaning, and three of its props claim 'resources' without carrying it. The viewer is left on the fee rate and not on the condition, with no clear takeaway (n7).",
+   "priority": 7
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-craft:c6"
+   ],
+   "issue": "The reveal is spoiled and then repeated. f0564 prints 'AI = Aleutian Islands subarea' and NOT IN THE NOTICE before the voice reaches 'stands for', and s4-b then decodes the same thing again. The render of s4-a also does not match its plan. This ties in with the s4-a and s4-b FACT fixes (priorities 1 and 2).",
+   "priority": 8
+  },
+  {
+   "note_ids": [
+    "critic-craft:c12",
+    "critic-craft:c13",
+    "naive-viewer:n6",
+    "naive-viewer:n3"
+   ],
+   "issue": "Text is clipped or hidden. Text falls outside the x 120 to 900 safe box, and the frame edge cuts off 'DEPLOYMENT PLA', 'OTICE' and the halibut card ('05', 'AND ...ED'). The EM tag covers the project title that s5-b is meant to show, and 'EM' is never spelled out on screen. n3 also asks 'per what?' about the prices, but the plan's own notes rule out 'per pound', so the director answers that part separately.",
+   "priority": 9
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "naive-viewer:n4",
+    "critic-craft:c8"
+   ],
+   "issue": "The middle of the film sags. From 7.82s to 17.76s no new question is opened, and 'the bill waits' reads as a detail with no stake. The s3-a geometry also fails to carry the lag: both 2028 dates sit at the same x (about 918), so the invoice-to-due month has no length.",
+   "priority": 10
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1",
+    "critic-craft:c2",
+    "critic-craft:c10",
+    "critic-craft:c11",
+    "critic-swipe:s6"
+   ],
+   "issue": "The film reads as a slideshow. In all eleven shots the only thing that changes is type. The named protagonist (buyers) never appears, and every shot has characters: []. Three of eleven shots are stills under a camera drift or have no visible action (s1-b, s5-b, s6-b), which is over the one-in-four limit. There is one flat top-down angle throughout. s1-b is a 4.21s text-dense legal page in the riskiest window (seconds 2 to 6) and runs past the 3.0s early-film ceiling.",
+   "priority": 11
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7",
+    "critic-craft:c15",
+    "critic-craft:c14"
+   ],
+   "issue": "There are render artifacts that no plan field names. A thin white sliver sits at x 0 to 4 on frame 0, on the loop frame f1003 and across several scenes. A horizontal rule at about y 667 in f0564 runs through '= Aleutian Islands', so the decode reads as struck through, which reverses its meaning.",
+   "priority": 12
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "issue": "PORT MOLLER (s3-a) and KODIAK ISLAND (s6-a) are prominent labels for places the narration and the cited claims never mention. They carry words they do not own, so the maps work as wallpaper. n7's 'why Kodiak now?' is the same complaint and is answered in group 7.",
+   "priority": 13
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9"
+   ],
+   "issue": "Labels repeat the caption chunks word for word at the moment the voice speaks them, for example HEADED AND GUTTED, FEE NOTICE and the pending clause. Most on-screen text is triple redundancy and adds nothing a picture could.",
+   "priority": 14
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "issue": "s1-a claims 'one waterline in a hundred', but 1.65 percent is not one in a hundred. The gold line outlines every island in frame and not one ring around Unalaska, and the silver lines are too dense to count. The scale claim can't be read and does not match the number.",
+   "priority": 15
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "issue": "Every peak_s and at_s is copied from voice_timing.json, which uses method 'syllable_estimate'. On-the-word sync has not been checked against measured word times (Whisper's 'phenotes' shows a measured transcript exists), so every within-0.3s claim is unverified.",
+   "priority": 16
+  }
+ ],
+ "dropped": [],
+ "direction": "Answer all 36 notes as accept, reject with a reason, or counter with a change; the five FACT items (priorities 1 to 5) can only be accepted, and they rewrite s3-a, s4-a, s4-b, s5-b and the cast role. The voice is locked and signed, so any fix to the hook, the reveal, the middle sag or the payoff has to come from picture, timing, cuts or the text on screen, and the part of n3 that asks for a per-pound unit runs into the plan's deliberate 'No per pound' note, which is yours to rule on. Every accepted or countered change must go into scene_plan.json so its sha moves, then submit plan and submit animatic before the score; no strict rerun is owed, because all four reviewers returned notes on this first look."
+}

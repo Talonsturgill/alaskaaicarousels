@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-29",
  "lane": "deck",
- "round": "brief",
+ "round": "room",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": null,
+ "plan_sha": "ab80b9936305e8f94ff9d9bbb158aef8e9ef44bd447350bec78183f7c4c7b7c5",
+ "voice_sha": "5eed7835b11881b265485e50a3a9d26b58db35633210fa4adc36eaec68563cce",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -18,9 +18,72 @@
    "round": "brief",
    "event": "init",
    "lane": "deck"
+  },
+  {
+   "at": "2026-12-30T07:24:17Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 15
+  },
+  {
+   "at": "2026-12-30T07:24:24Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2026-12-30T07:31:36Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "5eed7835b11881b265485e50a3a9d26b58db35633210fa4adc36eaec68563cce",
+   "seconds": 33.49,
+   "notes": []
+  },
+  {
+   "at": "2026-12-30T07:53:08Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "ab80b9936305e8f94ff9d9bbb158aef8e9ef44bd447350bec78183f7c4c7b7c5",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-30T07:53:15Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-30T07:56:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 7
+  },
+  {
+   "at": "2026-12-30T07:56:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 5
+  },
+  {
+   "at": "2026-12-30T07:58:14Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 7
+  },
+  {
+   "at": "2026-12-30T07:58:15Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 16
   }
  ],
  "review_round": 0,
  "cuts": [],
- "panel": "full"
+ "panel": "full",
+ "voice_lines": 6,
+ "notes_plan_sha": "ab80b9936305e8f94ff9d9bbb158aef8e9ef44bd447350bec78183f7c4c7b7c5",
+ "animatic_plan_sha": "ab80b9936305e8f94ff9d9bbb158aef8e9ef44bd447350bec78183f7c4c7b7c5"
 }

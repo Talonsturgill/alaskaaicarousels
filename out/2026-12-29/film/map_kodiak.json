@@ -1,0 +1,30 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 12742.0,
+  "translate": [
+   238.20717225608638,
+   1971.2304408446796
+  ]
+ },
+ "labels": [
+  {
+   "place": "Kodiak Island",
+   "text": "KODIAK ISLAND",
+   "x": 300.0,
+   "y": 330.0
+  }
+ ]
+}

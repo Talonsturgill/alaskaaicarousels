@@ -1,0 +1,56 @@
+{
+ "agent": "naive-viewer",
+ "premortem": "I scrolled away at second 11 because after a percent, a federal notice and two fish prices I still did not know why this was in my feed or what it had to do with me, and the AI turn that explains it does not arrive until 17.8s.",
+ "understood": "A federal fee on Alaska fish landings got its 2027 prices, the only 'AI' in that fee notice is the Aleutian Islands, and the real AI is one tentatively funded video-monitoring project in a separate NMFS plan.",
+ "notes": [
+  {
+   "id": "n1",
+   "rubric": "P2",
+   "where": "0.0s",
+   "evidence": "f0000.png: '1.65 PERCENT' over 'OBSERVER FEE, NORTH PACIFIC' and 'OF EX-VESSEL VALUE' on a map pinned at Unalaska, while the voice says 'one point six five percent, billed to Alaska buyers'",
+   "note": "I didn't know what an observer fee is, who is being observed, or what 'ex-vessel value' means; the opening number has no stake I can feel."
+  },
+  {
+   "id": "n2",
+   "rubric": "hook_test",
+   "where": "0.0s-16.6s",
+   "evidence": "the voice covers the fee, halibut and sablefish prices and a 2028 invoice date (lines 1 to 3) before the word 'AI' is first spoken at 17.8s",
+   "note": "For the first 17 seconds this felt like a fisheries billing notice; I had no reason to think it would be about AI and nearly stopped caring at the prices."
+  },
+  {
+   "id": "n3",
+   "rubric": "T4",
+   "where": "8.9s-11.3s",
+   "evidence": "f0339.png: sablefish card shows '$2.33' 'ROUND WEIGHT' with no unit, the halibut card is cut off at the left frame edge showing only '05' and 'AND ...ED'; contact sheet cell 4 shows '$9.05 HEADED AND GUTTED'",
+   "note": "$9.05 per what? A pound? I couldn't tell, and I couldn't tell if these prices were the fee or what the fee is calculated from."
+  },
+  {
+   "id": "n4",
+   "rubric": "P2",
+   "where": "11.4s-16.6s",
+   "evidence": "f0498.png: timeline 'JANUARY 1ST, 2027 PRICES START', 'JANUARY 15TH, 2028 INVOICES', 'FEBRUARY 15TH, 2028 FEES DUE' with a 'BILL' tag, over a map labeled 'PORT MOLLER'",
+   "note": "I didn't know why Port Moller was here; it is a place I've never heard of and nothing said why. The timeline is clear but the 'bill waits' felt like a detail, not a point."
+  },
+  {
+   "id": "n5",
+   "rubric": "P3",
+   "where": "16.9s-21.6s",
+   "evidence": "f0648.png: 'AI = ALEUTIAN ISLANDS SUBAREA' callout pointing at the western Aleutians while the voice says 'the only AI in the fee notice stands for the Aleutian Islands subarea'",
+   "note": "This was the moment I got it and smiled; it is the only real surprise in the film, and it is buried in the middle."
+  },
+  {
+   "id": "n6",
+   "rubric": "T5",
+   "where": "27.9s",
+   "evidence": "f0837.png: the document title reads 'DEPLOYMENT PLA', cut at the right frame edge, and the 'EM IN THE PLAN: VIDEO' bar sits over the middle line of the project title, hiding it",
+   "note": "I couldn't read the project title in full, and 'EM' was never explained on screen; I only guessed 'electronic monitoring' from the last line of the card."
+  },
+  {
+   "id": "n7",
+   "rubric": "P5",
+   "where": "28.4s-33.5s",
+   "evidence": "f0975.png: five dashed circles under '2027 EM PROJECTS', one marked 'AI TOOLS FOR EM VIDEO', a quote 'PENDING AVAILABILITY OF STAFF RESOURCES' and a 'KODIAK ISLAND' label",
+   "note": "The film ends on a bureaucratic hedge and I didn't know what to take from it: is that bad, normal, a scandal? Also, why Kodiak now? The ending gave me no conclusion."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 17201.7,
+  "translate": [
+   1481.8224669793542,
+   2647.0323015771564
+  ]
+ },
+ "labels": [
+  {
+   "place": "Port Moller",
+   "text": "PORT MOLLER",
+   "x": 380.5,
+   "y": 800.5
+  }
+ ]
+}

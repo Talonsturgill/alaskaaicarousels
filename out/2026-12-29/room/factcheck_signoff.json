@@ -1,0 +1,26 @@
+{
+ "brief": {
+  "by": "fact-checker",
+  "signed": ["C01", "C03", "C04", "C05", "C06", "C07", "C09", "C10", "C65", "C66", "C67", "C68", "C69", "C71", "C72"],
+  "open_flags": [
+   "PROPOSITION: 'the only AI in that program' is unverified. C72 rules out AI in the notice only, and no claim says the ADP or the program has no other AI. 'Priced ... observer fee' is also loose, since NMFS set the standard ex-vessel prices the fee is computed on (C03, C05). Suggested: 'NMFS has set the 2027 standard prices behind Alaska's 1.65 percent observer fee and its billing dates, while the AI project in its 2027 plan, an EM video project, waits pending availability of staff resources.'"
+  ]
+ },
+ "narration": {
+  "by": "fact-checker",
+  "verdict": "fix",
+  "lines_sha256": "",
+  "line_fixes": [
+   {
+    "line": 2,
+    "problem": "Dropping sablefish's round weight misleads. In the parallel 'halibut ... headed and gutted, sablefish at two thirty three' the ear carries 'headed and gutted' over to sablefish, and C71 puts sablefish on round weight equivalent. That also invites a like-for-like comparison of $9.05 with $2.33 on two different weight bases. The on-screen label does not fix the voice, because the voice is heard on its own.",
+    "replacement": "So halibut's set at nine oh five headed and gutted, sablefish two thirty three round weight."
+   },
+   {
+    "line": 6,
+    "problem": "'Five projects waiting' states a status the source does not give. C66 lists 'known and ongoing projects' that NMFS 'intends to support' pending staff resources. Some of the five are ongoing pilots, so saying they are waiting implies none has started. The source makes NMFS's support conditional, not the projects.",
+    "replacement": "But it's one of five projects NOAA intends to support, pending availability of staff resources."
+   }
+  ]
+ }
+}
