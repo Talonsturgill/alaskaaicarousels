@@ -1,15 +1,15 @@
 {
- "video": "out/2026-12-29/film/animatic3.mp4",
- "sha256": "e747bf0f43e09dd25ae30d30613ebcbcfd7c0cb0a3da2ff0fa57e6683b6d36d8",
+ "video": "out/2026-12-29/film/animatic4.mp4",
+ "sha256": "5248035cb518f9ed0b9e3fa3c7d5ac9de71e0bd5e7bcdee55a60b98b6dec00ca",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/2026-12-29/film/animatic3.mp4",
+  "file": "out/2026-12-29/film/animatic4.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 35.78,
+   "seconds": 35.65,
    "integrated_lufs": -15.9,
    "lra": 2.8,
    "true_peak_dbtp": -2.6,
@@ -31,10 +31,10 @@
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 31.94,
    "voice_lufs_while_speaking": -15.7,
-   "music_lufs_while_speaking": -38.1,
-   "voice_over_music_db": 22.4,
-   "music_in_pauses_lufs": -36.6,
-   "pause_music_under_voice_db": 20.9
+   "music_lufs_while_speaking": -38.0,
+   "voice_over_music_db": 22.3,
+   "music_in_pauses_lufs": -35.8,
+   "pause_music_under_voice_db": 20.1
   },
   "thresholds": {
    "lufs": [
@@ -56,36 +56,37 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/2026-12-29/film/animatic3.mp4",
+  "file": "out/2026-12-29/film/animatic4.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds_sampled": 36.0,
-   "samples": 72,
-   "mean_frame_change": 11.64,
-   "mean_change_after_pan_zoom": 12.11,
-   "cuts": 11,
-   "compositions": 10,
+   "seconds_sampled": 35.5,
+   "samples": 71,
+   "mean_frame_change": 11.84,
+   "mean_change_after_pan_zoom": 12.5,
+   "cuts": 13,
+   "compositions": 11,
    "composition_seconds": [
     2.0,
     3.5,
     4.0,
+    1.5,
+    3.0,
     2.0,
-    5.0,
-    5.0,
+    4.5,
     2.0,
     5.0,
     1.5,
-    4.0
+    4.5
    ],
-   "dominant_share": 0.139,
-   "live_motion_median": 0.048,
-   "live_motion_mean": 0.0635,
+   "dominant_share": 0.141,
+   "live_motion_median": 0.0404,
+   "live_motion_mean": 0.0571,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.037,
-   "opening_live_motion_median": 0.0357
+   "opening_first_second_motion": 0.04,
+   "opening_live_motion_median": 0.0382
   },
   "thresholds": {
    "min_compositions": 3,
@@ -96,7 +97,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/2026-12-29/film/animatic3.mp4.sheet.jpg"
+  "contact_sheet": "out/2026-12-29/film/animatic4.mp4.sheet.jpg"
  },
- "duration_s": 35.767
+ "duration_s": 35.633333
 }

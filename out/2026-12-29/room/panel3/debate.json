@@ -1,0 +1,149 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f9"
+   ],
+   "response": "accept",
+   "change": "Dropped 'with no observer on board' from s3-b's plan text; it now reads 'Electronic monitoring, which the plan says usually means video: a camera over the catch, spelled out as EM'. The deckhand is gone too, so nothing on screen implies who is aboard. No spoken word changed."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n1",
+    "critic-swipe:s1"
+   ],
+   "response": "accept",
+   "change": "Picture only, no new words. Frame 0 now opens on the question in large type: IN THE FEE NOTICE, then AI = ? at 210 px with AI in gold and the question mark blinking. A large magnifier swings in from the right edge in the first 0.8 s and comes to rest on the letters. The small findbar is gone from every shot. The number block (OBSERVER FEE, 2027 / 1.65 PERCENT / value bar) sits under it. hook_question is unchanged, and it stays true to C72 (the notice does use the letters AI)."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n8",
+    "critic-swipe:s3",
+    "critic-craft:c5"
+   ],
+   "response": "accept",
+   "change": "The INVOICED TO BUYERS AND PROCESSORS card moved to the top band (y 248 to 398). The near buyer was restaged larger in the foreground (s 1.72, 38 percent of frame height, feet at y 1236), so his turn and clipboard lift on 'buyers' plays clear of every label (stills8 f0070, f0092)."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n3",
+    "critic-swipe:s4"
+   ],
+   "response": "counter",
+   "change": "The money stretch can't point at the AI question: the lock says the fee never pays for AI, so no AI marker rides on the fee. Instead every shot in it now has a person or an object doing the words. The buyer checks a drawn watch and bounces his knee on 'waits'. The invoice flutters down into his glove. The observer measures on a rolling deck. The EM camera goes live over the catch. The findbar left these shots, so the question comes back clean when the pencil finds AI = in the notice on 'Yet', the same AI = ? as frame 0. The pinned dock notice now says OBSERVER FEE, so 'observer' has a picture from 4 s."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1",
+    "critic-craft:c6"
+   ],
+   "response": "accept",
+   "change": "s4-a is now overhead on a desk: the notice drops onto it on 'Yet', a hand and pencil read along the price table, drop to the footnote on 'only', tap AI on 'AI' and run along the blank before it fills on 'Aleutian'. In s5-b a hand drags a highlighter over 'AI tools' and draws the EM bracket, then leaves. In s6-b the official lowers her hand and drops her eyes to the clause on 'pending'. The angles now run overhead, wide, medium, insert, medium, wide, so no two boards in a row are flat and square to the lens."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "response": "accept",
+   "change": "Cut the deckhand. s3-b now holds fish on the sorting table, the camera on the boom, and the view cone that opens on 'monitoring'. No figure is left unlisted."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "response": "accept",
+   "change": "The swinging lamp is gone. lamp() no longer draws a lamp body except in s2-a, where it hangs still from the gallows post. Elsewhere its light falls from off frame with a slow 5 degree drift on a period of 4.2 s or more, and the plan no longer lists a lamp prop with carries_words."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "response": "accept",
+   "change": "A watch is drawn on the wrist now: a paper face, a gold rim and hands, 38 px at the figure's scale. The buyer is 1.8 times larger, and he holds the watch pose from 'bill' to the cut, so there's no swap back. His knee bounce from 'waits' is the only other motion on him."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n7",
+    "critic-swipe:s8"
+   ],
+   "response": "counter",
+   "change": "The payoff hold is longer and stronger, but not at 35.0 s. On 'pending' the clause lands, the five rings turn dashed and keep turning like a wait, and the large official lowers her hand and drops her eyes to the clause. Nothing new lands after 'resources'. The frame holds 1.5 s past the last word (it was 1.0 s plus a 17 frame match-cut tail), 3.4 s from 'pending' to the last frame, on frame 0's own dimmed engraved chart, so the replay opens on the same ground. The music's last hit stays at 29.5 s, on the turn into line 6. Moving it onto 'pending' would cut off the track's real ending."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n2",
+    "critic-swipe:s5"
+   ],
+   "response": "accept",
+   "change": "There is one date per stretch now. February 15th is gone from the screen. While the voice says January fifteenth, only INVOICES BY JANUARY 15TH, 2028 shows. s2-b's envelope reads INVOICE, 2027 FEE with a 2028 postmark. The glove reaches up from the bottom of an overhead frame of the dock planks beside the buyer's crate, with no sea in it."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f8"
+   ],
+   "response": "accept",
+   "change": "Line l5's claim_ids are now C65, C69, C72, C04, in both scene_plan.json and narration.json claims_by_line. Line l4 carries C72 and C01 in both, and l2 carries C06 and C68 in both (C07 left the screen with the February date). Lines unchanged, lines_sha256 674f6e92... unchanged."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6"
+   ],
+   "response": "accept",
+   "change": "The reveal is told once now. s4-b's strip 'AI = ALEUTIAN ISLANDS SUBAREA' is cut: a gold leader drops from the top of frame and lands ALEUTIAN ISLANDS on the gazetteer point. s6-a's 'AI TOOLS FOR EM VIDEO' label is cut too. The s5-a stamp stays, because it is line 5's own step (the notice never names artificial intelligence, C72), not a third expansion of the letters."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n6"
+   ],
+   "response": "accept",
+   "change": "No signed claim says NMFS is part of NOAA, so the screen doesn't say it. The screen now keeps NMFS only where the voice says NMFS: the plan title in s5-a and s5-b. The plan page subhead reads EM PROJECTS, 2027. The s6-a board reads FIVE EM PROJECTS IN THE 2027 PLAN and names no agency, so the voice's NOAA meets no rival name on screen. EM is spelled out as ELECTRONIC MONITORING (EM) in s3-b and bracketed again in s5-b. Partial coverage gets a label, PARTIAL COVERAGE, FEE PAID (C04)."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "response": "accept",
+   "change": "Three characters now clear 35 percent of frame height: the near dock buyer in s1-b (s 1.72, about 38 percent), the NMFS official in s5-a (s 1.75, about 39 percent) and the official in s6-b (s 1.7, about 38 percent). The seated buyer in s2-a is at s 1.8, about 32 percent, and the observer is scaled 1.4 times. Each acts on its stressed word, and none sits under a label."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2"
+   ],
+   "response": "accept",
+   "change": "The first second now carries the large magnifier sweep, about 600 px across the frame in 0.8 s, and the blinking 210 px question mark. The 1.65 percent sliver keeps its true scale. The motion check measures 4.0 percent motion in the first second."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n4"
+   ],
+   "response": "accept",
+   "change": "An observer now has a picture early: the notice the far buyer pins at 4 s reads OBSERVER FEE 2027, and s3-a gives the observer a large figure. Partial coverage is labelled on 'partial' (PARTIAL COVERAGE, FEE PAID, from C04). The fact checker should clear the new strings: IN THE FEE NOTICE, AI = ?; OBSERVER FEE 2027; ELECTRONIC MONITORING (EM); PARTIAL COVERAGE, FEE PAID; EM PROJECTS, 2027; FIVE EM PROJECTS IN THE 2027 PLAN; the 2028 postmark."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7"
+   ],
+   "response": "counter",
+   "change": "The film runs 35.633 s (1069 frames). That is shorter than 35.767 s, but 35.0 s can't be reached with the locked voice. deck_reel refuses a last line that gets less than its take plus 0.30 s plus 1.0 s of tail ('line 6 needs 5.4s, its scene gives 4.8s' at 35.0 s): 29.24 + 5.08 + 1.30 = 35.62. Line 6 can't start earlier than 29.23, because validate holds it within 0.10 s of its first word. The 17 frame loop tail was cut so the time goes to the payoff hold."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5"
+   ],
+   "response": "accept",
+   "change": "The findbar and the duplicate '1 MEANING, IN FOOTNOTES' are gone from s4-a. The page shows only FEE NOTICE, the price table and the footnote AI = with its blank, which the pencil finds."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "response": "accept",
+   "change": "Every moving plate is overscanned. s3-a and s3-b run at scale 1.1, enough to cover the gentle 1 degree deck roll and the 14 px truck, and s2-b runs at 1.06. The s6-b chart gets a top fade over its offset edge. No plate edge shows in the stills8 frames inside the moves."
+  }
+ ],
+ "dropped": [],
+ "needs_replan": true,
+ "decision_log": "Director, plan 4: the voice, the script and the signed words are untouched. All 19 items are answered: 16 accepted, 3 countered (n3: no AI marker on the fee, by the lock; n7 and s7: deck_reel's tail rule sets the length at 35.633 s, so the payoff hold grows to 1.5 s past the last word). FACT f9 and HOUSE f8 are accepted as written. Line claims are reconciled between the plan and narration on l2, l4 and l5. The plan is rebuilt by film/build_plan4.py, with new stills in film/stills8 and the animatic in film/animatic4.mp4."
+}

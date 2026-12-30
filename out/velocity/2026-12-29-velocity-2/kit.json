@@ -1,0 +1,233 @@
+{
+ "scenes": {
+  "story": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "c1",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "HOMES"
+     }
+    },
+    {
+     "id": "c2",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "MEGAWATT"
+     }
+    },
+    {
+     "id": "c3",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "LEARNING"
+     }
+    },
+    {
+     "id": "c4",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "BUILDING"
+     }
+    },
+    {
+     "id": "c5",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "ISLAND"
+     }
+    },
+    {
+     "id": "c6",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "HYDRO"
+     }
+    },
+    {
+     "id": "c7",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "PAUSE"
+     }
+    },
+    {
+     "id": "c8",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "POWER"
+     }
+    },
+    {
+     "id": "c9",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "DECIDES"
+     }
+    },
+    {
+     "id": "c10",
+     "type": "chip",
+     "x": 540,
+     "y": 1700,
+     "args": {
+      "text": "TWELFTH"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "c1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "homes"
+     }
+    },
+    {
+     "prop": "c2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "megawatt"
+     }
+    },
+    {
+     "prop": "c3",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "learning"
+     }
+    },
+    {
+     "prop": "c4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "building"
+     }
+    },
+    {
+     "prop": "c5",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "island"
+     }
+    },
+    {
+     "prop": "c6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "hydro"
+     }
+    },
+    {
+     "prop": "c7",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "pause"
+     }
+    },
+    {
+     "prop": "c8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "power"
+     }
+    },
+    {
+     "prop": "c9",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "decides"
+     }
+    },
+    {
+     "prop": "c10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "twelfth"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "story",
+   "component": "V2Street"
+  },
+  "s1b": {
+   "scene": "story",
+   "component": "V2Block"
+  },
+  "s2a": {
+   "scene": "story",
+   "component": "V2Page"
+  },
+  "s2b": {
+   "scene": "story",
+   "component": "V2Build"
+  },
+  "s3a": {
+   "scene": "story",
+   "component": "V2Map"
+  },
+  "s3b": {
+   "scene": "story",
+   "component": "V2Hydro"
+  },
+  "s4a": {
+   "scene": "story",
+   "component": "V2Clerk"
+  },
+  "s4b": {
+   "scene": "story",
+   "component": "V2Clerk"
+  },
+  "s5a": {
+   "scene": "story",
+   "component": "V2Chamber"
+  },
+  "s5b": {
+   "scene": "story",
+   "component": "V2Street"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.4,
+  "grain": 0.035,
+  "bloom": 0.35
+ }
+}
