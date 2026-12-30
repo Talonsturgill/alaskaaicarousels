@@ -96,7 +96,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      # A queued run starts from main as it is when it runs, not from the commit that
+      # triggered it. Two runs queued on December 30th, 2026 appended to the same ledger
+      # line and the second could not rebase its reading.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -253,10 +258,12 @@ jobs:
             git commit --amend --no-edit
           done
 
-      # Last, so the commit above always lands first. A non-zero collector exit
-      # means the record went in unverified or the day could not be repaired,
-      # and that has to be visible rather than silently green.
-      - name: Surface a failed or stale collection
+      # Last, so the commit above always lands first. A failed fetch, a failed
+      # parse or a crash turns the job red. CINGSA not posting (6), or posting an
+      # unreadable capacity cell beside a good storage figure (5), is upstream and
+      # nothing here can repair it, so those warn and stay green. The nightly
+      # audit in gaswatch_health.py still fails on both.
+      - name: Surface a failed collection
         if: github.event_name != 'pull_request'
         run: |
           status="${{ steps.collect.outputs.status }}"
@@ -266,8 +273,12 @@ jobs:
               echo "::warning::CINGSA source is stale during its announced shut-in. Storage remains unverified; collection continues."
               echo "CINGSA's published maintenance window is active. The collector ran; no current storage measurement is available. The source snapshot is archived. Unexpected failures and staleness on the announced return date still fail this job." >> "$GITHUB_STEP_SUMMARY"
               ;;
-            2) echo "Record written UNVERIFIED. A fetch failed or the source is stale."; exit 1 ;;
+            2) echo "Record written UNVERIFIED. A fetch or parse failed."; exit 1 ;;
             3) echo "An unverified record already stands for this date and the retry also failed."; exit 1 ;;
-            5) echo "::error::Storage verified independently; CINGSA capacity fields remain unavailable. See the source snapshot and record field_errors."; exit 1 ;;
+            5) echo "::warning::Storage verified independently; CINGSA capacity fields remain unavailable. See the source snapshot and record field_errors." ;;
+            6)
+              echo "::warning::CINGSA has not posted a new reading. Storage stays unverified; collection continues."
+              echo "CINGSA's page loaded and parsed, and its reading is unchanged past the staleness limit. No value was carried forward. scripts/gaswatch_health.py still reports the stale source every night." >> "$GITHUB_STEP_SUMMARY"
+              ;;
             *) echo "Collector exited $status."; exit 1 ;;
           esac
