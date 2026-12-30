@@ -2565,6 +2565,308 @@
    },
    "open": "telegram, linkedin and x refused at dry run: reel_square.mp4.reel.json carries sha 00cbad4a (the older square), not the rebuilt d93e10e5",
    "published": "2026-12-26"
+  },
+  {
+   "edition_id": "2026-12-29-velocity-1",
+   "headline": "1,102-bus grid model based on the Alaska Railbelt finds siting benefit varies nearly threefold",
+   "angle": "A HICSS-60 conference paper posted December 27th runs the OPA blackout model on a 1,102-bus grid model based on the Alaska Railbelt: every candidate site for new generation lowers blackout risk, the benefit varies nearly threefold with location, and machine learning barely beats chance at guessing which outages spread (AUROC near 0.61), while cost is more learnable on a separate 800-bus grid (0.94).",
+   "stakes": [
+    "power"
+   ],
+   "who": "Alaskans on the Railbelt grid depend on where new solar and wind connect, and this model based on that grid finds the blackout benefit varies nearly threefold by site.",
+   "source_date": "2026-12-27",
+   "lands": {
+    "linkedin": "2026-12-30T18:45:00Z",
+    "facebook": "2026-12-30T19:30:00Z",
+    "bluesky": "2026-12-30T17:30:00Z",
+    "x": "2026-12-30T14:15:00Z",
+    "telegram": "2026-12-30T16:30:00Z",
+    "youtube": "2026-12-30T14:00:00Z",
+    "instagram": "2026-12-30T17:45:00Z",
+    "pinterest": "2026-12-30T20:00:00Z",
+    "tiktok": "2026-12-30T20:30:00Z",
+    "threads": "2026-12-30T16:00:00Z"
+   },
+   "map": null,
+   "entities": [
+    "David Newman",
+    "Benjamin Carreras",
+    "Brian Hay",
+    "Jose-Miguel Reynolds",
+    "HICSS-60",
+    "University of Hawaii ScholarSpace",
+    "Alaska Railbelt",
+    "OPA model"
+   ],
+   "keywords": [
+    "Railbelt",
+    "grid model",
+    "blackout risk",
+    "generation siting",
+    "cascading failure",
+    "machine learning",
+    "graph neural network",
+    "AUROC",
+    "solar and wind"
+   ],
+   "sources": [
+    "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-29-velocity-1, build and fix stages)",
+    "copy": "velocity-producer build stage captions; claim check and one LinkedIn line fix (removed unclaimed 'long and thin grid like the Railbelt') by phase-runner P4"
+   },
+   "film_review": "out/velocity/2026-12-29-velocity-1/film_review.json",
+   "readback": {
+    "linkedin": "ok",
+    "facebook": "ok",
+    "bluesky": "ok",
+    "x": "ok",
+    "telegram": "ok",
+    "youtube": "ok",
+    "instagram": "ok",
+    "pinterest": "ok",
+    "tiktok": "ok",
+    "threads": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "lfm_cant_stop_my_feet",
+   "voice": "Sulafat",
+   "x": "2026-12-30T14:15:00Z",
+   "room": {
+    "video_sha256": "cc531cdae6beb2804edf9b266c3e7539fefedd9005118273e57485da4cef996e",
+    "square_sha256": "9e436bd4c46e53c80f6b2404970afc6ff1b18081c06684269db2552e8d3fc60b",
+    "total": 80,
+    "cut_round": 3,
+    "note": "released at cap (review ten percent cap), hard fail T5 small labels 43 to 46 px, disclosed"
+   },
+   "published": "2026-12-29"
+  },
+  {
+   "edition_id": "2026-12-29-velocity-3",
+   "headline": "7,181 Alaska forecast points test six California trained quake models",
+   "angle": "A single author preprint posted to Zenodo on December 29th froze six earthquake forecasting models on 1990 to 2018 California quakes and tested them with no retraining on 7,181 Alaska forecast points from 2019 to 2026. All six lost to the paper's ETAS based baseline on later California data and edged it on Alaska by a sliver (ROC 0.7634 baseline, 0.7689 for the primary model Core8). The author reads the gain as false alarm suppression and calls the Alaska result descriptive only. Not peer reviewed.",
+   "stakes": [
+    "land"
+   ],
+   "who": "Alaskans, whose 109,135 catalogued quakes since 2014 fed this test, learn a California trained forecast model gained only a sliver on Alaska data.",
+   "source_date": "2026-12-29",
+   "lands": {
+    "linkedin": "2026-12-31T02:15:00Z",
+    "telegram": "2026-12-31T03:15:00Z",
+    "facebook": "2026-12-31T02:30:00Z",
+    "tiktok": "2026-12-31T02:45:00Z",
+    "bluesky": "2026-12-31T01:45:00Z",
+    "x": "2026-12-31T04:30:00Z",
+    "pinterest": "2026-12-31T01:00:00Z",
+    "threads": "2026-12-31T02:00:00Z",
+    "instagram": "2026-12-31T00:45:00Z",
+    "youtube": "2026-12-30T20:00:00Z"
+   },
+   "map": null,
+   "entities": [
+    "Robert Kadlec",
+    "Masaryk University",
+    "Zenodo",
+    "USGS ComCat",
+    "Core8",
+    "ETAS"
+   ],
+   "keywords": [
+    "earthquake forecasting",
+    "preprint",
+    "California",
+    "Alaska",
+    "neural network",
+    "false alarm",
+    "ROC"
+   ],
+   "sources": [
+    "https://zenodo.org/records/25757428"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-29-velocity-3, build and fix stages)",
+    "copy": "velocity-producer build stage captions; claim check by phase-runner P4 (0.7689 attributed to the primary model only, dropped 'not better odds on quakes that came', MacLeod credit added on X, incompetech link removed); pin remade from code (Alaska outline and C23 test box, no bars)"
+   },
+   "film_review": "out/velocity/2026-12-29-velocity-3/film_review.json",
+   "readback": {
+    "linkedin": "ok",
+    "telegram": "ok",
+    "facebook": "ok",
+    "tiktok": "ok",
+    "bluesky": "ok",
+    "x": "ok",
+    "pinterest": "ok",
+    "threads": "ok",
+    "instagram": "ok",
+    "youtube": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "cipher2",
+   "voice": "Sulafat",
+   "x": "2026-12-31T04:30:00Z",
+   "room": {
+    "video_sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e",
+    "square_sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9",
+    "voice_only_sha256": "b539686e34762fe708afb49f6d91ee1004774f3cfb94c7f3175802f214919e5e",
+    "total": 71,
+    "cut_round": 2,
+    "note": "released at cap (review ten percent cap), 71 points, hard fails C1, D2, P4 (six forecasters idle and unlisted under the boards, seismograph strip unlisted), disclosed"
+   },
+   "published": "2026-12-29"
+  },
+  {
+   "edition_id": "2026-12-29-velocity-2",
+   "headline": "100 to 300 homes per megawatt in Sitka's draft data center pause",
+   "angle": "Sitka's DRAFT Ordinance 2026-32 would pause data center permits, electric service requests included. It finds one megawatt can serve 100 to 300 high-demand homes on an islanded, all-hydro microgrid and names machine learning and AI as the reason data center construction grew. First reading was on the Assembly's December 29th agenda; the final reading is set for January 12th, 2027. Nothing has passed and no Sitka data center is proposed. The 12 months (one 6-month extension) and the Petersburg and Houston pauses are the sponsors' memo's.",
+   "stakes": [
+    "power",
+    "land",
+    "local_fight"
+   ],
+   "who": "Sitka households and ratepayers on an islanded hydro grid, whose capacity the draft says one data center could take.",
+   "source_date": "2026-12-29",
+   "lands": {
+    "x": "2026-12-30T23:15:00Z",
+    "youtube": "2026-12-30T22:00:00Z",
+    "threads": "2026-12-31T00:15:00Z",
+    "facebook": "2026-12-30T23:30:00Z",
+    "tiktok": "2026-12-31T01:15:00Z",
+    "telegram": "2026-12-30T21:00:00Z",
+    "instagram": "2026-12-30T22:30:00Z",
+    "pinterest": "2026-12-30T23:00:00Z",
+    "bluesky": "2026-12-30T22:00:00Z",
+    "linkedin": "2026-12-30T21:45:00Z"
+   },
+   "map": {
+    "projection": {
+     "type": "conicEqualArea",
+     "parallels": [
+      55,
+      65
+     ],
+     "rotate": [
+      154,
+      0
+     ],
+     "center": [
+      0,
+      50
+     ],
+     "scale": 2096.380022073456,
+     "translate": [
+      710.6712395753118,
+      781.8305352479498
+     ]
+    },
+    "labels": [
+     {
+      "place": "Sitka",
+      "text": "SITKA",
+      "x": 1076.48,
+      "y": 472.66
+     },
+     {
+      "place": "Houston",
+      "text": "HOUSTON",
+      "x": 783.07,
+      "y": 354.1
+     },
+     {
+      "place": "Petersburg",
+      "text": "PETERSBURG",
+      "x": 1124.37,
+      "y": 467.18
+     }
+    ]
+   },
+   "entities": [
+    "City and Borough of Sitka",
+    "Sitka Assembly",
+    "Katie Riley",
+    "Scott Saline",
+    "Sitka Planning Commission",
+    "Ordinance 2026-32"
+   ],
+   "keywords": [
+    "Sitka",
+    "data center",
+    "moratorium",
+    "hydro",
+    "microgrid",
+    "megawatt",
+    "AI"
+   ],
+   "sources": [
+    "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-29-velocity-2, script, build and fix stages)",
+    "copy": "velocity-producer build stage captions; claim check by phase-runner P4 (12 months attributed to the sponsors on every platform that states it; Instagram trimmed to 55 words; Pinterest title keyword first with Alaska, description 3 sentences; YouTube credit link removed for the link gate); towns not placed by region in words because claims.json (C15) gives no region"
+   },
+   "film_review": "out/velocity/2026-12-29-velocity-2/film_review.json",
+   "readback": {
+    "x": "ok",
+    "youtube": "ok",
+    "threads": "ok",
+    "facebook": "ok",
+    "tiktok": "ok",
+    "telegram": "ok",
+    "instagram": "ok",
+    "pinterest": "ok",
+    "bluesky": "ok",
+    "linkedin": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "romos_helios",
+   "voice": "Sulafat",
+   "x": "2026-12-30T23:15:00Z",
+   "room": {
+    "video_sha256": "fe5fd655ef9a6e1ff28d0df9beed024491ffce8e7fe3b55c75f88a19b9034dc3",
+    "square_sha256": "a556dee35ff31c9705b2868651ad1436cdb805e2afd8c3e7372e26eea07f98a7",
+    "voice_only_sha256": "0b60b31785a01e97decf1b8c66c5abb8d48d947072ad94668fd3288edb115017",
+    "total": 85,
+    "cut_round": 1,
+    "review_round": 2,
+    "note": "PASSED at 85, no hard fails; square and voice-only cuts recorded. The AI tells review (film_review.json) FAILED 4 of 10 checks at its round cap and the film shipped with them: clean_lettering (music credit drawn over a ghost caption at 28.0 s, the notice pin on the E of READING, coastline through a fading label in the square), no_generic_people (the clerk's stamp floats unheld, a forearm and an elbow fold back), true_geography (the PETERSBURG label sits under the Houston pin and HOUSTON floats with no pin under it, 8.2 to 10.5 s), polish (not yet beside the brand film). Disclosed."
+   },
+   "published": "2026-12-29"
   }
  ],
  "runs": [
@@ -2640,6 +2942,13 @@
    "cause": null,
    "recorded": 3,
    "note": "3 of 3 films on 10 platforms each; velocity-1 square re-rendered through deck_reel after a sidecar refusal, X slots velocity_1, velocity_2 and velocity-3 scheduled"
+  },
+  {
+   "at": "2026-12-30T11:52:57Z",
+   "outcome": "published",
+   "cause": null,
+   "recorded": 3,
+   "note": "3 of 3 films on 10 platforms: v1 HICSS Railbelt grid paper, v2 Sitka draft Ord 2026-32, v3 Alaska quake preprint; X slots velocity_1 14:15Z, velocity_2 23:15Z, velocity_3 Dec 31 04:30Z"
   }
  ]
 }
