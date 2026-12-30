@@ -1,0 +1,20 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-29-velocity-3",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_3",
+ "platform": "facebook",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-29-velocity-3/cut2/film2.mp4",
+   "sha256": "f58d3e36f63c99ab6a82910830fd58efef57b94ad5867639a3308bdb3647851e"
+  }
+ ],
+ "title": "7,181 Alaska forecast points put six California trained quake models to a new test.\n\nThe models learned on 1990 to 2018 California quakes and were never retrained for Alaska. On later California data all six lost to the paper's ETAS based baseline. On Alaska from 2019 to 2026 all six edged that baseline by a sliver, a ROC score of 0.7689 against 0.7634.\n\nThe author reads the gain as lower false alarm odds in windows where nothing followed and calls the Alaska result descriptive only. It is a single author preprint posted December 29th, written with AI help and not peer reviewed. Data from USGS ComCat.\n\nMusic \"Cipher2\" by Kevin MacLeod, CC BY 4.0.",
+ "options": {
+  "facebook_page_id": "2003130316607965"
+ }
+}

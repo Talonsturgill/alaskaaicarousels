@@ -1,0 +1,46 @@
+{
+ "edition": "2026-12-29-velocity-3",
+ "sent": [
+  "telegram",
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "skipped": {},
+ "refused": [],
+ "readback": {
+  "linkedin": "ok",
+  "telegram": "ok",
+  "facebook": "ok",
+  "tiktok": "ok",
+  "bluesky": "ok",
+  "x": "ok",
+  "pinterest": "ok",
+  "threads": "ok",
+  "instagram": "ok",
+  "youtube": "ok"
+ },
+ "x": {
+  "room": true,
+  "slot": "velocity_3",
+  "scheduled_date": "2026-12-31T04:30:00Z",
+  "live_count_before": 2,
+  "after": 3,
+  "cap": 10,
+  "counted": 18,
+  "tried": [
+   {
+    "slot": "velocity_3",
+    "scheduled_date": "2026-12-31T04:30:00Z",
+    "live_count": 2,
+    "near": []
+   }
+  ]
+ }
+}

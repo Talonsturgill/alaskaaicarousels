@@ -1,0 +1,17 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-29-velocity-3",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_3",
+ "platform": "telegram",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
+   "sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9"
+  }
+ ],
+ "title": "7,181 Alaska forecast points from 2019 to 2026 tested six quake forecasting models frozen on California data.\n\nOn later California data all six lost to the paper's ETAS based baseline. On Alaska all six edged it by a sliver with no retraining (ROC 0.7634 for the baseline, 0.7689 for the primary model). The author reads the gain as false alarm suppression in windows where nothing followed and calls the Alaska result descriptive only.\n\nSingle author preprint on Zenodo, December 29th. Written with AI help. Not peer reviewed. Data from USGS ComCat.\n\nMusic \"Cipher2\" by Kevin MacLeod, CC BY 4.0."
+}

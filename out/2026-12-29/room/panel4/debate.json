@@ -1,0 +1,13 @@
+{
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": ["fact-checker:f10"],
+   "response": "accept",
+   "change": "s3-b's partial prop now reads PARTIAL COVERAGE, FEE FUNDED (C04: \"funded through a system of fees\"), in the same box, same gold and same at_s 15.766, in both film/build_plan4.py and film/custom/V148Boat.tsx. what_the_viewer_sees says the same; what_it_adds keeps \"the part the fee pays for\" (C68). No spoken word changed."
+  }
+ ],
+ "dropped": [],
+ "needs_replan": true,
+ "decision_log": "Director, plan 4 look 2: FACT f10 accepted as written. One on-screen string changed in s3-b (FEE PAID to FEE FUNDED, per C04), nothing killed, voice, script, timing and every other shot kept. Plan rebuilt and revalidated, animatic rerendered with the new tag, stills8 s3-b refreshed."
+}

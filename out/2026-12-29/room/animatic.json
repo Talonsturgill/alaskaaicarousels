@@ -1,10 +1,10 @@
 {
- "video": "out/2026-12-29/film/animatic4.mp4",
- "sha256": "5248035cb518f9ed0b9e3fa3c7d5ac9de71e0bd5e7bcdee55a60b98b6dec00ca",
+ "video": "out/2026-12-29/film/animatic5.mp4",
+ "sha256": "98a57c72c7c6f82a521b3552b1afb9f29ff3718bac48bb01d4670b817d3fc6a0",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/2026-12-29/film/animatic4.mp4",
+  "file": "out/2026-12-29/film/animatic5.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -56,7 +56,7 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/2026-12-29/film/animatic4.mp4",
+  "file": "out/2026-12-29/film/animatic5.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
@@ -82,7 +82,7 @@
    ],
    "dominant_share": 0.141,
    "live_motion_median": 0.0404,
-   "live_motion_mean": 0.0571,
+   "live_motion_mean": 0.0572,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.04,
@@ -97,7 +97,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/2026-12-29/film/animatic4.mp4.sheet.jpg"
+  "contact_sheet": "out/2026-12-29/film/animatic5.mp4.sheet.jpg"
  },
  "duration_s": 35.633333
 }

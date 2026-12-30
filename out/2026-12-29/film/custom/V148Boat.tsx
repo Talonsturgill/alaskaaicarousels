@@ -130,7 +130,7 @@ const V148Boat: React.FC<Props> = ({film, shot, frame}) => {
         <text x={140} y={544} fontFamily={MONO} fontSize={48} fontWeight={800} fill={C.snow}>ELECTRONIC MONITORING (EM)</text>
         <g opacity={part} transform={`translate(0 ${(1 - part) * 10})`}>
           <rect x={124} y={592} width={760} height={84} fill="#0A1520" stroke={C.gold} strokeWidth={3} opacity={0.94} />
-          <text x={140} y={652} fontFamily={MONO} fontSize={48} fontWeight={800} fill={C.gold}>PARTIAL COVERAGE, FEE PAID</text>
+          <text x={140} y={650} fontFamily={MONO} fontSize={42} fontWeight={800} fill={C.gold}>PARTIAL COVERAGE, FEE FUNDED</text>
         </g>
       </svg>
     </div>

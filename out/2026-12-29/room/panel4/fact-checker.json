@@ -1,0 +1,28 @@
+{
+ "agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the 2027 fee hasn't been paid yet, because the gold tag on the boat in s3-b reads PARTIAL COVERAGE, FEE PAID right under the 2027 FEE card, while the film's own line 2 and claims C06 and C07 say the 2027 fee isn't invoiced until January 15th, 2028 or due until February 15th, 2028.",
+ "notes": [
+  {
+   "id": "f10",
+   "rubric": "FACT",
+   "where": "line 3, s3-b 14.516s to 16.716s, prop partial (text_on_screen \"PARTIAL COVERAGE, FEE PAID\", at_s 15.766), stills8 f0480",
+   "evidence": "C04 verbatim \"Observer coverage and EM for the partial coverage category is funded through a system of fees based on the ex-vessel value\". C68 verbatim \"Funding for partial coverage is primarily obtained from an ex-vessel fee on landings from the prior year\". C06 \"NMFS will send invoices ... by January 15, 2028\" and C07 \"Fees are due to NMFS on or before February 15, 2028.\" In f0480 the tag sits directly under the 2027 FEE card and the ELECTRONIC MONITORING (EM) tag, so FEE PAID reads as the 2027 fee having been paid already, which no claim supports and which the film's own beat 2 contradicts.",
+   "note": "The idea (partial coverage is fee-funded) is true, but the wording asserts a payment that hasn't happened. Change the partial prop's text_on_screen to \"PARTIAL COVERAGE, FEE FUNDED\" (C04's \"funded through a system of fees\"). Same box, same gold, same at_s 15.766. Don't change the voice. If the plan text anywhere says the fee \"paid\" for this boat, keep it as \"pays for\" (C68)."
+  }
+ ],
+ "checked_and_clear": [
+  "Frame 0 and s1-a (f0052): IN THE FEE NOTICE, AI = ? is a question and asserts nothing; it is answered in s4-a by C72. The magnifier sits over the gold AI only, with no answer or count shown. OBSERVER FEE, 2027 matches C07 (\"The 2027 observer fees\") and C01. 1.65 PERCENT and OF EX-VESSEL VALUE match C03. The gold sliver is still about 13 of 764 px, 1.65 percent.",
+  "s1-b sheet OBSERVER FEE 2027 (f0168) matches C07 and C01. INVOICED TO BUYERS AND PROCESSORS matches C06.",
+  "s2-b envelope INVOICE, 2027 FEE with a 2028 postmark (f0320): the voice over it says \"by January fifteenth, twenty twenty eight\" (C06), and C68 says the fee is on landings from the prior year, so the bill for the 2027 landing year goes out after that year closes and by January 15th, 2028. No day or month is printed on the postmark and no February date appears, so it adds no new date.",
+  "s3-b ELECTRONIC MONITORING (EM) (f0480) matches C04 (\"Observer coverage and EM\") and the gold line from 2027 FEE runs to OBSERVERS and the EM camera only (C04, C68). Nothing touches AI.",
+  "s5-a stamp ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE (f0732) matches C72, and the plan sheet NMFS FINAL 2027 ANNUAL DEPLOYMENT PLAN matches C65's outlet with no date printed (C65 print_rule).",
+  "s5-b EM PROJECTS, 2027 (f0835) matches C66 (\"projects that NMFS intends to support in 2027\"). The project title matches C65 verbatim. = EM bracket rests on C04, which l5 now cites.",
+  "s6-a board FIVE EM PROJECTS IN THE 2027 PLAN with five equal rings and the gold AI fifth (f0930) matches C67 (five bullets) and C65 notes (fifth and last bullet). The word FIVE is spelled out; it is a count of listed projects, not a count of \"AI\".",
+  "s6-b EM PROJECTS, 2027 PLAN and the quoted \"PENDING AVAILABILITY OF STAFF RESOURCES\" over five dashed rings (f1015) match C66's verbatim. No date, no budget.",
+  "Forbidden framings absent in every checked still: the fee is never shown paying for AI, AI is never shown reviewing footage now, the notice's AI is only the Aleutian Islands, no AI subarea ring on the chain, no count of AI, no per-pound fee, no ADP budget or day date."
+ ],
+ "earlier_flags": {
+  "f8": "FIXED. l5 claim_ids in scene_plan.json and narration.json claims_by_line[4] now read [\"C65\", \"C69\", \"C72\", \"C04\"], so the s5-a stamp (C72) and the s5-b = EM bracket (C04) carry their claim ids. Wording and voice unchanged.",
+  "f9": "FIXED. s3-b no longer says \"with no observer on board\" anywhere in the plan, and what_it_adds_beyond_the_words now reads \"Electronic monitoring, which the plan says usually means video\"."
+ }
+}

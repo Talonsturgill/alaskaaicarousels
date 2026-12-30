@@ -2,18 +2,9 @@
   "run_dir": "out/2026-12-29",
   "render_report": "out/2026-12-29/render/render_report.json",
   "aggregates_file": "out/2026-12-29/aggregates.json",
-  "detected": 9,
+  "detected": 8,
   "declared": 8,
   "detections": [
-    {
-      "slide": 1,
-      "kind": "count",
-      "fragment": "2027 prices",
-      "at": 18,
-      "text": "NMFS just set the 2027 prices it's charged on.",
-      "n": 2027,
-      "subject": "prices"
-    },
     {
       "slide": 2,
       "kind": "count",
@@ -126,6 +117,7 @@
   ],
   "fails": [],
   "warns": [
+    "STALE declaration, no rendered string matches it: S1 \"NMFS just set the 2027 prices it's charged on.\" [from_claim]",
     "S3 'The bill for 2027 landings comes in 2028.' [from_claim]: the noun 'come' does not appear in claim C07; check that the number is being attached to what the claim actually counts."
   ],
   "verdict": "PASS"

@@ -1,9 +1,7 @@
-7,181 Alaska forecast points test six California quake models
-
 7,181 Alaska forecast points from 2019 to 2026 tested six quake forecasting models that learned only on 1990 to 2018 California quakes. Two are neural networks.
 
 On later California data all six lost to the paper's ETAS based baseline. On Alaska all six edged that same baseline with no retraining, by a sliver (ROC 0.7634 for the baseline, 0.7689 for the primary model). The author reads the gain as lower false alarm odds in windows where nothing followed and calls the Alaska result descriptive only.
 
 A single author preprint posted to Zenodo on December 29th, written with AI help and not peer reviewed. Data from archived USGS ComCat catalogs.
 
-Music "Cipher2" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+Music "Cipher2" by Kevin MacLeod, licensed under CC BY 4.0.

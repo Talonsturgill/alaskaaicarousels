@@ -1,0 +1,11 @@
+7,181 Alaska forecast points from 2019 to 2026 just tested six quake forecasting models that learned only on California.
+
+A single author preprint posted to Zenodo on December 29th froze six models on 1990 to 2018 California quakes. Two of them are neural networks. Each Alaska forecast asks one thing. Does a magnitude 4 or larger quake follow within 7 days and 25 kilometers? In 371 of the 7,181 windows one did.
+
+On unseen 2019 to 2026 California data all six scored below the paper's ETAS based baseline on both main targets. On Alaska all six scored above that same baseline with no Alaska labels used to refit any weight. The margin is a sliver. The baseline's ROC score was 0.7634 and the primary model's was 0.7689. The two neural networks gained about a third as much as the primary model and fell below the baseline only on deep triggers 40 kilometers down or more.
+
+The author reads the Alaska gain as false alarm suppression in windows where nothing followed and calls the Alaska result descriptive only, because no local depth aware Alaska baseline was refitted. AI assistants helped write the software, audit it and prepare the manuscript under the author's direction. The data comes from archived USGS ComCat catalogs. Zenodo lists the work as a preprint and no journal or peer review is named.
+
+It is one paper's test of how far a California trained model travels.
+
+Music "Cipher2" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.

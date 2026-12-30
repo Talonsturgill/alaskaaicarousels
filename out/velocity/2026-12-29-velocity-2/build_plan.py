@@ -129,7 +129,6 @@ shots = {
              props=[lab("halls", "building data centers"), lab("lbl-none", "the draft says", "NO SITKA PROJECT NAMED", w(1, "draft"))],
              angle="wide", move="slow truck right", why_cam="Following the line of halls as they rise",
              carry="The camera's rightward truck carries into the map's drift toward Sitka.",
-             sound=[{"type": "ambience", "what": "distant harbor wind", "at_s": starts["s2b"], "why": "Air under the horizon"}],
              cap="Rapid growth, the draft says", hold="The halls keep rising while the source note seats."),
     ],
     "l3": [

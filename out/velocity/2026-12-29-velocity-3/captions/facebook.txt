@@ -2,6 +2,6 @@
 
 The models learned on 1990 to 2018 California quakes and were never retrained for Alaska. On later California data all six lost to the paper's ETAS based baseline. On Alaska from 2019 to 2026 all six edged that baseline by a sliver, a ROC score of 0.7689 against 0.7634.
 
-The author reads the gain as lower false alarm odds in quiet windows, not better odds on quakes that came, and calls the Alaska result descriptive only. It is a single author preprint posted December 29th, written with AI help and not peer reviewed. Data from USGS ComCat.
+The author reads the gain as lower false alarm odds in windows where nothing followed and calls the Alaska result descriptive only. It is a single author preprint posted December 29th, written with AI help and not peer reviewed. Data from USGS ComCat.
 
-Music "Cipher2" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+Music "Cipher2" by Kevin MacLeod, CC BY 4.0.

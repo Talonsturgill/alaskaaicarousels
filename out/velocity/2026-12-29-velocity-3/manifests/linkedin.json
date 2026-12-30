@@ -1,0 +1,21 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-29-velocity-3",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_3",
+ "platform": "linkedin",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-29-velocity-3/cut2/film2_square.mp4",
+   "sha256": "402030a1f526b7b87535aecbc92ca1700e2c686b093c5455419b4000460cefe9"
+  }
+ ],
+ "title": "7,181 Alaska forecast points from 2019 to 2026 just tested six quake forecasting models that learned only on California.\n\nA single author preprint posted to Zenodo on December 29th froze six models on 1990 to 2018 California quakes. Two of them are neural networks. Each Alaska forecast asks one thing. Does a magnitude 4 or larger quake follow within 7 days and 25 kilometers? In 371 of the 7,181 windows one did.\n\nOn unseen 2019 to 2026 California data all six scored below the paper's ETAS based baseline on both main targets. On Alaska all six scored above that same baseline with no Alaska labels used to refit any weight. The margin is a sliver. The baseline's ROC score was 0.7634 and the primary model's was 0.7689. The two neural networks gained about a third as much as the primary model and fell below the baseline only on deep triggers 40 kilometers down or more.\n\nThe author reads the Alaska gain as false alarm suppression in windows where nothing followed and calls the Alaska result descriptive only, because no local depth aware Alaska baseline was refitted. AI assistants helped write the software, audit it and prepare the manuscript under the author's direction. The data comes from archived USGS ComCat catalogs. Zenodo lists the work as a preprint and no journal or peer review is named.\n\nIt is one paper's test of how far a California trained model travels.\n\nMusic \"Cipher2\" by Kevin MacLeod, licensed under CC BY 4.0.",
+ "options": {
+  "target_linkedin_page_id": "117084989",
+  "first_comment": "Get a free email when the public can still weigh in on Alaska AI decisions https://alaskaaihq.com/subscribe/?c=li"
+ }
+}

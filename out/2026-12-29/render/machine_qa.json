@@ -3,9 +3,7 @@
     {
       "file": "slide-01.html",
       "fails": [],
-      "warns": [
-        "ragged display line: line 1 of 2 in 'NMFS just set the 2027 prices it's charged o' ends 'the' -- an article, conjunction or preposition left hanging at the line end. It reads at 45.5px, so the break is the first thing a feed sees. Author the break with <br> before 'prices' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
-      ],
+      "warns": [],
       "motifs": [
         "'Unalaska Island, the raised land plate inside its gold isoline': canvas 85.0 dE, page 112.4 dE, 100% of its rect is clear of opaque DOM"
       ],
@@ -20,7 +18,7 @@
       "fits": [
         "n1 '1.65' fits 1/1 lines at 213.5px",
         "n2 'percent.' fits 1/1 lines at 123.5px",
-        "sub 'NMFS just set the 2027prices it's charged on' fits 2/2 lines at 45.5px"
+        "sub 'The 2027 observer fee noticesays AI. It mean' fits 2/2 lines at 45.5px"
       ],
       "asserts": [
         "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270.001 px (within 6)",
@@ -61,7 +59,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the stippled Pacific slope south of the Peninsula': canvas 64.7 dE, page 86.4 dE, 88% of its rect is clear of opaque DOM (div#t0.t stands on the rest)"
+        "'the stippled Pacific slope south of the Peninsula': canvas 76.6 dE, page 83.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the billing timeline, January 1st 2027 to February 15th 2028' runs 0 days from January 1st 2027 at 380 to 410 days from January 1st 2027 at 960; 16 declared mark(s), and the band's census finds no others"
@@ -136,17 +134,16 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 85% / mid 68% / bottom 49% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
         "ragged display line: line 2 of 3 in '\"Scaling AI tools to Modernize Data Collecti' ends 'of' -- an article, conjunction or preposition left hanging at the line end. It reads at 41.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Electronic' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
       "motifs": [
-        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 65.9 dE, page 69.4 dE, 100% of its rect is clear of opaque DOM"
+        "'Kodiak Island, the lifted land plate in the top-left corner': canvas 73.5 dE, page 79.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "quote '\"Scaling AI tools to Modernize Data Collecti' fits 3/3 lines at 41.5px"
       ],
       "asserts": [
-        "'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar' holds: 270 vs 270 px (within 6)",
+        "'the scale bar prints 100 KM as 220 px; the projection measures 100 km at the bar' holds: 220 vs 220 px (within 6)",
         "'five rings for the five EM projects NMFS intends to support' holds: 5 vs 5 rings (within 0)",
         "'the gold hairline closes around Kodiak Island' holds: 1 vs 1 rings (within 0)"
       ]
@@ -156,7 +153,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'Kodiak Island, the lit plaster relief model': canvas 54.0 dE, page 53.8 dE, 100% of its rect is clear of opaque DOM"
+        "'Kodiak Island, the lit plaster relief model': canvas 39.4 dE, page 39.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'Kodiak, the GNIS point projected through the camera' lands 2.8px from its target",
@@ -176,19 +173,17 @@
     {
       "file": "slide-08.html",
       "fails": [],
-      "warns": [
-        "outside safe zone: 'SELDOVIA' at 328,1259 133x28 (margin 80px)"
-      ],
+      "warns": [],
       "motifs": [
-        "'the terraced Kachemak shore': canvas 55.0 dE, page 68.4 dE, 92% of its rect is clear of opaque DOM (div#lh.t stands on the rest)"
+        "'the terraced Kachemak shore': canvas 66.6 dE, page 64.1 dE, 80% of its rect is clear of opaque DOM (div#lk.t stands on the rest)"
       ],
       "leaders": [
         "leader 'Homer, the GNIS point' lands 0.0px from its target",
         "leader 'Seldovia, the GNIS point' lands 0.0px from its target",
         "leader 'Homer, the GNIS point' meets its label 3.7px away",
-        "leader 'Seldovia, the GNIS point' meets its label 4.3px away",
-        "leader 'Homer, the GNIS point' is drawn 29 px at 76 degrees, inside the pointer band",
-        "leader 'Seldovia, the GNIS point' is drawn 29 px at 65 degrees, inside the pointer band"
+        "leader 'Seldovia, the GNIS point' meets its label 3.7px away",
+        "leader 'Homer, the GNIS point' is drawn 34 px at 85 degrees, inside the pointer band",
+        "leader 'Seldovia, the GNIS point' is drawn 46 px at 44 degrees, inside the pointer band"
       ],
       "fits": [
         "head 'Cod by pelagic trawl, $0.31.By non-pelagic t' fits 2/2 lines at 70.5px"
@@ -198,6 +193,8 @@
         "'Pacific cod bars measure 5 px per cent, caps included: 37, 38, 31 cents' holds: 106 vs 106 cents (within 0.01)",
         "'the terraces carry lit lips: lip pixels as a percent of the band, at least 1' holds: 1 vs 1 ratio (within 0)",
         "'the terraces carry cast shadow: shadowed pixels as a percent of the band, at least 1' holds: 1 vs 1 ratio (within 0)",
+        "'the Homer Spit is land along its line on the chart (fraction of samples), at least 0.9' holds: 1 vs 1 bool (within 0)",
+        "'every map label ends above y 1262, clear of the 80 px bottom margin' holds: 0 vs 0 px (within 0)",
         "'the sources foot ends inside the card' holds: 0 vs 0 px (within 0)"
       ]
     },
@@ -225,7 +222,7 @@
     }
   ],
   "fails": 0,
-  "warns": 7,
+  "warns": 4,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

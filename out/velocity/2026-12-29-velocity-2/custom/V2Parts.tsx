@@ -122,7 +122,7 @@ export type Pose = {left?: Arm; right?: Arm; lookX?: number; lookY?: number; smi
 
 /** A person drawn for this story, feet at (x, y), 720 px tall at s = 1. Arms reach for points given in the
  *  figure's own px (origin at the feet, y up negative); hands carry the stressed action. */
-export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pose: Pose; frame: number; id: string; legs?: boolean}> = ({x, y, s = 1, look, pose, frame, id, legs = true}) => {
+export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pose: Pose; frame: number; id: string; legs?: boolean; handsOnly?: boolean}> = ({x, y, s = 1, look, pose, frame, id, legs = true, handsOnly = false}) => {
   const out = '#0B0F16';
   const breathe = Math.sin(frame / 22) * 2.5;
   const lean = pose.lean || 0;
@@ -137,6 +137,16 @@ export const Person: React.FC<{x: number; y: number; s?: number; look: Look; pos
   const brow = pose.brow ?? 0;
   const mo = pose.mouthOpen ?? 0;
   const hair = look.hair;
+  if (handsOnly) {
+    return (
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <g transform={`rotate(${lean} 0 -360)`}>
+          <ArmG sh={shL} arm={left} look={look} side={-1} id={`${id}-l`} />
+          <ArmG sh={shR} arm={right} look={look} side={1} id={`${id}-r`} />
+        </g>
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx={0} cy={4} rx={150} ry={20} fill="#000" opacity={0.28} />
