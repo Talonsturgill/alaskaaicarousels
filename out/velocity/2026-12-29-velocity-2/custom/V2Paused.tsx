@@ -8,9 +8,9 @@ import {Illo, Note, Tag} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-// s2b: the growth reached Alaska. The same coded map s3a pushes into (x -260, y 560, w 1200). The draft says
-//      Petersburg and Houston recently adopted temporary moratoriums (C15): a pin drops on Houston on "growth" and on
-//      Petersburg on "building", each with a pause mark; PAUSES ADOPTED seats on "data"; NO SITKA PROJECT NAMED on
+// s2b: the growth reached Alaska. The same coded map s3a pushes into (x -260, y 560, w 1200). The sponsors' memo
+//      says Petersburg and Houston recently adopted temporary moratoriums (C15), so SPONSORS' MEMO sits over PAUSES ADOPTED: a pin drops on Houston on "growth" and on
+//      Petersburg on "building", each with a pause mark; SPONSORS' MEMO and PAUSES ADOPTED seat on "data"; NO SITKA PROJECT NAMED on
 //      "draft". Points from the gazetteer: Houston 61.6302778 N 149.8180556 W, Petersburg 56.811298 N 132.951307 W.
 //      Sitka is not pinned here (it is the next shot), so no Sitka data center is ever drawn.
 const MX = -260, MY = 560, MW = 1200;
@@ -77,11 +77,13 @@ const V2Paused: React.FC<Props> = ({film, shot, frame}) => {
         <Pin x={qx} y={qy} k={p2} bounce={b2} label="PETERSBURG" lx={qx - 40} ly={qy - 72} />
       </g>
       <Illo />
+      {/* C15 is the sponsors' memo's statement, not the towns' record: the source line rides with PAUSES ADOPTED */}
       <g opacity={t1} transform={`translate(0 ${(1 - t1) * 14})`}>
-        <Tag x={150} y={560} text="PAUSES ADOPTED" size={64} color={C.gold} />
+        <Tag x={150} y={530} text="SPONSORS' MEMO" size={48} color={C.ice} mono weight={700} />
+        <Tag x={150} y={632} text="PAUSES ADOPTED" size={64} color={C.gold} />
       </g>
       <g opacity={t2}>
-        <Note x={150} y={650} text="NO SITKA PROJECT NAMED" />
+        <Note x={150} y={732} text="NO SITKA PROJECT NAMED" />
       </g>
     </svg>
   );
