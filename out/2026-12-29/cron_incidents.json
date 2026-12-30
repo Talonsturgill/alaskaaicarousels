@@ -1,0 +1,23 @@
+[
+  {
+    "check_ids": [
+      "gaswatch.yml:completion",
+      "gaswatch.yml:steps"
+    ],
+    "audit_checked_utc": "2026-12-30T06:31:19.938283Z",
+    "blocker": "upstream",
+    "reason": "CINGSA's dashboard still shows its 12/27/2026 16:00 posting with a malformed injection capacity cell, so every gaswatch.yml collection ends red by design after committing an unverified record. The code defect that stopped collection from 2026-12-29T10:39Z (a page self-test KeyError) is fixed in PR #750. The newest run, 52694307618, collected the same stale posting and lost a push race to the concurrent merge-push run 52694297413, which committed the 2026-12-29 record and rebuilt the page.",
+    "attempts": [
+      "Read logs for 52649013142 (self-test KeyError) and fixed it in PR #750, CI green, merged 39f4a03",
+      "Merge-push run 52694297413 collected and committed fbf2141 and rebuilt the page 379c0ed, then failed its Surface step on a stale source",
+      "Dispatched run 52694307618 read the same posting and its push lost the race to 52694297413",
+      "Read the CINGSA dashboard directly at about 2026-12-30T06:32Z, still Last Updated 12/27/2026 16:00"
+    ],
+    "evidence_urls": [
+      "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52694307618",
+      "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52694297413",
+      "https://github.com/Talonsturgill/alaskaaicarousels/pull/750",
+      "https://cingsa.com/operations/PublicDashBoard.html"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "blocker": "upstream",
+  "reason": "CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-30T06:32Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as \"0]\", with Compressor B down for maintenance. The collector keeps injection_available_mcfd and injection_in_progress_mcfd unavailable and records December 28th and 29th as unverified, never an inferred value. Separately, a real code defect blocked every scheduled collection from 2026-12-29T10:39Z: gaswatch_build.py --self-test raised KeyError on the unverified December 28th record before the collector ran. That defect was fixed and merged in PR #750, and the collector has run and committed since.",
+  "attempts": [
+    "Read the failed job log for run 52649013142: the step 'The page library holds its own rules' raised KeyError 'reconciliation' in gaswatch_build.self_test on live[-1], the unverified 2026-12-28 record, so the collector never ran",
+    "Fixed it on isolated branch maint/gaswatch-selftest-unverified-tail with two regression checks, ran every pre-collect gate locally, opened ready PR #750, CI green (collect, guard, ledgers, model-lock), merged as 39f4a03",
+    "The merge push ran collection 52694297413: collect and commit succeeded (fbf2141, 2026-12-29 unverified, cingsa_stale), page rebuilt (379c0ed), the Surface step failed by design on a stale source",
+    "Dispatched gaswatch.yml on main (run 52694307618): it collected the same stale posting and lost the push race to 52694297413, a conflict between two concurrent runs and not a defect",
+    "Read the CINGSA dashboard directly at about 2026-12-30T06:32Z: Last Updated 12/27/2026 16:00, injection capacity cell 0], Compressor B maintenance note; a further dispatch would re-read the same posting",
+    "Re-ran gaswatch_health.py at 2026-12-30T06:30:53Z: source freshness and capacity fields fail upstream, cron check names run 52694307618"
+  ],
+  "evidence_urls": [
+    "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52694297413",
+    "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52694307618",
+    "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52649013142",
+    "https://github.com/Talonsturgill/alaskaaicarousels/pull/750",
+    "https://cingsa.com/operations/PublicDashBoard.html"
+  ],
+  "audit_checked_utc": "2026-12-30T06:30:53Z"
+}
