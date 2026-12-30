@@ -70,6 +70,15 @@
     "governor_check": {
       "status": "done",
       "note": "nothing moved, checked logged 2026-12-29"
+    },
+    "view_scorecard": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-29/view_scorecard.txt",
+        "ledger/views/scorecard.json",
+        "docs/views.json"
+      ],
+      "note": "EXPLOIT day; view_choices.json is written in Phase 4 once the beat is chosen"
     }
   }
 }
