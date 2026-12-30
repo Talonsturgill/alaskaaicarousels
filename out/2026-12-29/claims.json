@@ -1031,6 +1031,38 @@
    "confidence": 0.97,
    "notes": "Page 1 header block. Addressed to Grier Hopkins, Mayor. The action date is December 17th and the memo date is December 21st.",
    "merged_from": "claims_topup.json"
+  },
+  {
+   "id": "C76",
+   "claim": "At 1.65 percent of ex-vessel value, the observer fee on a pound of pollock (round weight) at the 2027 Alaska-wide standard prices of $0.10 to $0.12 comes to under a fifth of a cent.",
+   "value": "under a fifth of a cent",
+   "verbatim": "A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut | AK....................            0.12        0.10        0.11  ..........",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "source_outlet": "Federal Register (NMFS, NOAA), via GovInfo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": false,
+   "confidence": 0.9,
+   "needs_softening": true,
+   "notes": "DERIVED from C03 (1.65 percent of ex-vessel value), C11 to C13 (pollock AK row 0.12, 0.10, 0.11) and C70 (groundfish prices are per pound, applied to round weight equivalent). No refetch this top-up; the inputs were signed from the current-run GovInfo fetch recorded in claims.json. Arithmetic, 0.0165 x 0.10 = 0.00165 dollars (0.165 cents) and 0.0165 x 0.12 = 0.00198 dollars (0.198 cents), both under 0.2 cents, so 'under a fifth of a cent' holds at every gear. The high end is close (0.198 cents), so never round it up to 'a fifth of a cent' and never say 'about a tenth'. The range 0.10 to 0.12 holds whatever the column-to-gear mapping, so the derived claim does not depend on the 0.9 confidence of the gear columns. FRAMING RULING. 'The fee on a pound' is honest only with the weight basis and the standard price attached, because the fee is assessed on ex-vessel value, which for groundfish is the standard price times round weight equivalent (C03, C70), not on a pound as such and not on the price a fisherman actually got. The card line as drafted ('the fee on a pound of pollock is under a fifth of a cent') drops 'round weight'; it reads honestly only because the card's unit header says 'GROUNDFISH, PER POUND, ROUND WEIGHT'. Preferred card wording, 'At 1.65 percent of ex-vessel value, the fee on a round-weight pound of pollock comes to under a fifth of a cent.' Do not say who pays it (the notice's invoices go to processors and registered buyers, C06; any split with vessels was not verified). Groundfish only, never extended to halibut or sablefish. Nothing here says or implies the fee pays for AI.",
+   "merged_from": "claims_topup2.json",
+   "copy_bind": "COPY BIND: every per-pound fee line carries 'round weight' beside it (or sits under the card's 'PER POUND, ROUND WEIGHT' header); never rounded up to 'a fifth of a cent' or 'two thirds of a cent'; never for halibut or sablefish."
+  },
+  {
+   "id": "C77",
+   "claim": "At 1.65 percent of ex-vessel value, the observer fee on a pound of Pacific cod (round weight) at the 2027 Alaska-wide standard prices of $0.31 to $0.38 comes to under two thirds of a cent.",
+   "value": "under two thirds of a cent",
+   "verbatim": "A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut | AK....................            0.37        0.38        0.31  ..........",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "source_outlet": "Federal Register (NMFS, NOAA), via GovInfo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": false,
+   "confidence": 0.9,
+   "needs_softening": true,
+   "notes": "DERIVED from C03, C14 to C16 (Pacific cod AK row 0.37, 0.38, 0.31) and C70. No refetch this top-up. Arithmetic, 0.0165 x 0.31 = 0.005115 dollars (0.5115 cents) and 0.0165 x 0.38 = 0.00627 dollars (0.627 cents); two thirds of a cent is 0.667 cents, so every gear is under it. The low end is above half a cent, so 'about half a cent' would understate the non-pelagic trawl figure; keep 'under two thirds of a cent' or give the range 'about half a cent to under two thirds of a cent'. The range 0.31 to 0.38 holds whatever the column-to-gear mapping. FRAMING RULING as C76. The fee is assessed on ex-vessel value computed from the standard price times round weight equivalent, so 'the fee on a pound' needs 'round weight' attached, either in the line or by the card's 'PER POUND, ROUND WEIGHT' header. Preferred card wording, 'On a round-weight pound of Pacific cod, it comes to under two thirds of a cent.' Groundfish only, never halibut or sablefish, whose per-pound reading is killed. Never implies the fee pays for AI.",
+   "merged_from": "claims_topup2.json",
+   "copy_bind": "COPY BIND: every per-pound fee line carries 'round weight' beside it (or sits under the card's 'PER POUND, ROUND WEIGHT' header); never rounded up to 'a fifth of a cent' or 'two thirds of a cent'; never for halibut or sablefish."
   }
  ],
  "stories_surviving": [
@@ -1117,23 +1149,43 @@
    "claim": "The final ADP is dated or was posted November 17th.",
    "why": "The fetched document reads 'December 2026' on its cover and running header. A November 17th posting was not re-verified this run.",
    "from": "claims_topup.json"
+  },
+  {
+   "claim": "The observer fee on a pound of halibut or sablefish is a stated fraction of a cent or dollar.",
+   "why": "Their 'per pound' reading is killed in claims.json (Table 3 header says only 'Price'; halibut is by headed and gutted weight equivalent, C71). No per-pound fee may be derived for them.",
+   "from": "claims_topup2.json"
+  },
+  {
+   "claim": "The fee on a pound of pollock or cod, stated without 'round weight' or without the card's round-weight header in view.",
+   "why": "The fee is assessed on ex-vessel value from standard price times round weight equivalent (C03, C70). Dropping the weight basis on a surface without the card header misstates what the pound is.",
+   "from": "claims_topup2.json"
   }
  ],
- "topup_merged": {
-  "file": "out/2026-12-29/claims_topup.json",
-  "ids": [
-   "C65",
-   "C66",
-   "C67",
-   "C68",
-   "C69",
-   "C70",
-   "C71",
-   "C72",
-   "C73",
-   "C74",
-   "C75"
-  ],
-  "note": "C65 to C75 merged in Phase 4. ADP AI project (C65, C66) and fee-funding sentence (C68) signed; Fairbanks Ord. 2026-42 advanced to the January 14th hearing (C73)."
- }
+ "topup_merged": [
+  {
+   "file": "out/2026-12-29/claims_topup.json",
+   "ids": [
+    "C65",
+    "C66",
+    "C67",
+    "C68",
+    "C69",
+    "C70",
+    "C71",
+    "C72",
+    "C73",
+    "C74",
+    "C75"
+   ],
+   "note": "C65 to C75 merged in Phase 4. ADP AI project (C65, C66) and fee-funding sentence (C68) signed; Fairbanks Ord. 2026-42 advanced to the January 14th hearing (C73)."
+  },
+  {
+   "file": "out/2026-12-29/claims_topup2.json",
+   "ids": [
+    "C76",
+    "C77"
+   ],
+   "note": "C76 (pollock, under a fifth of a cent) and C77 (Pacific cod, under two thirds of a cent) merged in Phase 6, derived from C03, C11 to C16 and C70. COPY BIND: every per-pound fee line carries 'round weight' beside it (or sits under the card's 'PER POUND, ROUND WEIGHT' header); never rounded up to 'a fifth of a cent' or 'two thirds of a cent'; never for halibut or sablefish."
+  }
+ ]
 }

@@ -1,0 +1,27 @@
+{
+ "winner": "neither",
+ "verdicts": {
+  "A": {
+   "passes": false,
+   "fails": [
+    "ANTI-TEMPLATE. A copies the full shape of December 16th (No.139). That run was DEFINITION SUBVERSION, then PUNCH THEN PROOF, then a FORK, and A is the same three in the same order. Its proof block is again five stacked one-line receipts, the exact echo the critic flagged on December 16th. December 16th is inside the last 12 entries, so this is a noun swap of a recent shape.",
+    "ANTI-TEMPLATE. The opener '1.65 percent.' is a bare percent fragment with the attribution in the next sentence. That is the December 26th hook ('50%. Interior's own proposed rule says...') with a new number in it. It also puts a number at word one, which seven of the last twelve captions did (December 8th, 15th, 17th, 22nd, 24th, 26th and 28th). A reader would see this opening coming.",
+    "HOOK STANDS ALONE. Sentence one, '1.65 percent.', is not a complete claim about the world on its own terms.",
+    "TRUE AND SPECIFIC, minor. 'let it wait behind the other four' sets up a queue the plan never states. C67 counts five bullets and does not rank them, and C66 puts all five behind the same staff clause."
+   ]
+  },
+  "B": {
+   "passes": false,
+   "fails": [
+    "ANTI-TEMPLATE. The hook again puts a number at word one ('1.65 percent is...'), the most predictable opening on the page this month. The deck summary starts 'Inside are', the soft list head the critic flagged on December 16th (December 22nd also used 'Inside,'). The close is a PREDICTION, the same kind of close as December 27th and December 22nd.",
+    "COMMITTED CRAFT. The MAP MOVE is only gestured at. The places do no arguing, because every price is Alaska-wide and the storyboard's Geography rule says no copy may tie a price to a port. Unalaska, Kodiak, Homer, Cordova and Dutch Harbor are scenery borrowed from the chart, not the argument.",
+    "TRUE AND SPECIFIC. No signed claim ties the fee to any port. 'the observer fee on groundfish and halibut from Unalaska east to Kodiak, Homer and Cordova' gives the fee an unsigned geographic scope that reads as its boundary. It also drops 'landings subject to the fee' (C03) and leans toward the killed 'every landing'. 'processors from Dutch Harbor to Cordova' is also unsigned.",
+    "TRUE AND SPECIFIC. The close sets the C06 invoice against 'a staffed AI project' as two things processors will 'see'. That ties the fee to the AI project, the juxtaposition the storyboard cut as the debate close. It is also not a real prediction, because one side has a printed date and the other has none.",
+    "HOUSE RULES. 'They take effect January 1st' leaves out the year on a 2027 date (C05). The brief allows dropping the year only for 2026 dates, so this needs to read 'January 1st, 2027'. The C06 line itself, 'Invoices go to processors and registered buyers by January 15th, 2028', does match C06."
+   ]
+  }
+ },
+ "one_fix": "",
+ "if_neither": "Reassign DEFINITION SUBVERSION on the word 'AI' with COUNTDOWN as the structure. The number stays inside the first six words but not at word one, for example a hook built as 'In NMFS's 1.65 percent observer fee notice, \"AI\" means the Aleutian Islands' (C03, C72). The body then runs the money clock from the claims, as January 1st, 2027 (C05), January 15th, 2028 (C06) and February 15th, 2028 (C07). It ends on the plan's AI project, which has no date at all, only \"Pending availability of staff resources\" (C65, C66, C69 'video'). Close on a question about who puts a date on that line, never a fork or a prediction. One sentence why. The story's real argument is that the money side has a clock printed to the day while the artificial kind of AI has none, and COUNTDOWN is the only unused structure that makes that contrast the shape, not a list of receipts. Deck summary note. Neither line can be returned as the winner's. A's line is the usable base, 'One chart from Unalaska to Cordova carries the 2027 prices and billing dates, the notice's only \"AI\", the plan's AI project and a price card to keep.' It names what the deck contains (storyboard Hero structure and Arc) and avoids B's burned 'Inside are' head, so the copywriter can carry it over verbatim and pass it to caption_check.py --deck-summary.",
+ "deck_summary": ""
+}

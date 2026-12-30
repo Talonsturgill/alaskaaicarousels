@@ -1,0 +1,153 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;overflow:visible}
+#grain{position:absolute;inset:0;z-index:3;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+.t{position:absolute;z-index:4;color:#F4F8FF}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+#mark{left:96px;top:86px;font-size:22px;line-height:22px;letter-spacing:.08em;color:#A7B4BC}
+#count{right:96px;top:86px;font-size:22px;line-height:22px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
+#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+#n1{left:90px;top:136px;width:680px;height:230px;font-family:"Manrope",sans-serif;font-weight:600;font-size:230px;line-height:.92;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#n2{left:96px;top:382px;width:680px;height:130px;font-family:"Manrope",sans-serif;font-weight:600;font-size:120px;line-height:1;letter-spacing:-.025em;white-space:nowrap}
+#sub{left:96px;top:548px;width:780px;height:104px;font-family:"Manrope",sans-serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-.01em}
+.lab{font-family:"Manrope",sans-serif;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap;text-transform:uppercase}
+.fix{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#46545F;white-space:nowrap}
+#site{left:96px;top:1284px}
+#coord{right:96px;top:1284px}
+#km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, 1.65 percent of ex-vessel value, the isoline 9.9 px off the coast","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div id="grain"></div>
+<div class="t mono" id="mark">ALASKA.AI</div>
+<div class="t mono" id="count">01 / 09</div>
+<div class="t mono" id="kicker" data-copy="kicker">UPDATE</div>
+<div class="t" id="n1" data-copy="numeral_1">1.65</div>
+<div class="t" id="n2" data-copy="numeral_2">percent.</div>
+<div class="t" id="sub" data-copy="subline">NMFS just set the 2027<br>prices it's charged on.</div>
+<div class="t lab" id="lu">UNALASKA</div>
+<div class="t lab" id="ld">DUTCH HARBOR</div>
+<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative>53°52'N 166°32'W</div>
+<div class="t" id="km" data-decorative>100 KM</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akcorridor.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstack.js"></script>
+<script src="@@ASSETS@@/js/akwaterline.js"></script>
+<script>
+/* SLIDE 01, THE RATE ON A NEW BASE. Unalaska Island as a raised land plate on
+ * an engraved copperplate sea: a hundred exact-distance waterlines at a 6 px
+ * pitch, the gold one at 1.65 pitches (9.9 px), closed around the island where
+ * the deck begins. Key light azimuth 315, elevation 35: lit from the upper
+ * left, lee falls to the lower right on the island's southeast faces. Unimak's
+ * coast and its waterlines are cut by the right edge, the tease for 02. */
+const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 1;
+const CENTER = [-166.75, 53.85], AT = [430, 930], PX100 = 270;
+const $ = id => document.getElementById(id);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('n1'), { min: 210, max: 240, maxLines: 1 });
+  AK.fitText($('n2'), { min: 110, max: 124, maxLines: 1 });
+  AK.fitText($('sub'), { min: 40, max: 46, maxLines: 2, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  await new Promise(r => setTimeout(r, 0));
+  const proj = WL.chart(G.state, CENTER, AT, PX100);
+  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
+
+  /* labels: each sits on open sea beside its point, never on the coast */
+  const pu = AKGeo.place(proj, G.gaz, 'Unalaska', 'UNALASKA');
+  const pd = AKGeo.place(proj, G.gaz, 'Dutch Harbor', 'DUTCH HARBOR');
+  const seaBox = (x, y, w, h) => { for (let yy = y - 6; yy <= y + h + 6; yy += 3) for (let xx = x - 6; xx <= x + w + 6; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
+  const placeLabel = (id, p, tries) => {
+    const e = $(id), w = e.offsetWidth, h = e.offsetHeight;
+    for (const [dx, dy] of tries) { const x = p[0] + dx, y = p[1] + dy; if (seaBox(x, y, w, h)) { e.style.left = x + 'px'; e.style.top = y + 'px'; return [x, y, w, h]; } }
+    const [dx, dy] = tries[0]; e.style.left = (p[0] + dx) + 'px'; e.style.top = (p[1] + dy) + 'px'; return [p[0] + dx, p[1] + dy, w, h];
+  };
+  /* DUTCH HARBOR to the northwest over Unalaska Bay, UNALASKA to the northeast:
+   * candidates in order, first one on open sea that misses the other label */
+  const hit = (a, b) => a && b && a[0] < b[0] + b[2] + 10 && b[0] < a[0] + a[2] + 10 && a[1] < b[1] + b[3] + 8 && b[1] < a[1] + a[3] + 8;
+  const ring8 = (base) => { const o = []; for (let r = 0; r <= 120; r += 12) for (const [ax, ay] of base) o.push([ax * (1 + r / 60), ay * (1 + r / 60)]); return o; };
+  const rd = placeLabel('ld', pd, ring8([[-250, -96], [-260, -60], [-240, -130]]));
+  let ru = null;
+  { const e = $('lu'), w = e.offsetWidth, h = e.offsetHeight;
+    for (const [dx, dy] of ring8([[60, -96], [80, -70], [40, -130], [90, -40]])) { const r = [pu[0] + dx, pu[1] + dy, w, h]; if (seaBox(r[0], r[1], w, h) && !hit(r, rd)) { ru = r; break; } }
+    if (!ru) ru = [pu[0] + 60, pu[1] - 96, w, h];
+    e.style.left = ru[0] + 'px'; e.style.top = ru[1] + 'px'; }
+
+  /* ---- the engraved sea --------------------------------------------------- */
+  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
+  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, a0: 0.55, a1: 0.04 });
+
+  /* ---- the land plate: hillshade at the device pixel, lifted off the sea --- */
+  const plate = WL.relief(F, { z: 2.6, hyps: 1600, ao: 0.4, smooth: 2 });
+  WL.lift(sx, plate, {});
+  /* the coast, 1.25 px snow, outside-aligned toward the sea by half its width */
+  const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
+  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.92; sx.lineWidth = 1.25; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+  /* the two places, 6 px snow points */
+  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2;
+  [pu, pd].forEach(p => { sx.beginPath(); sx.arc(p[0], p[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke(); });
+
+  /* ---- the knockout: every mark stops 28 px short of type ----------------- */
+  const svg = $('chart');
+  const kmEl = $('km');
+  const ndl = [940, 1150], bar = [680, 1236];
+  kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
+  const reserves = WL.lineRects('#mark, #count, #kicker, #n1, #n2, #sub', 28)
+    .concat(WL.rectsOf('#lu, #ld, #km, #site, #coord').map(r => r.concat([9])))
+    .concat([[ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]);
+  WL.knockout(sea, reserves);
+
+  /* ---- composite and grade ------------------------------------------------ */
+  WL.seaPlate(cx, { foot: 0.3 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.03, vignette: 0.14 });
+
+  /* ---- after the grade: the gold isoline and band, the furniture ---------- */
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const goldIso = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20 })[0].rings;
+  const ring = goldIso.filter(r => inRing(pu, r) && inRing(pd, r));
+  const inner = coast.filter(r => ring.some(g => inRing(r[0], g)));
+  WL.gold(svg, WL.svgD(ring), { width: 2, bandD: WL.svgD(ring.concat(inner)), bandAlpha: 0.35 });
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #mark, #count') });
+  WL.needle(svg, ndl[0], ndl[1], WL.north(proj, CENTER));
+  WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
+  /* leaders, 1 px, from the label to its own point */
+  const lead = (r, p, name, label) => {
+    const from = [r[0] + (p[0] > r[0] + r[2] ? r[2] + 4 : -4), r[1] + r[3] / 2];
+    const fx = Math.min(Math.max(p[0], r[0] - 4), r[0] + r[2] + 4);
+    const f2 = (p[0] >= r[0] - 4 && p[0] <= r[0] + r[2] + 4) ? [fx, p[1] < r[1] ? r[1] - 3 : r[1] + r[3] + 3] : from;
+    WL.svgEl(svg, 'line', { x1: f2[0], y1: f2[1], x2: p[0], y2: p[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
+    return { target: name, at: p, to: p, from: f2, label };
+  };
+  window.__akLeaders = [lead(ru, pu, 'Unalaska, the GNIS point', 'UNALASKA'), lead(rd, pd, 'Dutch Harbor, the GNIS point', 'DUTCH HARBOR')];
+
+  /* ---- declarations ------------------------------------------------------- */
+  const isl = ring.length ? ring[0] : [[0, 0]];
+  let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9; isl.forEach(p => { bx0 = Math.min(bx0, p[0]); by0 = Math.min(by0, p[1]); bx1 = Math.max(bx1, p[0]); by1 = Math.max(by1, p[1]); });
+  window.__akMotifs = [{ what: 'Unalaska Island, the raised land plate inside its gold isoline', rect: [Math.round(bx0 + 20), Math.round(by0 + 20), Math.round(bx1 - bx0 - 40), Math.round(by1 - by0 - 40)], canvas: 'canvas#art' }];
+  const sb = $('sub').getBoundingClientRect();
+  window.__akAssert = [
+    { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
+    { what: 'the gold isoline closes around Unalaska Island', expect: 1, actual: ring.length, tol: 0, unit: 'rings' },
+    { what: 'the subline ends above the knockout at y 660', expect: 0, actual: Math.max(0, sb.bottom - 660), tol: 0, unit: 'px' }
+  ];
+  return true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+{
+ "opening_move": "DEFINITION SUBVERSION",
+ "structure": "COUNTDOWN",
+ "closing_move": "WHO DECIDES (who should have to put a date on the AI line)",
+ "caption": "In NMFS's 1.65 percent observer fee notice, \"AI\" means the Aleutian Islands.\n\nThe notice never mentions artificial intelligence. It sets the 2027 prices behind the fee that funds observers and electronic monitoring. Its clock is printed to the day.\n\nPrices take effect January 1st, 2027. Invoices go out by January 15th, 2028. Fees are due by February 15th, 2028.\n\nThe other kind of AI lives in NMFS's final 2027 plan. \"Scaling AI tools\" for electronic monitoring videos is one of five projects NMFS intends to support. All five sit behind one clause, \"Pending availability of staff resources.\" No day appears beside it.\n\nOne chart from Unalaska to Cordova carries the 2027 prices and billing dates, the notice's only \"AI\", the plan's AI project and a price card to keep.\n\nWho should have to put a date on the AI line?\n\n#NorthPacificFisheries #ElectronicMonitoring #AlaskaFisheries",
+ "deck_summary": "One chart from Unalaska to Cordova carries the 2027 prices and billing dates, the notice's only \"AI\", the plan's AI project and a price card to keep.",
+ "hook_chars": 76,
+ "total_chars": 882,
+ "claim_ids_used": [
+  "C01",
+  "C03",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "C09",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C65",
+  "C66",
+  "C67",
+  "C69",
+  "C72"
+ ],
+ "rationale": "The real argument is that the money side runs on a clock printed to the day, while the artificial kind of AI sits behind a staff clause with no day at all. COUNTDOWN makes that contrast the shape: the three dates run as one prose paragraph, not stacked receipts, and the clock stops at a line with no date on it. Hand-count notes: the number is word three and the hook is a complete claim. The body has 7 commas in about 139 words (5.0 per 100). The total is a hand count of about 882 and sits close to the 900 ceiling, so run caption_check.py --deck-summary before shipping. Nothing on the burn list bans this move, structure or closing kind. who-decides was last used December 26th, not the most recent close. I left out C76 and C77 to stay under the character cap. No port is tied to a price or the fee, and the notice and the plan stay separate documents, so the fee is never linked to the AI project."
+}
