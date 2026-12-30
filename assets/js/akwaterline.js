@@ -52,6 +52,23 @@
     };
   };
 
+  /* round 3: a fine DEM over a coarse one with no seam. Inside `fine`, the
+   * weight ramps from 0 at its border to 1 at `ramp` degrees in (0.04), so the
+   * z10 relief fades into the z7 field instead of printing a straight edge */
+  WL.blendSampler = function (fine, coarse, ramp) {
+    ramp = ramp || 0.04;
+    var m = fine.meta;
+    return function (lon, lat) {
+      var hc = coarse.inside(lon, lat) ? coarse.sample(lon, lat) : NaN;
+      if (!fine.inside(lon, lat)) return hc;
+      var e = Math.min(lon - m.west, m.east - lon, (lat - m.south) * 1.7, (m.north - lat) * 1.7);
+      var w = Math.max(0, Math.min(1, e / ramp)); w = w * w * (3 - 2 * w);
+      var hf = fine.sample(lon, lat);
+      if (hc !== hc) return hf;
+      return hf * w + hc * (1 - w);
+    };
+  };
+
   /* ---- projection at a stated scale -------------------------------------- */
   function kmStep(lon, lat, brg, km) {
     var R = 6371.0088, b = brg * D2R, d = km / R, la = lat * D2R, lo = lon * D2R;
@@ -104,7 +121,11 @@
         var lon = (LON[q] * (1 - u) + LON[q + 1] * u) * (1 - v) + (LON[q + cc] * (1 - u) + LON[q + cc + 1] * u) * v;
         var lat = (LAT[q] * (1 - u) + LAT[q + 1] * u) * (1 - v) + (LAT[q + cc] * (1 - u) + LAT[q + cc + 1] * u) * v;
         var hv = sample(lon, lat);
-        h[j * cols + i] = (hv !== hv) ? outside : hv;
+        /* round 3: no-data is sea. Off every DEM (NaN) and a terrarium no-data
+         * value (the int16 limits, below the deepest trench or above Denali)
+         * both read as open water, so a DEM's border never seeds land or a
+         * medial ridge in the distance field */
+        h[j * cols + i] = (hv !== hv || hv < -11500 || hv > 9000) ? outside : hv;
       }
     }
     var mask = new Uint8Array(cols * rows);
@@ -124,6 +145,20 @@
         }
         if (members.length < minCells) { for (t = 0; t < members.length; t++) { mask[members[t]] = 0; h[members[t]] = -1; } dropped++; }
       }
+    }
+    /* o.closePx (round 3): a morphological closing of the land mask by this
+     * many design px, before fillKm2. A z7 DEM cuts the Peninsula with
+     * channels and lagoon mouths a few cells wide; closing seals mouths under
+     * 2 x closePx so the lagoons behind them become enclosed holes that
+     * fillKm2 then fills. Cells the closing adds become land at 1 m. */
+    var closed = 0;
+    if (o.closePx) {
+      var Rc = o.closePx / cell;
+      var dl = global.AKSTACK.edt(mask, cols, rows), dil = new Uint8Array(cols * rows);
+      for (k = 0; k < mask.length; k++) dil[k] = dl[k] - 0.5 <= Rc ? 1 : 0;
+      var inv = new Uint8Array(cols * rows); for (k = 0; k < mask.length; k++) inv[k] = dil[k] ? 0 : 1;
+      var de = global.AKSTACK.edt(inv, cols, rows);
+      for (k = 0; k < mask.length; k++) if (!mask[k] && dil[k] && de[k] - 0.5 > Rc) { mask[k] = 1; h[k] = 1; closed++; }
     }
     /* o.fillKm2 (round 2): sea holes under this area that never reach the
      * grid edge (lagoons, a z7 DEM's pits) become flat land at 1 m, so the
@@ -156,7 +191,10 @@
         d[k] = (src[k - cols - 1] + src[k - cols] + src[k - cols + 1] + src[k - 1] + src[k] + src[k + 1] + src[k + cols - 1] + src[k + cols] + src[k + cols + 1]) / 9;
       }
     }
-    return { cols: cols, rows: rows, cell: cell, gx0: gx0, gy0: gy0, h: h, mask: mask, d: d, ppk: ppk, dropped: dropped, filled: filled,
+    return { cols: cols, rows: rows, cell: cell, gx0: gx0, gy0: gy0, h: h, mask: mask, d: d, ppk: ppk, dropped: dropped, filled: filled, closed: closed,
+      /* round 3: the projection and the sampler ride along, so WL.relief can
+       * shade at the device pixel straight from the DEM */
+      proj: proj, sample: sample, outside: outside,
       /* nearest post value at a design point */
       hAt: function (x, y) { var ii2 = Math.round((x - gx0) / cell), jj2 = Math.round((y - gy0) / cell); if (ii2 < 0 || jj2 < 0 || ii2 >= cols || jj2 >= rows) return outside; return h[jj2 * cols + ii2]; },
       dAt: function (x, y) { var ii2 = Math.round((x - gx0) / cell), jj2 = Math.round((y - gy0) / cell); if (ii2 < 0 || jj2 < 0 || ii2 >= cols || jj2 >= rows) return 1e9; return d[jj2 * cols + ii2]; } };
@@ -180,6 +218,45 @@
   }
   WL.chaikin = chaikin;
   function ringArea(r) { var s = 0; for (var i = 0, L = r.length; i < L; i++) { var a = r[i], b = r[(i + 1) % L]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s / 2); }
+  function ringLen(r) { var s = 0; for (var i = 0, L = r.length; i < L; i++) { var a = r[i], b = r[(i + 1) % L]; s += Math.hypot(b[0] - a[0], b[1] - a[1]); } return s; }
+  WL.ringLen = ringLen;
+  WL.ringArea = ringArea;
+  /* round 3, THE LAY CULL: a lifted lay bunches where the land is steep, and
+   * lines closer than about 1.6 design px print as moire. Given a lay line's
+   * integer level and the local spacing between levels (design px, 1 / the
+   * gradient of the level field), keep only every 2^k-th level, the smallest
+   * k that spaces the kept lines at least `min` (1.6) px apart. Coarsening
+   * by powers of two keeps the surviving lines continuous as the slope eases. */
+  WL.layKeep = function (level, spacing, min) {
+    min = min == null ? 1.6 : min;
+    var k = 1; while (spacing * k < min && k < 64) k *= 2;
+    var n = Math.round(level - 0.5); return ((n % k) + k) % k === 0;
+  };
+  /* round 3, THE GENERALISED ISOLINE: the v px isoline of the land mask closed
+   * by R design px, so a line that must run as one clean coastline (the gold)
+   * steps across inlet mouths and lagoon channels narrower than 2R instead of
+   * scribbling into them. o.where(x, y) -> bool limits the closing to a region
+   * (the rest keeps the true coast). Returns rings like WL.isolines. */
+  WL.closedRings = function (F, v, R, o) {
+    o = o || {};
+    var cols = F.cols, rows = F.rows, n = cols * rows, k, Rc = R / F.cell;
+    var dl = global.AKSTACK.edt(F.mask, cols, rows), inv = new Uint8Array(n);
+    for (k = 0; k < n; k++) inv[k] = dl[k] - 0.5 <= Rc ? 0 : 1;
+    var de = global.AKSTACK.edt(inv, cols, rows), m = new Uint8Array(n);
+    for (k = 0; k < n; k++) {
+      m[k] = F.mask[k];
+      if (!m[k] && !inv[k] && de[k] - 0.5 > Rc) {
+        if (!o.where) m[k] = 1; else { var cx = k % cols, cy = (k - cx) / cols; if (o.where(F.gx0 + cx * F.cell, F.gy0 + cy * F.cell)) m[k] = 1; }
+      }
+    }
+    var dc = global.AKSTACK.edt(m, cols, rows), d = new Float32Array(n);
+    for (k = 0; k < n; k++) d[k] = m[k] ? 0 : Math.max(0, dc[k] - 0.5) * F.cell;
+    for (var pass = 0; pass < 2; pass++) { var src = Float32Array.from(d);
+      for (var j = 1; j < rows - 1; j++) for (var i = 1; i < cols - 1; i++) { k = j * cols + i; if (m[k]) continue;
+        d[k] = (src[k - cols - 1] + src[k - cols] + src[k - cols + 1] + src[k - 1] + src[k] + src[k + 1] + src[k + cols - 1] + src[k + cols] + src[k + cols + 1]) / 9; } }
+    WL._lastClosed = m;
+    return WL.isolines({ cols: cols, rows: rows, cell: F.cell, gx0: F.gx0, gy0: F.gy0, h: F.h, mask: m, d: d }, "d", [v], o)[0].rings;
+  };
   WL.isolines = function (F, which, values, o) {
     o = o || {};
     var crop = o.crop || [-24, -24, DW + 24, DH + 24];
@@ -188,7 +265,10 @@
     var cw = i1 - i0, ch = j1 - j0, data = new Float64Array(cw * ch), src = which === "d" ? F.d : F.h, sg = which === "d" ? -1 : 1;
     for (var j = 0; j < ch; j++) for (var i = 0; i < cw; i++) data[j * cw + i] = sg * src[(j + j0) * F.cols + i + i0];
     var gen = global.d3.contours().size([cw, ch]).smooth(true);
-    var minArea = o.minArea == null ? 12 : o.minArea, sm = o.smooth == null ? 2 : o.smooth;
+    /* round 3: o.minLen (24 design px by default) culls rings shorter than
+     * that before smoothing, the faceted specks and bullseye pips a z7 DEM's
+     * single cells leave in the waterline field; pass 0 to keep them */
+    var minArea = o.minArea == null ? 12 : o.minArea, sm = o.smooth == null ? 2 : o.smooth, minLen = o.minLen == null ? 24 : o.minLen;
     var out = [];
     for (var t = 0; t < values.length; t++) {
       var g = gen.contour(data, sg * values[t]), rings = [];
@@ -198,6 +278,7 @@
         var rr = new Array(r.length - 1);
         for (var m = 0; m < r.length - 1; m++) rr[m] = [F.gx0 + (i0 + r[m][0] - 0.5) * F.cell, F.gy0 + (j0 + r[m][1] - 0.5) * F.cell];
         if (ringArea(rr) < minArea) continue;
+        if (minLen > 0 && ringLen(rr) < minLen) continue;
         rings.push(sm ? chaikin(rr, sm) : rr);
       }
       out.push({ value: values[t], rings: rings });
@@ -263,6 +344,35 @@
     var near = function (gx, gy) { var ii = Math.round(gx), jj = Math.round(gy); for (var dj = -2; dj <= 2; dj++) for (var di = -2; di <= 2; di++) { var a = ii + di, b = jj + dj; if (a >= 0 && b >= 0 && a < F.cols && b < F.rows && F.mask[b * F.cols + a]) return true; } return false; };
     var blur = null;
     if (ao > 0) blur = global.AKPOST.field(boxBlurF(F.h, F.cols, F.rows, Math.max(2, Math.round(10 / F.cell))), F.cols, F.rows, { mode: "bspline" });
+    /* ROUND 3, THE DEVICE-PIXEL HILLSHADE. Round 2 read the slope off the
+     * field's 1.5 design px posts through a B-spline (and o.smooth posts of
+     * box blur on top), so a z7 DEM printed as a stretched raster with
+     * blooming streaks. Now, when the field carries its projection and
+     * sampler (every WL.field since round 3), each device pixel gets its own
+     * height straight from the DEM's monotone cubic, and the slope is the
+     * central difference of those heights, one device px apart. No canvas is
+     * scaled up and no blur is applied; o.smooth is ignored in this mode.
+     * The coast (coverage) still comes from the field, so it matches the
+     * coast stroke, the waterlines and the dropped or filled components.
+     * o.device: false restores round 2's path. */
+    var HD = null, mpd = 1000 / (F.ppk * 2);
+    if (o.device !== false && F.sample && F.proj) {
+      HD = new Float32Array(W * H); HD.fill(NaN);
+      var LS = 8, lc = Math.ceil(W / LS) + 2, lr = Math.ceil(H / LS) + 2, LO = new Float64Array(lc * lr), LA = new Float64Array(lc * lr);
+      for (var lj = 0; lj < lr; lj++) for (var li = 0; li < lc; li++) { var q0 = F.proj.invert([(px0 + li * LS) / 2, (py0 + lj * LS) / 2]); LO[lj * lc + li] = q0[0]; LA[lj * lc + li] = q0[1]; }
+      for (var yy = 0; yy < H; yy++) {
+        var ty = yy / LS, tj = Math.floor(ty), tv = ty - tj, gyy = ((py0 + yy + 0.5) / 2 - F.gy0) / F.cell;
+        for (var xx = 0; xx < W; xx++) {
+          if (!near((((px0 + xx + 0.5) / 2) - F.gx0) / F.cell, gyy)) { continue; }
+          var tx = xx / LS, ti = Math.floor(tx), tu = tx - ti, qq = tj * lc + ti;
+          var lon2 = (LO[qq] * (1 - tu) + LO[qq + 1] * tu) * (1 - tv) + (LO[qq + lc] * (1 - tu) + LO[qq + lc + 1] * tu) * tv;
+          var lat2 = (LA[qq] * (1 - tu) + LA[qq + 1] * tu) * (1 - tv) + (LA[qq + lc] * (1 - tu) + LA[qq + lc + 1] * tu) * tv;
+          var hs2 = F.sample(lon2, lat2);
+          HD[yy * W + xx] = (hs2 !== hs2 || hs2 < 0 || hs2 > 9000) ? 0 : hs2;
+        }
+      }
+    }
+    var hdAt = function (x, y) { if (x < 0 || y < 0 || x >= W || y >= H) return NaN; return HD[y * W + x]; };
     for (var y = 0; y < H; y++) {
       var dy = (py0 + y + 0.5) / 2, gy = (dy - F.gy0) / F.cell;
       for (var x = 0; x < W; x++) {
@@ -274,14 +384,22 @@
         var sd = hv / Math.max(gm, 0.4);                        /* signed device px to the coast */
         var cov = sd > 1 ? 1 : sd < -1 ? 0 : (sd + 1) / 2;
         if (cov <= 0) continue;
-        var hx = gr[0] / cellM * z, hy = gr[1] / cellM * z;
+        var hx = gr[0] / cellM * z, hy = gr[1] / cellM * z, hsh = hv;
+        if (HD) {
+          var c0 = HD[y * W + x];
+          if (c0 === c0) {
+            var xl = hdAt(x - 1, y), xr = hdAt(x + 1, y), yu = hdAt(x, y - 1), ydn = hdAt(x, y + 1);
+            if (xl !== xl) xl = c0; if (xr !== xr) xr = c0; if (yu !== yu) yu = c0; if (ydn !== ydn) ydn = c0;
+            hx = (xr - xl) / 2 / mpd * z; hy = (ydn - yu) / 2 / mpd * z; hsh = c0;
+          }
+        }
         var nl = 1 / Math.sqrt(hx * hx + hy * hy + 1);
         var lam = (-hx * L[0] - hy * L[1] + L[2]) * nl;
         var tt = 0.62 + (lam - flat) * 1.25;
         if (blur) { var cav = (blur.at(gx, gy) - hv) / 220; tt -= ao * Math.max(0, Math.min(1, cav)); }
         tt = tt < 0 ? 0 : tt > 1 ? 1 : tt;
         var col = rampAt(ramp, tt);
-        var sn = Math.max(0, Math.min(1, (hv - hyps * 0.45) / (hyps * 0.55))) * Math.max(0.2, Math.min(1, tt * 1.4));
+        var sn = Math.max(0, Math.min(1, (hsh - hyps * 0.45) / (hyps * 0.55))) * Math.max(0.2, Math.min(1, tt * 1.4));
         var o4 = (y * W + x) * 4;
         od[o4] = col[0] + (snow[0] - col[0]) * sn * 0.6; od[o4 + 1] = col[1] + (snow[1] - col[1]) * sn * 0.6; od[o4 + 2] = col[2] + (snow[2] - col[2]) * sn * 0.6;
         od[o4 + 3] = cov * 255;
