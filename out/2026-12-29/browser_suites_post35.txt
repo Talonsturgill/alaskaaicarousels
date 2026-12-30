@@ -1,0 +1,258 @@
+building the site into out/2026-12-29/site
+site -> /home/user/alaskaaicarousels/out/2026-12-29/site (370 pages, 147 decks, 49 tracked decisions)
+
+== ask_engine
+
+A. all 1050 catalogued questions
+
+B. free typed questions
+
+C. every decision reachable by its own words
+
+D. adversarial input
+
+D2. regex metacharacters do not break ranking
+
+E. keyboard and views
+
+E2. completion
+
+E3. follow up questions
+
+E4. shareable answers
+
+E5. the published answers match the box
+
+E6. is something being built near me
+
+E7. a dead end offers a way out
+
+F. accessibility
+
+G. performance
+  ..    4.08ms per keystroke measured
+
+H. nothing threw across any of that
+
+stress clean, 256 checks
+
+== home_ask
+
+69 checks clean
+
+== docket_ask
+
+A. the offer becomes a question
+
+B. classifier keeps the agent on the record
+
+C. the archive lane, switched off
+
+D. the closing offer, as one press
+
+E. an answer the guard cut
+
+F. monthly cap falls back inside the same conversation
+
+G. nothing threw across any of that
+
+docket lanes clean, 55 checks
+
+== power_line
+a finger dragged along the line reads every month it crosses
+  PASS  the reading changed at every step of the drag  February 2017 -> May 2018 -> November 2019 -> May 2021 -> October 2022 -> April 2024 -> October 2025
+  PASS  the months move forward in time across the drag  February 2017 -> May 2018 -> November 2019 -> May 2021 -> October 2022 -> April 2024 -> October 2025
+  PASS  the crosshair followed the finger
+  PASS  every value read back is a price
+lifting the finger leaves the reading up, because touch has no hover
+  PASS  the month a finger stopped on is still readable  October 2025 vs October 2025
+a phone is not told to press keys it does not have
+  PASS  the touch instruction is the one shown  touch inline, point none
+  PASS  and it says drag, not tab
+nothing threw on touch
+  PASS  no runtime errors
+a mouse still reads on hover, with no button held
+  PASS  hover alone moves the reading  November 2017 -> May 2020 -> October 2022 -> April 2025
+  PASS  the reading matches the nearest hit target's label
+a mouse leaving resets to the latest month
+  PASS  reset on leave  opacity 0
+  PASS  and the desktop instruction is the one shown
+  PASS  no runtime errors
+
+all clean
+
+== mobile_docket_map
+
+Galaxy S9+ (320 wide)
+  ok   every pin is inside the map frame               all visible in a 272x421 frame
+  ok   no pin hides under the sticky nav               nav is 64px, none behind it
+  ok   pin badges are big enough to hit                24px across
+  ok   the pins use the frame they are given           they span 100% of width and 24% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  64px tall
+  ok   the phone menu opens with every destination     9 links, expanded=true
+  ok   the menu button clears a 44px touch target      46px tall
+  ok   every menu destination clears a 44px touch target  46px smallest link
+  ok   Escape closes the phone menu                    aria-expanded=false
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 68% by 28%
+  ok   the state is not left as a speck in its frame   it fills 68% of width and 28% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 7 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPhone SE
+  ok   every pin is inside the map frame               all visible in a 327x427 frame
+  ok   no pin hides under the sticky nav               nav is 64px, none behind it
+  ok   pin badges are big enough to hit                25px across
+  ok   the pins use the frame they are given           they span 99% of width and 39% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  64px tall
+  ok   the phone menu opens with every destination     9 links, expanded=true
+  ok   the menu button clears a 44px touch target      46px tall
+  ok   every menu destination clears a 44px touch target  46px smallest link
+  ok   Escape closes the phone menu                    aria-expanded=false
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 100% by 49%
+  ok   the state is not left as a speck in its frame   it fills 100% of width and 49% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 6 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPhone 13
+  ok   every pin is inside the map frame               all visible in a 342x425 frame
+  ok   no pin hides under the sticky nav               nav is 64px, none behind it
+  ok   pin badges are big enough to hit                26px across
+  ok   the pins use the frame they are given           they span 99% of width and 41% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  64px tall
+  ok   the phone menu opens with every destination     9 links, expanded=true
+  ok   the menu button clears a 44px touch target      46px tall
+  ok   every menu destination clears a 44px touch target  46px smallest link
+  ok   Escape closes the phone menu                    aria-expanded=false
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 100% by 51%
+  ok   the state is not left as a speck in its frame   it fills 100% of width and 51% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 6 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPhone 14 Pro Max
+  ok   every pin is inside the map frame               all visible in a 382x460 frame
+  ok   no pin hides under the sticky nav               nav is 64px, none behind it
+  ok   pin badges are big enough to hit                30px across
+  ok   the pins use the frame they are given           they span 99% of width and 43% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  64px tall
+  ok   the phone menu opens with every destination     9 links, expanded=true
+  ok   the menu button clears a 44px touch target      46px tall
+  ok   every menu destination clears a 44px touch target  46px smallest link
+  ok   Escape closes the phone menu                    aria-expanded=false
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 100% by 53%
+  ok   the state is not left as a speck in its frame   it fills 100% of width and 53% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 6 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+Pixel 7
+  ok   every pin is inside the map frame               all visible in a 364x460 frame
+  ok   no pin hides under the sticky nav               nav is 64px, none behind it
+  ok   pin badges are big enough to hit                28px across
+  ok   the pins use the frame they are given           they span 99% of width and 41% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  64px tall
+  ok   the phone menu opens with every destination     9 links, expanded=true
+  ok   the menu button clears a 44px touch target      46px tall
+  ok   every menu destination clears a 44px touch target  46px smallest link
+  ok   Escape closes the phone menu                    aria-expanded=false
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 100% by 51%
+  ok   the state is not left as a speck in its frame   it fills 100% of width and 51% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 6 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPad Mini
+  ok   every pin is inside the map frame               all visible in a 720x446 frame
+  ok   no pin hides under the sticky nav               nav is 70px, none behind it
+  ok   pin badges are big enough to hit                30px across
+  ok   the pins use the frame they are given           they span 62% of width and 65% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  70px tall
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 82% by 84%
+  ok   the state is not left as a speck in its frame   it fills 82% of width and 84% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 6 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPhone 13 landscape
+  ok   every pin is inside the map frame               all visible in a 702x219 frame
+  ok   no pin hides under the sticky nav               nav is 70px, none behind it
+  ok   pin badges are big enough to hit                30px across
+  ok   the pins use the frame they are given           they span 48% of width and 58% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  70px tall
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 33% by 68%
+  ok   the state is not left as a speck in its frame   it fills 33% of width and 68% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 4 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+iPad Mini landscape
+  ok   every pin is inside the map frame               all visible in a 976x605 frame
+  ok   no pin hides under the sticky nav               nav is 71px, none behind it
+  ok   pin badges are big enough to hit                30px across
+  ok   the pins use the frame they are given           they span 58% of width and 67% of height
+  ok   every control clears a 44px touch target        all of them do
+  ok   the page does not scroll sideways               no overflow
+  ok   the sticky header leaves the phone page visible  71px tall
+  ok   the map opens on the whole shape of Alaska      the coast fits, filling 86% by 88%
+  ok   the state is not left as a speck in its frame   it fills 86% of width and 88% of height
+  ok   every layer on does not stack notes on top of each other  1 note visible with all three layers on
+  ok   tapping a layer chip does not move the page     the chip moved 0px (page scrolled 0)
+  ok   tapping a filter chip does not move the page    the chip moved 0px (page scrolled 0)
+  ok   tapping zoom does not move the button under your thumb  the button moved 0px (page scrolled 0)
+  ok   zooming in never leaves the map showing background  checked, 10 pins outside after a zoom, which is allowed once zoomed
+  ok   the reset control puts every pin back in frame  all back
+  ok   the page throws nothing                         clean
+
+========================================================================
+ALL PASS across 8 devices, 148 checks
+
+BROWSER SUITES (site out/2026-12-29/site)
+  PASS  ask_engine
+  PASS  home_ask
+  PASS  docket_ask
+  PASS  power_line
+  PASS  mobile_docket_map

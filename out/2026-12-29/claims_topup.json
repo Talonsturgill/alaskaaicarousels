@@ -1,0 +1,162 @@
+{
+  "run_date": "2026-12-29",
+  "topup_for": "nmfs-observer-fee-2027-prices",
+  "story": "Claims top-up for the NMFS 2027 observer fee prices lead (AI link from the final 2027 ADP, price unit from the notice) plus the Fairbanks clerk's December 21st action memo on Ord. 2026-42",
+  "source_fetch_summary": {
+    "webfetch_calls": 4,
+    "distinct_urls_fetched": 4,
+    "repeat_reasons": []
+  },
+  "claims": [
+    {
+      "id": "C65",
+      "claim": "NMFS's final 2027 Annual Deployment Plan lists a project titled \"Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos\" among the EM projects it intends to support in 2027.",
+      "value": "Scaling AI tools",
+      "verbatim": "Advancing Fisheries Monitoring: Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos.",
+      "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+      "source_outlet": "NMFS (NOAA Fisheries), final 2027 Annual Deployment Plan, NPFMC agenda item B2",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-01",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Page 27, section 'EM Development Projects', fifth and last bullet. Read this run from the PDF saved by WebFetch and rendered page by page. Background context, not tonight's news and never a December action. The cover and running header read 'December 2026' with no day; date_of_source uses the first of the month as a placeholder (an earlier run recorded a November 17th posting, not re-verified). The page does not say the project is funded, started, or paid for by the observer fee, and does not say AI reviews footage today."
+    },
+    {
+      "id": "C66",
+      "claim": "The plan says NMFS's support for these 2027 EM projects is pending availability of staff resources.",
+      "value": "Pending availability of staff resources",
+      "verbatim": "Pending availability of staff resources, known and ongoing projects that NMFS intends to support in 2027 include:",
+      "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+      "source_outlet": "NMFS (NOAA Fisheries), final 2027 Annual Deployment Plan, NPFMC agenda item B2",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-01",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Page 27, lead-in to the list. The preceding paragraph adds that NMFS collaborates on EM development projects 'when funding and staff resources are available'. Use 'intends to support, pending staff', never 'funds' or 'has begun'."
+    },
+    {
+      "id": "C67",
+      "claim": "The plan's list of EM projects NMFS intends to support in 2027 holds five projects.",
+      "value": "five projects",
+      "verbatim": "Central Gulf of Alaska Rockfish Program EM Pilot Project; Freezer-longline Coalition EM Pilot Project; RealTime Data/Deckhand Electronic Logbook Development;",
+      "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+      "source_outlet": "NMFS (NOAA Fisheries), final 2027 Annual Deployment Plan, NPFMC agenda item B2",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-01",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "Page 27. Count of bullets, not a number the page states. Verbatim holds bullets 1 to 3 (40 word cap). Bullet 4 reads 'North Pacific Fisherman's Association & Under Sixty Cod Harvester's proposal with Saltwater, Inc., to evaluate pot cod EM catch handling protocols; and'. Bullet 5 is the AI project in C65. Matches the earlier read of five. Phrase as 'one of five projects listed'."
+    },
+    {
+      "id": "C68",
+      "claim": "The plan says partial coverage funding comes primarily from an ex-vessel fee on landings from the prior year and pays for observer and EM services.",
+      "value": "ex-vessel fee on landings from the prior year",
+      "verbatim": "Funding for partial coverage is primarily obtained from an ex-vessel fee on landings from the prior year and is used by NMFS to pay for observer and EM services.",
+      "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+      "source_outlet": "NMFS (NOAA Fisheries), final 2027 Annual Deployment Plan, NPFMC agenda item B2",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-01",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Page 11, section 'North Pacific Groundfish and Halibut Observer Program'. 'From the prior year' means fees on 2027 landings fund later monitoring, consistent with the notice's January 15th, 2028 invoices (C06) and February 15th, 2028 due date (C07). It says observer and EM services, not AI."
+    },
+    {
+      "id": "C69",
+      "claim": "The plan says EM in the North Pacific usually means video imagery and sensors that provide catch, discard and compliance information after video review.",
+      "value": "video review",
+      "verbatim": "In the North Pacific, EM is usually specifically referencing video imagery and sensors to provide catch and discard information and compliance monitoring after video review.",
+      "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+      "source_outlet": "NMFS (NOAA Fisheries), final 2027 Annual Deployment Plan, NPFMC agenda item B2",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-01",
+      "fetched": true,
+      "confidence": 0.94,
+      "notes": "Page 11. Attribute video to the plan, never to the notice (the notice has no 'video' or 'camera'). It doesn't say who or what does the review; never imply AI does it today."
+    },
+    {
+      "id": "C70",
+      "claim": "The notice says the groundfish standard prices are calculated as an average ex-vessel price per pound by species, port and gear category, applied to round weight equivalent.",
+      "value": "per pound",
+      "verbatim": "results in an average ex-vessel price per pound by species, port, and gear category",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+      "source_outlet": "Federal Register (NMFS, NOAA), via GovInfo",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": true,
+      "notes": "Methodology text for Table 1 (groundfish). The Table 1 column headers carry no unit ('Species (species code) Port/area HAL/POT/JIG NPT PTR PTR/NPT'). Table 1 footnote, as read: 'that price will be applied to the round weight equivalent for groundfish landings'. 'Per pound' may be used for the groundfish prices (C11 to C16), phrased as 'per pound, round weight', only. Strings came from the WebFetch extraction, not a page image."
+    },
+    {
+      "id": "C71",
+      "claim": "The notice sets the halibut standard price by headed and gutted weight equivalent and applies the sablefish price to round weight equivalent.",
+      "value": "headed and gutted weight",
+      "verbatim": "the standard price for halibut by the headed and gutted weight equivalent",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+      "source_outlet": "Federal Register (NMFS, NOAA), via GovInfo",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.82,
+      "notes": "Table 3 header reads only 'Species Port/area Price'. Sablefish string as read: 'that price will be applied to the round weight equivalent for sablefish landings'. No 'per pound' string was captured for Table 3, so $9.05 halibut (C09) and $2.33 sablefish (C10) stay unitless, or 'headed and gutted' for halibut."
+    },
+    {
+      "id": "C72",
+      "claim": "The notice never mentions artificial intelligence, and its only \"AI\" is the abbreviation for the Aleutian Islands subarea.",
+      "value": "Aleutian Islands",
+      "verbatim": "AI = Aleutian Islands subarea",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+      "source_outlet": "Federal Register (NMFS, NOAA), via GovInfo",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-29",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Table 1 footnote 3 and Table 2 footnote 2. The fetch found no 'artificial intelligence', 'machine learning', 'video' or 'camera'. A guard claim. Any 'AI' on a price table slide must not be read as artificial intelligence."
+    },
+    {
+      "id": "C73",
+      "claim": "The Borough Clerk's action memo records that Ordinance No. 2026-42 was advanced to a public hearing on January 14th, 2027.",
+      "value": "January 14th, 2027",
+      "verbatim": "ORDINANCE NO. 2026-42. An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers. (Sponsors: Mayor Hopkins and Assemblymember Armstrong) -Referred to the Committee of the Whole on January 7, 2027; Advanced to January 14, 2027 for Public Hearing",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=false)",
+      "source_outlet": "Fairbanks North Star Borough Clerk's Office (CivicClerk action memorandum)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Page 4, under 'CONSIDERATION OF CALENDAR - New Business - Ordinances To Be Introduced and Advanced to Public Hearing'. The plainText=true route returned an 8 character empty body (as the scouts found), so the PDF route plainText=false was fetched and read. This is a record of action taken, so it resolves the killed 'adopted or passed the introduction' item. Say the Assembly introduced it and advanced it to the hearing, not that it adopted the moratorium. Corroborates C56 and C57."
+    },
+    {
+      "id": "C74",
+      "claim": "The same memo records Ordinance No. 2026-42 as referred to the Committee of the Whole on January 7th, 2027.",
+      "value": "January 7th, 2027",
+      "verbatim": "-Referred to the Committee of the Whole on January 7, 2027; Advanced to January 14, 2027 for Public Hearing",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=false)",
+      "source_outlet": "Fairbanks North Star Borough Clerk's Office (CivicClerk action memorandum)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Page 4. Ordinances 2026-49, 2026-50 and 2026-51 carry the identical action line, so this verbatim alone doesn't identify 2026-42; C73's verbatim ties it to 2026-42."
+    },
+    {
+      "id": "C75",
+      "claim": "Borough Clerk April Trickey dated the action memo for the December 17th Regular Assembly Meeting December 21st.",
+      "value": "December 21st",
+      "verbatim": "FROM: April Trickey, MMC, Borough Clerk DATE: December 21, 2026 SUBJECT: ACTION OF THE REGULAR ASSEMBLY MEETING OF DECEMBER 17, 2026",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=false)",
+      "source_outlet": "Fairbanks North Star Borough Clerk's Office (CivicClerk action memorandum)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Page 1 header block. Addressed to Grier Hopkins, Mayor. The action date is December 17th and the memo date is December 21st."
+    }
+  ],
+  "killed": [
+    {"claim": "The final 2027 ADP's 2027 partial coverage budget figure appears on the same page as the fee-funding sentence.", "why": "Page 11 (the page with the funding sentence) prints no dollar figure. Not read elsewhere this run, so no budget number is signed here."},
+    {"claim": "Halibut ($9.05) and sablefish ($2.33) standard prices are per pound.", "why": "Table 3's header says only 'Price' and no 'per pound' string was captured for Table 3. The notice gives halibut by headed and gutted weight equivalent and sablefish by round weight equivalent (C71). 'Per pound' holds only for the groundfish prices (C70)."},
+    {"claim": "The observer fee pays for the AI project, AI reviews EM footage today, or the notice mentions AI.", "why": "None of it is on either page. The ADP lists the AI project as one NMFS intends to support pending staff (C65, C66). The notice's only 'AI' means Aleutian Islands (C72)."},
+    {"claim": "The final ADP is dated or was posted November 17th.", "why": "The fetched document reads 'December 2026' on its cover and running header. A November 17th posting was not re-verified this run."}
+  ]
+}
