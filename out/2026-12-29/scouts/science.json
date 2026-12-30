@@ -1,0 +1,211 @@
+{
+ "beat": "Science & climate [science]",
+ "stories": [
+  {
+   "story_title": "43 permafrost landslides in the TAPS corridor. Models put FDL-A on the Dalton Highway by 2036 and the pipeline by 2049.",
+   "summary_2_sentences": "ASME published three International Pipeline Conference papers online on December 17th. In them, UAF (Margaret Darrow, Matthew Bray), Oregon State (Ben Leshchinsky), Alyeska Pipeline Service Company and SSD Inc. model Frozen Debris Lobe A, a slow-moving permafrost landslide in the Brooks Range, which is projected to reach the realigned Dalton Highway embankment by 2036 and the buried trans-Alaska pipeline downslope by 2049. A temperature-dependent viscoplastic model projects the lobe through 2090 under warming and mitigation scenarios, and PIPLIN deformation runs estimate pipe strain above 2% once encroachment reaches 2.3 m or less, with tension reaching the steel's ultimate tensile strength at 13 to 18 m.",
+   "why_it_matters_to_alaskans": "TAPS and the Dalton Highway are the North Slope's only oil and road link, and this is the first dated forecast of when one specific landslide reaches each of them, with the warming and mitigation choices (cooling the shear zone, excavation) tied to timing. Caveat on fit: this is computational geomechanics (thermal, viscoplastic and pipe-deformation modeling plus IMU in-line inspection data). It is not AI or ML, so the showrunner should weigh it as a compute and modeling story, not an AI one.",
+   "the_numbers": [
+    {
+     "value": "43",
+     "what": "Frozen Debris Lobes inside the Dalton Highway and pipeline corridor",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2036",
+     "what": "year FDL-A is projected to reach the realigned Dalton Highway embankment at its current rate",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2049",
+     "what": "year FDL-A is projected to reach the pipeline downslope of the highway",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "about 1,200 m long, up to about 260 m wide, shearing at about 20 to 23 m depth",
+     "what": "size of FDL-A, the largest monitored lobe (the SSD paper gives 20 to 25 m for the shear depth)",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2018 / 2022",
+     "what": "DOT&PF moved the highway downslope in 2018, and FDL-A reached the abandoned embankment in 2022",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": ">2% strain at <=2.3 m encroachment",
+     "what": "estimated maximum pipe strain from PIPLIN buried-pipe deformation analysis",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "13 to 18 m",
+     "what": "encroachment at which maximum axial tension reaches the steel's ultimate tensile strength",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "48 inch, 800 miles (1,287 km)",
+     "what": "pipeline diameter and length",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "through 2090",
+     "what": "horizon of the 2D temperature-dependent viscoplastic projections under warming and mitigation scenarios",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"
+    }
+   ],
+   "visual_potential": "A timeline and place piece: a downslope cross-section of the lobe front stepping toward two lines (the highway in 2036, the pipe in 2049), with the 2018 realignment and the 2022 arrival at the old embankment as earlier ticks. Also a W-shaped pipe curvature profile, a strain-versus-encroachment curve with 2.3 m and 13 to 18 m marked, and a corridor map of the 43 lobes along the Dalton in the Brooks Range. Every map label has to come from the gazetteer.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1115/ipc2026-184805",
+    "what": "ASME published online the IPC2026 Volume 4 papers 'Assessing the Threat of a Landslide in Permafrost to the Trans-Alaska Pipeline' (DOI 10.1115/ipc2026-184805), 'Forecasting the Behavior of a Landslide in Permafrost Threatening the Trans-Alaska Pipeline' (10.1115/ipc2026-185819) and 'Deformation Analysis of the Trans-Alaska Pipeline at a Location Threatened by a Landslide in Permafrost' (10.1115/ipc2026-186423)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-184805",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Darrow, Bray, Leshchinsky, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "Margaret M. Darrow et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-185819",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Leshchinsky, Darrow, Bray, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "Ben Leshchinsky et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-186423",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Hart, Zulfiqar, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "James D. Hart et al.",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://api.crossref.org/works?query.affiliation=University+of+Alaska&filter=from-online-pub-date:2026-12-15,until-online-pub-date:2026-12-30&rows=100&select=DOI,title,container-title,published-online",
+   "why": "A keyless Crossref sweep by affiliation and online-publication window. It gives an exact published-online date for every paper with an Alaska-affiliated author, and it surfaced the TAPS landslide papers and every other in-window Alaska paper with no search spent. query.bibliographic=Alaska with the same filter is the companion sweep. Combining query.affiliation with a bibliographic keyword returned zero results, so run them separately."
+  },
+  {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Super%20Intelligence%22&conditions[publication_date][gte]=2026-12-15",
+   "why": "Simple quoted-term FR API queries work, but boolean OR groups inside conditions[term] returned 0 every time I tried. Use one plain term per call. The in-window 'Super Intelligence' set held 8 documents (EPA 2026-26458, DOE 2026-26453, BIS Entity List 2026-26009, NCUA 2026-25968, DOE 2026-25906, NIST deepfake forensics 2026-25733, DOL 2026-25731, DOT 2026-25729), and none was a science-beat Alaska item."
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1002/jwmg.70324",
+   "why": "Off-angle lead with no AI. NOAA AFSC's first line-transect distance-sampling estimate of endangered Cook Inlet belugas (J. Wildl. Manage., published online December 28th): 371 whales in 2025 (CV 0.141, 95% CI 282 to 488), a GAM-smoothed 347, and a 5.1% a year 2016 to 2025 trend whose CI includes zero. Strong numbers, but nothing on AI, ML or robotics."
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1088/2752-5295/aecaf2",
+   "why": "Off-angle lead with no AI. IARC/UAF (Lader, Coffey, Bhatt, Bieniek, Waigl) in Environmental Research: Climate, published online December 16th: 1959 to 2025 ERA5 fire-season heat and drought indicators. SPEI trends are drier in every region and the April to June signal is strongest, which points to an earlier fire season."
+  },
+  {
+   "url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/",
+   "why": "Off-angle lead with no AI. The AOOS and UAF ACCAP Alaska Marine Heatwave Tracker, launched in December (Alaska Beacon, Yereth Rosen, December 22nd). It is a curated guide to OISST, Coral Reef Watch and AFSC products, conditions last updated December 11th, and AOOS says it issues no forecast."
+  },
+  {
+   "url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/10/2026&dateEnd=12/30/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText",
+   "why": "The only NSF award to an Alaska institution dated in the window: #2628482, UAF, Mark Conde, ion-neutral coupling in the upper atmosphere, $459,185, awarded December 21st, starting January 15th, 2027. The abstract has no AI or ML."
+  },
+  {
+   "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+   "why": "Not on my beat. KTOO, December 28th: the Petersburg Borough Assembly adopted a data center moratorium. That may be a material new dated action on No.123 (Petersburg widened the freeze) for the policy or energy beat."
+  }
+ ],
+ "searches_used": 25,
+ "queries": [
+  "University of Alaska Fairbanks machine learning study December 2026",
+  "Alaska Volcano Observatory December 2026 update",
+  "Alaska permafrost deep learning paper published December 2026",
+  "NSF award University of Alaska artificial intelligence December 2026",
+  "\"Geophysical Institute\" Alaska news December 2026",
+  "NOAA Alaska sea ice AI model December 2026",
+  "Alaska glacier study artificial intelligence satellite December 2026",
+  "Alaska Native language AI model Sealaska Yup'ik Tlingit December 2026",
+  "Alaska earthquake tsunami machine learning USGS study December 2026",
+  "site:fisheries.noaa.gov Alaska machine learning OR \"artificial intelligence\" December 2026",
+  "ACUASI drone flight Alaska December 2026",
+  "Alaska Earthquake Center earthquake early warning ShakeAlert Alaska December 2026",
+  "University of Alaska Anchorage researchers AI project announced December 2026",
+  "National Weather Service Alaska AI forecast model winter 2026 Anchorage forecasters",
+  "Indigenous data sovereignty Alaska Native AI tribal December 2026",
+  "Saildrone OR uncrewed vessel Alaska NOAA mission results December 2026",
+  "Alaska Division of Forestry wildfire AI smoke detection cameras 2026",
+  "\"Alaska\" study \"machine learning\" published this week permafrost OR glacier OR \"sea ice\" OR salmon",
+  "eurekalert Alaska AI study December 2026",
+  "KUAC OR \"Alaska Public Media\" UAF researchers artificial intelligence Arctic December 2026",
+  "USGS Alaska \"machine learning\" OR \"artificial intelligence\" new study release December 2026",
+  "Alaska \"digital twin\" OR \"AI model\" Arctic research announced late December 2026",
+  "Suicide Basin Mendenhall glacial outburst flood forecasting model study December 2026",
+  "Yugtun OR Inupiaq OR Tlingit language app artificial intelligence launched 2026",
+  "Alaska drone glacier OR volcano OR permafrost survey research news December 2026"
+ ],
+ "feeds_read": [
+  "https://www.nomenugget.net/rss.xml",
+  "https://alaskaseagrant.org/feed/",
+  "https://www.ktoo.org/feed/ (offsets 0 and 100000)",
+  "https://alaskabeacon.com/feed/ (offsets 0 and 100000)",
+  "https://alaska-native-news.com/category/science/feed/",
+  "https://www.uaf.edu/news/",
+  "https://www.gi.alaska.edu/news",
+  "https://uaf-iarc.org/news/",
+  "https://www.fisheries.noaa.gov/region/alaska#news",
+  "https://www.uaa.alaska.edu/news/",
+  "https://www.sealaskaheritage.org/news",
+  "https://avo.alaska.edu/",
+  "https://api.nsf.gov/services/v1/awards.json (awardeeStateCode=AK, 12/10 to 12/30/2026)",
+  "https://www.federalregister.gov/api/v1/documents.json (seven window queries: Alaska plus artificial intelligence, Alaska plus Super Intelligence, Super Intelligence alone, NOAA plus Alaska, Interior plus Alaska, beyond visual line of sight, and boolean variants)",
+  "https://api.crossref.org/works (affiliation and bibliographic sweeps, 2026-12-15 to 2026-12-30)",
+  "http://export.arxiv.org/api/query?search_query=all:Alaska (newest 40)",
+  "https://hn.algolia.com/api/v1/search_by_date?query=Alaska (stories since 2026-12-15)"
+ ],
+ "nothing_new": {
+  "searched": 25,
+  "queries": [
+   "University of Alaska Fairbanks machine learning study December 2026",
+   "Alaska Volcano Observatory December 2026 update",
+   "Alaska permafrost deep learning paper published December 2026",
+   "NSF award University of Alaska artificial intelligence December 2026",
+   "\"Geophysical Institute\" Alaska news December 2026",
+   "NOAA Alaska sea ice AI model December 2026",
+   "Alaska glacier study artificial intelligence satellite December 2026",
+   "Alaska Native language AI model Sealaska Yup'ik Tlingit December 2026",
+   "Alaska earthquake tsunami machine learning USGS study December 2026",
+   "site:fisheries.noaa.gov Alaska machine learning OR \"artificial intelligence\" December 2026",
+   "ACUASI drone flight Alaska December 2026",
+   "Alaska Earthquake Center earthquake early warning ShakeAlert Alaska December 2026",
+   "University of Alaska Anchorage researchers AI project announced December 2026",
+   "National Weather Service Alaska AI forecast model winter 2026 Anchorage forecasters",
+   "Indigenous data sovereignty Alaska Native AI tribal December 2026",
+   "Saildrone OR uncrewed vessel Alaska NOAA mission results December 2026",
+   "Alaska Division of Forestry wildfire AI smoke detection cameras 2026",
+   "\"Alaska\" study \"machine learning\" published this week permafrost OR glacier OR \"sea ice\" OR salmon",
+   "eurekalert Alaska AI study December 2026",
+   "KUAC OR \"Alaska Public Media\" UAF researchers artificial intelligence Arctic December 2026",
+   "USGS Alaska \"machine learning\" OR \"artificial intelligence\" new study release December 2026",
+   "Alaska \"digital twin\" OR \"AI model\" Arctic research announced late December 2026",
+   "Suicide Basin Mendenhall glacial outburst flood forecasting model study December 2026",
+   "Yugtun OR Inupiaq OR Tlingit language app artificial intelligence launched 2026",
+   "Alaska drone glacier OR volcano OR permafrost survey research news December 2026"
+  ],
+  "statement": "I ran 25 searches and found 1 fresh story against a minimum of 4. That one story is a compute and modeling story, not an AI one. I worked the full ladder: all six feeds, the primary set, site: queries, entity queries from feed items, and the NSF, Federal Register, Crossref, arXiv and HN keyless routes. Every in-window Alaska AI or ML science item I found is already covered: the NOAA AFSC seabed deep learning feature (No.141), the UAF seismic permafrost paper (No.144), the ANTHC co-authored AI environmental-event paper in ACM TSAS of December 22nd (velocity post 12-26), the Nome thaw-pond detector, the sonar fish-counter AI and the Glacier View drones. The other in-window Alaska science items have no AI, ML or robotics angle, and they are listed under new_sources_to_consider. I did not pad the list."
+ },
+ "dead_ends": [
+  "Tlingit & Haida Resolution TA 26-47 'Establishing Tribal Data and Responsible Artificial Intelligence Standards' (https://tlingitandhaida.gov/wp-content/uploads/TA-Res.-26-47-Establishing-Tribal-Data-and-Responsible-Artificial-Intelligence-Standards.pdf): read in full, but it was adopted September 25th, 2026, so it is background only. It asks the IT Governance Team to draft Responsible AI and Tribal Data Sovereignty Standards and report at the next Annual Tribal Assembly, and its text says Tlingit & Haida has more than 38,000 citizens. Treat a progress report or adopted standards as the future news hook.",
+  "PDF ROUTE THAT WORKS: when WebFetch returns a PDF as binary, it also saves the file under /root/.claude/projects/-home-user-alaskaaicarousels/<session>/tool-results/webfetch-*.pdf, and the Read tool reads that saved file as text and page images. That is how TA 26-47 was read in full. It answers the 'no shell, PDF is binary' problem in the scout rules for any PDF small enough to fetch.",
+  "Alaska Beacon article 'Alaska is a mixing zone for potentially dangerous strains of avian influenza' (December 21st, surfaced via HN): the article page returned 403, and the feed pages I read (offsets 0 to 200000) did not contain it. Not followed further, and I found no AI angle.",
+  "SMALTv2 dataset (Scientific Data, DOI 10.1038/s41597-026-08314-9; over 385,000 soil moisture and active layer observations, 18 field teams, 2005 to 2024, NASA ABoVE): Crossref gives published-online December 30th, 2026, but the nature.com page says December 1st, 2026. The date conflict is unresolved and the paper has no ML angle, so I left it out.",
+  "Seismological Research Letters PEGS deep-learning tsunami warning module for Alaska (Hourcade, Juhel, West, Bletery; DOI 10.1785/0220260191): published online October 1st, 2026, outside the window. A print issue of January 1st, 2027 could be a hook then.",
+  "scholarbro.com returned 429, so I used api.crossref.org for that paper's date instead.",
+  "research.noaa.gov/news returned 403. usgs.gov/centers/alaska-science-center/news returned 504.",
+  "The AVO homepage shows only Great Sitkin at WATCH/ORANGE (updated 2026-12-25), with no in-window news items.",
+  "UAA 'Who's eating Alaska's sea lions?' (December 14th): one day outside the window and no AI angle.",
+  "Search cap: 25 of 30 used. I left 5 unspent because the keyless routes (Crossref, FR API, NSF API, arXiv) were returning more than WebSearch, which mostly returned 2024 and 2025 material for December 2026 queries."
+ ]
+}

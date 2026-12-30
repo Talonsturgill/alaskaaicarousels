@@ -1,0 +1,29 @@
+{
+ "run_date": "2026-12-29",
+ "by": "phase-runner (Phase 2 ladder, showrunner side)",
+ "searches_used": 0,
+ "why": "Scout gate PASS (all six EMPTY_DECLARED, lead-eligible 1). Thin holiday week, so the ladder was run once more for any event on or after 2026-12-24. Windows were not widened.",
+ "steps": [
+  {
+   "step": "feeds since 2026-12-24 (curl RSS): KUCB via KTOO, Cordova Times, Nome Nugget, Alaska Sea Grant, KTOO, Alaska Beacon, Juneau Empire, Homer News, Alaska Native News science, KFSK, KUCB",
+   "result": "No Alaska AI, autonomy or compute item. Nearest: Cordova Times 2026-12-28 'Reconstructing the 1898 Chena River prospecting corridor' (UAF's Ben Jones, satellite imagery and a LiDAR drone; no AI, no dated primary action). KTOO and KUCB feeds returned 0 items to curl."
+  },
+  {
+   "step": "Federal Register API, publication_date >= 2026-12-24, terms 'artificial intelligence' Alaska, 'super intelligence' Alaska, 'machine learning' Alaska, 'electronic monitoring' Alaska, and every NOAA Alaska document",
+   "result": "'artificial intelligence' 0, 'machine learning' 0. 'super intelligence' 2: DOE 2026-26453 (bulk-power NPRM, already covered by No.147 on 2026-12-28, so not news) and EPA 2026-26458 (heavy-duty engines, no Alaska teeth). NOAA Alaska 3: 2026-26456 (the scouts' observer fee notice, re-verified on GovInfo: dated December 22nd by Kelly Denit, prices effective January 1st, 2027, fee 1.65 percent, invoices by January 15th, 2028, due February 15th, 2028), 2026-26290 (IFQ cost recovery, no AI or EM angle), 2026-26451 (marine mammal take, King Pile Markers, no AI angle)."
+  },
+  {
+   "step": "NMFS North Pacific Observer Program page (dated follow-up on the lead)",
+   "result": "No final 2027 Annual Deployment Plan dated inside the window was found on the page. The draft ADP was No.115 (2026-11-14)."
+  },
+  {
+   "step": "docket and agency watch queues",
+   "result": "ledger/agency_watch.json candidates 0. ledger/watch.json read only, nothing new dated on or after 2026-12-24 surfaced for this sweep."
+  },
+  {
+   "step": "dated follow-ups on scout leads",
+   "result": "FNSB Ord. 2026-42: next actions are January 7th (Committee of the Whole) and January 14th, 2027 (hearing), both ahead, so no new action inside 5 days. Petersburg Ord-2026-24A vote December 14th is outside the 14 day window; KTOO's December 28th republication is a repost date and does not count."
+  }
+ ],
+ "verdict": "One lead-eligible event this run, the NMFS observer fee notice (FR Doc. 2026-26456, published December 29th). No other event inside 5 days that is not already covered. Supporting stories are in-window (December 15th to 17th) only."
+}

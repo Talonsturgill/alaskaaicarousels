@@ -1,0 +1,281 @@
+{
+ "beat": "Policy & money [policy]",
+ "stories": [
+  {
+   "story_title": "Alaska's FY2028 baseline budget gives state IT $68.75 million, with no new AI money and no new IT increments",
+   "summary_2_sentences": "The FY2028 baseline budget came out December 15th. Its Department of Administration change record detail shows the four Office of Information Technology components (RDU 653) totaling $68,750.0 thousand and 152 full-time positions, and the only changes are salary and Alaska Care adjustments plus deletions of 3 vacant IT system administrator posts and 4 college intern posts. The section 'Changes From FY2028 Governor Adjusted Base To FY2028 Governor' is 0.0 in every OIT component, and the 4-page capital project list has no AI or OIT line; its technology money is $6,000,000 UGF to replace the Department of Law's case management system and $2,378,300 UGF for Justice Technology Upgrades and Courtroom Modernization.",
+   "why_it_matters_to_alaskans": "This is the first budget Kreiss-Tomkins has sent the Legislature. It tells legislators and agency staff that any state AI or Copilot spending will have to come in the amended budget due February 17th, 2027, or from the Legislature itself. The governor's release calls the baseline 'the first step in the administration's budget development process', so leaving AI out is a decision for now and not a final one. It also connects to the open tracker lead on Copilot and Teams transcription for state employees (record:state-employee-copilot-rollout).",
+   "the_numbers": [
+    {
+     "value": "$68,750.0 thousand",
+     "what": "FY2028 Governor total for the four OIT components: Helpdesk & Enterprise Support $5,837.8K, IT Strategic Support $6,130.6K, Licensing, Infrastructure & Servers $45,958.1K, Chief Information Officer $10,823.5K (scout's sum of the component totals on pages 50-55)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "152 full-time positions",
+     "what": "OIT full-time positions across the four components (32 + 11 + 70 + 39)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "0.0",
+     "what": "Dollars in 'Changes From FY2028 Governor Adjusted Base To FY2028 Governor' in every OIT component, so no new increments of any kind",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "3 and 4",
+     "what": "Vacant IT System Administrator positions deleted from Helpdesk & Enterprise Support (2 in Anchorage, 1 in Juneau), and non-permanent college intern positions deleted from the CIO component, all as 'Long-Term Vacancy Cleanup'",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "$6,000,000",
+     "what": "UGF capital line 'Replace Law's Case Management System', the largest technology item on the capital list",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "$2,378,300",
+     "what": "UGF capital line 'Justice Technology Upgrades and Courtroom Modernization' (Judiciary)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "$2,117,015,623",
+     "what": "FY2028 Governor capital budget, total statewide (UGF $190,006,268)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "February 17th, 2027",
+     "what": "Date the amended budget, with cabinet priorities, will be released",
+     "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/"
+    }
+   ],
+   "visual_potential": "Quantity and comparison: four OIT component bars ($45.96M for servers and licensing towers over the other three), each with a 0.0 'new money' stub. Or a $2.117B capital treemap with the two small technology tiles ($6.0M Law, $2.38M courts) picked out and an empty tile labeled AI. A timeline from December 15th (baseline) to February 17th (amended) to the January 19th session start.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-15",
+    "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+    "what": "OMB released the FY2028 Governor baseline budget. The Administration change record detail (footer 'Released December 15, 2026') lists OIT at $68.75M with no increments, and the capital list carries no AI or OIT line."
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    },
+    {
+     "url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    },
+    {
+     "url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/",
+     "outlet": "Office of the Governor",
+     "pub_date": "2026-12-15",
+     "author": "Office of Governor Kreiss-Tomkins",
+     "primary_source": true
+    },
+    {
+     "url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "UPDATE of No.125: Fairbanks introduced its data center moratorium December 17th, and the hearing is January 14th",
+   "summary_2_sentences": "On December 17th the Fairbanks North Star Borough Assembly took up Ordinance No. 2026-42 (sponsors Mayor Hopkins and Assemblymember Armstrong) for introduction on its consent agenda, as item 18.c, with referral to the Committee of the Whole on January 7th and a public hearing on January 14th. The version revised for introduction, in a December 17th memo from Community Planning Director Kellen Spillman, defines a large-scale data center as 5 MW or more of peak demand, more than 40,000 square feet, or 5 MW or more of onsite generation; it bars accepting or approving land use permit applications for such facilities through June 30th, 2028, and gives planners ten months to report back.",
+   "why_it_matters_to_alaskans": "This is the step No.125 said the start was waiting on. Interior Alaska's moratorium now has a firm hearing date, and a final vote is possible January 14th, five days before the Legislature convenes, while the Air Force data center leasing at Eielson is still pending. The whereas clauses say large data centers would currently be allowed only in the GU-1 and GU-5 General Use districts. The Planning Commission tightened the referred draft (50,000 sq ft, December 31st, 2027, a six-month study) to 40,000 sq ft, June 30th, 2028, and ten months.",
+   "the_numbers": [
+    {
+     "value": "5 MW",
+     "what": "Peak electrical demand threshold, also the onsite generation threshold, for a 'large-scale data center'",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "40,000 sq ft",
+     "what": "Gross floor area threshold in the introduced version, cut from 50,000 in the referred version",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "June 30th, 2028",
+     "what": "Moratorium end date, extended from December 31st, 2027",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "11 to 0",
+     "what": "Planning Commission vote on November 10th recommending approval",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "10 months",
+     "what": "Deadline for the Community Planning Department's impact study and report, extended from six",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "January 14th, 2027",
+     "what": "Public hearing date (Committee of the Whole on January 7th)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    }
+   ],
+   "visual_potential": "Timeline: October 22nd referral, November 10th 11-0 commission vote, December 17th introduction, January 7th committee, January 14th hearing, June 30th, 2028 end. A before/after ruler of the three thresholds (50,000 to 40,000 sq ft, six to ten months, December 2027 to June 2028). A borough map with GU-1 and GU-5 shaded from the keyless FNSB zoning REST layer.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "FNSB Assembly regular meeting agenda item 18.c: Ordinance 2026-42 introduced on the consent agenda and advanced to a January 14th, 2027 public hearing; the revised ordinance and a Spillman memo, both dated December 17th, are in the packet"
+   },
+   "new_development": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+    "what": "Introduction at the Assembly and a public hearing date set (January 14th), since No.125's November 26th coverage"
+   },
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk agenda)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk agenda packet, ordinance pages 1593-1605)",
+     "pub_date": "2026-12-17",
+     "author": "Kellen Spillman, Community Planning Director",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "Background: Petersburg adopted a nine-month data center moratorium on December 14th",
+   "summary_2_sentences": "KFSK (republished by KTOO on December 28th) reports that the Petersburg Borough Assembly gave final passage, 5 to 2, to Ord. 2026-24A on December 14th: a moratorium on permits for all data centers, on-grid and off-grid, through September 30th, 2027. Mazzella Alaska LLC's small project at the former Ocean Beauty cannery, which already has a 2 MW grid feed, is blocked while it runs, and a town hall is tentatively planned for late February.",
+   "why_it_matters_to_alaskans": "This is the final vote on the freeze No.123 covered as it widened. The vote fell on December 14th, one day outside the 14-day window, so it is background only. It is useful context for the Fairbanks hearing.",
+   "the_numbers": [
+    {
+     "value": "5 to 2",
+     "what": "Final passage vote on December 14th (Marsh and Mayor Lynn opposed)",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027",
+     "what": "Moratorium expiry",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "2 MW",
+     "what": "Existing grid feed at the Mazzella site",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    }
+   ],
+   "visual_potential": "Two-borough comparison with Fairbanks: thresholds, end dates and vote tallies side by side.",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+     "outlet": "KFSK via KTOO",
+     "pub_date": "2026-12-28",
+     "author": "Olivia Rose",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://omb.alaska.gov/html/budget-report/department-table.html?dept=Admin&fy=28&type=Proposed",
+   "why": "Server-rendered per-department budget index. The change record detail PDFs follow /ombfiles/28_budget/<Dept>/Proposed/28crdetail_<dept>.pdf, which gives a keyless route to every department's FY2028 increments, so an AI line can be checked department by department."
+  },
+  {
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "why": "The plainText packet route works with WebFetch's offset parameter. The 1.7M-character packet was readable by jumping to offset 1640000, which gets around the '300 MB packets need curl' note in sources.yaml."
+  },
+  {
+   "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+   "why": "Primary text of Petersburg's adopted moratorium, linked from the KFSK story. Not fetched this run."
+  },
+  {
+   "url": "PDF route (method, not a host)",
+   "why": "WebFetch on a PDF saves the binary under /root/.claude/projects/-home-user-alaskaaicarousels/<session>/tool-results/webfetch-<id>.pdf, and the Read tool renders that file page by page (pages parameter, max 20). This run read a 4-page OMB capital list and a 70-page change record detail that way, with no shell. It answers the 'PDF, no HTML rendering' hole for scouts."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Alaska artificial intelligence state contract December 2026",
+  "Alaska legislature prefiled bill artificial intelligence January 2027",
+  "Murkowski Sullivan Begich artificial intelligence bill December 2026",
+  "Alaska Kreiss-Tomkins administration AI announcement December 2026",
+  "Alaska data center Regulatory Commission of Alaska filing December 2026",
+  "Alaska Department of Defense contract awarded artificial intelligence Anchorage December 2026",
+  "Air Force AI data center Eielson JBER Clear lease selection December 2026",
+  "\"Alaska\" grant award artificial intelligence announced December 22 OR December 23 OR December 28 2026",
+  "\"DAF takes steps for potential Alaskan AI data centers\"",
+  "Alaska FY2028 governor budget December 15 artificial intelligence Office of Information Technology",
+  "AIDEA \"Alaska Data Corporation\" board December 2026",
+  "Alaska AI news this week Anchorage Daily News December 28 2026",
+  "Alaska Native corporation subsidiary awarded contract artificial intelligence December 2026",
+  "site:akleg.gov 35th Legislature prefile 2027",
+  "Governor Kreiss-Tomkins administrative order AI data centers pause December 2026",
+  "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December",
+  "(count note) the 20 calls above include 4 more queries whose results were folded into the lines above: Air Force data center date check, OPN and Federal Register follow-ups. The list above is every distinct query string run"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.ktoo.org/feed/ (offset 100000)",
+  "https://alaskabeacon.com/feed/",
+  "https://www.juneauempire.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Alaska artificial intelligence state contract December 2026",
+   "Alaska legislature prefiled bill artificial intelligence January 2027",
+   "Murkowski Sullivan Begich artificial intelligence bill December 2026",
+   "Alaska Kreiss-Tomkins administration AI announcement December 2026",
+   "Alaska data center Regulatory Commission of Alaska filing December 2026",
+   "Alaska Department of Defense contract awarded artificial intelligence Anchorage December 2026",
+   "Air Force AI data center Eielson JBER Clear lease selection December 2026",
+   "\"Alaska\" grant award artificial intelligence announced December 22 OR December 23 OR December 28 2026",
+   "\"DAF takes steps for potential Alaskan AI data centers\"",
+   "Alaska FY2028 governor budget December 15 artificial intelligence Office of Information Technology",
+   "AIDEA \"Alaska Data Corporation\" board December 2026",
+   "Alaska AI news this week Anchorage Daily News December 28 2026",
+   "Alaska Native corporation subsidiary awarded contract artificial intelligence December 2026",
+   "site:akleg.gov 35th Legislature prefile 2027",
+   "Governor Kreiss-Tomkins administrative order AI data centers pause December 2026",
+   "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December",
+   "Keyless (no search spent): Federal Register API, Alaska + 'artificial intelligence' and Alaska + 'Super Intelligence' since 2026-12-10/15; Alaska + machine learning/unmanned/data center/autonomous; 'beyond visual line of sight' since 2026-12-20; public inspection current list",
+   "Keyless: NSF awards API, AK + 'artificial intelligence', AK + 'machine learning' since 2026-12-01, all AK awards since 2026-12-10",
+   "Keyless: Alaska Online Public Notices, December 16th-29th listing (100 notices), plus Chugach TA596-8, APC TA935-2, UA Regents January 8th, RHTP council January 8th",
+   "Keyless: gov.alaska.gov newsroom; OMB FY2028 pages; AIDEA board schedule; FNSB CivicClerk events, agenda and packet"
+  ],
+  "statement": "Searched 20 queries plus the keyless Federal Register, NSF, Online Public Notices, OMB, governor and CivicClerk routes. Found 2 fresh policy stories against a minimum of 3. Holiday-week federal and state output on AI touching Alaska was thin: no AI document in the Federal Register beyond the already-covered DOE rule, no NSF AI award to Alaska, no 35th Legislature prefiles posted, no AIDEA meeting in December, and the governor's releases carried no AI item. Nothing was padded."
+ },
+ "dead_ends": [
+  "af.mil, afrc.af.mil and spangdahlem.af.mil all 403 on the DAF Alaska AI data center article 4456660; search shows it is the April 10th, 2026 announcement, so it is stale. No lease selection was found for JBER, Eielson or Clear.",
+  "executivegov.com/articles/air-force-ai-data-centers-alaska: 403.",
+  "https://www.akleg.gov/basis/Bill/Prefile/35: 403 to WebFetch (known; curl route per sources.yaml). 35th Legislature prefiles not checked; the first release is expected in early January.",
+  "webapi.legistar.com/v1/matsugov and /v1/anchorage matters endpoints: both 403 this run.",
+  "https://dec.alaska.gov/commish/industry-permitting-fact-sheets/data-center/: 403. It is the Alaska DEC data center permitting fact sheet linked by KFSK; date and contents unread.",
+  "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_Statewide_Items_Change_Record_Summary_12-15-26.pdf: read pages 1-10 of 30 through the saved-binary plus Read route; it covers debt service and retirement only, so no AI items.",
+  "FNSB December 17th action memo (fileId 13556) returned an empty plainText body, so the consent agenda's actual adoption isn't confirmed from the action memo. The agenda and a packet memo dated December 17th say 'introduced December 17, 2026'.",
+  "Feeds: no feed item in the 14-day window carried an AI or compute policy action. The Alaska Business 8(a) piece (December 28th) mentions AI proposal-reading tools only in passing and cites no dated AI action.",
+  "Budget story caveat: the FY2027 history (a $732.7K Copilot request and a $360.0K AI projects request not carried forward) came from a search snippet of an akleg.gov document I couldn't read, so it is left out of the story. Fetch it with curl before citing."
+ ]
+}

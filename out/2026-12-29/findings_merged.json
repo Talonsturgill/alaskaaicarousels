@@ -1,0 +1,460 @@
+{
+ "run_date": "2026-12-29",
+ "windows": {
+  "lead_on_or_after": "2026-12-24",
+  "any_on_or_after": "2026-12-15"
+ },
+ "note": "Thin holiday week. One lead-eligible event (NMFS observer fee notice, December 29th). The showrunner ladder sweep (sweep_ladder.json) found no further lead-window event that is not already covered.",
+ "stories": [
+  {
+   "story_title": "1.65 percent of every Alaska groundfish and halibut landing pays for observers and EM cameras in 2027, at prices NMFS set on December 29th",
+   "summary_2_sentences": "NMFS published the 2027 standard ex-vessel prices for the North Pacific Observer Program on December 29th (FR Doc. 2026-26456, 91 FR 86974-86982). A fee of 1.65 percent of those prices, which take effect January 1st, funds human observers and electronic monitoring (EM) camera systems in the partial coverage category, with invoices due out by January 15th, 2028 and payment by February 15th, 2028.",
+   "why_it_matters_to_alaskans": "This is the money behind the EM camera fleet whose video review and AI-assisted review this brand has covered (No.115, No.127, No.136). The per-pound prices set here decide what processors and registered buyers in Kodiak, Dutch Harbor, Sitka and Homer pay into the program next year. Caveat: the notice itself never mentions AI or video review. The tie to AI comes only through EM.",
+   "the_numbers": [
+    {
+     "value": "1.65 percent",
+     "what": "observer fee assessed on the ex-vessel value of groundfish and halibut landings subject to the fee",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "$9.05",
+     "what": "Alaska-wide standard ex-vessel price for IFQ/CDQ halibut (Table 3)",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "$2.33",
+     "what": "Alaska-wide standard ex-vessel price for IFQ sablefish (Table 3)",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "$0.11",
+     "what": "Alaska-wide pollock price, pelagic trawl ($0.10 non-pelagic trawl, $0.12 hook-and-line/pot/jig)",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "$0.31 to $0.38",
+     "what": "Alaska-wide Pacific cod prices by gear (pelagic trawl $0.31, hook-and-line/pot/jig $0.37, non-pelagic trawl $0.38)",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "34",
+     "what": "groundfish species priced in Table 1 by port or area and gear",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    },
+    {
+     "value": "2023 to 2025",
+     "what": "years of CFEC data averaged for the groundfish prices (halibut and sablefish come from the 2026 IFQ Buyer Report, October 15th, 2025 to September 30th, 2026)",
+     "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt"
+    }
+   ],
+   "visual_potential": "Quantity and comparison: a bar for each species' price per pound (halibut $9.05 towering over pollock's $0.11), with a 1.65 percent sliver cut off each bar as the camera-and-observer fee. A timeline also works: effective January 1st, 2027, invoices January 15th, 2028, payment due February 15th, 2028.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-29",
+    "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt",
+    "what": "NMFS publishes 2027 standard ex-vessel prices for calculating the 1.65 percent North Pacific Observer Program fee that funds observers and EM in partial coverage (FR Doc. 2026-26456, signed December 22nd by Kelly Denit)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26456.txt",
+     "outlet": "Federal Register (NMFS/NOAA), 91 FR 86974",
+     "pub_date": "2026-12-29",
+     "author": "NMFS Office of Sustainable Fisheries (Kelly Denit); contacts Amy Hadfield 907-586-7376, Tristan Mandeville 907-586-7231",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-26456.json",
+     "outlet": "Federal Register API metadata",
+     "pub_date": "2026-12-29",
+     "author": "NMFS",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "maritime",
+   "lead_eligible": true
+  },
+  {
+   "story_title": "About 90 Anchorage high schoolers piloted ROVs and launched an autonomous glider at AOOS Ocean Technology Day",
+   "summary_2_sentences": "The Alaska Ocean Observing System posted on December 16th about its second annual Ocean Technology Day at the Bartlett High School pool in Anchorage. About 90 students from Bartlett, Eagle River and West high schools each piloted a mini ROV, deployed and recovered an autonomous underwater glider, and worked hydrophones, Imaging FlowCytobot plankton detection, wave buoys and a mock mooring with an acoustic release.",
+   "why_it_matters_to_alaskans": "It is a robotics workforce pipeline for Alaska's ocean observing sector, run by AOOS with UAF's College of Fisheries and Ocean Sciences and Seward Marine Center, JOA Surveys, the Prince William Sound Science Center and Alaska Sea Grant. This one is soft: the post gives no event date, no funding and no AI. A homeschool sensor-dashboard story already ran on December 23rd, so check for overlap before using it.",
+   "the_numbers": [
+    {
+     "value": "about 90",
+     "what": "students taking part",
+     "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+    },
+    {
+     "value": "3",
+     "what": "high schools (Bartlett, Eagle River, West)",
+     "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+    },
+    {
+     "value": "second",
+     "what": "annual edition of Ocean Technology Day",
+     "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+    }
+   ],
+   "visual_potential": "A network of stations around a pool (glider, ROV, hydrophone, plankton imager, buoy, mooring), with 90 small marks for students moving between them, and one glider path drawn as the autonomous element.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-16",
+    "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+    "what": "AOOS publishes its account of the second annual Ocean Technology Day in Anchorage (the post does not give the event date itself)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+     "outlet": "Alaska Ocean Observing System",
+     "pub_date": "2026-12-16",
+     "author": "AOOS",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "maritime",
+   "lead_eligible": false
+  },
+  {
+   "story_title": "43 permafrost landslides in the TAPS corridor. Models put FDL-A on the Dalton Highway by 2036 and the pipeline by 2049.",
+   "summary_2_sentences": "ASME published three International Pipeline Conference papers online on December 17th. In them, UAF (Margaret Darrow, Matthew Bray), Oregon State (Ben Leshchinsky), Alyeska Pipeline Service Company and SSD Inc. model Frozen Debris Lobe A, a slow-moving permafrost landslide in the Brooks Range, which is projected to reach the realigned Dalton Highway embankment by 2036 and the buried trans-Alaska pipeline downslope by 2049. A temperature-dependent viscoplastic model projects the lobe through 2090 under warming and mitigation scenarios, and PIPLIN deformation runs estimate pipe strain above 2% once encroachment reaches 2.3 m or less, with tension reaching the steel's ultimate tensile strength at 13 to 18 m.",
+   "why_it_matters_to_alaskans": "TAPS and the Dalton Highway are the North Slope's only oil and road link, and this is the first dated forecast of when one specific landslide reaches each of them, with the warming and mitigation choices (cooling the shear zone, excavation) tied to timing. Caveat on fit: this is computational geomechanics (thermal, viscoplastic and pipe-deformation modeling plus IMU in-line inspection data). It is not AI or ML, so the showrunner should weigh it as a compute and modeling story, not an AI one.",
+   "the_numbers": [
+    {
+     "value": "43",
+     "what": "Frozen Debris Lobes inside the Dalton Highway and pipeline corridor",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2036",
+     "what": "year FDL-A is projected to reach the realigned Dalton Highway embankment at its current rate",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2049",
+     "what": "year FDL-A is projected to reach the pipeline downslope of the highway",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "about 1,200 m long, up to about 260 m wide, shearing at about 20 to 23 m depth",
+     "what": "size of FDL-A, the largest monitored lobe (the SSD paper gives 20 to 25 m for the shear depth)",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "2018 / 2022",
+     "what": "DOT&PF moved the highway downslope in 2018, and FDL-A reached the abandoned embankment in 2022",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": ">2% strain at <=2.3 m encroachment",
+     "what": "estimated maximum pipe strain from PIPLIN buried-pipe deformation analysis",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "13 to 18 m",
+     "what": "encroachment at which maximum axial tension reaches the steel's ultimate tensile strength",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "48 inch, 800 miles (1,287 km)",
+     "what": "pipeline diameter and length",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "through 2090",
+     "what": "horizon of the 2D temperature-dependent viscoplastic projections under warming and mitigation scenarios",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-185819"
+    }
+   ],
+   "visual_potential": "A timeline and place piece: a downslope cross-section of the lobe front stepping toward two lines (the highway in 2036, the pipe in 2049), with the 2018 realignment and the 2022 arrival at the old embankment as earlier ticks. Also a W-shaped pipe curvature profile, a strain-versus-encroachment curve with 2.3 m and 13 to 18 m marked, and a corridor map of the 43 lobes along the Dalton in the Brooks Range. Every map label has to come from the gazetteer.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1115/ipc2026-184805",
+    "what": "ASME published online the IPC2026 Volume 4 papers 'Assessing the Threat of a Landslide in Permafrost to the Trans-Alaska Pipeline' (DOI 10.1115/ipc2026-184805), 'Forecasting the Behavior of a Landslide in Permafrost Threatening the Trans-Alaska Pipeline' (10.1115/ipc2026-185819) and 'Deformation Analysis of the Trans-Alaska Pipeline at a Location Threatened by a Landslide in Permafrost' (10.1115/ipc2026-186423)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-184805",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Darrow, Bray, Leshchinsky, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "Margaret M. Darrow et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-185819",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Leshchinsky, Darrow, Bray, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "Ben Leshchinsky et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-186423",
+     "outlet": "Crossref metadata and abstract for ASME IPC2026 paper (Hart, Zulfiqar, Wuttig, Schulz)",
+     "pub_date": "2026-12-17",
+     "author": "James D. Hart et al.",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "science",
+   "lead_eligible": false
+  },
+  {
+   "story_title": "Governor's 13-member Energy Working Group names a microgrid utility CEO whose cooperative hosts Alaska's only running hydro edge data center",
+   "summary_2_sentences": "On December 16th Governor Kreiss-Tomkins's office published 14 policy working groups with 128 members. The Energy group has 13 members, among them Gwen Holdmann (founding director of UAF's Alaska Center for Energy and Power) and Clay Koplin, and the release sets no report title and no due date.",
+   "why_it_matters_to_alaskans": "This is the panel that will shape the new administration's energy agenda while Cook Inlet gas supply, LNG import costs and data center moratoria are all live. None of the 14 groups is assigned data centers, AI or broadband by name, so where those issues land is still open. WEAK ON THIS BEAT: there is no AI or compute action in the primary text. The data center link is inference only. Cordova Electric (Koplin's utility) hosts Greensparc's 150 kW hydro edge data center, per Alaska Business and UAF ACEP pages that came up in search but were not fetched, and the release itself doesn't say that.",
+   "the_numbers": [
+    {
+     "value": "14",
+     "what": "policy working groups announced",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "128",
+     "what": "policy working group members (130 seats, because two people sit on two groups each)",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "13",
+     "what": "members of the Energy Working Group, the second largest after Economic Growth & Workforce (14)",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "0",
+     "what": "working groups whose name covers data centers, AI or broadband",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    }
+   ],
+   "visual_potential": "Quantity: 14 groups sized by membership as bars or a treemap, Energy at 13. The absence of any AI, data center or broadband group can be drawn as an empty slot.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-16",
+    "url": "https://gov.alaska.gov/29214-2/",
+    "what": "The governor's office publishes the transition team and 14 policy working groups, with an Energy Working Group of 13 members"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://gov.alaska.gov/29214-2/",
+     "outlet": "Office of the Governor of Alaska",
+     "pub_date": "2026-12-16",
+     "author": "Office of the Governor",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "power",
+   "lead_eligible": false
+  },
+  {
+   "story_title": "Alaska's FY2028 baseline budget gives state IT $68.75 million, with no new AI money and no new IT increments",
+   "summary_2_sentences": "The FY2028 baseline budget came out December 15th. Its Department of Administration change record detail shows the four Office of Information Technology components (RDU 653) totaling $68,750.0 thousand and 152 full-time positions, and the only changes are salary and Alaska Care adjustments plus deletions of 3 vacant IT system administrator posts and 4 college intern posts. The section 'Changes From FY2028 Governor Adjusted Base To FY2028 Governor' is 0.0 in every OIT component, and the 4-page capital project list has no AI or OIT line; its technology money is $6,000,000 UGF to replace the Department of Law's case management system and $2,378,300 UGF for Justice Technology Upgrades and Courtroom Modernization.",
+   "why_it_matters_to_alaskans": "This is the first budget Kreiss-Tomkins has sent the Legislature. It tells legislators and agency staff that any state AI or Copilot spending will have to come in the amended budget due February 17th, 2027, or from the Legislature itself. The governor's release calls the baseline 'the first step in the administration's budget development process', so leaving AI out is a decision for now and not a final one. It also connects to the open tracker lead on Copilot and Teams transcription for state employees (record:state-employee-copilot-rollout).",
+   "the_numbers": [
+    {
+     "value": "$68,750.0 thousand",
+     "what": "FY2028 Governor total for the four OIT components: Helpdesk & Enterprise Support $5,837.8K, IT Strategic Support $6,130.6K, Licensing, Infrastructure & Servers $45,958.1K, Chief Information Officer $10,823.5K (scout's sum of the component totals on pages 50-55)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "152 full-time positions",
+     "what": "OIT full-time positions across the four components (32 + 11 + 70 + 39)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "0.0",
+     "what": "Dollars in 'Changes From FY2028 Governor Adjusted Base To FY2028 Governor' in every OIT component, so no new increments of any kind",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "3 and 4",
+     "what": "Vacant IT System Administrator positions deleted from Helpdesk & Enterprise Support (2 in Anchorage, 1 in Juneau), and non-permanent college intern positions deleted from the CIO component, all as 'Long-Term Vacancy Cleanup'",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf"
+    },
+    {
+     "value": "$6,000,000",
+     "what": "UGF capital line 'Replace Law's Case Management System', the largest technology item on the capital list",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "$2,378,300",
+     "what": "UGF capital line 'Justice Technology Upgrades and Courtroom Modernization' (Judiciary)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "$2,117,015,623",
+     "what": "FY2028 Governor capital budget, total statewide (UGF $190,006,268)",
+     "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf"
+    },
+    {
+     "value": "February 17th, 2027",
+     "what": "Date the amended budget, with cabinet priorities, will be released",
+     "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/"
+    }
+   ],
+   "visual_potential": "Quantity and comparison: four OIT component bars ($45.96M for servers and licensing towers over the other three), each with a 0.0 'new money' stub. Or a $2.117B capital treemap with the two small technology tiles ($6.0M Law, $2.38M courts) picked out and an empty tile labeled AI. A timeline from December 15th (baseline) to February 17th (amended) to the January 19th session start.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-15",
+    "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+    "what": "OMB released the FY2028 Governor baseline budget. The Administration change record detail (footer 'Released December 15, 2026') lists OIT at $68.75M with no increments, and the capital list carries no AI or OIT line."
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    },
+    {
+     "url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    },
+    {
+     "url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/",
+     "outlet": "Office of the Governor",
+     "pub_date": "2026-12-15",
+     "author": "Office of Governor Kreiss-Tomkins",
+     "primary_source": true
+    },
+    {
+     "url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+     "outlet": "Alaska Office of Management and Budget",
+     "pub_date": "2026-12-15",
+     "author": "State of Alaska OMB",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "policy",
+   "lead_eligible": false
+  },
+  {
+   "story_title": "UPDATE of No.125: Fairbanks introduced its data center moratorium December 17th, and the hearing is January 14th",
+   "summary_2_sentences": "On December 17th the Fairbanks North Star Borough Assembly took up Ordinance No. 2026-42 (sponsors Mayor Hopkins and Assemblymember Armstrong) for introduction on its consent agenda, as item 18.c, with referral to the Committee of the Whole on January 7th and a public hearing on January 14th. The version revised for introduction, in a December 17th memo from Community Planning Director Kellen Spillman, defines a large-scale data center as 5 MW or more of peak demand, more than 40,000 square feet, or 5 MW or more of onsite generation; it bars accepting or approving land use permit applications for such facilities through June 30th, 2028, and gives planners ten months to report back.",
+   "why_it_matters_to_alaskans": "This is the step No.125 said the start was waiting on. Interior Alaska's moratorium now has a firm hearing date, and a final vote is possible January 14th, five days before the Legislature convenes, while the Air Force data center leasing at Eielson is still pending. The whereas clauses say large data centers would currently be allowed only in the GU-1 and GU-5 General Use districts. The Planning Commission tightened the referred draft (50,000 sq ft, December 31st, 2027, a six-month study) to 40,000 sq ft, June 30th, 2028, and ten months.",
+   "the_numbers": [
+    {
+     "value": "5 MW",
+     "what": "Peak electrical demand threshold, also the onsite generation threshold, for a 'large-scale data center'",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "40,000 sq ft",
+     "what": "Gross floor area threshold in the introduced version, cut from 50,000 in the referred version",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "June 30th, 2028",
+     "what": "Moratorium end date, extended from December 31st, 2027",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "11 to 0",
+     "what": "Planning Commission vote on November 10th recommending approval",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "10 months",
+     "what": "Deadline for the Community Planning Department's impact study and report, extended from six",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "January 14th, 2027",
+     "what": "Public hearing date (Committee of the Whole on January 7th)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    }
+   ],
+   "visual_potential": "Timeline: October 22nd referral, November 10th 11-0 commission vote, December 17th introduction, January 7th committee, January 14th hearing, June 30th, 2028 end. A before/after ruler of the three thresholds (50,000 to 40,000 sq ft, six to ten months, December 2027 to June 2028). A borough map with GU-1 and GU-5 shaded from the keyless FNSB zoning REST layer.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "FNSB Assembly regular meeting agenda item 18.c: Ordinance 2026-42 introduced on the consent agenda and advanced to a January 14th, 2027 public hearing; the revised ordinance and a Spillman memo, both dated December 17th, are in the packet"
+   },
+   "new_development": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+    "what": "Introduction at the Assembly and a public hearing date set (January 14th), since No.125's November 26th coverage"
+   },
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk agenda)",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk agenda packet, ordinance pages 1593-1605)",
+     "pub_date": "2026-12-17",
+     "author": "Kellen Spillman, Community Planning Director",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "beat": "policy",
+   "lead_eligible": false
+  }
+ ],
+ "excluded_background": [
+  {
+   "beat": "maritime",
+   "story_title": "BACKGROUND: Saildrone Voyager's three-month NOAA Arctic mission from Dutch Harbor",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "power",
+   "story_title": "BACKGROUND: Petersburg adopts a 5-2 data center permit moratorium through September 30th, 2027 (Ord. 2026-24A)",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "power",
+   "story_title": "BACKGROUND: Homer Electric board authorizes a 3% base rate filing, effective April 1st, and expects 117 days islanded from the Railbelt",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "power",
+   "story_title": "BACKGROUND: Diesel spike pushes some Northwest Arctic AVEC bills above $1,000 a month; AVEC asks to lift the PCE cap from $1 to $1.50",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "policy",
+   "story_title": "Background: Petersburg adopted a nine-month data center moratorium on December 14th",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "community",
+   "story_title": "Petersburg adopts a nine month data center moratorium, 5 to 2 (BACKGROUND: vote one day outside the window, entity already covered)",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  },
+  {
+   "beat": "community",
+   "story_title": "Fairbanks advances its data center moratorium, Ord. 2026-42, to a January 14th hearing (BACKGROUND: an UPDATE of No.125, but the action predates the 5 day window)",
+   "why_excluded": "scout marked background or out of window, or duplicate of a merged story"
+  }
+ ]
+}

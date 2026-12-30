@@ -1,0 +1,255 @@
+{
+ "beat": "Power & compute [power]",
+ "stories": [
+  {
+   "story_title": "Governor's 13-member Energy Working Group names a microgrid utility CEO whose cooperative hosts Alaska's only running hydro edge data center",
+   "summary_2_sentences": "On December 16th Governor Kreiss-Tomkins's office published 14 policy working groups with 128 members. The Energy group has 13 members, among them Gwen Holdmann (founding director of UAF's Alaska Center for Energy and Power) and Clay Koplin, and the release sets no report title and no due date.",
+   "why_it_matters_to_alaskans": "This is the panel that will shape the new administration's energy agenda while Cook Inlet gas supply, LNG import costs and data center moratoria are all live. None of the 14 groups is assigned data centers, AI or broadband by name, so where those issues land is still open. WEAK ON THIS BEAT: there is no AI or compute action in the primary text. The data center link is inference only. Cordova Electric (Koplin's utility) hosts Greensparc's 150 kW hydro edge data center, per Alaska Business and UAF ACEP pages that came up in search but were not fetched, and the release itself doesn't say that.",
+   "the_numbers": [
+    {
+     "value": "14",
+     "what": "policy working groups announced",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "128",
+     "what": "policy working group members (130 seats, because two people sit on two groups each)",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "13",
+     "what": "members of the Energy Working Group, the second largest after Economic Growth & Workforce (14)",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    },
+    {
+     "value": "0",
+     "what": "working groups whose name covers data centers, AI or broadband",
+     "source_url": "https://gov.alaska.gov/29214-2/"
+    }
+   ],
+   "visual_potential": "Quantity: 14 groups sized by membership as bars or a treemap, Energy at 13. The absence of any AI, data center or broadband group can be drawn as an empty slot.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-16",
+    "url": "https://gov.alaska.gov/29214-2/",
+    "what": "The governor's office publishes the transition team and 14 policy working groups, with an Energy Working Group of 13 members"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://gov.alaska.gov/29214-2/",
+     "outlet": "Office of the Governor of Alaska",
+     "pub_date": "2026-12-16",
+     "author": "Office of the Governor",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "BACKGROUND: Petersburg adopts a 5-2 data center permit moratorium through September 30th, 2027 (Ord. 2026-24A)",
+   "summary_2_sentences": "The Petersburg Borough Assembly adopted a nine-month moratorium on all data center permits, on-grid and off-grid, on final reading on December 14th by a 5-2 vote (Mayor Bob Lynn and Donna Marsh voted no). On December 2nd SEAPA's board unanimously declined to sell power directly to Mazzella Alaska LLC, whose 2 MW downtown cannery project already has a 2 MW grid feed; KTOO covered both on December 21st and 28th.",
+   "why_it_matters_to_alaskans": "This is the second Southeast community after Wrangell to shut the door on small hydro-fed data centers. It is an UPDATE of No.123 (November 24th), but the vote on December 14th falls one day before this run's 14-day window opens, so it counts as background only. A town hall is tentatively planned for late February.",
+   "the_numbers": [
+    {
+     "value": "5-2",
+     "what": "final-reading vote, December 14th",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027",
+     "what": "moratorium end date",
+     "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"
+    },
+    {
+     "value": "2 MW",
+     "what": "existing grid feed at the Mazzella cannery site",
+     "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+    },
+    {
+     "value": "5%",
+     "what": "year-over-year energy demand growth SEAPA's CEO cited",
+     "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+    }
+   ],
+   "visual_potential": "Timeline from the November widening to the December 14th adoption to the September 30th, 2027 expiry; a map of SEAPA's three-town hydro system (Ketchikan, Wrangell, Petersburg)",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/",
+     "outlet": "KTOO/KFSK",
+     "pub_date": "2026-12-28",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+     "outlet": "KTOO/CoastAlaska",
+     "pub_date": "2026-12-21",
+     "author": "Angela Denning",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  },
+  {
+   "story_title": "BACKGROUND: Homer Electric board authorizes a 3% base rate filing, effective April 1st, and expects 117 days islanded from the Railbelt",
+   "summary_2_sentences": "A resolution in HEA's December 8th board packet sets a 3% increase across all customer classes, about $3 a month for an average residential customer, which would be its third base increase since April 2025. CEO Brad Janorschke's October report expects 117 days of separation from the Railbelt grid over the next 12 months and a 65-day shutdown of the Nikiski Combined Cycle plant.",
+   "why_it_matters_to_alaskans": "It adds to the Kenai's grid fragility and Cook Inlet gas exposure: gas is nearly 90% of HEA's generation, and its Enstar supply deal runs to March 2031. There is no AI or data center tie, and no RCA filing date or docket was found, so this is background only.",
+   "the_numbers": [
+    {
+     "value": "3%",
+     "what": "proposed base rate increase, effective April 1st, 2027",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    },
+    {
+     "value": "117 days",
+     "what": "expected islanding from the Railbelt over the next 12 months",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    },
+    {
+     "value": "10.32 to 11.76 cents/kWh",
+     "what": "October Cost of Power Adjustment change, adding $7.92 a month to the average residential bill",
+     "source_url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/"
+    }
+   ],
+   "visual_potential": "A 365-day ring with 117 islanded days and the 65-day Nikiski outage shaded",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.homernews.com/2026/12/26/homer-electric-proposes-3-rate-hike/",
+     "outlet": "Homer News",
+     "pub_date": "2026-12-26",
+     "author": "Jeffrey Kennett",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  },
+  {
+   "story_title": "BACKGROUND: Diesel spike pushes some Northwest Arctic AVEC bills above $1,000 a month; AVEC asks to lift the PCE cap from $1 to $1.50",
+   "summary_2_sentences": "Anchorage Press (Nathaniel Herz), republished by the Alaska Beacon on December 29th, reports that residents of Ambler, Noatak, Shungnak and Kobuk pay more than 80 cents per kWh after the state subsidy ($1.06 in Ambler), and that one Ambler bill rose from about $400 to about $1,400. Gwen Holdmann estimates that raising the Power Cost Equalization cap, unchanged since 2008, would cost $3 million to $5 million.",
+   "why_it_matters_to_alaskans": "It is likely a 35th Legislature item: AVEC is pushing to raise the PCE cap. There is no AI tie. The only dated actions are a NANA emergency meeting (notes dated December 10th, outside the window) and an AVEC Facebook post, so there is no in-window primary event.",
+   "the_numbers": [
+    {
+     "value": "$1.06/kWh",
+     "what": "Ambler residential rate, per Northwest Arctic Borough data",
+     "source_url": "https://alaskabeacon.com/2026/12/29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1000/"
+    },
+    {
+     "value": "about 22 cents/kWh",
+     "what": "average rate in Anchorage, Fairbanks and Juneau, for comparison",
+     "source_url": "https://alaskabeacon.com/2026/12/29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1000/"
+    },
+    {
+     "value": "$3M to $5M",
+     "what": "cost to raise the PCE cap from $1 to $1.50",
+     "source_url": "https://alaskabeacon.com/2026/12/29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1000/"
+    }
+   ],
+   "visual_potential": "A cents-per-kWh comparison of four villages against the urban average, with the $1 cap line",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://alaskabeacon.com/2026/12/29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1000/",
+     "outlet": "Alaska Beacon (republishing Anchorage Press), read through the Beacon RSS feed's full text",
+     "pub_date": "2026-12-29",
+     "author": "Nathaniel Herz",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+   "why": "The adopted text of Petersburg Ord. 2026-24A, hosted by KFSK; it is the primary document for any future Petersburg update."
+  },
+  {
+   "url": "https://www.gvea.com/community/news/newsroom/",
+   "why": "GVEA newsroom with dated board recaps; it fetches cleanly. Watch for a December board recap."
+  },
+  {
+   "url": "https://gov.alaska.gov/newsroom/",
+   "why": "The new governor's newsroom fetches cleanly with dates. The Energy Working Group's recommendations should land here."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Alaska data center December 2026",
+  "Regulatory Commission of Alaska order December 2026 Chugach OR \"Golden Valley\" OR Enstar",
+  "GCI OR Quintillion OR Starlink Alaska fiber announcement December 2026",
+  "Golden Valley Electric OR Chugach Electric board decision December 2026 data center load",
+  "Federal Register Alaska energy notice December 2026 \"artificial intelligence\" OR \"Super Intelligence\" data center",
+  "Alaska Energy Authority announces December 2026",
+  "Alaska Online Public Notices December 2026 data center OR \"large load\" OR broadband grant",
+  "Anchorage Assembly data center ordinance December 2026",
+  "Alaska broadband BEAD final proposal approved NTIA December 2026 Starlink LEO",
+  "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December",
+  "STAK Energy North Slope data center lease decision DNR December 2026",
+  "\"Alaska Data Corporation\" OR InvestNorth AIDEA December 2026",
+  "Greensparc OR \"Alaska Power & Telephone\" OR \"Kodiak Electric\" data center Alaska December 2026",
+  "Enstar OR Hilcorp Cook Inlet gas supply announcement late December 2026",
+  "rural Alaska diesel price electric bills $1,000 December 2026 power cost equalization",
+  "Alaska legislature prefiled bill 2027 data center OR \"artificial intelligence\" OR electricity",
+  "Eielson Oklo microreactor December 2026 OR \"Kodiak\" Navy data center December 2026",
+  "Wrangell OR Ketchikan OR Juneau assembly data center moratorium vote December 2026",
+  "site:alaska.gov data center OR broadband OR \"large load\" December 2026 notice"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Alaska data center December 2026",
+   "Regulatory Commission of Alaska order December 2026 Chugach OR \"Golden Valley\" OR Enstar",
+   "GCI OR Quintillion OR Starlink Alaska fiber announcement December 2026",
+   "Golden Valley Electric OR Chugach Electric board decision December 2026 data center load",
+   "Federal Register Alaska energy notice December 2026 \"artificial intelligence\" OR \"Super Intelligence\" data center",
+   "Alaska Energy Authority announces December 2026",
+   "Alaska Online Public Notices December 2026 data center OR \"large load\" OR broadband grant",
+   "Anchorage Assembly data center ordinance December 2026",
+   "Alaska broadband BEAD final proposal approved NTIA December 2026 Starlink LEO",
+   "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December",
+   "STAK Energy North Slope data center lease decision DNR December 2026",
+   "\"Alaska Data Corporation\" OR InvestNorth AIDEA December 2026",
+   "Greensparc OR \"Alaska Power & Telephone\" OR \"Kodiak Electric\" data center Alaska December 2026",
+   "Enstar OR Hilcorp Cook Inlet gas supply announcement late December 2026",
+   "rural Alaska diesel price electric bills $1,000 December 2026 power cost equalization",
+   "Alaska legislature prefiled bill 2027 data center OR \"artificial intelligence\" OR electricity",
+   "Eielson Oklo microreactor December 2026 OR \"Kodiak\" Navy data center December 2026",
+   "Wrangell OR Ketchikan OR Juneau assembly data center moratorium vote December 2026",
+   "site:alaska.gov data center OR broadband OR \"large load\" December 2026 notice",
+   "FR API keyless sweeps (no search spent): term 'Alaska electric' since 2026-12-15; 'Alaska \"data center\"' since 2026-12-10; Alaska broadband/Alaska Connect Fund/Universal Service since 2026-12-10; FERC + Alaska since 2026-12-10; Alaska + artificial intelligence|Super Intelligence|data centers|electricity since 2026-12-15. Also NSF awards API (AK, 2026-12-10 to 12-30)"
+  ],
+  "statement": "Searched 20 queries plus keyless Federal Register and NSF sweeps and found nothing new at the minimum's standard. Only one in-window story with a primary event (the December 16th Energy Working Group release) turned up, and it has no AI or compute action in its text. The rest of the beat this holiday week is either already covered (the DOE bulk-power rule No.147, the FERC Cook Inlet LNG scoping No.143, the AIDEA Houston withdrawal No.138, the CIPLink match No.140) or falls just outside the window (the Petersburg moratorium vote on December 14th, the SEAPA refusal on December 2nd, the HEA board resolution on December 8th). The Fairbanks borough moratorium vote is expected January 14th."
+ },
+ "dead_ends": [
+  "Search cap reached: all 20 WebSearch calls used; after that I worked by WebFetch only.",
+  "rca.alaska.gov What's New: 403, as recorded in sources.yaml. No RCA docket or filing date found for HEA's 3% base rate filing.",
+  "alaskabeacon.com article page: 403. I read the diesel story's full text through https://alaskabeacon.com/feed/ instead.",
+  "documentcloud.org NANA emergency meeting notes (29051436, dated December 10th): 403.",
+  "aws.state.ak.us Online Public Notice 223712 (linked from the diesel story) did fetch, but it is RCA Docket U-26-010, the PCE base revision from May 1st, 2026: stale.",
+  "akleg.gov /basis/Bill/Range/35 (35th Legislature prefiles): 403. Prefiles are expected in early January; the showrunner can fetch it with curl.",
+  "webapi.legistar.com/v1/fnsb and /v1/matsu matters: 403 on both. The FNSB CivicClerk route was not tried.",
+  "aidea.org/News 404; chugachelectric.com/about-us/news and /news 404; mea.coop/news/ 404; gci.com/about/newsroom 404.",
+  "https://npr.brightspotcdn.com/f3/98/fefaeb7f4c98b997f33055aac2bc/large-loads-for-kea-2026.pdf: read from the saved PDF. It is an undated Kodiak Electric two-pager (30 MW renewable max; new loads include Arctic Security Cutters 7.7 MW and a 2 MW data center on the Navy base; $30M diesel and $25M wind needed). It is covered by No.49 and is not in window.",
+  "KFSK PDFs of Petersburg Ord. 2026-24A were not fetched (the event is outside the window): https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+ ]
+}

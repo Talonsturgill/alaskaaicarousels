@@ -1,0 +1,100 @@
+{
+ "beat": "E: Field AI, robotics & national-with-AK-teeth [field]",
+ "stories": [],
+ "new_sources_to_consider": [
+  {
+   "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+   "why": "Keyless view of tomorrow's Federal Register. It is the fastest check on whether FAA Part 108 (No.146) has been filed. As of the December 30th public inspection list it has NOT been filed: no BVLOS, unmanned or FAA non-AD rule appears among the 87 documents."
+  },
+  {
+   "url": "https://dot.alaska.gov/comm/pressbox/",
+   "why": "DOT&PF's press index puts the statewide, ANC and FAI airport releases on one page with dates (December 29th FAI release, December 23rd STIP Amendment 8, December 21st CLEAR). It is a cheap aviation sweep that costs no search."
+  },
+  {
+   "url": "https://www.alaskasnewssource.com/news/",
+   "why": "KTUU's dated index fetches cleanly and lists about 50 dated headlines back to December 21st. It is a good way to sweep the holiday lull when the search index lags."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Alaska drone December 2026",
+  "FAA Part 108 BVLOS final rule published Federal Register December 2026",
+  "North Slope oil artificial intelligence Hilcorp ConocoPhillips Santos December 2026",
+  "University of Alaska Fairbanks ACUASI drone announcement December 2026",
+  "Alaska mining AI exploration announcement December 2026 Graphite One OR Kobold OR Nova Minerals OR Ambler",
+  "Alaska wildlife machine learning study published December 2026 caribou OR bears OR walrus OR moose",
+  "Alaska Army 11th Airborne drone unmanned announcement December 2026 Fort Wainwright JBER",
+  "Alaska Airlines AI artificial intelligence announcement December 2026",
+  "\"Alaska\" robot OR robotics deployed December 2026 news",
+  "Waymo Fairbanks snow testing update December",
+  "BLM Alaska OR USFWS Alaska decision December 2026 drone OR AI OR automated",
+  "Alaska \"artificial intelligence\" news December 28 OR December 29 2026",
+  "USGS Alaska Science Center deep learning OR \"machine learning\" publication December 2026",
+  "Alaska oil gas operator drone OR autonomous OR AI pilot North Slope Cook Inlet announced December 2026 Petroleum News",
+  "Waymo \"From 5 cities to 15\" 2026 blog Fairbanks OR winter",
+  "Alaska drone delivery OR drone program rural village Bethel Nome Kotzebue December 2026",
+  "Alaska counter-drone OR \"counter-UAS\" OR \"drone sightings\" Eielson OR JBER OR Fort Greely OR Clear December 2026",
+  "Alaska Department of Fish and Game aerial survey AI OR \"machine learning\" OR drone count December 2026",
+  "\"Super Intelligence\" Alaska federal Arctic OR aviation OR drone OR mining December 2026",
+  "Alaska Native corporation drone OR robotics OR AI contract award December 2026 Chugach OR NANA OR ASRC OR Doyon"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.ktoo.org/feed/ (offset 100000)",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/",
+  "https://www.akbizmag.com/feed/ (offset 100000)",
+  "https://alaskabeacon.com/feed/",
+  "https://www.miningnewsnorth.com/",
+  "https://www.uaf.edu/news/",
+  "https://www.gi.alaska.edu/news",
+  "https://waymo.com/blog/",
+  "https://dot.alaska.gov/comm/pressbox/",
+  "https://gov.alaska.gov/newsroom/",
+  "https://www.alaskasnewssource.com/news/",
+  "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=30",
+  "https://www.federalregister.gov/api/v1/documents.json (terms: \"beyond visual line of sight\"; Alaska unmanned; Alaska \"Super Intelligence\"; Alaska \"artificial intelligence\"; Alaska drone; Alaska \"unmanned aircraft\" since 2026-11-15; Alaska + FAA; Alaska \"machine learning\"; Alaska + FWS/BLM/BOEM/USGS; all since 2026-12-15 unless noted)",
+  "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json (both halves)",
+  "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/10/2026&dateEnd=12/30/2026",
+  "https://api.nsf.gov/services/v1/awards.json?keyword=Alaska AND (machine learning OR artificial intelligence OR robot OR drone OR autonomous)&dateStart=12/01/2026",
+  "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=Alaska unmanned (and q=Alaska \"artificial intelligence\")",
+  "https://sam.gov/api/prod/opps/v2/opportunities/490e2acca52e4341a06d89cc9548335b"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Alaska drone December 2026",
+   "FAA Part 108 BVLOS final rule published Federal Register December 2026",
+   "North Slope oil artificial intelligence Hilcorp ConocoPhillips Santos December 2026",
+   "University of Alaska Fairbanks ACUASI drone announcement December 2026",
+   "Alaska mining AI exploration announcement December 2026 Graphite One OR Kobold OR Nova Minerals OR Ambler",
+   "Alaska wildlife machine learning study published December 2026 caribou OR bears OR walrus OR moose",
+   "Alaska Army 11th Airborne drone unmanned announcement December 2026 Fort Wainwright JBER",
+   "Alaska Airlines AI artificial intelligence announcement December 2026",
+   "\"Alaska\" robot OR robotics deployed December 2026 news",
+   "Waymo Fairbanks snow testing update December",
+   "BLM Alaska OR USFWS Alaska decision December 2026 drone OR AI OR automated",
+   "Alaska \"artificial intelligence\" news December 28 OR December 29 2026",
+   "USGS Alaska Science Center deep learning OR \"machine learning\" publication December 2026",
+   "Alaska oil gas operator drone OR autonomous OR AI pilot North Slope Cook Inlet announced December 2026 Petroleum News",
+   "Waymo \"From 5 cities to 15\" 2026 blog Fairbanks OR winter",
+   "Alaska drone delivery OR drone program rural village Bethel Nome Kotzebue December 2026",
+   "Alaska counter-drone OR \"counter-UAS\" OR \"drone sightings\" Eielson OR JBER OR Fort Greely OR Clear December 2026",
+   "Alaska Department of Fish and Game aerial survey AI OR \"machine learning\" OR drone count December 2026",
+   "\"Super Intelligence\" Alaska federal Arctic OR aviation OR drone OR mining December 2026",
+   "Alaska Native corporation drone OR robotics OR AI contract award December 2026 Chugach OR NANA OR ASRC OR Doyon"
+  ],
+  "statement": "searched 20 queries, found nothing new. I ran the full ladder: 3 brief feeds plus 10 more primary indexes, 10 Federal Register API sweeps with Super Intelligence beside artificial intelligence, both halves of the December 30th public inspection list, 2 NSF award API sweeps, 2 SAM.gov searches and Hacker News. None found a dated field-beat Alaska AI, drone, robotics, mining, oil and gas or aviation-tech action on or after December 15th that is not already covered. Every Federal Register hit since December 15th that touches Alaska plus unmanned or drone is already covered: 2026-26056 (No.142), 2026-26076 (No.145) and 2026-26242 (the BLM OHV rule, already posted December 24th and 25th). The holiday lull is real. The brief's own feeds carried no AI item, and the search index returned nothing dated in December for any query."
+ },
+ "dead_ends": [
+  "NEGATIVE RESULT WORTH KNOWING (No.146 follow-up): FAA Part 108 is still unpublished. The Federal Register API returns 0 documents for \"beyond visual line of sight\" since 2026-12-15. The FAA's Alaska-term documents December 15th to 29th are all 18 airworthiness directives. The December 30th public inspection list carries no FAA rule other than an AD (2026-26571). There is no new development to bring back.",
+  "Waymo, No.114 follow-up: the December 22nd post 'From 5 cities to 15: How Waymo scaled in 2026' (https://waymo.com/blog/2026/12/2026-year-in-review/) has no sentence mentioning Alaska, Fairbanks, winter, snow or cold. The numbers are 15 cities, more than 7,000 vehicles, more than 925,000 rides in the latest week and more than 420 million lifetime miles. That is not an Alaska development. waymo.com/blog/2026/12/ returns 404.",
+  "Petersburg data center moratorium (UPDATE candidate for No.102/No.123, not this beat): KTOO/KFSK (Olivia Rose, December 28th) reports final adoption of Ord-2026-24A by 5 to 2 on December 14th, running through September 30th, 2027. An attempt to revert to the original version failed 4 to 3. The vote is dated December 14th, one day OUTSIDE the 14 day window, and the article's date does not count. I did not read the ordinance at the primary source, so I'm not returning it. The showrunner can decide whether it belongs to the data center beat as background.",
+  "NDAA failure: the House floor vote was Sunday December 20th per KTUU (Wil Courtney, December 22nd and 23rd). It puts at risk $6.96B for JBER Air Force construction, $157M for JBER family housing, $147M for Fort Wainwright, and $91M plus $16M for Eielson. KTUU mentions no AI, drone or counter-UAS provision. No tally was given beyond 15 Republicans voting no. Any Alaska AI or drone tie would need the bill text and the clerk.house.gov roll call, which I did not reach. I'm not returning it as a story.",
+  "USACE Alaska solicitation W911KB27RA018, 'ICEX Program / Operation Ice Camp' (SAM.gov, posted December 29th, responses due January 11th, 2027, 8(a) set-aside, Prudhoe Bay/Deadhorse): a drifting Beaufort Sea ice camp about 125 to 225 nautical miles north of Prudhoe Bay, about 27 days on the ice. It has no AI, unmanned or sensor language, so it is off-beat. It may suit the maritime beat.",
+  "EPA rule 2026-26458 (December 29th) matched the Federal Register term search Alaska + \"Super Intelligence\". It is a heavy-duty engine rule, where SI almost certainly means spark-ignition. It is a false positive and not a story. Anyone sweeping SI terms in the Federal Register should expect this kind of hit.",
+  "webapi.legistar.com/v1/kpb/matters answered HTTP 403 to WebFetch on 2026-12-30. The keyless Legistar route listed in config/sources.yaml did not work today. I tried nothing further.",
+  "The federalregister.gov HTML document page 302s to unblock.federalregister.gov, as the config already records. The API JSON route worked instead.",
+  "Search cap: all 20 WebSearch calls are spent. The wall did not cut off any lead. The index simply returned nothing dated in December 2026 for any field-beat query."
+ ]
+}
