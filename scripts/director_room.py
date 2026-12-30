@@ -1066,7 +1066,10 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
         fixes += [_fix("A1", x) for x in sf]
         sq = sha256_file(square)
     digest = sha256_file(video)
-    state["review_round"] = state.get("review_round", 0) + 1
+    # Only a judge's score spends a review round ("every judge score counts as one review round", ROUNDS).
+    # On December 30th, 2026 an unscored check run spent one, so the next look was already the cap.
+    if score is not None:
+        state["review_round"] = state.get("review_round", 0) + 1
     result = {"stage": "cut", "cut_round": state["cut_round"], "video": str(video), "sha256": digest,
               "voice_only_sha256": vo, "voice_only": str(voice_only) if voice_only is not None else None,
               "square_sha256": sq, "square": str(square) if square is not None else None,
@@ -1075,7 +1078,7 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
               "fixes": fixes, "pass": not fixes, "review_round": state["review_round"], "at": now_utc()}
     state.setdefault("cuts", []).append({k: result[k] for k in (
         "sha256", "video", "voice_only_sha256", "voice_only", "square_sha256", "square", "plan_sha", "voice_sha",
-        "total", "hard_fails", "cut_round", "review_round", "at")} | {"fixes": len(fixes)})
+        "total", "hard_fails", "cut_round", "review_round", "at")} | {"fixes": len(fixes), "scored": score is not None})
     (d / "notes").mkdir(exist_ok=True)
     (d / "notes" / f"cut-{state['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     if result["pass"]:
@@ -1094,7 +1097,8 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
             _index(sq, d / "state.json", edition, index)
         Path(str(video) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
         return result
-    if state["review_round"] >= round_cap(state):
+    # The cap releases only when this film has a judged cut. A check run with no score is told to get one.
+    if state["review_round"] >= round_cap(state) and any(_scored(c) for c in state["cuts"]):
         return _release_at_cap(state, result, edition, d, root, index)
     earliest = min((f["route"] for f in fixes), key=ROUTE_ORDER.index)
     rules = [f["rule"] for f in fixes]
@@ -1113,11 +1117,21 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
     return result
 
 
+def _scored(cut: dict) -> bool:
+    """Whether the video-judge scored this cut. A record from before the `scored` field reads as scored
+    when it carries points or a hard fail: an unscored check run wrote 0 points and no hard fails."""
+    return bool(cut.get("scored", bool(cut.get("total")) or bool(cut.get("hard_fails"))))
+
+
 def _best_cut(state: dict) -> dict | None:
-    """The best cut of this film whose file still holds the bytes that were scored: fewest hard fails,
-    then fewest routed fixes, then most points, then the latest."""
+    """The best JUDGED cut of this film whose file still holds the bytes that were scored: fewest hard
+    fails, then fewest routed fixes, then most points, then the latest. A cut nobody scored is never
+    released: on December 30th, 2026 one with a clipped card beat a repaired cut of 80 points because
+    having no score read as having no hard fails."""
     alive = []
     for c in state.get("cuts") or []:
+        if not _scored(c):
+            continue
         try:
             if c.get("video") and sha256_file(Path(c["video"])) == c.get("sha256"):
                 alive.append(c)
@@ -1549,6 +1563,14 @@ def self_test() -> int:
                and not verdict_problems(cuts_[0][0], index) and verdict_problems(capped[0][0], index),
                "the cap releases the best-scoring cut of the film (fewest fixes), not the last one")
         expect(load(ed, root)["round"] == "passed", "after the cap release the room is at passed")
+        # December 30th, 2026: a check run nobody scored was released over a judged 80 point cut.
+        raw_, judged_ = Path(tmp) / "raw.mp4", Path(tmp) / "judged.mp4"
+        raw_.write_bytes(b"never judged")
+        judged_.write_bytes(b"judged, one hard fail")
+        pair_ = [{"video": str(raw_), "sha256": sha256_file(raw_), "total": 0, "hard_fails": [], "fixes": 1},
+                 {"video": str(judged_), "sha256": sha256_file(judged_), "total": 80, "hard_fails": ["T5"], "fixes": 6}]
+        expect(_best_cut({"cuts": pair_})["sha256"] == sha256_file(judged_) and _best_cut({"cuts": pair_[:1]}) is None,
+               "a cut the judge never scored is never the best cut")
         s_ = load(ed, root)
         s_.update(round="room", plan_verdict=None, review_round=ROUND_CAPS["velocity"] - 1)
         save(s_, root)
