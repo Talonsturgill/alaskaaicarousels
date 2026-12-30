@@ -156,7 +156,7 @@
       ],
       "note": "Phase 11 steps 1 to 7 except step 3 (docket_alerts, a publish held while the Reel is judged) and the deck Reel artifacts (reel/, pinterest/, narration.json, social_delivery.json), which land with the Reel. Site built at 2026-12-30 (main's UPDATED stamp). PR open, merge in Phase 12."
     },
-    "upgrade": "pending",
+    "upgrade": "done",
     "gmail": "pending",
     "retro": "pending",
     "bill_tracker": {
@@ -178,5 +178,6 @@
     }
   },
   "revision_rounds": 4,
-  "revision_rounds_note": "Round 1 showrunner art pass, round 2 and round 3 parallel art rounds. Round 3 close-out by the phase runner (two small fixes, 05 lay beading and 06 KODIAK ISLAND label onto quiet sea) folded into round 3, not counted as a fourth. Round 4 = the Phase 10 craft cycle (frames 06, 07, 08, 03 from score_report_round3.json artwork_weakest_frames, plus the 01 cover subline),."
+  "revision_rounds_note": "Round 1 showrunner art pass, round 2 and round 3 parallel art rounds. Round 3 close-out by the phase runner (two small fixes, 05 lay beading and 06 KODIAK ISLAND label onto quiet sea) folded into round 3, not counted as a fourth. Round 4 = the Phase 10 craft cycle (frames 06, 07, 08, 03 from score_report_round3.json artwork_weakest_frames, plus the 01 cover subline),.",
+  "reel_note": "deck Reel released at the round cap 3: cut 1, 81 of 85, no hard fails, sha af12dc8a; artifacts in runs/2026-12-29/reel/"
 }
