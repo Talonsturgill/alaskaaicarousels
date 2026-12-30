@@ -10,7 +10,27 @@ type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScen
 //      and the stake (an M4 within 7 days, or a false alarm) seats on "models".
 // s5b: the same map (the loop home). The map rises in from below, carrying the page's lift from s5a;
 //      the AI note seats on "AI", DESCRIPTIVE ONLY stamps on "descriptive" and holds.
-const MX = 90, MY = 300, MW = 900;
+const MX = 130, MY = 305, MW = 820;
+
+/** Below the square, in the tall frame only: an illustrative seismograph strip, its trace scrolling, kicking with the dots. */
+const Seismo: React.FC<{frame: number; kick: number}> = ({frame, kick}) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 216; i++) {
+    const x = i * 5;
+    const u = i + frame * 3;
+    const n = Math.sin(u * 0.9) * 0.5 + Math.sin(u * 2.3 + 1) * 0.3 + Math.sin(u * 0.31) * 0.2;
+    const burst = Math.exp(-Math.pow((x - 540) / 140, 2));
+    const a = 10 + 150 * kick * burst + 26 * burst;
+    pts.push(`${x},${(1560 + n * a).toFixed(1)}`);
+  }
+  return (
+    <g>
+      <rect x={0} y={1330} width={1080} height={460} fill="#EDE6D6" opacity={0.08} />
+      {Array.from({length: 9}).map((_, i) => <line key={i} x1={0} y1={1360 + i * 50} x2={1080} y2={1360 + i * 50} stroke={C.ice} strokeWidth={1.5} opacity={0.18} />)}
+      <polyline points={pts.join(' ')} fill="none" stroke={C.ice} strokeWidth={4} opacity={0.75} />
+    </g>
+  );
+};
 
 const V3Map: React.FC<Props> = ({film, shot, frame}) => {
   const open = shot.shot_id === 's1a';
@@ -61,7 +81,8 @@ const V3Map: React.FC<Props> = ({film, shot, frame}) => {
         <g transform={`translate(0 ${rise * 260}) ${push(frame, shot.from, shot.dur, 0.03, 510, 560)}`}>
           <AkMap x={MX} y={MY} w={MW} frame={frame} glow={glow} id={shot.shot_id} />
         </g>
-        <g opacity={1 - rise}><Tag x={640} y={380} text="TEST AREA" size={48} color={C.gold} /></g>
+        <g opacity={1 - rise}><Tag x={560} y={370} text="TEST AREA" size={48} color={C.gold} /></g>
+        <Seismo frame={frame} kick={open ? glow : 0.15} />
         {over}
         <Illo />
       </svg>

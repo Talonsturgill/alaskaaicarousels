@@ -203,9 +203,7 @@
     },
     {
       "file": "slide-09.html",
-      "fails": [
-        "stale render, /home/user/alaskaaicarousels/out/2026-12-29/slides/slide-09.html (this slide's HTML) has been edited since slide-09.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
-      ],
+      "fails": [],
       "warns": [],
       "motifs": [
         "'the hachured mountain front above Cordova': canvas 24.9 dE, page 28.3 dE, 100% of its rect is clear of opaque DOM"
@@ -213,7 +211,7 @@
       "leaders": [
         "leader 'Cordova, the GNIS point' lands 0.0px from its target",
         "leader 'Cordova, the GNIS point' meets its label 4.0px away",
-        "leader 'Cordova, the GNIS point' is drawn 58 px at 46 degrees, inside the pointer band"
+        "leader 'Cordova, the GNIS point' is drawn 55 px at 44 degrees, inside the pointer band"
       ],
       "fits": [
         "head 'Save the 2027 price card.' fits 1/1 lines at 78.5px"
@@ -226,9 +224,9 @@
       ]
     }
   ],
-  "fails": 1,
+  "fails": 0,
   "warns": 7,
-  "verdict": "FAIL",
+  "verdict": "WARN",
   "reuse": {
     "limit": 3,
     "recorded": 9,

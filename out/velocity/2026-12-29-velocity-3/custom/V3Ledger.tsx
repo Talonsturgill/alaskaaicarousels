@@ -3,7 +3,7 @@ import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {C, SANS, fromK, landK, push, slam, wf} from './V3Kit';
-import {Illo, Room, Stamp, Tag} from './V3Parts';
+import {Ground, Holder, Illo, Room, Stamp, Tag} from './V3Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -104,13 +104,14 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     );
     extra = (
       <>
-        <Tag x={150} y={790} text="PAPER'S BASELINE" size={48} color="#DDE3E8" />
+        <Tag x={370} y={790} text="PAPER'S BASELINE" size={48} color="#DDE3E8" />
         <g opacity={r * (1 - roc)}><Tag x={510} y={930} text="ZERO WEIGHTS REFIT" size={56} anchor="middle" color={C.ice} /></g>
         <g opacity={roc}>
-          <Tag x={150} y={920} text="BASELINE ROC" size={48} color={C.dim} plate={false} />
-          <text x={150} y={1040} textLength={330} lengthAdjust="spacingAndGlyphs" fontFamily={SANS} fontSize={100} fontWeight={800} fill={C.snow}>0.7634</text>
-          <Tag x={540} y={920} text="PRIMARY MODEL" size={48} color={C.gold} plate={false} />
-          <text x={540} y={1040} textLength={330} lengthAdjust="spacingAndGlyphs" fontFamily={SANS} fontSize={100} fontWeight={800} fill={C.gold}>0.7689</text>
+          <Tag x={510} y={880} text="ROC SCORE" size={48} anchor="middle" color={C.dim} plate={false} />
+          <Tag x={150} y={945} text="BASELINE" size={48} color={C.snow} plate={false} />
+          <text x={150} y={1060} textLength={330} lengthAdjust="spacingAndGlyphs" fontFamily={SANS} fontSize={100} fontWeight={800} fill={C.snow}>0.7634</text>
+          <Tag x={530} y={945} text="PRIMARY MODEL" size={48} color={C.gold} plate={false} />
+          <text x={540} y={1060} textLength={330} lengthAdjust="spacingAndGlyphs" fontFamily={SANS} fontSize={100} fontWeight={800} fill={C.gold}>0.7689</text>
         </g>
       </>
     );
@@ -119,9 +120,16 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'hidden'}}>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <Room frame={frame} id={shot.shot_id} warm={!ak} />
+        {/* below the square, in the tall frame only: the six stand on their ground and watch the board */}
+        <Ground ak={ak} frame={frame} id={`w-${shot.shot_id}`} top={1330} />
+        {COLX.map((x, i) => (
+          <Holder key={i} id={`w${shot.shot_id}${i}`} x={x} y={1700} s={1.6} nn={i >= 4} sign="none" up={0}
+            head={ak ? -8 : (frame >= wf(film, 'l2', 'lost') ? 14 : -8)} bob={Math.sin(frame / 9 + i) * 2} />
+        ))}
         <g transform={push(frame, shot.from, shot.dur, 0.025, 510, LINE)}>
           <rect x={120} y={330} width={780} height={790} rx={18} fill={C.panel} stroke={C.line} strokeWidth={4} />
-          <rect x={120} y={1120} width={780} height={800} fill="#0A141D" />
+          <rect x={150} y={1120} width={30} height={260} fill="#2B3A47" />
+          <rect x={840} y={1120} width={30} height={260} fill="#2B3A47" />
           {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={COLX[i]} y1={515} x2={COLX[i]} y2={880} stroke={C.line} strokeWidth={2} opacity={0.5} />)}
           <clipPath id={`board-${shot.shot_id}`}><rect x={120} y={330} width={780} height={790} rx={18} /></clipPath>
           <g clipPath={`url(#board-${shot.shot_id})`}>{rows}</g>

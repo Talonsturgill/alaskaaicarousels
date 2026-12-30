@@ -16,9 +16,9 @@ const V3Paper: React.FC<Props> = ({film, shot, frame}) => {
   const pF = wf(film, 'l5', 'preprint');
   const st = slam(frame, pF);
   const down = landK(frame, pF, 0.3, EASE.accel);
-  const lift = fromK(frame, pF + 2, 0.45, EASE.decel);
-  const toolY = SCY + 110 - 300 * (1 - down) - 330 * lift;
-  const toolX = SCX + 60 * (1 - down) + 120 * lift;
+  const lift = fromK(frame, pF + 2, 0.5, EASE.inOut);
+  const toolY = SCY + 110 - 380 * (1 - down) - 900 * lift;
+  const toolX = SCX + 330 * (1 - down) + 420 * lift;
   const sway = Math.sin(frame / 14) * 0.6;
   const coat = '#C8B79A';
   const shake = frame >= pF && frame < pF + 6 ? Math.sin((frame - pF) * 2.4) * 3 * (1 - (frame - pF) / 6) : 0;

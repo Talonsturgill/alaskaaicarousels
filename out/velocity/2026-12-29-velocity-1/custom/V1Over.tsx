@@ -32,11 +32,12 @@ const V1Over: React.FC<Props> = ({film, shot, frame}) => {
   }
   const away = EASE.standard(clamp01((f - tr - sec(0.2)) / sec(0.5)));
   const bx0 = 540 + 0.35 * (hand[0] - 540);
-  hand = [hand[0] + (bx0 + 230 - hand[0]) * away, hand[1] + (1180 - hand[1]) * away];
+  hand = [hand[0] + (bx0 + 250 - hand[0]) * away, hand[1] + (1230 - hand[1]) * away];
   // the planner seen from straight above: head, shoulders and a jointed arm reaching across the table
   const bx = 540 + 0.35 * (hand[0] - 540), by = 1440;
-  const AR = armPts(bx + 190, by - 40, hand[0], hand[1] + 30, 470, 460, 1);
-  const AL = armPts(bx - 190, by - 40, bx - 400, by - 250, 470, 460, -1);
+  // lifting the hand back off the table foreshortens the arm toward the camera
+  const AR = armPts(bx + 190, by - 40, hand[0], hand[1] + 30, 470 - 330 * away, 460 - 320 * away, -1);
+  const AL = armPts(bx - 200, by - 30, bx - 250, by - 190, 100, 100, 1);
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'hidden'}}>
       <svg width={1080} height={1920}>

@@ -46,7 +46,7 @@ const V3Desks: React.FC<Props> = ({film, shot, frame}) => {
         <Room frame={frame} id="s2a" warm />
         <g transform={push(frame, shot.from, shot.dur, 0.03, 510, 900)}>
           <Ground ak={false} frame={frame} id="s2a" top={820} depth={235} label={false} />
-          {BACK.map((p, i) => person(p.x, 900, 1.3, p.nn, i))}
+          {BACK.map((p, i) => person(p.x, 870, 1.15, p.nn, i))}
           {FRONT.map((p, i) => person(p.x, 1040, 1.75, p.nn, i + 4))}
           <Holder id="base" x={BASEX - 10} y={1040} s={1.75} seated tone="#8C969E" sign="none" head={6 * write} bob={Math.sin(frame / 10) * 1.5} />
           <Desk x={BASEX} y={1040} s={1.75} write={write * 0.9} id="kb" />
@@ -66,8 +66,8 @@ const V3Desks: React.FC<Props> = ({film, shot, frame}) => {
           </g>
         </g>
         <g opacity={tagK}>
-          <line x1={BASEX - 10} y1={700} x2={BASEX - 10} y2={725} stroke="#C9D1D7" strokeWidth={5} />
-          <Tag x={BASEX} y={680} text="PAPER'S BASELINE" size={48} anchor="middle" color="#DDE3E8" />
+          <line x1={BASEX + 60} y1={622} x2={BASEX + 30} y2={745} stroke="#DDE3E8" strokeWidth={5} />
+          <Tag x={BASEX} y={604} text="PAPER'S BASELINE" size={48} anchor="middle" color="#DDE3E8" />
         </g>
         <PlaceName ak={false} />
         <Illo />
