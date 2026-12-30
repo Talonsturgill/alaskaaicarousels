@@ -125,6 +125,25 @@
         if (members.length < minCells) { for (t = 0; t < members.length; t++) { mask[members[t]] = 0; h[members[t]] = -1; } dropped++; }
       }
     }
+    /* o.fillKm2 (round 2): sea holes under this area that never reach the
+     * grid edge (lagoons, a z7 DEM's pits) become flat land at 1 m, so the
+     * coast, the waterlines and the gold don't scribble round them */
+    var filled = 0;
+    if (o.fillKm2) {
+      var maxCells = o.fillKm2 * (ppk * ppk) / (cell * cell);
+      var lab2 = new Uint8Array(cols * rows), st2 = new Int32Array(cols * rows);
+      for (k = 0; k < mask.length; k++) {
+        if (mask[k] || lab2[k]) continue;
+        var sp2 = 0, mem = [k], edge = false; st2[sp2++] = k; lab2[k] = 1;
+        while (sp2) {
+          var c2 = st2[--sp2], x2 = c2 % cols, y2 = (c2 - x2) / cols;
+          if (x2 === 0 || y2 === 0 || x2 === cols - 1 || y2 === rows - 1) edge = true;
+          var nb2 = [x2 > 0 ? c2 - 1 : -1, x2 < cols - 1 ? c2 + 1 : -1, y2 > 0 ? c2 - cols : -1, y2 < rows - 1 ? c2 + cols : -1];
+          for (var t2 = 0; t2 < 4; t2++) { var n2 = nb2[t2]; if (n2 >= 0 && !mask[n2] && !lab2[n2]) { lab2[n2] = 1; st2[sp2++] = n2; if (mem.length <= maxCells) mem.push(n2); } }
+        }
+        if (!edge && mem.length <= maxCells) { for (t2 = 0; t2 < mem.length; t2++) { mask[mem[t2]] = 1; h[mem[t2]] = 1; } filled++; }
+      }
+    }
     var dCells = global.AKSTACK.edt(mask, cols, rows);
     var d = new Float32Array(cols * rows);
     for (k = 0; k < d.length; k++) d[k] = mask[k] ? 0 : Math.max(0, (dCells[k] - 0.5)) * cell;
@@ -137,7 +156,7 @@
         d[k] = (src[k - cols - 1] + src[k - cols] + src[k - cols + 1] + src[k - 1] + src[k] + src[k + 1] + src[k + cols - 1] + src[k + cols] + src[k + cols + 1]) / 9;
       }
     }
-    return { cols: cols, rows: rows, cell: cell, gx0: gx0, gy0: gy0, h: h, mask: mask, d: d, ppk: ppk, dropped: dropped,
+    return { cols: cols, rows: rows, cell: cell, gx0: gx0, gy0: gy0, h: h, mask: mask, d: d, ppk: ppk, dropped: dropped, filled: filled,
       /* nearest post value at a design point */
       hAt: function (x, y) { var ii2 = Math.round((x - gx0) / cell), jj2 = Math.round((y - gy0) / cell); if (ii2 < 0 || jj2 < 0 || ii2 >= cols || jj2 >= rows) return outside; return h[jj2 * cols + ii2]; },
       dAt: function (x, y) { var ii2 = Math.round((x - gx0) / cell), jj2 = Math.round((y - gy0) / cell); if (ii2 < 0 || jj2 < 0 || ii2 >= cols || jj2 >= rows) return 1e9; return d[jj2 * cols + ii2]; } };
@@ -313,7 +332,7 @@
    * lee rim on the faces away from it. WL.shadowCut erases the grooves under
    * the shadow's footprint so the plate visibly stands above the engraving.
    * o: {off: 7, blur: 12, drop: 0.8, ambient: 0.3, amb: 26, rim: 1.4,
-   *     rimLit: 0.55, rimLee: 0.65, lip: hex} */
+   *     rimLit: 0.55, rimLee: 0.65, lip: hex, mask: a koMask that thins the rims} */
   function silhouette(plate, color, alpha, dx, dy, blur) {
     var c = document.createElement("canvas"); c.width = plate.width; c.height = plate.height;
     var x = c.getContext("2d");
@@ -335,6 +354,8 @@
     var lx = lit.getContext("2d"); lx.globalCompositeOperation = "destination-out"; lx.globalAlpha = 1; lx.drawImage(plate, rim * Math.SQRT1_2, rim * Math.SQRT1_2);
     var lee = silhouette(plate, WL.PAL.shadow, o.rimLee == null ? 0.65 : o.rimLee, 0, 0, 0);
     var ex = lee.getContext("2d"); ex.globalCompositeOperation = "destination-out"; ex.globalAlpha = 1; ex.drawImage(plate, -rim * Math.SQRT1_2, -rim * Math.SQRT1_2);
+    /* o.mask, a koMask: the rims are strokes too, so they thin round type */
+    if (o.mask) { WL.koApply(lit, o.mask); WL.koApply(lee, o.mask); }
     ctx.filter = "blur(0.6px)"; ctx.drawImage(lit, 0, 0); ctx.drawImage(lee, 0, 0); ctx.filter = "none";
     ctx.restore();
   };
@@ -404,7 +425,7 @@
     }
     return null;
   }
-  function drawGlyphs(c, el, grow) {
+  function drawGlyphs(c, el, grow, box) {
     var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), up = cs.textTransform === "uppercase";
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
@@ -419,6 +440,9 @@
         var asc = m.fontBoundingBoxAscent || fs * 0.8, desc = m.fontBoundingBoxDescent || fs * 0.2;
         var y = q.top + (q.height - (asc + desc)) / 2 + asc;
         c.lineWidth = 2 * grow; c.strokeText(g, q.left, y); c.fillText(g, q.left, y);
+        /* box: the character's own line box too, so the reserve between the
+         * cap line and the top of the box thins with the glyphs (per line) */
+        if (box) { var pv = 0.12 * fs; c.fillRect(q.left - 2, q.top - pv, q.width + 4, q.height + 2 * pv); }
       }
     }
   }
@@ -458,14 +482,16 @@
       var r = rects[i], own = o.glyphs === false ? null : ownerOf(r, els);
       if (own) owned.set(own.el, true); else shapes.push(r);
     }
-    var mk = function () { var c = document.createElement("canvas"); c.width = CW; c.height = CH; var x = c.getContext("2d"); x.setTransform(2, 0, 0, 2, 0, 0); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineJoin = "round"; x.lineCap = "round"; return [c, x]; };
+    /* the glyph masks are masks, never type on the frame: they are drawn on
+     * OffscreenCanvases and only ever subtract, as in v1 */
+    var mk = function () { var c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(CW, CH) : document.createElement("canvas"); c.width = CW; c.height = CH; var x = c.getContext("2d"); x.setTransform(2, 0, 0, 2, 0, 0); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineJoin = "round"; x.lineCap = "round"; return [c, x]; };
     var K = mk(), Wd = mk(), Sh = mk();
     var featMax = 0;
     owned.forEach(function (v, el) {
       var fs = parseFloat(getComputedStyle(el).fontSize), cr = coreF(fs), fe = featF(fs);
       featMax = Math.max(featMax, fe);
       drawGlyphs(K[1], el, cr);
-      drawGlyphs(Wd[1], el, cr + fe * 0.55);
+      drawGlyphs(Wd[1], el, cr + fe * 0.55, o.lineBox !== false);
     });
     shapes.forEach(function (r) {
       var g = r[4] == null ? 10 : r[4], cxp = r[0] + r[2] / 2, cyp = r[1] + r[3] / 2;
