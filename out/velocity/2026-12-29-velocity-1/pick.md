@@ -27,3 +27,14 @@ UAF news, the delegation's newsrooms, agency_watch, docket, coverage leads and 1
 else dated December 24th or later carries an AI element that is not told (deck No.147 DOE NPRM, deck
 No.148 observer fee, Dec 25 thaw ponds, Dec 23 NOAA substrate) or outside the window (RHTP notices Dec
 22nd, NOAA substrate Dec 22nd, FNSB Dec 17th to 21st, Petersburg Dec 14th, FY28 budget Dec 15th).
+
+## DROPPED (PHASE 4.6 runner 2, December 30th 06:50Z)
+
+claims_check PASS 15/15, but the story fails rule 1 "Fresh and Alaska AI". The regulatory text
+never says AI ("employee scheduling, or human resource administration" software); "AI human
+resources software" is the IFA's comment wording and "AI-driven management tools" is Jobs With
+Justice's, and the Department's answer is that the technologies do not change the control test.
+The only Alaska line is Q1 2025 BLS counts (729 staffing jobs, 17,400 restaurant jobs) with no
+source tying AI HR or scheduling tools to any Alaska employer or worker; the Alaska franchise count
+was killed. A national rule every state answers to, with no concrete sourced Alaska consequence.
+`velocity.py ladder --event story_failed` -> replace_story. Edition -1 needs a new story.
