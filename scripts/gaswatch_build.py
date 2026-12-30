@@ -1406,11 +1406,28 @@ def self_test():
             "license_label": "CC BY 4.0", "attribution": "Alaska AI",
             "publisher": "Alaska AI", "spatial_coverage": "Alaska",
             "docket_item_id": "enstar-cook-inlet-gas-storage"}
+    # The template is the newest VERIFIED day, never live[-1]. A failed fetch
+    # appends an unverified record that carries no reconciliation block, and on
+    # December 28th, 2026 that record became live[-1]: this test died on a
+    # KeyError before the collector ran, and every scheduled collection after
+    # it aborted, so a CINGSA posting went unread.
+    template = latest_verified(live) or live[-1]
+    check("the stretched series template is a verified day with a "
+          "reconciliation block, whatever the newest record is",
+          bool(template.get("verified")) and "reconciliation" in template,
+          f"template {template.get('date')}, newest {live[-1].get('date')} "
+          f"verified={bool(live[-1].get('verified'))}")
+    tail_unverified = [dict(live[-1], verified=False, reconciliation=None)]
+    tail_unverified[0].pop("reconciliation")
+    check("and an unverified newest record does not move the template",
+          latest_verified(live + tail_unverified) is not None
+          and "reconciliation" in latest_verified(live + tail_unverified),
+          "an unverified tail with no reconciliation block is skipped")
     stretched = []
     for days in (2, 15, 60):
         sim, inv = [], 6_100_000
         for i in range(days):
-            r = _copy.deepcopy(live[-1])
+            r = _copy.deepcopy(template)
             r["date"] = (date(2026, 8, 5) + timedelta(days=i)).isoformat()
             inv += 37_311 if i % 3 else -52_907
             r["cingsa"]["inventory_mcf"] = inv
