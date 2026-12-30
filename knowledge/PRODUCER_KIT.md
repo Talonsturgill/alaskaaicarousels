@@ -1,4 +1,4 @@
-Generated from source on 2026-12-17, with the refusals producers met since added by each run's Phase 12. If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
+Generated from source on 2026-12-17, with the refusals producers met since added by each run's Phase 12 (last 2026-12-29, each checked against the script it names). If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
 
 # PRODUCER_KIT
 
@@ -42,14 +42,15 @@ Edition ids for velocity are `<Alaska date>-velocity-1`, `-2`, `-3`. An id must 
 | `status EDITION` | | 0, prints JSON |
 | `approved EDITION` | | 0 only when cleared to render |
 | `revoice EDITION --to voice\|beats\|brief --why "..." [--lines N]` | `--lines` defaults to all | 0 or 1 |
-| `cut EDITION VIDEO --score cut_score.json [--stem S] [--transcript T] [--voice-only V]` | transcript is JSON `{text}`, a word list `[{word}]`, or plain text | 0 on pass or cap release, else 1 |
+| `cut EDITION VIDEO --score cut_score.json [--stem S] [--transcript T] [--voice-only V]` | transcript is JSON `{text}`, a word list `[{word}]`, or plain text. Never run it without the judge's `--score` (section 2, cut) | 0 on pass or cap release, else 1 |
 | `verdict VIDEO` | | 0 `pass`, 1 `NO VERDICT` |
 
-`status` prints round, attempt, debate_round, cut_round, review_round, round_cap, revoices, suspicious, panel and a `next` text that names the next step.
+`status` prints round, attempt, debate_round, cut_round, review_round, round_cap, revoices, suspicious, panel and a `next` text that names the next step. `round_cap` can print 2 (or 1) on a velocity film, not 3: section 2, Constants.
 
 ### reel_voice.py
 
-- `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json --film` prints `clean, N words` and exits 0, or prints problems and exits 1. Without `--film` the film rules (L3, H3) are skipped.
+- `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json --film` prints `clean, N words` and exits 0, or prints problems and exits 1. `--lint` takes the narration.json path as its value (`--lint FILE --film`), never a bare flag. Without `--film` the film rules (L3, H3) are skipped.
+- `scripts/voice_takes.py` caches takes in its job folder's own `takes/`, not in `.tmp/reel-voice`, so pointing it at a NEW folder voices every line again and pays for each one (December 29th: 6 takes wasted, booked "untagged"). Reuse the job folder that already holds the takes, or take the seconds from `deck_reel.py --measure`, which reads the shared cache.
 - `reel_voice.spent(tag)` returns `(post_takes, run_takes)` read from `out/paid/voice_budget.json[run_id][tag]`. `run_id` is `PAID_RUN_ID` if set, else the contents of `out/paid/RUN_ID`. The tag is the narration folder name, which is the edition for `out/velocity/<edition>/narration.json`.
 - Budget. 18 paid takes per post (`TAKES_PER_POST`), 60 per run (`TAKES_PER_RUN`), 3 attempts per line. Takes already in `.tmp/reel-voice/<digest>.wav` are free (digest is sha256 of voice and prompt, first 20 hex). The room computes `voice_budget_left = min(18 - post, 60 - run)`.
 - Exit codes when voicing. 5 is budget spent (`BUDGET_EXIT`), 3 is no voice available.
@@ -60,6 +61,7 @@ Edition ids for velocity are `<Alaska date>-velocity-1`, `-2`, `-3`. An id must 
 - Exit 5 with `GEMINI BUDGET SPENT`, exit 3 with `NO VOICE`.
 - `--music-plan SECONDS --edition E --lane L [--no-log]` prints the chosen track's beat grid. `video_kit.py music` calls this for you. `--lane` is required here, in a `--film` mix and in `video_kit.py music` and `voice` (2026-12-28; it defaulted to velocity, so deck Reels logged under velocity). `--no-log` reads the post's logged track and writes nothing.
 - `--square-of TALL.mp4 --square-out SQ.mp4 [--square-window Y:H]` cuts the LinkedIn square from a film deck_reel already voiced and sealed, in any window (default 70:1220, at least 1080 rows inside the film), and writes `SQ.mp4.reel.json` from the film's facts. It pays no voice and logs no music. `--square-window` also works with `--film --square-out` and `video_kit.py voice --square-out`. Never cut a square by hand: a square with no sidecar of its own is refused on LinkedIn, X and Telegram.
+- A window of exactly 1080 rows is cut 1:1 with no blurred side bars; a taller window (the default 1220) is scaled down and gets blurred bars at the sides. `--square-window 168:1080` (rows 168 to 1248) keeps the T4 safe zone and the caption rect y 1130 to 1234 whole with no bars (December 29th, velocity-3).
 - A plan `music.fade_s` of 0 means no fade (a 20 ms declick); only a missing fade_s takes the 2.2 s default.
 - A wrong play in the music log is corrected, never pushed by hand: `python3 scripts/music_log.py replace --lane L --edition E --track T` (the post played T) or `music_log.py drop --lane L --edition E` (a play filed under the wrong post).
 - `--voice-only-out V.mp4` with `--film` writes the Pinterest cut in the same run (2026-12-27): the silent film under the voice stem `<out>.voice.flac`, no music, sfx or credit, sound and motion checked, `<V>.reel.json` on a pass. Before that it wrote nothing in film mode. Never run `--film` a second time to get a cut: every run without `--no-log` picks a track and logs a music play (December 27th logged a stray play that way, and the log has no correction). `video_kit.py voice` passes `--voice-only-out` through.
@@ -93,7 +95,7 @@ FPS 30. | Subcommand | Args | Does |
 | `still` | `--engine E --film F --frames 0,90 --out DIR` | Writes `fNNNN.png` and `index.json`. |
 | `index` | `--dir DIR [--film F]` | Indexes stills. |
 | `render` | `--engine E --film F --out V.mp4 [--concurrency 4]` | Muted h264, crf 18. |
-| `voice` | `--film V.mp4 --silent --copy C --out OUT [--lane velocity] --edition E [--no-log] [--square-out SQ.mp4] [--voice-only-out VO.mp4]` | Runs deck_reel `--film` with the plan's line starts and sfx (`sfx_kit.events_from_plan`). `--no-log` only for animatics. |
+| `voice` | `--film film.json --silent silent.mp4 --copy C --out OUT --lane L --edition E [--no-log] [--square-out SQ.mp4] [--square-window Y:H] [--voice-only-out VO.mp4]` | `--film` is prep's film.json (it reads `starts` and the plan), `--silent` is the silent render. Runs deck_reel `--film` with the plan's line starts and sfx (`sfx_kit.events_from_plan`). `--no-log` only for animatics. |
 | `music` | `--plan P --edition E [--lane velocity] [--voice voice_timing.json] [--no-log]` | Picks and logs a track, rewrites plan.music, snaps cuts with `--voice`. |
 
 `prep` refuses when any of these hold.
@@ -105,9 +107,15 @@ FPS 30. | Subcommand | Args | Does |
 - `geo_check.kit_problems` (section 6, maps).
 - A kit event keyed to a word the line does not say, or a repeated word without `occurrence`.
 
+Two timing traps around `prep` (December 29th, deck Reel No.148).
+
+- Take versus line span. prep lays each take at the plan line's `start_s` and refuses when the take runs past `end_s + 0.15` ("line l1 runs 5.77s from 0.15s, past its end_s 5.73"), while validate holds `end_s` to the last word's end within 0.10. A take with trailing air longer than the word span can't meet both where it sits. Move the line's `start_s` earlier (validate allows 0.10 off the locked words) so the take ends inside `end_s + 0.15`.
+- Word drift. prep times words with its own energy alignment of each take, not the room's locked word times, and it drifted up to 0.79 s from the heard onsets ("buyers" 3.26 s against 2.87 s). The picture, the visemes and the captions follow film.json. After EVERY prep, compare `video_kit.py timing --film film.json` against `room/voice_timing.json` `words` (placed at each plan line's start) and re-time film.json's words where they drift, before any still or render.
+- Every line needs `take + 0.30 s` before the next line's start, and the last line needs `take + 0.30 s + 1.0 s` (about 1.3 s) before the film's end, or `voice` refuses "line N needs Xs, its scene gives Ys" (deck_reel film mode: each scene ends at the next start, the last at length minus 1.0 s). L1 also wants the last shot to end at most 2.0 s after the last word, so plan a tail of 1.3 to 2.0 s.
+
 ### Other scripts
 
-- `python3 scripts/motion_check.py VIDEO [--kind film] [--sheet] [--no-record]`. Exit 0 pass, 1 fail, 2 unreadable.
+- `python3 scripts/motion_check.py VIDEO [--kind film] [--sheet SHEET.jpg] [--no-record]`. `--sheet` takes a file path (default `<video>.sheet.jpg` when left out); a bare `--sheet` is an argparse error. Exit 0 pass, 1 fail, 2 unreadable.
 - `python3 scripts/sound_check.py VIDEO [--voice STEM] [--narration N.json] [--voice-only] [--no-record]`.
 - `python3 scripts/geo_check.py plot --projection '<json>' --place Kenai [--place ...]`, and `geo_check.py check map.json`.
 - `python3 scripts/pinterest_pins.py compose --hero pin_art.png --title "..." [--number N] [--number-label L] [--kicker K] [--crop x0,y0,x1,y1] --out pin.jpg`.
@@ -119,7 +127,7 @@ FPS 30. | Subcommand | Args | Does |
 
 Rounds run in this order. brief, beats, voice, plan, animatic, room, render, cut, passed. Each submit refuses outside its round.
 
-Constants. BAR 85. Round cap 3 for velocity (`ROUND_CAPS`). DEBATE_CAP 3. REVOICE_CAP 2. PREFLIGHT_TRIES 3. `ROOM_HOURS["velocity"] = 3.0` sets `deadline_utc` at init. Past the deadline the cap drops to the current review round. PACE_WPM 160 to 185. VELOCITY_MAX_S 35.0.
+Constants. BAR 85. Round cap 3 for velocity and the deck Reel (`ROUND_CAPS`). DEBATE_CAP 3. REVOICE_CAP 2. PREFLIGHT_TRIES 3. `ROOM_HOURS["velocity"] = 3.0` sets `deadline_utc` at init. Past the deadline the cap drops to the current review round (at least 1). Once review has spent ten percent of the run (or the deck flow critic's reserve applies, three points under), the cap drops to the current review round but never under the lane floor, 2 for velocity, so `status` prints `round_cap 2` (December 29th, velocity-1 and -3). Read `round_cap` from `status`, never from this line. PACE_WPM 160 to 185. VELOCITY_MAX_S 35.0.
 
 ### init
 
@@ -178,9 +186,12 @@ Allowed in round plan, room, render or cut. Runs `scene_plan.validate` against t
 
 Writes animatic.json, moves to room.
 
+- An animatic is always the WHOLE film: render every frame of the plan's `length_s` (a partial or sampled render fails the 0.5 s duration rule) and run sound and motion on it yourself before you submit.
+- The first animatic the room accepts for a plan sha is the one it keeps. A second render of the same plan, even a repaired one, is refused ("already measured"), and room/animatic.json keeps the first sha (December 29th: the deck Reel's overflowing-tag animatic stayed on record). Check full-size stills of the animatic before you submit it, or change the plan (its sha) to measure again.
+
 ### notes (reviewers write them, for reference)
 
-Each note has `premortem`, `agent`, rubric ids, `where` and `evidence`. The fact-checker writes FACT notes only. On the first look, if every reviewer returns zero notes, the critics rerun with `strict: true` (suspicious agreement).
+Each note has `premortem`, `agent`, rubric ids, `where` and `evidence`. A note's `rubric` must be one id the room knows, or the whole file is refused: a playbook id (a letter H, S, P, C, M, R, A, T, L or D and its number, such as H2, P4, T4, D2), FACT, LAW<n>, HOUSE, or a rubric key from the table below (hook_test, pace_pause...). "detector 2" is read as D2 and "P2 (clarity)" as P2; a word such as "clarity" or a critic's own numbering (c2, c14) is refused. The fact-checker's notes must each carry `rubric: "FACT"`, or the file is refused ("the fact checker's notes are FACT flags only"). On the first look, if every reviewer returns zero notes, the critics rerun with `strict: true` (suspicious agreement).
 
 ### submit debate (you write it as director)
 
@@ -240,6 +251,7 @@ Allowed from plan, animatic, room, render or cut. Needs `--why`, fewer than 2 re
 - Sound check, motion check, duration within 0.5 s of the plan.
 - Transcript match at least 0.9 (`reel_voice.match`, faster-whisper or the takes' heard text).
 - `score.video_sha256` must equal the video's sha256. No score gives a JUDGE fix.
+- Never run `cut` without the judge's score. Since December 30th (36965fa9d) a scoreless run spends no review round and its cut is never the one released at the cap, but it still adds a cut record and tells you nothing the checks below don't. On the December 29th run a scoreless check run spent a round (round_cap 2, so the next look was already the cap) and its unjudged cut, with a clipped card, outranked a judged 80-point cut. Run sound_check and motion_check yourself, hand the cut to the orchestrator, and let `cut` run once, with `--score`.
 - `--voice-only V` also checks that music-free cut (sound with voice_only, motion, within 0.3 s of the length).
 - `--square S` checks the square cut (sound, motion, within 0.3 s of the length) and records its verdict with the film's. Pass it on every velocity cut: LinkedIn, X and Telegram post the square cut and the helper refuses a file with no verdict of its own (December 16th, 2026).
 - Passes, or at the round cap releases the best cut (fewest hard fails, then fewest fixes, then most points, then latest).
@@ -329,7 +341,7 @@ Hard fails (any one fails the preflight).
 
 - Every hard fail from `scene_plan.validate`, reported as `plan: ...`.
 - M5. One composition holds more than 40 percent of the animatic (with `--animatic`).
-- FACT. A number in `text_on_screen` that is neither spoken nor in claims. Claims file shape is `{"claims": [{"value", "verbatim", "claim"}]}`. twice, double and half count as 2, thrice and triple as 3.
+- FACT. A number in `text_on_screen` that is neither spoken nor in claims. Claims file shape is `{"claims": [{"value", "verbatim", "claim"}]}`. twice, double and half count as 2, thrice and triple as 3. Only digits count as spoken: a line that says "five" does not clear a label "5" unless a claim carries the digit, so spell the number on screen (FIVE EM PROJECTS, not 5 EM PROJECTS; December 29th).
 - T1. A caption card splits a number across two cards within a line.
 
 ---
