@@ -22,12 +22,26 @@ def w(li, word, occ=1):
     raise KeyError((li, word))
 
 
+RT = json.load(open(E / "real_timing.json"))  # prep's word times: the ones the captions and the picture use
+
+
+def rw(li, word, occ=1):
+    """The word's time in the rendered film (prep's timing), used for every action, label and sound."""
+    n = 0
+    for x in RT["lines"][li]["words"]:
+        if x["w"].lower().strip(".,;:!?") == word.lower().replace("sitkas", "sitka's").replace("thats", "that's"):
+            n += 1
+            if n == occ:
+                return round(x["s"], 3)
+    raise KeyError(("rt", li, word))
+
+
 def r(x):
     return round(x, 3)
 
 
 length = 29.3  # last word ends 27.94; deck_reel needs the last line + 0.3 s + 1.0 s of tail
-starts = {"s1a": 0.0, "s1b": 2.60, "s2a": 5.13, "s2b": 6.75, "s3a": 10.70, "s3b": 12.70,
+starts = {"s1a": 0.0, "s1b": 2.30, "s2a": 5.13, "s2b": 6.70, "s3a": 10.70, "s3b": 12.90,
           "s4a": 17.50, "s4b": 19.90, "s5a": 23.55, "s5b": 25.20}
 order = list(starts)
 plan_in = Path(sys.argv[1]) if len(sys.argv) > 1 else None
@@ -40,10 +54,14 @@ if plan_in and plan_in.exists():
                 starts[s["shot_id"]] = s["start_s"]
 
 
+for _k in list(starts):
+    starts[_k] = round(round(starts[_k] * 30) / 30, 4)
+
+
 def dur(sid):
     i = order.index(sid)
     end = starts[order[i + 1]] if i + 1 < len(order) else length
-    return r(end - starts[sid])
+    return round(end - starts[sid], 4)
 
 
 def sfx(what, at, why, kind, gain=-27):
@@ -60,7 +78,7 @@ def lab(i, carries, text=None, at=None):
 
 
 def ch(cast, words, verb, li, obj, obs, why, occ=1, entrance="E1"):
-    return {"cast_id": cast, "acts_on_words": words, "verb": verb, "peak_s": w(li, words.split()[-1], occ),
+    return {"cast_id": cast, "acts_on_words": words, "verb": verb, "peak_s": rw(li, words.split()[-1], occ),
             "objective": obj, "obstacle": obs, "entrance": entrance, "entrance_why": why}
 
 
@@ -68,7 +86,7 @@ def shot(sid, purpose, sees, adds, who, verb, word, li, chars=(), props=(), angl
          why_cam="", carry="", sound=(), cap="", hold=None, framing=None, occ=1):
     d = {"shot_id": sid, "start_s": starts[sid], "duration_s": dur(sid), "purpose": purpose,
          "what_the_viewer_sees": sees, "what_it_adds_beyond_the_words": adds,
-         "action": {"who": who, "verb": verb, "peak_s": w(li, word, occ), "peak_word": word},
+         "action": {"who": who, "verb": verb, "peak_s": rw(li, word, occ), "peak_word": word},
          "characters": list(chars), "props_and_labels": list(props),
          "camera": {"angle": angle, "move": move, "motivated_by": why_cam, "easing": "inOut"},
          "carry_into_next_cut": carry, "transition": "cut", "sound": list(sound), "caption_chunk": cap,
@@ -93,22 +111,21 @@ shots = {
              "resident", "flips her porch switch", "homes", 0,
              chars=[ch("resident", "homes", "flips her porch switch", 0, R_OBJ, R_OBS,
                        "Already on her porch with her hand at the switch when the film opens")],
-             props=[lab("lbl-range", "one hundred to three hundred homes", "100 TO 300 HOMES", w(0, "three")),
-                    lab("lbl-stake", "homes can run", "HEAT, LIGHT, POWER", w(0, "can")),
+             props=[lab("lbl-range", "one hundred to three hundred homes", "100 TO 300 HOMES", rw(0, "three")),
+                    lab("lbl-stake", "homes can run", "HEAT, LIGHT, POWER", rw(0, "can")),
                     lab("street", "homes")],
              angle="wide", move="slow push", why_cam="Drawing the eye to her lit door",
              carry="The glow keeps running down the street across the cut into the rows of homes.",
-             sound=sfx("light switch click", w(0, "homes"), "Her switch is the first thing that acts.", "tick", -26),
+             sound=sfx("light switch click", rw(0, "homes"), "Her switch is the first thing that acts.", "tick", -26),
              cap="100 to 300 homes"),
         shot("s1b", "Shows the unit the draft measures in: one megawatt block feeding a whole neighborhood",
              "Rows of lit homes recede toward the ridge; one power block marked 1 MW drops into its slot on 'megawatt' and its glow runs out along the lines through every row; SITKA DRAFT ORDINANCE, FINDING B seats as the source.",
              "Where the number comes from: Finding B of Sitka's draft ordinance, and what one block feeds.",
              "1 MW block", "drops into its slot and lights the rows", "megawatt", 0,
              props=[lab("block", "one megawatt", "1 MW"), lab("lbl-range2", "one hundred to three hundred homes", "100 TO 300 HOMES"),
-                    lab("lbl-src", "Sitka's draft law finds", "SITKA DRAFT ORDINANCE, FINDING B", w(0, "sitkas"))],
+                    lab("lbl-src", "Sitka's draft law finds", "SITKA DRAFT ORDINANCE, FINDING B", rw(0, "sitkas"))],
              angle="overhead", move="slow crane down", why_cam="Following the glow from the block out to the rows",
              carry="The warm glow of the rows becomes the lamp over her kitchen table.",
-             sound=sfx("heavy block seats", w(0, "megawatt"), "The block landing is the number's weight.", "hit", -27),
              cap="One megawatt", framing="wide"),
     ],
     "l2": [
@@ -126,7 +143,7 @@ shots = {
              "Far across dark water, cranes swing and windowless data center halls rise one after another along a shore with no Sitka in sight; NO SITKA PROJECT NAMED seats on 'draft'.",
              "The growth is elsewhere: the draft names no Sitka project and no company.",
              "cranes", "raise data center halls one after another", "building", 1,
-             props=[lab("halls", "building data centers"), lab("lbl-none", "the draft says", "NO SITKA PROJECT NAMED", w(1, "draft"))],
+             props=[lab("halls", "building data centers"), lab("lbl-none", "the draft says", "NO SITKA PROJECT NAMED", rw(1, "draft"))],
              angle="wide", move="slow truck right", why_cam="Following the line of halls as they rise",
              carry="The camera's rightward truck carries into the map's drift toward Sitka.",
              cap="Rapid growth, the draft says", hold="The halls keep rising while the source note seats."),
@@ -136,8 +153,8 @@ shots = {
              "Alaska drawn in code; a pin drops on Sitka on 'Sitka's', then a closed ring draws around it on 'island' with no line leaving it; ISLANDED MICROGRID seats.",
              "Where Sitka sits, in Southeast Alaska, and that its grid ties to no other: the draft's own word, microgrid.",
              "grid ring", "closes around Sitka", "island", 2,
-             props=[lab("akmap", "Sitka's grid"), lab("pin-sitka", "Sitka's", "SITKA", w(2, "sitkas")),
-                    lab("lbl-iso", "an island", "ISLANDED MICROGRID", w(2, "island") + 0.28)],
+             props=[lab("akmap", "Sitka's grid"), lab("pin-sitka", "Sitka's", "SITKA", rw(2, "sitkas")),
+                    lab("lbl-iso", "an island", "ISLANDED MICROGRID", rw(2, "island") + 0.28)],
              angle="overhead", move="slow push", why_cam="Closing on Sitka as the ring draws",
              carry="The ring's glow carries into the loop line that runs from the dam.",
              cap="Sitka's grid, an island", framing="overhead"),
@@ -146,11 +163,11 @@ shots = {
              "All the power comes from the dam on one loop, and the data center is a dashed possibility, not a building.",
              "dam turbine", "spins as the spillway pours", "hydro", 2,
              props=[lab("dam", "all on hydro"), lab("loop", "Sitka's grid"),
-                    lab("outline", "one data center"), lab("lbl-could", "could", "COULD", w(2, "could")),
-                    lab("lbl-poss", "what homes need", "A POSSIBILITY, NOT A PROJECT", w(2, "need"))],
+                    lab("outline", "one data center"), lab("lbl-could", "could", "COULD", rw(2, "could")),
+                    lab("lbl-poss", "what homes need", "A POSSIBILITY, NOT A PROJECT", rw(2, "need"))],
              angle="wide", move="slow pull back", why_cam="Widening from the dam to take in the loop and the homes it feeds",
              carry="The drifting sparks run toward the right edge as the cut lands on the clerk's counter.",
-             sound=sfx("turbine hum swells", w(2, "hydro"), "The dam is the island's only power.", "rumble", -29),
+             sound=sfx("turbine hum swells", rw(2, "hydro"), "The dam is the island's only power.", "rumble", -29),
              cap="All on hydro", hold="The loop holds while the dashed outline draws and the sparks drift.",
              framing="wide"),
     ],
@@ -164,7 +181,7 @@ shots = {
              props=[lab("form1", "data center permit", "DATA CENTER PERMIT"), lab("stamp1", "pause", "PAUSED")],
              angle="medium", move="slow push", why_cam="Moving in on her hands as the stamp falls",
              carry="The stamped form slides right across the counter as the cut lands closer on her.",
-             sound=sfx("rubber stamp on paper", w(3, "pause"), "The pause lands as a stamp.", "stamp", -25),
+             sound=sfx("rubber stamp on paper", rw(3, "pause"), "The pause lands as a stamp.", "stamp", -25),
              cap="Pause each permit"),
         shot("s4b", "Shows the pause reaching even a request for power, and how long it runs",
              "Closer on the clerk: an ELECTRIC SERVICE REQUEST form; her stamp comes down on 'power', PAUSED inside its border; behind her a twelve-part ring fills on 'twelve' and 12 MONTHS seats.",
@@ -173,10 +190,10 @@ shots = {
              chars=[ch("clerk", "power", "stamps the electric service request", 3, K_OBJ, K_OBS,
                        "Carried across the cut at the same counter, the next form already under her hand")],
              props=[lab("form2", "a request for power", "ELECTRIC SERVICE REQUEST"), lab("stamp2", "power", "PAUSED"),
-                    lab("ring", "twelve months", "12 MONTHS", w(3, "twelve"))],
+                    lab("ring", "twelve months", "12 MONTHS", rw(3, "twelve"))],
              angle="close", move="slow push", why_cam="Holding close on her hands and the ring behind",
              carry="The ring's last segment lights as the cut opens on the chamber.",
-             sound=sfx("second stamp", w(3, "power"), "The second filing gets its own stamp.", "stamp", -26),
+             sound=sfx("second stamp", rw(3, "power"), "The second filing gets its own stamp.", "stamp", -26),
              cap="Even a request for power", hold="The ring fills and holds on 12 MONTHS."),
     ],
     "l5": [
@@ -186,7 +203,7 @@ shots = {
              "member", "lifts the draft off the dais", "decides", 4,
              chars=[ch("member", "decides", "lifts the draft off the dais", 4, M_OBJ, M_OBS,
                        "Already seated at the dais with a hand on the draft when the cut lands")],
-             props=[lab("agenda", "the Assembly", "DEC. 29 AGENDA, FIRST READING", w(4, "assembly")), lab("gavel", "decides")],
+             props=[lab("agenda", "the Assembly", "DEC. 29 AGENDA, FIRST READING", rw(4, "assembly")), lab("gavel", "decides")],
              angle="medium", move="slow push", why_cam="Leaning toward the draft in the member's hands",
              carry="The draft's page lifts out of frame and the cut lands on the paper on her door.",
              cap="The Assembly decides"),
@@ -196,11 +213,11 @@ shots = {
              "resident", "circles the date on her notice", "twelfth", 4,
              chars=[ch("resident", "twelfth", "circles the date on her notice", 4, R_OBJ, R_OBS,
                        "Already on her porch with the marker at the notice when the cut lands")],
-             props=[lab("street", "the draft"), lab("lbl-final", "final reading", "FINAL READING", w(4, "final")),
-                    lab("notice", "January twelfth", "JAN. 12", w(4, "january"))],
+             props=[lab("street", "the draft"), lab("lbl-final", "final reading", "FINAL READING", rw(4, "final")),
+                    lab("notice", "January twelfth", "JAN. 12", rw(4, "january"))],
              angle="wide", move="hold", why_cam="Holding still on the street for the payoff",
              carry="The street, the porch and her lit house are frame 0's, so the film loops.",
-             sound=sfx("marker squeak and chime", w(4, "twelfth"), "The circled date is the answer the film ends on.", "chime", -27),
+             sound=sfx("marker squeak and chime", rw(4, "twelfth"), "The circled date is the answer the film ends on.", "chime", -27),
              cap="Final reading, January 12th", hold="Payoff hold on the circled date and the lit street to the last frame."),
     ],
 }
@@ -229,9 +246,9 @@ plan = {
     "proposition": "Sitka's draft law finds one megawatt runs 100 to 300 homes, so on an island grid run all on hydro it would pause data center permits for 12 months, and the Assembly decides.",
     "payoff_frame": "The resident circles JAN. 12 on the notice by her door on the lit street from frame 0, and the street holds.",
     "hook_question": "Why would Sitka pause data centers?",
-    "hook_answered_at_s": w(2, "could"),
+    "hook_answered_at_s": rw(2, "could"),
     "voice": {"sha256": T["voice_sha256"], "timing": f"out/{ED}/room/voice_timing.json", "lead_s": T["lead_s"], "gap_s": T["gap_s"]},
-    "stake": {"words": "one hundred to three hundred homes", "on_screen_s": w(0, "homes"), "shot_id": "s1a"},
+    "stake": {"words": "one hundred to three hundred homes", "on_screen_s": rw(0, "homes"), "shot_id": "s1a"},
     "protagonist": {"cast_id": "resident", "named_in_line": "l1", "objective": R_OBJ, "obstacle": R_OBS},
     "cast": [{"cast_id": "resident", "role": "A Sitka resident whose home runs on the island's hydro grid, drawn for this story without a likeness", "named_in_line": "l1", "named_words": "homes"},
              {"cast_id": "clerk", "role": "A Sitka city clerk who would apply the draft's pause at the counter, no real likeness", "named_in_line": "l4", "named_words": "permit"},

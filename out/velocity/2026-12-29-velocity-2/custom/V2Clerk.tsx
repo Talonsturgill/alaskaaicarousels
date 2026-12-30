@@ -81,7 +81,7 @@ const V2Clerk: React.FC<Props> = ({film, shot, frame}) => {
     const tF = wf(film, 'l4', 'twelve');
     const F = {x: 196, y: 900, w: 560, h: 224};
     const enter = fromK(frame, shot.from, 0.45, EASE.decel); // the form is still sliding in under her hand at the cut
-    const fx = lerp(-160, 0, enter);
+    const fx = lerp(-60, 0, enter);
     const contact = {x: F.x + F.w / 2 + 10 + fx, y: F.y + F.h - 64};
     const down = landK(frame, wF, 0.22, EASE.accel);
     const up = fromK(frame, wF + 3, 0.35);

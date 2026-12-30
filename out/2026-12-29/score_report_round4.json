@@ -1,0 +1,160 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I re-read post_copy, first_comment, instagram_caption, document_title, the search fields and every slide string in out/2026-12-29/copy.json, plus caption.txt, and checked all 9 renders by eye. The only dashes are ASCII hyphens: Alaska-wide, round-weight, non-pelagic, HOOK-AND-LINE, EX-VESSEL, NON-PELAGIC. I found no U+2013 or U+2014."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "I found no emoji in the copy, caption or first comment. The gold four-point star after ALASKA.AI on 09 is drawn canvas art (the brand Polaris), not an emoji glyph."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "Every slide carries claim_ids. The new 01 subline is bound to C72, C03 and C01, and 08 carries C03, C09 to C18, C70, C71, C76 and C77. claims_used covers C01 to C18, C65 to C72, C76 and C77. Census results: copy_sync PASS on 74 strings, aggregate PASS 8/8, dossier_check 9/9. The killed-claim binds hold: no 'EM cameras', no 'every landing', and per-pound wording appears only under the ROUND WEIGHT header with 'round-weight' on both fee lines."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "I transcribed each render. 01: '1.65 / percent. / The 2027 observer fee notice / says AI. It means a place.' plus UNALASKA, DUTCH HARBOR, 01 / 09. 02: 'Halibut $9.05. Sablefish $2.33.' and '...They take effect January 1st, 2027. The bill doesn't.' 03: 'The bill for 2027 landings comes in 2028.' and 'JANUARY 1ST, 2027' (now on one line), 'JANUARY 15TH, 2028', 'FEBRUARY 15TH, 2028', BRISTOL BAY, PORT MOLLER. 04: 'The fee notice's only AI is the Aleutian Islands.' and 'AI = Aleutian Islands subarea'. 05: 'In the plan's words, EM here usually means video.' 06: the verbatim plan title in quotes and 'ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.' 07: '\"Pending availability of staff resources.\"' 08: card values $0.12 / $0.10 / $0.11 and $0.37 / $0.38 / $0.31, the HALIBUT and SABLEFISH lines, and the fee line with 'round-weight' twice. 09: 'Save the 2027 price card.' All of it matches copy.json. Quote marks: the census reports only straight U+0022 and U+0027. The comma-shaped apostrophes in Manrope body text ('doesn't', 'year's', 'NMFS's', 'it's') are how that face draws U+0027, so they are not a finding."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "machine_qa shows 0 fails and every fit is n/n lines. The 04 and 05 warns are 78 and 147 px2 of hairline coast ink near headline line 2, and the glyphs are intact. Minor touches, none clipping: a coastline passes behind the '/' of '03 / 09' and a small islet sits beside '05 / 09'. SELDOVIA on 08 is fully drawn above the footer. The 03 track labels now sit on the dark reserve."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "Headlines and body are near-white on navy at L* 5 to 17. The worst primary case is the 05 body over the engraved relief (about #1A2A40 behind white), well above 4.5:1. The 07 headline and body now sit on the lower-key sky gradient, not the plaster. Low-contrast items are secondary furniture only (footer URL, coordinates, KACHEMAK BAY)."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "assemble_report.json reports 9 slides."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "machine_qa is WARN with 0 fails and 4 warns. assemble_report.json shows pdf_mode 'vector', 22.18 MB (22181864 bytes), title 'NMFS Prices the 2027 Observer Fee, AI Waits on Staff'."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "selection.md puts No.127 (final ADP) at 32 days and No.115 at 46 days. No.136 (December 8th, EM review backlog) is a soft overlap on a different subject. The new dated action is FR Doc. 2026-26456, the 2027 standard prices, published December 29th. The cover kicker reads UPDATE and the deck is framed as an UPDATE of No.127 and No.115."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The last four are No.144 field-year time-slice, No.145 annunciator ledger, No.146 clear sheet over the land and No.147 one cased line across the short day. This hero is plan-view waterline windows on one conic with a gold 1.65 isoline. That is close to 146 and 147 (navy DEM plus a gold line) but not identical. bespoke PASS: median pairwise similarity 0.111, max pair 0.221, drawn share 90 percent."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "caption_check --copy PASS and word_ban PASS. By eye I found no 'gap', 'matters', 'pattern' or 'cannot'. Ordinal dates drop the year except where it does work (2027 and 2028 dates, and the citation stamp in the first comment)."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "There are exactly 3 hashtags: #NorthPacificFisheries #ElectronicMonitoring #AlaskaFisheries. The post body has no URL; the URLs are only in first_comment."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "No lorem, TODO or unfinished mark appears on any render or in any reader-facing field. The first comment prints 'December 2026' for the ADP rather than inventing a day. All nine frames are fully rendered, including the 07 akthree scene."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The round 3 defect is fixed. The new subline 'The 2027 observer fee notice / says AI. It means a place.' gives the huge '1.65 / percent.' a named tension that sets up the turn, and the break is clean. One focal number sits above the gold-ringed Unalaska relief. It reads at the 432 px thumb and is visibly Aleutian without cliche. It falls short of 10 because the number alone still has no object at thumb distance, and the payoff needs the subline, which drops to small text in the feed thumb."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The beats are clean. 02 pays instantly with the prices. 02's loop 'The bill doesn't.' feeds 03 'So what does that fee pay for?', which turns on 04 (AI = Aleutian Islands). After that come 05 EM is video, 06 the AI project, 06 'Read the clause in front of the list.', 07 the clause and 'What is set fits on one card.', then 08 the card and 09 save. The contact sheet reads as one Unalaska-to-Cordova traverse. Soft spots: 05 and 06 are two half-beats that could merge, and the tonal plateau (8 of 9 frames at L* 5.4 to 12.2) flattens the rhythm of the sequence."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7.5,
+   "weight": 0.16,
+   "notes": "Real gains from the craft cycle. 03 now has a feathered reserve with the track and scale bar clear. 07's plaster no longer blows out: lower key, fog and horizon haze, and the ridges have more grade. 08 has a crisp Kachemak coast with the Homer Spit and a hairline top band. The core stays strong: crisp waterline fields, DEM relief on 01, 02 and 04, 05's engraved burin lay, 09's hillshade. What still holds it under 8: 06's lower 45 percent (y 1100 to 1800 at 1600 scale) is still sparse, faint isobath blobs with the five rings floating at the bottom, a dead zone in the breather frame. 07's gold waterline is cut hard at the frame line (x about 1510) while the terrain bleeds to the edge, and in places it floats off the relief edge. 08's flanking terraces still read as worm-like noise bands. The deck-wide tonal plateau remains."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The art carries the story's numbers. The gold line is the 1.65 isoline. 03's track is true-day scaled (February 15th, 2028 at day 410). 08's bars share one cents scale. 06's five rings are the five pending projects. 04 literally maps 'AI' onto the Aleutian chain with the subarea box. A stranger would guess North Pacific fisheries money and the AI pun. Weaker: 05 has no visual anchor for 'video', and 07's Kodiak relief doesn't show 'pending staff'."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "Named geography runs through every frame: Unalaska, Dutch Harbor, Unimak, Shishaldin, Port Moller, Bristol Bay, Kodiak, Homer, Seldovia, Kachemak Bay, Cordova, Prince William Sound. Coordinates and scale bars pass the geo asserts. The deck names the CFEC files, the IFQ Buyer Report and gear-split groundfish prices a partial-coverage skipper would keep. Minus: several places are decorative to their beat (Shishaldin on the price frame, Cordova on the close), and the AI tie is honest but thin."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "02 to 05, 07 and 08 each add a new verified specific: prices with weight basis, invoice and due dates, prior-year funding, AI meaning Aleutian Islands, EM as video, the staff clause, the gear-split card with per-pound fee bounds. 06 is thin (a title plus 'one of five'), and 07's second half restates 02 and 06."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 6,
+   "weight": 0.08,
+   "notes": "The waterline-window hero is new, but this is the third straight deck of navy DEM Alaska relief with a gold coast or isoline (after No.146 and No.147). Manrope repeats from No.145, the JetBrains Mono furniture is constant, akthree terrain repeats, and number-first covers are common. That is two or more reused subsystems. The craft cycle didn't touch this and couldn't have."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 7.5,
+   "weight": 0.07,
+   "notes": "Floors are met, progress counters are on every frame, and the vector PDF is 22.18 MB with a title. 03's timeline labels are now clean on the reserve. Squeakers: 08's sources foot and mono card headers are small at 432 px, coast hairlines touch the 03 and 05 counters, and SELDOVIA still sits low near the footer band."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 8,
+   "weight": 0.05,
+   "notes": "The hook lands at 76 characters with a sharp definition subversion, and the post is 881 characters. The countdown takes a position, and the close is a real debatable question ('Who should have to put a date on the AI line?'). Soft lines: 'Its clock is printed to the day' is mannered, and the deck summary's 'One chart' misdescribes a nine-frame sequence."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Present: post copy, exactly 3 hashtags, a dated first-comment source block with both primaries, document title, search title and description, Instagram caption, aftercare, editor notes, vector PDF, thumbs and contact sheet. The Gmail draft and the live image and PDF URLs come after this gate, so I couldn't verify them here."
+  }
+ ],
+ "calculation": "(8x0.14)+(8x0.14)+(7.5x0.16)+(8x0.14)+(8x0.12)+(8x0.10)+(6x0.08)+(7.5x0.07)+(8x0.05)+(8x0.10) = 1.12+1.12+1.20+1.12+0.96+0.80+0.48+0.525+0.40+0.80 = 8.525",
+ "weighted_total": 8.525,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Variety vs ledger",
+ "one_sentence_fix": "Fill 06's dead lower 45 percent with the same crisp, depth-weighted waterline system Kodiak's plate uses (Shelikof Strait and shelf soundings at real depth intervals) and tie the five rings onto it as charted marks, so the breather frame carries craft from top to bottom.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "problem": "The lower 45 percent (y about 1100 to 1800 at 1600 scale, about 1485 to 2430 native) is still a faint, low-density field of soft isobath blobs with no line-weight hierarchy. The five rings and scale bar float over empty navy, so the frame is top-heavy, with all its craft in the Kodiak corner.",
+   "fix": "Extend the Kodiak plate's crisp contour waterlines south and east through the lower half at real depth intervals, weighted heavier toward the shelf break. Seat the five ring marks on a drawn isobath or sounding line so they read as charted positions, not loose icons."
+  },
+  {
+   "slide": 7,
+   "problem": "The gold waterline is cut hard at the frame rule (x about 1510 at 1600 scale) while the relief bleeds to the canvas edge, and along the north and west shore it floats off the visible terrain edge, so the two systems read as unregistered.",
+   "fix": "Clip the gold waterline to the same bleed as the terrain, or fade both together at the frame. Re-derive it from the sea-plane intersection of the rendered mesh so it sits exactly on the plaster's shoreline."
+  },
+  {
+   "slide": 8,
+   "problem": "The flanking terraces left and right of the card read as worm-like noise bands, not land height steps, so the frame edges look like texture filler beside an otherwise clean card and Kachemak coast.",
+   "fix": "Quantise the flanks from the same DEM height bands as the lower coast, with fewer, broader steps and a crisp white contour on each step edge, or fade the flanks into the dark plate so only the real Kachemak and Homer Spit relief carries the bottom."
+  },
+  {
+   "slide": 5,
+   "problem": "The relief texture behind the body copy is streaky, moire-like engraving that competes with the text block, and a coast squiggle sits against the '05 / 09' counter.",
+   "fix": "Drop the engraving density and contrast by about 30 percent inside the text reserve (top 45 percent) and nudge the counter islet out of the 60 px counter clearance."
+  }
+ ],
+ "editor_notes_for_email": "After the craft cycle the deck scores 8.525 against the 7.7 threshold at 4 revision rounds, which also clears the 8.3 house bar. Artwork craft is 7.5. The one craft cycle the floor owed has been used, so this score does not hold the ship. Round 3 defects resolved: the cover subline now carries the hook, and 03's timeline, 07's blown plaster and 08's shapeless shore are fixed. Still open: 06's empty lower half, and a gold waterline on 07 that is clipped at the frame. The AI tie is honest but thin. The fee notice never mentions artificial intelligence, and the AI project is one of five that NMFS's final 2027 plan intends to support 'Pending availability of staff resources'. Nothing says the fee pays for it or that AI reviews video. Variety is the weakest criterion: this is the third straight navy DEM-map deck with a gold line (after No.146 and No.147), so the next deck should break palette and type system hard. Per-pound fee language stays on groundfish by round weight (C76, C77). Halibut $9.05 is by headed and gutted weight and sablefish $2.33 by round weight. The Gmail draft, image URLs and PDF URL couldn't be checked at this gate. Files: /home/user/alaskaaicarousels/out/2026-12-29/render/slide-06.png, /home/user/alaskaaicarousels/out/2026-12-29/render/slide-07.png, /home/user/alaskaaicarousels/out/2026-12-29/final/carousel.pdf."
+}

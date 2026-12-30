@@ -13,7 +13,7 @@ const BX = 540, BY = 610; // block centre when seated
 
 const V2Block: React.FC<Props> = ({film, shot, frame}) => {
   const mF = wf(film, 'l1', 'megawatt');
-  const sF = wf(film, 'l1', 'sitkas');
+  const sF = wf(film, 'l1', "Sitka's");
   const drop = landK(frame, mF, 0.35, EASE.accel);
   const after = (frame - mF) / 30;
   const squash = after >= 0 ? 1 - 0.08 * Math.exp(-after * 10) * Math.cos(after * 40) : 1;

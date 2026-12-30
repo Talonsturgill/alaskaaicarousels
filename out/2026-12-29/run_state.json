@@ -135,8 +135,13 @@
       "note": "9 slides, pdf vector 21.82 MB, 9 thumbs, title from copy.json"
     },
     "scoring": {
-      "status": "pending",
-      "note": "round 3 scored (score_report_round3.json); craft cycle round 4 rendered, qa, assembled; re-score brief briefs/10-3-scorer-2.md"
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-29/score_report.json",
+        "out/2026-12-29/score_report_round3.json",
+        "out/2026-12-29/score_report_round4.json"
+      ],
+      "note": "round 4 re-score 8.525 vs threshold 7.7 (ladder 4+ rounds, checked), no hard fails; craft_cycle frames [6,7,8,3] art 7.5 -> 7.5; ship_gate PASS"
     },
     "ship": "pending",
     "upgrade": "pending",

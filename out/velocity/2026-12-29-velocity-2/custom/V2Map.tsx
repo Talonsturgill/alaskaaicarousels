@@ -14,7 +14,7 @@ const MX = -40, MY = 470, MW = 1000;
 const SITKA: [number, number] = [-135.33, 57.0530556];
 
 const V2Map: React.FC<Props> = ({film, shot, frame}) => {
-  const sF = wf(film, 'l3', 'sitkas');
+  const sF = wf(film, 'l3', "Sitka's");
   const iF = wf(film, 'l3', 'island');
   const [px, py] = akProject(SITKA[0], SITKA[1], {x: MX, y: MY, w: MW});
   const pin = landK(frame, sF, 0.3, EASE.accel);
