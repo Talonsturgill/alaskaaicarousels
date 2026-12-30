@@ -330,14 +330,126 @@
     });
     return out;
   };
+  /* the knockout, revised in Phase 8 (2026-12-29 showrunner note 1). A 14 px
+   * feather on square rects printed as dark boxy plates behind the type. Now
+   * the knockout follows the LETTERING: any rect that is a line box or the
+   * box of a text element (.t) is replaced by that element's own glyphs,
+   * dilated by a halo of min(gap, 6 + 0.2 x font size) px, the cartographer's
+   * mask, so the waterlines end cleanly around the letters. Rects that are
+   * not text (needle, scale bar, legend frames, a timeline band) become
+   * rounded shapes (a 92 px square needle box becomes a disc). Everything then
+   * fades over o.fade px (22) with a seeded value-noise edge (o.irregular). */
+  function hash2(i, j, s) { var h = (i * 374761393 + j * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; h = h ^ (h >>> 16); return (h >>> 0) / 4294967295; }
+  function vnoise(x, y, s) {
+    var i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
+    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+    var a = hash2(i, j, s), b = hash2(i + 1, j, s), c = hash2(i, j + 1, s), d = hash2(i + 1, j + 1, s);
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+  }
+  WL.vnoise = vnoise;
+  function textEls() {
+    var out = [];
+    document.querySelectorAll(".t").forEach(function (el) { if (!el.textContent.trim()) return; var b = el.getBoundingClientRect(); if (b.width > 0 && b.height > 0) out.push({ el: el, b: b }); });
+    return out;
+  }
+  function ownerOf(r, els) {
+    var cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+    for (var i = 0; i < els.length; i++) {
+      var b = els[i].b;
+      /* a line box can overhang a tight line-height vertically: test x containment, y by centre */
+      var inEl = cx >= b.left - 1 && cx <= b.right + 1 && cy >= b.top - 2 && cy <= b.bottom + 2 && r[0] >= b.left - 3 && r[0] + r[2] <= b.right + 3;
+      var holds = r[0] <= b.left + 1 && r[1] <= b.top + 1 && r[0] + r[2] >= b.right - 1 && r[1] + r[3] >= b.bottom - 1 && r[2] * r[3] <= b.width * b.height * 1.6;
+      if (inEl || holds) return els[i];
+    }
+    return null;
+  }
+  function drawGlyphs(c, el, grow) {
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), up = cs.textTransform === "uppercase";
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var pcs = getComputedStyle(n.parentElement), font = pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily;
+      c.font = font; c.textBaseline = "alphabetic";
+      var txt = n.textContent;
+      for (var i = 0; i < txt.length; i++) {
+        var ch = txt[i]; if (!ch.trim()) continue;
+        var rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1);
+        var rs = rg.getClientRects(); if (!rs.length) continue;
+        var q = rs[0], g = up ? ch.toUpperCase() : ch, m = c.measureText(g);
+        var asc = m.fontBoundingBoxAscent || fs * 0.8, desc = m.fontBoundingBoxDescent || fs * 0.2;
+        var y = q.top + (q.height - (asc + desc)) / 2 + asc;
+        c.lineWidth = 2 * grow; c.strokeText(g, q.left, y); c.fillText(g, q.left, y);
+      }
+    }
+  }
   WL.knockout = function (art, rects, o) {
     o = o || {};
-    var gap = o.gap == null ? 28 : o.gap, fe = o.feather == null ? 14 : o.feather;
+    var gap = o.gap == null ? 28 : o.gap, W = o.fade == null ? 22 : o.fade, irr = o.irregular == null ? 0.45 : o.irregular;
+    var seed = o.seed == null ? 7 : o.seed, els = textEls(), done = new Map();
+    /* the glyph mask is a mask, never type on the frame: it is drawn on an
+     * OffscreenCanvas and only ever SUBTRACTS (destination-out), so no glyph of
+     * it reaches the picture. Every visible string stays DOM type. */
+    var A = (typeof OffscreenCanvas !== "undefined") ? new OffscreenCanvas(art.width, art.height) : document.createElement("canvas");
+    if (!A.width) { A.width = art.width; A.height = art.height; }
+    var ac0 = A.getContext("2d"); ac0.setTransform(2, 0, 0, 2, 0, 0); ac0.fillStyle = "#000"; ac0.strokeStyle = "#000"; ac0.lineJoin = "round"; ac0.lineCap = "round";
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i], g = r[4] == null ? gap : r[4], own = o.glyphs === false ? null : ownerOf(r, els);
+      if (own) {
+        done.set(own.el, Math.max(done.get(own.el) || 0, g));
+        /* the line's own glyph box is clear too (counters, word spaces); its edges sit
+         * inside the glyph halo, so no rectangle shows */
+        var ofs = parseFloat(getComputedStyle(own.el).fontSize), ex = Math.max(0, r[3] - 0.95 * ofs);
+        ac0.fillRect(r[0] - W / 2, r[1] + ex * 0.6 - W / 2, r[2] + W, r[3] - ex + W);
+        continue;
+      }
+      var e = g + W / 2;
+      ac0.beginPath();
+      var half = Math.min((r[2] + 2 * e) / 2, (r[3] + 2 * e) / 2), rad = ((r[2] <= 140 && r[3] <= 140) || Math.min(r[2], r[3]) <= 24) ? half : Math.min(half, e);
+      if (ac0.roundRect) ac0.roundRect(r[0] - e, r[1] - e, r[2] + 2 * e, r[3] + 2 * e, rad); else ac0.rect(r[0] - e, r[1] - e, r[2] + 2 * e, r[3] + 2 * e);
+      ac0.fill();
+    }
+    done.forEach(function (g, el) {
+      var fs = parseFloat(getComputedStyle(el).fontSize), h = Math.min(g, 6 + 0.2 * fs);
+      drawGlyphs(ac0, el, h + W / 2);
+    });
     var m = document.createElement("canvas"); m.width = art.width; m.height = art.height;
-    var mc = m.getContext("2d"); mc.setTransform(2, 0, 0, 2, 0, 0); mc.fillStyle = "#000";
-    mc.filter = "blur(" + (fe * 2 * 0.5) + "px)";
-    for (var i = 0; i < rects.length; i++) { var r = rects[i], g = r[4] == null ? gap : r[4]; mc.fillRect(r[0] - g + fe * 0.5, r[1] - g + fe * 0.5, r[2] + 2 * g - fe, r[3] + 2 * g - fe); }
+    var mc = m.getContext("2d");
+    mc.filter = "blur(" + (W / 2) + "px)"; mc.drawImage(A, 0, 0); mc.filter = "none";
+    if (irr > 0) {
+      var img = mc.getImageData(0, 0, m.width, m.height), d = img.data, MW = m.width, MH = m.height;
+      for (var y = 0; y < MH; y++) for (var x = 0; x < MW; x++) {
+        var k = (y * MW + x) * 4 + 3, a = d[k] / 255;
+        if (a <= 0.004 || a >= 0.996) continue;
+        var nz = 0.65 * vnoise(x / 40, y / 40, seed) + 0.35 * vnoise(x / 15, y / 15, seed + 11) - 0.5;
+        var a2 = a + irr * 2 * nz * 4 * a * (1 - a);
+        d[k] = Math.max(0, Math.min(255, Math.round(a2 * 255)));
+      }
+      mc.putImageData(img, 0, 0);
+    }
     var ac = art.getContext("2d"); ac.save(); ac.setTransform(1, 0, 0, 1, 0, 0); ac.globalCompositeOperation = "destination-out"; ac.drawImage(m, 0, 0); ac.restore();
+  };
+
+  /* ---- one island's own isoline (2026-12-29, note 9) -----------------------
+   * The distance field of the single land component nearest `pt` only, so the
+   * gold can ring one island without merging across its neighbours. Returns
+   * rings at design-px distance v, like WL.isolines(F, 'd', [v]). */
+  WL.islandRings = function (F, pt, v, o) {
+    o = o || {};
+    var cols = F.cols, rows = F.rows, i0 = Math.round((pt[0] - F.gx0) / F.cell), j0 = Math.round((pt[1] - F.gy0) / F.cell), s = -1;
+    for (var r = 0; r < 60 && s < 0; r++) for (var dj = -r; dj <= r && s < 0; dj++) for (var di = -r; di <= r; di++) {
+      var a = i0 + di, b = j0 + dj; if (a < 0 || b < 0 || a >= cols || b >= rows) continue;
+      if (F.mask[b * cols + a]) { s = b * cols + a; break; }
+    }
+    var m = new Uint8Array(cols * rows);
+    if (s >= 0) { var st = [s]; m[s] = 1; while (st.length) { var c = st.pop(), cx = c % cols, cy = (c - cx) / cols;
+      var nb = [cx > 0 ? c - 1 : -1, cx < cols - 1 ? c + 1 : -1, cy > 0 ? c - cols : -1, cy < rows - 1 ? c + cols : -1];
+      for (var t = 0; t < 4; t++) { var n = nb[t]; if (n >= 0 && F.mask[n] && !m[n]) { m[n] = 1; st.push(n); } } } }
+    var dc = global.AKSTACK.edt(m, cols, rows), d = new Float32Array(cols * rows);
+    for (var k = 0; k < d.length; k++) d[k] = m[k] ? 0 : Math.max(0, dc[k] - 0.5) * F.cell;
+    for (var pass = 0; pass < 2; pass++) { var src = Float32Array.from(d);
+      for (var j = 1; j < rows - 1; j++) for (var i = 1; i < cols - 1; i++) { k = j * cols + i; if (m[k]) continue;
+        d[k] = (src[k - cols - 1] + src[k - cols] + src[k - cols + 1] + src[k - 1] + src[k] + src[k + 1] + src[k + cols - 1] + src[k + cols] + src[k + cols + 1]) / 9; } }
+    var F2 = { cols: cols, rows: rows, cell: F.cell, gx0: F.gx0, gy0: F.gy0, h: F.h, mask: m, d: d };
+    return WL.isolines(F2, "d", [v], o)[0].rings;
   };
 
   /* ---- the sea plate, flat #07101A, with the frame's plate-black rim -------- */
