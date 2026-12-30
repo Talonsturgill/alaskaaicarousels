@@ -304,6 +304,47 @@
     ctx.restore();
   };
 
+  /* ---- the plate RAISED (round 2): the land lifts off the sea ---------------
+   * Round 1's WL.lift drew a 4 px shadow under a plate whose own edge was soft,
+   * and every critic said the land did not lift. WL.raise draws, on a 2x
+   * context: a wide ambient, a drop shadow o.off design px toward 135 degrees,
+   * the plate, then two crisp one-sided rims cut from the plate's own
+   * silhouette, a lit lip on the faces toward the key (northwest) and a dark
+   * lee rim on the faces away from it. WL.shadowCut erases the grooves under
+   * the shadow's footprint so the plate visibly stands above the engraving.
+   * o: {off: 7, blur: 12, drop: 0.8, ambient: 0.3, amb: 26, rim: 1.4,
+   *     rimLit: 0.55, rimLee: 0.65, lip: hex} */
+  function silhouette(plate, color, alpha, dx, dy, blur) {
+    var c = document.createElement("canvas"); c.width = plate.width; c.height = plate.height;
+    var x = c.getContext("2d");
+    if (blur) x.filter = "blur(" + blur + "px)";
+    x.drawImage(plate, dx || 0, dy || 0); x.filter = "none";
+    x.globalCompositeOperation = "source-in"; x.globalAlpha = alpha; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+  WL.silhouette = silhouette;
+  WL.raise = function (ctx, plate, o) {
+    o = o || {};
+    var off = (o.off == null ? 7 : o.off) * 2, sx = off * Math.SQRT1_2, sy = off * Math.SQRT1_2;
+    var rim = (o.rim == null ? 1.4 : o.rim) * 2;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(silhouette(plate, WL.PAL.shadow, o.ambient == null ? 0.3 : o.ambient, 0, 0, (o.amb == null ? 26 : o.amb) * 2 * 0.5), 0, 0);
+    ctx.drawImage(silhouette(plate, WL.PAL.shadow, o.drop == null ? 0.8 : o.drop, sx, sy, (o.blur == null ? 12 : o.blur)), 0, 0);
+    ctx.drawImage(plate, 0, 0);
+    var lit = silhouette(plate, o.lip || WL.PAL.lip, o.rimLit == null ? 0.55 : o.rimLit, 0, 0, 0);
+    var lx = lit.getContext("2d"); lx.globalCompositeOperation = "destination-out"; lx.globalAlpha = 1; lx.drawImage(plate, rim * Math.SQRT1_2, rim * Math.SQRT1_2);
+    var lee = silhouette(plate, WL.PAL.shadow, o.rimLee == null ? 0.65 : o.rimLee, 0, 0, 0);
+    var ex = lee.getContext("2d"); ex.globalCompositeOperation = "destination-out"; ex.globalAlpha = 1; ex.drawImage(plate, -rim * Math.SQRT1_2, -rim * Math.SQRT1_2);
+    ctx.filter = "blur(0.6px)"; ctx.drawImage(lit, 0, 0); ctx.drawImage(lee, 0, 0); ctx.filter = "none";
+    ctx.restore();
+  };
+  WL.shadowCut = function (grooves, plate, o) {
+    o = o || {};
+    var off = (o.off == null ? 7 : o.off) * 2;
+    var sh = silhouette(plate, "#000", 1, off * Math.SQRT1_2, off * Math.SQRT1_2, (o.blur == null ? 12 : o.blur) * 1.2);
+    WL.koApply(grooves, sh, o.k == null ? 0.6 : o.k);
+  };
+
   /* ---- the cartographic knockout: everything art stops `gap` short of every
    * text rect, feathered. Punches a 2x art canvas with destination-out. */
   WL.rectsOf = function (sel, extra) {
@@ -381,51 +422,94 @@
       }
     }
   }
-  WL.knockout = function (art, rects, o) {
+  /* ---- THE KNOCKOUT, v2 (Phase 8 round 2, 2026-12-30) ----------------------
+   * Every round-1 critic read the v1 knockout as a dark plate: it cleared the
+   * whole line box and a wide halo to bare sea, and bare sea is darker than a
+   * field of silver grooves, so the eye saw a box. v2 never clears a box and
+   * never paints a fill. It builds an ERASE AMOUNT per device pixel, per text
+   * line, from the glyphs themselves:
+   *   core   the glyphs dilated by core(fs) px: erased fully (1.0);
+   *   thin   the glyphs dilated by core + feather(fs) px, blurred, its edge
+   *          broken by two octaves of seeded value noise: erased only up to
+   *          o.thin (0.72), so the grooves THIN toward the type and keep some
+   *          of their tone, and no edge can read as a rectangle;
+   *   shapes non-text reserves (needle, scale bar, a leader end) get a soft
+   *          noisy ellipse that thins to o.shapeThin (0.5) at its centre and
+   *          is never cleared, so no pill or disc shows under the furniture.
+   * The mask is applied ONLY to stroke layers (grooves, stipple, burin lines,
+   * the coast stroke, and through koSvg the gold isoline). Never apply it to a
+   * land plate or the sea plate: the ground under type stays the ground.
+   * WL.koMask(rects, o) -> 2x canvas, alpha = erase amount
+   * WL.koApply(canvas, mask, k)  destination-out at strength k (default 1)
+   * WL.koSvg(svg, mask) -> 'url(#id)' for an SVG mask attribute
+   * WL.knockout(art, rects, o)   = koApply(art, koMask(rects, o)); returns mask
+   * rects: [x, y, w, h, gap] in design px, as WL.lineRects / WL.rectsOf give
+   * them; a rect owned by a .t element becomes that element's glyphs. */
+  function smooth01(a, b, t) { t = (t - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  WL.koMask = function (rects, o) {
     o = o || {};
-    var gap = o.gap == null ? 28 : o.gap, W = o.fade == null ? 22 : o.fade, irr = o.irregular == null ? 0.45 : o.irregular;
-    var seed = o.seed == null ? 7 : o.seed, els = textEls(), done = new Map();
-    /* the glyph mask is a mask, never type on the frame: it is drawn on an
-     * OffscreenCanvas and only ever SUBTRACTS (destination-out), so no glyph of
-     * it reaches the picture. Every visible string stays DOM type. */
-    var A = (typeof OffscreenCanvas !== "undefined") ? new OffscreenCanvas(art.width, art.height) : document.createElement("canvas");
-    if (!A.width) { A.width = art.width; A.height = art.height; }
-    var ac0 = A.getContext("2d"); ac0.setTransform(2, 0, 0, 2, 0, 0); ac0.fillStyle = "#000"; ac0.strokeStyle = "#000"; ac0.lineJoin = "round"; ac0.lineCap = "round";
+    var CW = DW * 2, CH = DH * 2;
+    var coreF = o.core || function (fs) { return Math.max(4, Math.min(16, 3 + 0.07 * fs)); };
+    var featF = o.feather || function (fs) { return Math.max(14, Math.min(44, 10 + 0.2 * fs)); };
+    var thin = o.thin == null ? 0.72 : o.thin, shapeThin = o.shapeThin == null ? 0.5 : o.shapeThin;
+    var irr = o.irregular == null ? 0.5 : o.irregular, seed = o.seed == null ? 7 : o.seed;
+    var els = textEls(), owned = new Map(), shapes = [];
     for (var i = 0; i < rects.length; i++) {
-      var r = rects[i], g = r[4] == null ? gap : r[4], own = o.glyphs === false ? null : ownerOf(r, els);
-      if (own) {
-        done.set(own.el, Math.max(done.get(own.el) || 0, g));
-        /* the line's own glyph box is clear too (counters, word spaces); its edges sit
-         * inside the glyph halo, so no rectangle shows */
-        var ofs = parseFloat(getComputedStyle(own.el).fontSize), ex = Math.max(0, r[3] - 0.95 * ofs);
-        ac0.fillRect(r[0] - W / 2, r[1] + ex * 0.6 - W / 2, r[2] + W, r[3] - ex + W);
-        continue;
-      }
-      var e = g + W / 2;
-      ac0.beginPath();
-      var half = Math.min((r[2] + 2 * e) / 2, (r[3] + 2 * e) / 2), rad = ((r[2] <= 140 && r[3] <= 140) || Math.min(r[2], r[3]) <= 24) ? half : Math.min(half, e);
-      if (ac0.roundRect) ac0.roundRect(r[0] - e, r[1] - e, r[2] + 2 * e, r[3] + 2 * e, rad); else ac0.rect(r[0] - e, r[1] - e, r[2] + 2 * e, r[3] + 2 * e);
-      ac0.fill();
+      var r = rects[i], own = o.glyphs === false ? null : ownerOf(r, els);
+      if (own) owned.set(own.el, true); else shapes.push(r);
     }
-    done.forEach(function (g, el) {
-      var fs = parseFloat(getComputedStyle(el).fontSize), h = Math.min(g, 6 + 0.2 * fs);
-      drawGlyphs(ac0, el, h + W / 2);
+    var mk = function () { var c = document.createElement("canvas"); c.width = CW; c.height = CH; var x = c.getContext("2d"); x.setTransform(2, 0, 0, 2, 0, 0); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineJoin = "round"; x.lineCap = "round"; return [c, x]; };
+    var K = mk(), Wd = mk(), Sh = mk();
+    var featMax = 0;
+    owned.forEach(function (v, el) {
+      var fs = parseFloat(getComputedStyle(el).fontSize), cr = coreF(fs), fe = featF(fs);
+      featMax = Math.max(featMax, fe);
+      drawGlyphs(K[1], el, cr);
+      drawGlyphs(Wd[1], el, cr + fe * 0.55);
     });
-    var m = document.createElement("canvas"); m.width = art.width; m.height = art.height;
-    var mc = m.getContext("2d");
-    mc.filter = "blur(" + (W / 2) + "px)"; mc.drawImage(A, 0, 0); mc.filter = "none";
-    if (irr > 0) {
-      var img = mc.getImageData(0, 0, m.width, m.height), d = img.data, MW = m.width, MH = m.height;
-      for (var y = 0; y < MH; y++) for (var x = 0; x < MW; x++) {
-        var k = (y * MW + x) * 4 + 3, a = d[k] / 255;
-        if (a <= 0.004 || a >= 0.996) continue;
-        var nz = 0.65 * vnoise(x / 40, y / 40, seed) + 0.35 * vnoise(x / 15, y / 15, seed + 11) - 0.5;
-        var a2 = a + irr * 2 * nz * 4 * a * (1 - a);
-        d[k] = Math.max(0, Math.min(255, Math.round(a2 * 255)));
+    shapes.forEach(function (r) {
+      var g = r[4] == null ? 10 : r[4], cxp = r[0] + r[2] / 2, cyp = r[1] + r[3] / 2;
+      Sh[1].beginPath(); Sh[1].ellipse(cxp, cyp, r[2] / 2 + g * 0.5, r[3] / 2 + g * 0.5, 0, 0, Math.PI * 2); Sh[1].fill();
+    });
+    var blurInto = function (src, rad) { var c = document.createElement("canvas"); c.width = CW; c.height = CH; var x = c.getContext("2d"); x.filter = "blur(" + rad + "px)"; x.drawImage(src, 0, 0); return x.getImageData(0, 0, CW, CH).data; };
+    var kd = blurInto(K[0], 2), wd = blurInto(Wd[0], Math.max(8, featMax * 0.8)), sd = blurInto(Sh[0], 18);
+    var m = document.createElement("canvas"); m.width = CW; m.height = CH;
+    var mc = m.getContext("2d"), img = mc.createImageData(CW, CH), d = img.data;
+    for (var y = 0; y < CH; y++) for (var x = 0; x < CW; x++) {
+      var k4 = (y * CW + x) * 4 + 3, a = kd[k4] / 255, w = wd[k4] / 255, s = sd[k4] / 255;
+      if (a <= 0.002 && w <= 0.002 && s <= 0.002) continue;
+      var e = a > 0.5 ? 1 : a * 2;
+      if (w > 0.002 || s > 0.002) {
+        var nz = 0.62 * vnoise(x / 46, y / 46, seed) + 0.38 * vnoise(x / 13, y / 13, seed + 11) - 0.5;
+        if (w > 0.002) e = Math.max(e, thin * smooth01(0.08, 0.92, w + irr * nz * 2 * (1 - Math.abs(2 * w - 1))));
+        if (s > 0.002) e = Math.max(e, shapeThin * smooth01(0.05, 0.95, s + irr * nz * 2 * (1 - Math.abs(2 * s - 1))));
       }
-      mc.putImageData(img, 0, 0);
+      d[k4] = Math.round(e * 255);
     }
-    var ac = art.getContext("2d"); ac.save(); ac.setTransform(1, 0, 0, 1, 0, 0); ac.globalCompositeOperation = "destination-out"; ac.drawImage(m, 0, 0); ac.restore();
+    mc.putImageData(img, 0, 0);
+    return m;
+  };
+  WL.koApply = function (canvas, mask, k) {
+    var c = canvas.getContext("2d"); c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = "destination-out"; c.globalAlpha = k == null ? 1 : k; c.drawImage(mask, 0, 0); c.restore();
+  };
+  var koN = 0;
+  WL.koSvg = function (svg, mask) {
+    var c = document.createElement("canvas"); c.width = mask.width; c.height = mask.height;
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = "destination-out"; x.drawImage(mask, 0, 0);
+    var id = "akko" + (++koN), defs = svg.querySelector("defs") || el(svg, "defs", {});
+    var mk = document.createElementNS(NS, "mask");
+    mk.setAttribute("id", id); mk.setAttribute("maskUnits", "userSpaceOnUse"); mk.setAttribute("x", 0); mk.setAttribute("y", 0); mk.setAttribute("width", DW); mk.setAttribute("height", DH);
+    var im = document.createElementNS(NS, "image");
+    im.setAttribute("href", c.toDataURL("image/png")); im.setAttribute("x", 0); im.setAttribute("y", 0); im.setAttribute("width", DW); im.setAttribute("height", DH);
+    mk.appendChild(im); defs.appendChild(mk);
+    return "url(#" + id + ")";
+  };
+  WL.knockout = function (art, rects, o) {
+    var m = WL.koMask(rects, o);
+    WL.koApply(art, m);
+    return m;
   };
 
   /* ---- one island's own isoline (2026-12-29, note 9) -----------------------
@@ -440,9 +524,13 @@
       if (F.mask[b * cols + a]) { s = b * cols + a; break; }
     }
     var m = new Uint8Array(cols * rows);
+    /* o.keep(x, y), design px: a cut the flood never crosses (round 2), for
+     * an island the z7 DEM fuses to its neighbour across a narrow pass */
+    var keep = o.keep ? function (c) { var cx = c % cols, cy = (c - cx) / cols; return o.keep(F.gx0 + cx * F.cell, F.gy0 + cy * F.cell); } : function () { return true; };
     if (s >= 0) { var st = [s]; m[s] = 1; while (st.length) { var c = st.pop(), cx = c % cols, cy = (c - cx) / cols;
       var nb = [cx > 0 ? c - 1 : -1, cx < cols - 1 ? c + 1 : -1, cy > 0 ? c - cols : -1, cy < rows - 1 ? c + cols : -1];
-      for (var t = 0; t < 4; t++) { var n = nb[t]; if (n >= 0 && F.mask[n] && !m[n]) { m[n] = 1; st.push(n); } } } }
+      for (var t = 0; t < 4; t++) { var n = nb[t]; if (n >= 0 && F.mask[n] && !m[n] && keep(n)) { m[n] = 1; st.push(n); } } } }
+    WL._lastIsland = m;
     var dc = global.AKSTACK.edt(m, cols, rows), d = new Float32Array(cols * rows);
     for (var k = 0; k < d.length; k++) d[k] = m[k] ? 0 : Math.max(0, dc[k] - 0.5) * F.cell;
     for (var pass = 0; pass < 2; pass++) { var src = Float32Array.from(d);
@@ -466,7 +554,8 @@
   function el(svg, tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
   WL.svgEl = el;
   /* the double-rule neatline at a 56 px inset, broken around the fixture type
-   * (o.breaks: [x,y,w,h] rects), with longitude ticks every o.tick degrees */
+   * (o.breaks: [x,y,w,h] rects) and, given o.field, around land, with
+   * longitude ticks every o.tick degrees */
   WL.neatline = function (svg, proj, o) {
     o = o || {};
     var I = 56, breaks = o.breaks || [], col = WL.PAL.furn;
@@ -477,6 +566,17 @@
         if (horiz && y0 >= b[1] - 4 && y0 <= b[1] + b[3] + 4) cuts.push([b[0] - 12, b[0] + b[2] + 12]);
         if (!horiz && x0 >= b[0] - 4 && x0 <= b[0] + b[2] + 4) cuts.push([b[1] - 12, b[1] + b[3] + 12]);
       });
+      /* a chart breaks its border for land (round 2): o.field, the WL.field,
+       * cuts the rule wherever land lies within o.landGap (7) px of it */
+      if (o.field) {
+        var lg = o.landGap == null ? 7 : o.landGap, run = null, lo0 = horiz ? x0 : y0, hi0 = horiz ? x1 : y1;
+        for (var t = lo0; t <= hi0 + 2; t += 2) {
+          var land = false;
+          for (var q = -lg; q <= lg && !land; q += 1.5) land = horiz ? o.field.hAt(t, y0 + q) > 0 : o.field.hAt(x0 + q, t) > 0;
+          if (land && run == null) run = t; else if (!land && run != null) { cuts.push([run - lg, t + lg - 2]); run = null; }
+        }
+        if (run != null) cuts.push([run - lg, hi0 + 12]);
+      }
       cuts.sort(function (a, b) { return a[0] - b[0]; });
       var a = horiz ? x0 : y0, z = horiz ? x1 : y1, out = [];
       cuts.forEach(function (c) { if (c[0] > a) out.push([a, Math.min(c[0], z)]); a = Math.max(a, c[1]); });
@@ -504,6 +604,7 @@
           if (p[0] < I + 6 || p[0] > DW - I - 6) return;
           var blocked = breaks.some(function (b) { return p[0] > b[0] - 14 && p[0] < b[0] + b[2] + 14 && yy[0] > b[1] - 8 && yy[0] < b[1] + b[3] + 8; });
           if (blocked) return;
+          if (o.field) { for (var q2 = -8; q2 <= 14; q2 += 2) if (o.field.hAt(p[0], yy[0] + yy[1] * q2) > 0) return; }
           var len = Math.abs(lon - Math.round(lon)) < 1e-6 ? 10 : 6;
           el(svg, "line", { x1: p[0], y1: yy[0], x2: p[0], y2: yy[0] + yy[1] * len, stroke: col, "stroke-width": 0.75, "stroke-opacity": 0.6 });
           ticks.push([p[0], yy[0]]);
