@@ -1,0 +1,132 @@
+{
+ "producer": "velocity-producer (script stage, deck Reel No.148)",
+ "lane": "deck",
+ "proposition": "NMFS has set the 2027 standard prices behind Alaska's 1.65 percent observer fee and its billing dates, while the AI project in its 2027 plan, an EM video project, waits pending availability of staff resources.",
+ "viewer": "An Alaska fisherman, processor or buyer scrolling LinkedIn who pays or follows the observer fee and hears AI promised everywhere.",
+ "payoff_frame": "The five hollow project rings of the 2027 deployment plan sit under the plan's own quoted clause, \"Pending availability of staff resources\", with no date beside it, then the frame loops to the opening 1.65 percent waterline.",
+ "mandatories": [
+  "The fee funds observers and electronic monitoring systems in partial coverage (C04), the only thing said about what it pays for",
+  "The notice never mentions artificial intelligence; its only AI is the Aleutian Islands subarea (C72)",
+  "Video is the plan's word (C69), never the notice's; never cameras",
+  "The AI project is one of five EM projects NMFS intends to support, pending availability of staff resources (C65 to C67); never funded, started or paid by the fee, never AI reviewing anything now",
+  "Halibut $9.05 headed and gutted, sablefish $2.33 round weight, never per pound for either; prices are Alaska-wide, no port owns a price",
+  "Dates keep their years: January 1st, 2027; January 15th, 2028; February 15th, 2028; no plan date",
+  "Never every landing, never 34 species, no ADP budget figure",
+  "Places only from assets/geo/ak-gazetteer.json, the storyboard's list"
+ ],
+ "target_runtime_s": 33,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "NMFS published the 2027 standard ex-vessel prices for the North Pacific Observer Program fee in the Federal Register on December 29th.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "Federal Register Volume 91, Number 247 (Tuesday, December 29, 2026)"
+  },
+  {
+   "id": "C03",
+   "text": "A fee of 1.65 percent of ex-vessel value is assessed on groundfish and halibut landings subject to the observer fee.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut"
+  },
+  {
+   "id": "C04",
+   "text": "Observer coverage and electronic monitoring in the partial coverage category are funded through fees based on ex-vessel value.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "Observer coverage and EM for the partial coverage category is funded through a system of fees based on the ex-vessel value"
+  },
+  {
+   "id": "C05",
+   "text": "The 2027 standard ex-vessel prices take effect on January 1st, 2027.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "The standard prices take effect on January 1, 2027."
+  },
+  {
+   "id": "C06",
+   "text": "NMFS will send fee invoices to processors and registered buyers by January 15th, 2028.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "NMFS will send invoices to processors and registered buyers subject to the fee by January 15, 2028."
+  },
+  {
+   "id": "C07",
+   "text": "The 2027 observer fees are due to NMFS on or before February 15th, 2028.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "Fees are due to NMFS on or before February 15, 2028."
+  },
+  {
+   "id": "C09",
+   "text": "The 2027 Alaska-wide standard ex-vessel price for halibut is $9.05.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "AK..................            9.05"
+  },
+  {
+   "id": "C10",
+   "text": "The 2027 Alaska-wide standard ex-vessel price for sablefish is $2.33.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "AK..................            2.33"
+  },
+  {
+   "id": "C65",
+   "text": "NMFS's final 2027 Annual Deployment Plan lists a project titled \"Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos\" among the EM projects it intends to support in 2027.",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+   "quote": "Advancing Fisheries Monitoring: Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos."
+  },
+  {
+   "id": "C66",
+   "text": "The plan says NMFS's support for these 2027 EM projects is pending availability of staff resources.",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+   "quote": "Pending availability of staff resources, known and ongoing projects that NMFS intends to support in 2027 include:"
+  },
+  {
+   "id": "C67",
+   "text": "The plan's list of EM projects NMFS intends to support in 2027 holds five projects.",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+   "quote": "Central Gulf of Alaska Rockfish Program EM Pilot Project; Freezer-longline Coalition EM Pilot Project; RealTime Data/Deckhand Electronic Logbook Development;"
+  },
+  {
+   "id": "C68",
+   "text": "The plan says partial coverage funding comes primarily from an ex-vessel fee on landings from the prior year and pays for observer and EM services.",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+   "quote": "Funding for partial coverage is primarily obtained from an ex-vessel fee on landings from the prior year and is used by NMFS to pay for observer and EM services."
+  },
+  {
+   "id": "C69",
+   "text": "The plan says EM in the North Pacific usually means video imagery and sensors that provide catch, discard and compliance information after video review.",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+   "quote": "In the North Pacific, EM is usually specifically referencing video imagery and sensors to provide catch and discard information and compliance monitoring after video review."
+  },
+  {
+   "id": "C71",
+   "text": "The notice sets the halibut standard price by headed and gutted weight equivalent and applies the sablefish price to round weight equivalent.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "the standard price for halibut by the headed and gutted weight equivalent"
+  },
+  {
+   "id": "C72",
+   "text": "The notice never mentions artificial intelligence, and its only \"AI\" is the abbreviation for the Aleutian Islands subarea.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26456.htm",
+   "quote": "AI = Aleutian Islands subarea"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C09",
+   "C10",
+   "C65",
+   "C66",
+   "C67",
+   "C68",
+   "C69",
+   "C71",
+   "C72"
+  ],
+  "open_flags": [],
+  "resolved": "proposition replaced with the fact-checker's suggested wording (drops 'the only AI in that program' and 'priced')"
+ }
+}

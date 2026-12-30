@@ -1,0 +1,56 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "Nobody got past second three because the first three seconds are a fee rate and a billing line, not a reason to care. Frame 0 (f0000.png) is a big '1.65 PERCENT / OF EX-VESSEL VALUE' over Unalaska, and the voice says 'One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.' That is a price-list update in trade jargon. Someone scrolling an Alaska AI feed sees no AI, no person and no consequence, and the hook question ('What will the 1.65 percent fee be charged on in 2027?') is closed at 7.8s with two prices. The one surprising idea, that the only 'AI' in the notice means the Aleutian Islands and the real AI project waits for staff, doesn't start until 17.76s, past half the runtime. Between 7.8s and 17s the only thing open is a billing calendar. When the turn does come, the notice page has already printed the answer before the voice says it, and the next shot decodes it a second time. The payoff then gets under two seconds before the film cuts back to the opening chart while the payoff sentence is still being spoken, and the last 1.36s run on with no words.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s to 3.0s, shot s1-a and the start of s1-b",
+   "evidence": "Voice 0.15 to 3.33s: 'One point six five percent, billed to Alaska buyers'. f0000.png shows only 'OBSERVER FEE, NORTH PACIFIC / 1.65 PERCENT / OF EX-VESSEL VALUE' and 'UNALASKA'. Plan hook_question: 'What will the 1.65 percent fee be charged on in 2027?'",
+   "note": "Question 4 passes because frame 0 is a big number. Questions 2 and 3 fail. A cold viewer can't say why an Alaskan should care, since no gain or loss is named, only that a fee is billed. The question the hook leaves open is a price lookup with no tension in it. The film's real subject, the AI project waiting on staff, is not seeded anywhere in the first 3s, so the hook promises a different and duller film than the one that follows."
+  },
+  {
+   "id": "s2",
+   "rubric": "H5",
+   "where": "7.82s to 17.76s, shots s2-a, s2-b, s3-a",
+   "evidence": "hook_answered_at_s 7.819 ($9.05 lands). The next open thread starts on 'AI' at 17.763 (s4-a). In between: '$2.33 ROUND WEIGHT' (f0339.png) and the billing track 'JANUARY 15TH, 2028 INVOICES ... FEBRUARY 15TH, 2028 FEES DUE' (f0498.png).",
+   "note": "The hook closes at 7.8s of a 34.85s film, and nothing new is opened for about ten seconds. The sablefish price and the billing calendar carry no question forward, and this is exactly where the retention curve sags. The BUT on 'the bill waits' is a turn about invoice dates, and it has no stake for the viewer."
+  },
+  {
+   "id": "s3",
+   "rubric": "S4",
+   "where": "17.16s to 21.56s, shots s4-a and s4-b",
+   "evidence": "f0564.png at 18.8s, while the voice is on 'the fee notice stands for', already shows 'AI = Aleutian Islands subarea' and 'ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE' on the page. s4-b (18.92 to 22.0s) then decodes the same thing again: legend 'AI = ALEUTIAN ISLANDS SUBAREA' plus a leader to 'ALEUTIAN ISLANDS'.",
+   "note": "The film's only reveal is spoiled on screen before the voice reaches it, and then the next shot repeats it. Shot s4-b restates s4-a's answer with a map, so the turn lands on screen once early and once late, never on its words. The printed 'NOT IN THE NOTICE' strip also gives away line 5's point ('So the artificial kind is ... in a different ... plan') three seconds early."
+  },
+  {
+   "id": "s4",
+   "rubric": "R3",
+   "where": "30.998s to 32.85s, shot s6-a, then s6-b",
+   "evidence": "The clause '\"PENDING AVAILABILITY OF STAFF RESOURCES\"' lands at 30.998 (f0975.png). s6-a cuts at 32.85 to the Unalaska chart. The voice is still on 'staff resources' (32.723 to 33.49), and f1003.png shows the caption 'of staff resources.' over the 1.65 PERCENT chart.",
+   "note": "The payoff picture holds for about 1.85s, and it is cut away from in the middle of its own sentence. The plan's hold note says 'from \"five\" to the cut', but the cut comes before the payoff line ends. The last words of the payoff play over a different picture, so the answer never gets the long hold the rule asks for."
+  },
+  {
+   "id": "s5",
+   "rubric": "L1",
+   "where": "32.85s to 34.85s, shot s6-b",
+   "evidence": "Last word 'resources' ends at 33.49 (voice_timing.json). length_s 34.85. s6-b runs 2.0s on the opening chart, and the plan says it adds 'The settled money side, the gold waterline'. Music: 'real_ending': false, 'fade_s': 1.76.",
+   "note": "The film doesn't end on its payoff. It cuts away from the payoff to a callback shot and then runs 1.36s past the last word on a shot that brings no new meaning, under a fade. The loop match in L2 is clean (f1003.png against f0000.png, same chart, numeral and thin gold line). But it costs the ending, because the final beat the viewer sees is the fee rate again and not the condition the film was built to land."
+  },
+  {
+   "id": "s6",
+   "rubric": "R1",
+   "where": "1.95s to 6.16s, shot s1-b",
+   "evidence": "One shot of 4.21s inside the first 10s, on a document page. f0168.png shows a paragraph of body copy ('A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut.') plus 'INVOICES GO TO / PROCESSORS AND REGISTERED BUYERS' and a boxed '2027 STANDARD EX-VESSEL PRICES'. Its only motion is a slow push, an underline at 3.098 and a stamp at 5.338.",
+   "note": "Seconds 2 to 6 are the riskiest window, and the film spends them on the longest shot of the opening: a text-dense legal page that asks the viewer to read. Seconds 3 to 6 hold no new image. The plan doesn't name this as an emotional hold, and it runs over the 3.0s early-film ceiling."
+  },
+  {
+   "id": "s7",
+   "rubric": "H1",
+   "where": "frame 0, and across the film",
+   "evidence": "f0000.png has a stray thin white vertical mark at the left edge, about x 0 to 3, y 655 to 785, with no job named in the plan. The same edge sliver shows in f0045.png and f1003.png, and similar edge slivers appear at top-left in f0339.png (about y 0 to 120) and on the left edge in f0498.png and f0564.png.",
+   "note": "Frame 0 is meant to be finished, but it carries an unexplained artifact on its edge. The mark repeats at the frame edge across scenes, so the opening and the loop frame both look unfinished at the border."
+  }
+ ]
+}

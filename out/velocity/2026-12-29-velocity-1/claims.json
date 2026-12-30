@@ -1,19 +1,24 @@
 {
  "run_date": "2026-12-29",
- "story": "railbelt-grid-siting-ml-hicss60. A HICSS-60 paper deposited December 27th models a 1102-bus grid based on the Alaska Railbelt: every new generation site lowers blackout risk but the benefit varies nearly threefold, and machine learning finds a cascade's spread close to unpredictable",
+ "story": "railbelt-grid-siting-ml-hicss60. A HICSS-60 paper deposited December 27th models a 1,102-bus grid based on the Alaska Railbelt and finds every new generation site lowers blackout risk but the benefit varies nearly threefold, while machine learning finds a cascade's spread close to unpredictable",
  "source_fetch_summary": {
-  "fetches": [
-   "curl DSpace REST pid/find (200, item 2caf2038-3a91-4f09-9c22-a5b88a5b4334, read whole)",
-   "curl bundles and bitstreams (0381.pdf, 813,800 bytes)",
-   "curl and WebFetch of the PDF content URL: both returned a Cloudflare Turnstile page, so ONLY the abstract and metadata were read"
+  "webfetch_calls": 4,
+  "distinct_urls_fetched": 3,
+  "repeat_reasons": [
+   {
+    "url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+    "reason": "Response incomplete. The first fetch returned all metadata verbatim but quoted only one abstract sentence and paraphrased the rest, so one targeted repeat retrieved each abstract fragment word for word. All ten fragments were confirmed present."
+   }
   ],
-  "abstract_verbatim": "Electric power grids are critical infrastructure and increasingly heterogeneous, raising two questions. First, where should new renewable generation be sited so reliability is not degraded? Using the OPA model on a 1102-bus grid based on the Alaska Railbelt, we rank candidate sites by blackout risk. Every site lowers risk, but the benefit varies nearly threefold with location; at the best sites a seasonally complementary solar–wind mix lowers risk furthest and uses added capacity most effectively. Second, can machine learning predict a line outage’s consequence from the pre-contingency state? Whether a failure propagates is close to unpredictable: five methods cluster near AUROC 0.61 against a measured ceiling of 0.71. What it costs is more learnable: on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94, modestly above gradient boosting (0.93). These preliminary results motivate testing graph surrogates for rapid screening of operating actions and network changes."
+  "pdf_status": "The bitstream content URL https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/aef1ed24-0a1b-4521-a0bc-ec0b88a9d229/content was tried ONCE and returned a Cloudflare challenge page. Not retried and not worked around. Which grid the 0.61 test used, author affiliations and the candidate site count stay unknown, so every limit in the brief stands.",
+  "railbelt_extent": "Optional Railbelt extent claim not attempted. No primary page naming the Railbelt's extent was fetched, so the map carries no signed extent claim and must not label the network's endpoints from this file.",
+  "http_429": "None received from any site."
  },
  "claims": [
   {
    "id": "C01",
    "claim": "The paper is titled Generation Siting for Grid Reliability, Optimization Modeling and an ML Approach to Cascading Failure Risk.",
-   "value": "title",
+   "value": "Generation Siting for Grid Reliability",
    "verbatim": "Generation Siting for Grid Reliability: Optimization Modeling and an ML Approach to Cascading Failure Risk",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
@@ -21,20 +26,20 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "dc.title. Quote the title with its own colon only inside a quoted citation; captions paraphrase it."
+   "notes": "dc.title, confirmed verbatim on the 2026-12-30 fetch. The real title carries a colon; quote it with its colon only inside a quoted citation, and paraphrase in captions."
   },
   {
    "id": "C02",
    "claim": "The paper's authors are David Newman, Benjamin Carreras, Brian Hay and Jose-Miguel Reynolds.",
    "value": "4 authors",
-   "verbatim": "Newman, David || Carreras, Benjamin || Hay, Brian || Reynolds, Jose-Miguel",
+   "verbatim": "Newman, David; Carreras, Benjamin; Hay, Brian; Reynolds, Jose-Miguel",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
-   "confidence": 0.97,
-   "notes": "dc.contributor.author. The record lists NO affiliations. Never print a university or employer for any author unless a new signed claim carries it."
+   "confidence": 0.96,
+   "notes": "The four dc.contributor.author values, joined here with semicolons. Each name is verbatim as a field value. The record lists NO affiliations and the PDF did not open, so no university or employer may be printed for any author."
   },
   {
    "id": "C03",
@@ -47,7 +52,7 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "dc.relation.ispartof. A conference paper (dc.type Conference Paper), 10 pages."
+   "notes": "dc.relation.ispartof. dc.type is Conference Paper and dc.format.extent is 10 pages, both confirmed."
   },
   {
    "id": "C04",
@@ -59,12 +64,12 @@
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
-   "confidence": 0.97,
-   "notes": "The primary event is the December 27th deposit. Say 'posted December 27th' or 'out December 27th'. The January 5th, 2027 date is the proceedings issue date, never 'published' as if past."
+   "confidence": 0.96,
+   "notes": "Two field values, each confirmed verbatim, joined with a semicolon. The in-window event is the December 27th deposit, so say 'posted December 27th'. January 5th, 2027 is the proceedings issue date and is in the future; never write 'published' as if it were past."
   },
   {
    "id": "C05",
-   "claim": "The authors ran the OPA model on a 1102-bus grid based on the Alaska Railbelt and ranked candidate generation sites by blackout risk.",
+   "claim": "The authors ran the OPA model on a 1,102-bus grid based on the Alaska Railbelt and ranked candidate generation sites by blackout risk.",
    "value": "1,102 buses",
    "verbatim": "Using the OPA model on a 1102-bus grid based on the Alaska Railbelt, we rank candidate sites by blackout risk.",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
@@ -73,7 +78,7 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "Always 'a grid model based on the Railbelt' or 'a 1,102-bus model based on the Railbelt', never 'the Railbelt grid' as if it were the real network data. The number of candidate sites is NOT in the abstract; never print a site count."
+   "notes": "Always 'a grid model based on the Railbelt', never 'the Railbelt grid' as if it were the real network or utility data. The abstract gives no number of candidate sites (confirmed on the repeat fetch), so never print a site count or name a best site."
   },
   {
    "id": "C06",
@@ -86,7 +91,7 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "The lead number. 'Nearly threefold', never 'three times' or '3x' rounded up as exact. Never invent which places are best: the abstract names no site."
+   "notes": "The lead number. Write 'nearly threefold', never 'three times' or '3x'. It is a model result, and preliminary (C12)."
   },
   {
    "id": "C07",
@@ -98,26 +103,26 @@
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
-   "confidence": 0.97,
-   "notes": "Verbatim has an en dash in 'solar–wind' on the source; copy writes 'solar and wind' or 'solar-wind' with a hyphen. 'Seasonally complementary' is the paper's phrase; do not explain the season mechanism beyond it."
+   "confidence": 0.96,
+   "notes": "Confirmed in two fragments on the repeat fetch. The source has an en dash in 'solar–wind'; copy writes 'solar and wind'. Do not explain the seasonal mechanism beyond the paper's phrase."
   },
   {
    "id": "C08",
    "claim": "The paper asks whether machine learning can predict a line outage's consequence from the grid's state before the outage.",
-   "value": "ML question",
+   "value": "line outage consequence",
    "verbatim": "Second, can machine learning predict a line outage’s consequence from the pre-contingency state?",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
-   "confidence": 0.97,
-   "notes": "This is the AI element: supervised machine learning predicting cascade consequences. Never a question hook in copy: state it."
+   "confidence": 0.95,
+   "notes": "The AI element. 'Pre-contingency state' is glossed in the claim as the grid's state before the outage. State it; never use it as a question hook."
   },
   {
    "id": "C09",
    "claim": "Whether a failure propagates is close to unpredictable, with five methods clustering near AUROC 0.61 against a measured ceiling of 0.71.",
-   "value": "AUROC 0.61 vs 0.71",
+   "value": "AUROC 0.61",
    "verbatim": "Whether a failure propagates is close to unpredictable: five methods cluster near AUROC 0.61 against a measured ceiling of 0.71.",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
@@ -125,7 +130,7 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.95,
-   "notes": "The abstract does NOT say which grid this test used (Railbelt-based or another). Never say it was on the Railbelt model. AUROC needs a plain gloss: 0.5 is a coin flip and 1.0 is perfect is general knowledge NOT in this source; if used, the fact-checker must sign it or copy says 'a score where 0.5 is chance' only once signed."
+   "notes": "The abstract does NOT say which grid this test used (confirmed on the repeat fetch) and the PDF did not open. Never say it was measured on the Railbelt model. A plain gloss of AUROC may use C14 only."
   },
   {
    "id": "C10",
@@ -138,7 +143,7 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "0.94 is on a SEPARATE meshed 800-bus grid, NOT the Railbelt model, and predicts what a failure costs, not whether it spreads. Any line carrying 0.94 says 'on a separate 800-bus test grid'."
+   "notes": "0.94 is on a SEPARATE meshed 800-bus grid, never the Railbelt model, and predicts what a failure costs, not whether it spreads. Any line carrying 0.94 says 'on a separate 800-bus test grid'."
   },
   {
    "id": "C11",
@@ -151,33 +156,46 @@
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "Same 800-bus grid as C10."
+   "notes": "Same separate 800-bus grid as C10, never the Railbelt."
   },
   {
    "id": "C12",
    "claim": "The authors call these preliminary results.",
    "value": "preliminary",
-   "verbatim": "These preliminary results motivate testing graph surrogates for rapid screening of operating actions and network changes.",
+   "verbatim": "These preliminary results motivate testing graph surrogates",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
    "confidence": 0.97,
-   "notes": "Copy must carry 'preliminary' or 'early results' wherever a result is stated as a finding."
+   "notes": "Verbatim trimmed to the fragment confirmed word for word. The sentence continues 'for rapid screening of operating actions and network changes' (seen in paraphrase). Copy carries 'preliminary' or 'early results' wherever a result is stated as a finding."
   },
   {
    "id": "C13",
    "claim": "The record tags the paper with graph neural networks, interpretable machine learning and power-grid resilience.",
-   "value": "subjects",
-   "verbatim": "Resilient Networks || cascading failure || graph neural networks || interpretable machine learning || opa || power-grid resilience",
+   "value": "graph neural networks",
+   "verbatim": "Resilient Networks; cascading failure; graph neural networks; interpretable machine learning; opa; power-grid resilience",
    "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
    "source_outlet": "University of Hawaii at Manoa ScholarSpace, HICSS-60 proceedings record (DSpace REST API)",
    "source_is_primary": true,
    "date_of_source": "2026-12-27",
    "fetched": true,
-   "confidence": 0.97,
-   "notes": "dc.subject. Supports calling it machine learning research."
+   "confidence": 0.96,
+   "notes": "The six dc.subject values joined with semicolons. Supports calling it machine learning research."
+  },
+  {
+   "id": "C14",
+   "claim": "An AUC of 0.5 means a 50 percent probability of correctly ranking a random positive and negative example, and a perfect model has an AUC of 1.0.",
+   "value": "0.5",
+   "verbatim": "The AUC is 0.5, representing a 50% probability of correctly ranking a random positive and negative example.",
+   "source_url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
+   "source_outlet": "Google for Developers, Machine Learning Crash Course (ROC and AUC)",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Background reference for the AUROC gloss, not about this paper. The page is undated, so date_of_source is the fetch date. Second sentence supported by 'The perfect model above, containing a square with sides of length 1, has an area under the curve (AUC) of 1.0.' Copy may gloss '0.5 is chance level, 1.0 is perfect'. 'Coin flip' is a looser paraphrase; prefer 'chance'."
   }
  ],
  "stories_surviving": [
@@ -190,11 +208,11 @@
   },
   {
    "claim": "The 0.61 result was measured on the Railbelt model.",
-   "why": "The abstract does not say which grid; the full PDF is behind Cloudflare and unread."
+   "why": "The abstract does not say which grid (rechecked 2026-12-30), and the full PDF is behind Cloudflare and unread."
   },
   {
    "claim": "Any author is at UAF or any other named institution.",
-   "why": "The record lists no affiliations; the scout's UAF link came from an unopened search snippet."
+   "why": "The record lists no affiliations, and the PDF returned a Cloudflare challenge on the single allowed attempt."
   },
   {
    "claim": "The model is the real Railbelt network or uses utility data.",
@@ -202,7 +220,7 @@
   },
   {
    "claim": "A count of candidate sites, generators, or which towns are the best sites.",
-   "why": "Not in the abstract."
+   "why": "Not in the abstract (rechecked 2026-12-30), and the PDF is unread."
   },
   {
    "claim": "AI predicts blackouts accurately on the Railbelt.",
@@ -211,6 +229,14 @@
   {
    "claim": "Any Alaska utility, the Railbelt Reliability Council or the RCA uses or commissioned this work.",
    "why": "Nothing in the source says so."
+  },
+  {
+   "claim": "A sentence naming the Railbelt's geographic extent for the map.",
+   "why": "Optional and not attempted. No primary page was fetched this run, and the Alaska Intertie pages are excluded. The map must not label the network's extent from this file."
+  },
+  {
+   "claim": "The paper is published or out in the proceedings now.",
+   "why": "dc.date.issued is January 5th, 2027. Only the December 27th deposit is a past event."
   }
  ]
 }

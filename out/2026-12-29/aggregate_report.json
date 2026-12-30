@@ -3,7 +3,7 @@
   "render_report": "out/2026-12-29/render/render_report.json",
   "aggregates_file": "out/2026-12-29/aggregates.json",
   "detected": 9,
-  "declared": 0,
+  "declared": 8,
   "detections": [
     {
       "slide": 1,
@@ -88,10 +88,45 @@
     }
   ],
   "not_rederived": [],
-  "subsets": [],
-  "fails": [
-    "DECLARATION: 9 aggregate assertion(s) are printed on the slides but out/2026-12-29/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  "subsets": [
+    {
+      "slide": 7,
+      "fragment": "all five",
+      "member": "C67",
+      "predicate": "every entry on the plan's list of 2027 EM projects sits under the 'Pending availability of staff resources' clause that leads the list (C66), so the clause covers all five, the AI project (C65, bullet 5) included",
+      "terms": [
+        "project",
+        "development",
+        "protocols"
+      ],
+      "selected": [
+        {
+          "i": 1,
+          "text": "Central Gulf of Alaska Rockfish Program EM Pilot Project"
+        },
+        {
+          "i": 2,
+          "text": "Freezer-longline Coalition EM Pilot Project"
+        },
+        {
+          "i": 3,
+          "text": "RealTime Data/Deckhand Electronic Logbook Development"
+        },
+        {
+          "i": 4,
+          "text": "to evaluate pot cod EM catch handling protocols"
+        },
+        {
+          "i": 5,
+          "text": "the AI project"
+        }
+      ],
+      "remainder": []
+    }
   ],
-  "warns": [],
-  "verdict": "FAIL"
+  "fails": [],
+  "warns": [
+    "S3 'The bill for 2027 landings comes in 2028.' [from_claim]: the noun 'come' does not appear in claim C07; check that the number is being attached to what the claim actually counts."
+  ],
+  "verdict": "PASS"
 }

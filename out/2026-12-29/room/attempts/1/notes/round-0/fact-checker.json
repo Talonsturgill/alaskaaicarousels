@@ -1,0 +1,20 @@
+{
+ "agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the search bar was wrong, because a search of the fee notice for \"AI\" doesn't return 1 match. The notice defines AI in two places, Table 1 footnote 3 and Table 2 footnote 2, and the tables those footnotes serve use the code too. Another wrote in that the AI project is the last of the five in the plan's list, not the middle one.",
+ "notes": [
+  {
+   "id": "f6",
+   "rubric": "FACT",
+   "where": "findbar on every shot that shows it (s1-a 0.0s, s1-b, s2-a, s2-b, s3-a, s6-b and the loop frame, stills6 f0150 f0240 f0320 f0440, stills5 f1040), s4-a 17.737s \"1 MATCH, FOOTNOTE\" (stills6 f0560), and hook_question",
+   "evidence": "C72 signs the meaning, not a count. Its claim reads \"its only \\\"AI\\\" is the abbreviation for the Aleutian Islands subarea\", verbatim \"AI = Aleutian Islands subarea\", and its notes place that definition in \"Table 1 footnote 3 and Table 2 footnote 2\", which is two footnotes. No claim signs a hit count of one. The bar reads 1 MATCH, and s4-a reads 1 MATCH, FOOTNOTE in the singular.",
+   "note": "A search bar's number is a count of occurrences, and the source sheet puts the definition in at least two places. Change 1 MATCH to 1 MEANING on every findbar, frame 0 and the loop frame included. Change s4-a's result to 1 MEANING, IN FOOTNOTES. In the plan, change s4-a's action verb to \"jumps to the footnote\", and change hook_question to: What does \"AI\" stand for in the fee notice? The spoken \"the only AI in the fee notice stands for the Aleutian Islands subarea\" matches C72's claim wording and stays."
+  },
+  {
+   "id": "f7",
+   "rubric": "FACT",
+   "where": "s6-a 28.6s to 30.8s and s6-b 30.8s to 34.85s, prop rings (stills6 f0880), payoff_frame text",
+   "evidence": "C65 notes \"Page 27, section 'EM Development Projects', fifth and last bullet.\" C67 notes \"Bullet 5 is the AI project in C65.\" The board is headed EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027 and draws the list as five rings landing left to right, with the gold AI ring third.",
+   "note": "The board draws the plan's list in order and puts the AI project in the wrong slot. Make the fifth, rightmost ring the gold AI ring in s6-a and s6-b, so it lands on \"five\". Change \"the middle one is gold\" and \"the gold AI one in the middle\" to \"the last one\" in the plan. Keep five equal rings, and keep the dashed turn under the quoted clause (C66)."
+  }
+ ]
+}

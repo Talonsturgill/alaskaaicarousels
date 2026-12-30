@@ -1,0 +1,93 @@
+{
+ "run_date": "2026-12-29",
+ "aggregates": [
+  {
+   "kind": "from_claim",
+   "slide": 1,
+   "fragment": "2027 prices",
+   "text": "NMFS just set the 2027 prices it's charged on.",
+   "member": "C01"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "fragment": "2027 STANDARD PRICES",
+   "text": "2027 STANDARD PRICES",
+   "member": "C01"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "fragment": "2027 Alaska-wide standard prices",
+   "text": "Those are the 2027 Alaska-wide standard prices for the observer fee.",
+   "member": "C76"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 3,
+   "fragment": "2027 landings comes",
+   "text": "The bill for 2027 landings comes in 2028.",
+   "member": "C07"
+  },
+  {
+   "kind": "count",
+   "slide": 6,
+   "fragment": "FIVE EM PROJECTS NMFS",
+   "text": "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.",
+   "subject": "EM projects NMFS intends to support in 2027",
+   "n": 5,
+   "members": [
+    "C67",
+    "C65"
+   ],
+   "items": [
+    "Central Gulf of Alaska Rockfish Program EM Pilot Project",
+    "Freezer-longline Coalition EM Pilot Project",
+    "RealTime Data/Deckhand Electronic Logbook Development",
+    "to evaluate pot cod EM catch handling protocols",
+    "Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos"
+   ]
+  },
+  {
+   "kind": "subset",
+   "slide": 7,
+   "fragment": "all five",
+   "text": "That clause leads the plan's list of all five projects, the AI one included.",
+   "member": "C67",
+   "enumerated": [
+    "Central Gulf of Alaska Rockfish Program EM Pilot Project",
+    "Freezer-longline Coalition EM Pilot Project",
+    "RealTime Data/Deckhand Electronic Logbook Development",
+    "to evaluate pot cod EM catch handling protocols",
+    "the AI project"
+   ],
+   "selected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "terms": [
+    "project",
+    "development",
+    "protocols"
+   ],
+   "predicate": "every entry on the plan's list of 2027 EM projects sits under the 'Pending availability of staff resources' clause that leads the list (C66), so the clause covers all five, the AI project (C65, bullet 5) included"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "fragment": "2027 STANDARD PRICES",
+   "text": "2027 STANDARD PRICES, ALASKA-WIDE",
+   "member": "C01"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "fragment": "two thirds",
+   "text": "On a round-weight pound of Pacific cod, it's under two thirds of a cent.",
+   "member": "C77"
+  }
+ ]
+}

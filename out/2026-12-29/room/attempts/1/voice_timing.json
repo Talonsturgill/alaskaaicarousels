@@ -1,0 +1,809 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "5eed7835b11881b265485e50a3a9d26b58db35633210fa4adc36eaec68563cce",
+ "locked_utc": "2026-12-30T07:31:36Z",
+ "voice": "Sulafat",
+ "narration_sha256": "e664ebdb65ef299e216fddebf4c32f99d0ed6232c8308215f97be9150bf6ff13",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "64fee6dcb7acd12d6e3f309ed15c075f50076c8f5a3fc86491d84cc78ff1aad1",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.",
+   "start_s": 0.15,
+   "end_s": 5.81,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/5b5fb058e2e421e3f99f.wav",
+   "seconds": 5.66
+  },
+  {
+   "index": 1,
+   "text": "So halibut's set at nine oh five headed and gutted, sablefish two thirty three round weight.",
+   "start_s": 6.11,
+   "end_s": 11.13,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/8fc5bea793e6cd030243.wav",
+   "seconds": 5.02
+  },
+  {
+   "index": 2,
+   "text": "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
+   "start_s": 11.43,
+   "end_s": 16.57,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/00956f9680c6bd4e524b.wav",
+   "seconds": 5.14
+  },
+  {
+   "index": 3,
+   "text": "Yet the only AI in the fee notice stands for the Aleutian Islands subarea.",
+   "start_s": 16.87,
+   "end_s": 21.56,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/3e5e2d6697d209c40be2.wav",
+   "seconds": 4.69
+  },
+  {
+   "index": 4,
+   "text": "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
+   "start_s": 21.86,
+   "end_s": 27.81,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/5ca5eaa6fdd2c3b99670.wav",
+   "seconds": 5.95
+  },
+  {
+   "index": 5,
+   "text": "But it's one of five projects NOAA intends to support, pending availability of staff resources.",
+   "start_s": 28.41,
+   "end_s": 33.49,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/ebe0016ed943d90bb58d.wav",
+   "seconds": 5.08
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.386,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 0.386,
+   "end_s": 0.622,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 0.622,
+   "end_s": 0.858,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 0.858,
+   "end_s": 1.093,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 1.093,
+   "end_s": 1.565,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "billed",
+   "norm": "billed",
+   "start_s": 1.683,
+   "end_s": 2.155,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 2.155,
+   "end_s": 2.39,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.39,
+   "end_s": 3.098,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "buyers",
+   "norm": "buyers",
+   "start_s": 3.098,
+   "end_s": 3.334,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "gets",
+   "norm": "gets",
+   "start_s": 3.452,
+   "end_s": 3.687,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 3.687,
+   "end_s": 3.923,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 3.923,
+   "end_s": 4.395,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 4.395,
+   "end_s": 4.867,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 4.867,
+   "end_s": 5.338,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "prices",
+   "norm": "prices",
+   "start_s": 5.338,
+   "end_s": 5.81,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 6.11,
+   "end_s": 6.324,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "halibut's",
+   "norm": "halibuts",
+   "start_s": 6.324,
+   "end_s": 6.964,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "set",
+   "norm": "set",
+   "start_s": 6.964,
+   "end_s": 7.178,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 7.178,
+   "end_s": 7.392,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "nine",
+   "norm": "nine",
+   "start_s": 7.392,
+   "end_s": 7.605,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "oh",
+   "norm": "oh",
+   "start_s": 7.605,
+   "end_s": 7.819,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 7.819,
+   "end_s": 8.033,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "headed",
+   "norm": "headed",
+   "start_s": 8.033,
+   "end_s": 8.46,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 8.46,
+   "end_s": 8.673,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "gutted",
+   "norm": "gutted",
+   "start_s": 8.673,
+   "end_s": 9.101,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "sablefish",
+   "norm": "sablefish",
+   "start_s": 9.207,
+   "end_s": 9.848,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 9.848,
+   "end_s": 10.062,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "thirty",
+   "norm": "thirty",
+   "start_s": 10.062,
+   "end_s": 10.489,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 10.489,
+   "end_s": 10.703,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "round",
+   "norm": "round",
+   "start_s": 10.703,
+   "end_s": 10.916,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "weight",
+   "norm": "weight",
+   "start_s": 10.916,
+   "end_s": 11.13,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 11.43,
+   "end_s": 11.664,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 11.664,
+   "end_s": 11.897,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "bill",
+   "norm": "bill",
+   "start_s": 11.897,
+   "end_s": 12.131,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "waits",
+   "norm": "waits",
+   "start_s": 12.131,
+   "end_s": 12.365,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 12.481,
+   "end_s": 12.715,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "invoices",
+   "norm": "invoices",
+   "start_s": 12.715,
+   "end_s": 13.416,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "going",
+   "norm": "going",
+   "start_s": 13.416,
+   "end_s": 13.65,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "out",
+   "norm": "out",
+   "start_s": 13.65,
+   "end_s": 13.883,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 13.883,
+   "end_s": 14.117,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 14.117,
+   "end_s": 14.818,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "fifteenth",
+   "norm": "fifteenth",
+   "start_s": 14.818,
+   "end_s": 15.285,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 15.402,
+   "end_s": 15.869,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 15.869,
+   "end_s": 16.336,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 16.336,
+   "end_s": 16.57,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 16.87,
+   "end_s": 17.093,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 17.093,
+   "end_s": 17.317,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 17.317,
+   "end_s": 17.763,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 17.763,
+   "end_s": 17.987,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 17.987,
+   "end_s": 18.21,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.21,
+   "end_s": 18.433,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "fee",
+   "norm": "fee",
+   "start_s": 18.433,
+   "end_s": 18.657,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "notice",
+   "norm": "notice",
+   "start_s": 18.657,
+   "end_s": 19.103,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "stands",
+   "norm": "stands",
+   "start_s": 19.103,
+   "end_s": 19.327,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 19.327,
+   "end_s": 19.55,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 19.55,
+   "end_s": 19.773,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "Aleutian",
+   "norm": "aleutian",
+   "start_s": 19.773,
+   "end_s": 20.443,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "Islands",
+   "norm": "islands",
+   "start_s": 20.443,
+   "end_s": 20.89,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "subarea",
+   "norm": "subarea",
+   "start_s": 20.89,
+   "end_s": 21.56,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 21.86,
+   "end_s": 22.073,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.073,
+   "end_s": 22.285,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "artificial",
+   "norm": "artificial",
+   "start_s": 22.285,
+   "end_s": 23.135,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "kind",
+   "norm": "kind",
+   "start_s": 23.135,
+   "end_s": 23.348,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 23.348,
+   "end_s": 23.56,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 23.56,
+   "end_s": 23.772,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "project",
+   "norm": "project",
+   "start_s": 23.772,
+   "end_s": 24.197,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 24.197,
+   "end_s": 24.41,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 24.41,
+   "end_s": 24.622,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "different",
+   "norm": "different",
+   "start_s": 24.622,
+   "end_s": 25.26,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "NMFS",
+   "norm": "nmfs",
+   "start_s": 25.26,
+   "end_s": 25.472,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "plan",
+   "norm": "plan",
+   "start_s": 25.472,
+   "end_s": 25.685,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 25.685,
+   "end_s": 25.897,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 25.897,
+   "end_s": 26.11,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 26.11,
+   "end_s": 26.322,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 26.322,
+   "end_s": 26.535,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "monitoring",
+   "norm": "monitoring",
+   "start_s": 26.535,
+   "end_s": 27.385,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "video",
+   "norm": "video",
+   "start_s": 27.385,
+   "end_s": 27.81,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 28.41,
+   "end_s": 28.602,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "it's",
+   "norm": "its",
+   "start_s": 28.602,
+   "end_s": 28.793,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 28.793,
+   "end_s": 28.985,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 28.985,
+   "end_s": 29.177,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 29.177,
+   "end_s": 29.368,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "projects",
+   "norm": "projects",
+   "start_s": 29.368,
+   "end_s": 29.752,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "NOAA",
+   "norm": "noaa",
+   "start_s": 29.752,
+   "end_s": 29.944,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "intends",
+   "norm": "intends",
+   "start_s": 29.944,
+   "end_s": 30.327,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 30.327,
+   "end_s": 30.519,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "support",
+   "norm": "support",
+   "start_s": 30.519,
+   "end_s": 30.902,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "pending",
+   "norm": "pending",
+   "start_s": 30.998,
+   "end_s": 31.381,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "availability",
+   "norm": "availability",
+   "start_s": 31.381,
+   "end_s": 32.532,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 32.532,
+   "end_s": 32.723,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "staff",
+   "norm": "staff",
+   "start_s": 32.723,
+   "end_s": 32.915,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "resources",
+   "norm": "resources",
+   "start_s": 32.915,
+   "end_s": 33.49,
+   "line": 5,
+   "i": 91
+  }
+ ],
+ "length_s": 33.49
+}

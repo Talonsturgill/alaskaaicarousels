@@ -51,34 +51,36 @@
 
 | claim | slides |
 |---|---|
-| C01 2027 prices published December 29th | 01 ("just set"); date itself caption and first comment |
+| C01 2027 prices published December 29th | 01, 02 |
 | C02 91 FR 86974 to 86982 | not printed (first comment) |
-| C03 1.65 percent of ex-vessel value | 01, 07 body ("set to the cent" context), 08 header |
+| C03 1.65 percent of ex-vessel value | 01, 08 (cover numeral, card header) |
 | C04 fee funds observers and EM in partial coverage | 04 |
-| C05 prices take effect January 1st, 2027 | 02 |
+| C05 prices take effect January 1st, 2027 | 01, 02, 03, 08, 09 (the date on 02 and 03; "2027 prices" context on 01, 08, 09) |
 | C06 invoices by January 15th, 2028 | 03 |
 | C07 fees due February 15th, 2028 | 03 |
 | C08 signed December 22nd, Kelly Denit | not printed (first comment) |
-| C09 halibut $9.05 | 02, 08 |
-| C10 sablefish $2.33 | 02, 08 |
-| C11 pollock pelagic trawl $0.11 | 08 |
-| C12 pollock non-pelagic trawl $0.10 | 08 |
-| C13 pollock hook-and-line, pot or jig $0.12 | 08 |
-| C14 cod pelagic trawl $0.31 | 08 (headline) |
-| C15 cod hook-and-line, pot or jig $0.37 | 08 |
-| C16 cod non-pelagic trawl $0.38 | 08 (headline) |
+| C09 halibut $9.05 | 02, 07, 08 (07 "set to the cent" context) |
+| C10 sablefish $2.33 | 02, 07, 08 |
+| C11 pollock pelagic trawl $0.11 | 07, 08 |
+| C12 pollock non-pelagic trawl $0.10 | 07, 08 |
+| C13 pollock hook-and-line, pot or jig $0.12 | 07, 08 |
+| C14 cod pelagic trawl $0.31 | 07, 08 |
+| C15 cod hook-and-line, pot or jig $0.37 | 07, 08 |
+| C16 cod non-pelagic trawl $0.38 | 07, 08 |
 | C17 CFEC gross revenue 2023 to 2025 | 08 |
 | C18 2026 IFQ Buyer Report | 08 |
-| C65 the AI project's title | 05 (loop), 06 |
-| C66 "Pending availability of staff resources" | 07 |
+| C65 the AI project's title | 04, 05, 06, 07 (04 "a different NMFS document", 05 loop, 06 quote, 07 "the AI one") |
+| C66 "Pending availability of staff resources" | 06, 07 |
 | C67 five projects | 06, 07 |
 | C68 partial coverage funded mainly by prior year's fee | 03 |
 | C69 EM usually means video imagery and sensors, after video review | 05 |
 | C70 groundfish per pound, round weight | 08 |
 | C71 halibut headed and gutted, sablefish round weight | 02, 08 |
 | C72 the notice's only "AI" is the Aleutian Islands | 04 |
-| C76 SIGNED, fee on a round-weight pound of pollock under a fifth of a cent | 08 (card fee line) |
-| C77 SIGNED, fee on a round-weight pound of Pacific cod under two thirds of a cent | 08 (card fee line) |
+| C76 SIGNED, fee on a round-weight pound of pollock under a fifth of a cent | 08 |
+| C77 SIGNED, fee on a round-weight pound of Pacific cod under two thirds of a cent | 08 |
+
+Index reconciled to copy.json claim_ids in Phase 8 (2026-12-29): the build is right, the plan was stale. C03 is not printed on 07 (the gold isoline is art, the copy does not print the rate there); C01, C05, C09 to C16, C65 and C66 added where the shipped copy prints them.
 
 ## CRAFT PLAN
 
@@ -413,3 +415,51 @@ Per-frame craft checks: the largest land or sea object runs off at least two edg
 - [ ] gold only on the faded isoline and the Polaris
 - [ ] the darkest frame of the deck by mean value
 - [ ] site fixture present at the bottom left
+
+## BUILD RECONCILIATION
+
+Every dossier number the build changed, and every Phase 8 showrunner fix (out/2026-12-29/showrunner_notes_art.md), measured off the renders of 2026-12-30. Critics judge the render against these numbers, not the dossier's originals.
+
+| slide | dossier said | the build ships |
+|---|---|---|
+| all | knockout: every mark stops 28 px short of each text rect, 14 px feather | knockout follows the lettering (Phase 8, note 1): each line's glyphs dilated by a halo of min(gap, 6 + 0.2 x font size) px, the glyph box itself clear, then a 22 px fade with a value-noise edge. Needle boxes become discs, the scale bar a pill. Module change in assets/js/akwaterline.js (WL.knockout). The mask is drawn on an OffscreenCanvas and only subtracts; no canvas type reaches the frame |
+| 01 | as dossiered | no number changed; knockout as above |
+| 02 | as dossiered | no number changed; knockout as above |
+| 03 | stipple density 0.05 to 0.90 by depth | density capped at 0.50 (0.05 + 0.6 x q^0.6), dot alpha 0.40 to 0.70, soundings stop at the neatline over a 40 px fade (note 2: the speckle at x 950 to 1080, y 1230 to 1350 is gone). The density assert is measured inside the neatline. Timeline labels unchanged: JANUARY 1ST, 2027 sits left of the x 300 tick on two lines, JANUARY 15TH, 2028 above its tick, FEBRUARY 15TH, 2028 below the due-date dot (note 3 was already resolved in the art build) |
+| 04 | gold: the 1.65 isoline of the shared field, closing around Unalaska | gold is the 1.65 isoline of Unalaska Island's OWN distance field (WL.islandRings), so it rings that one island and never bounds the chain or reads as the AI subarea (note 9). No signed claim gives the subarea's extent and nothing shades or bounds it |
+| 05 | headline at the right safe edge | measured: line 2 ends at x 965, inside the 984 safe edge (note 4); sizes unchanged. The coordinate and site fixtures now sit in glyph halos |
+| 06 | waterlines thinning to open Gulf water, the lower 40 percent quiet sea | the lower 40 percent carries stepped depth tints between smoothed isobaths (-200, -1000, -2000, -3000, then every 250 m to -5250 m off the DEM), hairlines at 0.4 alpha knocked out around type, weighted 0.2 under the quote to 1.0 at y 1000 (note 5). The seamounts on the abyssal floor read as engraved rings. A new element in the slide, not in the module |
+| 07 | headline three lines; vertical exaggeration 6x; camera 150 km SW at 54.6 km; dashed ring at the 40th waterline; needle at 960, 1190 | headline two lines, "Pending availability / of staff resources." (note 6, copy.json and dossier updated); 3x exaggeration, camera pulled back to about 210 km at 76 km up, the same 20 degree pitch, dashed pending ring at the 16th waterline (art build); relief heights continuous through the coast with a 20 m tanh lift, so the mesh crosses the sea plane along the DEM's own coast (the lower-right slab edge's staircase and black notches are gone); needle moved off the land to 975, 640 |
+| 08 | land plate z 1.5, hyps 1400, full ramp | the land behind the card is a quiet plate (dark ramp to #1E2D3A, no snow lift, z 1.2, ambient 0.2, drop 0.45), never brighter than the card (note 7). The full-tone plate is kept only for the terrace band's soft-light pass. 600 px per 100 km (art build) |
+| 09 | night falls over the chart above y 650 (linear 600 to 760) | an eased eight-stop fade from y 540 to 820 and the hachure field starting at y 470 rather than 560, so no hard band shows where the map begins (note 8) |
+
+## GATE STATUS, generated by scripts/gate_status.py --sync
+
+```
+GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-29. Do not hand-write these lines.
+[PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 10 warns
+[PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
+[PASS] reconciled     BUILD RECONCILIATION present, 10 table row(s), 3472 chars
+[PASS] caption_check  PASS, 881 chars, hook 76, 3 hashtags
+[PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-29 and the docket
+[PASS] copy_sync      copy_sync_check: PASS -- 74 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 9 aggregate assertion(s) detected, 8 declared -> out/2026-12-29/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 28 claims indexed, 0 declared counts checked, 5 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[WARN] tonal_arc      plateau: 8 of 9 frames (01, 02, 03, 04, 05, 06, 08, 09) sit inside L* 5.3 to 11.8, one tone with 07 standing out. Move at least 2 of them cl
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.201 (fail at 0.60), max pair 0.585, drawn share 94% (91 drawn vs 6 blocky,
+[PASS] scanner_sync   the live scan page still matches the routine contract
+[PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
+[PASS] freshness      lead nmfs-observer-fee-2027-prices, primary event 0 day(s) old; 0 rejected
+[PASS] docket_dates   docket dates clean at 2026-12-29: 447 assertions over 6 fixtures and 49 ledger items
+[WARN] gas_watch      147 day(s) on record, 131 verified, no gaps, latest 2026-12-27, EIA through 202609 over 132 months, model misses by 6.82%, which is 3 days old
+[WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-30T06:32Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as "0]", with Compressor B down for maintenance. The collector keeps injection_available_mcfd and injection_in_progress_mcfd unavailable and records December 28th and 29th as unverified, never an inferred value. Separately, a real code defect blocked every scheduled collection from 2026-12-29T10:39Z: gaswatch_build.py --self-test raised KeyError on the unverified December 28th record before the collector ran. That defect was fixed and merged in PR #750, and the collector has run and committed since.
+[WARN] cron_health    UNRESOLVED external blockers: gaswatch.yml:completion, gaswatch.yml:steps
+[PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-29 (546 generated files)
+[PASS] assemble       9 slides, pdf vector 14.37 MB, 9 thumbs, sources verified
+[n/a ] score          score_report.json missing
+[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
+>> 1 FAIL row(s). Fix the artifact, not the sentence.
+```
+

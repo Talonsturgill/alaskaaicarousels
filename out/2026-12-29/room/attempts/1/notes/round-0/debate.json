@@ -1,0 +1,139 @@
+{
+ "moderator": "room-moderator",
+ "director": "velocity-producer",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "response": "accept",
+   "change": "s4-b rebuilt (V148Chain.tsx). The plan no longer says 'the whole chain' or 'size and place of the subarea'. Nothing on the chain is filled, ringed, outlined or wrapped. The footnote card reads AI = ALEUTIAN ISLANDS SUBAREA and a gold leader runs to the ALEUTIAN ISLANDS label at its gazetteer point (map_chain.json, geo_check OK) and nowhere else."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f4"
+   ],
+   "response": "accept",
+   "change": "s4-a is now the search insert over FEE NOTICE, TABLE 1: abstract table rows, then a footnote line 'AI =' under the table. No KEY heading anywhere; the plan text says 'a footnote in its price tables'. The ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE strip stays, moved to s5-a as a stamp on the notice on 'artificial' so it no longer gives line 5 away during line 4."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2"
+   ],
+   "response": "accept",
+   "change": "s5-b tag reads EM IN THE PLAN: USUALLY VIDEO (plan label em and V148Plan.tsx). It sits under the project title, not over it."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "response": "accept",
+   "change": "l3 claim_ids are now C06, C68, C05, C07 (the JANUARY 1ST, 2027 PRICES START and FEBRUARY 15TH, 2028 FEES DUE strings, and the DUE BY FEBRUARY 15TH, 2028 envelope in s3-b). Wording unchanged. l4 also carries C01 for FEE NOTICE, TABLE 1."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f5"
+   ],
+   "response": "accept",
+   "change": "cast[0].role reads 'processors and registered buyers the fee is invoiced to'. The only on-screen wording is INVOICED TO PROCESSORS AND REGISTERED BUYERS (C06); nothing says who pays."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "naive-viewer:n1",
+    "naive-viewer:n2",
+    "naive-viewer:n5"
+   ],
+   "response": "counter",
+   "change": "Voice is locked, so the seed and stake go in the picture. Frame 0 now carries a search bar, FEE NOTICE \"AI\" 1 MATCH with a blinking caret, over the number: the AI question is open from frame 0 and the hook_question is now 'What is the one AI the search finds in the fee notice?'. The unlabelled Aleutian chain lies under the number from frame 0, so the reveal map is the opening map. The stake lands by 2.33 s on the cut to the dock: the two buyers the fee is invoiced to act on screen. The 1.65 is drawn to scale as a gold sliver of an EX-VESSEL VALUE bar. We do not gloss 'ex-vessel value' in words no claim signs; the bar shows it is the value the fee is taken from."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "critic-swipe:s5",
+    "critic-craft:c5",
+    "critic-craft:c4",
+    "naive-viewer:n7"
+   ],
+   "response": "accept",
+   "change": "The payoff is one shot, s6-b, 30.80 to 34.85 s. The clause lands on 'pending' (measured 31.44) and stays on screen through 'staff resources' and on past the last word (33.49), with a gold underline on 'resources'. No cut inside the clause. Only the last 0.7 s leaves it: the payoff dims out, then frame 0 fades in, so the loop never double-exposes text. The props that claimed 'resources' without carrying it are gone; findbar and numeral are listed only as the loop target. The takeaway is the clause on all five rings, the AI one gold and no bigger than the rest."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-craft:c6"
+   ],
+   "response": "accept",
+   "change": "One reveal. s4-a shows only 'AI =' and a blank line under the price table, with the search bar gone gold (1 MATCH, FOOTNOTE). The blank fills only on the cut to s4-b, which sits on 'Aleutian' (19.82 s), and the same shot adds the place label on 'Islands'. NOT IN THE NOTICE moves to s5-a on 'artificial'. s4-a's render now matches its plan text."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c12",
+    "critic-craft:c13",
+    "naive-viewer:n6",
+    "naive-viewer:n3"
+   ],
+   "response": "counter",
+   "change": "All text is set inside x 120 to 900 and y 240 to 1100, clear of the caption rect (y 1130 to 1234), and nothing touches a frame edge: the plan page is full width inside the box with its whole title, the halibut card sits within x 560 to 890. The EM tag sits under the project title, and 'Electronic Monitoring' is bracketed '= EM' on 'monitoring'. On n3's 'per what?': we keep no per pound, because no signed claim gives a unit beyond the weight basis (C71). Instead the cards say what the number is and its basis (HEADED AND GUTTED WEIGHT, ALASKA-WIDE; ROUND WEIGHT, ALASKA-WIDE), and the picture shows the basis: the halibut is drawn with its head cut off, the sablefish whole in the tote with a line run around one whole fish on 'round'."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "naive-viewer:n4",
+    "critic-craft:c8"
+   ],
+   "response": "accept",
+   "change": "The middle has an open question and people in it: the search bar rides the top of every shot from 0 to 17.2 s, so the AI question stays open through the prices and the bill. 7.8 to 17.8 s is now four compositions with action: the buyer weighs the halibut on a lit scale, an overhead tote of whole sablefish, a year line drawn to scale where the buyer waits on a crate and checks the time, and a close catch of the invoice envelope. In s3-a the ticks sit by date: day 0 at x 136, the invoice tick at day 379 (x 824), fees due at day 410 (x 880), so the year of waiting is long and the month to the due date is short. Port Moller is gone."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1",
+    "critic-craft:c2",
+    "critic-craft:c10",
+    "critic-craft:c11",
+    "critic-swipe:s6"
+   ],
+   "response": "accept",
+   "change": "The cast acts in six of twelve shots: buyers (cast 'buyers') lift a clipboard, pin the price sheet, lower the halibut onto the scale, check the time and catch the invoice; the NMFS official (cast 'nmfs', named in l5) walks in and sets the plan down, then presents the five projects. Camera angles now run medium, low wide, medium, overhead, wide, close, insert, wide, medium, close, overhead, medium. Backgrounds change by beat (night chart, dusk dock, lamp-lit scale, wood tote, year line, dawn sky, paper page, chart, blue desk, paper plan, green board, payoff). No ambient shot. The 4.21 s legal page is gone; the longest early shot is the acting dock shot (4.84 s, named as a hold). Motion check: 11 compositions, dominant 14 percent, live motion median 10 percent."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7",
+    "critic-craft:c15",
+    "critic-craft:c14"
+   ],
+   "response": "accept",
+   "change": "The white sliver was a bright edge column and row baked into every plate PNG (the land mask meeting the image edge). Rows and columns 0 to 2 are overwritten with their inner neighbours in film/plates and the engine's public/v148. The rule through '= Aleutian Islands' is gone with the old s4-a; the decode now sits alone on a paper card."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "response": "accept",
+   "change": "PORT MOLLER, KODIAK ISLAND and UNALASKA are removed, with their plates. The film's one map is the chain plate, and its one label, ALEUTIAN ISLANDS, is owned by C72 and plotted from assets/geo/ak-gazetteer.json through akProject (map_chain.json passes geo_check)."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9"
+   ],
+   "response": "counter",
+   "change": "Captions are on (the kit sheet makes T1 a cut hard fail without them), so labels now carry what the voice does not: INVOICED TO PROCESSORS AND REGISTERED BUYERS (voice says 'Alaska buyers'), ...WEIGHT, ALASKA-WIDE, the start and due dates, FEE NOTICE, TABLE 1 FOOTNOTE, = EM, USUALLY VIDEO, the full project title. HEADED AND GUTTED, FEE NOTICE and the pending clause stay where the words are themselves the evidence (a weight basis printed on a price card, a quoted clause in quotation marks), but they are no longer free-floating tags that echo the caption."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "response": "accept",
+   "change": "'One waterline in a hundred' is gone from the plan and the picture. The fee is now drawn as a gold sliver filling exactly 1.65 percent of a value bar (12.6 px of 762), filled on 'percent'. 1.65 percent and 'one in a hundred' never share the screen; the 'one' on screen is only '1 MATCH'."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "response": "accept",
+   "change": "Peaks, label times and sfx are now set on measured word onsets: video_kit prep's alignment of the locked takes, which pins every comma to a real pause, checked against an energy scan of the takes (pauses before 'billed' at 2.33, 'gets' 3.85, 'pending' 31.43) and against faster-whisper word times (film/whisper_words.json; base model drifts on line 5, so it is the cross-check, not the source). Saved as film/film_measured_timing.json. voice_timing.json stays locked; where it differs by more than 0.3 s the measured time rules the picture (l6 'pending' carries the one P2 note)."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Panel 1 answered: 36 notes in 16 groups, 13 accept, 3 counter, 0 reject; all five FACT flags accepted as written. Voice untouched (locked, signed). The plan is rebuilt around one device, a search for the one 'AI' in the fee notice, opened on frame 0 over the unlabelled Aleutian chain, kept open on the top of every frame through the prices and the bill, run on 'AI' (s4-a), and answered once on 'Aleutian' (s4-b) on the same chain; the payoff holds the quoted clause through its last word and settles back into frame 0. Buyers and an NMFS official act in six shots; twelve compositions with distinct angles and grounds; maps reduced to one claim-owned label; every number on screen spoken or signed. Rejected nothing; countered the stake gloss (no unsigned definition of ex-vessel value), the per-pound ask (no signed unit), and label redundancy (captions are required at the cut)."
+}
