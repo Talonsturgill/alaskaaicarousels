@@ -1,0 +1,173 @@
+{
+ "scenes": {
+  "studio": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "anchor",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000000"
+     }
+    }
+   ],
+   "events": []
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "studio",
+   "component": "V1Table",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "blackout"
+     }
+    }
+   ]
+  },
+  "s1b": {
+   "scene": "studio",
+   "component": "V1Hand",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "add"
+     }
+    }
+   ]
+  },
+  "s1c": {
+   "scene": "studio",
+   "component": "V1Bars",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "nearly"
+     }
+    }
+   ]
+  },
+  "s2": {
+   "scene": "studio",
+   "component": "V1Over",
+   "angle": "overhead",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "tried"
+     }
+    }
+   ]
+  },
+  "s3a": {
+   "scene": "studio",
+   "component": "V1Guess",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "spread"
+     }
+    }
+   ]
+  },
+  "s3b": {
+   "scene": "studio",
+   "component": "V1Shrug",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "chance"
+     }
+    }
+   ]
+  },
+  "s4": {
+   "scene": "studio",
+   "component": "V1Score",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "land"
+     }
+    }
+   ]
+  },
+  "s5a": {
+   "scene": "studio",
+   "component": "V1Mesh",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "separate"
+     }
+    }
+   ]
+  },
+  "s5b": {
+   "scene": "studio",
+   "component": "V1Mesh",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "bad"
+     }
+    }
+   ]
+  },
+  "s6": {
+   "scene": "studio",
+   "component": "V1Table",
+   "events": [
+    {
+     "prop": "anchor",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "early"
+     }
+    }
+   ]
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.4
+ }
+}

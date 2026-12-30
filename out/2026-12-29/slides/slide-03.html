@@ -25,7 +25,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 .tl{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.08em;color:#F4F8FF;white-space:nowrap}
 
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the fee, its course line from 2027 landings to the February 15th, 2028 due date","state":"present"}]' data-scale='[{"what":"the billing timeline, January 1st 2027 to February 15th 2028","axis":"x","unit":"days from January 1st 2027","from":[300,0],"to":[960,410],"band":[1134,1142],"marks":[{"at":300,"means":"January 1st 2027, prices take effect"},{"at":349.9,"means":"February 1st 2027"},{"at":395,"means":"March 1st 2027"},{"at":444.9,"means":"April 1st 2027"},{"at":493.2,"means":"May 1st 2027"},{"at":543.1,"means":"June 1st 2027"},{"at":591.4,"means":"July 1st 2027"},{"at":641.3,"means":"August 1st 2027"},{"at":691.2,"means":"September 1st 2027"},{"at":739.5,"means":"October 1st 2027"},{"at":789.4,"means":"November 1st 2027"},{"at":837.7,"means":"December 1st 2027"},{"at":887.6,"means":"January 1st 2028"},{"at":910.1,"means":"January 15th 2028, invoices sent"},{"at":937.5,"means":"February 1st 2028"},{"at":960,"means":"February 15th 2028, fees due"}]}]'>
+<body data-ink='[{"hex":"#FFC72C","means":"the fee, its course line from 2027 landings to the February 15th, 2028 due date","state":"present"}]' data-scale='[{"what":"the billing timeline, January 1st 2027 to February 15th 2028","axis":"x","unit":"days from January 1st 2027","from":[380,0],"to":[960,410],"band":[1134,1142],"marks":[{"at":380.0,"means":"January 1st 2027, prices take effect"},{"at":423.9,"means":"February 1st 2027"},{"at":463.5,"means":"March 1st 2027"},{"at":507.3,"means":"April 1st 2027"},{"at":549.8,"means":"May 1st 2027"},{"at":593.6,"means":"June 1st 2027"},{"at":636.0,"means":"July 1st 2027"},{"at":679.9,"means":"August 1st 2027"},{"at":723.8,"means":"September 1st 2027"},{"at":766.2,"means":"October 1st 2027"},{"at":810.0,"means":"November 1st 2027"},{"at":852.5,"means":"December 1st 2027"},{"at":896.3,"means":"January 1st 2028"},{"at":916.1,"means":"January 15th 2028, invoices sent"},{"at":940.2,"means":"February 1st 2028"},{"at":960.0,"means":"February 15th 2028, fees due"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
 <div id="grain"></div>
@@ -60,8 +60,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
  * course line of the bill: 1.61 px a day, January 1st 2027 at x 300, the
  * February 15th 2028 due date at x 960. Key light azimuth 315 (upper left). */
 const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 3;
-const PM = [-160.5769444, 55.9886111], AT = [380, 862], PX100 = 270;
-const X0 = 300, X1 = 960, DAYS = 410, PXD = (X1 - X0) / DAYS, TY = 1130;
+const PM = [-160.5769444, 55.9886111], AT = [480, 862], PX100 = 270;
+const X0 = 380, X1 = 960, DAYS = 410, PXD = (X1 - X0) / DAYS, TY = 1130;
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -80,72 +80,159 @@ window.renderReady = (async () => {
   const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [x, y, e.offsetWidth, e.offsetHeight]; };
   const xD = d => X0 + d * PXD;
   $('t0').style.width = '230px'; $('t0').style.whiteSpace = 'normal'; $('t0').style.textAlign = 'right';
-  const r0 = put('t0', X0 - 16 - 230, TY - 4 - $('t0').offsetHeight), r1 = put('t1', xD(379) - $('t1').offsetWidth, TY - 40), r2 = put('t2', X1 - $('t2').offsetWidth, TY + 22);
+  const r0 = put('t0', X0 - 10 - 230, TY + 22)  /* below the track: above it the label sat on the Peninsula */, r1 = put('t1', xD(379) - $('t1').offsetWidth, TY - 40), r2 = put('t2', X1 - $('t2').offsetWidth, TY + 22);
   /* place labels: PORT MOLLER on the Bering water beside its point, BRISTOL BAY further out */
-  let rp = null; for (const [dx, dy] of [[-210, -40], [-230, -72], [-190, -96], [-250, -20], [-170, -120]]) { const r = [pp[0] + dx, pp[1] + dy, $('lp').offsetWidth, $('lp').offsetHeight]; if (seaBox(...r, 6) && r[1] > 700) { rp = r; break; } }
+  let rp = null; for (const [dx, dy] of [[-210, -40], [-230, -72], [-190, -96], [-250, -20], [-170, -120]]) { const r = [pp[0] + dx, pp[1] + dy, $('lp').offsetWidth, $('lp').offsetHeight]; if (seaBox(...r, 6) && r[1] > $('loop').getBoundingClientRect().bottom + 22) { rp = r; break; } }
   rp = rp || [pp[0] + 24, pp[1] - 48, $('lp').offsetWidth, $('lp').offsetHeight]; put('lp', rp[0], rp[1]);
-  let rb = null; for (let y = 724; y <= 800 && !rb; y += 8) for (let x = 330; x <= 640; x += 20) { const r = [x, y, $('lb').offsetWidth, $('lb').offsetHeight]; if (seaBox(...r, 12) && !(r[0] < rp[0] + rp[2] + 12 && rp[0] < r[0] + r[2] + 12 && r[1] < rp[1] + rp[3] + 10 && rp[1] < r[1] + r[3] + 10)) { rb = r; break; } }
-  rb = rb || [420, 740, $('lb').offsetWidth, $('lb').offsetHeight]; put('lb', rb[0], rb[1]);
-  AKGeo.place(proj, G.gaz, 'Bristol Bay', 'BRISTOL BAY', { at: [rb[0] + rb[2] / 2, rb[1] + rb[3] / 2] });
 
-  /* ---- the soundings: a jittered stipple whose density is the depth ------- */
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  /* ---- round 2 layers: stipple, grooves, coast (masked); the land plate (never) --- */
+  const mkC = () => { const c = document.createElement('canvas'); c.width = 2160; c.height = 2700; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); return [c, x]; };
+  const [st, stx] = mkC(), [gv, gx] = mkC(), [cs, csx] = mkC();
   const rnd = AK.rng(SEED);
   const hsm = AKPOST.field(WL.boxBlur(F.h, F.cols, F.rows, 3), F.cols, F.rows);
+  const toG = (x, y) => [(x - F.gx0) / F.cell, (y - F.gy0) / F.cell];
+  /* THE PACIFIC: the sea cells joined to the frame's bottom edge without crossing
+   * land. The soundings are the Pacific shelf's alone; Bristol Bay stays waterlined */
+  const pac = new Uint8Array(F.cols * F.rows);
+  { const st2 = []; const jb = Math.round((1350 - F.gy0) / F.cell);
+    for (let i = Math.round((0 - F.gx0) / F.cell); i <= Math.round((1080 - F.gx0) / F.cell); i++) { const k = jb * F.cols + i; if (!F.mask[k]) { pac[k] = 1; st2.push(k); } }
+    /* the flood stays inside the frame: beyond it the two seas meet round the Peninsula's end */
+    const jt = Math.round((0 - F.gy0) / F.cell), i0 = Math.round((0 - F.gx0) / F.cell), i1 = Math.round((1080 - F.gx0) / F.cell);
+    while (st2.length) { const c = st2.pop(), x = c % F.cols, y = (c - x) / F.cols;
+      for (const n of [x > i0 ? c - 1 : -1, x < i1 ? c + 1 : -1, y > jt ? c - F.cols : -1, y < jb ? c + F.cols : -1])
+        if (n >= 0 && !F.mask[n] && !pac[n]) { pac[n] = 1; st2.push(n); } } }
+  const isPac = (x, y) => { const g = toG(x, y), i = Math.round(g[0]), j = Math.round(g[1]); return i >= 0 && j >= 0 && i < F.cols && j < F.rows && pac[j * F.cols + i] === 1; };
+  /* BRISTOL BAY on the Bering water (round 2: round 1 printed it on land), inside
+   * the gazetteer extent's 25 km margin (held at 22), below the loop line, and
+   * scored by its clearance to land so the coast never touches it */
+  const bbx = [proj([-160.6307338, 55.9886111]), proj([-156.6613889, 55.9886111]), proj([-160.6307338, 59.0397222]), proj([-156.6613889, 59.0397222])];
+  const inBB = (x, y) => { const ll = proj.invert([x, y]); const dLat = Math.max(0, 55.9886111 - ll[1], ll[1] - 59.0397222) * 111.2, dLon = Math.max(0, -160.6307338 - ll[0], ll[0] + 156.6613889) * 111.2 * Math.cos(ll[1] * Math.PI / 180); return Math.hypot(dLat, dLon) <= 22; };
+  const loopBot = $('loop').getBoundingClientRect().bottom;
+  let rb = null, rbS = -1;
+  for (let y = Math.round(loopBot + 40); y <= 900; y += 6) for (let x = 96; x <= 900; x += 10) {
+    const r = [x, y, $('lb').offsetWidth, $('lb').offsetHeight];
+    if (!inBB(x + r[2] / 2, y + r[3] / 2) || !seaBox(...r, 6) || isPac(x + r[2] / 2, y + r[3] / 2) || isPac(x, y) || isPac(x + r[2], y + r[3])) continue;
+    if (r[0] < rp[0] + rp[2] + 14 && rp[0] < r[0] + r[2] + 14 && r[1] < rp[1] + rp[3] + 12 && rp[1] < r[1] + r[3] + 12) continue;
+    let c = 40; for (let yy = y - 4; yy <= y + r[3] + 4; yy += 4) for (let xx = x - 4; xx <= x + r[2] + 4; xx += 6) c = Math.min(c, F.dAt(xx, yy));
+    if (c > rbS + 0.5) { rbS = c; rb = r; }
+  }
+  rb = rb || [420, 740, $('lb').offsetWidth, $('lb').offsetHeight]; put('lb', rb[0], rb[1]);
+  AKGeo.place(proj, G.gaz, 'Bristol Bay', 'BRISTOL BAY', { at: [rb[0] + rb[2] / 2, rb[1] + rb[3] / 2] });
+  /* THE SOUNDINGS: depth shading in stipple. Density is greatest on the shallow
+   * shelf against the coast and thins seaward with depth (log metres), and the
+   * sea floor's own relief, lit from the deck's key, adds dots on the lee faces
+   * of banks and troughs, so the stipple models the floor. Sparse dots are also
+   * fainter, so the deep edge fades instead of speckling. */
+  const cellMs = F.cell / F.ppk * 1000, Lk = WL.lightVec(WL.KEY.az, WL.KEY.el);
   const CELL = 3.1, dots = []; let cDeep = 0, cShal = 0, kDeep = 0, kShal = 0;
-  for (let gy = 0; gy < 1350 / CELL; gy++) for (let gx = 0; gx < 1080 / CELL; gx++) {
-    const x = (gx + rnd()) * CELL, y = (gy + rnd()) * CELL;
-    const hv = hsm.at((x - F.gx0) / F.cell, (y - F.gy0) / F.cell);
-    if (hv >= -2) continue;
-    /* Phase 8 (note 2): density capped at 0.5 so the deep slope never saturates
-     * into speckle, and the soundings stop at the neatline */
-    const rim = Math.max(0, Math.min(1, (1034 - x) / 40, (1304 - y) / 40, (x - 46) / 40));
-    const q = Math.min(1, -hv / 3000), dens = Math.min(0.5, 0.05 + 0.6 * Math.pow(q, 0.6)) * rim;
-    /* the density law is measured inside the neatline (rim 1) */
-    if (rim >= 0.999) { if (q > 0.5) cDeep++; else if (q < 0.1) cShal++; }
-    if (rnd() > dens) continue;
-    if (rim >= 0.999) { if (q > 0.5) kDeep++; else if (q < 0.1) kShal++; }
-    dots.push([x, y, q]);
+  for (let gy = 0; gy < 1350 / CELL; gy++) for (let gx2 = 0; gx2 < 1080 / CELL; gx2++) {
+    const x = (gx2 + rnd()) * CELL, y = (gy + rnd()) * CELL, r1 = rnd();
+    if (!isPac(x, y)) continue;
+    const g = toG(x, y), hv = hsm.at(g[0], g[1]);
+    if (hv >= -3) continue;
+    const dep = -hv, t = Math.min(1, Math.log(1 + dep / 25) / Math.log(1 + 2500 / 25));
+    const gr = hsm.grad(g[0], g[1]), hx = gr[0] / cellMs * 6, hy = gr[1] / cellMs * 6;
+    const lam = (-hx * Lk[0] - hy * Lk[1] + Lk[2]) / Math.sqrt(hx * hx + hy * hy + 1);
+    const shade = Math.max(0, Math.min(1, (Lk[2] - lam) * 4 + 0.5));
+    const rim = Math.max(0, Math.min(1, (1080 - x) / 70, (1350 - y) / 70, x / 70));  /* fades into the bleed, as the waterlines do, never stops at the neatline */
+    const nearC = Math.min(1, Math.max(0, (F.dAt(x, y) - 2) / 5));
+    const dens = Math.max(0, Math.min(0.92, 0.05 + 0.78 * Math.pow(1 - t, 1.15) + 0.28 * (shade - 0.5))) * rim * nearC;
+    if (rim >= 0.999) { if (dep > 400) cDeep++; else if (dep < 120) cShal++; }
+    if (r1 > dens) continue;
+    if (rim >= 0.999) { if (dep > 400) kDeep++; else if (dep < 120) kShal++; }
+    dots.push([x, y, dens]);
   }
-  for (const [x, y, q] of dots) {
-    sx.globalAlpha = 0.4 + 0.3 * q;
-    sx.fillStyle = q > 0.55 ? '#C9D5DC' : P.silver;
-    sx.beginPath(); sx.arc(x, y, 0.6 + 0.4 * q, 0, Math.PI * 2); sx.fill();
+  for (const [x, y, dn] of dots) {
+    stx.globalAlpha = 0.3 + 0.6 * dn;
+    stx.fillStyle = P.silver;
+    stx.beginPath(); stx.arc(x, y, 0.6 + 0.38 * dn, 0, Math.PI * 2); stx.fill();
   }
-  sx.globalAlpha = 1;
-  /* the waterlines run quieter over the soundings */
-  WL.grooves(sx, F, { n: 100, a0: 0.3, a1: 0.03 });
-  const plate = WL.relief(F, { z: 2.6, smooth: 3, ao: 0.4, hyps: 1500 });
-  WL.lift(sx, plate, {});
+  stx.globalAlpha = 1;
+  /* the waterlines: full on Bristol Bay, thinned to 30 percent over the soundings */
+  WL.grooves(gx, F, { n: 100, a0: 0.45, a1: 0.03, alphaAt: (k, a) => 0.03 + 0.42 * Math.pow(1 - (k - 1) / 99, 1.6) });
+  { const pm = document.createElement('canvas'); pm.width = 2160; pm.height = 2700; const px = pm.getContext('2d'), im = px.createImageData(2160, 2700), d = im.data;
+    for (let y = 0; y < 2700; y += 1) for (let x = 0; x < 2160; x += 1) if (isPac(x / 2, y / 2)) d[(y * 2160 + x) * 4 + 3] = 255;
+    px.putImageData(im, 0, 0); const pb = document.createElement('canvas'); pb.width = 2160; pb.height = 2700; const pbx = pb.getContext('2d'); pbx.filter = 'blur(24px)'; pbx.drawImage(pm, 0, 0);
+    WL.koApply(gv, pb, 0.7); }
+  const plate = WL.relief(F, { z: 3.2, smooth: 2, ao: 0.4, hyps: 1500,
+    ramp: [[0, '#04080D'], [0.35, '#0C141B'], [0.55, '#17222B'], [0.75, '#2B3944'], [0.9, '#4E5E69'], [1, '#7B8C98']], snow: '#9FAEB8' });
   const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
-  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.9; sx.lineWidth = 1.25; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
-  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pp[0], pp[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
+  csx.save(); csx.beginPath(); WL.tracePath(csx, coast); csx.strokeStyle = P.snow; csx.globalAlpha = 0.9; csx.lineWidth = 1.25; csx.lineJoin = 'round'; csx.stroke(); csx.restore();
+  csx.fillStyle = P.snow; csx.strokeStyle = P.plate; csx.lineWidth = 1.2; csx.beginPath(); csx.arc(pp[0], pp[1], 3, 0, Math.PI * 2); csx.fill(); csx.stroke();
 
-  /* where the gold leaves the coast: the 1.65 isoline crossing x 300 on the Pacific side */
-  let yc = AT[1]; while (yc < 1100 && !(F.hAt(X0, yc) <= 0 && F.hAt(X0, yc - 4) > 0)) yc++;
-  let yg = yc; while (yg < 1100 && F.dAt(X0, yg) < WL.PITCH * WL.FEE) yg++;
+  /* where the gold leaves the coast: due south of Port Moller, across the
+   * Peninsula, the first Pacific water; then along the 1.65 isoline (9.9 px off
+   * the Pacific coast) to the timeline's start at x 300, where it turns down */
+  /* round 2: the course line leaves the Pacific coast DUE SOUTH of Port
+   * Moller. The timeline's start (January 1st, 2027) is set at Port Moller's own
+   * x, 380, so the gold drops from the 1.65 isoline across the Pacific straight
+   * into the track: 580 px over 410 days, 1.415 px a day [design]. */
+  /* islets crowd the coast due south of Port Moller and leave no clear water
+   * to the track there, so the chart sits Port Moller 100 px east of the turn
+   * and the course drops from the Pacific coast (37 km WSW of Port Moller, the
+   * nearest clear corridor) straight down x 380, clear of every islet */
+  const ySat = sx => { let y = pp[1] + 20; while (y < TY - 30 && !(isPac(sx, y) && F.dAt(sx, y) >= WL.PITCH * WL.FEE)) y += 0.5; return y; };
+  const bestC = { sx: X0, sy: ySat(X0) };
+  const yS = bestC.sy;
+  /* ROUND 3, THE PEEL: the gold now visibly leaves the coast. Its first 70 px
+   * are the 1.65 isoline itself, 9.9 px off the Pacific coast, run from the
+   * Port Moller side (east) to x 380, where it turns down into the course
+   * on a 14 px radius. The isoline is cut where it leaves the Pacific or
+   * strays 40 px from the turn's height. */
+  const gsm = (() => {
+    const rings = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20 })[0].rings;
+    let bi = -1, bk = -1, bd = 1e9;
+    rings.forEach((r, i) => r.forEach((p, k) => { const d = Math.hypot(p[0] - X0, p[1] - yS); if (d < bd) { bd = d; bi = i; bk = k; } }));
+    if (bi < 0 || bd > 4) return [[X0, yS]];
+    const r = rings[bi], L = r.length;
+    /* both ways along the isoline; the one that runs flattest along the coast wins */
+    const walk = step => { const out = []; let arc = 0, dev = 0;
+      for (let n = 1; n < L && arc < 70; n++) { const a = r[(bk + step * (n - 1) + L * 4) % L], b = r[(bk + step * n + L * 4) % L];
+        if (!isPac(b[0], b[1]) || Math.abs(b[1] - yS) > 18) break; arc += Math.hypot(b[0] - a[0], b[1] - a[1]); dev = Math.max(dev, Math.abs(b[1] - yS)); out.push(b); }
+      return { out, arc, dev }; };
+    const A = walk(1), B = walk(-1);
+    const pick = (A.arc >= 50 && (B.arc < 50 || A.dev <= B.dev)) ? A : B;
+    /* trim the last 12 px before the turn so the corner can round */
+    const pts = pick.out.reverse(); const keep = []; for (const q of pts) if (Math.hypot(q[0] - X0, q[1] - yS) > 12) keep.push(q);
+    return keep.length >= 4 && pick.arc >= 40 ? keep : [[X0, yS]];
+  })();
+  const peeled = gsm.length > 1;
+  const yg = gsm[gsm.length - 1][1];
 
   const svg = $('chart'), kmEl = $('km');
   const ndl = [940, 1000], bar = [680, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
-  WL.knockout(sea, WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
+  const KO = WL.koMask(WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
     .concat(WL.rectsOf('#lp, #lb, #km, #site, #coord, #t0, #t1, #t2').map(r => r.concat([10])))
-    .concat([[X0 - 30, TY - 26, X1 - X0 + 150, 52, 14], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]));
+    .concat([[X0, TY - 3, X1 - X0 + 130, 6, 6], [ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0] - 6, bar[1] - 6, PX100 + 12, 12, 4]]), { seed: SEED, thin: 0.9 });  /* the grooves run brightest here, off the mainland at the top */
+  /* the course line runs over the Shumagin islets: under the track (and its
+   * leg) every stroke, coast and rim stops 6 px short, so the track reads as one
+   * clean course and no coast crosses the measured band; the land plates stay */
+  { const kx = KO.getContext('2d'); kx.save(); kx.setTransform(2, 0, 0, 2, 0, 0); kx.filter = 'blur(3px)'; kx.strokeStyle = '#000'; kx.lineCap = 'round'; kx.lineWidth = 20;
+    kx.beginPath(); kx.moveTo(X0 + 8, TY + 5); kx.lineTo(1090, TY + 5); kx.stroke(); kx.restore(); }
+  WL.koApply(st, KO); WL.koApply(gv, KO); WL.koApply(cs, KO);
+  /* and a chart's course-line halo through the islet plates: the band from 6 px over
+   * the track to its tick feet, so the measured band holds the gold and its declared ticks only */
+  { const px = plate.getContext('2d'); px.save(); px.setTransform(2, 0, 0, 2, 0, 0); px.globalCompositeOperation = 'destination-out'; px.filter = 'blur(1.5px)';
+    px.strokeStyle = '#000'; px.lineWidth = 22; px.lineCap = 'butt'; px.beginPath(); px.moveTo(X0 + 4, TY + 5); px.lineTo(1090, TY + 5); px.stroke(); px.restore(); }
+  WL.shadowCut(gv, plate, { off: 7, blur: 12, k: 0.6 }); WL.shadowCut(st, plate, { off: 7, blur: 12, k: 0.5 });
   WL.seaPlate(cx, { foot: 0.25 });
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(st, 0, 0); cx.drawImage(gv, 0, 0); cx.restore();
+  WL.raise(cx, plate, { mask: KO, off: 7, blur: 12, drop: 0.85, ambient: 0.3, rim: 1.3, rimLit: 0.55, rimLee: 0.7 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(cs, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.02, contrast: 1.03, vignette: 0.12 });
 
   /* ---- after the grade: the gold course line and its dated marks ---------- */
-  const course = `M${X0} ${yg.toFixed(1)} L${X0} ${TY - 14} Q${X0} ${TY} ${X0 + 14} ${TY} L${1080 + 10} ${TY}`;
+  const turnIn = peeled ? ` Q${X0} ${yS.toFixed(1)} ${X0} ${(yS + 12).toFixed(1)}` : '';
+  const course = 'M' + gsm.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + turnIn + ` L${X0} ${TY - 14} Q${X0} ${TY} ${X0 + 14} ${TY} L${1080 + 10} ${TY}`;
   WL.svgEl(svg, 'path', { d: course, fill: 'none', stroke: P.gold, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   const monthDays = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365, 396];
   monthDays.forEach(d => WL.svgEl(svg, 'line', { x1: xD(d), y1: TY + 1, x2: xD(d), y2: TY + 12, stroke: P.furn, 'stroke-width': 1 }));
   WL.svgEl(svg, 'line', { x1: xD(379), y1: TY - 10, x2: xD(379), y2: TY + 12, stroke: P.gold, 'stroke-width': 1.25 });
   WL.svgEl(svg, 'line', { x1: X1, y1: TY - 10, x2: X1, y2: TY + 12, stroke: P.gold, 'stroke-width': 1.25 });
   WL.svgEl(svg, 'circle', { cx: X1, cy: TY, r: 4.5, fill: P.gold });
-  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, PM));
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
   const lf = pp[0] > rp[0] + rp[2] ? [rp[0] + rp[2] + 4, rp[1] + rp[3] / 2] : [Math.min(Math.max(pp[0], rp[0]), rp[0] + rp[2]), pp[1] > rp[1] ? rp[1] + rp[3] + 3 : rp[1] - 3];
@@ -156,10 +243,13 @@ window.renderReady = (async () => {
   const lb2 = $('loop').getBoundingClientRect();
   window.__akAssert = [
     { what: 'February 15th 2028 is day 410 at x 960', expect: X1, actual: xD(DAYS), tol: 0.5, unit: 'px' },
-    { what: 'January 15th 2028 is day 379, 31 days before the due date', expect: 910.1, actual: xD(379), tol: 0.6, unit: 'px' },
+    { what: 'January 15th 2028 is day 379, 31 days before the due date', expect: 916.1, actual: xD(379), tol: 0.6, unit: 'px' },
+    { what: 'the course line meets no land between the Pacific coast and the track', expect: 0, actual: (() => { let n = 0; for (let u = 0; u <= 1; u += 0.01) if (F.hAt(X0, yS + (TY - 14 - yS) * u) > 0) n++; gsm.forEach(q => { if (F.hAt(q[0], q[1]) > 0) n++; }); return n; })(), tol: 0, unit: 'samples' },
     { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
     { what: 'the loop line ends above y 700', expect: 0, actual: Math.max(0, lb2.bottom - 700), tol: 0, unit: 'px' },
-    { what: 'the soundings: dot density on the deep slope is above the density on the shallow shelf', expect: 1, actual: (cDeep && cShal && kDeep / cDeep > kShal / cShal) ? 1 : 0, tol: 0, unit: 'bool' }
+    { what: 'the soundings: dot density on the shallow shelf (under 120 m) is above the density seaward (over 400 m)', expect: 1, actual: (cDeep && cShal && kShal / cShal > kDeep / cDeep) ? 1 : 0, tol: 0, unit: 'bool' },
+    { what: 'the gold peels off the Pacific coast along the 1.65 isoline before it turns square', expect: 1, actual: peeled ? 1 : 0, tol: 0, unit: 'bool' },
+    { what: 'the gold leaves the Pacific coast within 40 km west of Port Moller, across the Peninsula', expect: 0, actual: Math.max(0, Math.abs(gsm[0][0] - pp[0]) / F.ppk - 40), tol: 0, unit: 'px' }
   ];
   return true;
 })();

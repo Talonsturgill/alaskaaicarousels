@@ -1,28 +1,28 @@
 {
- "film_id": "deck-reel-148-one-match",
+ "film_id": "deck-reel-148-one-meaning",
  "edition": "2026-12-29",
  "fps": 30,
- "planned_utc": "2026-12-30T08:29:20Z",
- "proposition": "NMFS has set the 2027 standard prices behind Alaska's 1.65 percent observer fee and its billing dates, while the AI project in its 2027 plan, an EM video project, waits pending availability of staff resources.",
- "payoff_frame": "The five hollow project rings of the 2027 deployment plan, the AI one gold, sit dashed under the plan's own quoted clause, \"Pending availability of staff resources\", held past the last word, then the frame settles into frame 0: the search bar, 1.65 PERCENT and the unlabelled chain.",
- "hook_question": "What is the one \"AI\" the search finds in the fee notice?",
- "hook_answered_at_s": 19.87,
+ "planned_utc": "2026-12-30T09:54:06Z",
+ "proposition": "The 1.65 percent observer fee charged to Alaska buyers pays for observers and electronic monitoring, yet the only AI in its notice is the Aleutian Islands, and the AI video project in a different NMFS plan waits pending availability of staff resources.",
+ "payoff_frame": "The five hollow project rings of the 2027 deployment plan, the fifth and last gold for the AI project, sit dashed over the plan's own quoted clause, \"Pending availability of staff resources\", while the official lowers her hand to it, held still from \"pending\" to the last frame.",
+ "hook_question": "What does \"AI\" stand for in the fee notice?",
+ "hook_answered_at_s": 21.208,
  "voice": {
-  "sha256": "5eed7835b11881b265485e50a3a9d26b58db35633210fa4adc36eaec68563cce",
+  "sha256": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
   "timing": "room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
  "stake": {
-  "words": "billed",
-  "on_screen_s": 2.317,
+  "words": "charged",
+  "on_screen_s": 1.852,
   "shot_id": "s1-b"
  },
  "protagonist": {
   "cast_id": "buyers",
   "named_in_line": "l1",
-  "objective": "Know what the 1.65 percent fee charges on 2027 landings and when the bill comes.",
-  "obstacle": "The bill for 2027 arrives in 2028, and the one AI in the notice is not the AI they hear promised."
+  "objective": "Know what the 1.65 percent fee charges them for 2027 and when the bill comes.",
+  "obstacle": "The bill for 2027 arrives in 2028, and the only AI in the fee's notice is a place, not the AI they hear promised."
  },
  "cast": [
   {
@@ -30,6 +30,12 @@
    "role": "processors and registered buyers the fee is invoiced to",
    "named_in_line": "l1",
    "named_words": "Alaska buyers"
+  },
+  {
+   "cast_id": "observers",
+   "role": "a fishery observer working on a boat in partial coverage, paid for by the fee",
+   "named_in_line": "l3",
+   "named_words": "observers"
   },
   {
    "cast_id": "nmfs",
@@ -40,31 +46,30 @@
  ],
  "key_idea_metaphors": {
   "candidates": [
-   "a search bar that finds one \"AI\" in the fee notice, opened on frame 0 and run on \"AI\"",
-   "the billing lag as a bill crossing a year line drawn to scale, caught by the buyer",
-   "the five EM projects as five equal hollow rings that turn dashed under one quoted clause"
+   "a magnifier over the letters AI = ? on frame 0, answered by a pencil in the notice footnote on \"Yet\"",
+   "the fee as a gold line from the caught invoice to the observer and the monitoring camera it pays for",
+   "the five EM projects as five equal hollow rings, the AI one last, that turn dashed under one quoted clause"
   ],
-  "chosen": "the search bar opens and closes the film; the dashed rings are the payoff"
+  "chosen": "the magnifier opens the question and the gold fee line shows what the money buys; the dashed rings are the payoff"
  },
- "notes": "Weighed three pictures for the key idea (see key_idea_metaphors). Replan after panel 1. Peaks, label times and sfx sit on MEASURED word onsets (video_kit prep alignment of the real takes, checked against the audio pauses), not on the syllable estimate; where the two differ by more than 0.3 s (l1 \"percent\" and \"billed\", l6 \"pending\") the measured time rules the picture and the line is noted. The only map is the chain plate computed from the npacific DEM; its one label, ALEUTIAN ISLANDS, is the gazetteer point through akProject (film/map_chain.json), owned by C72, with no ring, fill or outline. The 1.65 percent is drawn to scale as a gold sliver of a value bar; nothing says one in a hundred. No per pound, no cameras, nothing reviewing anything, no plan date, no budget, the fee never tied to AI. Figures are engraved silhouettes, no real likeness. A hanging work light sways over the dock, scale, year line, search page and ring board, so the holds keep live motion without a camera drift. The loop dims the payoff out, then fades frame 0 in, so no text is double exposed.",
+ "notes": "Weighed three pictures for the key idea (see key_idea_metaphors). Plan 4, answering the panel 3 debate, built on the attempt 2 voice. Word times are whisper-aligned real onsets (prompted faster-whisper small, one token per word, checked against an energy scan of each take). Every on-screen label is 48 px or larger and the key dates (JANUARY 15TH, 2028 and FEBRUARY 15TH, 2028) are 90 px, all inside x 124 to 896. The only map is the chain plate; its one label, ALEUTIAN ISLANDS, is the gazetteer point (gnis 1397822) through akProject (film/map_chain.json), owned by C72, with no ring, fill or outline. The fee pays for observers and electronic monitoring only: its gold line runs to the observer and to the camera and never toward any AI element. No per pound, no price, no hit count (1 MEANING), nothing reviewing footage, no plan date, no budget. The lamp is drawn and still in one shot (s2-a); elsewhere light falls from off frame and nothing swings. Figures are engraved silhouettes, no real likeness. The music is back-timed from the end of the file (skip on beat 131): the last hit at 29.5 s on the turn into line 6, the final chord ringing out by the last frame, no fade. The loop: the payoff holds on frame 0's dark plate to the last frame, and the replay opens on frame 0.",
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "The 1.65 percent observer fee billed to Alaska buyers gets its 2027 prices.",
-   "link_to_next": "THEREFORE",
+   "summary": "Alaska buyers are charged the 2027 observer fee of 1.65 percent.",
+   "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l1",
-     "text": "One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.",
-     "start_s": 0.15,
-     "end_s": 5.81,
+     "text": "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+     "start_s": 0.052,
+     "end_s": 5.73,
      "accent_word": "percent",
-     "accent_word_s": 1.093,
+     "accent_word_s": 1.152,
      "claim_ids": [
       "C03",
       "C06",
-      "C01",
-      "C05"
+      "C07"
      ],
      "shots": [
       {
@@ -73,20 +78,24 @@
        "duration_s": 1.76,
        "framing": "medium",
        "scene": "plate",
-       "purpose": "Names the fee as a number on frame 0, draws it to scale against the value it is taken from, and opens the AI question.",
-       "what_the_viewer_sees": "Frame 0 is already lit: a search bar at the top reads FEE NOTICE, \"AI\", 1 MATCH with a blinking caret; under it OBSERVER FEE, 2027, a large 1.65 PERCENT and a long value bar marked OF EX-VESSEL VALUE. The Aleutian chain lies unlabelled in the engraved sea below. On \"percent\" a gold sliver fills exactly 1.65 percent of the bar.",
-       "what_it_adds_beyond_the_words": "How small 1.65 percent is against the whole ex-vessel value, drawn to scale, and the open question the film answers later: the notice holds one \"AI\".",
+       "purpose": "Opens the film on its question in large type, what AI stands for in the fee notice, and names the fee as a number drawn to scale.",
+       "what_the_viewer_sees": "Frame 0 is already lit. At the top, large: IN THE FEE NOTICE, then AI = ? in 210 px type with AI in gold and the question mark blinking. A large magnifier swings in from the right edge in the first 0.8 s and comes to rest over the gold letters AI. Below: OBSERVER FEE, 2027, a large 1.65 PERCENT and a long value bar marked OF EX-VESSEL VALUE. The Aleutian chain lies unlabelled in the engraved sea below. On \"percent\" a gold sliver fills exactly 1.65 percent of the bar.",
+       "what_it_adds_beyond_the_words": "How small 1.65 percent is against the whole ex-vessel value, drawn to scale, and the open question the film answers later: what \"AI\" means in the notice.",
        "action": {
         "who": "gold fee sliver",
         "verb": "fills 1.65 percent of the value bar",
-        "peak_s": 1.383,
+        "peak_s": 1.052,
         "peak_word": "percent"
        },
        "props_and_labels": [
         {
-         "id": "findbar",
+         "id": "question",
          "carries_words": "One point six five percent",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
+         "text_on_screen": "IN THE FEE NOTICE, AI = ?"
+        },
+        {
+         "id": "magnifier",
+         "carries_words": "One point six five percent"
         },
         {
          "id": "numeral",
@@ -107,16 +116,16 @@
        "camera": {
         "angle": "medium",
         "move": "creep",
-        "motivated_by": "The number and its scale must read in one look, so the camera only creeps.",
+        "motivated_by": "The question and the number must read in one look, so the camera only creeps while the magnifier moves.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The search bar stays at the top as the picture cuts to the dock.",
+       "carry_into_next_cut": "The question is set; the picture cuts to the people the fee is charged to.",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
          "what": "tick as the gold sliver fills the bar",
-         "at_s": 1.383,
+         "at_s": 1.052,
          "why": "The fee lands at its true size.",
          "kind": "tick",
          "gain_db": -26
@@ -128,58 +137,53 @@
       {
        "shot_id": "s1-b",
        "start_s": 1.76,
-       "duration_s": 4.84,
+       "duration_s": 3.958,
        "framing": "wide",
        "scene": "plate",
-       "purpose": "Shows the people the fee is invoiced to, on their dock, and the new thing: the 2027 price sheet.",
-       "what_the_viewer_sees": "Low angle on a night dock. Two buyers in watch caps tower against the sky. On \"billed\" a card lands: INVOICED TO PROCESSORS AND REGISTERED BUYERS. On \"buyers\" the near buyer lifts a clipboard and looks up. On \"prices\" the far buyer reaches up and pins a sheet, 2027 STANDARD PRICES, to the post.",
-       "what_it_adds_beyond_the_words": "Who exactly is invoiced (processors as well as registered buyers) and that the price list is a posted sheet those buyers work from.",
+       "purpose": "Shows the people the fee is charged to, on their dock, and puts the fee notice in their hands.",
+       "what_the_viewer_sees": "Low angle on a dusk dock. The near buyer stands large in the foreground, 38 percent of frame height, clear of every label. On \"charged\" a card lands at the very top: INVOICED TO BUYERS AND PROCESSORS. On \"buyers\" the near buyer turns from the rail, looks up and lifts his clipboard. On \"twenty\" the far buyer reaches up and pins the OBSERVER FEE, 2027 notice to the post.",
+       "what_it_adds_beyond_the_words": "Who exactly is invoiced (processors as well as buyers), and that the notice is a real paper these buyers work from.",
        "action": {
         "who": "far buyer",
-        "verb": "pins the 2027 price sheet to the post",
-        "peak_s": 5.383,
-        "peak_word": "prices"
+        "verb": "pins the 2027 fee notice to the post",
+        "peak_s": 3.912,
+        "peak_word": "twenty"
        },
        "characters": [
         {
          "cast_id": "buyers",
          "acts_on_words": "buyers",
-         "verb": "lifts the clipboard and looks up",
-         "peak_s": 3.383,
-         "objective": "Know what the 1.65 percent fee charges on 2027 landings and when the bill comes.",
+         "verb": "turns from the rail and lifts the clipboard",
+         "peak_s": 2.772,
+         "objective": "Know what the 1.65 percent fee charges them for 2027 and when the bill comes.",
          "obstacle": "The bill for 2027 landings does not come until 2028.",
-         "entrance": "E1"
+         "entrance": "E1",
+         "entrance_why": "The buyers are already at work on the dock when the shot opens."
         }
        ],
        "props_and_labels": [
         {
-         "id": "findbar",
-         "carries_words": "gets its twenty twenty seven prices",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
-        },
-        {
          "id": "invoiced",
-         "carries_words": "billed to Alaska buyers",
-         "text_on_screen": "INVOICED TO PROCESSORS AND REGISTERED BUYERS",
-         "at_s": 2.317
+         "carries_words": "charged to Alaska buyers",
+         "text_on_screen": "INVOICED TO BUYERS AND PROCESSORS",
+         "at_s": 1.852
         },
         {
          "id": "sheet",
-         "carries_words": "twenty twenty seven prices",
-         "text_on_screen": "2027 STANDARD PRICES"
+         "carries_words": "twenty twenty seven observer fee",
+         "text_on_screen": "OBSERVER FEE 2027"
         }
        ],
        "camera": {
         "angle": "wide",
         "move": "push in slow",
         "motivated_by": "The buyers are the stake, so the low camera leans in on them.",
-        "easing": "standard",
-        "peak_s": 4.217
+        "easing": "standard"
        },
-       "hold": "The dock holds from the clipboard to the pinned sheet so the buyers can act.",
-       "carry_into_next_cut": "The pinned price sheet carries into the scale where the first price is weighed.",
+       "hold": "The dock holds from the card to the pinned notice so the buyers can act.",
+       "carry_into_next_cut": "The pinned notice becomes the year line the bill has to cross.",
        "transition": "cut on action",
-       "caption_chunk": "billed to Alaska buyers",
+       "caption_chunk": "charged to Alaska buyers",
        "sound": []
       }
      ]
@@ -188,203 +192,52 @@
   },
   {
    "beat_id": "b2",
-   "summary": "So halibut is set at $9.05 headed and gutted and sablefish at $2.33 round weight.",
+   "summary": "But the bill for that 2027 fee waits, with invoices going out by January 15th, 2028.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l2",
-     "text": "So halibut's set at nine oh five headed and gutted, sablefish two thirty three round weight.",
-     "start_s": 6.11,
-     "end_s": 11.13,
-     "accent_word": "five",
-     "accent_word_s": 7.819,
+     "text": "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
+     "start_s": 6.124,
+     "end_s": 11.14,
+     "accent_word": "waits",
+     "accent_word_s": 6.624,
      "claim_ids": [
-      "C09",
-      "C10",
-      "C71"
+      "C06",
+      "C68"
      ],
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 6.6,
-       "duration_s": 2.64,
-       "framing": "medium",
-       "scene": "plate",
-       "purpose": "Puts the halibut price on screen exactly, on its weight basis, as a buyer weighs the fish.",
-       "what_the_viewer_sees": "A dock scale with a dial. The buyer lowers a halibut with its head cut off square into the pan on \"nine\"; the gold needle swings. On \"five\" a card seats: HALIBUT, $9.05, HEADED AND GUTTED WEIGHT, ALASKA-WIDE. On \"gutted\" a gold line traces the square cut where the head was.",
-       "what_it_adds_beyond_the_words": "What headed and gutted looks like (the head is gone) and that the price is one Alaska-wide figure.",
-       "action": {
-        "who": "halibut price card",
-        "verb": "seats beside the scale",
-        "peak_s": 7.71,
-        "peak_word": "five"
-       },
-       "characters": [
-        {
-         "cast_id": "buyers",
-         "acts_on_words": "nine",
-         "verb": "lowers the headed halibut into the pan",
-         "peak_s": 7.343,
-         "objective": "Know what the 1.65 percent fee charges on 2027 landings and when the bill comes.",
-         "obstacle": "The bill for 2027 landings does not come until 2028.",
-         "entrance": "E1"
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "findbar",
-         "carries_words": "halibut's set",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
-        },
-        {
-         "id": "pH",
-         "carries_words": "nine oh five",
-         "text_on_screen": "$9.05"
-        },
-        {
-         "id": "basisH",
-         "carries_words": "headed and gutted",
-         "text_on_screen": "HEADED AND GUTTED WEIGHT, ALASKA-WIDE"
-        },
-        {
-         "id": "cutline",
-         "carries_words": "gutted",
-         "at_s": 8.477
-        }
-       ],
-       "camera": {
-        "angle": "medium",
-        "move": "hold",
-        "motivated_by": "The fish, the needle and the price have to read together, so the frame holds.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The halibut price shrinks into a small box at the top left of the next shot.",
-       "transition": "cut on action",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "stamp as the halibut price seats",
-         "at_s": 7.71,
-         "why": "The exact number lands.",
-         "kind": "stamp",
-         "gain_db": -26
-        }
-       ],
-       "caption_chunk": "halibut's set at $9.05"
-      },
-      {
-       "shot_id": "s2-b",
-       "start_s": 9.24,
-       "duration_s": 1.76,
-       "framing": "overhead",
-       "scene": "plate",
-       "purpose": "Puts the sablefish price on screen exactly, on its own weight basis, apart from halibut.",
-       "what_the_viewer_sees": "Straight down into a fish tote on the dock: three whole sablefish, heads and tails on. The halibut price sits in its own small box at the top left. On \"three\" a card seats: SABLEFISH, $2.33, ROUND WEIGHT, ALASKA-WIDE. On \"round\" a silver line runs all the way around one whole fish.",
-       "what_it_adds_beyond_the_words": "Round weight means the whole fish, head on, so $2.33 and $9.05 are on different bases and are not compared.",
-       "action": {
-        "who": "sablefish price card",
-        "verb": "seats over the tote",
-        "peak_s": 10.443,
-        "peak_word": "three"
-       },
-       "props_and_labels": [
-        {
-         "id": "findbar",
-         "carries_words": "sablefish",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
-        },
-        {
-         "id": "pHsmall",
-         "carries_words": "sablefish",
-         "text_on_screen": "HALIBUT $9.05 HEADED AND GUTTED WEIGHT"
-        },
-        {
-         "id": "pS",
-         "carries_words": "two thirty three",
-         "text_on_screen": "$2.33"
-        },
-        {
-         "id": "basisS",
-         "carries_words": "round weight",
-         "text_on_screen": "ROUND WEIGHT, ALASKA-WIDE"
-        },
-        {
-         "id": "wholering",
-         "carries_words": "round",
-         "at_s": 10.643
-        }
-       ],
-       "camera": {
-        "angle": "overhead",
-        "move": "arc slow",
-        "motivated_by": "Looking down into the tote shows the whole fish, and the slow turn keeps the still tote alive.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The dock carries into the year line under the waiting buyer.",
-       "transition": "cut",
-       "caption_chunk": "sablefish $2.33",
-       "characters": [],
-       "sound": []
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "beat_id": "b3",
-   "summary": "But the bill waits, with invoices going out by January 15th, 2028.",
-   "link_to_next": "BUT",
-   "lines": [
-    {
-     "line_id": "l3",
-     "text": "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
-     "start_s": 11.43,
-     "end_s": 16.57,
-     "accent_word": "waits",
-     "accent_word_s": 12.131,
-     "claim_ids": [
-      "C06",
-      "C68",
-      "C05",
-      "C07"
-     ],
-     "shots": [
-      {
-       "shot_id": "s3-a",
-       "start_s": 11.0,
-       "duration_s": 4.84,
+       "start_s": 5.718,
+       "duration_s": 3.959,
        "framing": "wide",
        "scene": "plate",
-       "purpose": "Shows the billing lag to scale: prices start January 1st, 2027, invoices go out by January 15th, 2028.",
-       "what_the_viewer_sees": "A year line drawn to scale across the frame: JANUARY 1ST, 2027, PRICES START at the left, FEBRUARY 15TH, 2028, FEES DUE at the far right. Below, the buyer sits on a crate. On \"waits\" he checks the time and a gold band starts filling 2027 LANDINGS; on \"invoices\" a small bill leaves the start; on \"January\" it reaches a gold tick, INVOICES SENT BY JANUARY 15TH, 2028, and the buyer looks up.",
-       "what_it_adds_beyond_the_words": "The lag as real distance (379 of 410 days), the start and due dates, and that the bill covers the prior year of landings.",
+       "purpose": "Shows the billing lag to scale: the 2027 landings run a whole year before invoices go out by January 15th, 2028.",
+       "what_the_viewer_sees": "A year line drawn to scale across the top of frame, 2027 LANDINGS under its left end. The buyer sits large on a crate in the foreground under the far end of the line, elbows on his knees, under a still lamp on a gallows post. On \"bill\" he lifts his wrist and turns a gold rimmed watch face to his eyes, and holds it there; on \"waits\" a gold band starts filling the 2027 year; on \"invoices\" a small bill leaves the start; on \"January\" it reaches a gold tick over his head and INVOICES BY JANUARY 15TH, 2028 lands in 90 px, the only date on screen.",
+       "what_it_adds_beyond_the_words": "The lag as real distance (379 of 410 days drawn to scale), and that the bill covers the year of landings before it.",
        "action": {
         "who": "gold landings band",
         "verb": "starts filling the 2027 year",
-        "peak_s": 12.097,
+        "peak_s": 6.624,
         "peak_word": "waits"
        },
        "characters": [
         {
          "cast_id": "buyers",
-         "acts_on_words": "waits",
-         "verb": "checks the time on the crate",
-         "peak_s": 12.097,
-         "objective": "Know what the 1.65 percent fee charges on 2027 landings and when the bill comes.",
+         "acts_on_words": "bill",
+         "verb": "lifts his wrist and checks his watch on the crate",
+         "peak_s": 6.384,
+         "objective": "Know what the 1.65 percent fee charges them for 2027 and when the bill comes.",
          "obstacle": "The bill for 2027 landings does not come until 2028.",
-         "entrance": "E1"
+         "entrance": "E1",
+         "entrance_why": "The same buyer, already seated at the far end when the shot opens."
         }
        ],
        "props_and_labels": [
         {
-         "id": "findbar",
-         "carries_words": "But the bill waits",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
-        },
-        {
-         "id": "t0",
-         "carries_words": "But the bill waits",
-         "text_on_screen": "JANUARY 1ST, 2027 PRICES START"
+         "id": "watch",
+         "carries_words": "the bill waits"
         },
         {
          "id": "band",
@@ -392,42 +245,41 @@
          "text_on_screen": "2027 LANDINGS"
         },
         {
-         "id": "t1",
-         "carries_words": "invoices going out by January fifteenth, twenty twenty eight",
-         "text_on_screen": "INVOICES SENT BY JANUARY 15TH, 2028",
-         "at_s": 14.063
+         "id": "bill",
+         "carries_words": "invoices going out"
         },
         {
-         "id": "t2",
-         "carries_words": "twenty twenty eight",
-         "text_on_screen": "FEBRUARY 15TH, 2028 FEES DUE"
+         "id": "t1",
+         "carries_words": "invoices going out by January fifteenth",
+         "text_on_screen": "INVOICES BY JANUARY 15TH, 2028",
+         "at_s": 8.864
         }
        ],
        "camera": {
-        "angle": "wide",
+        "angle": "medium",
         "move": "creep",
         "motivated_by": "The whole year has to stay in frame, so the camera only creeps toward the buyer.",
         "easing": "standard"
        },
        "hold": "The year line holds from \"waits\" to the invoice tick so the distance is felt.",
-       "carry_into_next_cut": "The bill on the line becomes the envelope that drops into the buyer's hand.",
+       "carry_into_next_cut": "The bill on the line becomes the envelope that drops into the buyer's glove beside his crate.",
        "transition": "cut",
-       "sound": [],
-       "caption_chunk": "But the bill waits"
+       "caption_chunk": "But the bill waits",
+       "sound": []
       },
       {
-       "shot_id": "s3-b",
-       "start_s": 15.84,
-       "duration_s": 1.32,
+       "shot_id": "s2-b",
+       "start_s": 9.677,
+       "duration_s": 1.76,
        "framing": "close",
        "scene": "plate",
-       "purpose": "Lands the bill on the buyer, with its due date, a year after the prices start.",
-       "what_the_viewer_sees": "Close and low on the buyer's shoulder and raised hand. An envelope, INVOICE, 2027 FEE, with a red box DUE BY FEBRUARY 15TH, 2028, drops from above and is caught on \"eight\".",
-       "what_it_adds_beyond_the_words": "The due date, February 15th, 2028, a month after the invoices.",
+       "purpose": "Lands the bill in the buyer's hand on the dock, postmarked 2028, a year after the 2027 landings.",
+       "what_the_viewer_sees": "Looking down on the dock planks beside the buyer's crate, his sleeve and open work glove reach up from the bottom of frame. An envelope, INVOICE, 2027 FEE, postmarked 2028 in 90 px, drops into the glove and is caught on \"eight\"; the fingers close over it. No second date.",
+       "what_it_adds_beyond_the_words": "That the bill lands in a buyer's own glove on the dock, postmarked a year after the landings it covers.",
        "action": {
         "who": "invoice envelope",
         "verb": "drops into the hand",
-        "peak_s": 16.197,
+        "peak_s": 10.864,
         "peak_word": "eight"
        },
        "characters": [
@@ -435,163 +287,176 @@
          "cast_id": "buyers",
          "acts_on_words": "eight",
          "verb": "catches the invoice",
-         "peak_s": 16.197,
-         "objective": "Know what the 1.65 percent fee charges on 2027 landings and when the bill comes.",
+         "peak_s": 10.864,
+         "objective": "Know what the 1.65 percent fee charges them for 2027 and when the bill comes.",
          "obstacle": "The bill for 2027 landings does not come until 2028.",
-         "entrance": "E1"
+         "entrance": "E1",
+         "entrance_why": "The buyer's hand is already raised, waiting, when the shot opens."
         }
        ],
        "props_and_labels": [
         {
          "id": "envelope",
          "carries_words": "twenty twenty eight",
-         "text_on_screen": "INVOICE, 2027 FEE"
+         "text_on_screen": "INVOICE 2027 FEE"
         },
         {
-         "id": "due",
+         "id": "postmark",
          "carries_words": "twenty twenty eight",
-         "text_on_screen": "DUE BY FEBRUARY 15TH, 2028"
+         "text_on_screen": "2028"
         }
        ],
        "camera": {
-        "angle": "close",
+        "angle": "overhead",
         "move": "hold",
-        "motivated_by": "The catch is small and fast, so the close frame holds still for it.",
+        "motivated_by": "The catch is small and fast, so the frame looks straight down on the planks and holds still for it.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "From the bill in hand back to the notice the search ran on.",
+       "carry_into_next_cut": "The caught invoice rides into the next shot as the 2027 FEE card at the top of frame.",
        "transition": "cut on action",
        "sound": [
         {
          "type": "sfx",
          "what": "paper drop as the invoice lands in the hand",
-         "at_s": 16.197,
+         "at_s": 10.864,
          "why": "The bill arrives, in 2028.",
          "kind": "drop",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "twenty twenty eight"
+       "caption_chunk": "by January 15th, 2028"
       }
      ]
     }
    ]
   },
   {
-   "beat_id": "b4",
-   "summary": "Yet the only AI in the fee notice stands for the Aleutian Islands subarea.",
-   "link_to_next": "THEREFORE",
+   "beat_id": "b3",
+   "summary": "Still, late as the bill comes, that money is what pays for observers and electronic monitoring in partial coverage.",
+   "link_to_next": "BUT",
    "lines": [
     {
-     "line_id": "l4",
-     "text": "Yet the only AI in the fee notice stands for the Aleutian Islands subarea.",
-     "start_s": 16.87,
-     "end_s": 21.56,
-     "accent_word": "AI",
-     "accent_word_s": 17.763,
+     "line_id": "l3",
+     "text": "Still, that money is what pays for observers and electronic monitoring in partial coverage.",
+     "start_s": 11.566,
+     "end_s": 16.637,
+     "accent_word": "pays",
+     "accent_word_s": 13.126,
      "claim_ids": [
-      "C72",
-      "C01"
+      "C04",
+      "C68"
      ],
      "shots": [
       {
-       "shot_id": "s4-a",
-       "start_s": 17.16,
-       "duration_s": 2.66,
-       "framing": "insert",
+       "shot_id": "s3-a",
+       "start_s": 11.437,
+       "duration_s": 3.079,
+       "framing": "medium",
        "scene": "plate",
-       "purpose": "Runs the search from frame 0: the only AI in the fee notice is a footnote in its price tables.",
-       "what_the_viewer_sees": "The search bar from frame 0, big, over a page of the fee notice: FEE NOTICE, TABLE 1, rows of a price table, and a footnote line under it, 3 AI = and a blank. On \"AI\" the bar turns gold, the result reads 1 MATCH, FOOTNOTE, and the letters AI in the footnote light gold. From \"stands\" the camera creeps toward the blank.",
-       "what_it_adds_beyond_the_words": "Where the letters sit, a footnote in the price tables, and that it is the search result from frame 0.",
+       "purpose": "Shows what the money buys: an observer at work on a boat, paid for by the fee the buyer was just billed.",
+       "what_the_viewer_sees": "On a boat deck at dusk an observer in a hard hat and work vest kneels large in frame at a measuring board with a halibut laid along it, a tablet in her hand. The 2027 FEE card sits at the top of frame. On \"pays\" a gold line runs down from the fee card to a tag, OBSERVERS, beside her. On \"observers\" she slides the fish to the stop and leans in to read its length. The deck is overscanned, so no plate edge shows.",
+       "what_it_adds_beyond_the_words": "What an observer actually does (measures and records the catch on board), and that the fee money goes to her work.",
        "action": {
-        "who": "search bar",
-        "verb": "jumps to the footnote match",
-        "peak_s": 17.737,
-        "peak_word": "AI"
+        "who": "gold fee line",
+        "verb": "runs from the fee card down to the observer",
+        "peak_s": 13.126,
+        "peak_word": "pays"
        },
+       "characters": [
+        {
+         "cast_id": "observers",
+         "acts_on_words": "observers",
+         "verb": "slides the fish to the stop and reads its length",
+         "peak_s": 13.646,
+         "objective": "Measure and record the catch on a boat in partial coverage.",
+         "obstacle": "Her place on the boat is paid for by a fee billed a year later.",
+         "entrance": "E1",
+         "entrance_why": "She is already at the board, working, when the shot opens."
+        }
+       ],
        "props_and_labels": [
         {
-         "id": "findbar",
-         "carries_words": "the only AI in the fee notice",
-         "text_on_screen": "1 MATCH, FOOTNOTE"
+         "id": "feecard",
+         "carries_words": "that money",
+         "text_on_screen": "2027 FEE"
         },
         {
-         "id": "footnote",
-         "carries_words": "AI",
-         "text_on_screen": "AI ="
+         "id": "obstag",
+         "carries_words": "pays for observers",
+         "text_on_screen": "OBSERVERS"
         },
         {
-         "id": "table",
-         "carries_words": "fee notice",
-         "text_on_screen": "FEE NOTICE, TABLE 1"
+         "id": "board",
+         "carries_words": "observers"
         }
        ],
        "camera": {
-        "angle": "insert",
+        "angle": "medium",
         "move": "creep",
-        "motivated_by": "The answer is in the blank, so the camera creeps toward it on \"stands\".",
-        "easing": "standard",
-        "peak_s": 19.27
+        "motivated_by": "The eye goes from the fee to the person it pays for, so the camera eases toward her.",
+        "easing": "standard"
        },
-       "carry_into_next_cut": "The blank fills on the cut and the footnote rides up into the next frame.",
-       "transition": "cut on action",
-       "caption_chunk": "the only AI in the fee notice",
-       "characters": [],
+       "carry_into_next_cut": "The gold fee line carries on to the next thing it pays for, the camera on the wheelhouse.",
+       "transition": "cut",
+       "caption_chunk": "that money pays for observers",
        "sound": []
       },
       {
-       "shot_id": "s4-b",
-       "start_s": 19.82,
+       "shot_id": "s3-b",
+       "start_s": 14.516,
        "duration_s": 2.2,
        "framing": "wide",
        "scene": "plate",
-       "purpose": "Fills the blank once, on \"Aleutian\", and puts the name on the chain that sat unlabelled under frame 0.",
-       "what_the_viewer_sees": "On the cut the footnote types out in full at the top, AI = ALEUTIAN ISLANDS SUBAREA, under FEE NOTICE, TABLE 1 FOOTNOTE, and the camera pulls back over the same engraved chain as frame 0. On \"Islands\" a gold leader runs down to the gazetteer point and the label ALEUTIAN ISLANDS lands there. Nothing is ringed or shaded.",
-       "what_it_adds_beyond_the_words": "The source line of the footnote, and that the map under the opening number was the answer all along: the islands far west.",
+       "purpose": "Shows the second thing the fee pays for: an electronic monitoring camera recording the deck in partial coverage.",
+       "what_the_viewer_sees": "Wide on the same boat: fish lie on the sorting table and a camera housing sits on the wheelhouse boom. The 2027 FEE card's gold line runs to the camera, labelled ELECTRONIC MONITORING (EM). On \"monitoring\" the camera's red light comes on and its field of view opens over the sorting table. On \"partial\" a gold tag lands: PARTIAL COVERAGE, FEE PAID.",
+       "what_it_adds_beyond_the_words": "Electronic monitoring, which the plan says usually means video: a camera over the catch, spelled out as EM, and that partial coverage is the part the fee pays for.",
        "action": {
-        "who": "footnote",
-        "verb": "types out its blank in full",
-        "peak_s": 19.87,
-        "peak_word": "Aleutian"
+        "who": "monitoring camera",
+        "verb": "switches on and opens its view over the deck",
+        "peak_s": 14.866,
+        "peak_word": "monitoring"
        },
        "props_and_labels": [
         {
-         "id": "footnote",
-         "carries_words": "stands for the Aleutian Islands subarea",
-         "text_on_screen": "AI = ALEUTIAN ISLANDS SUBAREA"
+         "id": "feecard",
+         "carries_words": "electronic monitoring",
+         "text_on_screen": "2027 FEE"
         },
         {
-         "id": "source",
-         "carries_words": "Aleutian Islands subarea",
-         "text_on_screen": "FEE NOTICE, TABLE 1 FOOTNOTE"
+         "id": "emtag",
+         "carries_words": "electronic monitoring",
+         "text_on_screen": "ELECTRONIC MONITORING (EM)"
         },
         {
-         "id": "placeA",
-         "carries_words": "Aleutian Islands",
-         "text_on_screen": "ALEUTIAN ISLANDS",
-         "at_s": 20.37
+         "id": "camera",
+         "carries_words": "monitoring"
+        },
+        {
+         "id": "partial",
+         "carries_words": "partial coverage",
+         "text_on_screen": "PARTIAL COVERAGE, FEE PAID",
+         "at_s": 15.766
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "pull back",
-        "motivated_by": "The letters are a place, so the camera pulls back to find it.",
-        "easing": "decel",
-        "peak_s": 20.803
+        "move": "truck left slow",
+        "motivated_by": "The camera drifts a few pixels along the boom toward the monitoring camera as its view opens; the deck is overscanned.",
+        "easing": "standard"
        },
-       "carry_into_next_cut": "The fee notice, now decoded, carries into the desk where it is stamped.",
+       "carry_into_next_cut": "From the fee that pays for the boat to the fee's own notice, dropped on a desk.",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
-         "what": "soft hit as the blank fills",
-         "at_s": 19.87,
-         "why": "The one reveal, on its word.",
-         "kind": "hit",
-         "gain_db": -26
+         "what": "soft beep as the monitoring camera goes live",
+         "at_s": 14.866,
+         "why": "The camera starts recording.",
+         "kind": "beep",
+         "gain_db": -28
         }
        ],
-       "caption_chunk": "the Aleutian Islands subarea",
+       "caption_chunk": "and electronic monitoring",
        "characters": []
       }
      ]
@@ -599,55 +464,177 @@
    ]
   },
   {
+   "beat_id": "b4",
+   "summary": "Yet the fee's own notice, the one that sets that monitoring money, has no artificial intelligence in it, because its only AI stands for the Aleutian Islands.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "Yet in the fee's federal notice, the only AI stands for the Aleutian Islands.",
+     "start_s": 17.088,
+     "end_s": 22.239,
+     "accent_word": "AI",
+     "accent_word_s": 19.728,
+     "claim_ids": [
+      "C72",
+      "C01"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 16.716,
+       "duration_s": 4.838,
+       "framing": "insert",
+       "scene": "plate",
+       "purpose": "The turn: the fee has its own notice, and a reader's pencil finds its only AI in a footnote, answering frame 0's AI = ?.",
+       "what_the_viewer_sees": "Overhead on a desk. On \"Yet\" the fee notice drops onto the desk, FEE NOTICE in large type over a price table, a reader's hand and pencil resting at its right. On \"only\" the hand runs the pencil down past the table as the page is pulled up to its footnotes. On \"AI\" the pencil taps the footnote's letters and they light gold: AI = and a blank, the same AI = ? as frame 0. On \"Aleutian\" the blank fills: ALEUTIAN ISLANDS SUBAREA.",
+       "what_it_adds_beyond_the_words": "Where the letters sit (a footnote under the price tables), that it answers the question frame 0 asked, and the notice's full wording, subarea.",
+       "action": {
+        "who": "reader's hand",
+        "verb": "runs the pencil down to the footnote",
+        "peak_s": 19.428,
+        "peak_word": "only"
+       },
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "fee's federal notice",
+         "text_on_screen": "FEE NOTICE",
+         "at_s": 17.088
+        },
+        {
+         "id": "pencil",
+         "carries_words": "the only AI"
+        },
+        {
+         "id": "footnote",
+         "carries_words": "AI",
+         "text_on_screen": "AI =",
+         "at_s": 19.728
+        },
+        {
+         "id": "answer",
+         "carries_words": "stands for the Aleutian Islands",
+         "text_on_screen": "ALEUTIAN ISLANDS SUBAREA",
+         "at_s": 21.208
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "The hand does the moving, so the overhead frame holds still over the desk.",
+        "easing": "standard"
+       },
+       "hold": "The page holds from its drop through the filled blank so each step of the hand reads.",
+       "carry_into_next_cut": "The filled footnote becomes a gold leader dropping from the top of frame onto the chain.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft hit as the blank fills",
+         "at_s": 21.208,
+         "why": "The one reveal, on its word.",
+         "kind": "hit",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "the only AI stands for",
+       "characters": []
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 21.554,
+       "duration_s": 0.88,
+       "framing": "wide",
+       "scene": "plate",
+       "purpose": "Puts the name on the chain that sat unlabelled under frame 0.",
+       "what_the_viewer_sees": "The same engraved chain that sat under frame 0, with no strip restating the footnote. On \"Islands\" a gold leader drops from the top of frame to the gazetteer point and the label ALEUTIAN ISLANDS lands there. Nothing is ringed or shaded.",
+       "what_it_adds_beyond_the_words": "That the map under the opening number was the answer all along: the islands far west, plotted on a real chart.",
+       "action": {
+        "who": "gold leader",
+        "verb": "runs to the gazetteer point",
+        "peak_s": 21.768,
+        "peak_word": "Islands"
+       },
+       "props_and_labels": [
+        {
+         "id": "leader",
+         "carries_words": "Aleutian Islands"
+        },
+        {
+         "id": "placeA",
+         "carries_words": "Aleutian Islands",
+         "text_on_screen": "ALEUTIAN ISLANDS"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "pull back slow",
+        "motivated_by": "The letters are a place, so the camera eases back to show it.",
+        "easing": "decel"
+       },
+       "carry_into_next_cut": "The decoded fee notice carries into the desk where it is stamped.",
+       "transition": "cut",
+       "caption_chunk": "Aleutian Islands",
+       "characters": [],
+       "sound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
    "beat_id": "b5",
-   "summary": "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
+   "summary": "So the artificial kind lives in a different NMFS plan, as a project on AI tools for monitoring video.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l5",
      "text": "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
-     "start_s": 21.86,
-     "end_s": 27.81,
+     "start_s": 22.73,
+     "end_s": 28.531,
      "accent_word": "AI",
-     "accent_word_s": 25.897,
+     "accent_word_s": 26.63,
      "claim_ids": [
       "C65",
-      "C69"
+      "C69",
+      "C72",
+      "C04"
      ],
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 22.02,
-       "duration_s": 2.18,
+       "start_s": 22.434,
+       "duration_s": 2.199,
        "framing": "medium",
        "scene": "plate",
-       "purpose": "Closes the notice on AI and brings in the other document, carried by the agency that wrote it.",
-       "what_the_viewer_sees": "The fee notice on a dark desk. On \"artificial\" a gold stamp hits it: ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE. The NMFS official walks in from the right with a page and on \"project\" sets it down beside the notice: NMFS, FINAL 2027 ANNUAL DEPLOYMENT PLAN.",
+       "purpose": "Closes the notice on AI and brings in the other document, set down by the agency that wrote it.",
+       "what_the_viewer_sees": "The fee notice on a dark desk; the NMFS official stands large at the right edge of frame, 39 percent of its height, the plan held against her chest, clear of every label. On \"artificial\" a gold stamp hits the notice: ARTIFICIAL INTELLIGENCE, NOT IN THE NOTICE. On \"project\" she leans in and sets her page down beside it: NMFS, FINAL 2027 ANNUAL DEPLOYMENT PLAN.",
        "what_it_adds_beyond_the_words": "That the notice never names artificial intelligence, and the second document by its title.",
        "action": {
         "who": "NMFS official",
         "verb": "sets the plan down beside the notice",
-        "peak_s": 23.793,
+        "peak_s": 24.25,
         "peak_word": "project"
        },
        "characters": [
         {
          "cast_id": "nmfs",
          "acts_on_words": "project",
-         "verb": "carries the plan in and sets it down",
-         "peak_s": 23.793,
+         "verb": "leans in and sets the plan down",
+         "peak_s": 24.25,
          "objective": "List the EM projects NMFS intends to support in 2027.",
          "obstacle": "Its support for them is pending availability of staff resources.",
-         "entrance": "E2",
-         "entrance_why": "The official walks in from the right because the plan is a different document arriving from a different office."
+         "entrance": "E1",
+         "entrance_why": "Already in place when the shot opens, so nothing walks under the stamp."
         }
        ],
        "props_and_labels": [
         {
          "id": "stamp",
          "carries_words": "artificial kind",
-         "text_on_screen": "ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE",
-         "at_s": 22.293
+         "text_on_screen": "ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE",
+         "at_s": 23.03
         },
         {
          "id": "notice",
@@ -657,7 +644,7 @@
         {
          "id": "plan",
          "carries_words": "a project",
-         "text_on_screen": "FINAL 2027 ANNUAL DEPLOYMENT PLAN"
+         "text_on_screen": "NMFS FINAL 2027 ANNUAL DEPLOYMENT PLAN"
         }
        ],
        "camera": {
@@ -672,7 +659,7 @@
         {
          "type": "sfx",
          "what": "stamp as artificial intelligence is ruled out of the notice",
-         "at_s": 22.293,
+         "at_s": 23.03,
          "why": "The notice is closed on AI.",
          "kind": "stamp",
          "gain_db": -26
@@ -682,20 +669,24 @@
       },
       {
        "shot_id": "s5-b",
-       "start_s": 24.2,
-       "duration_s": 4.4,
+       "start_s": 24.633,
+       "duration_s": 4.839,
        "framing": "close",
        "scene": "plate",
        "purpose": "Shows the AI project's real title in the plan and the plan's own meaning of EM.",
-       "what_the_viewer_sees": "Close on the plan page: NMFS, FINAL 2027 ANNUAL DEPLOYMENT PLAN, EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027, then PROJECT: Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos. On \"AI\" a gold highlight runs over \"AI tools\"; on \"monitoring\" a bracket marks Electronic Monitoring = EM; on \"video\" a dark tag lands under the title: EM IN THE PLAN: USUALLY VIDEO.",
+       "what_the_viewer_sees": "An insert on the plan page: NMFS, FINAL 2027 ANNUAL DEPLOYMENT PLAN, EM PROJECTS, 2027, then the project title, Scaling AI tools to Modernize Data Collections and Analytical Practices of Electronic Monitoring Videos. The tilt down finishes first; a reader's hand comes in with a highlighter and on \"AI\" drags it over \"AI tools\"; on \"monitoring\" it draws a bracket under Electronic Monitoring = EM; on \"video\" a dark tag lands: IN THE PLAN, EM IS USUALLY VIDEO.",
        "what_it_adds_beyond_the_words": "The full project title, what EM stands for, and that the plan says EM usually means video.",
        "action": {
-        "who": "gold highlight",
-        "verb": "runs over AI tools in the title",
-        "peak_s": 25.893,
+        "who": "reader's highlighter",
+        "verb": "drags gold over AI tools in the title",
+        "peak_s": 26.63,
         "peak_word": "AI"
        },
        "props_and_labels": [
+        {
+         "id": "highlighter",
+         "carries_words": "AI tools"
+        },
         {
          "id": "row",
          "carries_words": "AI tools for monitoring video",
@@ -705,24 +696,24 @@
          "id": "embr",
          "carries_words": "monitoring",
          "text_on_screen": "= EM",
-         "at_s": 26.46
+         "at_s": 27.67
         },
         {
          "id": "em",
          "carries_words": "monitoring video",
-         "text_on_screen": "EM IN THE PLAN: USUALLY VIDEO",
-         "at_s": 27.26
+         "text_on_screen": "IN THE PLAN, EM IS USUALLY VIDEO",
+         "at_s": 28.07
         }
        ],
        "camera": {
-        "angle": "close",
-        "move": "tilt down slow",
-        "motivated_by": "The eye reads from the plan title down to the project row.",
+        "angle": "insert",
+        "move": "tilt down",
+        "motivated_by": "The eye reads from the plan title down to the project, and the tilt is done before the highlight lands.",
         "easing": "standard",
-        "peak_s": 26.093
+        "peak_s": 25.331
        },
-       "hold": "The page holds from \"AI\" to the cut so the whole title can be read.",
-       "carry_into_next_cut": "The lit project becomes one of five rings.",
+       "hold": "The page holds still from the end of the tilt to the cut so the whole title can be read.",
+       "carry_into_next_cut": "The lit project becomes the last of five rings.",
        "transition": "cut",
        "caption_chunk": "AI tools for monitoring video",
        "characters": [],
@@ -740,10 +731,10 @@
     {
      "line_id": "l6",
      "text": "But it's one of five projects NOAA intends to support, pending availability of staff resources.",
-     "start_s": 28.41,
-     "end_s": 33.49,
+     "start_s": 29.24,
+     "end_s": 34.171,
      "accent_word": "pending",
-     "accent_word_s": 30.998,
+     "accent_word_s": 32.24,
      "claim_ids": [
       "C65",
       "C66",
@@ -752,52 +743,47 @@
      "shots": [
       {
        "shot_id": "s6-a",
-       "start_s": 28.6,
-       "duration_s": 2.2,
-       "framing": "overhead",
+       "start_s": 29.472,
+       "duration_s": 1.76,
+       "framing": "medium",
        "scene": "plate",
-       "purpose": "Shows the AI project as one of the five EM projects NMFS intends to support.",
-       "what_the_viewer_sees": "From above, a board headed EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027. Five hollow rings land left to right, the fifth on \"five\"; the middle one is gold, AI. On \"projects\" it is named, AI TOOLS FOR EM VIDEO. The official at the right presents the row on \"NOAA\".",
-       "what_it_adds_beyond_the_words": "The count drawn as five equal rings, with the AI one no bigger than the rest.",
+       "purpose": "Shows the AI project as one of the five EM projects in the 2027 plan, the last on its list.",
+       "what_the_viewer_sees": "A board headed FIVE EM PROJECTS, IN THE 2027 PLAN. Five hollow rings land left to right; the fifth and last, gold, AI, lands on \"five\". No second name for it. The official at the board's edge opens her hand toward the row on \"NOAA\".",
+       "what_it_adds_beyond_the_words": "The count drawn as five equal rings in the plan's own order, with the AI one last and no bigger than the rest.",
        "action": {
         "who": "five rings",
         "verb": "land one by one, the fifth on five",
-        "peak_s": 29.343,
+        "peak_s": 29.82,
         "peak_word": "five"
        },
        "characters": [
         {
          "cast_id": "nmfs",
          "acts_on_words": "NOAA intends",
-         "verb": "presents the five projects",
-         "peak_s": 30.01,
+         "verb": "opens her hand toward the five projects",
+         "peak_s": 30.7,
          "objective": "List the EM projects NMFS intends to support in 2027.",
          "obstacle": "Its support for them is pending availability of staff resources.",
-         "entrance": "E1"
+         "entrance": "E1",
+         "entrance_why": "She is already at the board when the shot opens."
         }
        ],
        "props_and_labels": [
         {
          "id": "board",
          "carries_words": "one of five projects",
-         "text_on_screen": "EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027"
+         "text_on_screen": "FIVE EM PROJECTS IN THE 2027 PLAN"
         },
         {
          "id": "rings",
          "carries_words": "one of five projects",
          "text_on_screen": "AI"
-        },
-        {
-         "id": "ainame",
-         "carries_words": "projects",
-         "text_on_screen": "AI TOOLS FOR EM VIDEO",
-         "at_s": 29.61
         }
        ],
        "camera": {
-        "angle": "overhead",
-        "move": "arc slow",
-        "motivated_by": "Seen from above the five read as one list, and the slow turn keeps it alive.",
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "The five have to read as one list, so the frame holds.",
         "easing": "standard"
        },
        "carry_into_next_cut": "The five rings carry into the payoff frame.",
@@ -807,24 +793,41 @@
       },
       {
        "shot_id": "s6-b",
-       "start_s": 30.8,
-       "duration_s": 4.05,
-       "framing": "medium",
+       "start_s": 31.232,
+       "duration_s": 4.4013,
+       "framing": "wide",
        "scene": "plate",
        "purpose": "Pays off: the plan puts all five, the AI one included, under the clause pending availability of staff resources.",
-       "what_the_viewer_sees": "The five rings, the gold AI one in the middle, under 2027 EM PROJECTS, NMFS PLAN. On \"pending\" the plan's clause lands under them in quotes, \"PENDING AVAILABILITY OF STAFF RESOURCES\", and every ring turns dashed; on \"resources\" a gold rule underlines it. The frame holds the whole clause past its last word, then settles back into frame 0: the search bar, 1.65 PERCENT and the chain.",
-       "what_it_adds_beyond_the_words": "That the condition covers all five equally, and the loop back to the fee that is already set.",
+       "what_the_viewer_sees": "The five rings, the last one gold, AI, under EM PROJECTS, 2027 PLAN, and the official large at the right, 38 percent of frame height, her hand still out toward them. On \"pending\" the plan's clause lands under the rings in quotes, \"PENDING AVAILABILITY OF STAFF RESOURCES\", every ring turns dashed, and she lowers her hand and drops her eyes to the clause; on \"resources\" a gold rule underlines it. Nothing else moves: the frame holds the whole clause on the dark plate of frame 0 to the last frame, and the replay opens on the same dark frame with its question.",
+       "what_it_adds_beyond_the_words": "That the condition covers all five equally, with no date, and the loop back to the fee that is already set.",
        "action": {
         "who": "quoted clause",
         "verb": "lands under the five rings",
-        "peak_s": 31.443,
+        "peak_s": 32.24,
         "peak_word": "pending"
        },
+       "characters": [
+        {
+         "cast_id": "nmfs",
+         "acts_on_words": "pending",
+         "verb": "lowers her hand and drops her eyes to the clause",
+         "peak_s": 32.24,
+         "objective": "List the EM projects NMFS intends to support in 2027.",
+         "obstacle": "Its support for them is pending availability of staff resources.",
+         "entrance": "E1",
+         "entrance_why": "She stays at the board from the shot before, so she is in place when the frame opens."
+        }
+       ],
        "props_and_labels": [
         {
          "id": "rings",
          "carries_words": "one of five projects",
          "text_on_screen": "AI"
+        },
+        {
+         "id": "head6",
+         "carries_words": "one of five projects",
+         "text_on_screen": "EM PROJECTS, 2027 PLAN"
         },
         {
          "id": "clause",
@@ -834,40 +837,29 @@
         {
          "id": "underline",
          "carries_words": "resources",
-         "at_s": 32.943
-        },
-        {
-         "id": "findbar",
-         "carries_words": "pending availability of staff resources",
-         "text_on_screen": "FEE NOTICE \"AI\" 1 MATCH"
-        },
-        {
-         "id": "numeral",
-         "carries_words": "pending availability of staff resources",
-         "text_on_screen": "1.65 PERCENT"
+         "at_s": 33.56
         }
        ],
        "camera": {
-        "angle": "medium",
+        "angle": "wide",
         "move": "hold",
         "motivated_by": "The answer has to be read whole, so the camera holds on the payoff.",
         "easing": "standard"
        },
-       "hold": "payoff hold on the five dashed rings and the quoted clause from \"pending\" through \"resources\" and on past it, no camera move; only the last 0.6 s settles into frame 0.",
-       "carry_into_next_cut": "The last frame is frame 0: the search bar, the 1.65 PERCENT numeral, the empty value bar and the unlabelled chain.",
+       "hold": "payoff hold on the five dashed rings, the official's lowered hand and the quoted clause from \"pending\" (32.2 s) through \"resources\" and 1.5 s past the last word to the last frame, 3.4 s with nothing new landing, no camera move.",
+       "carry_into_next_cut": "The replay opens on frame 0, the same dark plate: the question AI = ? and the 1.65 PERCENT numeral, so the clause hands back to the question it qualifies.",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
          "what": "low chime as the clause lands",
-         "at_s": 31.443,
+         "at_s": 32.24,
          "why": "The payoff, the condition on all five.",
          "kind": "chime",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "pending staff resources",
-       "characters": []
+       "caption_chunk": "pending staff resources"
       }
      ]
     }
@@ -876,119 +868,125 @@
  ],
  "music": {
   "track_id": "covert_affair",
-  "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
-  "edits_on_downbeats": true,
   "title": "Covert Affair",
+  "in_at_frame": 0,
   "bpm": 136.4,
-  "skip_s": 104.37,
-  "fade_s": 1.76,
-  "drop_at_s": 7.92,
-  "real_ending": false,
+  "skip_s": 155.835,
+  "fade_s": 0,
+  "real_ending": true,
+  "ending": "The track's real ending lands on the last frame: back-timed from the end of the file (skip_s on beat 131), its last hit lands at 29.5 s on the turn into line 6 and its final chord rings out under the payoff to the last frame, with no fade.",
+  "edits_on_downbeats": true,
   "beats": [
    0.0,
    0.44,
    0.88,
    1.32,
    1.76,
-   2.2,
-   2.64,
-   3.08,
-   3.52,
-   3.96,
-   4.4,
-   4.84,
-   5.28,
-   5.72,
-   6.16,
-   6.6,
-   7.04,
-   7.48,
-   7.92,
-   8.36,
-   8.8,
-   9.24,
-   9.68,
-   10.12,
-   10.56,
-   11.0,
-   11.44,
-   11.88,
-   12.32,
-   12.76,
-   13.2,
-   13.64,
-   14.08,
-   14.52,
-   14.96,
-   15.4,
-   15.84,
-   16.28,
-   16.72,
-   17.16,
-   17.6,
-   18.04,
-   18.48,
-   18.92,
-   19.36,
-   19.8,
-   20.24,
-   20.68,
-   21.12,
-   21.56,
-   22.0,
-   22.44,
-   22.88,
-   23.32,
-   23.76,
-   24.2,
-   24.64,
-   25.08,
-   25.52,
-   25.96,
-   26.4,
-   26.84,
-   27.28,
-   27.72,
-   28.16,
-   28.6,
-   29.04,
-   29.48,
-   29.92,
-   30.36,
-   30.8,
-   31.24,
-   31.68,
-   32.12,
-   32.56,
-   33.0,
-   33.44
+   2.199,
+   2.639,
+   3.079,
+   3.519,
+   3.959,
+   4.399,
+   4.839,
+   5.279,
+   5.718,
+   6.158,
+   6.598,
+   7.038,
+   7.478,
+   7.918,
+   8.358,
+   8.798,
+   9.238,
+   9.677,
+   10.117,
+   10.557,
+   10.997,
+   11.437,
+   11.877,
+   12.317,
+   12.757,
+   13.196,
+   13.636,
+   14.076,
+   14.516,
+   14.956,
+   15.396,
+   15.836,
+   16.276,
+   16.716,
+   17.155,
+   17.595,
+   18.035,
+   18.475,
+   18.915,
+   19.355,
+   19.795,
+   20.235,
+   20.674,
+   21.114,
+   21.554,
+   21.994,
+   22.434,
+   22.874,
+   23.314,
+   23.754,
+   24.194,
+   24.633,
+   25.073,
+   25.513,
+   25.953,
+   26.393,
+   26.833,
+   27.273,
+   27.713,
+   28.152,
+   28.592,
+   29.032,
+   29.472,
+   29.912,
+   30.352,
+   30.792,
+   31.232,
+   31.672,
+   32.111,
+   32.551,
+   32.991,
+   33.431,
+   33.871,
+   34.311,
+   34.751,
+   35.191,
+   35.63
   ],
   "downbeats": [
-   0.88,
-   2.64,
-   4.4,
-   6.16,
-   7.92,
-   9.68,
-   11.44,
-   13.2,
-   14.96,
-   16.72,
-   18.48,
-   20.24,
-   22.0,
-   23.76,
-   25.52,
-   27.28,
-   29.04,
-   30.8,
-   32.56
+   0.44,
+   2.199,
+   3.959,
+   5.718,
+   7.478,
+   9.238,
+   10.997,
+   12.757,
+   14.516,
+   16.276,
+   18.035,
+   19.795,
+   21.554,
+   23.314,
+   25.073,
+   26.833,
+   28.592,
+   30.352,
+   32.111,
+   33.871,
+   35.63
   ]
  },
  "ending": {
   "last_line_id": "l6",
-  "loops_to_frame_0": "The payoff settles into frame 0: the search bar FEE NOTICE \"AI\" 1 MATCH, the 1.65 PERCENT numeral, the empty value bar and the unlabelled chain, the exact framing and state of frame 0, so the replay starts on the same frame."
+  "loops_to_frame_0": "The payoff holds on the dark plate to the last frame and the replay opens on frame 0: the question IN THE FEE NOTICE, AI = ?, the 1.65 PERCENT numeral, the empty value bar and the unlabelled chain."
  },
- "length_s": 34.85
+ "length_s": 35.6333
 }

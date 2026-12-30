@@ -65,62 +65,111 @@ window.renderReady = (async () => {
   const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
   await new Promise(r => setTimeout(r, 0));
   const proj = WL.chart(G.state, CD, AT, PX100);
-  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
+  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, fillKm2: 3, px100: PX100 });   /* round 3: DEM pits under 3 km2 inside the land are land, no dark specks */
   const pc = AKGeo.place(proj, G.gaz, 'Cordova', 'CORDOVA');
   const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
   const hit = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
-  let rc = null; for (const [dx, dy] of [[18, 16], [18, 30], [-130, 20], [-140, 34], [20, 46], [-120, 50]]) { const r = [pc[0] + dx, pc[1] + dy, $('lc').offsetWidth, $('lc').offsetHeight]; if (seaBox(...r, 5)) { rc = r; break; } }
+  /* round 3: no coast within 12 px of CORDOVA: the label box (plus 12 px) must
+   * be all land or all water, searched on a grid round the town point, nearest first */
+  const uniform = (x, y, w, h, m) => { let l = 0, n = 0; for (let yy = y - m; yy <= y + h + m; yy += 2) for (let xx = x - m; xx <= x + w + m; xx += 2) { n++; if (F.hAt(xx, yy) > 0) l++; } return l === 0 || l === n; };
+  let rc = null; { const w = $('lc').offsetWidth, h = $('lc').offsetHeight, cands = [];
+    for (let dy = -80; dy <= 80; dy += 4) for (let dx = -200; dx <= 60; dx += 4) { const r = [pc[0] + dx, pc[1] + dy, w, h];
+      const ins = pc[0] >= r[0] - 6 && pc[0] <= r[0] + w + 6 && pc[1] >= r[1] - 6 && pc[1] <= r[1] + h + 6; if (ins) continue;
+      cands.push([Math.hypot(dx + w / 2 * (dx < 0 ? 1 : -1) * 0, dy) + Math.abs(dx < 0 ? dx + w : dx), r]); }
+    cands.sort((a, b) => a[0] - b[0]); for (const [, r] of cands) if (uniform(...r, 12)) { rc = r; break; } }
   rc = rc || [pc[0] + 18, pc[1] + 18, $('lc').offsetWidth, $('lc').offsetHeight]; put('lc', rc[0], rc[1]);
-  let rp = null; for (let y = 1000; y <= 1180 && !rp; y += 6) for (let x = 90; x <= 400; x += 10) { const r = [x, y, $('lp').offsetWidth, $('lp').offsetHeight]; const ll = proj.invert([x + r[2] / 2, y + r[3] / 2]); if (seaBox(...r, 8) && !hit(r, rc, 14) && ll[0] > -148.9 && ll[1] > 60.1) { rp = r; break; } }
-  rp = rp || [120, 1060, $('lp').offsetWidth, $('lp').offsetHeight]; put('lp', rp[0], rp[1]);
+  /* round 3: PRINCE WILLIAM SOUND is anchored to the Sound's own gazetteer point
+   * (GNIS 1424654, 60.669N 146.396W), set in two lines on the Sound's water: the
+   * label centre is searched within 70 px of that point for the most open water */
+  const pwsG = (G.gaz.places || G.gaz).find(g => g.name === 'Prince William Sound'), pws = proj([pwsG.lon, pwsG.lat]);
+  const lpE = $('lp'); lpE.innerHTML = 'PRINCE WILLIAM<br>SOUND'; lpE.style.whiteSpace = 'nowrap'; lpE.style.textAlign = 'center'; lpE.style.lineHeight = '28px';
+  const seaFrac = (x, y, w, h, m) => { let n = 0, k = 0; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) { n++; if (F.hAt(xx, yy) <= 0) k++; } return k / n; };
+  let rp = null, bestS = -1;
+  for (let dy = -70; dy <= 70; dy += 4) for (let dx = -70; dx <= 70; dx += 4) {
+    const w = lpE.offsetWidth, h = lpE.offsetHeight, r = [Math.round(pws[0] + dx - w / 2), Math.round(pws[1] + dy - h / 2), w, h];
+    if (hit(r, rc, 14) || r[0] < 70 || r[0] + w > 1010) continue;
+    const sc = seaFrac(...r, 6) - Math.hypot(dx, dy) / 700; if (sc > bestS) { bestS = sc; rp = r; } }
+  put('lp', rp[0], rp[1]);
+  window.__pwsSea = seaFrac(...rp, 0);
   AKGeo.place(proj, G.gaz, 'Prince William Sound', 'PRINCE WILLIAM SOUND', { at: [rp[0] + rp[2] / 2, rp[1] + rp[3] / 2] });
 
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 100, a0: 0.35, a1: 0.03 });
-  const plate = WL.relief(F, { z: 2.0, hyps: 2600, ao: 0.3, smooth: 3,
-    ramp: [[0, '#080F17'], [0.5, '#16232E'], [0.8, '#24333F'], [1, '#3E4F5C']], snow: '#52636F' });
-  /* the hachure field, drawn dark into the lit plate, down the fall line */
+  /* round 2: the plate (hillshade under hachure) and the line layer (grooves,
+   * coast, town point) are separate. Night falls over both; only the line layer
+   * is knocked out around type, so no plate can print behind a label. */
+  const lines = document.createElement('canvas'); lines.width = 2160; lines.height = 2700;
+  const sx = lines.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  /* round 3: 09's sea is its own: the lowest key and a wider pitch (1.6x the
+   * deck's), so it never reads as 01's field; the gold below keeps the deck pitch */
+  { const P0 = WL.PITCH; WL.PITCH = P0 * 1.6; try { WL.grooves(sx, F, { n: 64, a0: 0.24, a1: 0.02 }); } finally { WL.PITCH = P0; } }
+  /* the plate is held to a narrow tonal range so the hachure, not the
+   * hillshade, carries the form */
+  const plate = WL.relief(F, { z: 1.8, hyps: 2600, ao: 0.25, smooth: 3,
+    ramp: [[0, '#0A131B'], [0.5, '#1B2934'], [0.8, '#2F404D'], [1, '#4D5F6C']], snow: '#5A6B77' });
+  /* the hachure field, drawn dark into the plate down the fall line. Round 2:
+   * relief 4 lets akhachure's light bias see the faces (it was reading every
+   * face as flat), so strokes gather dense and dark in the lee (alpha 0.5,
+   * four passes) and thin out on the lit northwest faces */
   const hc = document.createElement('canvas'); hc.width = 2160; hc.height = 2700;
   const hx = hc.getContext('2d'); hx.setTransform(2, 0, 0, 2, 0, 0);
   const hs = AKPOST.field(WL.boxBlur(F.h, F.cols, F.rows, 2), F.cols, F.rows);
   const HR = [0, 470, 1080, 880];
   const stats = AK.hachureField(hx, { x: HR[0], y: HR[1], w: HR[2], h: HR[3], scale: 2, seed: 20261229,
     height: (u, v) => { const x = HR[0] + u * HR[2], y = HR[1] + v * HR[3]; return Math.max(0, Math.min(1, hs.at((x - F.gx0) / F.cell, (y - F.gy0) / F.cell) / 2600)); },
-    cell: 7, lenScale: 2.0, passes: 4, sunAz: 315, sunEl: 35, sunJitter: 9, color: '#03070C', alpha: 0.30, minWidth: 0.3, maxWidth: 2.4,
+    cell: 7, lenScale: 2.4, passes: 4, relief: 4, sunAz: 315, sunEl: 35, sunJitter: 9, color: '#02050A', alpha: 0.55, minWidth: 0.18, maxWidth: 3.4,
     probes: [{ name: 'lit northwest faces', x: 300, y: 760, w: 200, h: 120 }, { name: 'lee faces', x: 600, y: 760, w: 200, h: 120 }] });
   const pl = plate.getContext('2d'); pl.save(); pl.setTransform(1, 0, 0, 1, 0, 0); pl.globalCompositeOperation = 'source-atop'; pl.drawImage(hc, 0, 0); pl.restore();
-  WL.lift(sx, plate, {});
   const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
   sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.75; sx.lineWidth = 1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
   sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pc[0], pc[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
-  /* night falls over the chart above y 650 */
-  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'destination-in';
-  const gn = sx.createLinearGradient(0, 2 * 540, 0, 2 * 820);
-  [[0, 0], [0.15, 0.03], [0.3, 0.1], [0.45, 0.24], [0.6, 0.45], [0.75, 0.68], [0.9, 0.9], [1, 1]].forEach(([t, a]) => gn.addColorStop(t, 'rgba(0,0,0,' + a + ')'));
-  sx.fillStyle = gn; sx.fillRect(0, 0, 2160, 2700); sx.restore();
+  /* night falls over the chart: an eased fade from y 612 to 870, applied across
+   * the full canvas width to both layers. It starts below the North Pacific
+   * DEM's north edge (y 560 to 600 on this frame), so that edge never prints */
+  const night = (c) => { const x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in';
+    const gn = x.createLinearGradient(0, 2 * 612, 0, 2 * 870);
+    for (let i = 0; i <= 16; i++) { const t = i / 16, e = t * t * (3 - 2 * t); gn.addColorStop(t, 'rgba(0,0,0,' + e.toFixed(4) + ')'); }
+    x.fillStyle = gn; x.fillRect(0, 0, 2160, 2700); x.restore(); };
+  const pc2 = document.createElement('canvas'); pc2.width = 2160; pc2.height = 2700;
+  WL.lift(pc2.getContext('2d'), plate, {});
+  night(pc2); night(lines);
 
   const svg = $('chart'), kmEl = $('km'), bar = [690, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
-  WL.knockout(sea, WL.lineRects('#count, #head, #wm', 28)
+  /* module v2 knockout, the line layer only */
+  const KO = WL.koMask(WL.lineRects('#count, #head, #wm', 28)
     .concat(WL.rectsOf('#lc, #lp, #km, #site, #coord').map(r => r.concat([10])))
-    .concat([[bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]));
+    .concat([[bar[0], bar[1] - 6, PX100, 12, 4]]), { seed: SEED });
+  WL.koApply(lines, KO);
   WL.seaPlate(cx, { foot: 0.15 });
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(pc2, 0, 0); cx.drawImage(lines, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.3, contrast: 1.03, vignette: 0.2 });
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.3, contrast: 1.03, vignette: 0.14 });
+  /* a TPDF dither of +-1.5 LSB over the whole frame after the grade: the night
+   * field spans only a few 8-bit levels, and this is what keeps the vignette
+   * and the fade from stepping into a visible arc. Seeded, so deterministic. */
+  { const im = cx.getImageData(0, 0, 2160, 2700), d = im.data; let a = (SEED * 2654435761) >>> 0;
+    const rnd = () => { a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; };
+    for (let k = 0; k < d.length; k += 4) { const n = (rnd() + rnd() - 1) * 1.5; d[k] = Math.max(0, Math.min(255, d[k] + n)); d[k + 1] = Math.max(0, Math.min(255, d[k + 1] + n)); d[k + 2] = Math.max(0, Math.min(255, d[k + 2] + n)); }
+    cx.putImageData(im, 0, 0); }
 
   const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const gr = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20, crop: [-24, -24, 1128, 1398] })[0].rings.filter(r => inRing(pc, r));
   const mk = WL.svgEl(svg, 'mask', { id: 'cm' }); WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
   WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 720, fill: '#000' });
-  WL.rectsOf('#lc, #lp, #km, #site, #coord').forEach(r => WL.svgEl(mk, 'rect', { x: r[0] - 10, y: r[1] - 10, width: r[2] + 20, height: r[3] + 20, fill: '#000' }));
-  WL.svgEl(svg, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1.5, 'stroke-opacity': 0.3, 'stroke-linejoin': 'round', mask: 'url(#cm)' });
+  const gG = WL.svgEl(svg, 'g', { mask: WL.koSvg(svg, KO) });
+  WL.svgEl(gG, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1.5, 'stroke-opacity': 0.3, 'stroke-linejoin': 'round', mask: 'url(#cm)' });
   /* the Polaris: a 4-point star, 36 px, at the wordmark's right */
-  const wb = $('wm').getBoundingClientRect(), px = wb.right + 34, py = wb.top + wb.height / 2, R = 18, r = 4.7;
+  /* round 2: the Polaris at 48 px with a faint 8 px gold bloom at 0.25, so it
+   * holds the eye at thumb size */
+  const wb = $('wm').getBoundingClientRect(), px = wb.right + 40, py = wb.top + wb.height / 2, R = 24, r = 6.2;
   let d = ''; for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (px + Math.cos(a) * rr).toFixed(2) + ' ' + (py + Math.sin(a) * rr).toFixed(2); }
+  const flt = WL.svgEl(svg, 'filter', { id: 'bloom', x: '-60%', y: '-60%', width: '220%', height: '220%' }); WL.svgEl(flt, 'feGaussianBlur', { stdDeviation: 8 });
+  WL.svgEl(svg, 'path', { d: d + 'Z', fill: P.gold, 'fill-opacity': 0.25, filter: 'url(#bloom)', transform: 'translate(' + px + ' ' + py + ') scale(1.35) translate(' + (-px) + ' ' + (-py) + ')' });
   WL.svgEl(svg, 'path', { d: d + 'Z', fill: P.gold });
-  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count') });
+  /* round 3: the frame breaks only for VISIBLE land: above y 860 the night fade
+   * hides the chart, so the land test is off there and both side rules run
+   * unbroken from the top to the same height */
+  const visF = { hAt: (x, y) => (y < 860 ? -1 : F.hAt(x, y)) };
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count'), field: visF });
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
   const lf = [pc[0] < rc[0] ? rc[0] - 4 : rc[0] + rc[2] + 4, rc[1] + rc[3] / 2];
   WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: pc[0], y2: pc[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
@@ -129,7 +178,8 @@ window.renderReady = (async () => {
   window.__akAssert = [
     { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
     { what: 'hachure width follows slope: the widest stroke is over twice the narrowest (akhachure widthRatio)', expect: 1, actual: stats.widthRatio > 2 ? 1 : 0, tol: 0, unit: 'bool' },
-    { what: 'the gold isoline closes around Cordova', expect: 1, actual: Math.min(1, gr.length), tol: 0, unit: 'rings' }
+    { what: 'the gold isoline closes around Cordova', expect: 1, actual: Math.min(1, gr.length), tol: 0, unit: 'rings' },
+    { what: 'PRINCE WILLIAM SOUND sits on the Sound: label box at least 80 percent water', expect: 1, actual: window.__pwsSea >= 0.8 ? 1 : 0, tol: 0, unit: 'bool', dbg: window.__pwsSea }
   ];
   return true;
 })();

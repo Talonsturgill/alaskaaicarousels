@@ -72,3 +72,36 @@ export function swingLight(frame: number, o: {id: string; cx: number; cy: number
       h('stop', {offset: 1, stopColor: color, stopOpacity: 0}))),
     h('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: `url(#sw-${id})`}));
 }
+
+/** A drawn lamp swinging on its cord from (px, py); the glow is centred on its bulb, so the light has a source. */
+export function lamp(frame: number, o: {show?: boolean; id: string; px: number; py: number; len?: number; amp?: number; period?: number; r?: number; op?: number; color?: string; shade?: string; page?: boolean}) {
+  const {id, px, py, len = 260, period = 2.6, r = 560, op = 0.3, color = '#FFE2A8', shade = '#1A2733', page = false} = o;
+  // plan 4: the lamp hangs still and is drawn only where a shot asks for it (show); elsewhere its light falls from off frame
+  const amp = o.show ? 3 : 0;
+  const a = (amp * Math.PI / 180) * Math.sin((frame / 30) * (2 * Math.PI / period));
+  const bx = px + len * Math.sin(a), by = py + len * Math.cos(a);
+  const deg = -a * 180 / Math.PI;
+  return {
+    bx, by,
+    glow: page
+      // on paper the pool reads by what it leaves dark: multiply a warm shade outside the lit circle
+      ? h('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0, mixBlendMode: 'multiply' as any}},
+          h('defs', null, h('radialGradient', {id: `lp-${id}`, cx: bx, cy: by + 260, r, gradientUnits: 'userSpaceOnUse'},
+            h('stop', {offset: 0, stopColor: '#FFFFFF', stopOpacity: 1}),
+            h('stop', {offset: 0.55, stopColor: '#FFF6E6', stopOpacity: 1}),
+            h('stop', {offset: 1, stopColor: '#8E7A5C', stopOpacity: 1}))),
+          h('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: `url(#lp-${id})`, opacity: op}))
+      : h('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0, mixBlendMode: 'screen' as any}},
+      h('defs', null, h('radialGradient', {id: `lp-${id}`, cx: bx, cy: by + 30, r, gradientUnits: 'userSpaceOnUse'},
+        h('stop', {offset: 0, stopColor: color, stopOpacity: op}),
+        h('stop', {offset: 0.45, stopColor: color, stopOpacity: op * 0.35}),
+        h('stop', {offset: 1, stopColor: color, stopOpacity: 0}))),
+      h('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: `url(#lp-${id})`})),
+    body: !o.show ? null : h('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0}},
+      h('line', {x1: px, y1: py, x2: bx, y2: by, stroke: '#5E6E78', strokeWidth: 3}),
+      h('g', {transform: `rotate(${deg} ${bx} ${by})`},
+        h('path', {d: `M${bx - 16} ${by} L${bx + 16} ${by} L${bx + 44} ${by + 40} L${bx - 44} ${by + 40} Z`, fill: shade, stroke: '#DCE6EC', strokeWidth: 2}),
+        h('ellipse', {cx: bx, cy: by + 42, rx: 20, ry: 9, fill: '#FFF3D6'}),
+        h('ellipse', {cx: bx, cy: by + 46, rx: 60, ry: 18, fill: color, opacity: 0.25}))),
+  };
+}

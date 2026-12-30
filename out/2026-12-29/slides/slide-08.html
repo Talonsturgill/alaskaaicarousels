@@ -57,8 +57,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 <div class="t lab" id="lh">HOMER</div>
 <div class="t lab" id="lsd">SELDOVIA</div>
 <div class="t water" id="lk">KACHEMAK BAY</div>
-<div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
-<div class="t fix" id="coord" data-decorative>59°36'N 151°20'W</div>
+<div class="t fix" id="site" data-decorative style="color:#A7B4BC">alaskaaihq.com</div>
+<div class="t fix" id="coord" data-decorative style="color:#A7B4BC">59°36'N 151°20'W</div>
 
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/d3.v7.min.js"></script>
@@ -78,7 +78,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
  * 5 px pitch, one shared scale across both groundfish rows; halibut and
  * sablefish sit in their own box with no bar (different weight bases, C71). */
 const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 8;
-const KB = [-151.3475, 59.6091667], AT = [540, 1180], PX100 = 600;
+const KB = [-151.3475, 59.6091667], AT = [430, 1180], PX100 = 600;
 const CARD = [96, 350, 888, 744];
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
@@ -102,7 +102,7 @@ window.renderReady = (async () => {
   const proj = WL.chart(G.state, KB, AT, PX100);
   const F = WL.field(proj, WL.sampler([G.dem['ak-kachemak-dem'], G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 400, minKm2: 0.05, px100: PX100 });
   const ph = AKGeo.place(proj, G.gaz, 'Homer', 'HOMER'), ps = AKGeo.place(proj, G.gaz, 'Seldovia', 'SELDOVIA');
-  const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
+  const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0 || F.dAt(xx, yy) < 30) return false; return true; };
   const hit = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
   const cardR = [CARD[0], CARD[1], CARD[2], CARD[3]];
   const near = (p, id, cands, avoid) => { for (const [dx, dy] of cands) { const r = [p[0] + dx, p[1] + dy, $(id).offsetWidth, $(id).offsetHeight]; if (seaBox(...r, 5) && !hit(r, cardR, 16) && avoid.every(a => !hit(r, a, 12)) && r[1] + r[3] < 1270 && r[0] > 70 && r[0] + r[2] < 1010) return r; } return null; };
@@ -114,55 +114,111 @@ window.renderReady = (async () => {
   let rk = null, best = 0;
   for (let y = 1110; y <= 1250; y += 4) for (let x = 240; x <= 460; x += 6) {
     const r = [x, y, $('lk').offsetWidth, $('lk').offsetHeight]; const ll = proj.invert([x + r[2] / 2, y + r[3] / 2]);
-    if (!(ll[0] < -151.22 && ll[0] > -151.85 && ll[1] > 59.36 && ll[1] < 59.72) || hit(r, rh, 14) || hit(r, rs, 14) || hit(r, cardR, 16)) continue;
+    if (!(ll[0] < -151.22 && ll[0] > -151.85 && ll[1] > 59.36 && ll[1] < 59.72) || hit(r, rh, 14) || hit(r, rs, 14) || hit(r, cardR, 16) || [ph, ps].some(p => hit(r, [p[0] - 6, p[1] - 6, 12, 12], 14))) continue;   /* round 3: town points clear the water name by 14 px */
     const f = seaFrac(...r); if (f > best) { best = f; rk = r; }
   }
   rk = rk || [Math.round(proj([-151.5, 59.56])[0]) - 120, Math.round(proj([-151.5, 59.56])[1]) - 14, $('lk').offsetWidth, $('lk').offsetHeight]; put('lk', rk[0], rk[1]);
   AKGeo.place(proj, G.gaz, 'Kachemak Bay', 'KACHEMAK BAY', { at: [rk[0] + rk[2] / 2, rk[1] + rk[3] / 2] });
 
-  /* ---- base chart: grooves on the inlet, the land plate in relief --------- */
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 100, a0: 0.45, a1: 0.04 });
-  /* the land behind the card (Phase 8, note 7): at 600 px per 100 km the DEM
-   * upsamples soft, so the plate is graded down and its snow lift taken off:
-   * a quiet, dark ground the card sits on, never brighter than the card. The
-   * full-tone plate is kept only for the terrace band's soft-light pass. */
-  const landPlate = WL.relief(F, { z: 1.5, hyps: 1400, ao: 0.35, smooth: 5, region: [0, 1000, 1080, 350] });
-  const quietPlate = WL.relief(F, { z: 1.2, hyps: 99999, ao: 0.3, smooth: 5,
-    ramp: [[0, '#03070C'], [0.45, '#08111A'], [0.7, '#0E1A25'], [0.9, '#16232F'], [1, '#1E2D3A']] });
-  WL.lift(sx, quietPlate, { ambient: 0.2, drop: 0.45 });
-
-  /* ---- the terraced shore in the bottom band ------------------------------ */
-  const REG = [0, 1000, 1080, 350], S = 2, MW = REG[2] * S, MH = REG[3] * S, md = new Uint8Array(MW * MH);
-  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) md[j * MW + i] = F.hAt(REG[0] + (i + 0.5) / S, REG[1] + (j + 0.5) / S) > 0 ? 255 : 0;
+  /* ---- round 2: the shore as stacked cut card -----------------------------
+   * One two-sided terrace, written for this frame: the coast's signed distance
+   * (inland +, seaward -) quantised to 6 px sheets, 14 stepping down into the
+   * water and 8 stepping up inland, each riser a soft 1.6 px wall, each sheet
+   * t = 2.8 px thick. Lit by a heightfield shadow march from the module's lamp
+   * (az 305, el 26) with a cavity term on the floors, so every sheet shows a lit
+   * lip, a dark lee and an occluded floor. No sheet carries a stroke. Seaward
+   * sheets fall in value (atmosphere); past the 14th sheet the floor carries the
+   * deck's waterlines. Region y 330 to 1350, the full width, so it runs off the
+   * left, right and bottom edges and up both sides of the card. */
+  const REG = [0, 330, 1080, 1020], SS = 2, MW = REG[2] * SS, MH = REG[3] * SS;
+  const landM = new Uint8Array(MW * MH), seaM = new Uint8Array(MW * MH);
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) { const on = F.hAt(REG[0] + (i + 0.5) / SS, REG[1] + (j + 0.5) / SS) > 0; landM[j * MW + i] = on ? 1 : 0; seaM[j * MW + i] = on ? 0 : 1; }
+  const dSea = AKSTACK.edt(landM, MW, MH), dLand = AKSTACK.edt(seaM, MW, MH);
+  const NS = 14, NL = 8, SW = 6, TK = 2.8, WALL = 1.6;
+  const sm = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  /* the signed distance is smoothed once (5x5 twice) so no riser follows the
+   * mask's device-pixel stair: the coast edge is clean */
+  let sdv = new Float32Array(MW * MH);
+  for (let k = 0; k < sdv.length; k++) sdv[k] = landM[k] ? (dLand[k] - 0.5) / SS : -(dSea[k] - 0.5) / SS;
+  sdv = AKSTACK.boxBlur(AKSTACK.boxBlur(sdv, MW, MH, 2), MW, MH, 2);
+  const Ht = new Float32Array(MW * MH), lev = new Float32Array(MW * MH);
+  for (let k = 0; k < Ht.length; k++) { let h = 0; for (let b = -NS; b < NL; b++) h += sm(-WALL / 2, WALL / 2, sdv[k] - b * SW); lev[k] = h; Ht[k] = h * TK; }
+  const HB = AKSTACK.boxBlur(Ht, MW, MH, 12);
+  const LA = 305 * Math.PI / 180, LE = 19 * Math.PI / 180,   /* round 3: lower lamp, longer cast */
+  Lv = [Math.cos(LE) * Math.sin(LA), -Math.cos(LE) * Math.cos(LA), Math.sin(LE)];
+  const hx = Lv[0] / Math.hypot(Lv[0], Lv[1]), hy = Lv[1] / Math.hypot(Lv[0], Lv[1]), tanE = Math.tan(LE), HMAX = (NS + NL) * TK;
+  const hash = (i, j) => { let h = (i * 374761393 + j * 668265263 + SEED * 97) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+  const FLAT = [[CARD[0], CARD[1], CARD[2], CARD[3], 28, 40]];
+  const LBL = WL.rectsOf('#lh, #lsd, #lk, #site, #coord');   /* lit lips are capped to the flat value under labels: no lighter patch, no bright line through type */
   const tc = document.createElement('canvas'); tc.width = 2160; tc.height = 2700;
-  const tx = tc.getContext('2d');
-  AKSTACK.terrace(tx, { mask: { w: MW, h: MH, data: md, scale: S, region: REG }, invert: true, steps: 14, stepW: 6, t: 2.6, wall: 1.6,
-    paper: [56, 72, 86], pit: [7, 15, 24], az: 305, el: 26, soft: 5, ao: 0.55, tooth: 0.02, seed: SEED });
-  /* the lamp pool lifts the band so the terrace shadows read on a lit ground */
-  tx.save(); tx.setTransform(2, 0, 0, 2, 0, 0); tx.globalCompositeOperation = 'screen'; AKSTACK.pool(tx, 700, 1250, 520, 260, [70, 86, 100], 0.32); tx.restore();
-  /* fade its top edge into the chart */
+  const tx = tc.getContext('2d'), img = tx.createImageData(MW, MH), od = img.data;
+  const deepC = [6, 12, 19], seaTop = [40, 54, 66], seaLow = [12, 21, 30], landLo = [38, 50, 61], landHi = [52, 65, 77];   /* round 3: top sheet a shade under #3A4A57 */
+  let litLip = 0, leeN = 0;
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const k = y * MW + x, h0 = Ht[k];
+    const xl = x > 0 ? Ht[k - 1] : h0, xr = x < MW - 1 ? Ht[k + 1] : h0, yu = y > 0 ? Ht[k - MW] : h0, yd = y < MH - 1 ? Ht[k + MW] : h0;
+    const dhx = (xr - xl) * SS / 2, dhy = (yd - yu) * SS / 2, nl = 1 / Math.sqrt(dhx * dhx + dhy * dhy + 1);
+    const lam = Math.max(0, (-dhx * Lv[0] - dhy * Lv[1] + Lv[2]) * nl) / Lv[2];
+    let maxEx = 0;
+    for (let st = 1; ; st++) { const rise = st * 0.8 / SS * tanE; if (h0 + rise > HMAX) break;
+      const sx = Math.round(x + hx * st * 0.8), sy = Math.round(y + hy * st * 0.8); if (sx < 0 || sy < 0 || sx >= MW || sy >= MH) break;
+      const ex = Ht[sy * MW + sx] - (h0 + rise); if (ex > maxEx) { maxEx = ex; if (ex > 0.9 * TK) break; } }
+    const shade = 1 - sm(0, 0.6 * TK, maxEx);
+    const cav = Math.max(0, Math.min(1, (HB[k] - h0) / (2.2 * TK)));
+    let I = (0.26 * (1 - 0.65 * cav) * (0.55 + 0.45 * shade) + 0.74 * lam * (0.12 + 0.88 * shade));   /* round 3: deeper cast shadow */
+    const L0 = lev[k], c = L0 < 0.5 ? deepC : L0 <= NS ? seaLow.map((v, i) => v + (seaTop[i] - v) * Math.pow((L0 - 0.5) / (NS - 0.5), 1.3)) : landLo.map((v, i) => v + (landHi[i] - v) * (L0 - NS) / NL);
+    /* round 3: the terraces stand 28 px off the card: inside that band each sheet
+     * keeps its own flat lit value but loses its lip and cast shadow (feathered 28 to
+     * 40 px). Under labels only the bright lips are capped (no lighter patch,
+     * which printed as a plate); the footers also read by colour (#A7B4BC) */
+    { const dxp = REG[0] + (x + 0.5) / SS, dyp = REG[1] + (y + 0.5) / SS; let f = 0;
+      for (const q of FLAT) { const ddx = Math.max(q[0] - dxp, 0, dxp - q[0] - q[2]), ddy = Math.max(q[1] - dyp, 0, dyp - q[1] - q[3]); f = Math.max(f, 1 - sm(q[4], q[5], Math.hypot(ddx, ddy))); }
+      if (f > 0) I = I * (1 - f) + 0.95 * f;
+      let g = 0; for (const q of LBL) { const ddx = Math.max(q[0] - dxp, 0, dxp - q[0] - q[2]), ddy = Math.max(q[1] - dyp, 0, dyp - q[1] - q[3]); g = Math.max(g, 1 - sm(4, 14, Math.hypot(ddx, ddy))); }
+      if (g > 0) { const cap = 0.26 * (1 - 0.65 * cav) + 0.74 * 0.9; if (I > cap) I = I * (1 - g) + cap * g; } }
+    const gr = L0 > NS + 0.5 ? (hash(x, y) - 0.5) * 7 : 0;   /* paper tooth, device px, land sheets only */
+    const o = k * 4; od[o] = Math.min(255, c[0] * I + gr); od[o + 1] = Math.min(255, c[1] * I + gr); od[o + 2] = Math.min(255, c[2] * I + gr); od[o + 3] = 255;
+    if (lam > 1.1 && shade > 0.9) litLip++; if (shade < 0.3) leeN++;
+  }
+  tx.putImageData(img, REG[0] * SS, REG[1] * SS);
+  /* the lamp pool, centred (700, 1250), so the shadows read on a lit ground */
+  tx.save(); tx.setTransform(2, 0, 0, 2, 0, 0); tx.globalCompositeOperation = 'screen'; AKSTACK.pool(tx, 700, 1330, 520, 240, [43, 59, 72], 0.16);   /* round 3: lower, cooler pool */ tx.restore();
+  /* round 3: the top land sheet is flat paper (no soft hillshade, which read as an
+   * upscaled photo); its tooth is a per-device-pixel grain in the sheet loop */
+  /* the top edge of the region dissolves into the chart under the headline */
   tx.save(); tx.globalCompositeOperation = 'destination-in';
-  const gf = tx.createLinearGradient(0, 2000, 0, 2140); gf.addColorStop(0, 'rgba(0,0,0,0)'); gf.addColorStop(1, 'rgba(0,0,0,1)');
-  tx.fillStyle = gf; tx.fillRect(0, 2000, 2160, 700); tx.fillStyle = 'rgba(0,0,0,0)'; tx.restore();
-  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.drawImage(tc, 0, 0); sx.restore();
-  /* the interior hillshade carried faintly over the sheets so the top sheet is not flat */
-  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'soft-light'; sx.globalAlpha = 0.7; sx.drawImage(landPlate, 0, 0); sx.restore();
-  const coast = WL.isolines(F, 'h', [0.5], { minArea: 6 })[0].rings;
-  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.8; sx.lineWidth = 1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+  const gf = tx.createLinearGradient(0, 660, 0, 800); gf.addColorStop(0, 'rgba(0,0,0,0)'); gf.addColorStop(1, 'rgba(0,0,0,1)');
+  tx.fillStyle = gf; tx.fillRect(0, 0, 2160, 2700); tx.restore();
+  /* above the region: the quiet land plate behind the headline */
+  const quietPlate = WL.relief(F, { z: 1.2, hyps: 99999, ao: 0.3, smooth: 5, region: [0, 0, 1080, 420],
+    ramp: [[0, '#03070C'], [0.45, '#08111A'], [0.7, '#0E1A25'], [0.9, '#16232F'], [1, '#1E2D3A']] });
+
+  /* the line layer: the deck's waterlines, only on the floor past the 14th
+   * sheet, plus the town points; it alone is knocked out around type */
+  const lines = document.createElement('canvas'); lines.width = 2160; lines.height = 2700;
+  const sx = lines.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 100, from: NS + 2, a0: 0.24, a1: 0.04, alphaAt: (idx, a) => 0.24 - 0.20 * (idx - NS - 2) / (100 - NS - 2) });
+  sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'destination-in';
+  { const fm = document.createElement('canvas'); fm.width = 2160; fm.height = 2700; const fx = fm.getContext('2d'), fi = fx.createImageData(MW, MH);
+    for (let k = 0; k < MW * MH; k++) fi.data[k * 4 + 3] = Math.round(255 * sm(-NS * SW + 2, -NS * SW - 8, sdv[k]));
+    fx.fillStyle = '#000'; fx.fillRect(0, 0, 2160, REG[1] * SS); fx.putImageData(fi, REG[0] * SS, REG[1] * SS); sx.drawImage(fm, 0, 0); }
+  sx.restore();
   sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2;
   [ph, ps].forEach(p => { sx.beginPath(); sx.arc(p[0], p[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke(); });
 
   const ndl = [980, 1196];
-  WL.knockout(sea, WL.lineRects('#count, #kicker, #head', 28)
-    .concat([[CARD[0], CARD[1], CARD[2], CARD[3], 28]])
+  /* module v2 knockout, the line layer only; the terraces and plates are never masked */
+  const KO = WL.koMask(WL.lineRects('#count, #kicker, #head', 28)
     .concat(WL.rectsOf('#lh, #lsd, #lk, #site, #coord').map(r => r.concat([10])))
-    .concat([[ndl[0] - 40, ndl[1] - 46, 80, 92, 4]]));
+    .concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4]]), { seed: SEED });
+  WL.koApply(lines, KO);
   WL.seaPlate(cx, { foot: 0.2 });
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  WL.lift(cx, quietPlate, { ambient: 0.2, drop: 0.45 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tc, 0, 0); cx.drawImage(lines, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.04, contrast: 1.03, vignette: 0.1 });
+  /* the card is an opaque plate: no art is painted where it can't be seen */
+  cx.fillStyle = '#07101A'; cx.fillRect(CARD[0] + 1, CARD[1] + 1, CARD[2] - 2, CARD[3] - 2);
 
   /* ---- after the grade: the cartouche, the gold rule, the dot-bars -------- */
   const svg = $('chart');
@@ -172,15 +228,21 @@ window.renderReady = (async () => {
   WL.svgEl(svg, 'line', { x1: 120, y1: 455, x2: 960, y2: 455, stroke: P.gold, 'stroke-width': 2 });
   WL.svgEl(svg, 'rect', { x: BOX[0] + 0.5, y: BOX[1] + 0.5, width: BOX[2], height: BOX[3], fill: 'none', stroke: P.furn, 'stroke-width': 1 });
   WL.svgEl(svg, 'line', { x1: 120, y1: 664.5, x2: 960, y2: 664.5, stroke: P.furn, 'stroke-width': 0.5, 'stroke-opacity': 0.7 });
-  const cents = { p: [12, 10, 11], c: [37, 38, 31] }, snow = { 'c1': false, 'c2': true, 'c3': true };
-  const dots = { p: [], c: [] };
+  /* the price bars (round 2): one solid 6 px round-capped bar per figure, 5 px
+   * per cent on one shared scale, the cap included in the length, left-aligned
+   * in its column; the headline pair (cod by non-pelagic and pelagic trawl) in
+   * snow, the other four silver at 0.7 */
+  const cents = { p: [12, 10, 11], c: [37, 38, 31] }, barLen = { p: [], c: [] };
   for (const row of ['p', 'c']) cents[row].forEach((n, i) => {
-    const x0 = COLR[i] - 190 + 2.5, y = ROWY[row] + 50;
-    const col = row === 'c' && (i === 1 || i === 2) ? P.snow : P.silver;
-    for (let k = 0; k < n; k++) WL.svgEl(svg, 'circle', { cx: x0 + k * 5, cy: y, r: 1.9, fill: col, 'data-dot': row + i });
-    dots[row].push(svg.querySelectorAll(`circle[data-dot="${row}${i}"]`).length);
+    const x0 = COLR[i] - 190, y = ROWY[row] + 50, L = n * 5;
+    const hot = row === 'c' && (i === 1 || i === 2);
+    /* a hairline track to 38 cents, so each bar reads as a measure on the shared scale */
+    WL.svgEl(svg, 'line', { x1: x0, y1: y, x2: x0 + 190, y2: y, stroke: P.furn, 'stroke-width': 1, 'stroke-opacity': 0.35 });
+    WL.svgEl(svg, 'line', { x1: x0 + 3, y1: y, x2: x0 + L - 3, y2: y, stroke: hot ? P.snow : P.silver, 'stroke-opacity': hot ? 1 : 0.7, 'stroke-width': 6, 'stroke-linecap': 'round', 'data-bar': row + i });
+    barLen[row].push(L);
   });
-  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count') });
+  const measured = row => [...svg.querySelectorAll('line[data-bar^="' + row + '"]')].reduce((a, e) => a + (+e.getAttribute('x2') - +e.getAttribute('x1') + 6) / 5, 0);
+  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, KB));
   const lead = (r, p, name, label) => {
     const f = [p[0] < r[0] ? r[0] - 4 : (p[0] > r[0] + r[2] ? r[0] + r[2] + 4 : p[0]), p[0] >= r[0] && p[0] <= r[0] + r[2] ? (p[1] < r[1] ? r[1] - 3 : r[1] + r[3] + 3) : r[1] + r[3] / 2];
@@ -190,8 +252,10 @@ window.renderReady = (async () => {
   window.__akLeaders = [lead(rh, ph, 'Homer, the GNIS point', 'HOMER'), lead(rs, ps, 'Seldovia, the GNIS point', 'SELDOVIA')];
   window.__akMotifs = [{ what: 'the terraced Kachemak shore', rect: [120, 1140, 300, 110], canvas: 'canvas#art' }];
   window.__akAssert = [
-    { what: 'pollock dot-bars carry one dot per cent: 12, 10, 11', expect: 33, actual: dots.p.reduce((a, b) => a + b, 0), tol: 0, unit: 'dots' },
-    { what: 'Pacific cod dot-bars carry one dot per cent: 37, 38, 31', expect: 106, actual: dots.c.reduce((a, b) => a + b, 0), tol: 0, unit: 'dots' },
+    { what: 'pollock bars measure 5 px per cent, caps included: 12, 10, 11 cents', expect: 33, actual: measured('p'), tol: 0.01, unit: 'cents' },
+    { what: 'Pacific cod bars measure 5 px per cent, caps included: 37, 38, 31 cents', expect: 106, actual: measured('c'), tol: 0.01, unit: 'cents' },
+    { what: 'the terraces carry lit lips: lip pixels as a percent of the band, at least 1', expect: 1, actual: Math.min(1, litLip / (MW * MH * 0.01)), tol: 0, unit: 'ratio', dbg: litLip / (MW * MH) },
+    { what: 'the terraces carry cast shadow: shadowed pixels as a percent of the band, at least 1', expect: 1, actual: Math.min(1, leeN / (MW * MH * 0.01)), tol: 0, unit: 'ratio', dbg: leeN / (MW * MH) },
     { what: 'the sources foot ends inside the card', expect: 0, actual: Math.max(0, $('src').getBoundingClientRect().bottom - (CARD[1] + CARD[3] - 8)), tol: 0, unit: 'px' }
   ];
   return true;

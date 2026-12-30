@@ -1,0 +1,27 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to ask where the film's source says artificial intelligence is not in the notice. The stamp in s5-a carries no claim id, because line l5 cites only C65 and C69 and the stamp's source is C72. Another asked whether electronic monitoring really means no observer on board, which the plan says and nothing we signed supports.",
+ "notes": [
+  {"id": "f8", "rubric": "HOUSE", "where": "line 5, s5-a 22.434s to 24.633s, prop stamp at 23.03s (stills7 f0698 to f0737), and s5-b prop embr at 27.67s (stills7 f0837 to f0882)",
+   "evidence": "The stamp reads ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE. Its source is C72, \"The notice never mentions artificial intelligence\", verbatim \"AI = Aleutian Islands subarea\". l5 claim_ids and narration claims_by_line[4] list only [\"C65\", \"C69\"]. The bracket = EM under Electronic Monitoring rests on C04 (\"Observer coverage and EM\", notes \"electronic monitoring (EM) systems\"), which l5 doesn't cite either.",
+   "note": "Both strings are true, but neither carries its claim id where it appears, and the house rule says every fact carries one. Add C72 and C04 to l5's claim_ids (scene plan and narration claims_by_line), or put them on the stamp and embr props. Don't change the wording or the voice."},
+  {"id": "f9", "rubric": "FACT", "where": "s3-b 14.516s to 16.716s, plan text only (purpose, what_it_adds_beyond_the_words)",
+   "evidence": "The plan says \"electronic monitoring is a camera recording the crew at work, with no observer on board\". C69 verbatim \"EM is usually specifically referencing video imagery and sensors\". C04 notes that the notice describes EM as \"electronic monitoring (EM) systems\", and the killed list rules out \"The fee pays for EM cameras\". No claim says anything about EM boats carrying no observer.",
+   "note": "On screen, the camera tagged ELECTRONIC MONITORING with the gold line from 2027 FEE is supported by C68 (\"pay for observer and EM services\") and C69, and it can stay. The plan text goes further. Drop \"with no observer on board\". Change \"electronic monitoring is a camera\" to \"electronic monitoring, which the plan says usually means video\", so the wording can't reach a caption, card or description."}
+ ],
+ "checked_and_clear": [
+  "Scale bar, s1-a (f0051): the value bar runs about x 126 to 890 (764 px), and the gold sliver is about 13 px, which is 1.65 percent (C03). OF EX-VESSEL VALUE matches C03.",
+  "Year line, s2-a (f0273): the invoice tick sits at about 92.4 percent of the line, and 379 of 410 days is 92.4 percent. That matches January 1st, 2027 (C05) to January 15th, 2028 (C06) against the February 15th, 2028 end (C07). INVOICES BY JANUARY 15TH, 2028 is C06, 2027 LANDINGS is C68 (prior-year landings), and DUE BY FEBRUARY 15TH, 2028 is C07.",
+  "INVOICED TO BUYERS AND PROCESSORS (f0055) and FEE NOTICE 2027 match C06 and C01.",
+  "Gold fee line (f0416, f0437): it runs from 2027 FEE to OBSERVERS and to the camera tagged ELECTRONIC MONITORING, nowhere else. That is supported by C04, C68 and C69, and it never touches an AI element.",
+  "Findbar 1 MEANING on every shot, plus 1 MEANING, IN FOOTNOTES and AI = ALEUTIAN ISLANDS SUBAREA (f0645): these are C72's meaning, not a hit count.",
+  "Chain plate s4-b (f0671): the leader runs to one gazetteer point labelled ALEUTIAN ISLANDS. Nothing is ringed, filled or outlined, so the chain isn't drawn as the subarea.",
+  "Plan title NMFS FINAL 2027 ANNUAL DEPLOYMENT PLAN (f0737, f0882) is C65's outlet, with no date printed (C65 print_rule).",
+  "Project title, AI tools highlight and IN THE PLAN, EM IS USUALLY VIDEO (f0882) match C65 and C69. The tag doesn't say AI reviews footage now.",
+  "Board EM PROJECTS NMFS INTENDS TO SUPPORT, with five equal rings and the gold AI ring fifth (f0928), matches C66, C67 and C65 notes (fifth and last bullet). AI TOOLS FOR EM VIDEO is a fair shortening of C65's title.",
+  "EM PROJECTS, 2027 PLAN with \"PENDING AVAILABILITY OF STAFF RESOURCES\" in quotes (f1014) is C66's verbatim. All five rings are dashed.",
+  "Forbidden framings are absent from every still: the fee is never shown paying for AI, AI is never shown reviewing footage now, the chain is never drawn as the AI subarea, and no count of AI is shown."
+ ],
+ "earlier_flags": {
+  "f6": "FIXED. Every findbar reads 1 MEANING (f0000 to f1072, loop frame included), s4-a reads 1 MEANING, IN FOOTNOTES, the action verb is \"jumps to the footnote\", and hook_question reads What does \"AI\" stand for in the fee notice?",
+  "f7": "FIXED. The fifth, rightmost ring is the gold AI ring in s6-a (f0886 to f0935) and s6-b (f0939 to f1014), and the plan says \"the fifth and last\" and \"the last one gold\"."
+ }}

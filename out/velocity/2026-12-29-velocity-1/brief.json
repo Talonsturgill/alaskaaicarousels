@@ -1,0 +1,125 @@
+{
+ "producer": "velocity-producer-1 (script stage, brief 4.6-3-velocity-producer-1)",
+ "proposition": "In a grid model based on the Alaska Railbelt, where new power connects changes its blackout benefit nearly threefold, yet machine learning finds whether a single failure spreads close to unpredictable.",
+ "viewer": "An Alaskan on Railbelt power, scrolling LinkedIn, who hears about new solar and wind but has never thought about where on the grid it plugs in, or whether AI can see a blackout coming.",
+ "payoff_frame": "The model grid from frame 0 returns lit by site, the machine learning meter rests near 0.61 between chance at 0.5 and the 0.71 ceiling, the 0.94 card sits on its own separate grid, a PRELIMINARY stamp lands, and the camera settles back on frame 0 for the loop.",
+ "mandatories": [
+  "Say and show 'a grid based on the Alaska Railbelt' or 'a model'; never the real Railbelt network, never utility data",
+  "Lead number 'nearly threefold', never 'three times' or '3x'",
+  "Any 0.94 or 0.93 sits on a SEPARATE 800-bus grid card, visibly apart from the Railbelt-based model",
+  "Never say or show which grid the 0.61 test used",
+  "'Chance', never 'coin flip'; 0.5 chance from C14 only",
+  "'Preliminary' on screen at the payoff",
+  "No author affiliations, no site count, no named best site or town, no utility, RCA or Railbelt Reliability Council",
+  "The map labels no extent or endpoints of the network; places only from assets/geo/ak-gazetteer.json; no DOE, 69 kV, Intertie or Willow to Healy art",
+  "Acting characters with a job: a grid planner placing a new site, an ML forecaster reading its meter",
+  "Every label at 48 px or more; music ends on the track's real last bar"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The paper is titled Generation Siting for Grid Reliability, Optimization Modeling and an ML Approach to Cascading Failure Risk.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Generation Siting for Grid Reliability: Optimization Modeling and an ML Approach to Cascading Failure Risk"
+  },
+  {
+   "id": "C02",
+   "text": "The paper's authors are David Newman, Benjamin Carreras, Brian Hay and Jose-Miguel Reynolds.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Newman, David; Carreras, Benjamin; Hay, Brian; Reynolds, Jose-Miguel"
+  },
+  {
+   "id": "C03",
+   "text": "The paper is part of the Proceedings of the 60th Hawaii International Conference on System Sciences.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Proceedings of the 60th Hawaii International Conference on System Sciences"
+  },
+  {
+   "id": "C04",
+   "text": "The paper was deposited in the University of Hawaii ScholarSpace repository on December 27th, with a formal issue date of January 5th, 2027.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "dc.date.accessioned: 2026-12-27T17:46:15Z; dc.date.issued: 2027-01-05"
+  },
+  {
+   "id": "C05",
+   "text": "The authors ran the OPA model on a 1,102-bus grid based on the Alaska Railbelt and ranked candidate generation sites by blackout risk.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Using the OPA model on a 1102-bus grid based on the Alaska Railbelt, we rank candidate sites by blackout risk."
+  },
+  {
+   "id": "C06",
+   "text": "In the model every candidate site lowers blackout risk, but the benefit varies nearly threefold with location.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Every site lowers risk, but the benefit varies nearly threefold with location;"
+  },
+  {
+   "id": "C07",
+   "text": "At the best sites a seasonally complementary solar and wind mix lowers risk furthest and uses added capacity most effectively.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "at the best sites a seasonally complementary solar\u2013wind mix lowers risk furthest and uses added capacity most effectively."
+  },
+  {
+   "id": "C08",
+   "text": "The paper asks whether machine learning can predict a line outage's consequence from the grid's state before the outage.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Second, can machine learning predict a line outage\u2019s consequence from the pre-contingency state?"
+  },
+  {
+   "id": "C09",
+   "text": "Whether a failure propagates is close to unpredictable, with five methods clustering near AUROC 0.61 against a measured ceiling of 0.71.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Whether a failure propagates is close to unpredictable: five methods cluster near AUROC 0.61 against a measured ceiling of 0.71."
+  },
+  {
+   "id": "C10",
+   "text": "How much a failure costs is more learnable, and on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "What it costs is more learnable: on a meshed 800-bus grid a graph neural network with line-level physics reaches AUROC 0.94,"
+  },
+  {
+   "id": "C11",
+   "text": "The graph neural network scored modestly above gradient boosting, which reached 0.93.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "modestly above gradient boosting (0.93)."
+  },
+  {
+   "id": "C12",
+   "text": "The authors call these preliminary results.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "These preliminary results motivate testing graph surrogates"
+  },
+  {
+   "id": "C13",
+   "text": "The record tags the paper with graph neural networks, interpretable machine learning and power-grid resilience.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/api/pid/find?id=hdl:10125/114122",
+   "quote": "Resilient Networks; cascading failure; graph neural networks; interpretable machine learning; opa; power-grid resilience"
+  },
+  {
+   "id": "C14",
+   "text": "An AUC of 0.5 means a 50 percent probability of correctly ranking a random positive and negative example, and a perfect model has an AUC of 1.0.",
+   "source_url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
+   "quote": "The AUC is 0.5, representing a 50% probability of correctly ranking a random positive and negative example."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (4.6-3-fact-checker-1, signed claims.json)",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14"
+  ],
+  "open_flags": []
+ }
+}

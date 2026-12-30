@@ -57,7 +57,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
  * waterline) are traced in world coordinates and projected into SVG. */
 const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 7;
 const C0 = [-154.05, 57.7505], KX = 59.4, KZ = 111.2, VX = 3;
-const ISL = [-153.4833, 57.3961];
+const ISL = [-153.4833, 57.3961], VOFF = -226;
 const $ = id => document.getElementById(id);
 const toW = (lon, lat) => [(lon - C0[0]) * KX, -(lat - C0[1]) * KZ];
 window.renderReady = (async () => {
@@ -85,6 +85,15 @@ window.renderReady = (async () => {
       while (stack.length) { const c = stack.pop(); cells.push(c); const cu = c % T, cv = (c / T) | 0;
         for (const [du, dv] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nu = cu + du, nv = cv + dv; if (nu < 0 || nv < 0 || nu >= T || nv >= T) continue; const n = nv * T + nu; if (inside[n] && !lab[n]) { lab[n] = id; stack.push(n); } } }
       if (cells.length * KPP * KPP < 2) cells.forEach(c => { inside[c] = 0; }); } }
+  /* round 2: lakes and DEM pits inside the coast are land. Water not connected
+   * to the open sea (flood from the grid edge) is filled, so the sea plate can
+   * never show through the island and no groove rings an inland lake */
+  { const seaC = new Uint8Array(T * T), st = [];
+    for (let u = 0; u < T; u++) for (const v of [0, T - 1]) { const a = v * T + u, b = u * T + v; if (!inside[a] && !seaC[a]) { seaC[a] = 1; st.push(a); } if (!inside[b] && !seaC[b]) { seaC[b] = 1; st.push(b); } }
+    while (st.length) { const c = st.pop(), cu = c % T, cv = (c / T) | 0;
+      for (const [du, dv] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nu = cu + du, nv = cv + dv; if (nu < 0 || nv < 0 || nu >= T || nv >= T) continue; const n = nv * T + nu; if (!inside[n] && !seaC[n]) { seaC[n] = 1; st.push(n); } } }
+    for (let s2 = 0; s2 < T * T; s2++) if (!seaC[s2] && !inside[s2]) { inside[s2] = 1; HT[s2] = Math.max(HT[s2], 6); } }
+  const landAt = (x, z) => { const u = Math.floor((x + SPAN / 2) / KPP), v = Math.floor((z + SPAN / 2) / KPP); return u >= 0 && v >= 0 && u < T && v < T && inside[v * T + u] === 1; };
   const dist = AKSTACK.edt(inside, T, T);                  /* texels */
   const PITCH = 1.5 / KPP;                                 /* texels per waterline */
   const tex = document.createElement('canvas'); tex.width = T; tex.height = T;
@@ -107,7 +116,7 @@ window.renderReady = (async () => {
     THREE = await import('@@ASSETS@@/js/three.module.min.js');
     AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
     if (AKT.webglOK()) {
-      R = AKT.setup(art, { w: 1080, h: 1350, supersample: 2, exposure: 1.0, bg: 0x03070C });
+      R = AKT.setup(art, { w: 1080, h: 1350, supersample: 2, exposure: 1.18, bg: 0x03070C });
       R.scene.fog = new THREE.FogExp2(0x03070C, 0.0029);
       /* the relief: 375 by 417 segments, every second DEM post */
       const NX = 374, NZ = 416, WX = (M.east - M.west) * KX, WZ = (M.north - M.south) * KZ;
@@ -115,12 +124,17 @@ window.renderReady = (async () => {
       const pos = geo.attributes.position, cx0 = ((M.west + M.east) / 2 - C0[0]) * KX, cz0 = -(((M.north + M.south) / 2) - C0[1]) * KZ;
       for (let k = 0; k < pos.count; k++) {
         const x = pos.getX(k) + cx0, z = pos.getZ(k) + cz0;
-        const lon = C0[0] + x / KX, lat = C0[1] - z / KZ, e = 0.004;
-        const h0 = D.sample(lon, lat), h = h0 > 0 ? (2 * h0 + D.sample(lon + e, lat) + D.sample(lon - e, lat) + D.sample(lon, lat + e * 0.55) + D.sample(lon, lat - e * 0.55)) / 6 : h0;
+        const lon = C0[0] + x / KX, lat = C0[1] - z / KZ, e = 0.007;
+        let h0 = D.sample(lon, lat);
+        /* a filled lake or pit inside the coast sits 6 m up, never under the sea plane */
+        if (h0 <= 0 && landAt(x, z)) h0 = 6;
+        const nb = (a, b) => { const v = D.sample(a, b); return v > 0 ? v : 0; };
+        const h = h0 > 0 ? (4 * h0 + nb(lon + e, lat) + nb(lon - e, lat) + nb(lon, lat + e * 0.55) + nb(lon, lat - e * 0.55)
+          + nb(lon + e, lat + e * 0.55) + nb(lon - e, lat - e * 0.55) + nb(lon + e, lat - e * 0.55) + nb(lon - e, lat + e * 0.55)) / 12 : h0;
         /* Phase 8 (note 6): one continuous height through the coast, with a 20 m tanh lift either
          * side of zero, so the relief crosses the sea plane along the DEM's own interpolated
          * coast (no step at the shore, no mesh-grid staircase, no z-fight on the lowland) */
-        pos.setXYZ(k, x, Math.max(-0.4, h / 1000 * VX + 0.02 * Math.tanh(h / 5)), z);
+        pos.setXYZ(k, x, Math.max(-0.4, Math.max(h0 > 0 ? 3 : h, h) / 1000 * VX + 0.02 * Math.tanh(h / 5)), z);
       }
       geo.computeVertexNormals();
       const plaster = new THREE.MeshStandardMaterial({ color: 0xC9D3D9, roughness: 0.92, metalness: 0 });
@@ -133,17 +147,20 @@ window.renderReady = (async () => {
       far.rotateX(-Math.PI / 2); far.position.y = -0.6; far.userData.coplanar = true; AKT.add(R, far, { cast: false });
       /* light: key from azimuth 315 at elevation 22 */
       const az = 315 * Math.PI / 180, el = 22 * Math.PI / 180, tgt = [33.9, 0, 38.9];
-      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      const key = new THREE.DirectionalLight(0xffffff, 3.1);   /* round 3: the deck's lit peak */
       key.position.set(tgt[0] + 400 * Math.cos(el) * Math.sin(az), 400 * Math.sin(el), tgt[2] - 400 * Math.cos(el) * Math.cos(az));
       key.target.position.set(tgt[0], 0, tgt[2]); R.scene.add(key.target);
       key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
       const sc = key.shadow.camera; sc.left = -190; sc.right = 190; sc.top = 190; sc.bottom = -190; sc.near = 10; sc.far = 900; sc.updateProjectionMatrix();
       R.scene.add(key);
-      R.scene.add(new THREE.HemisphereLight(0x5A6E7E, 0x0A121A, 0.7));
+      R.scene.add(new THREE.HemisphereLight(0x6A7E8E, 0x0A121A, 1.05));
       /* camera 150 km southwest of the island centre, 54.6 km up, fov 40 */
       const cam = R.camera; cam.fov = 40; cam.near = 1; cam.far = 3000;
-      cam.position.set(-114.6, 76.4, 187.4); cam.lookAt(tgt[0], 0, tgt[2]);
-      cam.setViewOffset(1080, 1350, 0, -205, 1080, 1350); cam.updateProjectionMatrix();
+      /* round 2: 265 km out on the same southwest bearing, 16 degrees up, so the
+       * far coast falls below the loop line and the fog band above stays quiet */
+      const CD = 196, CP = 13 * Math.PI / 180, CB = 228 * Math.PI / 180;
+      cam.position.set(tgt[0] + CD * Math.sin(CB), CD * Math.tan(CP), tgt[2] - CD * Math.cos(CB)); cam.lookAt(tgt[0], 0, tgt[2]);
+      cam.setViewOffset(1080, 1350, 0, VOFF, 1080, 1350); cam.updateProjectionMatrix();
       const shot = await AKT.snapshot(R);
       shotOK = shot.ok;
     }
@@ -153,13 +170,45 @@ window.renderReady = (async () => {
   let project;
   if (shotOK) {
     project = (x, y, z) => { const p = AKT.projectPoint(R, x, y, z); return [p.x, p.y]; };
-    /* depth of field: the near coast below y 1120 softens toward the bottom edge */
-    const soft = document.createElement('canvas'); soft.width = 2160; soft.height = 2700;
-    const so = soft.getContext('2d'); so.filter = 'blur(10px)'; so.drawImage(art, 0, 0); so.filter = 'none';
-    so.globalCompositeOperation = 'destination-in';
-    const gm = so.createLinearGradient(0, 2240, 0, 2700); gm.addColorStop(0, 'rgba(0,0,0,0)'); gm.addColorStop(1, 'rgba(0,0,0,1)');
-    so.fillStyle = gm; so.fillRect(0, 0, 2160, 2700);
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(soft, 0, 0);
+    /* depth of field, round 2: for a level camera the view depth of the ground
+     * is a function of the screen row alone, so the circle of confusion is keyed
+     * to the row: sharp at the focal ridge, 0 below it to y 1000, rising to 12
+     * device px (6 design) at the bottom edge, across the full width, near coast
+     * left, right and bottom alike. Four blur levels, each cross-faded in its band. */
+    const src = document.createElement('canvas'); src.width = 2160; src.height = 2700; src.getContext('2d').drawImage(art, 0, 0);
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    const lv = [3, 6, 9, 12], y0 = 2000, y1 = 2700;
+    lv.forEach((r, i) => {
+      const b2 = document.createElement('canvas'); b2.width = 2160; b2.height = 2700;
+      const bx = b2.getContext('2d'); bx.filter = 'blur(' + r + 'px)'; bx.drawImage(src, 0, 0); bx.filter = 'none';
+      bx.globalCompositeOperation = 'destination-in';
+      const g = bx.createLinearGradient(0, y0, 0, y1), at = (i + 1) / lv.length, pr = i / lv.length;
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(Math.max(0.001, pr), 'rgba(0,0,0,0)'); g.addColorStop(at, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+      bx.fillStyle = g; bx.fillRect(0, 0, 2160, 2700);
+      cx.drawImage(b2, 0, 0);
+    });
+    /* round 3: the sea plane's texture prints faint vertical striations near the
+     * lens at the grazing angle (anisotropic sampling). Below y 1110 the sea is
+     * smoothed along x only (scale down 18x in x, back up), which removes the
+     * columns and keeps the grooves, which run along x. It fades in over 70 px
+     * across the full width. */
+    { const y0s = 2200, hS = 500, sm = document.createElement('canvas'); sm.width = 120; sm.height = hS;
+      const smx = sm.getContext('2d'); smx.imageSmoothingQuality = 'high'; smx.drawImage(art, 0, y0s, 2160, hS, 0, 0, 120, hS);
+      const up = document.createElement('canvas'); up.width = 2160; up.height = hS; const ux = up.getContext('2d');
+      ux.imageSmoothingQuality = 'high'; ux.drawImage(sm, 0, 0, 120, hS, 0, 0, 2160, hS);
+      ux.globalCompositeOperation = 'destination-in';
+      const gy = ux.createLinearGradient(0, 0, 0, 140); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(1, 'rgba(0,0,0,1)'); ux.fillStyle = gy; ux.fillRect(0, 0, 2160, hS);
+      const gx = ux.createLinearGradient(2000, 0, 2160, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)'); ux.fillStyle = gx; ux.fillRect(0, 0, 2160, hS);
+      cx.drawImage(up, 0, y0s); }
+    /* the lens falls off toward the bottom edge: a full-width gradient to the
+     * plate ground (never darker than it), so the footer reads on fog */
+    { const g = cx.createLinearGradient(0, 2380, 0, 2700); g.addColorStop(0, 'rgba(3,7,12,0)'); g.addColorStop(0.6, 'rgba(3,7,12,0.45)'); g.addColorStop(1, 'rgba(3,7,12,0.78)');
+      cx.fillStyle = g; cx.fillRect(0, 0, 2160, 2700);
+      /* and off the near right corner, where the island's southeast tail comes
+       * closest to the lens: a radial falloff to the ground keeps that lobe from
+       * outshining the focal ridge */
+      const rg = cx.createRadialGradient(2160, 2700, 0, 2160, 2700, 900); rg.addColorStop(0, 'rgba(3,7,12,0.62)'); rg.addColorStop(0.55, 'rgba(3,7,12,0.3)'); rg.addColorStop(1, 'rgba(3,7,12,0)');
+      cx.fillStyle = rg; cx.fillRect(0, 0, 2160, 2700); }
   } else {
     /* fallback: the same island as a lit 2D relief plate, the same layout */
     const proj = WL.chart(G.state, ISL, [540, 900], 300);
@@ -171,10 +220,18 @@ window.renderReady = (async () => {
     WL.seaPlate(cx, { foot: 0.2 }); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0);
     project = (x, y, z) => proj([C0[0] + x / KX, C0[1] - z / KZ]);
   }
-  /* no relief or groove under any text rect: the fog is near black there, and the knockout makes sure */
-  { const k = document.createElement('canvas'); k.width = 2160; k.height = 2700; const kx = k.getContext('2d'); kx.drawImage(art, 0, 0);
-    WL.knockout(k, WL.lineRects('#count, #kicker, #head, #body, #loop', 28).concat(WL.rectsOf('#site, #coord, #lk').map(r => r.concat([10]))));
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#03070C'; cx.fillRect(0, 0, 2160, 2700); cx.drawImage(k, 0, 0); }
+  /* the knockout erases strokes, never tone (round 2): the frame is cut around
+   * each line of type with a glyph halo and a 40 px value-noise fade, and the
+   * cut is filled from a 10 px blur of the same frame, so grooves stop around
+   * the letters while the fog and plaster keep their own value. No plate. */
+  let KO7 = null;
+  { const tR = WL.lineRects('#count, #kicker, #head, #body, #loop', 28).concat(WL.rectsOf('#site, #coord, #lk').map(r => r.concat([10])));
+    KO7 = WL.koMask(tR, { seed: SEED });
+    const tone = document.createElement('canvas'); tone.width = 2160; tone.height = 2700;
+    const tnx = tone.getContext('2d'); tnx.filter = 'blur(10px)'; tnx.drawImage(art, 0, 0); tnx.filter = 'none';
+    const k = document.createElement('canvas'); k.width = 2160; k.height = 2700; const kx = k.getContext('2d'); kx.drawImage(art, 0, 0);
+    WL.koApply(k, KO7);
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tone, 0, 0); cx.drawImage(k, 0, 0); }
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.04, vignette: 0.12 });
 
@@ -189,7 +246,14 @@ window.renderReady = (async () => {
   const camP = shotOK ? [R.camera.position.x, R.camera.position.y, R.camera.position.z] : null;
   const seen = (x, z) => { if (!camP) return true; for (let k = 1; k < 120; k++) { const t = k / 120, px = camP[0] + (x - camP[0]) * t, py = camP[1] + (0.05 - camP[1]) * t, pz = camP[2] + (z - camP[2]) * t; const lon = C0[0] + px / KX, lat = C0[1] - pz / KZ; if (lon > M.west && lon < M.east && lat > M.south && lat < M.north) { const h = D.sample(lon, lat); if (h > 0 && h / 1000 * VX > py + 0.02) return false; } } return true; };
   const toScreen = (r) => r.map(p => project(-SPAN / 2 + p[0] * KPP, 0.05, -SPAN / 2 + p[1] * KPP));
-  const pathOf = (rings) => rings.map(r => { let d = '', pen = false; r.forEach(p => { const x = -SPAN / 2 + p[0] * KPP, z = -SPAN / 2 + p[1] * KPP; const q = project(x, 0.05, z); if (seen(x, z) && q[1] > -50 && q[1] < 1500) { d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; } else pen = false; }); return d; }).join('');
+  /* round 2: each texel ring is smoothed (Chaikin x2) before it is projected, and
+   * a visible run shorter than 24 px is dropped, so the hidden-line cuts leave no
+   * stub, kink or glyph-like fragment; every run is clipped to the neatline */
+  const pathOf = (rings, o2) => { o2 = o2 || {}; const ins = o2.inset || 0, minL = o2.minLen || 24; const out = []; rings.forEach(r0 => { const r = WL.chaikin(r0, 2); let cur = [];
+    const flush = () => { let L = 0; for (let i = 1; i < cur.length; i++) L += Math.hypot(cur[i][0] - cur[i - 1][0], cur[i][1] - cur[i - 1][1]); if (L >= minL) out.push(cur); cur = []; };
+    r.forEach(p => { const x = -SPAN / 2 + p[0] * KPP, z = -SPAN / 2 + p[1] * KPP; const q = project(x, 0.05, z);
+      if (seen(x, z) && q[0] > 58 + ins && q[0] < 1022 - ins && q[1] > 58 + ins && q[1] < 1292 - ins) cur.push(q); else flush(); }); flush(); });
+    return out.map(c => 'M' + c.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L')).join(''); };
   /* KODIAK: the GNIS point projected through the camera; a chart is fitted so the declared point is the same screen point */
   const kw = toW(-152.4072222, 57.79), kp = project(kw[0], D.sample(-152.4072222, 57.79) / 1000 * VX, kw[1]);
   const kproj = WL.chart(G.state, [-152.4072222, 57.79], kp, 120);
@@ -201,21 +265,51 @@ window.renderReady = (async () => {
   WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: pk[0] + 2, y2: pk[1] - 2, stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
   window.__akLeaders = [{ target: 'Kodiak, the GNIS point projected through the camera', at: pk, to: [pk[0] + 2, pk[1] - 2], from: lf, label: 'KODIAK' }];
 
-  const mk = WL.svgEl(svg, 'mask', { id: 'tm' }); WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
-  WL.lineRects('#count, #kicker, #head, #body, #loop', 24).concat(WL.rectsOf('#lk, #site, #coord').map(r => r.concat([10]))).forEach(r => WL.svgEl(mk, 'rect', { x: r[0] - r[4], y: r[1] - r[4], width: r[2] + 2 * r[4], height: r[3] + 2 * r[4], fill: '#000' }));
+  const koUrl = WL.koSvg(svg, KO7);
   const gold = ringsAt(PITCH * WL.FEE), pend = ringsAt(PITCH * 16);
-  WL.svgEl(svg, 'path', { d: pathOf(pend), fill: 'none', stroke: '#7E8E98', 'stroke-width': 1.5, 'stroke-dasharray': '12 12', mask: 'url(#tm)' });
-  WL.svgEl(svg, 'path', { d: pathOf(gold), fill: 'none', stroke: P.gold, 'stroke-width': 2, 'stroke-linejoin': 'round', mask: 'url(#tm)' });
+  /* round 3: the dashed ring breaks cleanly round KODIAK (its label box padded
+   * 8 px is cut from the ring, no plate), it stops 24 px inside the neatline,
+   * and a visible run under 60 px is dropped, so no stub or spur is left */
+  const lkm = WL.svgEl(svg, 'mask', { id: 'lkcut', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1080, height: 1350 });
+  WL.svgEl(lkm, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
+  WL.svgEl(lkm, 'rect', { x: lr[0] - 8, y: lr[1] - 8, width: lr[2] + 16, height: lr[3] + 16, rx: 6, fill: '#000' });
+  const pendG = WL.svgEl(svg, 'g', { mask: 'url(#lkcut)' });
+  WL.svgEl(pendG, 'path', { d: pathOf(pend, { inset: 24, minLen: 60 }), fill: 'none', stroke: '#7E8E98', 'stroke-width': 1.5, 'stroke-dasharray': '12 12', mask: koUrl });
+  WL.svgEl(svg, 'path', { d: pathOf(gold), fill: 'none', stroke: P.gold, 'stroke-width': 2, 'stroke-linejoin': 'round', mask: koUrl });
 
-  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count') });
+  /* the neatline breaks wherever land runs under it, so it never draws over land;
+   * land runs closer than 40 px merge, so no stub of rule is left between them */
+  const landBreaks = (isLand) => { const out = [];
+    for (const d of [56, 60]) for (const side of ['t', 'b', 'l', 'r']) {
+      const horiz = side === 't' || side === 'b', n = horiz ? 1080 : 1350, runs = []; let run = null;
+      for (let u = 0; u <= n; u += 2) {
+        const x = side === 'l' ? d : side === 'r' ? 1080 - d : u, y = side === 't' ? d : side === 'b' ? 1350 - d : u, land = isLand(x, y);
+        if (land && run == null) run = u;
+        if ((!land || u === n) && run != null) { if (runs.length && run - runs[runs.length - 1][1] < 40) runs[runs.length - 1][1] = u; else runs.push([run, u]); run = null; }
+      }
+      const x = side === 'l' ? d : side === 'r' ? 1080 - d : 0, y = side === 't' ? d : side === 'b' ? 1350 - d : 0;
+      /* neatline() widens each break by 12 px; pre-shrink so the cut sits 6 px off the land */
+      for (const [a0, b0] of runs) { const a = a0 - 6, b = b0 + 6; out.push(horiz ? [a + 12, y - 2, Math.max(0, b - a - 24), 4] : [x - 2, a + 12, 4, Math.max(0, b - a - 24)]); }
+    }
+    return out; };
+  /* land on this frame is the lit plaster: read it off the graded frame */
+  const artPx = cx.getImageData(0, 0, 2160, 2700).data;
+  const plaster = (x, y) => { const i = (Math.round(y * 2) * 2160 + Math.round(x * 2)) * 4; return 0.3 * artPx[i] + 0.59 * artPx[i + 1] + 0.11 * artPx[i + 2] > 62; };
+  WL.neatline(svg, null, { breaks: WL.rectsOf('#site, #coord, #count').concat(landBreaks(plaster)) });
   const n0 = project(isl[0], 0, isl[1]), n1 = project(isl[0], 0, isl[1] - 20);
-  WL.needle(svg, 975, 640, Math.atan2(n1[0] - n0[0], n0[1] - n1[1]) * 180 / Math.PI);
+  /* round 3: the needle at the lower right like every other frame, drawn flat (not projected), rotated to the projected north's screen angle */
+  /* screen up on an oblique view is the look direction, so north turns from it by
+   * minus the camera's look bearing (about 48 degrees); the 2D fallback keeps the chart's north */
+  const lookB = camP ? Math.atan2(isl[0] - camP[0], -(isl[1] - camP[2])) * 180 / Math.PI : null;
+  WL.needle(svg, 980, 1226, lookB != null ? -lookB : Math.atan2(n1[0] - n0[0], n0[1] - n1[1]) * 180 / Math.PI);
 
+  let goldTop = 1e9; (svg.querySelector('path[stroke="' + P.gold + '"]').getAttribute('d').match(/[-0-9.]+ [-0-9.]+/g) || []).forEach(t => { const y = +t.split(' ')[1]; if (y < goldTop) goldTop = y; });
   window.__akMotifs = [{ what: 'Kodiak Island, the lit plaster relief model', rect: [380, 820, 320, 160], canvas: 'canvas#art' }];
   const ic = project(isl[0], 0, isl[1]);
   window.__akAssert = [
     { what: 'the island centre lands at y 880 through the camera', expect: 880, actual: ic[1], tol: 40, unit: 'px' },
     { what: 'the gold isoline closes around Kodiak Island', expect: 1, actual: Math.min(1, gold.length), tol: 0, unit: 'rings' },
+    { what: 'the island far coast (top of the gold ring) sits at or below y 720, under the text zone', expect: 0, actual: shotOK ? Math.max(0, 720 - goldTop) : 0, tol: 0, unit: 'px' },
     { what: 'the akthree frame rendered (no black frame)', expect: 1, actual: shotOK ? 1 : 0, tol: 0, unit: 'bool' }
   ];
   return true;

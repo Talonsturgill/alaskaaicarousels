@@ -1,0 +1,801 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "fa230cc9e18f458157f0556cbf04bfff125de68ef12aa78bfad6b6567bf17bee",
+ "locked_utc": "2026-12-30T08:41:19Z",
+ "voice": "Sulafat",
+ "narration_sha256": "674f6e9224d1f5ce9fe4e022609a1f0baa9477961709696e17633dd59ebc808c",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "bbb1eaac8babe3af8b88b4ab476b58f3b5de99de68217feb9d5d5aac7532db5d",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+   "start_s": 0.15,
+   "end_s": 5.95,
+   "take": null,
+   "seconds": 5.8
+  },
+  {
+   "index": 1,
+   "text": "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
+   "start_s": 6.25,
+   "end_s": 11.39,
+   "take": null,
+   "seconds": 5.14
+  },
+  {
+   "index": 2,
+   "text": "Still, that money is what pays for observers and electronic monitoring in partial coverage.",
+   "start_s": 11.69,
+   "end_s": 16.69,
+   "take": null,
+   "seconds": 5.0
+  },
+  {
+   "index": 3,
+   "text": "Yet in the fee's federal notice, the only AI stands for the Aleutian Islands.",
+   "start_s": 16.99,
+   "end_s": 21.49,
+   "take": null,
+   "seconds": 4.5
+  },
+  {
+   "index": 4,
+   "text": "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
+   "start_s": 21.79,
+   "end_s": 27.74,
+   "take": null,
+   "seconds": 5.95
+  },
+  {
+   "index": 5,
+   "text": "But it's one of five projects NOAA intends to support, pending availability of staff resources.",
+   "start_s": 28.34,
+   "end_s": 33.42,
+   "take": null,
+   "seconds": 5.08
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.373,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 0.373,
+   "end_s": 0.596,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 0.596,
+   "end_s": 0.819,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 0.819,
+   "end_s": 1.042,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 1.042,
+   "end_s": 1.488,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "charged",
+   "norm": "charged",
+   "start_s": 1.6,
+   "end_s": 2.046,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 2.046,
+   "end_s": 2.269,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.269,
+   "end_s": 2.938,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "buyers",
+   "norm": "buyers",
+   "start_s": 2.938,
+   "end_s": 3.162,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 3.273,
+   "end_s": 3.496,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.496,
+   "end_s": 3.719,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 3.719,
+   "end_s": 4.165,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 4.165,
+   "end_s": 4.612,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 4.612,
+   "end_s": 5.058,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "observer",
+   "norm": "observer",
+   "start_s": 5.058,
+   "end_s": 5.727,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "fee",
+   "norm": "fee",
+   "start_s": 5.727,
+   "end_s": 5.95,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.25,
+   "end_s": 6.484,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.484,
+   "end_s": 6.717,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "bill",
+   "norm": "bill",
+   "start_s": 6.717,
+   "end_s": 6.951,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "waits",
+   "norm": "waits",
+   "start_s": 6.951,
+   "end_s": 7.185,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 7.301,
+   "end_s": 7.535,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "invoices",
+   "norm": "invoices",
+   "start_s": 7.535,
+   "end_s": 8.236,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "going",
+   "norm": "going",
+   "start_s": 8.236,
+   "end_s": 8.47,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "out",
+   "norm": "out",
+   "start_s": 8.47,
+   "end_s": 8.703,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 8.703,
+   "end_s": 8.937,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 8.937,
+   "end_s": 9.638,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "fifteenth",
+   "norm": "fifteenth",
+   "start_s": 9.638,
+   "end_s": 10.105,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 10.222,
+   "end_s": 10.689,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 10.689,
+   "end_s": 11.156,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 11.156,
+   "end_s": 11.39,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 11.69,
+   "end_s": 11.879,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 11.973,
+   "end_s": 12.162,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "money",
+   "norm": "money",
+   "start_s": 12.162,
+   "end_s": 12.539,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 12.539,
+   "end_s": 12.728,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "what",
+   "norm": "what",
+   "start_s": 12.728,
+   "end_s": 12.916,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "pays",
+   "norm": "pays",
+   "start_s": 12.916,
+   "end_s": 13.105,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 13.105,
+   "end_s": 13.294,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "observers",
+   "norm": "observers",
+   "start_s": 13.294,
+   "end_s": 13.86,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 13.86,
+   "end_s": 14.048,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "electronic",
+   "norm": "electronic",
+   "start_s": 14.048,
+   "end_s": 14.803,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "monitoring",
+   "norm": "monitoring",
+   "start_s": 14.803,
+   "end_s": 15.558,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 15.558,
+   "end_s": 15.747,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "partial",
+   "norm": "partial",
+   "start_s": 15.747,
+   "end_s": 16.124,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "coverage",
+   "norm": "coverage",
+   "start_s": 16.124,
+   "end_s": 16.69,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 16.99,
+   "end_s": 17.199,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 17.199,
+   "end_s": 17.409,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 17.409,
+   "end_s": 17.618,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "fee's",
+   "norm": "fees",
+   "start_s": 17.618,
+   "end_s": 17.827,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 17.827,
+   "end_s": 18.455,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "notice",
+   "norm": "notice",
+   "start_s": 18.455,
+   "end_s": 18.874,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.978,
+   "end_s": 19.188,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 19.188,
+   "end_s": 19.606,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 19.606,
+   "end_s": 19.816,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "stands",
+   "norm": "stands",
+   "start_s": 19.816,
+   "end_s": 20.025,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 20.025,
+   "end_s": 20.234,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.234,
+   "end_s": 20.443,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "Aleutian",
+   "norm": "aleutian",
+   "start_s": 20.443,
+   "end_s": 21.071,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "Islands",
+   "norm": "islands",
+   "start_s": 21.071,
+   "end_s": 21.49,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 21.79,
+   "end_s": 22.003,
+   "line": 4,
+   "i": 58
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.003,
+   "end_s": 22.215,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "artificial",
+   "norm": "artificial",
+   "start_s": 22.215,
+   "end_s": 23.065,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "kind",
+   "norm": "kind",
+   "start_s": 23.065,
+   "end_s": 23.277,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 23.277,
+   "end_s": 23.49,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 23.49,
+   "end_s": 23.702,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "project",
+   "norm": "project",
+   "start_s": 23.702,
+   "end_s": 24.127,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 24.127,
+   "end_s": 24.34,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 24.34,
+   "end_s": 24.552,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "different",
+   "norm": "different",
+   "start_s": 24.552,
+   "end_s": 25.19,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "NMFS",
+   "norm": "nmfs",
+   "start_s": 25.19,
+   "end_s": 25.402,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "plan",
+   "norm": "plan",
+   "start_s": 25.402,
+   "end_s": 25.615,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 25.615,
+   "end_s": 25.827,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 25.827,
+   "end_s": 26.04,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 26.04,
+   "end_s": 26.252,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 26.252,
+   "end_s": 26.465,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "monitoring",
+   "norm": "monitoring",
+   "start_s": 26.465,
+   "end_s": 27.315,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "video",
+   "norm": "video",
+   "start_s": 27.315,
+   "end_s": 27.74,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 28.34,
+   "end_s": 28.532,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "it's",
+   "norm": "its",
+   "start_s": 28.532,
+   "end_s": 28.723,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 28.723,
+   "end_s": 28.915,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 28.915,
+   "end_s": 29.107,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 29.107,
+   "end_s": 29.298,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "projects",
+   "norm": "projects",
+   "start_s": 29.298,
+   "end_s": 29.682,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "NOAA",
+   "norm": "noaa",
+   "start_s": 29.682,
+   "end_s": 29.874,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "intends",
+   "norm": "intends",
+   "start_s": 29.874,
+   "end_s": 30.257,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 30.257,
+   "end_s": 30.449,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "support",
+   "norm": "support",
+   "start_s": 30.449,
+   "end_s": 30.832,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "pending",
+   "norm": "pending",
+   "start_s": 30.928,
+   "end_s": 31.311,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "availability",
+   "norm": "availability",
+   "start_s": 31.311,
+   "end_s": 32.462,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 32.462,
+   "end_s": 32.653,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "staff",
+   "norm": "staff",
+   "start_s": 32.653,
+   "end_s": 32.845,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "resources",
+   "norm": "resources",
+   "start_s": 32.845,
+   "end_s": 33.42,
+   "line": 5,
+   "i": 90
+  }
+ ],
+ "length_s": 33.42
+}

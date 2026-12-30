@@ -1,0 +1,80 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "Save the 2027 price card.",
+    "ALASKA.AI",
+    "CORDOVA",
+    "PRINCE WILLIAM SOUND",
+    "100 KM",
+    "09 / 09",
+    "60°33'N 145°45'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the mountain front above Cordova, hachure field over the relief plate",
+      "where": "x 0-1080, y 640-1090",
+      "why": "At 100 percent (r2c1, r2c2, r3c2) dark, dense hachures now fill the lee valleys and sparse light strokes sit on the northwest-lit faces. One light direction. It is the best-modelled thing on the frame."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "Waterline grooves run off the left, right and bottom. The faded gold isoline traces the coast past Cordova and Kayak Island, and the hachured front's foot meets the coast. Every 150 px stretch has an event in it."
+    },
+    "d": {
+      "ok": true,
+      "where": "r1c1, r1c2, r2c1, r2c2 checked for banding and seam",
+      "why": "The round 1 banding arc is gone (dither present, smooth night field in r1c1 and r1c2). The night fade over y 612-870 is seamless in r2c2, with no row seam in the left margin. Grooves and the isoline are smooth, and I found no stair-steps or blur at 100 percent."
+    }
+  },
+  "checklist_results": [
+    {"item": "one headline line, the single ask, no second ask", "pass": true},
+    {"item": "no source note or sources in comments string", "pass": true},
+    {"item": "hachures dense in lee and sparse on lit slopes", "pass": true},
+    {"item": "gold only on the faded isoline and the Polaris", "pass": true},
+    {"item": "the darkest frame of the deck by mean value", "pass": true},
+    {"item": "site fixture present at the bottom left", "pass": true},
+    {"item": "showrunner note 8 (no hard band where the map starts)", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout rectangle)", "pass": true},
+    {"item": "maps geographically correct (house rule, labels on the right water)", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "neatline verticals: right at x 1022 stops at y 450 and left at x 55 stops at y 590, and neither returns until y 1090 (right) or y 1215 (left) (r1c2, r2c1, r2c2, r3c1)",
+      "problem": "The frame ends in mid-air. The right rule stops at the headline baseline beside 'card.', and this shows on the 432 px thumb. The likely cause is the neatline field option breaking the rule where land lies within 7 px: the land extends up under the night fade, so the rule breaks over land nobody can see. Worth one more round, because the fix is cheap.",
+      "fix": "In the neatline call, AND the land-proximity break with the night-fade alpha (break only where the fade alpha is under 0.5, about y > 760), or skip the land test above y 870. The verticals then run unbroken from y 56 into the map."
+    },
+    {
+      "severity": "major",
+      "where": "PRINCE WILLIAM SOUND label, x 270-614, y 1110-1145 (r3c1)",
+      "problem": "Reading the coast against the 270 px per 100 km scale, the label sits south of the outer coast (Hinchinbrook and the Copper River delta shore, with Kayak Island at x 615-670), so it labels the Gulf of Alaska, not the Sound. The Sound is the enclosed, gold-rimmed water north of Montague Island at about x 100-360, y 900-1070. Worth one more round, because it breaks the maps-are-correct rule. Confirm the centroid against assets/geo/ak-gazetteer.json.",
+      "fix": "Anchor the label to the gazetteer's Prince William Sound point (about 60.7N, 147.0W, near design 240, 970). Set it in two lines ('PRINCE WILLIAM' / 'SOUND') at 22 px if it can't fit on the water, with a water-polygon test in scripts/geo_check.py so it can't land outside the Sound again."
+    },
+    {
+      "severity": "polish",
+      "where": "CORDOVA label, x 432-570, y 1000-1045 (r3c1, r3c2)",
+      "problem": "A dark land and water blob at about x 540-552, y 1000-1040 touches the final A, and coast strokes stop ragged at the C.",
+      "fix": "Nudge the label 8 px up and right, or widen the label's koMask core by 2 px so the coast stroke ends cleanly around the glyphs."
+    }
+  ],
+  "round1_majors_status": [
+    {"issue": "banding arc in the quiet zone", "status": "resolved: TPDF dither after the grade, no arc at 100 percent"},
+    {"issue": "light seam at y 595 in the left margin", "status": "resolved: 16-stop fade across full width, no seam"},
+    {"issue": "dark plates under labels and fixtures", "status": "resolved: the grooves thin around the glyphs, with no hard edge under PRINCE WILLIAM SOUND, 100 KM or the coordinates"},
+    {"issue": "polish: hachures as light fur only", "status": "resolved: dark lee hachures now model the front"},
+    {"issue": "polish: Polaris small", "status": "resolved: 48 px with a soft gold bloom, true gold, holds at thumb size"}
+  ],
+  "strengths": [
+    "A single-line ask that reads instantly at 432 px over a clean quiet zone.",
+    "The wordmark and Polaris lockup: the bloom is restrained and the gold is true #FFC72C, not lemon.",
+    "The night fade into the hachured front is seamless and is the frame's best passage. Keep the fade curve and the dither.",
+    "Lee-dense hachures with one northwest light. The waterline field and faded isoline give the lower third its tone.",
+    "No source note. The scale bar measures 270 px per 100 km."
+  ],
+  "score_0_10": 7.4
+}

@@ -1,0 +1,100 @@
+{
+  "slide": 8,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "THE PRICE CARD",
+    "Cod by pelagic trawl, $0.31.",
+    "By non-pelagic trawl, $0.38.",
+    "2027 STANDARD PRICES, ALASKA-WIDE",
+    "GROUNDFISH, PER POUND, ROUND WEIGHT",
+    "FEE 1.65 PERCENT OF EX-VESSEL VALUE",
+    "HOOK-AND-LINE, / POT OR JIG",
+    "NON-PELAGIC / TRAWL",
+    "PELAGIC / TRAWL",
+    "POLLOCK", "$0.12", "$0.10", "$0.11",
+    "PACIFIC COD", "$0.37", "$0.38", "$0.31",
+    "HALIBUT $9.05, HEADED AND GUTTED WEIGHT",
+    "SABLEFISH $2.33, ROUND WEIGHT",
+    "At 1.65 percent, the fee on a round-weight pound of pollock is under a fifth of a cent. On a round-weight pound of Pacific cod, it's under two thirds of a cent.",
+    "Groundfish from CFEC gross revenue files, 2023 to 2025. Halibut and sablefish from the 2026 IFQ Buyer Report.",
+    "KACHEMAK BAY", "HOMER", "SELDOVIA",
+    "08 / 09",
+    "59°36'N 151°20'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the card plate is the largest object (x 96-984, y 350-1095). The largest art object is the cut-paper Kachemak terrace, x 130-1080, y 1095-1350, plus the strips at x 0-100, y 350-1000 and x 985-1080, y 980-1350",
+      "where": "x 130-1080, y 1095-1350 (r3c1, r3c2); x 0-100, y 450-900 (r2c1)",
+      "why": "At 100 percent the sheets are true cut paper. Each step has a lit northwest lip, a dark marched cast shadow to the southeast and cavity darkening between the sheets. The landward sheets exist and the per-step pale stroke is gone. It is the best-modelled thing on the frame. One caveat: the land's top sheet is a soft cloudy plate (see cause d)."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 1095-1350",
+      "why": "The terraces fill the band from x 130 to the right edge and run off the bottom and right. On the left they run off the edge at y 450-1000. In the lower-left corner (x 0-240, y 1100-1350) they hand off to hairline sea contours, so that corner carries line tone, not a void. The darkest patch, a soft shadow pool at x 165-330, y 1100-1225, is under 150 px tall. The round 1 void is gone."
+    },
+    "d": {
+      "ok": false,
+      "where": "land top sheet x 540-740, y 1090-1230 (r3c2) and x 470-540, y 1230-1350 (r3c1); right margin x 985-1080, y 450-980 (r2c2, r1c2)",
+      "why": "The coast edge is clean now, with no stair-steps or white speckle. But the top land sheet and the margin land plate are a soft, cloudy, blurred texture with no crisp detail at 100 percent. Next to the crisp cut-paper sheets it reads as an upscaled photo. I found no banding in the card plate."
+    }
+  },
+  "checklist_results": [
+    {"item": "headline in two lines at the given break, both prices correct", "pass": true},
+    {"item": "the card's six groundfish figures match C11 to C16 by gear", "pass": true},
+    {"item": "halibut and sablefish sit in their own box, no bars, weight basis printed, no per pound", "pass": true},
+    {"item": "per pound, round weight appears only on the groundfish header", "pass": true},
+    {"item": "no AI string anywhere on the frame", "pass": true},
+    {"item": "terraces show lit lips and dark risers and run off three edges", "pass": true},
+    {"item": "gold only on the fee header rule and the fee words", "pass": true},
+    {"item": "no terrace or groove inside 28 px of the card or any text rect (v2 knockout per BUILD RECONCILIATION)", "pass": false},
+    {"item": "dot-bars solid 6 px round caps at 5 px per cent, headline cod pair snow (reconciliation)", "pass": true},
+    {"item": "showrunner note 7 (land behind card quieted or sharpened)", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout rectangle)", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "coordinates footer 59°36'N 151°20'W, x 790-985, y 1285-1305 (r3c2)",
+      "problem": "The pill plate is gone, but the lit terrace lips now run straight through the digits. The footer has very low contrast and breaks up at full size, and it is illegible on the 432 px thumb. The site fixture alaskaaihq.com (x 97-263, y 1280-1300, r3c1) is dim on hairlines too, at about 2.5:1. Worth one more round, because the fix is cheap.",
+      "fix": "In the WL.koMask call for the two footer lines, raise o.thin from 0.5 to 0.9 and give them the glyph core erase (clamp(3 + 0.07 fs, 4, 16)) like the labels. Or set both footer colours to #A7B4BC instead of the current dim grey. Do not bring back a plate."
+    },
+    {
+      "severity": "major",
+      "where": "land top sheet x 540-740, y 1090-1230 and x 470-540, y 1230-1350; right margin x 985-1080, y 450-980",
+      "problem": "Cause d. The top land sheet and the margin plate are soft and cloudy, like an upscaled hillshade, against crisp cut-paper sheets. Worth one more round.",
+      "fix": "Draw the top land sheet as a flat paper fill at the lit terrace value (#3A4A57) with the house grain, sampled at device resolution, instead of the blurred hillshade plate. Darken the outside-neatline margin plate toward #0A131C at device resolution."
+    },
+    {
+      "severity": "polish",
+      "where": "HOMER leader and point, x 352-362, y 1158-1185 (r3c1)",
+      "problem": "HOMER's point sits on the baseline of KACHEMAK BAY, between the K and the B, so the leader reads as a tick hanging off the water name.",
+      "fix": "Move KACHEMAK BAY 30 px east (to about 460, 1180) or 22 px up so its baseline clears the HOMER point by at least 12 px. Fold this into the next round if one runs."
+    },
+    {
+      "severity": "polish",
+      "where": "card right edge x 984 vs terraces x 1000-1080, y 980-1095 (r2c2)",
+      "problem": "Terrace sheets come within about 20 px of the card border, inside the dossier's 28 px.",
+      "fix": "Pad the terrace mask's card exclusion rect to 28 px on the right side."
+    }
+  ],
+  "round1_majors_status": [
+    {"issue": "lower-left void, terraces not off the left edge", "status": "resolved: terraces run off the left at y 450-1000, and hairline sea tone fills the lower-left corner"},
+    {"issue": "per-step stroke, no landward steps, no AO", "status": "resolved: two-sided cut paper with lit lip, cast shadow and cavity shading"},
+    {"issue": "stair-stepped, speckled coast edge", "status": "resolved at 100 percent"},
+    {"issue": "pill plates under coordinates and needle", "status": "resolved as a plate, but it traded into a legibility defect on the coordinates (new major)"},
+    {"issue": "dotted 2 px bars", "status": "resolved: solid 6 px round-capped bars, 50/60/55 and 185/190/155 px, cod headline pair in snow"},
+    {"issue": "polish: blurred margin plate", "status": "unresolved, now raised to major under cause d"}
+  ],
+  "strengths": [
+    "The cut-paper terraces are now the deck-quality object the plan promised: lit lips, cast shadow, one light from the northwest. Keep the sheet geometry and the shadow march exactly.",
+    "The card is clean, tabular and honest. Bars measure 5 px per cent on one scale, and the snow headline pair separates at 432 px.",
+    "Gold discipline is exact: the header rule and the two fee phrases only.",
+    "The headline and cod row read instantly on the feed thumb.",
+    "Halibut and sablefish sit boxed apart with their weight basis."
+  ],
+  "score_0_10": 7.5
+}

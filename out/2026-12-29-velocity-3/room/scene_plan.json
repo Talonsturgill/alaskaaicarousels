@@ -1,0 +1,796 @@
+{
+ "film_id": "2026-12-29-velocity-3",
+ "edition": "2026-12-29-velocity-3",
+ "fps": 30,
+ "proposition": "Six quake models schooled on California lost there, then edged the same baseline in Alaska by a sliver the author reads as lower false alarm odds.",
+ "payoff_frame": "DESCRIPTIVE ONLY stamped over the Alaska test area map the film opened on.",
+ "hook_question": "How do six California schooled quake models do on Alaska data?",
+ "hook_answered_at_s": 17.985,
+ "voice": {
+  "sha256": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+  "timing": "out/2026-12-29-velocity-3/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "Alaska quakes",
+  "on_screen_s": 0.814,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "models",
+  "named_in_line": "l1",
+  "objective": "Score above the ETAS baseline on ground they never trained on.",
+  "obstacle": "They learned only California quakes from 1990 to 2018."
+ },
+ "cast": [
+  {
+   "cast_id": "models",
+   "role": "Six forecasting models frozen on California data, four feature models and two neural nets",
+   "named_in_line": "l1",
+   "named_words": "six models"
+  },
+  {
+   "cast_id": "author",
+   "role": "The preprint's single author, drawn without a likeness",
+   "named_in_line": "l4",
+   "named_words": "author"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Six California-schooled models face 7,181 Alaska forecast points.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Alaska quakes put six models that learned on California data to a new test.",
+     "start_s": 0.15,
+     "end_s": 5.24,
+     "accent_word": "quakes",
+     "accent_word_s": 0.814,
+     "claim_ids": [
+      "C06",
+      "C04",
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 2.02,
+       "purpose": "Puts the Alaska test area and its quake record in front of the viewer first",
+       "what_the_viewer_sees": "Alaska drawn dark with the paper's test box dashed in gold and illustrative quake dots that flare, then the count 7,181 seats below.",
+       "what_it_adds_beyond_the_words": "The test box from 51 to 66 north and the 7,181 forecast points from 2019 to 2026.",
+       "action": {
+        "who": "quake dots",
+        "verb": "flare across the test area",
+        "peak_s": 0.814,
+        "peak_word": "quakes"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "akmap",
+         "carries_words": "Alaska quakes"
+        },
+        {
+         "id": "lbl-7181",
+         "carries_words": "Alaska quakes",
+         "text_on_screen": "7,181 FORECAST POINTS 2019 TO 2026",
+         "at_s": 1.257
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Drawing the eye into the test area",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The dots fade as the six forecasters take the frame.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft pop as the quake dots flare",
+         "at_s": 0.814,
+         "why": "The dots are the quake record arriving.",
+         "kind": "pop",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Alaska quakes",
+       "scene": "story",
+       "framing": "wide"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 2.02,
+       "duration_s": 4.0,
+       "purpose": "Introduces the six models as six forecasters schooled on California ground",
+       "what_the_viewer_sees": "Six flat drawn forecasters on sand colored ground lettered CALIFORNIA lift their forecast cards, two of them with node mesh heads.",
+       "what_it_adds_beyond_the_words": "Two of the six are neural nets, and their schooling ran 1990 to 2018.",
+       "action": {
+        "who": "six forecasters",
+        "verb": "lift their forecast cards as the bars fill",
+        "peak_s": 2.363,
+        "peak_word": "learned"
+       },
+       "characters": [
+        {
+         "cast_id": "models",
+         "acts_on_words": "learned",
+         "verb": "lift their forecast cards",
+         "peak_s": 2.363,
+         "objective": "Score above the ETAS baseline on ground they never trained on.",
+         "obstacle": "They learned only California quakes from 1990 to 2018.",
+         "entrance": "E1",
+         "entrance_why": "On screen from the cut, standing on the ground they learned"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "ground-ca",
+         "carries_words": "California"
+        },
+        {
+         "id": "lbl-years",
+         "carries_words": "California",
+         "text_on_screen": "LEARNED 1990 TO 2018",
+         "at_s": 3.027
+        },
+        {
+         "id": "lbl-nn",
+         "carries_words": "six models",
+         "text_on_screen": "2 NEURAL NETS",
+         "at_s": 3.912
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Moving closer to the six as they are named",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The six carry their cards into the exam room.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Six models, California data",
+       "scene": "story",
+       "framing": "medium",
+       "hold": "The six hold their cards up while the two labels seat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "At home on later California data all six lost to the ETAS baseline.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But on California's own later quakes, all six models lost their two main tests to the paper's baseline.",
+     "start_s": 5.54,
+     "end_s": 11.98,
+     "accent_word": "lost",
+     "accent_word_s": 9.17,
+     "claim_ids": [
+      "C09",
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 6.02,
+       "duration_s": 2.0,
+       "purpose": "Shows the six sitting California's later test at their desks beside the baseline",
+       "what_the_viewer_sees": "Six forecasters at a row of desks with a grey ETAS forecaster at the end; the wall calendar flips from 2018 to 2019 TO 2026 and pencils go down.",
+       "what_it_adds_beyond_the_words": "The later test ran 2019 to 2026 and the baseline is the standard ETAS model sitting the same test.",
+       "action": {
+        "who": "wall calendar",
+        "verb": "flips from 2018 to 2019 TO 2026",
+        "peak_s": 7.179,
+        "peak_word": "later"
+       },
+       "characters": [
+        {
+         "cast_id": "models",
+         "acts_on_words": "quakes",
+         "verb": "put their pencils to the test",
+         "peak_s": 7.648,
+         "objective": "Score above the ETAS baseline on ground they never trained on.",
+         "obstacle": "They learned only California quakes from 1990 to 2018.",
+         "entrance": "E1",
+         "entrance_why": "Already seated when the cut lands"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "calendar",
+         "carries_words": "later",
+         "text_on_screen": "2019 TO 2026"
+        },
+        {
+         "id": "etas-desk",
+         "carries_words": "baseline",
+         "text_on_screen": "ETAS"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Holding the row of desks as the test begins",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The pencils stop and the ledger takes over.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "California's later quakes",
+       "scene": "story",
+       "framing": "medium wide"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 8.02,
+       "duration_s": 4.4,
+       "purpose": "Scores the California test so the loss is a picture and not a sentence",
+       "what_the_viewer_sees": "A ledger of six rows, each with a forecaster head; the bars run toward a white baseline line, stop short and turn red; SIX OF SIX BELOW stamps across them.",
+       "what_it_adds_beyond_the_words": "Every one of the six fell short on unseen 2019 to 2026 California data, and the line is the ETAS baseline.",
+       "action": {
+        "who": "six bars",
+        "verb": "stop short of the baseline line and turn red",
+        "peak_s": 9.17,
+        "peak_word": "lost"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "ledger",
+         "carries_words": "all six models"
+        },
+        {
+         "id": "hdr-ca",
+         "carries_words": "California's",
+         "text_on_screen": "CALIFORNIA, 2019 TO 2026"
+        },
+        {
+         "id": "stamp-ca",
+         "carries_words": "lost",
+         "text_on_screen": "SIX OF SIX BELOW",
+         "at_s": 9.872
+        },
+        {
+         "id": "lbl-etas",
+         "carries_words": "baseline",
+         "text_on_screen": "ETAS BASELINE",
+         "at_s": 11.277
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push",
+        "motivated_by": "Reading the score row by row",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The same ledger returns for Alaska.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "low hit as the bars stop short",
+         "at_s": 9.17,
+         "why": "The loss lands on the word.",
+         "kind": "hit",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "Six of six lost",
+       "scene": "story",
+       "framing": "insert",
+       "hold": "The red bars hold under the stamp while the baseline is named."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "In Alaska all six edged that baseline, by a sliver.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Yet in Alaska all six beat that same baseline with no retraining, but only by a sliver.",
+     "start_s": 12.28,
+     "end_s": 18.47,
+     "accent_word": "sliver",
+     "accent_word_s": 17.985,
+     "claim_ids": [
+      "C11",
+      "C05",
+      "C14"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 12.42,
+       "duration_s": 2.0,
+       "purpose": "Moves the same six onto Alaska ground for a test they never trained for",
+       "what_the_viewer_sees": "The six walk in from the left onto ice blue ground lettered ALASKA and land with a ring rolling out under their feet; their cards lift a little on beat.",
+       "what_it_adds_beyond_the_words": "The same six forecasters, unchanged, now stand on Alaska ground.",
+       "action": {
+        "who": "six forecasters",
+        "verb": "walk onto Alaska ground and land",
+        "peak_s": 12.765,
+        "peak_word": "alaska"
+       },
+       "characters": [
+        {
+         "cast_id": "models",
+         "acts_on_words": "beat",
+         "verb": "lift their cards a little",
+         "peak_s": 13.979,
+         "objective": "Score above the ETAS baseline on ground they never trained on.",
+         "obstacle": "They learned only California quakes from 1990 to 2018.",
+         "entrance": "E1",
+         "entrance_why": "They walk in from frame left onto the new ground"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "ground-ak",
+         "carries_words": "Alaska"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Showing the whole new ground they walk onto",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "Their cards become the rows of the Alaska ledger.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Yet in Alaska",
+       "scene": "story",
+       "framing": "wide"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 14.42,
+       "duration_s": 4.8,
+       "purpose": "Scores the Alaska test and makes the size of the win visible as a sliver",
+       "what_the_viewer_sees": "The same ledger for Alaska; the six bars run and cross the white baseline line by a few pixels, the neural net rows least; a lens lands on the top row's sliver and the ROC pair seats.",
+       "what_it_adds_beyond_the_words": "No Alaska weight was refit, and the scores moved only from 0.7634 to 0.7689.",
+       "action": {
+        "who": "magnifier",
+        "verb": "lands on the sliver past the baseline line",
+        "peak_s": 17.985,
+        "peak_word": "sliver"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "ledger",
+         "carries_words": "same baseline"
+        },
+        {
+         "id": "hdr-ak",
+         "carries_words": "Alaska",
+         "text_on_screen": "ALASKA, 2019 TO 2026"
+        },
+        {
+         "id": "lbl-refit",
+         "carries_words": "no retraining",
+         "text_on_screen": "ZERO WEIGHTS REFIT",
+         "at_s": 15.921
+        },
+        {
+         "id": "lbl-roc",
+         "carries_words": "only by a sliver",
+         "text_on_screen": "BASELINE ROC 0.7634 PRIMARY MODEL 0.7689",
+         "at_s": 18.452
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push",
+        "motivated_by": "Closing on the tip of the top bar",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The bars become the lamps on the forecast board.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "small tick as the lens lands",
+         "at_s": 17.985,
+         "why": "The sliver is the answer, so it gets one small sound.",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Only by a sliver",
+       "scene": "story",
+       "framing": "insert",
+       "hold": "The lens holds on the sliver while the ROC pair seats."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The author reads the gain as lower odds when nothing came.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "Still the author reads the gain as lower false alarm odds, not better odds on quakes that came.",
+     "start_s": 18.77,
+     "end_s": 25.01,
+     "accent_word": "lower",
+     "accent_word_s": 20.894,
+     "claim_ids": [
+      "C18",
+      "C19",
+      "C07",
+      "C17"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 19.22,
+       "duration_s": 3.2,
+       "purpose": "Shows where the gain came from as lamps turning down on quiet windows",
+       "what_the_viewer_sees": "A board of twelve 7 day forecast squares, each with an amber lamp; two hold red quake rings; the lamps of the quiet squares turn down.",
+       "what_it_adds_beyond_the_words": "Each square asks about an M4 within 7 days and 25 km, and 371 of 7,181 had one.",
+       "action": {
+        "who": "quiet window lamps",
+        "verb": "turn down",
+        "peak_s": 20.894,
+        "peak_word": "lower"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "board",
+         "carries_words": "false alarm odds"
+        },
+        {
+         "id": "lbl-rule",
+         "carries_words": "false alarm",
+         "text_on_screen": "M4 OR MORE, 7 DAYS, 25 KM",
+         "at_s": 21.425
+        },
+        {
+         "id": "lbl-371",
+         "carries_words": "odds",
+         "text_on_screen": "371 OF 7,181 HAD ONE"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "Taking in the whole board of windows",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The camera closes on one quake square.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Lower false alarm odds",
+       "scene": "story",
+       "framing": "medium wide"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 22.42,
+       "duration_s": 3.6,
+       "purpose": "Shows the author checking a window where a quake did come",
+       "what_the_viewer_sees": "Close on one quake square with red rings beside the author, who reaches in with a pen and taps it; its lamp twitches and does not rise.",
+       "what_it_adds_beyond_the_words": "The windows where an M4 followed did not get higher odds.",
+       "action": {
+        "who": "author",
+        "verb": "taps the quake window with a pen",
+        "peak_s": 24.744,
+        "peak_word": "came"
+       },
+       "characters": [
+        {
+         "cast_id": "author",
+         "acts_on_words": "came",
+         "verb": "taps the quake window",
+         "peak_s": 24.744,
+         "objective": "Read what the Alaska gain really is.",
+         "obstacle": "A gain that looks like foresight.",
+         "entrance": "E1",
+         "entrance_why": "Already at the board when the camera closes in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "board",
+         "carries_words": "quakes that came"
+        },
+        {
+         "id": "lbl-m4",
+         "carries_words": "quakes",
+         "text_on_screen": "AN M4 FOLLOWED",
+         "at_s": 23.948
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push",
+        "motivated_by": "Closing on the one window the reading turns on",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The board gives way to the paper itself.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Not better odds",
+       "scene": "story",
+       "framing": "close"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "A one author preprint, AI assisted, calls it descriptive only.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "But the single author preprint, written with AI help, calls its own Alaska result descriptive only.",
+     "start_s": 25.61,
+     "end_s": 31.47,
+     "accent_word": "descriptive",
+     "accent_word_s": 30.385,
+     "claim_ids": [
+      "C02",
+      "C03",
+      "C20",
+      "C19"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 26.02,
+       "duration_s": 1.6,
+       "purpose": "Shows the paper itself so the caveats are on the record",
+       "what_the_viewer_sees": "A preprint page with its header PREPRINT, DECEMBER 29TH and a 1 AUTHOR byline; NOT PEER REVIEWED stamps across it in red.",
+       "what_it_adds_beyond_the_words": "Posted December 29th and not peer reviewed.",
+       "action": {
+        "who": "red stamp",
+        "verb": "slams NOT PEER REVIEWED onto the page",
+        "peak_s": 26.912,
+        "peak_word": "preprint"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "paper",
+         "carries_words": "single author preprint",
+         "text_on_screen": "PREPRINT DECEMBER 29TH 1 AUTHOR"
+        },
+        {
+         "id": "stamp-pr",
+         "carries_words": "preprint",
+         "text_on_screen": "NOT PEER REVIEWED"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push",
+        "motivated_by": "Reading the page header",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The page lifts away to the map.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp on the page",
+         "at_s": 26.912,
+         "why": "A stamp is a stamp.",
+         "kind": "stamp",
+         "gain_db": -24
+        }
+       ],
+       "caption_chunk": "One author preprint",
+       "scene": "story",
+       "framing": "insert"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 27.62,
+       "duration_s": 5.18,
+       "purpose": "Lands the author's own limit on the same Alaska map the film opened on",
+       "what_the_viewer_sees": "The Alaska map and test box from the first frame return; an AI note seats, then DESCRIPTIVE ONLY stamps across the map and holds.",
+       "what_it_adds_beyond_the_words": "AI helped write the code and text, the data came from USGS ComCat, and the result is descriptive only.",
+       "action": {
+        "who": "stamp",
+        "verb": "lands DESCRIPTIVE ONLY on the Alaska map",
+        "peak_s": 30.385,
+        "peak_word": "descriptive"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "akmap",
+         "carries_words": "Alaska result"
+        },
+        {
+         "id": "lbl-ai",
+         "carries_words": "AI help",
+         "text_on_screen": "AI HELPED WRITE THE CODE AND TEXT",
+         "at_s": 28.106
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Pulling back to the whole test area for the verdict",
+        "easing": "inOut"
+       },
+       "carry_into_next_cut": "The map is frame 0's map, so the film loops.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp on the map",
+         "at_s": 30.385,
+         "why": "The verdict lands as a stamp.",
+         "kind": "stamp",
+         "gain_db": -24
+        }
+       ],
+       "caption_chunk": "Descriptive only",
+       "scene": "story",
+       "framing": "wide",
+       "hold": "Payoff hold on DESCRIPTIVE ONLY over the Alaska map to the last frame."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "cipher2",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "title": "Cipher2",
+  "bpm": 150.0,
+  "skip_s": 193.6,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.02,
+   0.42,
+   0.82,
+   1.22,
+   1.62,
+   2.02,
+   2.42,
+   2.82,
+   3.22,
+   3.62,
+   4.02,
+   4.42,
+   4.82,
+   5.22,
+   5.62,
+   6.02,
+   6.42,
+   6.82,
+   7.22,
+   7.62,
+   8.02,
+   8.42,
+   8.82,
+   9.22,
+   9.62,
+   10.02,
+   10.42,
+   10.82,
+   11.22,
+   11.62,
+   12.02,
+   12.42,
+   12.82,
+   13.22,
+   13.62,
+   14.02,
+   14.42,
+   14.82,
+   15.22,
+   15.62,
+   16.02,
+   16.42,
+   16.82,
+   17.22,
+   17.62,
+   18.02,
+   18.42,
+   18.82,
+   19.22,
+   19.62,
+   20.02,
+   20.42,
+   20.82,
+   21.22,
+   21.62,
+   22.02,
+   22.42,
+   22.82,
+   23.22,
+   23.62,
+   24.02,
+   24.42,
+   24.82,
+   25.22,
+   25.62,
+   26.02,
+   26.42,
+   26.82,
+   27.22,
+   27.62,
+   28.02,
+   28.42,
+   28.82,
+   29.22,
+   29.62,
+   30.02,
+   30.42,
+   30.82,
+   31.22,
+   31.62,
+   32.02,
+   32.42
+  ],
+  "downbeats": [
+   0.82,
+   2.42,
+   4.02,
+   5.62,
+   7.22,
+   8.82,
+   10.42,
+   12.02,
+   13.62,
+   15.22,
+   16.82,
+   18.42,
+   20.02,
+   21.62,
+   23.22,
+   24.82,
+   26.42,
+   28.02,
+   29.62,
+   31.22
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The Alaska map with its test box and quake dots returns, as in frame 0."
+ },
+ "length_s": 32.8,
+ "kit": "out/velocity/2026-12-29-velocity-3/kit.json",
+ "key_idea_metaphors": {
+  "candidates": [
+   "Six forecasters schooled on one ground sit the same exam on another",
+   "A ledger with one white baseline line and six bars",
+   "Forecast lamps turned down on windows where nothing came"
+  ],
+  "chosen": "all three, one per beat"
+ },
+ "notes": "Weighed three pictures for the key idea and used each where it fits. Every label is 48 px or more; key numbers 92 to 132 px."
+}

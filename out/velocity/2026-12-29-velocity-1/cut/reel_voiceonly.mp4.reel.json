@@ -1,0 +1,122 @@
+{
+  "path": "out/velocity/2026-12-29-velocity-1/cut/reel_voiceonly.mp4",
+  "seconds": 35.0,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-29-velocity-1/cut/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    7.44,
+    11.23,
+    17.28,
+    22.25,
+    29.18
+  ],
+  "audio": true,
+  "music": "",
+  "track_id": "",
+  "music_log": "kept",
+  "credit": "",
+  "credit_drawn": false,
+  "credit_from_s": 33.55,
+  "credit_drawn_text": "Music \"Can't Stop My Feet !\" by Loyalty Freak Music / Free Music Archive, CC0 1.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-29-velocity-1/narration.json",
+  "narration": [
+    "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+    "Yet every site they tried on it cut the risk of a blackout.",
+    "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+    "Five methods all land near point six one, and chance is point five.",
+    "Still, on a separate grid, a graph model learned how bad an outage gets and scored point nine four.",
+    "But the authors call these early results, a reason to test graph models next."
+  ],
+  "heard": [
+    "One blackout model based on the rail belt finds where you add power shifts the drop in risk nearly three fold.",
+    "Yet every sight they tried on it cut the risk of a blackout.",
+    "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+    "Five methods all land near 0.61, and chance is 0.5.",
+    "Still, on a separate grid, a graph model learned how bad an outage gets and scored .94.",
+    "But the authors call these early results a reason to test graph models next."
+  ],
+  "voice_seconds": 31.75,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -46.1,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 149.4,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -7.2,
+  "pause_under_voice_db": 30.2,
+  "voiced": [
+    [
+      0.16,
+      7.08
+    ],
+    [
+      7.46,
+      10.8
+    ],
+    [
+      11.32,
+      16.94
+    ],
+    [
+      17.32,
+      21.88
+    ],
+    [
+      22.28,
+      28.5
+    ],
+    [
+      29.2,
+      33.64
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-29-velocity-1/cut/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.0,
+    "samples": 70,
+    "mean_frame_change": 6.11,
+    "mean_change_after_pan_zoom": 6.73,
+    "cuts": 9,
+    "compositions": 10,
+    "composition_seconds": [
+      3.5,
+      1.5,
+      2.5,
+      5.0,
+      3.0,
+      2.0,
+      4.5,
+      2.0,
+      5.0,
+      6.0
+    ],
+    "dominant_share": 0.171,
+    "live_motion_median": 0.0443,
+    "live_motion_mean": 0.0548,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0882,
+    "opening_live_motion_median": 0.0735
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.8,
+    "first_second_lufs": -15.9,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -9.4,
+    "voice_over_music_db": 22.4
+  },
+  "lufs": -16.0,
+  "square_path": "out/velocity/2026-12-29-velocity-1/cut/reel_square.mp4",
+  "voice_only_check": "pass",
+  "voice_only_path": "out/velocity/2026-12-29-velocity-1/cut/reel_voiceonly.mp4",
+  "sha256": "9cfe9b014998634cd656fae70867f403fae82bd628340cd2e0e48521e99d1159"
+}

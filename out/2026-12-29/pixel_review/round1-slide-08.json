@@ -1,0 +1,104 @@
+{
+  "slide": 8,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "THE PRICE CARD",
+    "Cod by pelagic trawl, $0.31.",
+    "By non-pelagic trawl, $0.38.",
+    "2027 STANDARD PRICES, ALASKA-WIDE",
+    "GROUNDFISH, PER POUND, ROUND WEIGHT",
+    "FEE 1.65 PERCENT OF EX-VESSEL VALUE",
+    "HOOK-AND-LINE, / POT OR JIG",
+    "NON-PELAGIC / TRAWL",
+    "PELAGIC / TRAWL",
+    "POLLOCK", "$0.12", "$0.10", "$0.11",
+    "PACIFIC COD", "$0.37", "$0.38", "$0.31",
+    "HALIBUT $9.05, HEADED AND GUTTED WEIGHT",
+    "SABLEFISH $2.33, ROUND WEIGHT",
+    "At 1.65 percent, the fee on a round-weight pound of pollock is under a fifth of a cent. On a round-weight pound of Pacific cod, it's under two thirds of a cent.",
+    "Groundfish from CFEC gross revenue files, 2023 to 2025. Halibut and sablefish from the 2026 IFQ Buyer Report.",
+    "KACHEMAK BAY", "HOMER", "SELDOVIA",
+    "08 / 09",
+    "59°36'N 151°20'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the card plate is the largest object (x 96-984, y 350-1095); the plan's largest art object, the terraced Kachemak shore, renders at x 330-1080, y 1100-1350 plus the right-edge strip x 990-1080, y 980-1250",
+      "where": "x 330-1080, y 1100-1350 (tiles r3c1, r3c2)",
+      "why": "The terraces show only as seaward rings around the coast and islands, and every step carries a pale 1 px stroke on top. That stroke flattens the paper-cut read into stacked contour lines. The 8 landward steps did not survive: the land itself (x 560-720, y 1110-1350 in r3c2) is a soft, blurred hillshade plate with no terraces on it. Pit-floor ambient occlusion and a cast shadow toward the southeast, from a key at az 305, can't be seen at 100 percent. The risers have some bevel darkening but no clear lit lip against a dark lee."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 0-330, y 1100-1350",
+      "why": "Field 4a says the sheets run off the left, right and bottom edges. They run off the bottom and right only. The lower-left 330 x 250 px is flat near-black with nothing happening in it, and KACHEMAK BAY, HOMER and SELDOVIA float over that void (r3c1). The dossier reserves no quiet zone there."
+    },
+    "d": {
+      "ok": false,
+      "where": "r3c1 x 345-400, y 1290-1350; r3c2 x 1030-1060, y 1050-1150; r1c1/r2c1 x 0-80 and r2c2 x 990-1080 margins",
+      "why": "At 100 percent, the outer coast edge of the terrace mask is stair-stepped and speckled with white pixels (r3c1 lower right, r3c2 right edge island). The land plate in the side margins outside the neatline is a soft, blobby texture that reads as upscale blur (r1c1 left, r2c2 right). There is no banding in the card plate."
+    }
+  },
+  "checklist_results": [
+    {"item": "headline in two lines at the given break, both prices correct", "pass": true},
+    {"item": "the card's six groundfish figures match C11 to C16 by gear", "pass": true},
+    {"item": "halibut and sablefish sit in their own box, no bars, weight basis printed, no per pound", "pass": true},
+    {"item": "per pound, round weight appears only on the groundfish header", "pass": true},
+    {"item": "no AI string anywhere on the frame", "pass": true},
+    {"item": "terraces show lit lips and dark risers and run off three edges", "pass": false},
+    {"item": "gold only on the fee header rule and the fee words", "pass": true},
+    {"item": "no terrace or groove inside 28 px of the card or any text rect", "pass": true},
+    {"item": "showrunner note 7 (land behind card quieted)", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout rectangle)", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "lower third, x 0-330, y 1100-1350",
+      "problem": "Terraces do not run off the left edge. The lower-left band is an eventless black field of 330 x 250 px, and the three place labels sit on nothing.",
+      "fix": "Shift the projection so Kachemak Bay (-151.35, 59.61) lands about 120 px further left (anchor at 420, 1180 instead of 540, 1180), or widen the AKS.terrace extent so the north shore steps reach x 0. Then confirm stepped sheets exist at x 0-40 for y 1150-1350."
+    },
+    {
+      "severity": "major",
+      "where": "terraces, x 330-1080, y 1100-1350",
+      "problem": "Each step is drawn as a pale stroked contour, so the band reads as waterline linework, not cut card sheets. The landward 8 steps are missing (the land is a blurred hillshade plate), and no pit-floor AO shows.",
+      "fix": "In the AKS.terrace call, drop the per-step stroke (or set it to riser-only at alpha 0.25 on the lit northwest side). Render the 8 landward steps on the mask height > 0 instead of the quiet land plate inside the band. Raise the shadow-march darkness on lee risers to #04080D and add the AO term on pit floors, so each sheet shows lit lip, dark lee and occluded floor."
+    },
+    {
+      "severity": "major",
+      "where": "terrace mask edge, r3c1 x 345-400, y 1290-1350 and r3c2 x 1030-1060, y 1050-1150",
+      "problem": "The coast edge is stair-stepped with speckled white pixels at 100 percent.",
+      "fix": "Compute the EDT and mask at 2x device resolution (or apply a 1 px supersampled smoothstep on the signed distance at the coast) before AKS.terrace quantizes. Clip the white coastline stroke to the smoothed SDF zero contour."
+    },
+    {
+      "severity": "major",
+      "where": "bottom right, coordinates footer x 740-990, y 1255-1310 and needle disc x 900-1000, y 1130-1230",
+      "problem": "The knockout under 59°36'N 151°20'W reads as a dark rounded pill plate over the lit terraces, and the needle sits on a visible dark disc. Showrunner note 1 is unresolved here.",
+      "fix": "Shrink the WL.knockout halo for the fixtures to 4 px and widen the value-noise fade to 40 px over the terrace band. Or move the coordinates fixture to sit over the flat sea plate left of the terraces."
+    },
+    {
+      "severity": "major",
+      "where": "dot-bars, card rows y 640 and 735",
+      "problem": "The bars render as dotted 2 px chains, not the 6 px round-capped bars specified. At 432 px the pollock bars, left of their figures, read as fill-in-the-blank underscores, and the snow vs silver split for the two headline cod bars isn't visible.",
+      "fix": "Draw each bar as a single SVG line, stroke-width 6, stroke-linecap round, length at 5 px per cent. Set the cod non-pelagic and pelagic bars to #F4F8FF and the other four to #B4C3CC at opacity 0.7, so the headline pair separates."
+    },
+    {
+      "severity": "polish",
+      "where": "side margins outside neatline, x 0-80 and x 1000-1080, y 0-1000",
+      "problem": "The land plate there is a soft, blobby blur.",
+      "fix": "Render the quiet land plate at device resolution, or darken it to near the ink ground (#03070C) outside the neatline."
+    }
+  ],
+  "strengths": [
+    "Headline and the cod row read instantly at 432 px. The card is clean, tabular and correctly aligned, with right-aligned mono figures.",
+    "Gold discipline is exact: the fee header rule and the two fee phrases only.",
+    "Dot-bar lengths are honest to 5 px per cent on a shared scale (pollock about 50 to 60 px, cod about 153 to 188 px).",
+    "Halibut and sablefish are boxed apart with their weight basis, so there is no cross-unit comparison.",
+    "The headline knockout halo in the upper right (r1c2) follows the glyphs cleanly. Note 1 is resolved there.",
+    "The land behind the card is quiet and darker than the card (note 7 resolved)."
+  ],
+  "score_0_10": 6.4
+}

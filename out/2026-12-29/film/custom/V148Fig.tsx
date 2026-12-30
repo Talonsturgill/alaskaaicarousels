@@ -4,60 +4,80 @@ import React from 'react';
 import {C} from './V148Kit';
 
 export type Pose = {
-  lean?: number;      // degrees, + leans toward facing
+  lean?: number;      // degrees, the upper body leans from the hip, + toward facing
   head?: number;      // degrees of head tilt, + looks up
-  rS?: number; rE?: number;   // far (right) arm: shoulder and elbow, degrees. 0 hangs down, + swings forward and up
-  lS?: number; lE?: number;   // near (left) arm
+  turn?: number;      // 0..1 head turned toward camera (shows a sliver of face light)
+  rS?: number; rE?: number;   // far arm: shoulder and elbow, degrees. 0 hangs down, + swings forward and up
+  lS?: number; lE?: number;   // near arm
   sit?: number;       // 0 standing, 1 seated on a crate
   walk?: number;      // walk phase in radians (0 = feet together)
-  item?: 'clipboard' | 'envelope' | 'page' | 'none';
+  stance?: number;    // 0 feet together, 1 a wide working stance
+  kneel?: number;     // 0..1 near knee drops toward the deck (crouch to work low)
+  breath?: number;    // film frame, for a slow breath in the chest and shoulders
+  item?: 'clipboard' | 'envelope' | 'page' | 'tablet' | 'none';
   itemOpen?: number;  // envelope flap 0..1
-  cap?: boolean;      // watch cap (dock buyers)
+  cap?: boolean;      // watch cap with a brim
+  hardhat?: boolean;  // a deck hard hat
+  vest?: string;      // a work vest over the coat (observers)
   tie?: boolean;      // lanyard (agency)
   coat?: string;      // body ink
+  watch?: boolean;    // a wristwatch on the near wrist, face toward the viewer
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
-const arm = (sx: number, sy: number, a: number, e: number, l1 = 82, l2 = 78) => {
+const arm = (sx: number, sy: number, a: number, e: number, l1 = 84, l2 = 80) => {
   const ex = sx + l1 * Math.sin(rad(a)), ey = sy + l1 * Math.cos(rad(a));
   const hx = ex + l2 * Math.sin(rad(a + e)), hy = ey + l2 * Math.cos(rad(a + e));
   return {ex, ey, hx, hy, ang: a + e};
 };
 
-/** A figure whose feet sit at (x, y). s scales it (420 px tall at 1), face 1 looks right, -1 left. */
+/** A figure whose feet sit at (x, y). s scales it (430 px tall at 1), face 1 looks right, -1 left.
+ *  The legs plant; the upper body leans from the hip, so a seated or bending figure keeps its weight. */
 export const Fig: React.FC<{x: number; y: number; s?: number; face?: 1 | -1; pose: Pose; id: string}> = ({x, y, s = 1, face = 1, pose, id}) => {
-  const {lean = 0, head = 0, rS = 8, rE = 6, lS = -6, lE = 4, sit = 0, walk = 0, item = 'none', itemOpen = 0, cap = false, tie = false} = pose;
+  const {lean = 0, head = 0, turn = 0, rS = 8, rE = 10, lS = -6, lE = 8, sit = 0, walk = 0, stance = 0.3, kneel = 0,
+    item = 'none', itemOpen = 0, cap = false, hardhat = false, tie = false, vest, watch = false} = pose;
   const ink = pose.coat || '#0E1A27';
-  const hipY = -190 + sit * 70;
-  const shY = hipY - 138;
-  // legs: standing, walking, or seated (thighs forward)
-  const sw = Math.sin(walk) * 22;
-  const kneeF = {x: 8 + sit * 80 + sw, y: hipY + 100 - sit * 95};
-  const kneeB = {x: -8 + sit * 70 - sw, y: hipY + 100 - sit * 95};
-  const footF = {x: 10 + sit * 84 + sw * 1.4, y: 0};
-  const footB = {x: -10 + sit * 74 - sw * 1.4, y: 0};
-  const far = arm(20, shY + 12, rS, rE);
-  const near = arm(-16, shY + 12, lS, lE);
-  const hx = 4, hy = shY - 52;
-  const torso = `M-54 ${shY + 14} Q-50 ${shY - 6} -30 ${shY - 8} L34 ${shY - 8} Q56 ${shY - 6} 58 ${shY + 14} L54 ${hipY + 34} Q4 ${hipY + 44} -48 ${hipY + 34} Z`;
-  const limbs = (w: number, col: string, key: string) => (
-    <g key={key} stroke={col} strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <polyline points={`-12,${hipY + 30} ${kneeB.x},${kneeB.y} ${footB.x},${footB.y - 8}`} strokeWidth={30 + w} />
-      <polyline points={`12,${hipY + 30} ${kneeF.x},${kneeF.y} ${footF.x},${footF.y - 8}`} strokeWidth={30 + w} />
-      <line x1={footB.x - 4} y1={-6} x2={footB.x + 26} y2={-6} strokeWidth={16 + w} />
-      <line x1={footF.x - 4} y1={-6} x2={footF.x + 26} y2={-6} strokeWidth={16 + w} />
-      <polyline points={`20,${shY + 12} ${far.ex},${far.ey} ${far.hx},${far.hy}`} strokeWidth={24 + w} />
+  const br = pose.breath !== undefined ? Math.sin(pose.breath / 22) : 0;
+  const hipY = -200 + sit * 92 + kneel * 60;
+  const shY = hipY - 140 - br * 2;
+  const sw = Math.sin(walk) * 24;
+  const st = stance * 26;
+  // legs: hip -> knee -> ankle. Standing knees flex a little; seated thighs run forward and shins drop.
+  const hipF = {x: 12, y: hipY + 24}, hipB = {x: -12, y: hipY + 24};
+  const kneeF = sit > 0.5
+    ? {x: 96, y: hipY + 6}
+    : {x: 10 + st + sw + 8 * kneel, y: hipY + 108 + 40 * kneel};
+  const kneeB = sit > 0.5
+    ? {x: 82, y: hipY + 14}
+    : {x: -8 - st - sw - 30 * kneel, y: hipY + 104 + 70 * kneel};
+  const footF = sit > 0.5 ? {x: 104, y: 0} : {x: 14 + st * 1.4 + sw * 1.4 + 30 * kneel, y: 0};
+  const footB = sit > 0.5 ? {x: 70, y: 0} : {x: -14 - st * 1.4 - sw * 1.4 - 40 * kneel, y: kneel > 0.5 ? -6 : 0};
+  const far = arm(22, shY + 16, rS, rE);
+  const near = arm(-18, shY + 16, lS, lE);
+  const hx = 6, hy = shY - 56;
+  const torso = `M-50 ${shY + 22} Q-52 ${shY - 4} -26 ${shY - 10} L30 ${shY - 10} Q58 ${shY - 4} 56 ${shY + 22} L50 ${hipY + 30} Q4 ${hipY + 42} -46 ${hipY + 30} Z`;
+  const leg = (h: {x: number; y: number}, k: {x: number; y: number}, f: {x: number; y: number}, w: number, col: string, key: string) => (
+    <g key={key}>
+      <polyline points={`${h.x},${h.y} ${k.x},${k.y} ${f.x},${f.y - 12}`} stroke={col} strokeWidth={32 + w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={`M${f.x - 16 - w / 2} ${f.y - 22 - w / 2} L${f.x + 12} ${f.y - 22 - w / 2} Q${f.x + 34 + w / 2} ${f.y - 18} ${f.x + 36 + w / 2} ${f.y + w / 2} L${f.x - 16 - w / 2} ${f.y + w / 2} Z`} fill={col} />
     </g>
   );
-  const nearArm = (w: number, col: string) => (
-    <polyline points={`-16,${shY + 12} ${near.ex},${near.ey} ${near.hx},${near.hy}`} stroke={col} strokeWidth={25 + w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  const armG = (sx: number, a: ReturnType<typeof arm>, w: number, col: string) => (
+    <g>
+      <polyline points={`${sx},${shY + 16} ${a.ex},${a.ey} ${a.hx},${a.hy}`} stroke={col} strokeWidth={26 + w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <circle cx={a.hx + 4 * Math.sin(rad(a.ang))} cy={a.hy + 4 * Math.cos(rad(a.ang))} r={15 + w / 2} fill={col} />
+    </g>
   );
-  const headG = (w: number, col: string) => (
+  const headG = (w: number, col: string, lit: boolean) => (
     <g transform={`rotate(${-head} ${hx} ${shY - 8})`}>
-      <rect x={hx - 9 - w / 2} y={shY - 26} width={18 + w} height={26} fill={col} />
-      <ellipse cx={hx} cy={hy} rx={31 + w / 2} ry={36 + w / 2} fill={col} />
-      {cap ? <path d={`M${hx - 33 - w / 2} ${hy - 6} Q${hx} ${hy - 62 - w / 2} ${hx + 33 + w / 2} ${hy - 6} Z`} fill={col} /> : null}
-      <path d={`M${hx + 28} ${hy - 4} l12 10 l-11 4`} fill={col} />
+      <rect x={hx - 10 - w / 2} y={shY - 30} width={20 + w} height={30} fill={col} />
+      <ellipse cx={hx} cy={hy} rx={30 + w / 2} ry={35 + w / 2} fill={col} />
+      {/* nose and chin give the head a direction */}
+      <path d={`M${hx + 27} ${hy - 6} l${11 + w / 2} 11 l-${10 + w / 2} 5 Z`} fill={col} />
+      <path d={`M${hx + 14} ${hy + 30} q14 -2 ${14 + w / 2} -14`} stroke={col} strokeWidth={8 + w} fill="none" />
+      {cap ? <path d={`M${hx - 32 - w / 2} ${hy - 8} Q${hx - 4} ${hy - 60 - w / 2} ${hx + 30 + w / 2} ${hy - 12} L${hx + 58 + w / 2} ${hy - 8} L${hx + 28} ${hy - 2} Z`} fill={col} /> : null}
+      {hardhat ? <path d={`M${hx - 38 - w / 2} ${hy - 6} Q${hx - 2} ${hy - 70 - w / 2} ${hx + 36 + w / 2} ${hy - 6} L${hx + 46 + w / 2} ${hy - 2} L${hx - 46 - w / 2} ${hy - 2} Z`} fill={lit ? '#E9B83A' : col} /> : null}
+      {lit && turn > 0 ? <path d={`M${hx + 22} ${hy - 22} Q${hx + 34} ${hy} ${hx + 20} ${hy + 26}`} stroke={C.lip} strokeWidth={3} opacity={0.5 * turn} fill="none" /> : null}
     </g>
   );
   const itemG = () => {
@@ -65,9 +85,17 @@ export const Fig: React.FC<{x: number; y: number; s?: number; face?: 1 | -1; pos
     if (item === 'clipboard') {
       return (
         <g transform={`rotate(${-far.ang * 0.3} ${ix} ${iy})`}>
-          <rect x={ix - 6} y={iy - 70} width={62} height={84} rx={4} fill="#5B4A36" stroke={C.lip} strokeWidth={2} />
-          <rect x={ix} y={iy - 62} width={50} height={68} fill={C.paper} />
-          {[0, 1, 2, 3].map((i) => <line key={i} x1={ix + 6} y1={iy - 50 + i * 14} x2={ix + 42} y2={iy - 50 + i * 14} stroke="#7d8a93" strokeWidth={2} />)}
+          <rect x={ix - 6} y={iy - 74} width={66} height={88} rx={4} fill="#5B4A36" stroke={C.lip} strokeWidth={2} />
+          <rect x={ix} y={iy - 66} width={54} height={72} fill={C.paper} />
+          {[0, 1, 2, 3].map((i) => <line key={i} x1={ix + 6} y1={iy - 54 + i * 14} x2={ix + 46} y2={iy - 54 + i * 14} stroke="#7d8a93" strokeWidth={2} />)}
+        </g>
+      );
+    }
+    if (item === 'tablet') {
+      return (
+        <g transform={`rotate(${-far.ang * 0.25} ${ix} ${iy})`}>
+          <rect x={ix - 4} y={iy - 62} width={74} height={56} rx={5} fill="#1D2B36" stroke={C.lip} strokeWidth={2} />
+          <rect x={ix + 3} y={iy - 55} width={60} height={42} fill="#9FB8C6" opacity={0.85} />
         </g>
       );
     }
@@ -80,26 +108,47 @@ export const Fig: React.FC<{x: number; y: number; s?: number; face?: 1 | -1; pos
       );
     }
     if (item === 'page') {
-      return <rect x={ix - 10} y={iy - 96} width={78} height={104} fill={C.paper} stroke={C.lip} strokeWidth={2} />;
+      return <rect x={ix - 10} y={iy - 100} width={80} height={108} fill={C.paper} stroke={C.lip} strokeWidth={2} />;
     }
     return null;
   };
+  const upper = (w: number, col: string, lit: boolean) => (
+    <g>
+      <path d={torso} fill={col} stroke={col} strokeWidth={w} strokeLinejoin="round" />
+      {headG(w, col, lit)}
+    </g>
+  );
   return (
     <g transform={`translate(${x} ${y}) scale(${face * s} ${s})`} id={id}>
-      <g transform={`rotate(${lean * 0.6} 0 ${hipY})`}>
-        {/* rim pass: the silver edge light, then the ink body over it */}
-        {limbs(5, C.silver, 'rim')}
-        <path d={torso} fill={C.silver} stroke={C.silver} strokeWidth={5} strokeLinejoin="round" />
-        {headG(5, C.silver)}
-        {nearArm(5, C.silver)}
-        {limbs(0, ink, 'ink')}
-        <path d={torso} fill={ink} />
-        {headG(0, ink)}
-        {tie ? <line x1={2} y1={shY + 2} x2={2} y2={shY + 78} stroke={C.gold} strokeWidth={4} /> : null}
-        {tie ? <rect x={-10} y={shY + 76} width={24} height={30} fill={C.paper} /> : null}
-        {/* lit lip down the leading edge */}
-        <path d={`M50 ${shY + 6} L58 ${hipY + 40}`} stroke={C.lip} strokeWidth={2} opacity={0.6} />
-        {nearArm(0, ink)}
+      {/* rim pass in the plates' silver, then the ink body: back leg and far arm first, near limbs last */}
+      {leg(hipB, kneeB, footB, 6, C.silver, 'lbr')}
+      {leg(hipF, kneeF, footF, 6, C.silver, 'lfr')}
+      <g transform={`rotate(${lean} 0 ${hipY})`}>
+        {armG(22, far, 6, C.silver)}
+        {upper(6, C.silver, false)}
+        {armG(-18, near, 6, C.silver)}
+      </g>
+      {leg(hipB, kneeB, footB, 0, '#0A141F', 'lb')}
+      {leg(hipF, kneeF, footF, 0, ink, 'lf')}
+      <g transform={`rotate(${lean} 0 ${hipY})`}>
+        {armG(22, far, 0, '#0A141F')}
+        {upper(0, ink, true)}
+        {vest ? <path d={`M-44 ${shY + 18} L-20 ${shY - 6} L-6 ${shY + 60} L18 ${shY - 6} L46 ${shY + 18} L44 ${hipY + 24} L-40 ${hipY + 24} Z`} fill={vest} opacity={0.92} /> : null}
+        {vest ? <line x1={-42} y1={shY + 92} x2={46} y2={shY + 92} stroke={C.snow} strokeWidth={6} opacity={0.85} /> : null}
+        {tie ? <line x1={4} y1={shY - 2} x2={4} y2={shY + 78} stroke={C.gold} strokeWidth={4} /> : null}
+        {tie ? <rect x={-8} y={shY + 76} width={24} height={30} fill={C.paper} /> : null}
+        <path d={`M50 ${shY + 8} L54 ${hipY + 34}`} stroke={C.lip} strokeWidth={2} opacity={0.6} />
+        {armG(-18, near, 0, ink)}
+        {watch ? (() => {
+          const wx = near.ex + (near.hx - near.ex) * 0.72, wy = near.ey + (near.hy - near.ey) * 0.72;
+          return (
+            <g>
+              <circle cx={wx} cy={wy} r={19} fill={C.paper} stroke={C.gold} strokeWidth={5} />
+              <line x1={wx} y1={wy} x2={wx} y2={wy - 12} stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+              <line x1={wx} y1={wy} x2={wx + 9} y2={wy + 4} stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+            </g>
+          );
+        })() : null}
         {itemG()}
       </g>
     </g>

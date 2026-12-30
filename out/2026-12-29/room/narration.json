@@ -1,19 +1,19 @@
 {
  "lines": [
-  "One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.",
-  "So halibut's set at nine oh five headed and gutted, sablefish two thirty three round weight.",
+  "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
   "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
-  "Yet the only AI in the fee notice stands for the Aleutian Islands subarea.",
+  "Still, that money is what pays for observers and electronic monitoring in partial coverage.",
+  "Yet in the fee's federal notice, the only AI stands for the Aleutian Islands.",
   "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
   "But it's one of five projects NOAA intends to support, pending availability of staff resources."
  ],
  "hook_options": [
-  "One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.",
-  "One point six five percent fee on Alaska fish landings now has its twenty twenty seven prices.",
-  "Nine oh five for halibut, set by Alaska's observer fee notice, takes effect January first, twenty twenty seven."
+  "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+  "One point six five percent, invoiced to Alaska buyers, is the twenty twenty seven observer fee.",
+  "One point six five percent on halibut and groundfish is charged to Alaska buyers for observers."
  ],
  "hook_who": "Alaska buyers",
- "hook_stake": "billed",
+ "hook_stake": "charged",
  "pause_before_s": [
   0,
   0,
@@ -26,24 +26,25 @@
   [
    "C03",
    "C06",
-   "C01",
-   "C05"
-  ],
-  [
-   "C09",
-   "C10",
-   "C71"
+   "C07"
   ],
   [
    "C06",
    "C68"
   ],
   [
-   "C72"
+   "C04",
+   "C68"
+  ],
+  [
+   "C72",
+   "C01"
   ],
   [
    "C65",
-   "C69"
+   "C69",
+   "C72",
+   "C04"
   ],
   [
    "C65",
@@ -57,8 +58,8 @@
  },
  "fact_check": {
   "by": "fact-checker",
-  "lines_sha256": "e664ebdb65ef299e216fddebf4c32f99d0ed6232c8308215f97be9150bf6ff13",
+  "lines_sha256": "674f6e9224d1f5ce9fe4e022609a1f0baa9477961709696e17633dd59ebc808c",
   "open_flags": [],
-  "note": "signed final lines in room/factcheck_signoff2.json (lines 4 and 5 re-worded, 1,2,3,6 unchanged)"
+  "signoff": "room/factcheck_signoff3.json"
  }
 }

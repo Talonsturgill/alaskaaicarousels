@@ -1,0 +1,194 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f9"
+   ],
+   "issue": "FACT flag, fixed and not up for debate. The plan text for s3-b (purpose and what_it_adds_beyond_the_words) says electronic monitoring is 'a camera recording the crew at work, with no observer on board'. No signed claim supports 'no observer on board'. C69 only says EM 'is usually specifically referencing video imagery and sensors', and the killed list rules out 'The fee pays for EM cameras'. Required change: drop 'with no observer on board' and reword to 'electronic monitoring, which the plan says usually means video'. What is on screen (the camera tagged ELECTRONIC MONITORING on the gold 2027 FEE line) is supported by C68 and C69 and can stay. This is plan text only. No new spoken words.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n1",
+    "critic-swipe:s1"
+   ],
+   "issue": "The hook fails questions 2 and 3 of the hook test (0.0 to 3.0s, s1-a and the start of s1-b). Frame 0 is a trade-press rate: '1.65 PERCENT / OF EX-VESSEL VALUE' under 'OBSERVER FEE, 2027'. The stake, 'charged to Alaska buyers', means nothing to a viewer who is not a processor. The only AI cue is the small grey findbar 'FEE NOTICE AI | 1 MEANING'. It reads as interface chrome or as an answer already given, not as an open question. The voice first says 'AI' at 19.728s. A cold viewer at 3s can't name the question they are waiting on, and 'observer' and 'ex-vessel value' have no picture yet. Fix it in picture first: make the findbar read as the film's question and make it the focal element of frame 0. MAY NEED NEW SPOKEN WORDS: if the AI question or a felt stake has to be in the voice by 3s, line l1 has to change, and that reopens the voice lock and the fact signoff.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n8",
+    "critic-swipe:s3",
+    "critic-craft:c5"
+   ],
+   "issue": "In s1-b (1.76 to 5.72s, the longest shot of the opening) the 'INVOICED TO BUYERS AND PROCESSORS' card (about x 124 to 714, y 372 to 521) covers the near buyer's head, raised arm and clipboard. That turn-and-lift on 'buyers' (2.772s) is the stake character's one action (f0063, f0090, f0124, f0170). Muted, the shot reads as two still or headless figures under a banner, which puts P7, a hard fail, at risk. Move the card or restage so the action is visible. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n3",
+    "critic-swipe:s4"
+   ],
+   "issue": "From 5.72 to 16.72s (s2-a, s2-b, s3-a, s3-b, about a third of the runtime) the film plays as 'and then': the fee, its invoice date, what it pays for. Nothing on screen advances or touches the AI question. The findbar sits unchanged in f0231, f0273, f0401 and f0468, and nothing about AI moves between 1.3s and 17.09s. Both reviewers name this as the point where viewers who stayed past 3s leave. The voice links are BUT and STILL, so fix it in picture: make each beat visibly move the open question, or compress the stretch. No new words unless the director chooses to rebreak the beats.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1",
+    "critic-craft:c6"
+   ],
+   "issue": "The back half reads as a slideshow. In s4-a, s4-b, s5-b and s6-b (about 16.9 of 35.8s) no body, hand or object acts. Only text enters and the lamp swings (f0503, f0574, f0643, f0849, f1005), which is slideshow detector item 10. From s5-a at 22.4s through s6-b at 35.2s, four shots in a row are flat sheets square to the lens at one eye level under the same lamp (f0737, f0849, f0935, f1005). Each cut reads as the next slide, not a new view (R4). Picture and camera only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "issue": "C2, a hard fail. In s3-b (14.5 to 16.7s) a deckhand at the sorting table is the largest figure in frame (f0437, f0453). The plan lists characters: [] and no prop or label carries him. He never looks at or reacts to the camera that switches on under 'electronic monitoring'. Cut him, or list him in the plan and give him a reaction to the camera on its word. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "issue": "P4, a hard fail if upheld. The same swinging lamp appears in s1-b, s2-a, s3-a, s3-b, s5-a and s6-a, and the plan gives it a different carries_words in each ('Alaska buyers', 'waits', 'observers', 'partial coverage', 'project', 'NOAA intends to support'). It does nothing those words say (f0055 through f1005). It is the one thing moving in every frame and it competes with the named action. Remove it, still it, or give it a job the words name. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "issue": "C4, a hard fail if upheld. In s2-a the planned 'lifts his wrist and checks his watch' on 'bill' (6.384s) reads as a hand pressed to his head, with no watch drawn (f0206, f0231). Around 9.1 to 9.6s he returns to the f0174 rest pose during 'going out by January', a word that tells us nothing new about him (f0273, f0288). That is a timed swap. Make the gesture read and tie the return to a word, or hold the pose. Picture and timing only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n7",
+    "critic-swipe:s8"
+   ],
+   "issue": "The ending doesn't land. In s6-b the clause lands at 32.24s, the voice reads it until 34.17s, and the hard cut to frame 0 comes at 35.2s. That leaves about 1.0s of hold after the last word, the shortest long beat in the film, against 4.8s holds on the notice and the plan page. Nobody reacts to the clause, and the music's last hit (29.5s) comes before the payoff starts. The naive viewer was back at the opening card (f1072) without knowing whether the film had ended, or whether the AI project or the fee was the story. Lengthen and strengthen the payoff hold, for example with a reaction. Watch the tension with the length item (critic-swipe:s7). Picture, timing and sound.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n2",
+    "critic-swipe:s5"
+   ],
+   "issue": "Screen and voice contradict each other in s2-b (9.68 to 11.44s). 'INVOICES BY JANUARY 15TH 2028' (f0273) is followed within about 2s by the 90 px 'DUE BY FEBRUARY 15TH 2028' (f0317, f0333, f0341). The voice is still on 'January fifteenth, twenty twenty eight' and never says February, so viewers can't tell which date matters or whether the screen is correcting the narrator. Separately, the lone glove rises straight out of the sea line with no body, boat or dock, and reads as a drowning arm with no tie to the dock buyers. Picture and timing only. The February date is fact-checked (C07), so this is about presentation, not accuracy.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "fact-checker:f8"
+   ],
+   "issue": "House rule: every fact carries a claim id. The s5-a stamp 'ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE' (23.03s) rests on C72, and the s5-b '= EM' bracket (27.67s) rests on C04. Line l5's claim_ids, in both the scene plan and narration claims_by_line, list only C65 and C69. Add C72 and C04 to l5, or attach them to the stamp and embr props. Don't change the wording or the voice. Metadata only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6"
+   ],
+   "issue": "The one reveal is told three times in about 3.4s. s4-a fills 'ALEUTIAN ISLANDS SUBAREA' (21.208s), s4-b's 0.88s flash restates 'AI = ALEUTIAN ISLANDS SUBAREA' (f0649), and the s5-a stamp says it a third way (f0706). The same redundancy recurs when s6-a's 'AI TOOLS FOR EM VIDEO' (f0902) repeats the s5-b highlight a second earlier (f0837). The reveal loses its snap. The repetition is in the picture, not the voice, so this is a picture fix. Cutting or merging shots here also buys time for the ending hold.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n6"
+   ],
+   "issue": "From 23.3 to 31.3s three acronyms (NMFS, EM, NOAA) arrive within eight seconds with none spelled out (f0735, f0837, f0935). The voice says 'NOAA intends to support' while the screen says 'EM PROJECTS NMFS INTENDS TO SUPPORT', so the viewer can't tell whether these are one agency or two. Fixable on screen, for example by reconciling the board's wording with the spoken 'NOAA' or labelling the relationship. The fact checker must clear any new on-screen string. No new words needed.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "issue": "C10. No character reaches 35 percent of frame height in its key shot. Measured: the NMFS official is 28 percent (f0737) and 26 percent (f0935), the observer 24 percent (f0416), the buyers about 31 percent (f0090), and the seated buyer 17 percent (f0174). No face is larger than about 90 px, and the only close shot of a person (s2-b) is a glove. On a phone the cast read as props at the edge of a diagram. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2"
+   ],
+   "issue": "H8 in practice. In s1-a (0.0 to 1.76s) frame 0 and f0039 are the same composition. The only change is a gold sliver about 15 px wide on a 765 px bar plus a blinking caret, the creep can't be seen, and opening_first_second_motion measures 0.037. In the window where the thumb decides, it reads as a still card. The 1.65 percent scale is fact-checked as true to size, so the fix has to add visible motion without changing the sliver's proportion. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n4"
+   ],
+   "issue": "The observer is first shown at about 13s (f0389), while 'observer fee' is spoken in the first five seconds, so the viewer goes about ten seconds without a picture of what an observer is. 'Partial coverage' (f0468, s3-b) gets no picture or label that explains it. Picture or label only: show the observer earlier, or label partial coverage. Any new label needs the fact checker.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7"
+   ],
+   "issue": "L3. Plan length_s is 35.7667 and the sound check measured 35.78s, which is 0.77s over the 35s default ceiling while the 3s hold is under 70 percent. This is in tension with lengthening the payoff hold (naive-viewer:n7, critic-swipe:s8), so time has to come out elsewhere, for example from the repeated reveal (critic-swipe:s6). Timing only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5"
+   ],
+   "issue": "At 19.97s in s4-a (f0599) the findbar 'FEE NOTICE AI | 1 MEANING' sits on top of the document and covers the top of the page. Directly below it the page repeats '1 MEANING, IN FOOTNOTES' above 'AI =' and the blank, so the viewer reads the same words twice instead of the reveal. Fix the layout and the duplicate text. Picture only.",
+   "response": "",
+   "change": "",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "issue": "LAW8. The camera moves in s3-a (creep) and s3-b (truck left slow) expose the edges of the painted plate: a black strip down the left and top-left in f0345, and a dark strip on the right (x about 1050 to 1080) with a tilted plate edge at the lower left in f0437 and f0453. The moves read as a still slid around, not a camera in a space. Picture only (overscan the plate or constrain the move).",
+   "response": "",
+   "change": "",
+   "reason": ""
+  }
+ ],
+ "dropped": [],
+ "decision_log": [
+  "moderator: 30 notes from 4 reviewers merged into 19 items. Duplicates were merged with every role:id kept. No note was dropped, because every note cites frames, timestamps or plan fields.",
+  "moderator: fact-checker:f9 (FACT) is carried unchanged and isn't open to debate. fact-checker:f8 (HOUSE) is carried unchanged.",
+  "moderator: earlier fact flags f6 and f7 are reported FIXED by the fact checker. No action needed.",
+  "moderator: no strict rerun. The panel returned 30 notes on the first look, so the agreement isn't suspicious.",
+  "moderator: the voice is locked and signed. Only the hook item (naive-viewer:n1, critic-swipe:s1) is marked as possibly needing new spoken words. Every other item can be fixed in picture, timing, sound or plan metadata.",
+  "moderator: watch the tension between the payoff hold (n7/s8) and the length ceiling (s7). The repeated reveal (s6) is the obvious place to recover time.",
+  "moderator, observed for the fact checker and not a note: narration claims_by_line differs from the scene plan's claim_ids on l2 (C07 is missing from narration) and l4 (C01 is missing from narration). Reconcile these together with the f8 fix."
+ ]
+}

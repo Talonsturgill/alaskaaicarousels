@@ -1,0 +1,110 @@
+{
+ "lines": [
+  "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+  "Yet every site they tried on it cut the risk of a blackout.",
+  "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+  "Five methods all land near point six one, and chance is point five.",
+  "Still, on a separate grid, a graph model learned how bad an outage gets and scored point nine four.",
+  "But the authors call these early results, a reason to test graph models next."
+ ],
+ "hook_options": [
+  "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+  "One blackout study modeling an Alaska grid finds a new site's location can change its benefit nearly threefold.",
+  "One site's blackout benefit can be nearly threefold another's, in a model based on the Alaska Railbelt."
+ ],
+ "hook_who": "Railbelt",
+ "hook_stake": "blackout",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.6
+ ],
+ "claims_by_line": [
+  [
+   "C05",
+   "C06"
+  ],
+  [
+   "C05",
+   "C06"
+  ],
+  [
+   "C08",
+   "C09",
+   "C14"
+  ],
+  [
+   "C09",
+   "C14"
+  ],
+  [
+   "C10"
+  ],
+  [
+   "C12"
+  ]
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {},
+ "fact_check": {
+  "by": "fact-checker",
+  "status": "signed",
+  "signed_on": "2026-12-30",
+  "lines_sha256": "63633b38032ce1cdd76fe4af67ac2c13550c5f6a2ac4680f64c9ab36a1723163",
+  "open_flags": [],
+  "final_lines": [
+   "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+   "Yet every site they tried on it cut the risk of a blackout.",
+   "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+   "Five methods all land near point six one, and chance is point five.",
+   "Still, on a separate grid, a graph model learned how bad an outage gets and scored point nine four.",
+   "But the authors call these early results, a reason to test graph models next."
+  ],
+  "claims_by_final_line": [
+   [
+    "C05",
+    "C06"
+   ],
+   [
+    "C05",
+    "C06"
+   ],
+   [
+    "C08",
+    "C09",
+    "C14"
+   ],
+   [
+    "C09",
+    "C14"
+   ],
+   [
+    "C10"
+   ],
+   [
+    "C12"
+   ]
+  ],
+  "word_counts": [
+   19,
+   13,
+   17,
+   13,
+   19,
+   14
+  ],
+  "word_total": 95,
+  "notes": [
+   "L1 CHANGED. Proposed 'can shift the gain' left 'gain' open to a power or megawatt reading, which would say the power gained varies by site, and the source says the BENEFIT varies (C06 'the benefit varies nearly threefold with location'). 'the drop in risk' fixes the meaning with short words. 'shows' became 'finds' because this is a model result (C05, C12). 'blackout model based on the Railbelt' matches C05 'the OPA model on a 1102-bus grid based on the Alaska Railbelt' and never calls it the real Railbelt grid (killed item 4). 'where you add power' is C05's candidate generation sites. Railbelt is word 7, the number 'One' is word 1, 'nearly threefold' is the source's phrase (C06).",
+   "L2 SIGNED as proposed. 'every site they tried on it cut the risk' matches C06 'Every site lowers risk' and C05 'rank candidate sites by blackout risk'. 'on it' scopes the result to the model.",
+   "L3 SIGNED with 'a bit better'. 0.61 against chance at 0.5 (C09, C14) and the paper's 'close to unpredictable' support 'a bit better' at least as well as 'somewhat better'. The line names no grid, so it does not claim the 0.61 test ran on the Railbelt model (killed item 2). Keep any on-screen text for this beat free of the Railbelt label too.",
+   "L4 SIGNED as proposed. 'land near point six one' is C09 'five methods cluster near AUROC 0.61'. 'chance is point five' is C14. Remark, not a flag: the 0.71 measured ceiling (C09) is left out. That is fair, since the paper itself calls spread close to unpredictable, but the deck or caption may carry it.",
+   "L5 SIGNED as proposed. 'on a separate grid' keeps 0.94 off the Railbelt model (C10, killed item 1). 'a graph model' is the graph neural network only, not machine learning in general (C10, C11). 'how bad an outage gets' is a fair plain rendering of C10 'What it costs is more learnable'. On-screen text for this beat should say '800-bus grid' (C10 note).",
+   "L6 CHANGED. 'early work' moved off the source, which calls the RESULTS preliminary (C12 'These preliminary results motivate testing graph surrogates'), and 'call it' after line 5 would point at the graph model alone. 'call these early results' is the gloss C12's notes allow and covers every result. 'a reason to test graph models next' fairly renders 'motivate testing graph surrogates'.",
+   "Totals 95 words over six lines, every line 13 to 19 words. No colons, dashes or banned words. lines_sha256 left blank for the producer to compute over final_lines."
+  ]
+ }
+}

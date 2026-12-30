@@ -1,0 +1,108 @@
+{
+  "slide": 7,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "THE CLAUSE",
+    "\"Pending availability",
+    "of staff resources.\"",
+    "That clause leads the plan's list of all five projects, the AI one included. The prices are set to the cent. The AI project waits on staff.",
+    "What is set fits on one card.",
+    "KODIAK",
+    "07 / 09",
+    "57°47'N 152°24'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "Kodiak Island plaster relief model (akthree, DEM at 6x)",
+      "where": "x 0-1080, y 620-1350",
+      "why": "It is the best-modelled thing on the frame and its CRAFT PLAN modelling survived the build. Matte plaster material, lit northwest faces with shadow-mapped lee valleys falling to the southeast, cast shadows ridge over ridge (tiles r2c1, r2c2, r3c1), and the far sea fogged to plate black. Two weaknesses are logged as issues. The far coast at y 620 is as crisp as the near ground, so the island gets no aerial perspective. And at 6x the mid-island reads as an even egg-crate of same-size mounds, not a ridge hierarchy (r3c1 x 0-540, y 900-1130)."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 0-280, y 1000-1200 (left near coast) and x 905-1080, y 1242-1350 (bottom-right blob)",
+      "why": "Field 4a promises the near coast and its waterline grooves defocused by depth of field as they run off the left, right and bottom edges. In tile r3c1 the left near coast (x 0-280, y 1100-1150) and its rim are sharp. The only defocus on the frame is one bright smudged lobe of land in the bottom-right corner (x 905-1080, y 1242-1350), and it reads as a stray blur, not a lens falloff. The band does carry modelled tone and an event, but the promised depth of field didn't survive the build."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 780-995, y 1267-1312; x 85-275, y 1277-1307; x 330-418, y 1092-1137; x 600-665, y 1045-1110; x 50-125, y 595-638 and 1267-1275",
+      "why": "Read all six tiles. (1) Reserve edge: the coordinates footer sits on a hard dark rounded rectangle that cuts straight into the blurred bright land (r3c2, x 780-995, y 1267-1312). This is showrunner note 1 and it's unresolved. A fainter box also stops the grooves around alaskaaihq.com (r3c1, x 85-275, y 1277-1307). (2) Mesh holes: a lake-shaped hole shows the sea plate and its groove rings through inland terrain (r3c1, x 330-418, y 1092-1137), and black specks are scattered across the lowlands (r3c2, x 600-665, y 1045-1110 and x 867-885, y 1192-1225). They read as dirt, not landforms. (3) The dashed pending ring breaks into stray glyph-like stubs, a '(' and a 'v', at x 60-125, y 595-638 (r2c1), with a '^' kink at x 50-80, y 1267-1275 (r3c1) and a '>' kink at x 1040-1080, y 795-840 (r2c2). These are self-intersections of the offset curve. I found no banding in the fog and no upscale blur on the akthree output."
+    }
+  },
+  "checklist_results": [
+    {"item": "AKT.snapshot(R).ok true; no black frame", "pass": true},
+    {"item": "the quote sits on near-black fog, no relief or groove under any text rect", "pass": true},
+    {"item": "ridges lit on northwest faces, lee valleys in shadow", "pass": true},
+    {"item": "the near coast is defocused, the island centre sharp", "pass": false},
+    {"item": "the gold isoline registers on Kodiak's coast within 3 px (as the stated 1.65 offset contour; it runs parallel to the coast with no drift)", "pass": true},
+    {"item": "the dashed silver ring is visible and reads as dashed at 432 px", "pass": true},
+    {"item": "quote headline at the given breaks, straight quotes (two lines per showrunner note 6, superseding the checklist's stale 'three lines')", "pass": true},
+    {"item": "showrunner note 6: headline breaks 'Pending availability / of staff resources.'", "pass": true},
+    {"item": "showrunner note 6: slab edge at the lower right checked and clean", "pass": false},
+    {"item": "showrunner note 1: no visible knockout rectangle", "pass": false},
+    {"item": "layout map: relief fills y 750-1350, quiet zone y 110-720 intact", "pass": false},
+    {"item": "needle drawn at the frame's lower right", "pass": false},
+    {"item": "brand: no em/en dashes, no emojis, straight quotes by codepoint (census: U+0022 x2 Manrope, U+0027 x2 JetBrains Mono, U+0027 x1 Manrope drawn slanted), counter 07 / 09 correct", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "bottom-right corner, x 905-1080, y 1242-1350 (tile r3c2)",
+      "problem": "A bright, heavily blurred lobe of near-coast land fills the corner, crosses the neatline, and sits under and beside the coordinates footer. It is the brightest value in the lower band and pulls the eye off the focal ridge at (560, 860). This is the 'slab edge at the lower right' showrunner note 6 asked about, and it isn't fixed. The gold isoline also dips out under the footer and reappears at x 880, y 1310-1350.",
+      "fix": "Pan the camera so this lobe falls outside the frame: raise the lookAt target about 8 km south (z +8) or yaw the bearing from 225 to about 230. Alternatively, multiply the relief colour by a vignette term below y 1220 and right of x 900 (fade toward #03070C over 120 px) in the grade pass. Clip the SVG gold isoline to the neatline rect so it doesn't run under the footer."
+    },
+    {
+      "severity": "major",
+      "where": "left and bottom near coast, x 0-280, y 1000-1200 (tile r3c1); whole lower band",
+      "problem": "Field 4a and the checklist promise the near coast defocused by depth of field as it runs off the left, right and bottom edges. The left near coast and its groove rim render sharp. The depth-of-field blur only shows on the corner lobe, so the depth cue the plan earns this frame with is missing.",
+      "fix": "In the two-pass depth blur, key the circle of confusion to view distance, not screen region: CoC = clamp((120 - d_km) / 30, 0, 1) * 6 px at design scale (12 device px), applied to relief and sea alike. Check that the depth buffer is read after the relief pass so the near land at d < 120 km actually blurs. Confirm on the r3c1 crop that the coast rim at x 0-280, y 1100-1150 softens about 6 px."
+    },
+    {
+      "severity": "major",
+      "where": "coordinates footer x 780-995, y 1267-1312; site fixture x 85-275, y 1277-1307",
+      "problem": "Showrunner note 1 is unresolved on this slide. '57°47'N 152°24'W' sits on a hard, dark, round-cornered plate that reads as a black box punched into the bright land, and a faint box also stops the grooves around 'alaskaaihq.com'.",
+      "fix": "Replace the rectangular canvasLabel plate with a glyph-dilated mask. Dilate the text alpha by 10 design px, then feather it with a 14 px Gaussian, and use it to scale the waterline texture alpha and relief luminance down by 0.7, not to fill a box. If the bright land lobe is moved out of the corner (issue 1), the footer can sit on fog with no plate at all."
+    },
+    {
+      "severity": "major",
+      "where": "inland holes and specks: x 330-418, y 1092-1137 (r3c1); x 600-665, y 1045-1110 and x 867-885, y 1192-1225 (r3c2)",
+      "problem": "The terrain mesh has holes. A lake-shaped cut shows the sea plate and concentric waterline grooves through inland ground, and scattered black specks dot the lowlands. They read as dirt or mesh tears, not landforms.",
+      "fix": "Before building the PlaneGeometry, clamp DEM nodata and sub-zero cells that lie inside the coast polygon to max(h, 0.02 km), so the sea plate can't show through. Or fill nodata with a 3x3 median. Also exclude interior lake rings from the waterline CanvasTexture by masking grooves to cells outside the coastline polygon."
+    },
+    {
+      "severity": "major",
+      "where": "relief top edge and gold isoline at y 620, under the loop line (baseline about y 595); quiet zone y 110-720",
+      "problem": "The layout map puts the far coast at y 750 and reserves the fog band y 110-720 as the quiet zone. As rendered, the island's far coast and the gold isoline rise to about y 620, about 25 px under 'What is set fits on one card.', so the loop line crowds the art and the island centre sits near y 985, not 880.",
+      "fix": "Restore the camera math in field 5. Check that setViewOffset is shifting the principal point by the planned 205 px at design scale, which means 410 device px at supersample 2. It looks applied at the wrong scale. Or lower the camera pitch target so the far coast lands at y 740 or below. Re-sample to confirm the island top is at y 750 or below."
+    },
+    {
+      "severity": "polish",
+      "where": "dashed pending ring: x 60-125, y 595-638; x 50-80, y 1267-1275; x 1040-1080, y 795-840",
+      "problem": "The ring's offset curve self-intersects, leaving stray '(' and 'v' stubs and sharp '^' and '>' kinks that read as glitch marks.",
+      "fix": "Smooth the 40th-waterline polyline before projecting it: run a Chaikin pass twice and remove loops under 40 px perimeter. Then restart the 12-on-12 dash with stroke-dashoffset so no dash fragment shorter than 6 px survives."
+    },
+    {
+      "severity": "polish",
+      "where": "relief interior, x 0-1080, y 900-1130",
+      "problem": "At 6x the mid-island reads as an even field of same-size mounds, with little ridge hierarchy or fjord structure, and the far coast (y 620-700) has the same contrast as the near ground, so there is no aerial falloff on the land.",
+      "fix": "Drop exaggeration to 4x, and blur the DEM by sigma 1 cell before displacement to suppress z10 speckle mounds. Let FogExp2 reach the land by moving the camera back to 170 km, or add a height-independent distance tint, so the far coast lifts about 15 percent toward #03070C."
+    },
+    {
+      "severity": "polish",
+      "where": "projected north needle, x 935-1010, y 625-650",
+      "problem": "The dossier puts the needle at the frame's lower right, but it renders upper right, floating over fog beside the ring.",
+      "fix": "Move the needle anchor to about (960, 1220), on fog once the corner lobe is cleared, or record the move in BUILD RECONCILIATION."
+    }
+  ],
+  "strengths": [
+    "Headline now breaks 'Pending availability / of staff resources.' in two lines and sits on true plate-black fog with no groove under any text rect (tiles r1c1, r1c2).",
+    "Plaster relief has real lit faces, lee valleys and cast shadows from one northwest light. It's the deck's best object and the thumb's scroll-stopper.",
+    "The gold budget is held to the single 1.65 offset isoline, which tracks the coast cleanly and reads at 432 px.",
+    "The KODIAK point and leader are clean and correctly placed on the northeast coast.",
+    "The thumb reads in one glance: quote, body, then the island."
+  ],
+  "score_0_10": 7.2
+}

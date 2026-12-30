@@ -1,0 +1,100 @@
+{
+  "slide": 7,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "THE CLAUSE",
+    "\"Pending availability",
+    "of staff resources.\"",
+    "That clause leads the plan's list of all five projects, the AI one included. The prices are set to the cent. The AI project waits on staff.",
+    "What is set fits on one card.",
+    "KODIAK",
+    "07 / 09",
+    "57°47'N 152°24'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "Kodiak Island plaster relief model (akthree, z10 DEM at 6x)",
+      "where": "x 0-1080, y 728-1120 (island), plus the defocused near lobe at x 870-1080, y 1120-1320",
+      "why": "It's still the best-modelled thing on the frame, and the CRAFT PLAN modelling survived the rebuild: matte plaster, lit northwest faces, shadow-mapped lee valleys falling southeast, ridge-over-ridge occlusion (tiles r2c1, r2c2, r3c1, r3c2), and the far coast now lifts slightly into fog. The mid-island still reads as an even egg-crate of same-size mounds (r3c1 x 0-540, y 900-1040). That's logged as polish, not a no."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "The band now renders what 4a promised. The near island runs off the left and right edges, and the near coast at the bottom right goes soft under depth of field as a blurred headland (r3c2, x 880-1080, y 1120-1320). The waterline grooves bend around the inlets and soften toward the bottom edge (r3c1 and r3c2, y 1110-1290), and the gold isoline wraps the coast. The left-third sea field at x 60-780, y 1130-1280 is dark, but the plan put it there (the near coast at y 1088 in field 5), and the dashed ring crosses it, so it isn't eventless. The defocus at the left edge (x 0-60, y 918-1030) is still mild compared with the right."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 415-540, y 1210-1290 (tile r3c1, crop px 830-1080 by 620-780)",
+      "why": "I read all six tiles. At 100 percent, faint vertical striations run down the sea just left of the defocused lobe, where the dashed ring turns vertical toward the footer neatline. This is the depth blur bleeding along one axis at a depth step, a stripe where a smooth sea surface was meant. Everything else is clean: no knockout plates, no banding in the fog (r1c1, r1c2), no upscale blur on the relief, and the mesh holes are gone (only two sub-3 px specks at x 635-655, y 992-1000, r3c2, which no reader will see)."
+    }
+  },
+  "checklist_results": [
+    {"item": "AKT.snapshot(R).ok true; no black frame", "pass": true},
+    {"item": "the quote sits on near-black fog, no relief or groove under any text rect", "pass": true},
+    {"item": "ridges lit on northwest faces, lee valleys in shadow", "pass": true},
+    {"item": "the near coast is defocused, the island centre sharp", "pass": true},
+    {"item": "the gold isoline registers on Kodiak's coast within 3 px", "pass": true},
+    {"item": "the dashed silver ring is visible and reads as dashed at 432 px", "pass": true},
+    {"item": "quote headline at the given breaks (two lines per showrunner note 6), straight quotes", "pass": true},
+    {"item": "showrunner note 1: no visible knockout rectangle", "pass": true},
+    {"item": "showrunner note 6: headline breaks 'Pending availability / of staff resources.'", "pass": true},
+    {"item": "showrunner note 6: slab edge at the lower right checked; now a soft defocused headland, no hard edge", "pass": true},
+    {"item": "layout map: relief starts at y 750 or below, quiet zone y 110-720 intact (relief top about y 728, ring top about y 692)", "pass": true},
+    {"item": "needle drawn at the frame's lower right", "pass": false},
+    {"item": "KODIAK label legible on its own knockout (type spec 10)", "pass": false},
+    {"item": "brand: no em/en dashes, no emojis, straight quotes by codepoint (census: U+0022 x2 Manrope, U+0027 x2 JetBrains Mono, U+0027 x1 Manrope drawn slanted), counter 07 / 09 correct", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "KODIAK place label, x 625-725, y 737-757 (tile r2c2)",
+      "problem": "The dashed silver ring runs straight through 'KODIAK', striking across the O and D at mid-height. A reader sees it at full size and at the thumb, and it's the only place name on the frame. Type spec 10 calls for the label on an AK.canvasLabel knockout, which the rebuild dropped along with the plates.",
+      "fix": "Clip the dashed ring path under the label: in the ring SVG, add a mask whose black rect is the label's text bbox padded 6 design px, so the ring breaks cleanly around the word with no plate. Or move the label anchor up 34 px (baseline about y 712) so it sits above the ring on fog, and lengthen the leader to match. Worth one more round: yes, a small code change and a visible defect."
+    },
+    {
+      "severity": "major",
+      "where": "sea left of the defocused lobe, x 415-540, y 1210-1290 (tile r3c1)",
+      "problem": "Faint vertical stripes run down the sea at the depth step beside the blurred near lobe. The separable depth-of-field pass bleeds the lobe's brightness vertically where the circle of confusion jumps. This is cause d, and a sharp-eyed reader sees a curtain-like smear next to the footer.",
+      "fix": "In the two-pass depth blur, blur the CoC buffer itself (a 9 px Gaussian at design scale) before using it, so CoC varies smoothly across the depth edge. Also weight each tap by its own CoC (scatter-as-gather) so in-focus sea doesn't take in bright out-of-focus samples. Re-check r3c1 at crop px 830-1080 by 620-780. Worth one more round: yes, it rides along with the label fix."
+    },
+    {
+      "severity": "polish",
+      "where": "dashed pending ring: x 55-95, y 725-740 (r2c1); x 340-360, y 700-718 (r2c1); x 1012-1022, y 838-852 (r2c2); a hard corner at x 140, y 1146 (r3c1); a vertical spur at x 520-540, y 1205-1290 (r3c1)",
+      "problem": "Unresolved from round 1. The offset curve still self-intersects into short '(' and '~' stubs at the left neatline and near x 350, with a sharp kink at the lower left. Its closing leg now drops as a vertical dashed spur straight into the footer neatline, which reads as a stray mark, not a ring.",
+      "fix": "Smooth the 40th-waterline polyline with two Chaikin passes and drop loops under 40 px perimeter before projecting. Restart the 12-on-12 dash so no fragment under 6 px survives. Clip the ring to the neatline rect inset 24 px so it fades out before the footer instead of dropping into it. Worth one more round: only if the round is happening anyway."
+    },
+    {
+      "severity": "polish",
+      "where": "projected north needle, x 930-1005, y 630-650 (r2c2)",
+      "problem": "Unresolved from round 1. The needle still floats top right on fog, and the perspective foreshortening squashes it into a sideways dart that reads as pointing left, not north. The dossier puts it at the lower right.",
+      "fix": "Anchor the needle at about (960, 1230), over the defocused lobe's dark margin, and draw it unprojected (a vertical 40 px needle rotated by the projected north's screen angle). Or record the upper-right placement in BUILD RECONCILIATION. Worth one more round: only alongside the majors."
+    },
+    {
+      "severity": "polish",
+      "where": "relief interior, x 0-1080, y 880-1040",
+      "problem": "At 6x the mid-island still reads as an even field of same-size mounds, with little ridge or fjord hierarchy. This is unchanged from round 1.",
+      "fix": "Blur the DEM by sigma 1 cell before displacement and drop exaggeration to 4x. Not worth a round on its own."
+    }
+  ],
+  "round1_majors_status": [
+    {"round1": "bright blurred lobe in the bottom-right corner under the footer", "status": "resolved", "note": "It now reads as a soft defocused near headland that bleeds off the right and bottom as 4a allows. The footer sits clear of it, and the gold isoline is clipped to the neatline."},
+    {"round1": "near coast not defocused, depth of field missing", "status": "resolved, with a residue", "note": "The bottom-right near coast and the lower grooves soften. The left run-off is only mildly soft, and the blur leaves the vertical stripe artifact logged above."},
+    {"round1": "coordinates footer and site fixture on hard dark plates (showrunner note 1)", "status": "resolved", "note": "There are no plates. Both fixtures sit on fog with clean neatline gaps (r3c1, r3c2)."},
+    {"round1": "terrain mesh holes and black specks", "status": "resolved", "note": "The lake hole is gone. Two sub-3 px specks remain at x 635-655, y 992-1000, which no reader will see."},
+    {"round1": "relief rising to y 620 and crowding the loop line, quiet zone broken", "status": "resolved", "note": "The relief top now sits at about y 728, and the loop baseline at about y 590 has about 100 px of fog under it. The ring top at about y 692 sits inside the quiet zone, which is acceptable."}
+  ],
+  "strengths": [
+    "Headline breaks 'Pending availability / of staff resources.' in two lines on true plate-black fog, with no groove or plate under any text (r1c1, r1c2).",
+    "The plaster relief has real lit faces, lee valleys and cast shadows from one northwest light. It's the deck's best object and the thumb's scroll-stopper.",
+    "The new camera gives the loop line real breathing room, and the island now starts below the quiet zone.",
+    "The bottom-right near coast now reads as a long-lens defocus, which is exactly the reference intent.",
+    "The gold budget is held to the single isoline, which tracks the coast, respects relief occlusion and is clipped to the neatline.",
+    "The footer and site fixtures sit cleanly on fog with neatline gaps and no plates.",
+    "The thumb reads in one glance: quote, body, then the island."
+  ],
+  "score_0_10": 8.1
+}

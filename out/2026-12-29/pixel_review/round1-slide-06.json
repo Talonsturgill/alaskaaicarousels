@@ -1,0 +1,89 @@
+{
+  "slide": 6,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "06 / 09",
+    "KODIAK ISLAND",
+    "\"Scaling AI tools to Modernize Data Collections",
+    "and Analytical Practices of",
+    "Electronic Monitoring Videos\"",
+    "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.",
+    "Read the clause in front of the list.",
+    "AI TOOLS FOR EM VIDEO",
+    "100 KM",
+    "alaskaaihq.com",
+    "56°30'N 153°00'W"
+  ],
+  "transcription_diffs": [
+    {"expected": "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027 (storyboard field 2)", "rendered": "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the open Gulf sea field south and east of Kodiak, with waterlines fading out and stepped isobaths below, about 70 percent of the frame",
+      "where": "x 0 to 1080, y 150 to 1350",
+      "why": "The best-modelled thing on the frame is Kodiak's land plate (hillshade, lee, gold hairline; r1c1), but that is not the largest object. The sea field the CRAFT PLAN names shows lit grooves only near the coast (r1c1), and from about y 450 down it is near-flat plate black. The 'stepped depth tints' named in the reconciliation can't be told apart from one another at 100 percent (r3c1, r3c2), and the isobath hairlines sit at about 0.15 visible contrast. The largest object is effectively a flat fill with faint lines."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 900 to 1350, and the upper-right field x 620 to 1080, y 150 to 600",
+      "why": "4a declares the breather, so a quiet band is allowed, but 4a (as reconciled) still promises 'lit line-work with real tone'. What renders is flat near-black with faint isobath hairlines. The depth-tint steps are not perceptible, and at the 432 px thumb the lower 40 percent reads as the empty dark that showrunner note 5 flagged. The seamount rings and the five legend rings are the only events. Outside the declared quiet zone, the upper-right block (x 620 to 1080, y 150 to 600) is also more than 150 px of eventless dark."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c2 x 630 to 865, y 505 to 615; r2c1 and r3c1 x 0 to 540, y 750 to 1050; r1c1 Kodiak hillshade x 0 to 420, y 0 to 300",
+      "why": "Read all six tiles. (1) A loose parallelogram patch of diagonal waterline fragments survives in the knockout fringe right of 'Practices of' (r2c2, about x 630 to 865, y 505 to 615). It reads as a stray hatch swatch, a reserve-edge artifact. (2) In the lower left (r2c1 bottom, r3c1 top), the fading waterline field (a fine diagonal pitch) runs straight across the isobath hairlines, a different line system at a different pitch, so the two meet as a seam and the marks run across the isobath forms. (3) The Kodiak hillshade is lumpy and soft, like a bicubic upsample of the z7 grid (r1c1), with visible blob relief instead of ridge structure."
+    }
+  },
+  "checklist_results": [
+    {"item": "quote verbatim, straight double quotes, three lines at the given breaks", "pass": true},
+    {"item": "exactly five rings, the same size and state, none gold", "pass": true},
+    {"item": "Kodiak Island's land plate runs off the top and left edges with hillshade and lee", "pass": true},
+    {"item": "waterline alpha visibly falls to near nothing toward the bottom right", "pass": true},
+    {"item": "gold appears only as the 1 px hairline isoline", "pass": true},
+    {"item": "data-breather set on the body (not verifiable from pixels; not checked)", "pass": false},
+    {"item": "no groove inside the reconciled glyph halo of any text rect", "pass": false},
+    {"item": "showrunner note 5: lower 40 percent carries modelled tone, not a void", "pass": false},
+    {"item": "counter 06 / 09 correct; no em or en dash; no emoji; straight quotes by census (U+0022 in Manrope)", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "lower band, y 800 to 1350",
+      "problem": "The depth tints the reconciliation promises can't be seen. The band is flat near-black with faint hairlines, so the breather reads as a void at the thumb and showrunner note 5 is not resolved.",
+      "fix": "Make the stepped tints legible. Ramp the fill from #0B1824 on the shelf (above -200 m) to #03070C at -5250 m, so each step is at least 1.5 L* apart. Raise the isobath hairlines from 0.4 to 0.6 alpha at 0.75 px, and give each one a 0.5 px #DCE6EC lip offset toward az 315 at 0.25 alpha, so the band reads as lit engraved line-work with real tone. Keep the quiet character by leaving the seamount rings as the only closed forms."
+    },
+    {
+      "severity": "major",
+      "where": "upper-right field, x 620 to 1080, y 150 to 600",
+      "problem": "More than 150 px of eventless dark outside the declared quiet zone (the middle band). Kodiak's eastern waterlines fade out by about x 620, so the dossier's tease 'Kodiak's eastern waterlines run off right' does not render.",
+      "fix": "For this slide, slow the waterline alpha falloff along the east: use alpha 0.30 at line 1 falling to 0.08 at line 100 (not 0.04) for isolines whose mean x is over 500. Or extend the isobath tint field up to y 150 on the right side, so lit lines reach the right edge above the quote."
+    },
+    {
+      "severity": "major",
+      "where": "knockout fringe right of 'Practices of', x 630 to 865, y 505 to 615; lower left x 0 to 540, y 750 to 1050",
+      "problem": "A stray patch of diagonal waterline fragments sits inside the quote's halo fade, and in the lower left the fading waterline pitch crosses the isobath hairlines, leaving a seam between two line systems.",
+      "fix": "Clip the waterline layer to distance at most 100 x 6 px from the coast and hard-stop it at alpha < 0.05, so no sub-threshold fragments survive the noise-edged fade. Mask the isobath layer by (1 - waterline coverage) over a 60 px blend, so only one system is visible at any point."
+    },
+    {
+      "severity": "major",
+      "where": "quote line 1, right end",
+      "problem": "'Collections' ends at about x 989 design. That is past the x 984 text column (legibility law 1) and well over the dossier's 820 px max quote width.",
+      "fix": "Set AK.fitText for the quote to max width 820 with the 42 to 48 range. At 44 px, line 1 should end near x 940. Keep the hand breaks."
+    },
+    {
+      "severity": "polish",
+      "where": "Kodiak hillshade, x 0 to 420, y 0 to 450",
+      "problem": "The relief is lumpy and soft, like a z7 upsample. The ridges read as blobs.",
+      "fix": "Sample the hillshade for the island from ak-kodiak-dem (z10, already loaded by 07) instead of ak-npacific-dem, keeping z-factor 3 and az 315, el 35."
+    }
+  ],
+  "strengths": [
+    "The Kodiak land plate with its 1 px gold hairline and lit coast is the frame's best craft. It runs off the top and left edges as planned.",
+    "The quote is verbatim, light-weight and fully legible at the 432 px thumb. The five equal silver rings are set exactly per C67, with the fifth labelled.",
+    "The knockout around the quote and label follows the glyphs, with no visible rectangle (showrunner note 1 is resolved on this frame).",
+    "Gold discipline: hairline only, never on the rings or the label."
+  ],
+  "score_0_10": 5.5
+}

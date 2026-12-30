@@ -1,6 +1,6 @@
 CRAFT LINES, slide 06 (from the storyboard; answer frame_causes against these)
-  primary mark-making: contour waterlines thinning to open Gulf water (BREATHER)
-  largest object, and how the plan models it: the waterline field south of Kodiak Island, grooves lit toward the key, alpha falling to 0.04 at line 100 so the sea goes quiet, Kodiak's land plate in hillshade at the top left
+  primary mark-making: waterlines thinning to open Gulf water, the lower 40 percent quiet sea
+  largest object, and how the plan models it: round 2: quote width 860 px, inside the text column. Land and waterlines come from the Kodiak DEM over the North Pacific DEM; 180 waterlines fading 0.34 to 0.08 hand off to stepped depth tints between the isobaths (-200, -1000, -2000, -3000, then every 250 m to -5250 m) over y 680 to 830, so no seam. Tints run rgb(22,37,51) to rgb(5,10,16); each isobath carries a floor shadow, a 0.75 px hairline and a 0.5 px lit lip, so the floor reads as stepped. Five rings and the needle unchanged (asserts 270 / 5 / 1 pass). Knockout module v2, line layer only, with a hard alpha floor so no faint fragments remain
   lower third (field 4a): BREATHER, the deck needs a rest after three dense frames and before the verdict on 07: the bottom band is the open Gulf's waterline field at its quietest, grooves 60 to 100 off Kodiak's coast with lit lips at alpha 0.12 falling to 0.04, so the band is lit line-work with real tone, carrying the five hollow rings of the legend strip; `data-breather` is set on the slide body.
   masterful depth frame: no
   native crops, 100 percent (Read every tile before answering cause d; regions in design px):

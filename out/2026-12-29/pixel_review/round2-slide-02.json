@@ -1,0 +1,101 @@
+{
+  "slide": 2,
+  "round": 2,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "02 / 09",
+    "2027 STANDARD PRICES",
+    "Halibut $9.05.",
+    "Sablefish $2.33.",
+    "Those are the 2027 Alaska-wide standard prices",
+    "for the observer fee. Halibut is priced by headed",
+    "and gutted weight, sablefish by round weight.",
+    "They take effect January 1st, 2027. The bill doesn't.",
+    "UNIMAK ISLAND",
+    "SHISHALDIN VOLCANO",
+    "100 KM",
+    "alaskaaihq.com",
+    "54°46'N 164°11'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the Alaska Peninsula's west end, x 630 to 1080, y 600 to 950, larger than Unimak (x 330 to 625, y 830 to 1005)",
+      "where": "x 630 to 1080, y 600 to 950 (tile r2c2)",
+      "why": "Unimak itself is now well modelled. In r3c1 the burin lines follow the contours, go dark and dense in the lee, open on lit northwest faces, and Shishaldin's summit is the brightest land point. But the largest object on the frame is still the Peninsula, and it is rendered as a soft, blurred hillshade with faint lines. It is the least crisp land on the frame, not the best modelled. The gold isoline still loops through its lagoons (x 860 to 1080, y 760 to 960), which makes it the busiest region."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "The band holds Unimak's engraved south half with the lit summit, the Krenitzin islands engraved and lifted on a dark rim at the bottom left (x 0 to 360, y 1015 to 1110), the islet south of Isanotski, and the groove field running to the bottom and right edges. There is tone and events throughout."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c2 x 630 to 1080, y 600 to 950; r3c2 x 720 to 760, y 950 to 990; r2c2 x 1020 to 1024, y 600 to 900",
+      "why": "Upscale blur. The Peninsula's relief at 100 percent is a soft smeared raster under crisp coast and gold strokes (r2c2), and the contrast with Unimak's sharp lay makes it read as out of focus, not as quiet. The small waterline ring at r3c2 (about x 720 to 760, y 950 to 990) is faceted into straight segments. The right neatline is still drawn faintly through the Peninsula land. The text knockouts are clean now (r1c1, r1c2, r2c1)."
+    }
+  },
+  "round1_majors": [
+    {"issue": "UNIMAK ISLAND label crossed by coast and gold", "resolved": "partly", "note": "The label has moved above the coast, but the gold isoline still runs about 6 to 8 px under 'ISLAND' (design x 470 to 575, y 836 to 842; tiles r2c1 and r2c2), inside the 28 px law."},
+    {"issue": "white-line intaglio does not model the land; Shishaldin a dark pinch", "resolved": true, "note": "On Unimak the lay follows the contours, darkens in the lee and opens on lit faces, and the summit is the brightest point with its triangle. It renders as dark lines on a lit plate, not white-line, but it models the form."},
+    {"issue": "Peninsula mass dominates and its lagoons pull the eye", "resolved": false, "note": "It is tonally quieter, but it is still the largest mass, softened by blur rather than coarsened. The gold still curls through the lagoon holes."},
+    {"issue": "knockouts read as dark stepped rectangles", "resolved": true, "note": "Soft wide fades round headline, body and loop. A faint lozenge is still behind the fixtures (polish)."}
+  ],
+  "checklist_results": [
+    {"item": "headline in two lines, Halibut $9.05. / Sablefish $2.33., within 20 percent in length", "pass": true},
+    {"item": "no \"per pound\" anywhere on the frame", "pass": true},
+    {"item": "the burin lay visibly swells on lit northwest faces and thins in lee", "pass": true},
+    {"item": "Shishaldin's summit is the brightest land point", "pass": true},
+    {"item": "the gold isoline is open only at the right edge", "pass": true},
+    {"item": "the loop line is the last text line and reads at 432 px", "pass": true},
+    {"item": "no groove or burin line inside 28 px of any text rect", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "UNIMAK ISLAND label x 365 to 575, cap-top about y 812, baseline about y 830; gold path about y 836 to 842 beneath 'ISLAND'",
+      "problem": "The gold isoline runs about 6 to 8 px under the label like an underline, inside the 28 px knockout law. It still reads as touching at full size.",
+      "fix": "Raise the label so its cap-top sits at y 784 (rect bottom at or above y 806), or mask the gold path with an SVG <mask> made from the label rect dilated 28 px. Assert that the minimum distance from the gold path to every label rect is at least 28 px."
+    },
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "SHISHALDIN VOLCANO label x 380 to 677, y 1035 to 1057",
+      "problem": "The label sits about 12 to 15 px under the gold isoline and coast above it (about y 1020), and its right end sits about 15 px from the islet at x 692 to 780, y 1032 to 1082. That is crowded and breaks the 28 px law.",
+      "fix": "Move the label to left x 600, cap-top y 1112, on open sea below the islet and left of the needle (needle at x 930 to 950). Run the leader from the summit triangle (518, 929) to (600, 1110), and keep it 28 px clear in the same assert."
+    },
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "Alaska Peninsula, x 630 to 1080, y 600 to 950",
+      "problem": "This is the largest object, and it is blurred rather than engraved (causes b and d). The gold isoline curling through the lagoon holes (x 860 to 1080, y 760 to 960) is the busiest area on the frame and pulls the eye off Shishaldin.",
+      "fix": "Run the same akengrave lay over the Peninsula as over Unimak, at pitch 4.2 px and alpha 0.55, on a per-pixel sampleCubic hillshade with no drawImage upscale. Before the coast and gold contours, drop lagoon and inlet holes under 4 square km from the land mask, so the gold runs as one clean line along the outer coast to the right edge."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "right neatline, x about 1022, y 600 to 900",
+      "problem": "Still drawn faintly through the Peninsula land (round 1 polish, unresolved).",
+      "fix": "Draw the neatline under the land layer, or break it where the land mask is set."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "waterline ring about x 720 to 760, y 950 to 990; fixture lozenges at y 1285 to 1305",
+      "problem": "One faceted small ring, and faint darker lozenges behind 'alaskaaihq.com' and the coordinates. Neither shows at the thumb.",
+      "fix": "Add a third Chaikin pass on contours under 60 px in perimeter. Use the feathered no-fill knockout on the fixture rects."
+    }
+  ],
+  "strengths": [
+    "Headline 'Halibut $9.05.' / 'Sablefish $2.33.' is the clear thumb read",
+    "Unimak's lay now follows the form, and Shishaldin is the brightest land point with its summit triangle and leader",
+    "Krenitzin islands engraved and lifted on a dark rim, bottom left",
+    "Clean soft knockouts round all text",
+    "Gold open only at the right edge; loop line one line and legible at 432 px",
+    "Copy matches; no per pound; the census marks the Manrope U+0027 in 'doesn't' as drawn slanted"
+  ],
+  "score_0_10": 6.9
+}

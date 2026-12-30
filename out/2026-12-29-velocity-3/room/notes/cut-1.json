@@ -1,0 +1,28 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-29-velocity-3/reel.mp4",
+ "sha256": "471d62ed352b900a524cda6e27365cbab25c7b053e804d01d36e505fb4bfa5c2",
+ "voice_only_sha256": "0c2289497dfb6562a7e2368a8e12991a90becb263fee12984d36af6ef55ebaa9",
+ "voice_only": "out/velocity/2026-12-29-velocity-3/reel_voice_only.mp4",
+ "square_sha256": null,
+ "square": null,
+ "plan_sha": "414e2e53a5868fbb759a725a291d4c2843d4437b2b37ed0fac1346af7795a345",
+ "voice_sha": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+ "total": 0,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.988,
+ "fixes": [
+  {
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-30T09:38:15Z",
+ "next": "cut"
+}

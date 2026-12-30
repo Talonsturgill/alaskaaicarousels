@@ -1,0 +1,190 @@
+{
+ "edition": "2026-12-29-velocity-3",
+ "lane": "velocity",
+ "producer": "velocity-producer-3",
+ "proposition": "Six quake forecasting models frozen on California data lost to their baseline at home, yet edged it by a sliver on 7,181 Alaska forecast points, and the author reads that edge as quieter false alarms rather than foresight.",
+ "viewer": "An Alaskan scrolling LinkedIn or Facebook who has felt a quake and has heard that AI can forecast them.",
+ "payoff_frame": "The Alaska scoreboard, baseline 0.7634 beside Core8 0.7689, the sliver held still while the alarm dial on the quiet windows turns down, with the caption 'a preprint, one author, written with AI help' and 'descriptive only'.",
+ "mandatories": [
+  "7,181 Alaska forecast points, no retraining (C05, C06)",
+  "each asks: magnitude 4 or larger within 7 days and 25 km (C07); 371 did (C08), on screen",
+  "lost at home to the paper's ETAS-based baseline on the main California targets (C09, C10)",
+  "edged it on Alaska by a sliver, 0.7634 to 0.7689, Core8 labeled the primary model, never the best (C11, C12, C14)",
+  "the author's reading attributed: quieter alarms when nothing followed, not foresight (C18, C19)",
+  "preprint, one author, written with AI help, on screen and in voice (C02, C03, C20)",
+  "data from USGS ComCat only, USGS had no role (C22)",
+  "the test area is the box 51 to 66 N, 170 to 130 W, no named fault, town or quake (C23)",
+  "no ROC gloss, no nats on screen, never imply quakes can now be predicted or that anyone should rely on it",
+  "if the neural nets appear, overall slightly above the baseline (C13), below it only on deep triggers of 40 km or more for the M4 target (C15)"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The preprint was published on Zenodo on December 29th.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "Published December 29, 2026"
+  },
+  {
+   "id": "C02",
+   "text": "The preprint has a single author, Robert Kadlec of Masaryk University in Brno, Czech Republic.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "Robert Kadlec Masaryk University, Brno, Czech Republic"
+  },
+  {
+   "id": "C03",
+   "text": "Zenodo lists the work as a preprint, and neither the record nor the manuscript names a journal or a peer review.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "Resource type: Preprint"
+  },
+  {
+   "id": "C04",
+   "text": "The models were frozen strictly on 1990 to 2018 California earthquakes, 378,913 events of magnitude 1.5 or more.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "strictly on 1990\u20132018 California seismicity (378,913 events, M \u2265 1.5)"
+  },
+  {
+   "id": "C05",
+   "text": "No Alaska labels were used to refit any model weight for the Alaska test.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "zero Alaska labels are used to refit any model weight."
+  },
+  {
+   "id": "C06",
+   "text": "The Alaska test covered 7,181 forecast points from 2019 to 2026.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "transfer to unseen Alaska (7,181 landmarks, 2019\u20132026)"
+  },
+  {
+   "id": "C07",
+   "text": "Each forecast asks whether a magnitude 4 or larger quake follows within 7 days and 25 kilometers.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "targets evaluate strictly (t0 , t0 + 7 d] within 25 km at all depths: T1_m40 (Mmax \u2265 4.0)"
+  },
+  {
+   "id": "C08",
+   "text": "In the Alaska test 371 of the 7,181 windows had a magnitude 4 or larger quake follow.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "n = 7,181, 371 M \u2265 4.0 and 326 escalation positives"
+  },
+  {
+   "id": "C09",
+   "text": "On the two main targets in unseen 2019 to 2026 California data, all six frozen models scored below the paper's ETAS-based baseline.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "all six frozen incremental architectures scored negatively against B0_ETAS_ENSEMBLE"
+  },
+  {
+   "id": "C10",
+   "text": "The author writes that all three primary California claims were falsified.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "All three primary incremental California claims falsified"
+  },
+  {
+   "id": "C11",
+   "text": "On Alaska, all six California-frozen models scored positive overall against the baseline.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "all six California-frozen M \u2265 2.0 models were positive overall"
+  },
+  {
+   "id": "C12",
+   "text": "The paper's primary model, Core8, gained +0.02738 on Alaska and was positive in all 4 two-year blocks.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "M_Core8_Phys +0.02738, 4/4 biennial blocks spanning [+0.0099, +0.0395]"
+  },
+  {
+   "id": "C13",
+   "text": "Over all Alaska windows the two neural network models gained +0.00907 and +0.00901, about a third of Core8's +0.02738.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "M_PyTorch_SeqOnly \u22120.00032 0.7796 \u22120.00132 0.7151 \u22120.00216 0.7427 +0.00907 0.7653"
+  },
+  {
+   "id": "C14",
+   "text": "On Alaska the baseline's ROC score was 0.7634 and Core8's was 0.7689.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "B0_ETAS_ENSEMBLE +0.00000 0.7799 +0.00000 0.7170 +0.00000 0.7427 +0.00000 0.7634"
+  },
+  {
+   "id": "C15",
+   "text": "For deep Alaska triggers, 40 kilometers down or more, both neural network models scored below the baseline on the magnitude 4 target.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "whereas both PyTorch sequence models scored negatively on T1_m40_ak (SeqOnly \u22120.01972, AttnNet \u22120.01906;"
+  },
+  {
+   "id": "C16",
+   "text": "For those deep triggers the linear feature models scored about +0.10.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "Core8 +0.09991, G2 +0.10398"
+  },
+  {
+   "id": "C17",
+   "text": "Core8's gain on deep triggers came entirely from the 2,342 windows where no big quake followed, while the 60 windows with one lost ground.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "arises exclusively from the 2,342 negative (non-target) windows (+9.962 nats), whereas the 60 positive target windows incur a net loss of \u22123.967 nats"
+  },
+  {
+   "id": "C18",
+   "text": "The author calls false-alarm suppression under baselines carried over from California the best-documented mechanism in the Alaska data.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "the best-documented mechanism in current Alaska data is negative-window false-alarm probability suppression under transferred California baselines"
+  },
+  {
+   "id": "C19",
+   "text": "The author says the Alaska result is descriptive only, because no local depth-aware Alaska baseline was refitted.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "S1 is strictly descriptive and documents negative-window calibration adjustment rather than improved positive-event anticipation."
+  },
+  {
+   "id": "C20",
+   "text": "Automated AI assistants were used to write the software, audit it and prepare the manuscript, under the author's direction.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "Automated AI assistants were used during software implementation, independent pre-unlock and post-evaluation automated dual-family LLM technical auditing, and manuscript preparation under human author direction and verification;"
+  },
+  {
+   "id": "C21",
+   "text": "The models include multi-scale 1D convolutional and multi-head self-attention neural networks.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "multi-scale dilated 1D-CNN and multi-head self-attention networks"
+  },
+  {
+   "id": "C22",
+   "text": "The earthquake data comes from archived USGS ComCat catalogs.",
+   "source_url": "https://zenodo.org/records/25757428",
+   "quote": "archived USGS ComCat catalogs"
+  },
+  {
+   "id": "C23",
+   "text": "The Alaska catalog held 109,135 events of magnitude 2.0 or more from 2014 to 2026, in a box from 51 to 66 degrees north and 130 to 170 degrees west.",
+   "source_url": "https://zenodo.org/records/25757428/files/Seismo2_CA_AK_MicroETAS_v1_0_0.pdf",
+   "quote": "Alaska (51\u00b0\u201366\u00b0N, \u2212170\u00b0\u2013 \u2212130\u00b0W), M \u2265 2.0, harvested 2014-01-01 to 2026-12-11T00:00:00Z (109,135 post-filter harvested events"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23"
+  ],
+  "open_flags": []
+ }
+}

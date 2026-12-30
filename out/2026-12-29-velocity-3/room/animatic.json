@@ -1,0 +1,109 @@
+{
+ "video": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
+ "sha256": "3371357541644b9381ef85561f022059425a3a2eab3407d0c5d4e2564556506e",
+ "sound": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
+  "voice_only": false,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 32.81,
+   "integrated_lufs": -16.0,
+   "lra": 2.0,
+   "true_peak_dbtp": -2.4,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -15.0,
+   "first_second_lufs": -16.0,
+   "first_1_5_seconds_lufs": -16.2,
+   "longest_silence_seconds": 0.0,
+   "voice_map": "voice stem",
+   "voiced_seconds": 29.26,
+   "voiced_span": [
+    0.16,
+    31.4
+   ],
+   "bed_first_80_lufs": -20.6,
+   "bed_last_20_lufs": -18.7,
+   "bed_jump_db": 1.9,
+   "bed_read_from": "quietest tenth",
+   "voice_stem_matched_seconds": 29.26,
+   "voice_lufs_while_speaking": -15.9,
+   "music_lufs_while_speaking": -38.1,
+   "voice_over_music_db": 22.2,
+   "music_in_pauses_lufs": -50.1,
+   "pause_music_under_voice_db": 34.2
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_info": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 33.0,
+   "samples": 66,
+   "mean_frame_change": 6.45,
+   "mean_change_after_pan_zoom": 7.05,
+   "cuts": 7,
+   "compositions": 8,
+   "composition_seconds": [
+    2.0,
+    4.0,
+    2.0,
+    4.5,
+    2.0,
+    11.5,
+    1.5,
+    5.5
+   ],
+   "dominant_share": 0.348,
+   "live_motion_median": 0.0497,
+   "live_motion_mean": 0.0542,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.0376,
+   "opening_live_motion_median": 0.0545
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4.sheet.jpg"
+ },
+ "duration_s": 32.8,
+ "preflight": {
+  "estimate": 97,
+  "bar": 92,
+  "pass": true,
+  "hard": [],
+  "fixes": [
+   "pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s"
+  ]
+ }
+}

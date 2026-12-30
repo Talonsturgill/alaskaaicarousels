@@ -1,0 +1,27 @@
+{
+ "by": "fact-checker",
+ "verdict": "signed",
+ "lines": [
+  "One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.",
+  "But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.",
+  "Still, that money is what pays for observers and electronic monitoring in partial coverage.",
+  "Yet in the fee's federal notice, the only AI stands for the Aleutian Islands.",
+  "So the artificial kind is a project in a different NMFS plan on AI tools for monitoring video.",
+  "But it's one of five projects NOAA intends to support, pending availability of staff resources."
+ ],
+ "lines_sha256": "674f6e9224d1f5ce9fe4e022609a1f0baa9477961709696e17633dd59ebc808c",
+ "claims_by_line": {
+  "1": ["C03", "C06", "C07"],
+  "2": ["C06", "C68"],
+  "3": ["C04", "C68"],
+  "4": ["C72"],
+  "5": ["C65", "C69"],
+  "6": ["C65", "C66", "C67"]
+ },
+ "open_flags": [],
+ "alternates": {
+  "1": "One point six five percent, invoiced to Alaska buyers, is the twenty twenty seven observer fee.",
+  "3": "Still, that money is what mainly pays for observers and electronic monitoring in partial coverage."
+ },
+ "notes": "Signed as written, no word changed, so the sha is the brief's 674f6e92... (the six lines match narration.json character for character; this sign-off did not recompute the sha because no shell was available, and no line changed). Line 1: C03 'A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut' gives the rate; C07 'Fees are due to NMFS on or before February 15, 2028' and the notice's 2027 standard prices tie the rate to 2027, so 'the twenty twenty seven observer fee' is honest even though C03 carries no year of its own. C06 'NMFS will send invoices to processors and registered buyers subject to the fee' supports 'charged to Alaska buyers' in the same sense as the 'billed' wording signed last time: it names who is invoiced, not who bears the cost (any split with vessels is unverified, C76 note). 'Invoiced' is the stricter alternate if the ear allows it. Line 2 kept word for word, previously signed. Line 3: C04 is the primary notice and is unqualified ('Observer coverage and EM for the partial coverage category is funded through a system of fees'), and C68 says the fee 'is used by NMFS to pay for observer and EM services'. 'Is what pays' identifies the fee as the funding source; it does not say 'the only source', so it does not contradict C68's 'primarily'. If the room wants the C68 qualifier spoken, the 15 word alternate adds 'mainly' and needs a new sha. Line 3 names observers and electronic monitoring only, and lines 5 and 6 place the AI project in a different NMFS plan with support pending staff, so the sequence does not say or imply the fee pays for AI. Line 4: C72 'AI = Aleutian Islands subarea'; dropping 'subarea' keeps the expansion exact, because the abbreviation stands for the Aleutian Islands management subarea and the line claims nothing more. 'The fee's federal notice' is FR Doc. 2026-26456 (C01). 'The only AI' rules on meaning, not on a count, so the no-count limit holds. Lines 5 and 6 kept word for word, previously signed (C65 fifth and last of five, C66 'Pending availability of staff resources', C69 video). Every line is 18 words or fewer; no 'fee notice', no 'billed', no plan budget, no day date, no per-pound fee. hook_options 2 and 3 were not ruled on, as the brief directs."
+}

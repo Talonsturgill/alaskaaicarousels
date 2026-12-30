@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "voice": "Sulafat",
+  "models": [
+    "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 34.99,
+  "takes": [
+    {
+      "line": "One blackout study modeling a Railbelt-based grid finds a new site's location can change its benefit nearly threefold.",
+      "file": "90e0a3b7f61fd827a7b7.wav",
+      "seconds": 7.24,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "Yet every site tested on this grid, based on the Alaska Railbelt, lowers blackout risk.",
+      "file": "b099bdb0b64dfbd685fc.wav",
+      "seconds": 5.78,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "But when machine learning guesses which outages will spread, it does only somewhat better than chance.",
+      "file": "e38009272d13007c61b6.wav",
+      "seconds": 5.75,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "Five methods all cluster near point six one, where chance is point five.",
+      "file": "1a321b403604bd651522.wav",
+      "seconds": 4.54,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "Still, on a separate grid, a graph model learned how costly an outage gets, scoring point nine four.",
+      "file": "19bf9c29995002d6c975.wav",
+      "seconds": 6.82,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "But the authors call these results preliminary, a reason to test graph models next.",
+      "file": "f58bab56d4da6dcf6a70.wav",
+      "seconds": 4.86,
+      "model": "gemini-3.1-flash-tts-preview"
+    }
+  ]
+}

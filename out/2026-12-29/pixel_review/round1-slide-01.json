@@ -1,0 +1,106 @@
+{
+  "slide": 1,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "ALASKA.AI",
+    "UPDATE",
+    "01 / 09",
+    "1.65",
+    "percent.",
+    "NMFS just set",
+    "the 2027 prices it's charged on.",
+    "UNALASKA",
+    "DUTCH HARBOR",
+    "100 KM",
+    "alaskaaihq.com",
+    "53°52'N 166°32'W"
+  ],
+  "transcription_diffs": [
+    {
+      "expected": "NMFS just set the 2027 / prices it's charged on. (dossier field 2, the authored two-line break)",
+      "rendered": "NMFS just set / the 2027 prices it's charged on.",
+      "severity": "minor"
+    }
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the Unalaska land plate inside its gold band, merged with the land to its southwest and running off the left edge (x 0 to 800, y 800 to 1150); the Unimak plate at right (x 775 to 1080, y 650 to 840) is the second mass",
+      "where": "x 0 to 800, y 800 to 1150",
+      "why": "Two of the three plan items did not survive the build. The drop shadow (4 px toward 135, blur 10, 0.6) and the 28 px ambient can't be seen anywhere. On Unalaska the gold band covers the place they would sit, and round Unimak (crop r2c2), where nothing covers it, the white coast meets the grooves directly with no dark lift on the southeast side. So the plate does not read as raised off the sea. The hillshade does show highlights, but they are soft blooming blobs with no crisp lit face and lee (Unimak's peaks in r2c2 read as smeared white spots). The ramp also renders as saturated navy, about #1E3450, where the plan asked for the desaturated #04080D to #2B3B48."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "The band carries the land plate, the gold band and the groove field running to the left, right and bottom edges, so there is tone and an event. The groove-only strip at x 60 to 560, y 1150 to 1290 is the promised waterline field, with curvature events round the southwest lobe. The plate modelling that 4a promises (drop shadow and ambient) is missing, and that is charged under b, not here."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c1 x 80 to 590, y 185 to 560; r2c2 x 780 to 1080, y 650 to 850 and x 1020 to 1026, y 650 to 800; r3c2 x 880 to 990, y 1090 to 1210",
+      "why": "Reserve edges first. The knockout behind '1.65' and 'percent.' ends in a straight horizontal line at y 185 (r1c1) and a stepped rectangle down the right side, and it is darker than the ground between the grooves, so it reads as a box. The needle sits in a dark disc (r3c2), and the scale bar and the fixtures sit on dark lozenges. There is also upscale blur: the hillshade on Unimak and Unalaska is soft and smeared at 100 percent (r2c2, r3c1), a z7 raster stretched past its cells. A seam too: the right neatline at x about 1022 is drawn straight through the Unimak land plate (r2c2)."
+    }
+  },
+  "checklist_results": [
+    {"item": "numeral and subline sit on flat sea plate; no groove inside 28 px of any text rect", "pass": true},
+    {"item": "the gold isoline is closed around Unalaska Island and reads at 432 px", "pass": false},
+    {"item": "Unimak's waterlines are cut by the right edge", "pass": true},
+    {"item": "Unalaska Island's hillshade shows lit northwest faces and lee", "pass": false},
+    {"item": "groove alpha visibly falls from coast to open sea", "pass": true},
+    {"item": "cover word count 12; subline in exactly two lines at the given break", "pass": false},
+    {"item": "gold appears only on the isoline and band", "pass": true},
+    {"item": "UNALASKA and DUTCH HARBOR labels clear of coast and waterlines", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "knockouts under the numeral, subline, kicker, needle, scale bar and fixtures (x 80 to 760, y 110 to 700; x 880 to 990, y 1090 to 1210; x 570 to 1000, y 1205 to 1265)",
+      "problem": "Showrunner art note 1 is unresolved. The knockouts read as dark boxy plates: a straight top edge at y 185 over '1.65', stepped rectangle corners at the right of 'percent.' and the subline, and a dark disc round the needle. The plate is darker than the sea ground showing between grooves, so the eye sees a box and not lines stopping round lettering.",
+      "fix": "In slide-01's knockout pass, build the mask from per-line glyph boxes (AK.textRects per line, not per block), dilate 28 px, then feather with a 36 px blur instead of 6 px and modulate the edge with the seed-20261229 noise so the groove ends stagger. Use the mask only as destination-out on the groove canvas, and paint no fill under it, so the ground inside matches the sea plate #07101A outside it exactly. Do the same for the needle and scale bar masks; drop the disc behind the needle."
+    },
+    {
+      "severity": "major",
+      "where": "subline, x 96 to 760, y 580 to 690",
+      "problem": "The subline breaks 'NMFS just set' / 'the 2027 prices it's charged on.' (13 against 32 characters). That breaks legibility law 3 (each pair within 20 percent) and the dossier's authored break, and the long second line runs to x about 740, past the plan's two-line balance.",
+      "fix": "Author the break in the slide HTML: 'NMFS just set the 2027<br>prices it's charged on.' (22 and 23 characters), and keep AK.fitText 40 to 46 with maxLines 2. Ignore machine QA's 'set' warning; the authored break ends on '2027'."
+    },
+    {
+      "severity": "major",
+      "where": "gold isoline, x 0 to 1190, y 800 to 1140, open at the left edge x 0, y 1000 to 1140",
+      "problem": "The plan promises a closed 2 px gold isoline round Unalaska Island. As rendered, the ring merges with the land to the southwest and runs off the left edge, so it is open at the left edge, and it also takes in the islands to the east (x 540 to 800). At 432 px it reads as a gold coastline along a chain, not a ring round one island, and the 04 callback ('where 01 began') depends on a ring.",
+      "fix": "Compute the gold isoline from the Unalaska connected component of the land mask only (label components and keep the one containing (-166.54, 53.88)), with the EDT run on that component alone, and draw it closed. Move the AKGeo.zoomTo screen point from (430, 930) to about (520, 940) so the island's southwest cape lands inside x 80. Add an assert that the gold path's bbox stays inside x 40 to 1040."
+    },
+    {
+      "severity": "major",
+      "where": "land plates, Unalaska x 0 to 800, y 800 to 1150 and Unimak x 775 to 1080, y 650 to 840",
+      "problem": "The drop shadow and the ambient are invisible, so the plate doesn't lift. The hillshade is soft and blooming, without crisp lit northwest faces and southeast lee, and the land renders saturated navy, not the palette's grey-blue ramp.",
+      "fix": "Compute the hillshade at device resolution from AKCOR sampleCubic per pixel rather than drawing a low-res hillshade canvas scaled up. Raise the z-factor from 3 to 5 and clamp the highlight to #2B3B48 so peaks don't bloom. Check that AKPOST.grade isn't tinting the land toward blue, and if it is, draw the land after the grade. Drop shadow: offset 8 px toward 135, blur 12 px, #020509 at 0.85, and erase grooves inside the shadow footprint (destination-out at 0.6) so the lift shows on Unimak, where there is no gold band."
+    },
+    {
+      "severity": "polish",
+      "where": "right neatline, x about 1022, y 650 to 800",
+      "problem": "The neatline is drawn straight through the Unimak land plate.",
+      "fix": "Draw the neatline before the land plate (lower z-order), or break it 6 px clear of the coast the way a chart breaks its border for land."
+    },
+    {
+      "severity": "polish",
+      "where": "gold band fill, x 0 to 1190, y 800 to 1140",
+      "problem": "The 35 percent band reads as muddy olive (#6B5A20-ish) against the bright 2 px gold stroke, which dulls the deck's one colour.",
+      "fix": "Drop the band fill alpha from 0.35 to 0.22 and set it in SVG with mix-blend-mode screen, or keep 0.35 but fill it after the grade so it stays #FFC72C in hue."
+    },
+    {
+      "severity": "polish",
+      "where": "UNALASKA and DUTCH HARBOR leaders, converging at about (469, 928)",
+      "problem": "Two leaders land within about 5 px of each other. At 432 px they read as one V into one point, so the reader can't tell which label owns the dot.",
+      "fix": "Keep the Dutch Harbor point and leader, and set UNALASKA as a land name inside the island plate (on a reserve) at about (300, 1040), with no leader."
+    }
+  ],
+  "strengths": [
+    "The 1.65 numeral at 213 px is the scroll stop: crisp, tabular and dominant at 432 px",
+    "Exact-distance waterline field with crease lines reads as a real computed chart; the grooves run cleanly to every edge",
+    "Gold budget is clean: only the isoline and band, nothing on type or furniture",
+    "Unimak cut by the right edge is a clear edge-tease into 02",
+    "Scale bar, needle, coordinates and counter are correct and quiet"
+  ],
+  "score_0_10": 6.0
+}

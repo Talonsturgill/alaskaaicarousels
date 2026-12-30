@@ -1,0 +1,63 @@
+{
+ "lines": [
+  "Alaska quakes put six models that learned on California data to a new test.",
+  "But on California's own later quakes, all six models lost their two main tests to the paper's baseline.",
+  "Yet in Alaska all six beat that same baseline with no retraining, but only by a sliver.",
+  "Still the author reads the gain as lower false alarm odds, not better odds on quakes that came.",
+  "But the single author preprint, written with AI help, calls its own Alaska result descriptive only."
+ ],
+ "hook_options": [
+  "Alaska quakes put six models that learned on California data to a new test.",
+  "Alaska quakes became seven thousand one hundred eighty one test forecasts for six California trained models.",
+  "Alaska quake data fed seven thousand one hundred eighty one test forecasts to six California trained models."
+ ],
+ "hook_who": "Alaska",
+ "hook_stake": "Alaska quakes",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0.6
+ ],
+ "claims_by_line": [
+  [
+   "C06",
+   "C04",
+   "C05"
+  ],
+  [
+   "C09",
+   "C10"
+  ],
+  [
+   "C11",
+   "C05",
+   "C14"
+  ],
+  [
+   "C18",
+   "C19",
+   "C07",
+   "C17"
+  ],
+  [
+   "C02",
+   "C03",
+   "C20",
+   "C19"
+  ]
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "gain": "gayn"
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "a14438806cae7a987f4ebb7a9bea261c6d7e39bcf459201a1e7bc3002e66b754",
+  "open_flags": [],
+  "notes": [
+   "Re-sign for pace, December 30th. Lines 2 and 5 are unchanged word for word. Line 1 is signed as proposed (14 words, no comma, no year). 'Learned on California data' holds: C04 says the models were frozen strictly on 1990 to 2018 California seismicity and C05 says zero Alaska labels refit any model weight. It does not say nothing was adjusted for Alaska, which would be false because the background KDE was adapted from unlabeled Alaska events (C05 notes). Line 3 is signed as proposed with one comma added before 'but' (17 words). 'Beat' is fair only with 'only by a sliver': all six were positive overall on the pooled T1_m40 test (C11), the neural nets by about +0.009 (C13) and the ROC moved 0.7634 to 0.7689 (C14). Line 4 was REWORDED (18 words, one comma). 'Credits the gain to' was rejected because C18 names the best-documented mechanism, not a proven cause, so 'reads the gain as' stays. 'Fewer false alarms' was rejected because the models issue probabilities, not alarms, and C18 is false-alarm probability suppression in negative windows; 'lower false alarm odds' is the exact plain form (lower probability means lower odds), while 'quieter false alarms' is a metaphor. 'Not to seeing quakes come' was rejected because it overstates C19, which says 'rather than improved positive-event anticipation', and it frames the model as something that could see quakes coming. 'Not better odds on quakes that came' matches C19 and C17 (the 60 positive deep windows lost ground) and stays retrospective, so nothing suggests quakes can be predicted. Scope: the gain-as-false-alarm-suppression reading is the author's own for the Alaska data (C18, C19), attributed with 'the author reads'. C17's split is Core8 on the deep subset only and is supporting, not quoted as a figure. C07 stays on line 4 because it defines which windows count as quakes that came. Script is 83 spoken words. lines_sha256 is blank for the producer. No fact is open."
+  ]
+ }
+}

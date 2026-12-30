@@ -1,0 +1,105 @@
+{
+  "slide": 3,
+  "verdict": "ship",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "THE BILL",
+    "The bill for 2027 landings",
+    "comes in 2028.",
+    "NMFS sends invoices to processors and registered buyers by January 15th, 2028. Fees are due by February 15th, 2028. The final 2027 plan says partial coverage runs mainly on fees from the prior year's landings.",
+    "So what does that fee pay for?",
+    "JANUARY 1ST, / 2027 (wrapped to two lines, right-aligned)",
+    "JANUARY 15TH, 2028",
+    "FEBRUARY 15TH, 2028",
+    "BRISTOL BAY",
+    "PORT MOLLER",
+    "03 / 09",
+    "100 KM",
+    "55°59'N 160°35'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the Alaska Peninsula land plate on its diagonal, with the stippled Pacific shelf and slope below it (the two are about equal in area)",
+      "where": "land x 0-1080, y 0-1110; stippled sea x 60-1080, y 700-1350",
+      "why": "Tiles r2c2, r3c1 and r3c2. The Peninsula has lit northwest faces, lee valleys, a bright summit at about x 560-600, y 780-830 and a crisp coast stroke. The stipple is now the Pacific's real mark: single-pixel silver dots over grooves dropped to a faint alpha, sparse beside the coast (x 860-1010, y 700-900) and denser offshore. The flat mainland lowland at the upper right is the only weak part (polish below)."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350, x 0-1080",
+      "why": "Tiles r3c1 and r3c2. The band carries the stippled shelf and slope with islands in hillshade, the gold track and ticks on a thin knockout channel, the stacked 2028 labels, the scale bar and the needle. Dot density varies: sparse at the coast, densest across the lower left and middle. That is modelled tone with events in it. The depth gradient is weaker than 4a's 'dense ink-dark down the slope' and does not show at 432 px (polish below)."
+    },
+    "d": {
+      "ok": true,
+      "where": "",
+      "why": "I read all six tiles. The dots are clean and single-pixel, with no clumping into stripes. The contours are smooth with no stair-stepping, there is no banding, and no stipple meets a groove pitch at a hard seam. The round 1 straight knockout edge that cut island tops (r3c1, y about 1083) is gone, the islands keep full outlines above the track, and the isolated bottom-right speckle is now part of a continuous field. The soft dark plates behind the timeline labels (r3c2) are halos, not a defect at 100 percent (polish below)."
+    }
+  },
+  "checklist_results": [
+    {"item": "stipple is visibly denser down the slope than on the shelf", "pass": true},
+    {"item": "the gold track starts at Port Moller's coast and ends in the terminal at February 15th, 2028", "pass": true},
+    {"item": "the two 2028 labels don't collide and read at 432 px", "pass": true},
+    {"item": "headline in two lines at the given break", "pass": true},
+    {"item": "loop line 'So what does that fee pay for?' is the last text line", "pass": true},
+    {"item": "no stipple or groove inside 28 px of any text rect", "pass": true},
+    {"item": "gold only on the track, its two 2028 ticks and the terminal", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout plates) resolved", "pass": true},
+    {"item": "showrunner note 2 (speckle bottom right removed) resolved", "pass": true},
+    {"item": "showrunner note 3 (timeline labels separated, each tied to its tick) resolved", "pass": true},
+    {"item": "showrunner note 4 (fixtures off busy lines at the foot) resolved", "pass": false}
+  ],
+  "round1_majors": [
+    {"issue": "stipple bathymetry barely renders", "status": "resolved: the stipple is now the Pacific's visible primary mark, with grooves faint beneath it"},
+    {"issue": "knockout paints near-black plates over land and a straight-edged channel slicing islands", "status": "resolved: there is no blob on land behind the counter, headline or body (r1c2), and the islands above the track keep full outlines (r3c1)"},
+    {"issue": "isolated speckle at bottom right", "status": "resolved: it now belongs to the continuous slope stipple"},
+    {"issue": "gold track does not start at a coast or connect to Port Moller", "status": "mostly resolved: the vertical leg now leaves the Peninsula's Pacific coast at x 380, y 1035, about 100 px west of the Port Moller marker (479, 863). It has no visual tie to the marker (polish)"},
+    {"issue": "BRISTOL BAY printed on land", "status": "resolved: it sits on the waterlines of the bay at x 337-516, y 711"}
+  ],
+  "issues": [
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "timeline label x 158-368, y 1155-1205 (r3c1)",
+      "problem": "'JANUARY 1ST, 2027' still wraps to two lines, with '2027' on its own line. Its right-aligned rag looks unlike the two one-line 2028 labels.",
+      "fix": "Set white-space: nowrap on the start label and right-align it to the start tick (x 380) at y 1176, below the line, so it mirrors FEBRUARY 15TH, 2028. It fits in about 290 px at 26 px mono."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "footer x 96-265, y 1270-1300 (r3c1)",
+      "problem": "The 'alaskaaihq.com' fixture sits on bright stipple, and the tip of the island at x 35-120, y 1260-1310 runs under its first letters. Showrunner note 4 is only part-resolved here.",
+      "fix": "Add a 24 px soft halo (destination-out on the stipple and groove canvases only) around the footer and coordinates rects, or fade stipple alpha to 0 below y 1250."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "Pacific band x 300-1080, y 1000-1350",
+      "problem": "The shelf-to-slope density gradient shows at full size but not at 432 px, where the band reads as an even grey speckle.",
+      "fix": "Steepen the density ramp to d = 0.03 + 0.95 * q^1.6 so the shallow shelf thins out and the deep water toward the bottom edge fills in."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "mainland plate x 820-1080, y 100-650 (r1c2, r2c2)",
+      "problem": "The Bristol Bay lowland is a large near-flat mottled fill. That is true to the terrain, but it is the flattest region on the frame.",
+      "fix": "Add the 28 px ambient inner shade along the coast so the plate edge lifts. Leave the hillshade alone."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "headline y 165-300",
+      "problem": "The two lines differ in length by about 40 percent. The break is the dossier's own, so this is a copy decision.",
+      "fix": "Leave it unless the copywriter re-breaks the headline."
+    }
+  ],
+  "strengths": [
+    "The stipple is now this frame's own mark and separates 03 from the waterline frames around it. Keep the dot size and the faint grooves beneath.",
+    "Timeline honesty: the start tick at x 380, the January 15th, 2028 tick at x 916 and the gold terminal at x 960 sit on one linear scale, and both 2028 labels right-align to their ticks.",
+    "Knockouts subtract only the line layers. The land and sea plates are intact under every text block.",
+    "Peninsula hillshade, with lit northwest faces, lee valleys and a bright summit, gives real relief.",
+    "Gold discipline holds, and the type is crisp and readable at 432 px. The census marks are U+0027 (Manrope drawn slanted), with no dashes or emojis. The counter reads 03 / 09."
+  ],
+  "score_0_10": 8.0
+}

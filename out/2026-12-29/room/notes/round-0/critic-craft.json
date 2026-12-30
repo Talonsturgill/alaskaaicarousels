@@ -1,119 +1,63 @@
 {
  "agent": "critic-craft",
  "strict": false,
- "premortem": "It flopped because it is a typeset document read aloud over a dark map. In all eleven shots the only thing that happens is a piece of type arriving: a numeral, a page, a price dropping into a box, a tick label, two letters lighting up, a second page, a quoted clause. Nobody and nothing in the world acts. The protagonist the plan names (buyers) never appears, and there is no boat, no fish, no hand, no invoice being handled. The camera looks straight down at the same flat chart plane for 35 seconds, so no change of angle tells the eye that something new has happened. The place names on the backdrop (Port Moller, Kodiak) are pinned to lines they have nothing to do with, so the maps are wallpaper. Captions repeat the on-screen labels word for word at the same moment, so a muted viewer reads every sentence twice and a viewer with sound reads it three times. Then the payoff clause gets cut away from in the middle of its own words, back to the hook chart. Muted, it reads as a slide deck with a pretty background, and with sound it is a slide deck with a voice on it.",
+ "premortem": "It played as a slideshow because for almost half its running time the only things moving were letters, rings and a lamp on a cord. Four of the eleven shots (s4-a, s4-b, s5-b, s6-b, about 16.9 of 35.8 seconds) are flat pages or boards where words land and nothing acts, and the whole back half, from 22.4s to the cut, is straight-on frontal views of paper under the same hanging lamp. The people who carry the stake are small engraved silhouettes, never closer than a quarter of the frame height and never given a face. Their one gesture on the stressed word is either hidden behind a label or too small to read, and the buyers who pay the fee are gone by 11.4s and never come back. A swinging lamp sits in every shot and claims whatever words are under it, and an unplanned deckhand fills the monitoring shot. The film knows the right words for each shot, but too often the picture shows a caption card for those words when it should show an action.",
  "notes": [
   {
    "id": "c1",
    "rubric": "D10",
-   "where": "whole film, shots s1-a to s6-b, 0.0s to 34.85s",
-   "evidence": "The plan's action.who for all eleven shots: gold waterline, notice title, halibut price, sablefish price, bill tag, letters AI, leader line, deployment plan page, project row, quoted clause, gold waterline. Every verb is a label or line landing, lighting, dropping or drawing. In frames f0168, f0267, f0339, f0564, f0705, f0837 and f0975 the only element that differs from the frame before is text.",
-   "note": "Text is the only thing that changes in the film. No subject acts inside the frame, which is the slideshow signature this detector item names."
+   "where": "s4-a 16.7s to 21.6s, s4-b 21.6s to 22.4s, s5-b 24.6s to 29.5s, s6-b 31.2s to 35.2s",
+   "evidence": "f0503, f0574 and f0643 are one page: the bar moves down, then one footnote line fills. In f0849 a 15-word project title, an underline, '= EM' and a 7-word tag IN THE PLAN, EM IS USUALLY VIDEO sit over the caption chip. f1005 is dashed rings and a quoted clause. In these four shots no body, hand or object acts. The only changes are text entering and the lamp swinging, about 16.9s of the 35.8s cut",
+   "note": "for nearly half the film text is the only thing that changes, so the back half reads as a slide deck read aloud"
   },
   {
    "id": "c2",
-   "rubric": "C2",
-   "where": "plan protagonist and cast, all shots",
-   "evidence": "protagonist.cast_id is 'buyers', with the objective 'Know what the 1.65 percent fee will charge...'. Every shot has characters: []. Buyers exist on screen only as the typed line PROCESSORS AND REGISTERED BUYERS in f0168.",
-   "note": "The stated protagonist never appears, reacts or acts. The film has an objective and an obstacle on paper and nobody on screen who pursues one, so the sound-off test can't show who the bill affects."
+   "rubric": "C10",
+   "where": "every character shot: s1-b, s2-a, s3-a, s5-a, s6-a",
+   "evidence": "measured on full frames: f0737 the NMFS official runs y 568 to 1115 (547 px, 28 percent of 1920). In f0935 she runs y 612 to 1115 (26 percent). In f0416 the observer runs y 690 to 1145 (24 percent), in f0090 the buyers run about y 505 to 1105 (31 percent) and in f0174 the seated buyer runs y 765 to 1085 (17 percent). The only close shot of a person, s2-b, shows a glove. No face is ever larger than about 90 px",
+   "note": "no character reaches 35 percent of frame height in any shot, so on a phone the cast are props at the edge of a diagram rather than people acting the line"
   },
   {
    "id": "c3",
    "rubric": "P4",
-   "where": "shot s3-a 11.72s to 17.16s, shot s6-a 28.6s to 32.85s",
-   "evidence": "The plan lists placeP PORT MOLLER as carrying the word 'bill' and placeK KODIAK ISLAND as carrying 'NOAA intends to support'. Neither place is in the narration or in any claim the line cites. Both labels render prominently in f0498 (PORT MOLLER at about y 880) and f0975 (KODIAK ISLAND at about y 235).",
-   "note": "These are unnamed elements dressed up with borrowed words. The backdrops are a beautiful irrelevant backdrop in the F9 sense: a timeline and a ring row placed over coasts the sentence never mentions."
+   "where": "s1-b, s2-a, s3-a, s3-b, s5-a, s6-a (lamp)",
+   "evidence": "scene_plan gives the same swinging lamp a different 'carries_words' in each shot: 'Alaska buyers' (s1-b), 'waits' (s2-a), 'observers' (s3-a), 'partial coverage' (s3-b), 'project' (s5-a), 'NOAA intends to support' (s6-a). It is on screen in f0055, f0174, f0416, f0453, f0503, f0675, f0849, f0935 and f1005 and does nothing that any of those words says",
+   "note": "the lamp is decoration given an excuse. It is the one thing moving in every frame, and it competes with the action the line names"
   },
   {
    "id": "c4",
-   "rubric": "P4",
-   "where": "shot s6-b, 32.85s to 34.85s",
-   "evidence": "The plan gives numeral (1.65 PERCENT), goldline and placeU (UNALASKA) the same carries_words, 'resources'. Frame f1003 at 33.43s shows the opening chart and numeral under the caption 'of staff resources.'",
-   "note": "Three elements claim a word they don't carry. The picture under the last words is the hook's number, not the condition the voice is stating."
+   "rubric": "C2",
+   "where": "s3-b, 14.5s to 16.7s",
+   "evidence": "f0437 and f0453 show a deckhand bent over a sorting table, the largest figure in the frame. scene_plan s3-b lists 'characters': [] and no prop or label carries him. The line is 'and electronic monitoring in partial coverage', and he never looks at or reacts to the camera that switches on",
+   "note": "an unlisted figure fills the shot and acts nothing the words say. The plan never says why he is there"
   },
   {
    "id": "c5",
-   "rubric": "P8",
-   "where": "shots s6-a to s6-b, cut at 32.85s",
-   "evidence": "The words 'of staff resources' run from 32.532s to 33.49s (voice_timing.json). The cut to s6-b lands at 32.85s, inside 'staff' (32.723s to 32.915s). f0975 at 32.5s shows the quoted clause, and f1003 at 33.43s shows the 1.65 PERCENT chart.",
-   "note": "The cut breaks the payoff clause in the middle of its own words. As a pair, the payoff and the loop read as an interruption rather than the contrast the plan claims (settled money against unsettled rings), and the named payoff hold ends before its line does."
+   "rubric": "P7",
+   "where": "s1-b, 2.7s to 3.9s, on 'buyers'",
+   "evidence": "the plan's action is 'the near buyer turns from the rail, looks up and lifts his clipboard' on 'buyers' (2.772s). In f0090 (3.0s) and f0124 (4.13s) his raised arm and clipboard sit behind the INVOICED TO BUYERS AND PROCESSORS card (x 124 to 714, y 372 to 521). Only the elbow and a sliver of the board edge show",
+   "note": "the stake character's one action on his own word is covered by a label, so a muted viewer sees two figures standing still under a card"
   },
   {
    "id": "c6",
-   "rubric": "P8",
-   "where": "shots s4-a to s4-b, 17.16s to 22.0s",
-   "evidence": "f0564 at 18.8s already prints 'AI = Aleutian Islands subarea' on the notice page, before the voice says 'stands for' at 19.103s. f0648 at 21.6s then shows the same decode again as a legend box, AI = ALEUTIAN ISLANDS SUBAREA. The plan's s4-a what_the_viewer_sees describes only the two letters lighting in the key, not a printed decode.",
-   "note": "The pair says the same thing twice, and the first shot gives away the second shot's reveal ahead of its words. The render also doesn't match the plan for s4-a."
+   "rubric": "R4",
+   "where": "s5-a 22.4s through s6-b 35.2s",
+   "evidence": "f0737, f0849, f0935 and f1005 are four shots in a row at one eye-level, straight-on angle: a flat sheet or board square to the lens with a lamp hanging over it. The plan's framing labels (medium, close, medium, wide) change the scale, but the viewpoint stays the same for 12.8s",
+   "note": "the final third never changes angle, so each cut reads as the next slide and never as a new view of the same scene"
   },
   {
    "id": "c7",
-   "rubric": "P5",
-   "where": "shot s1-a, 0.0s to 1.95s",
-   "evidence": "what_it_adds_beyond_the_words says 'The fee drawn to scale as one waterline in a hundred'. In f0045 at 1.5s the gold line outlines every island in frame, east and west of Unalaska, not one closed ring around Unalaska. The silver lines are far too fine and dense to count (f0000). Also, 1.65 percent is not one in a hundred.",
-   "note": "The picture claims a scale a viewer can't read and that doesn't match the number. What it actually adds is a highlighted coastline, which is decoration beside the numeral."
+   "rubric": "LAW8",
+   "where": "s3-a 11.4s to 14.5s and s3-b 14.5s to 16.7s",
+   "evidence": "f0345 shows a black strip down the left edge and across the top-left corner where the boat plate ends. f0437 and f0453 show a dark strip down the right edge (x about 1050 to 1080) and a tilted plate edge at the lower left. Both shots carry a 'creep' or 'truck left slow' move in scene_plan",
+   "note": "the camera drift shows the edge of the painted plate, so the move reads as a still being slid around rather than a camera in a space"
   },
   {
    "id": "c8",
-   "rubric": "P5",
-   "where": "shot s3-a, 11.72s to 17.16s",
-   "evidence": "In f0498 at 16.6s, JANUARY 15TH, 2028 INVOICES and FEBRUARY 15TH, 2028 FEES DUE are both right-aligned to the same x (about 918). The 2027 LANDINGS bracket spans x 120 to 815, and the gold track runs off the right edge past both.",
-   "note": "The shot's stated addition is the lag 'as distance on a line', but the two 2028 dates share one position, so the month between invoice and due date has no length. The geometry doesn't carry the time it claims to."
-  },
-  {
-   "id": "c9",
-   "rubric": "T6",
-   "where": "shots s2-a 8.9s, s4-a 18.8s, s6-a 32.5s (and the same pattern in s1-a, s5-b)",
-   "evidence": "In f0267 the label HEADED AND GUTTED sits over the caption 'and gutted,'. In f0564 the tag FEE NOTICE sits over the caption 'in the fee notice'. In f0975 the clause \"PENDING AVAILABILITY OF STAFF RESOURCES\" sits over the caption 'pending availability'. The plan has BILLED TO BUYERS, DIFFERENT DOCUMENT and EM IN THE PLAN: VIDEO as labels that restate the line.",
-   "note": "Label and caption show the same words at the same moment the voice speaks them, so most on-screen text is triple redundancy and not a picture adding something."
-  },
-  {
-   "id": "c10",
-   "rubric": "M5",
-   "where": "shots s1-b 1.95s to 6.16s, s5-b 23.76s to 28.6s, s6-b 32.85s to 34.85s",
-   "evidence": "s1-b is a static paper page under a 'push in slow' for 4.21s, where the only in-frame change is an underline and a stamp (f0168). s5-b is a static page under a 'tilt down slow' for 4.84s, where the only change is a row highlight and two tags (f0837). s6-b is a 'hold' whose stated action (the gold band settling to its thin isoline) gives a frame, f1003, indistinguishable from frame 0, f0000.",
-   "note": "Two shots are stills under a camera drift and a third has no visible action. That makes 3 of 11 shots, over the one in four limit, with no subject acting in the frame (detector items 1 and 3)."
-  },
-  {
-   "id": "c11",
-   "rubric": "R4",
-   "where": "whole film, all eleven shots",
-   "evidence": "The framing field varies (medium, close, wide), but every frame in the index (f0000 to f1003) is the same front-on flat plane of chart or paper seen from directly above. There is no change of viewpoint, no foreground layer, no insert of an object.",
-   "note": "Every run of three shots shares one angle, because the film has only one angle. Scale changes stand in for new angles, so cuts read as page turns."
-  },
-  {
-   "id": "c12",
-   "rubric": "T4",
-   "where": "s1-a 0.0s, s2-b 11.3s, s3-a 16.6s, s4-a 18.8s, s5-a 23.5s, s5-b 27.9s",
-   "evidence": "Read from the full frames. f0000: OBSERVER FEE, NORTH PACIFIC and the 1.65 numeral start at about x 98. f0339: ALASKA-WIDE, the halibut price and HEADED AND GUTTED are cut off at x 0. f0498: JANUARY 1ST, 2027 and PRICES START start at about x 100, and the 2028 dates end at about x 918. f0564: the FEE NOTICE tag runs to about x 1000. f0705: DEPLOYMENT PLAN runs to about x 1015. f0837: the title is cut off at the right edge as 'DEPLOYMENT PLA', and the fee notice reads 'OTICE' and 'REGISTER' cut at x 0.",
-   "note": "Text sits outside the x 120 to 900 safe box, and in three frames it is clipped by the frame edge itself."
-  },
-  {
-   "id": "c13",
-   "rubric": "P4",
-   "where": "shot s5-b, 27.9s",
-   "evidence": "In f0837, the tag EM IN THE PLAN: VIDEO (about y 980 to 1075) is laid over the project title and hides its middle lines ('Data Collections and Analytical Practices of'). The plan names that row as the subject of the shot.",
-   "note": "The label hides the very object it is supposed to annotate, so the project title the voice is naming can't be read."
-  },
-  {
-   "id": "c14",
-   "rubric": "P4",
-   "where": "shot s4-a, 18.8s",
-   "evidence": "In f0564 a thin horizontal rule at about y 667 runs through '= Aleutian Islands', just right of the AI box, so the decode reads as struck through.",
-   "note": "An unplanned mark changes the meaning of the key line. Struck through, it says the decode is wrong, which is the opposite of what the line states."
-  },
-  {
-   "id": "c15",
-   "rubric": "P4",
-   "where": "shots s1-a, s2-b, s4-a, s4-b, s6-b",
-   "evidence": "A thin white vertical sliver at x 0 to 4: f0000 and f1003 at y about 655 to 785, f0339 at y 0 to 120, f0564 and f0648 at y about 110 to 450 and 715 to 805. No plan field names it.",
-   "note": "An unnamed element sits on the left edge across the film and carries no words."
-  },
-  {
-   "id": "c16",
-   "rubric": "P2",
-   "where": "every shot's peak_s, 0.0s to 34.85s",
-   "evidence": "voice_timing.json method is 'syllable_estimate', and every peak_s and at_s in the plan is copied from those estimated word times. The brief notes that Whisper hears 'fee notice' as 'phenotes', so a measured transcript exists and doesn't agree with the text everywhere.",
-   "note": "Every claim that an action peaks within 0.3s of its accent word is measured against estimated word times, not heard ones. On-the-word sync, the film's one defence against detector item 1, is unverified."
+   "rubric": "C4",
+   "where": "s2-a, 6.4s to 9.1s",
+   "evidence": "the plan has the buyer 'lift his wrist and check his watch' on 'bill' (6.384s). In f0206 (6.87s) and f0231 (7.7s) the pose reads as a hand pressed to the side of his head, with no watch drawn. By f0273 (9.1s) and f0288 (9.6s) he is back in the f0174 rest pose. That return falls during 'going out by January', which tells us nothing new about him",
+   "note": "the one pose change in the shot doesn't read as the planned action, and the return to rest comes on no word"
   }
  ]
 }

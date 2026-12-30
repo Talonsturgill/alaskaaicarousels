@@ -1,0 +1,86 @@
+{
+  "slide": 5,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "05 / 09",
+    "THE PLAN",
+    "In the plan's words,",
+    "EM here usually means video.",
+    "NMFS's final 2027 plan says EM in the North Pacific usually means video imagery and sensors. Catch, discard and compliance information comes after video review.",
+    "The same plan lists an AI project for that video.",
+    "100 KM",
+    "alaskaaihq.com",
+    "56°54'N 157°30'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the Alaska Peninsula land mass and its spine, a diagonal band from the left edge (y 1100 to 1350) to the upper right (x 900 to 1080, y 300 to 600)",
+      "where": "x 0 to 1080, y 300 to 1350 (land band); tiles r2c2 and r3c1",
+      "why": "The plan promised white-line intaglio with burin lay that SWELLS on lit northwest slopes and thins in lee. At 100 percent (r3c1, r2c2) the lay is a uniform roughly 1 px contour stripe everywhere; no visible weight change between lit and lee faces. The relief that does read comes from a soft, smeared hillshade underlay (dark streaks at x 690 to 890, y 475 to 550 and x 150 to 330, y 1100 to 1200), not from the engraving. The spine reads as a mottled grey field of contour clutter with bullseyes, not the best-modelled engraved object the CRAFT PLAN names."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 900 to 1350, gold segment x 381 to 894, y 1218 to 719",
+      "why": "4a promised the gold isoline tracing the Pacific coast as a segment that runs off the right edge toward Kodiak Island's cut west coast. The gold stops at about x 894, y 719, nearly 190 px short of the right edge, and starts at x 381 instead of x 200. It is also broken into about twelve short dashes (r3c1, r3c2), so at the thumb it reads as a dashed line, which this deck's own system reserves for 'pending' (silver dashed ring on 07). The burin swell 4a names is absent (see b). The band does carry events (coast, islands, waterline sea at lower right), but it does not render what 4a promised."
+    },
+    "d": {
+      "ok": false,
+      "where": "r3c1 x 90 to 125, y 1175 to 1200 and x 185 to 205, y 1120 to 1140; r2c2 x 760 to 780, y 640 to 660; r1c1 and r1c2 knockout plate edges x 60 to 990, y 100 to 600; r2c2 needle disc x 900 to 1000, y 590 to 690; r1c2 x 540 to 1080, y 0 to 120",
+      "why": "Read all six tiles. Four kinds of artifact. (1) Concentric bullseye rings on the land where the contour lay circles DEM local maxima and interpolation bumps (r3c1, r2c2), so the marks run around noise rather than following the form. (2) The knockout still reads as dark soft plates with box-like silhouettes behind the headline, body, counter, scale bar and footer, and a dark disc round the needle (r1c1, r1c2, r2c2, r3c2). It darkens the land hillshade itself, not just the line layers, which leaves a reserve edge. This is showrunner note 1, still unresolved on this frame. (3) Smeared, blurred hillshade streaks under the lay (r2c2 x 690 to 890, y 475 to 550), which read as upscale softness. (4) A faint beat or moire in the 3 px parallel lay across the northern land (r1c2 top band)."
+    }
+  },
+  "checklist_results": [
+    {"item": "the spine runs diagonally lower-left to upper-right and off both edges", "pass": true},
+    {"item": "burin lay swells on lit slopes and thins in lee", "pass": false},
+    {"item": "the gold segment follows the Pacific coast only and runs off right", "pass": false},
+    {"item": "Kodiak Island's coast is cut by the right edge", "pass": true},
+    {"item": "nothing on the frame depicts a camera, screen, box or detection", "pass": true},
+    {"item": "\"video\" is attributed to the plan in the copy", "pass": true},
+    {"item": "no burin line or groove inside 28 px of any text rect (as reconciled: glyph halo plus 22 px fade)", "pass": true},
+    {"item": "showrunner note 1: no visible rectangle behind text", "pass": false},
+    {"item": "showrunner note 4: headline inside the right safe edge", "pass": true},
+    {"item": "counter 05 / 09 correct; no em or en dash; no emoji; straight quotes by census (U+0027 in Manrope drawn slanted)", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "gold isoline, x 381 to 894, y 719 to 1218",
+      "problem": "The gold segment stops about 190 px short of the right edge and is broken into roughly twelve dashes, so it reads as a dashed 'pending' line instead of one fee waterline that runs off right toward Kodiak. The dossier says x 200 to the right edge, open at both ends.",
+      "fix": "Build the gold from the Peninsula mainland's OWN distance field, the way 04 uses WL.islandRings: mask the mainland only (drop islands under about 50 km2), take the single 9.9 px isoline, keep the Pacific-side arc (the side away from the Bering coast), Chaikin x3, and clip it to x >= 200 with no clip on the right, so the stroke exits at x 1080. Stroke one continuous 2 px #FFC72C path in SVG after grade."
+    },
+    {
+      "severity": "major",
+      "where": "Peninsula land, x 0 to 1080, y 300 to 1350",
+      "problem": "No burin swell. The lay is uniform weight on lit and lee faces alike. The relief comes from a smeared hillshade underlay, so the frame's primary mark (white-line intaglio) does not survive the build.",
+      "fix": "In the akengrave call, widen the swell to 0.3 to 2.4 px design by Lambert (az 315, el 35) with gamma 1.6, and set lee to 0.12 px. Drop the hillshade underlay's opacity under the lay to 0.35 so the line weight carries the light. Raise the lay alpha on lit faces to 0.95 and drop it to 0.35 in lee."
+    },
+    {
+      "severity": "major",
+      "where": "land lay, r3c1 x 90 to 205, y 1120 to 1200; r2c2 x 760 to 780, y 640 to 660",
+      "problem": "Concentric bullseye rings where the contour lay circles DEM bumps. They read as noise targets, not mountains.",
+      "fix": "Before akengrave, smooth the npacific raster with a 2-cell Gaussian. Where the gradient magnitude is under about 0.02, switch the lay direction to the regional spine azimuth (about 40 degrees) instead of the local contour, so the burin stops circling small extrema."
+    },
+    {
+      "severity": "major",
+      "where": "knockouts behind the headline and body (x 60 to 990, y 100 to 600), counter (x 850 to 1000, y 60 to 120), needle disc (x 900 to 1000, y 590 to 690), scale bar and footer (x 580 to 1000, y 1200 to 1320)",
+      "problem": "These still read as dark soft plates. The mask subtracts the hillshade land plate as well as the lines, so a dark box or disc shows wherever text sits on land. Showrunner note 1 is not resolved here.",
+      "fix": "In WL.knockout, apply the mask only to the line layers (waterlines, burin lay, coast) and leave the hillshade and land plate layer unmasked. Widen the fade from 22 px to 40 px and raise the value-noise amplitude to 0.5, so the edge breaks up irregularly instead of tracing a rectangle."
+    },
+    {
+      "severity": "polish",
+      "where": "headline line 2, right end",
+      "problem": "'video.' ends at about x 980 design. The reconciliation table says 965. It is still inside 984, but only by about 4 px.",
+      "fix": "Cap AK.fitText at 80 px for this headline so the line ends near x 960."
+    }
+  ],
+  "strengths": [
+    "All copy is verbatim from copy.json, with no clipping, and the headline reads cleanly at the 432 px thumb.",
+    "The waterline sea at the lower right (r3c2) is clean, evenly pitched engraved line-work with good falloff. Keep it.",
+    "The geography is honest: no place label outside the gazetteer, footer coordinates correct, Kodiak cut at the right edge as teased.",
+    "Nothing on the frame depicts video, a camera or a screen. The honesty rule holds."
+  ],
+  "score_0_10": 5.5
+}

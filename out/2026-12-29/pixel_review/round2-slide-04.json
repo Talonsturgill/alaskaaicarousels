@@ -1,0 +1,93 @@
+{
+  "slide": 4,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "THE NOTICE",
+    "The fee notice's only AI",
+    "is the Aleutian Islands.",
+    "The fee funds observers and electronic monitoring systems in partial coverage. The notice never mentions artificial intelligence.",
+    "The artificial kind is in a different NMFS document.",
+    "AI = Aleutian Islands subarea",
+    "UNALASKA",
+    "ALEUTIAN ISLANDS",
+    "04 / 09",
+    "500 KM",
+    "53°00'N 169°30'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the merged waterline field around the Aleutian chain",
+      "where": "x 0-1080, y 0-1350; chain x 90-1080, y 800-1030",
+      "why": "Tiles r2c1, r3c1 and r3c2. The alpha now falls seaward: grooves are bright beside the chain and go near-black toward the left middle (x 0-250, y 550-800) and the bottom edge. The field reads as depth, and the envelopes nest with crisp medial creases between islands. The islands now show lit tops and lee at 100 percent (r3c1 west group, Unalaska in r3c2)."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "The chain now sits inside the band (y 930-1030), with the Peninsula cut at the right edge (x 840-1080, y 870-1010). Below it the grooves grade from bright to quiet plate at the bottom edge, which is modelled tone. The band also carries the gold ring, the two labels, the scale bar and the needle."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 100-1000, y 1100-1170 (r3c1 device y 430-580, r3c2 device y 280-520)",
+      "why": "I read all six tiles. A ragged double row of faint dots runs across the lower band parallel to the chain and cuts across the grooves at a slight angle. It looks like tiny closed contour loops collapsing on a medial ridge, probably where the chain's distance field meets the DEM's south boundary. Nothing in the dossier names it, and if it were the Aleutian Trench it would carry a label. Everything else is clean. The round 1 straight land edge at y 170 now ends in a coast stroke, the round 1 bullseye with no land is gone (the remaining rings at x 950, y 830 and x 982, y 912 enclose drawn islets), and the contours show no stair-stepping."
+    }
+  },
+  "checklist_results": [
+    {"item": "the legend entry reads verbatim 'AI = Aleutian Islands subarea'", "pass": true},
+    {"item": "the leader runs from the legend to the ALEUTIAN ISLANDS label anchor and is declared in __akLeaders", "pass": true},
+    {"item": "waterlines visibly merge between islands into one envelope", "pass": true},
+    {"item": "gold only on the Unalaska isoline; legend and leader silver", "pass": true},
+    {"item": "headline in two lines, within 20 percent in length", "pass": true},
+    {"item": "no land drawn west of -176.0", "pass": true},
+    {"item": "no groove inside 28 px of any text rect or the legend box", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout plates) resolved", "pass": true},
+    {"item": "showrunner note 9 (gold ring reads as the fee motif at Unalaska, nothing bounds the subarea) resolved", "pass": true}
+  ],
+  "round1_majors": [
+    {"issue": "waterline alpha does not fall seaward", "status": "resolved: there is a clear falloff to near-black at the left middle and the bottom edge"},
+    {"issue": "lower band was 290 px of uniform grooves with no event", "status": "resolved: the chain moved down into the band and the grooves now grade"},
+    {"issue": "mainland plate cut by a straight edge at y 170, with a knockout blob behind 'Islands.'", "status": "resolved: the plate ends in a coast stroke and has no dark blob behind the headline. The coast now crowds the headline (polish)"},
+    {"issue": "bullseye rings around no land at x 50, y 606", "status": "resolved: it is gone"}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "x 100-1000, y 1100-1170 (r3c1, r3c2)",
+      "problem": "An unexplained ragged dotted line runs the width of the lower band and crosses the groove field. A reader sees a stray dashed seam with no label. It is cause d.",
+      "fix": "In the waterline pass, drop any contour ring shorter than 24 px or enclosing less than 40 px2 before Chaikin smoothing. If the dots come from the DEM's south no-data edge, treat no-data as sea (not as a source for the distance transform) so no medial ridge forms there. If the line is meant to be the Aleutian Trench, draw it as one continuous 1 px #8A99A3 dashed path, add it to the dossier and label it from the gazetteer."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "headline end x 900-915, y 160-300 (r1c2)",
+      "problem": "The 'I' of 'AI' and the period after 'Islands.' sit within about 15 px of the mainland coast, so the headline appears to touch the land.",
+      "fix": "Shift the chart's zoomTo target 30 px right, or cap the headline fitText box at 780 px wide."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "leader x 340-440, y 710-1066 (r3c1)",
+      "problem": "The leader from the legend box passes straight through an island at about x 345, y 1017 before it reaches the label.",
+      "fix": "End the leader at the label's top-centre via a 2-point polyline that bends at (380, 980), or nudge the label anchor's text 20 px east, so the line runs over water."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "gold ring west end x 630-650, y 1000-1010 (r3c2)",
+      "problem": "The gold ring's west end still touches the east tip of the neighbouring island.",
+      "fix": "Clip the gold isoline by the land mask (destination-out), or draw it under the land plates."
+    }
+  ],
+  "strengths": [
+    "The seaward alpha falloff now gives the field real depth, with the chain glowing in its envelope and the open sea going quiet. Keep the ramp.",
+    "The legend box is a convincing chart abbreviation table, with a double top rule and the verbatim mono entry crisp at 432 px.",
+    "The thumb yields the turn: the headline, the legend and a gold-ringed Unalaska all read at 432 px.",
+    "The gold ring is Unalaska's own isoline and never bounds the chain (note 9 holds).",
+    "The census marks are U+0027 (Manrope drawn slanted), with no dashes or emojis. The counter reads 04 / 09, and the 500 KM bar is 450 px as specified."
+  ],
+  "score_0_10": 7.5
+}

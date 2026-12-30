@@ -1,0 +1,728 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "ebc57e384e0b88cf590bf195483263bb17741ce146053afc6bccc40c27a530c3",
+ "locked_utc": "2026-12-30T08:53:47Z",
+ "voice": "Sulafat",
+ "narration_sha256": "a14438806cae7a987f4ebb7a9bea261c6d7e39bcf459201a1e7bc3002e66b754",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "569aa12086232a5e086d12fc7f9f9d2ff7749cba50a26cf0379097ef5bf50c11",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Alaska quakes put six models that learned on California data to a new test.",
+   "start_s": 0.15,
+   "end_s": 5.24,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/22fb7c27c0c9e41ac721.wav",
+   "seconds": 5.09
+  },
+  {
+   "index": 1,
+   "text": "But on California's own later quakes, all six models lost their two main tests to the paper's baseline.",
+   "start_s": 5.54,
+   "end_s": 11.98,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/8c455fa8db59cfc7cd39.wav",
+   "seconds": 6.44
+  },
+  {
+   "index": 2,
+   "text": "Yet in Alaska all six beat that same baseline with no retraining, but only by a sliver.",
+   "start_s": 12.28,
+   "end_s": 18.47,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/58beaa02d3ca0381a59b.wav",
+   "seconds": 6.19
+  },
+  {
+   "index": 3,
+   "text": "Still the author reads the gain as lower false alarm odds, not better odds on quakes that came.",
+   "start_s": 18.77,
+   "end_s": 25.01,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/7f34578cc94aff9ac319.wav",
+   "seconds": 6.24
+  },
+  {
+   "index": 4,
+   "text": "But the single author preprint, written with AI help, calls its own Alaska result descriptive only.",
+   "start_s": 25.61,
+   "end_s": 31.47,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/8952c48540c49dd606f4.wav",
+   "seconds": 5.86
+  }
+ ],
+ "words": [
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 0.15,
+   "end_s": 0.814,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "quakes",
+   "norm": "quakes",
+   "start_s": 0.814,
+   "end_s": 1.257,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "put",
+   "norm": "put",
+   "start_s": 1.257,
+   "end_s": 1.478,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 1.478,
+   "end_s": 1.699,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 1.699,
+   "end_s": 2.142,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 2.142,
+   "end_s": 2.363,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "learned",
+   "norm": "learned",
+   "start_s": 2.363,
+   "end_s": 2.806,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 2.806,
+   "end_s": 3.027,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "California",
+   "norm": "california",
+   "start_s": 3.027,
+   "end_s": 3.912,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 3.912,
+   "end_s": 4.355,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 4.355,
+   "end_s": 4.576,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 4.576,
+   "end_s": 4.797,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 4.797,
+   "end_s": 5.019,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "test",
+   "norm": "test",
+   "start_s": 5.019,
+   "end_s": 5.24,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.54,
+   "end_s": 5.774,
+   "line": 1,
+   "i": 14
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 5.774,
+   "end_s": 6.008,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "California's",
+   "norm": "californias",
+   "start_s": 6.008,
+   "end_s": 6.945,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 6.945,
+   "end_s": 7.179,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "later",
+   "norm": "later",
+   "start_s": 7.179,
+   "end_s": 7.648,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "quakes",
+   "norm": "quakes",
+   "start_s": 7.648,
+   "end_s": 8.116,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 8.233,
+   "end_s": 8.467,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 8.467,
+   "end_s": 8.701,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 8.701,
+   "end_s": 9.17,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "lost",
+   "norm": "lost",
+   "start_s": 9.17,
+   "end_s": 9.404,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 9.404,
+   "end_s": 9.638,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 9.638,
+   "end_s": 9.872,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "main",
+   "norm": "main",
+   "start_s": 9.872,
+   "end_s": 10.107,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "tests",
+   "norm": "tests",
+   "start_s": 10.107,
+   "end_s": 10.341,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 10.341,
+   "end_s": 10.575,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 10.575,
+   "end_s": 10.809,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "paper's",
+   "norm": "papers",
+   "start_s": 10.809,
+   "end_s": 11.277,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "baseline",
+   "norm": "baseline",
+   "start_s": 11.277,
+   "end_s": 11.98,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 12.28,
+   "end_s": 12.523,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 12.523,
+   "end_s": 12.765,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 12.765,
+   "end_s": 13.494,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 13.494,
+   "end_s": 13.736,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 13.736,
+   "end_s": 13.979,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "beat",
+   "norm": "beat",
+   "start_s": 13.979,
+   "end_s": 14.222,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 14.222,
+   "end_s": 14.465,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "same",
+   "norm": "same",
+   "start_s": 14.465,
+   "end_s": 14.707,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "baseline",
+   "norm": "baseline",
+   "start_s": 14.707,
+   "end_s": 15.436,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 15.436,
+   "end_s": 15.678,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 15.678,
+   "end_s": 15.921,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "retraining",
+   "norm": "retraining",
+   "start_s": 15.921,
+   "end_s": 16.649,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "but",
+   "norm": "but",
+   "start_s": 16.771,
+   "end_s": 17.014,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 17.014,
+   "end_s": 17.499,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 17.499,
+   "end_s": 17.742,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 17.742,
+   "end_s": 17.985,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "sliver",
+   "norm": "sliver",
+   "start_s": 17.985,
+   "end_s": 18.47,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 18.77,
+   "end_s": 19.036,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 19.036,
+   "end_s": 19.301,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "author",
+   "norm": "author",
+   "start_s": 19.301,
+   "end_s": 19.832,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "reads",
+   "norm": "reads",
+   "start_s": 19.832,
+   "end_s": 20.098,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.098,
+   "end_s": 20.363,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "gain",
+   "norm": "gain",
+   "start_s": 20.363,
+   "end_s": 20.629,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 20.629,
+   "end_s": 20.894,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "lower",
+   "norm": "lower",
+   "start_s": 20.894,
+   "end_s": 21.425,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "false",
+   "norm": "false",
+   "start_s": 21.425,
+   "end_s": 21.691,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "alarm",
+   "norm": "alarm",
+   "start_s": 21.691,
+   "end_s": 22.222,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "odds",
+   "norm": "odds",
+   "start_s": 22.222,
+   "end_s": 22.487,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 22.62,
+   "end_s": 22.886,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "better",
+   "norm": "better",
+   "start_s": 22.886,
+   "end_s": 23.417,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "odds",
+   "norm": "odds",
+   "start_s": 23.417,
+   "end_s": 23.682,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 23.682,
+   "end_s": 23.948,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "quakes",
+   "norm": "quakes",
+   "start_s": 23.948,
+   "end_s": 24.479,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 24.479,
+   "end_s": 24.744,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "came",
+   "norm": "came",
+   "start_s": 24.744,
+   "end_s": 25.01,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 25.61,
+   "end_s": 25.827,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 25.827,
+   "end_s": 26.044,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "single",
+   "norm": "single",
+   "start_s": 26.044,
+   "end_s": 26.478,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "author",
+   "norm": "author",
+   "start_s": 26.478,
+   "end_s": 26.912,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "preprint",
+   "norm": "preprint",
+   "start_s": 26.912,
+   "end_s": 27.346,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "written",
+   "norm": "written",
+   "start_s": 27.455,
+   "end_s": 27.889,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 27.889,
+   "end_s": 28.106,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 28.106,
+   "end_s": 28.323,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "help",
+   "norm": "help",
+   "start_s": 28.323,
+   "end_s": 28.54,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "calls",
+   "norm": "calls",
+   "start_s": 28.649,
+   "end_s": 28.866,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 28.866,
+   "end_s": 29.083,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 29.083,
+   "end_s": 29.3,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 29.3,
+   "end_s": 29.951,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "result",
+   "norm": "result",
+   "start_s": 29.951,
+   "end_s": 30.385,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "descriptive",
+   "norm": "descriptive",
+   "start_s": 30.385,
+   "end_s": 31.036,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 31.036,
+   "end_s": 31.47,
+   "line": 4,
+   "i": 82
+  }
+ ],
+ "length_s": 31.47
+}

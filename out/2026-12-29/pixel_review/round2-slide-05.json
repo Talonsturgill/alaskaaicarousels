@@ -1,0 +1,82 @@
+{
+  "slide": 5,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "05 / 09",
+    "THE PLAN",
+    "In the plan's words,",
+    "EM here usually means video.",
+    "NMFS's final 2027 plan says EM in the North Pacific usually means video imagery and sensors. Catch, discard and compliance information comes after video review.",
+    "The same plan lists an AI project for that video.",
+    "100 KM",
+    "alaskaaihq.com",
+    "56°54'N 157°30'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the Alaska Peninsula land mass and its spine, diagonal from the left edge (y 1100 to 1350) to the upper right (x 880 to 1080, y 300 to 600)",
+      "where": "x 0 to 1080, y 300 to 1350; tiles r2c2 and r3c1",
+      "why": "The burin swell now survives the build. In r3c1 (x 0 to 300, y 1100 to 1250) and r2c2 (x 700 to 1000, y 450 to 560), lit northwest faces carry thick bright lines and lee faces thin, dark ones, so the land is the best-modelled thing on the frame. No cast shadow shows off the coast, but a reader would not miss it. The smeared underlay and moire are scored under d, not here."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "The band renders what 4a promised. The engraved spine runs off the left and bottom. The gold isoline is now one continuous stroke from about x 200, y 1265 (r3c1) up the Pacific coast and off the right edge at about y 582 (r2c2). The waterline sea, the islets and Kodiak's cut west coast (r3c2, x 1045 to 1080, y 1055 to 1110) carry events across the right half."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c2 x 990 to 1080, y 250 to 350; r2c2 x 590 to 790, y 490 to 730 and x 990 to 1080, y 450 to 530; r1c1 x 0 to 540, y 0 to 110; r3c1 x 640 to 710, y 1290 to 1320; r3c2 x 785 to 990, y 1275 to 1310 and x 600 to 650, y 1225 to 1250 and x 940 to 1000, y 1080 to 1140; r1c2 x 865 to 990, y 70 to 110",
+      "why": "I read all six tiles. (1) Moire. Where the 3 px lay tightens on steep faces, the lines alias into fingerprint interference and broken, shimmering stripes: r1c2 lower right, r2c2 top right, and r1c1 top band. At full size it reads as a glitch patch in the upper right of the land. (2) The hillshade underlay is still soft, smeared dark blobs under the lay (r2c2 x 590 to 790, y 490 to 560; r1c1 top), which reads as upscale blur. (3) Reserve edges. The furniture still sits on dark, soft-edged rectangular plates: the counter (r1c2), the footer coordinates (r3c2, with an islet outline running through 'N 157'), the scale-bar label, and a dark disc round the needle. There is also a blurred grey smudge under 'aih' in alaskaaihq.com (r3c1). The headline and body halos now follow the glyphs and are clean."
+    }
+  },
+  "round1_majors": [
+    {"issue": "gold segment short of the right edge and dashed", "status": "resolved: one continuous stroke from x 200 that exits the right edge"},
+    {"issue": "no burin swell", "status": "resolved: lit faces swell and lee faces thin, visible at 100 percent"},
+    {"issue": "bullseye rings on the land", "status": "resolved on the land; the rings that remain are waterlines round sea islets, which is correct"},
+    {"issue": "knockout plates behind text (showrunner note 1)", "status": "partly resolved: clean on the kicker, headline, body and loop; still boxed on the counter, footer, site fixture, scale-bar label and needle"}
+  ],
+  "checklist_results": [
+    {"item": "the spine runs diagonally lower-left to upper-right and off both edges", "pass": true},
+    {"item": "burin lay swells on lit slopes and thins in lee", "pass": true},
+    {"item": "the gold segment follows the Pacific coast only and runs off right", "pass": true},
+    {"item": "Kodiak Island's coast is cut by the right edge", "pass": true},
+    {"item": "nothing on the frame depicts a camera, screen, box or detection", "pass": true},
+    {"item": "\"video\" is attributed to the plan in the copy", "pass": true},
+    {"item": "no burin line or groove inside 28 px of any text rect (as reconciled: glyph halo plus fade)", "pass": true},
+    {"item": "showrunner note 1: no visible rectangle behind text", "pass": false},
+    {"item": "counter 05 / 09 correct; no em or en dash; no emoji; straight quotes by census (U+0027 in Manrope drawn slanted)", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "land lay, upper right x 590 to 1080, y 250 to 730 (r1c2, r2c2) and top band x 0 to 540, y 0 to 110 (r1c1)",
+      "problem": "Moire. The 3 px burin lay aliases into interference stripes where it compresses on steep faces, and the soft hillshade underlay shows through as smeared blobs. A reader sees a glitchy shimmer in the upper right at full size.",
+      "fix": "In the akengrave call, add a minimum-gap cull: drop or merge a lay line wherever its spacing to its neighbour falls under 1.6 px design, instead of letting lines converge. Compute the hillshade underlay at device resolution from the DEM, not by scaling a z7 canvas with drawImage, and drop its opacity under the lay to 0.25, so the line weight carries the light and no blur shows between lines."
+    },
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "counter x 865 to 990, y 70 to 110; footer coords x 785 to 990, y 1275 to 1310; alaskaaihq.com x 95 to 265, y 1285 to 1315; 100 KM label x 600 to 650, y 1225 to 1250; needle disc x 940 to 1000, y 1080 to 1140",
+      "problem": "The furniture still sits on dark soft rectangles and a disc (showrunner note 1). An islet outline runs through 'N 157' in the footer, and a blurred grey smudge sits under 'aih' in the site fixture.",
+      "fix": "Route the counter, footer, site fixture, scale-bar label and needle through the same glyph-following WL.knockout mask the headline uses (glyph halo plus noise fade, no rect padding). Mask only the line layers, never the land plate, and remove whatever shadow or blur draws under alaskaaihq.com. Keep the line layer, including the islet coast, off the footer glyph halo."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "headline line 2, right end",
+      "problem": "'video.' still ends at about x 980 design, inside 984 by about 4 px.",
+      "fix": "Cap AK.fitText at 80 px for this headline."
+    }
+  ],
+  "strengths": [
+    "The gold isoline is one continuous fee waterline running off the right edge. Keep it exactly as drawn.",
+    "The burin swell reads at last: bright, heavy lines on lit northwest faces, thin ones in lee.",
+    "The headline and body halos follow the glyphs, with no box. All copy is verbatim and clean at the 432 px thumb.",
+    "The waterline sea at the lower right (r3c2) is clean, evenly pitched line-work. Nothing on the frame depicts video."
+  ],
+  "score_0_10": 7.0
+}

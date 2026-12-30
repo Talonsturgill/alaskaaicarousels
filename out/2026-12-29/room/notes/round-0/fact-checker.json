@@ -1,41 +1,38 @@
 {
  "agent": "fact-checker",
- "premortem": "a viewer wrote in to say the map was wrong, because shot s4-b paints the whole Aleutian chain, Unalaska included, as the AI subarea, and nothing we signed says where that subarea's boundary runs. Another wrote in that EM is video and sensors, not just video.",
+ "premortem": "a viewer wrote in to ask where the film's source says artificial intelligence is not in the notice. The stamp in s5-a carries no claim id, because line l5 cites only C65 and C69 and the stamp's source is C72. Another asked whether electronic monitoring really means no observer on board, which the plan says and nothing we signed supports.",
  "notes": [
   {
-   "id": "f1",
+   "id": "f8",
    "rubric": "FACT",
-   "where": "line 4, s4-b, 18.92s to 22.0s (purpose, what_the_viewer_sees, what_it_adds_beyond_the_words)",
-   "evidence": "C72 signs only the abbreviation, verbatim \"AI = Aleutian Islands subarea\" (Table 1 footnote 3, Table 2 footnote 2). No claim signs the subarea's extent or boundary. The plan says \"AI is the Aleutian Islands subarea, the whole chain\" and \"The size and place of the subarea\", and has the leader draw to the chain wrapped in merged waterlines.",
-   "note": "The map asserts an extent the source sheet doesn't support. Keep the legend AI = ALEUTIAN ISLANDS SUBAREA and the ALEUTIAN ISLANDS label at its gazetteer point. Drop \"the whole chain\" and \"size and place of the subarea\" from the plan, and don't fill, outline or wrap the chain as the subarea. The leader goes to the label only."
+   "where": "line 5, s5-a 22.434s to 24.633s, prop stamp at 23.03s (stills7 f0698 to f0737), and s5-b prop embr at 27.67s (stills7 f0837 to f0882)",
+   "evidence": "The stamp reads ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE. Its source is C72, \"The notice never mentions artificial intelligence\", verbatim \"AI = Aleutian Islands subarea\". l5 claim_ids and narration claims_by_line[4] list only [\"C65\", \"C69\"]. The bracket = EM under Electronic Monitoring rests on C04 (\"Observer coverage and EM\", notes \"electronic monitoring (EM) systems\"), which l5 doesn't cite either.",
+   "note": "Both strings are true, but neither carries its claim id where it appears, and the house rule says every fact carries one. Add C72 and C04 to l5's claim_ids (scene plan and narration claims_by_line), or put them on the stamp and embr props. Don't change the wording or the voice.",
+   "relabelled": "the checker wrote HOUSE; the room takes only FACT and this is a missing claim id"
   },
   {
-   "id": "f2",
+   "id": "f9",
    "rubric": "FACT",
-   "where": "line 5, s5-b, 27.385s, prop em",
-   "evidence": "C69 verbatim \"In the North Pacific, EM is usually specifically referencing video imagery and sensors to provide catch and discard information and compliance monitoring after video review.\" The on-screen tag reads EM IN THE PLAN: VIDEO.",
-   "note": "The tag drops \"usually\" and \"sensors\", so it states EM is video and nothing else. Change it to EM IN THE PLAN: USUALLY VIDEO, or EM IN THE PLAN: VIDEO AND SENSORS. The spoken \"monitoring video\" is fine, since the project title C65 says \"Electronic Monitoring Videos\"."
-  },
-  {
-   "id": "f3",
-   "rubric": "FACT",
-   "where": "line 3, s3-a, 11.72s to 17.16s, props t0, t0b, t2",
-   "evidence": "Line l3 cites claim_ids [C06, C68], but the shot prints JANUARY 1ST, 2027 / PRICES START (C05, verbatim \"The standard prices take effect on January 1, 2027.\") and FEBRUARY 15TH, 2028  FEES DUE (C07, verbatim \"Fees are due to NMFS on or before February 15, 2028.\").",
-   "note": "Both strings are true but have no claim id where they appear. Add C05 and C07 to l3's claim_ids, or to the props, so every on-screen fact carries its claim. Leave the dates and wording as they are."
-  },
-  {
-   "id": "f4",
-   "rubric": "FACT",
-   "where": "line 4, s4-a, 17.16s to 18.92s (what_the_viewer_sees, purpose, prop key)",
-   "evidence": "C72 notes place the only \"AI\" in \"Table 1 footnote 3 and Table 2 footnote 2\". The plan draws it lighting up in the notice's \"abbreviation key in mono\" and calls it \"an abbreviation in its own key\".",
-   "note": "The notice has no abbreviation key. The letters are in price-table footnotes. Show them as a footnote line under a table (no \"KEY\" heading), and change the plan text to \"a footnote in its price tables\". The ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE strip is supported by C72 and stays."
-  },
-  {
-   "id": "f5",
-   "rubric": "FACT",
-   "where": "cast[0].role and protagonist (plan text, carried into captions or copy)",
-   "evidence": "C06 verbatim \"NMFS will send invoices to processors and registered buyers subject to the fee\". C76 notes \"Do not say who pays it (the notice's invoices go to processors and registered buyers, C06; any split with vessels was not verified).\" The plan's cast role reads \"processors and registered buyers who pay the fee\".",
-   "note": "On screen, BILLED TO BUYERS and the spoken \"billed to Alaska buyers\" are supported. The plan's \"who pay the fee\" isn't, and it must not reach a caption, card or description. Change the role to \"processors and registered buyers the fee is invoiced to\"."
+   "where": "s3-b 14.516s to 16.716s, plan text only (purpose, what_it_adds_beyond_the_words)",
+   "evidence": "The plan says \"electronic monitoring is a camera recording the crew at work, with no observer on board\". C69 verbatim \"EM is usually specifically referencing video imagery and sensors\". C04 notes that the notice describes EM as \"electronic monitoring (EM) systems\", and the killed list rules out \"The fee pays for EM cameras\". No claim says anything about EM boats carrying no observer.",
+   "note": "On screen, the camera tagged ELECTRONIC MONITORING with the gold line from 2027 FEE is supported by C68 (\"pay for observer and EM services\") and C69, and it can stay. The plan text goes further. Drop \"with no observer on board\". Change \"electronic monitoring is a camera\" to \"electronic monitoring, which the plan says usually means video\", so the wording can't reach a caption, card or description."
   }
- ]
+ ],
+ "checked_and_clear": [
+  "Scale bar, s1-a (f0051): the value bar runs about x 126 to 890 (764 px), and the gold sliver is about 13 px, which is 1.65 percent (C03). OF EX-VESSEL VALUE matches C03.",
+  "Year line, s2-a (f0273): the invoice tick sits at about 92.4 percent of the line, and 379 of 410 days is 92.4 percent. That matches January 1st, 2027 (C05) to January 15th, 2028 (C06) against the February 15th, 2028 end (C07). INVOICES BY JANUARY 15TH, 2028 is C06, 2027 LANDINGS is C68 (prior-year landings), and DUE BY FEBRUARY 15TH, 2028 is C07.",
+  "INVOICED TO BUYERS AND PROCESSORS (f0055) and FEE NOTICE 2027 match C06 and C01.",
+  "Gold fee line (f0416, f0437): it runs from 2027 FEE to OBSERVERS and to the camera tagged ELECTRONIC MONITORING, nowhere else. That is supported by C04, C68 and C69, and it never touches an AI element.",
+  "Findbar 1 MEANING on every shot, plus 1 MEANING, IN FOOTNOTES and AI = ALEUTIAN ISLANDS SUBAREA (f0645): these are C72's meaning, not a hit count.",
+  "Chain plate s4-b (f0671): the leader runs to one gazetteer point labelled ALEUTIAN ISLANDS. Nothing is ringed, filled or outlined, so the chain isn't drawn as the subarea.",
+  "Plan title NMFS FINAL 2027 ANNUAL DEPLOYMENT PLAN (f0737, f0882) is C65's outlet, with no date printed (C65 print_rule).",
+  "Project title, AI tools highlight and IN THE PLAN, EM IS USUALLY VIDEO (f0882) match C65 and C69. The tag doesn't say AI reviews footage now.",
+  "Board EM PROJECTS NMFS INTENDS TO SUPPORT, with five equal rings and the gold AI ring fifth (f0928), matches C66, C67 and C65 notes (fifth and last bullet). AI TOOLS FOR EM VIDEO is a fair shortening of C65's title.",
+  "EM PROJECTS, 2027 PLAN with \"PENDING AVAILABILITY OF STAFF RESOURCES\" in quotes (f1014) is C66's verbatim. All five rings are dashed.",
+  "Forbidden framings are absent from every still: the fee is never shown paying for AI, AI is never shown reviewing footage now, the chain is never drawn as the AI subarea, and no count of AI is shown."
+ ],
+ "earlier_flags": {
+  "f6": "FIXED. Every findbar reads 1 MEANING (f0000 to f1072, loop frame included), s4-a reads 1 MEANING, IN FOOTNOTES, the action verb is \"jumps to the footnote\", and hook_question reads What does \"AI\" stand for in the fee notice?",
+  "f7": "FIXED. The fifth, rightmost ring is the gold AI ring in s6-a (f0886 to f0935) and s6-b (f0939 to f1014), and the plan says \"the fifth and last\" and \"the last one gold\"."
+ }
 }

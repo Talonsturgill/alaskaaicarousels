@@ -1,56 +1,63 @@
 {
  "agent": "critic-swipe",
  "strict": false,
- "premortem": "Nobody got past second three because the first three seconds are a fee rate and a billing line, not a reason to care. Frame 0 (f0000.png) is a big '1.65 PERCENT / OF EX-VESSEL VALUE' over Unalaska, and the voice says 'One point six five percent, billed to Alaska buyers, gets its twenty twenty seven prices.' That is a price-list update in trade jargon. Someone scrolling an Alaska AI feed sees no AI, no person and no consequence, and the hook question ('What will the 1.65 percent fee be charged on in 2027?') is closed at 7.8s with two prices. The one surprising idea, that the only 'AI' in the notice means the Aleutian Islands and the real AI project waits for staff, doesn't start until 17.76s, past half the runtime. Between 7.8s and 17s the only thing open is a billing calendar. When the turn does come, the notice page has already printed the answer before the voice says it, and the next shot decodes it a second time. The payoff then gets under two seconds before the film cuts back to the opening chart while the payoff sentence is still being spoken, and the last 1.36s run on with no words.",
+ "premortem": "Nobody got past second three because the opening is still a fee rate read aloud. Frame 0 (f0000.png) is a big '1.65 PERCENT / OF EX-VESSEL VALUE' over an unlabelled chain, and the voice says 'One point six five percent, charged to Alaska buyers'. That is a trade-press rate in a feed about AI. The film's only hook into AI is a grey search pill reading 'FEE NOTICE AI | 1 MEANING'. A cold thumb reads it as interface chrome or a search result, not as a question, and the voice doesn't say 'AI' until 19.7s. For the first 1.76s almost nothing moves (a gold sliver about 15 px wide), and the first cut lands on a dock where a text card covers the buyer doing the one thing the words describe. Anyone who stays then gets eleven seconds of billing calendar and observer work that never touches the AI question. The reveal at 21.2s is told three times in three seconds. The payoff is a bureaucratic clause that gets about a second after its last word, and the cut runs 0.77s past the 35s length ceiling.",
  "notes": [
   {
    "id": "s1",
    "rubric": "hook_test",
    "where": "0.0s to 3.0s, shot s1-a and the start of s1-b",
-   "evidence": "Voice 0.15 to 3.33s: 'One point six five percent, billed to Alaska buyers'. f0000.png shows only 'OBSERVER FEE, NORTH PACIFIC / 1.65 PERCENT / OF EX-VESSEL VALUE' and 'UNALASKA'. Plan hook_question: 'What will the 1.65 percent fee be charged on in 2027?'",
-   "note": "Question 4 passes because frame 0 is a big number. Questions 2 and 3 fail. A cold viewer can't say why an Alaskan should care, since no gain or loss is named, only that a fee is billed. The question the hook leaves open is a price lookup with no tension in it. The film's real subject, the AI project waiting on staff, is not seeded anywhere in the first 3s, so the hook promises a different and duller film than the one that follows."
+   "evidence": "Voice 0.0 to 3.18s (words_v3.json): 'One point six five percent, charged to Alaska buyers,'. f0000.png: the only AI cue is the search pill at about y 250 to 340, grey mono 'FEE NOTICE  AI | 1 MEANING', above 'OBSERVER FEE, 2027 / 1.65 PERCENT / OF EX-VESSEL VALUE'. f0063.png at 2.1s: 'INVOICED TO BUYERS AND PROCESSORS'. Plan hook_question: 'What does \"AI\" stand for in the fee notice?'; the voice first says 'AI' at 19.728s.",
+   "note": "Question 4 passes, since frame 0 is a big number. Questions 2 and 3 fail. The stake is 'charged to buyers', which a scroller who isn't a processor or registered buyer doesn't feel. The question the film runs on lives only in a small UI-style pill whose '1 MEANING' reads as an answer already given, not as something to wait for. Muted or voiced, a cold viewer at 3s can't say what question they are waiting on, so the hook sells a fee-rate update, not the AI story the film turns into at 17s."
   },
   {
    "id": "s2",
-   "rubric": "H5",
-   "where": "7.82s to 17.76s, shots s2-a, s2-b, s3-a",
-   "evidence": "hook_answered_at_s 7.819 ($9.05 lands). The next open thread starts on 'AI' at 17.763 (s4-a). In between: '$2.33 ROUND WEIGHT' (f0339.png) and the billing track 'JANUARY 15TH, 2028 INVOICES ... FEBRUARY 15TH, 2028 FEES DUE' (f0498.png).",
-   "note": "The hook closes at 7.8s of a 34.85s film, and nothing new is opened for about ten seconds. The sablefish price and the billing calendar carry no question forward, and this is exactly where the retention curve sags. The BUT on 'the bill waits' is a turn about invoice dates, and it has no stake for the viewer."
+   "rubric": "H8",
+   "where": "0.0s to 1.76s, shot s1-a",
+   "evidence": "f0000.png and f0039.png (1.3s) are the same composition. The only change is a gold fill at the left end of the value bar, about x 125 to 140 on a bar running x 125 to 890 (f0039.png), plus a blinking caret. Plan: 'camera: creep'. Motion check: opening_first_second_motion 0.037.",
+   "note": "On paper the first visual change comes by 1.5s. On the glass, a 15 px sliver on a 765 px bar, with a creep you can't see, reads as a still card for the full 1.76s. This is the window where the thumb decides, and the frame gives the eye nothing that moves."
   },
   {
    "id": "s3",
-   "rubric": "S4",
-   "where": "17.16s to 21.56s, shots s4-a and s4-b",
-   "evidence": "f0564.png at 18.8s, while the voice is on 'the fee notice stands for', already shows 'AI = Aleutian Islands subarea' and 'ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE' on the page. s4-b (18.92 to 22.0s) then decodes the same thing again: legend 'AI = ALEUTIAN ISLANDS SUBAREA' plus a leader to 'ALEUTIAN ISLANDS'.",
-   "note": "The film's only reveal is spoiled on screen before the voice reaches it, and then the next shot repeats it. Shot s4-b restates s4-a's answer with a map, so the turn lands on screen once early and once late, never on its words. The printed 'NOT IN THE NOTICE' strip also gives away line 5's point ('So the artificial kind is ... in a different ... plan') three seconds early."
+   "rubric": "D13",
+   "where": "1.76s to 5.72s, shot s1-b",
+   "evidence": "f0063.png (2.1s): the 'INVOICED TO BUYERS AND PROCESSORS' card (about x 124 to 714, y 372 to 521) sits over the near buyer's head. f0124.png (4.13s) and f0170.png (5.67s): the same card covers his raised arm and the clipboard he lifts 'on \"buyers\"'. Plan: 'On \"buyers\" the near buyer turns from the rail, looks up and lifts his clipboard.'",
+   "note": "The longest shot of the opening (3.96s, in the riskiest window) hides its own action behind its own label. The buyer's turn and lift, his one act on the word 'buyers', happens under the text card, so the shot reads as two silhouettes standing still while the viewer reads a banner."
   },
   {
    "id": "s4",
-   "rubric": "R3",
-   "where": "30.998s to 32.85s, shot s6-a, then s6-b",
-   "evidence": "The clause '\"PENDING AVAILABILITY OF STAFF RESOURCES\"' lands at 30.998 (f0975.png). s6-a cuts at 32.85 to the Unalaska chart. The voice is still on 'staff resources' (32.723 to 33.49), and f1003.png shows the caption 'of staff resources.' over the 1.65 PERCENT chart.",
-   "note": "The payoff picture holds for about 1.85s, and it is cut away from in the middle of its own sentence. The plan's hold note says 'from \"five\" to the cut', but the cut comes before the payoff line ends. The last words of the payoff play over a different picture, so the answer never gets the long hold the rule asks for."
+   "rubric": "S2",
+   "where": "5.72s to 16.72s, shots s2-a, s2-b, s3-a, s3-b",
+   "evidence": "Beats b2 'But the bill waits ... January fifteenth, twenty twenty eight' and b3 'Still, that money is what pays for observers and electronic monitoring'. The search pill sits unchanged at the top of f0231.png, f0273.png, f0401.png and f0468.png. Nothing about 'AI' moves between 1.3s and 17.09s ('Yet').",
+   "note": "The words say BUT and STILL, but against the hook question these eleven seconds play as 'and then': the fee, and then its invoice date, and then what it pays for. None of these beats moves the open question forward or costs anyone anything on screen. A third of the runtime goes by with the hook parked in a static pill, and this is where a viewer who stayed past 3s leaves."
   },
   {
    "id": "s5",
-   "rubric": "L1",
-   "where": "32.85s to 34.85s, shot s6-b",
-   "evidence": "Last word 'resources' ends at 33.49 (voice_timing.json). length_s 34.85. s6-b runs 2.0s on the opening chart, and the plan says it adds 'The settled money side, the gold waterline'. Music: 'real_ending': false, 'fade_s': 1.76.",
-   "note": "The film doesn't end on its payoff. It cuts away from the payoff to a callback shot and then runs 1.36s past the last word on a shot that brings no new meaning, under a fade. The loop match in L2 is clean (f1003.png against f0000.png, same chart, numeral and thin gold line). But it costs the ending, because the final beat the viewer sees is the fee rate again and not the condition the film was built to land."
+   "rubric": "P5",
+   "where": "9.68s to 11.44s, shot s2-b",
+   "evidence": "Voice 'January fifteenth, twenty twenty eight' (8.86 to 11.04s). f0317.png and f0341.png: the biggest type on screen is the 90 px 'DUE BY / FEBRUARY 15TH / 2028' over the caption 'fifteenth, twenty' and then 'twenty eight.'. The previous shot's title, f0273.png, was 'JANUARY 15TH / 2028'. In both frames a lone forearm and glove rise straight out of the sea line, with water behind and below it and no body, boat or dock.",
+   "note": "A second, different date lands in the biggest type at the exact moment the voice is still saying the first one, so screen and voice contradict each other for 1.76s. The 'buyer's hand' reads as an arm coming up out of the ocean, a drowning image with no tie to the dock buyers a few seconds earlier. The viewer gets confusion here, not a fact."
   },
   {
    "id": "s6",
-   "rubric": "R1",
-   "where": "1.95s to 6.16s, shot s1-b",
-   "evidence": "One shot of 4.21s inside the first 10s, on a document page. f0168.png shows a paragraph of body copy ('A fee equal to 1.65 percent of the ex-vessel value is assessed on the landings of groundfish and halibut.') plus 'INVOICES GO TO / PROCESSORS AND REGISTERED BUYERS' and a boxed '2027 STANDARD EX-VESSEL PRICES'. Its only motion is a slow push, an underline at 3.098 and a stamp at 5.338.",
-   "note": "Seconds 2 to 6 are the riskiest window, and the film spends them on the longest shot of the opening: a text-dense legal page that asks the viewer to read. Seconds 3 to 6 hold no new image. The plan doesn't name this as an emotional hold, and it runs over the 3.0s early-film ceiling."
+   "rubric": "S4",
+   "where": "21.21s to 24.63s, shots s4-a, s4-b, s5-a",
+   "evidence": "s4-a fills 'ALEUTIAN ISLANDS SUBAREA' at 21.208. s4-b (0.88s) restates 'AI = ALEUTIAN ISLANDS SUBAREA' (f0649.png). s5-a then stamps 'ARTIFICIAL INTELLIGENCE / NOT IN THE NOTICE' on the notice (f0706.png). Later, s6-a 'AI TOOLS FOR EM VIDEO' (f0902.png) repeats the highlighted 'AI tools ... Electronic Monitoring Videos' from s5-b a second earlier (f0837.png).",
+   "note": "The film's one surprise is told three times in about 3.4 seconds: the footnote, the same footnote again on a 0.88s map flash, then a stamp that says it a third way. Each beat repeats the last instead of adding to it, and the same thing happens at the AI project's name across s5-b and s6-a. The reveal loses its snap and the middle-late stretch feels like it is idling."
   },
   {
    "id": "s7",
-   "rubric": "H1",
-   "where": "frame 0, and across the film",
-   "evidence": "f0000.png has a stray thin white vertical mark at the left edge, about x 0 to 3, y 655 to 785, with no job named in the plan. The same edge sliver shows in f0045.png and f1003.png, and similar edge slivers appear at top-left in f0339.png (about y 0 to 120) and on the left edge in f0498.png and f0564.png.",
-   "note": "Frame 0 is meant to be finished, but it carries an unexplained artifact on its edge. The mark repeats at the frame edge across scenes, so the opening and the loop frame both look unfinished at the border."
+   "rubric": "L3",
+   "where": "whole film, 0.0s to 35.77s",
+   "evidence": "Plan length_s 35.7667. Sound check measured 'seconds': 35.78. The L3 default window is 20 to 35s while the 3s hold is under 70%.",
+   "note": "The cut runs 0.77s over the default length ceiling. The film hasn't earned the longer window, since by this panel's read the 3s hold is at risk."
+  },
+  {
+   "id": "s8",
+   "rubric": "R3",
+   "where": "32.24s to 35.2s, shot s6-b",
+   "evidence": "The clause '\"PENDING AVAILABILITY OF STAFF RESOURCES\"' lands at 32.24. The voice runs on to 'resources.' ending at 34.17 (f1014.png, caption 'of staff resources.'). The cut to frame 0 comes at 35.2 (f1056.png). The music's last hit is at 29.5s, before the payoff starts.",
+   "note": "The payoff picture gets about 1.0s after its last word, and the voice is reading the clause aloud for the rest of its time. Next to the 4.8s holds spent on the notice and the plan page, the ending's hold is the shortest long beat in the film, and it is a quoted bureaucratic phrase with no person reacting to it. The landing has no room to feel like a landing."
   }
  ]
 }

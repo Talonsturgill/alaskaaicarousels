@@ -140,7 +140,8 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "prices"
+      "word": "twenty",
+      "occurrence": 1
      }
     },
     {
@@ -148,7 +149,7 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "five"
+      "word": "waits"
      }
     },
     {
@@ -156,7 +157,7 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "three"
+      "word": "eight"
      }
     },
     {
@@ -164,7 +165,7 @@
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "January"
+      "word": "pays"
      }
     },
     {
@@ -172,7 +173,7 @@
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "eight"
+      "word": "monitoring"
      }
     },
     {
@@ -180,7 +181,7 @@
      "act": "show",
      "at": {
       "line": "l4",
-      "word": "AI"
+      "word": "only"
      }
     },
     {
@@ -237,19 +238,19 @@
   },
   "s2-a": {
    "scene": "plate",
-   "component": "V148Scale"
+   "component": "V148Lag"
   },
   "s2-b": {
    "scene": "plate",
-   "component": "V148Tote"
+   "component": "V148Invoice"
   },
   "s3-a": {
    "scene": "plate",
-   "component": "V148Lag"
+   "component": "V148Boat"
   },
   "s3-b": {
    "scene": "plate",
-   "component": "V148Invoice"
+   "component": "V148Boat"
   },
   "s4-a": {
    "scene": "plate",

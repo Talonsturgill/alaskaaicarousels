@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-29",
  "lane": "deck",
- "round": "beats",
+ "round": "room",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": null,
+ "plan_sha": "832186d26e7148a2e67077a01ddc07d29ec04660019a373d5144f2da92e260b3",
+ "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -122,14 +122,68 @@
     "one_fact_per_sentence"
    ],
    "why": "the judge failed the story or the voice: links_but_therefore, one_fact_per_sentence"
+  },
+  {
+   "at": "2026-12-30T08:41:10Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2026-12-30T08:46:27Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
+   "seconds": 34.09,
+   "notes": []
+  },
+  {
+   "at": "2026-12-30T09:28:22Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "832186d26e7148a2e67077a01ddc07d29ec04660019a373d5144f2da92e260b3",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-30T09:28:28Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-30T09:35:26Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 8
+  },
+  {
+   "at": "2026-12-30T09:35:26Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 8
+  },
+  {
+   "at": "2026-12-30T09:35:27Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 8
+  },
+  {
+   "at": "2026-12-30T09:35:43Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 2
   }
  ],
  "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
- "notes_plan_sha": "ab80b9936305e8f94ff9d9bbb158aef8e9ef44bd447350bec78183f7c4c7b7c5",
- "animatic_plan_sha": "0a42ce4742891e724ef9fece4a5f5159e39912a0cb45b5eb388f87dd3313db18",
+ "notes_plan_sha": "832186d26e7148a2e67077a01ddc07d29ec04660019a373d5144f2da92e260b3",
+ "animatic_plan_sha": "832186d26e7148a2e67077a01ddc07d29ec04660019a373d5144f2da92e260b3",
  "needs_replan": true,
  "panel_done": false,
  "director": "velocity-producer",

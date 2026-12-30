@@ -1,0 +1,95 @@
+{
+  "slide": 2,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "02 / 09",
+    "2027 STANDARD PRICES",
+    "Halibut $9.05.",
+    "Sablefish $2.33.",
+    "Those are the 2027 Alaska-wide standard prices",
+    "for the observer fee. Halibut is priced by headed",
+    "and gutted weight, sablefish by round weight.",
+    "They take effect January 1st, 2027. The bill doesn't.",
+    "UNIMAK ISLAND",
+    "SHISHALDIN VOLCANO",
+    "100 KM",
+    "alaskaaihq.com",
+    "54°46'N 164°11'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "Unimak Island merged with the Alaska Peninsula's west end into one engraved mass inside one gold isoline, x 330 to 1080, y 600 to 1010; the Peninsula part (x 700 to 1080, y 600 to 900) is the biggest single area",
+      "where": "x 330 to 1080, y 600 to 1010",
+      "why": "The burin lay does not do what the CRAFT PLAN row says. On the Peninsula (r2c2, x 700 to 1060, y 620 to 760) the lines run as near-uniform parallel diagonals across the slope, like scan stripes, with little visible swell on lit northwest faces. Lee is shown as blurred dark smudges laid under the lines (r2c2 about x 860 to 920, y 740 to 800), not as lines thinning to near-solid plate. On Unimak the lines pinch into converging fans at the summits (r3c1 near (517, 930)), so Shishaldin's summit reads as a dark pinch, not the brightest land point. No drop shadow lifts the island off the grooves. The Peninsula, which the plan treats as a tip at x 1000, is the largest and most attention-taking land on the frame."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "The band carries Unimak's engraved south half, the Krenitzin islands at the bottom left (x 0 to 360, y 1100 to 1230), the gold isoline open at the right edge and the groove field running to the edges. There is tone and an event, and no 150 px dead field. The engraving quality that 4a promises (swell and lee thinning) is charged under b."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c2 x 700 to 1060, y 620 to 760 and x 1020 to 1026, y 600 to 900; r3c1 x 480 to 540, y 900 to 960; r1c2 x 540 to 830, y 150 to 480",
+      "why": "Several artifacts. Marks cross the form instead of following it: the Peninsula lay runs as parallel stripes across the slope (r2c2). Blur: the lee smudges are soft raster blotches under crisp lines (r2c2). The summit convergence fans pinch to sub-pixel spacing and moire (r3c1). There are reserve edges: the headline knockout is a stepped rectangle with hard corners right of '$2.33.' (r1c2), darker than the sea ground. And there is a seam: the right neatline at x about 1022 runs straight through the Peninsula land (r2c2)."
+    }
+  },
+  "checklist_results": [
+    {"item": "headline in two lines, Halibut $9.05. / Sablefish $2.33., within 20 percent in length", "pass": true},
+    {"item": "no \"per pound\" anywhere on the frame", "pass": true},
+    {"item": "the burin lay visibly swells on lit northwest faces and thins in lee", "pass": false},
+    {"item": "Shishaldin's summit is the brightest land point", "pass": false},
+    {"item": "the gold isoline is open only at the right edge", "pass": true},
+    {"item": "the loop line is the last text line and reads at 432 px", "pass": true},
+    {"item": "no groove or burin line inside 28 px of any text rect", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "label UNIMAK ISLAND, x 365 to 580, y 815 to 850",
+      "problem": "The white coastline and the gold isoline run straight through 'ISLAND': the gold stroke crosses the baseline of 'AND' at about y 835. Machine QA flagged it too ('art touching glyphs ... UNIMAK ISLAND'). The knockout doesn't reach the coast stroke or the SVG gold, which are drawn after the mask.",
+      "fix": "Move the UNIMAK ISLAND label up to a top-left of about (330, 750) on open sea, so its rect sits at least 28 px clear of the gold path, or set it inside the land plate at about (420, 900) on a punched reserve. Then apply the textRects mask to the coast stroke canvas as well, and add an SVG <mask> built from the same dilated rects to the gold path, so no stroke ever enters a label rect."
+    },
+    {
+      "severity": "major",
+      "where": "engraved land surface, x 330 to 1080, y 600 to 1010",
+      "problem": "The white-line intaglio doesn't model the land. The lay runs as parallel stripes on the Peninsula instead of following the contour. Swell from 0.4 to 1.6 px isn't visible, lee is a blurred dark raster under the lines rather than thinned lines, and the summits pinch into converging fans. So Shishaldin, the dossier's focal point at (540, 930), reads as a dark pinch and isn't the brightest land point.",
+      "fix": "In the akengrave call: take the lay angle from the smoothed height gradient rotated 90 degrees (along the contour) with a 6 px Gaussian on the gradient field, so ridges bend the lines. Set the width from the Lambert term (az 315, el 35) with min 0.2 px and max 1.8 px, and remove the separate blurred shade layer. Enforce a minimum line spacing of 1.6 px by terminating lines where neighbours converge, so summits close cleanly. Add a 14 px radial lit cap at Shishaldin's summit (lay width up to 1.8 px, #DCE6EC) so it is the brightest land point, as the risk flag allows (summit triangle only, no invented relief)."
+    },
+    {
+      "severity": "major",
+      "where": "Alaska Peninsula mass, x 650 to 1080, y 600 to 1000",
+      "problem": "The plan treats the Peninsula as a tip at x 1000; at 270 px per 100 km it occupies about 430 px of the frame. Its lacy bays, lagoons and the gold isoline curling inside them (x 860 to 1080, y 780 to 960) are the busiest area on the frame and pull the eye off Unimak and Shishaldin. At 432 px the lower half reads as grey scribble.",
+      "fix": "Keep the projection honest, but draw the Peninsula's engraving at alpha 0.55 with lay pitch 4.2 px (coarser, quieter), and drop lagoon and inlet holes under 4 square km from the land mask before the coast and gold contours, so Unimak is the brightest and best-modelled land. Move the zoomTo screen point from (480, 920) to (520, 930) to give Unimak more centre weight."
+    },
+    {
+      "severity": "major",
+      "where": "knockouts under headline, body and loop (x 80 to 900, y 110 to 640), counter, needle disc (x 880 to 990, y 1090 to 1210), fixtures",
+      "problem": "Showrunner art note 1 is unresolved. The text knockouts read as dark stepped rectangles with hard corners (right of '$2.33.' and at the end of the loop line) and are darker than the sea ground between grooves.",
+      "fix": "Same change as slide 01: per-line glyph rects, dilate 28 px, feather 36 px with seeded noise on the edge, destination-out only on the groove canvas, and no fill under the mask, so the inside is #07101A like the open sea. Drop the needle disc."
+    },
+    {
+      "severity": "polish",
+      "where": "right neatline, x about 1022, y 600 to 900",
+      "problem": "The neatline is drawn across the Peninsula land surface.",
+      "fix": "Draw the neatline under the land layer, or break it 6 px clear of the coast."
+    },
+    {
+      "severity": "polish",
+      "where": "land plate edge, all coasts",
+      "problem": "No drop shadow or ambient is visible, so the engraved land doesn't lift off the grooves as depth plan item 'shadow' promises.",
+      "fix": "Drop shadow offset 8 px toward 135, blur 12 px, #020509 at 0.85, and erase grooves inside its footprint at 0.6."
+    }
+  ],
+  "strengths": [
+    "Headline 'Halibut $9.05.' / 'Sablefish $2.33.' at 99.5 px is balanced and is the clear thumb read",
+    "Loop line 'They take effect January 1st, 2027. The bill doesn't.' holds one line at 34 px and reads at 432 px",
+    "Copy matches copy.json exactly; no per pound; weight bases stated",
+    "Gold isoline open only where the right edge cuts it, a clean edge-tease",
+    "Krenitzin islands bottom-left and the groove field keep the lower band alive",
+    "Shishaldin leader lands on its summit triangle within 4 px"
+  ],
+  "score_0_10": 5.5
+}

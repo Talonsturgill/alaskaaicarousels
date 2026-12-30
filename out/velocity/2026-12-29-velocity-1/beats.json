@@ -1,0 +1,67 @@
+{
+ "payoff_frame": "The model grid from frame 0 returns lit by site, the machine learning meter rests near 0.61 between chance at 0.5 and the 0.71 ceiling, the 0.94 card sits on its own separate grid, a PRELIMINARY stamp lands, and the camera settles back on frame 0 for the loop.",
+ "beats": [
+  {
+   "id": "B1",
+   "lines": [
+    0
+   ],
+   "summary": "One blackout study modeling a grid based on the Alaska Railbelt finds a new site's benefit can change nearly threefold with location.",
+   "traces_to": [
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "B2",
+   "lines": [
+    1
+   ],
+   "summary": "Yet every candidate site on that 1,102-bus grid still lowers blackout risk.",
+   "traces_to": [
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "B3",
+   "lines": [
+    2,
+    3
+   ],
+   "summary": "But when machine learning guesses which outages will spread, five methods cluster near AUROC 0.61 where 0.5 is chance.",
+   "traces_to": [
+    "C08",
+    "C09",
+    "C14"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "B4",
+   "lines": [
+    4
+   ],
+   "summary": "Still, on a separate 800-bus grid, a graph model learned how costly an outage gets, scoring 0.94.",
+   "traces_to": [
+    "C10",
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "B5",
+   "lines": [
+    5
+   ],
+   "summary": "But the authors call these results preliminary, a reason to test graph models next, in a conference paper posted December 27th.",
+   "traces_to": [
+    "C12",
+    "C03",
+    "C04"
+   ]
+  }
+ ]
+}

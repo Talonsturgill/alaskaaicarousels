@@ -1,0 +1,833 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "096f438a02959206796085e97e548c904036eb4ca909c91617d0ce19360c0312",
+ "locked_utc": "2026-12-30T08:55:27Z",
+ "voice": "Sulafat",
+ "narration_sha256": "63633b38032ce1cdd76fe4af67ac2c13550c5f6a2ac4680f64c9ab36a1723163",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "8d66d58c3381dc7731e1487f61afd3b9264f40efaec12e4a7596b838d5641ad1",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+   "start_s": 0.15,
+   "end_s": 7.14,
+   "take": "535cb276d527445bc4c7.wav",
+   "seconds": 6.99
+  },
+  {
+   "index": 1,
+   "text": "Yet every site they tried on it cut the risk of a blackout.",
+   "start_s": 7.44,
+   "end_s": 10.93,
+   "take": "c415b05ef3edccdf4799.wav",
+   "seconds": 3.49
+  },
+  {
+   "index": 2,
+   "text": "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+   "start_s": 11.23,
+   "end_s": 16.98,
+   "take": "9d5da7aa8291d128e331.wav",
+   "seconds": 5.75
+  },
+  {
+   "index": 3,
+   "text": "Five methods all land near point six one, and chance is point five.",
+   "start_s": 17.28,
+   "end_s": 21.95,
+   "take": "ea03bcd8da53b4a6eb3d.wav",
+   "seconds": 4.67
+  },
+  {
+   "index": 4,
+   "text": "Still, on a separate grid, a graph model learned how bad an outage gets and scored point nine four.",
+   "start_s": 22.25,
+   "end_s": 28.58,
+   "take": "842dffba57fe9d6b40f7.wav",
+   "seconds": 6.33
+  },
+  {
+   "index": 5,
+   "text": "But the authors call these early results, a reason to test graph models next.",
+   "start_s": 29.18,
+   "end_s": 33.7,
+   "take": "598d128adbfdea61cad6.wav",
+   "seconds": 4.52
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.419,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "blackout",
+   "norm": "blackout",
+   "start_s": 0.419,
+   "end_s": 0.957,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "model",
+   "norm": "model",
+   "start_s": 0.957,
+   "end_s": 1.494,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "based",
+   "norm": "based",
+   "start_s": 1.494,
+   "end_s": 2.032,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 2.032,
+   "end_s": 2.301,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 2.301,
+   "end_s": 2.57,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Railbelt",
+   "norm": "railbelt",
+   "start_s": 2.57,
+   "end_s": 3.107,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "finds",
+   "norm": "finds",
+   "start_s": 3.107,
+   "end_s": 3.376,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "where",
+   "norm": "where",
+   "start_s": 3.376,
+   "end_s": 3.645,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 3.645,
+   "end_s": 3.914,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "add",
+   "norm": "add",
+   "start_s": 3.914,
+   "end_s": 4.183,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 4.183,
+   "end_s": 4.72,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "shifts",
+   "norm": "shifts",
+   "start_s": 4.72,
+   "end_s": 4.989,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.989,
+   "end_s": 5.258,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "drop",
+   "norm": "drop",
+   "start_s": 5.258,
+   "end_s": 5.527,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 5.527,
+   "end_s": 5.796,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "risk",
+   "norm": "risk",
+   "start_s": 5.796,
+   "end_s": 6.065,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "nearly",
+   "norm": "nearly",
+   "start_s": 6.065,
+   "end_s": 6.602,
+   "line": 0,
+   "i": 17
+  },
+  {
+   "w": "threefold",
+   "norm": "threefold",
+   "start_s": 6.602,
+   "end_s": 7.14,
+   "line": 0,
+   "i": 18
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 7.44,
+   "end_s": 7.658,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 7.658,
+   "end_s": 8.312,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "site",
+   "norm": "site",
+   "start_s": 8.312,
+   "end_s": 8.531,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 8.531,
+   "end_s": 8.749,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "tried",
+   "norm": "tried",
+   "start_s": 8.749,
+   "end_s": 8.967,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 8.967,
+   "end_s": 9.185,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 9.185,
+   "end_s": 9.403,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "cut",
+   "norm": "cut",
+   "start_s": 9.403,
+   "end_s": 9.621,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.621,
+   "end_s": 9.839,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "risk",
+   "norm": "risk",
+   "start_s": 9.839,
+   "end_s": 10.058,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 10.058,
+   "end_s": 10.276,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 10.276,
+   "end_s": 10.494,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "blackout",
+   "norm": "blackout",
+   "start_s": 10.494,
+   "end_s": 10.93,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 11.23,
+   "end_s": 11.465,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "when",
+   "norm": "when",
+   "start_s": 11.465,
+   "end_s": 11.699,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "machine",
+   "norm": "machine",
+   "start_s": 11.699,
+   "end_s": 12.169,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "learning",
+   "norm": "learning",
+   "start_s": 12.169,
+   "end_s": 12.638,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "guesses",
+   "norm": "guesses",
+   "start_s": 12.638,
+   "end_s": 13.108,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "which",
+   "norm": "which",
+   "start_s": 13.108,
+   "end_s": 13.342,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "outages",
+   "norm": "outages",
+   "start_s": 13.342,
+   "end_s": 14.046,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "will",
+   "norm": "will",
+   "start_s": 14.046,
+   "end_s": 14.281,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "spread",
+   "norm": "spread",
+   "start_s": 14.281,
+   "end_s": 14.516,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 14.633,
+   "end_s": 14.868,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "does",
+   "norm": "does",
+   "start_s": 14.868,
+   "end_s": 15.102,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 15.102,
+   "end_s": 15.572,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 15.572,
+   "end_s": 15.807,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "bit",
+   "norm": "bit",
+   "start_s": 15.807,
+   "end_s": 16.041,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "better",
+   "norm": "better",
+   "start_s": 16.041,
+   "end_s": 16.511,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "than",
+   "norm": "than",
+   "start_s": 16.511,
+   "end_s": 16.745,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "chance",
+   "norm": "chance",
+   "start_s": 16.745,
+   "end_s": 16.98,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "Five",
+   "norm": "five",
+   "start_s": 17.28,
+   "end_s": 17.602,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "methods",
+   "norm": "methods",
+   "start_s": 17.602,
+   "end_s": 18.246,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 18.246,
+   "end_s": 18.568,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "land",
+   "norm": "land",
+   "start_s": 18.568,
+   "end_s": 18.89,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "near",
+   "norm": "near",
+   "start_s": 18.89,
+   "end_s": 19.212,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 19.212,
+   "end_s": 19.534,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 19.534,
+   "end_s": 19.857,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 19.857,
+   "end_s": 20.179,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 20.34,
+   "end_s": 20.662,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "chance",
+   "norm": "chance",
+   "start_s": 20.662,
+   "end_s": 20.984,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 20.984,
+   "end_s": 21.306,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 21.306,
+   "end_s": 21.628,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 21.628,
+   "end_s": 21.95,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 22.25,
+   "end_s": 22.493,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 22.615,
+   "end_s": 22.859,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 22.859,
+   "end_s": 23.102,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "separate",
+   "norm": "separate",
+   "start_s": 23.102,
+   "end_s": 23.833,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "grid",
+   "norm": "grid",
+   "start_s": 23.833,
+   "end_s": 24.076,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 24.198,
+   "end_s": 24.441,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "graph",
+   "norm": "graph",
+   "start_s": 24.441,
+   "end_s": 24.685,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "model",
+   "norm": "model",
+   "start_s": 24.685,
+   "end_s": 25.172,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "learned",
+   "norm": "learned",
+   "start_s": 25.172,
+   "end_s": 25.658,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "how",
+   "norm": "how",
+   "start_s": 25.658,
+   "end_s": 25.902,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "bad",
+   "norm": "bad",
+   "start_s": 25.902,
+   "end_s": 26.145,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 26.145,
+   "end_s": 26.389,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "outage",
+   "norm": "outage",
+   "start_s": 26.389,
+   "end_s": 26.876,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "gets",
+   "norm": "gets",
+   "start_s": 26.876,
+   "end_s": 27.119,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 27.119,
+   "end_s": 27.363,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "scored",
+   "norm": "scored",
+   "start_s": 27.363,
+   "end_s": 27.85,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 27.85,
+   "end_s": 28.093,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "nine",
+   "norm": "nine",
+   "start_s": 28.093,
+   "end_s": 28.337,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 28.337,
+   "end_s": 28.58,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 29.18,
+   "end_s": 29.412,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.412,
+   "end_s": 29.644,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "authors",
+   "norm": "authors",
+   "start_s": 29.644,
+   "end_s": 30.107,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "call",
+   "norm": "call",
+   "start_s": 30.107,
+   "end_s": 30.339,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "these",
+   "norm": "these",
+   "start_s": 30.339,
+   "end_s": 30.571,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "early",
+   "norm": "early",
+   "start_s": 30.571,
+   "end_s": 31.034,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "results",
+   "norm": "results",
+   "start_s": 31.034,
+   "end_s": 31.498,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 31.614,
+   "end_s": 31.846,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "reason",
+   "norm": "reason",
+   "start_s": 31.846,
+   "end_s": 32.309,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 32.309,
+   "end_s": 32.541,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "test",
+   "norm": "test",
+   "start_s": 32.541,
+   "end_s": 32.773,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "graph",
+   "norm": "graph",
+   "start_s": 32.773,
+   "end_s": 33.005,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 33.005,
+   "end_s": 33.468,
+   "line": 5,
+   "i": 93
+  },
+  {
+   "w": "next",
+   "norm": "next",
+   "start_s": 33.468,
+   "end_s": 33.7,
+   "line": 5,
+   "i": 94
+  }
+ ],
+ "length_s": 33.7
+}

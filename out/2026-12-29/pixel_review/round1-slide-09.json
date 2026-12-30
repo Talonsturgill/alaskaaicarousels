@@ -1,0 +1,84 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "Save the 2027 price card.",
+    "ALASKA.AI",
+    "CORDOVA",
+    "PRINCE WILLIAM SOUND",
+    "100 KM",
+    "09 / 09",
+    "60°33'N 145°45'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the mountain front above Cordova, hillshade plus hachure field",
+      "where": "x 0-1080, y 600-1060",
+      "why": "At 100 percent (r2c1, r2c2, r3c2) the front has lit northwest faces and dark lee valleys, with fine hachure strokes on the slopes. It is the best-modelled thing on the frame. The caveat is that the hillshade plate carries most of the tone, and the hachures read as a light fur over it more than as dense dark lee strokes (see polish issue)."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "Waterline grooves run off the left, right and bottom edges, the faded gold isoline follows the coast past Cordova, and the hachured front sits above with its foot meeting the coast. The band has modelled tone and events throughout. The flattest patch, the Copper River delta at x 600-860, y 950-1070, is under 150 px tall."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c1/r1c2 arc from about x 50, y 375 to x 1080, y 90; r2c1 x 0-80, y 595",
+      "why": "The radial night gradient shows a visible stepped arc (banding) across the quiet zone in r1c1 and r1c2, a ring edge running from lower left to upper right. In r2c1 there is a thin horizontal light seam at about y 595 in the left margin, x 0-80, where the eased fade begins. The delta plate at x 600-860, y 950-1070 is also soft enough to read as upscale blur."
+    }
+  },
+  "checklist_results": [
+    {"item": "one headline line, the single ask, no second ask", "pass": true},
+    {"item": "no source note or sources in comments string", "pass": true},
+    {"item": "hachures dense in lee and sparse on lit slopes", "pass": false},
+    {"item": "gold only on the faded isoline and the Polaris", "pass": true},
+    {"item": "the darkest frame of the deck by mean value", "pass": true},
+    {"item": "site fixture present at the bottom left", "pass": true},
+    {"item": "showrunner note 8 (no hard band where the map starts)", "pass": false},
+    {"item": "showrunner note 1 (no visible knockout rectangle)", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "quiet zone, y 50-650, arc visible in r1c1 and r1c2",
+      "problem": "The radial vignette or night gradient bands into a visible ring edge across the darkest field.",
+      "fix": "Apply the dither pass (blue-noise, plus or minus 1.5/255) after the night gradient and before AKPOST.grade. Or draw the gradient in a float buffer and quantize once with dither."
+    },
+    {
+      "severity": "major",
+      "where": "left margin x 0-80, y 595 (r2c1)",
+      "problem": "A thin horizontal light seam where the eased fade starts outside the neatline. Note 8 is not fully resolved.",
+      "fix": "Extend the eight-stop fade mask to the full canvas width, x 0-1080, not the neatline rect. Or start the fade from a value-noise edge so no row boundary survives."
+    },
+    {
+      "severity": "major",
+      "where": "label and fixture knockouts: PRINCE WILLIAM SOUND x 260-620, y 1095-1150; CORDOVA x 425-570, y 1005-1055; 100 KM scale pill x 590-990, y 1215-1260; coordinates x 770-990, y 1265-1305",
+      "problem": "Each label sits on a dark rounded plate with a hard edge that cuts the waterlines and the coast (clear in r3c1 behind PRINCE WILLIAM SOUND). Showrunner note 1 is unresolved on this frame.",
+      "fix": "For WL.knockout on these labels, cut the halo to 6 + 0.2 x font size following the glyphs, not the label box, and use the 22 px value-noise fade. Remove the flat fill under PRINCE WILLIAM SOUND so the grooves end around the letters."
+    },
+    {
+      "severity": "polish",
+      "where": "mountain front, x 0-1080, y 600-1060",
+      "problem": "Hachures show as light hair on lit faces. Dense, dark lee hachures are barely visible, so the hillshade plate does the modelling.",
+      "fix": "In akhachure, add a dark stroke pass (#04080D at alpha 0.6) weighted by (1 - Lambert) on lee slopes. Cut the light-stroke density on lit faces by about 40 percent."
+    },
+    {
+      "severity": "polish",
+      "where": "wordmark and Polaris, y 560",
+      "problem": "The Polaris sits at about (390, 562), not the dossier's focal point (790, 560). It reads correctly beside the wordmark, but it's small for the frame's focal point at 432 px.",
+      "fix": "Raise the Polaris to 44 px or give it a faint 8 px gold bloom at 0.25 alpha so it holds the eye at thumb size. Record the position in BUILD RECONCILIATION."
+    }
+  ],
+  "strengths": [
+    "A single-line ask that reads instantly at 432 px, with a clean quiet zone above.",
+    "The mountain front is genuinely modelled, with one light direction from the northwest.",
+    "The faded gold isoline and the Polaris are the only gold, and the Polaris is a clean 4-point glyph in true #FFC72C, not lemon.",
+    "The waterline field runs off three edges, and the scale bar matches 270 px per 100 km.",
+    "No source note anywhere. The site fixture sits bottom left."
+  ],
+  "score_0_10": 6.9
+}

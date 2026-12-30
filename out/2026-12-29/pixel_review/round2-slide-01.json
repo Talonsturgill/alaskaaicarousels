@@ -1,0 +1,101 @@
+{
+  "slide": 1,
+  "round": 2,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a states no wordless claim for this slide",
+  "transcription": [
+    "ALASKA.AI",
+    "UPDATE",
+    "01 / 09",
+    "1.65",
+    "percent.",
+    "NMFS just set the 2027",
+    "prices it's charged on.",
+    "DUTCH HARBOR",
+    "UNALASKA",
+    "100 KM",
+    "alaskaaihq.com",
+    "53°52'N 166°32'W"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "Unalaska Island inside its closed gold ring, x 190 to 555, y 860 to 1080 (Unimak at the right edge, x 775 to 1080, y 655 to 835, is second)",
+      "where": "x 190 to 555, y 860 to 1080 (tile r3c1 and r2c1 foot)",
+      "why": "At 100 percent (r3c1) the hillshade now shows lit northwest faces and dark southeast lee on Unalaska's ridges, in the grey-blue ramp rather than round 1's saturated navy, and the coast is crisp inside the gold band. The drop shadow can't be seen because the band covers its footprint, but no reader misses it there. The softness of the relief is charged under d."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "The band holds Unalaska in its gold ring, Umnak's lit plate running off the left edge, and the groove field running to the bottom and right edges with alpha falling seaward and curvature events round the capes. The needle and scale bar sit in the bottom right. No eventless 150 px field."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c2 x 775 to 1080, y 655 to 835 (Unimak); r2c2 and r3c2 x 1020 to 1024, y 650 to 840",
+      "why": "Upscale blur. Unimak's hillshade at 100 percent (r2c2) is still smeared: soft blooming highlight streaks and blobby lee with no crisp ridge, so the z7 raster is visibly stretched. A reader sees it at full size as a plastic smudge next to the crisp coast stroke. The right neatline is also still drawn faintly through the Unimak land plate. The knockout boxes from round 1 are gone: the grooves fade softly round the numeral and subline (r1c1, r2c1), and the needle disc has been dropped (r3c2)."
+    }
+  },
+  "round1_majors": [
+    {"issue": "knockouts read as dark boxy plates", "resolved": true, "note": "Grooves now fade softly round every text block, with no straight edge and no box. A faint darker lozenge is still visible behind 'alaskaaihq.com' and the coordinates footer at 100 percent (polish below)."},
+    {"issue": "subline break 'NMFS just set' / 'the 2027 prices...'", "resolved": true, "note": "Now renders 'NMFS just set the 2027' / 'prices it's charged on.' as authored."},
+    {"issue": "gold isoline open at left edge and taking in the eastern islands", "resolved": true, "note": "Closed round Unalaska alone, x 190 to 555. Reads at 432 px."},
+    {"issue": "land plate: invisible lift, blooming hillshade, navy ramp", "resolved": "partly", "note": "Unalaska now reads lit and lee in the right ramp. Unimak is still smeared (cause d)."}
+  ],
+  "checklist_results": [
+    {"item": "numeral and subline sit on flat sea plate; no groove inside 28 px of any text rect", "pass": true},
+    {"item": "the gold isoline is closed around Unalaska Island and reads at 432 px", "pass": true},
+    {"item": "Unimak's waterlines are cut by the right edge", "pass": true},
+    {"item": "Unalaska Island's hillshade shows lit northwest faces and lee", "pass": true},
+    {"item": "groove alpha visibly falls from coast to open sea", "pass": true},
+    {"item": "cover word count 12; subline in exactly two lines at the given break", "pass": true},
+    {"item": "gold appears only on the isoline and band", "pass": true},
+    {"item": "UNALASKA and DUTCH HARBOR labels clear of coast and waterlines", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "UNALASKA label and leader, label x 620 to 765, y 778 to 802; leader ends about (516, 884)",
+      "problem": "This one was introduced by the round 1 fix. UNALASKA now floats in open sea against Unimak's west cape (label right end about x 765, cape about x 775) and above the Akutan group. Its leader also ends on the gold ring's northeast lobe, about 50 px from the gazetteer point (-166.537, 53.874), which sits beside Dutch Harbor at about (468, 932). At full size and at 432 px a reader takes the big island at right to be Unalaska. That is a misread geography on the cover.",
+      "fix": "Set UNALASKA as a land name with no leader, either on a punched reserve inside the island plate at about (300, 1010) or on the sea south of the ring at a cap-top of about y 1110, left x 250 (at least 28 px clear of the gold path). If a leader stays, end it at AKGeo.place(-166.537, 53.874), not at the ring. Add an assert that the label rect's nearest land component is the Unalaska component."
+    },
+    {
+      "severity": "major",
+      "worth_another_round": true,
+      "where": "Unimak land plate, x 775 to 1080, y 655 to 835 (tile r2c2)",
+      "problem": "The hillshade is still a stretched z7 raster at 100 percent, with blooming highlight streaks and soft lee blobs. It is the softest surface on a frame whose lines are otherwise crisp (cause d).",
+      "fix": "Compute the hillshade per device pixel from AKCOR sampleCubic gradients (not a low-res canvas drawImage'd up), with z-factor 5 and the highlight clamped to #2B3B48. It's the same code path as slide 02's Peninsula, so one change fixes both."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "right neatline, x about 1022, y 650 to 840",
+      "problem": "Still drawn faintly through the Unimak plate (round 1 polish, unresolved).",
+      "fix": "Draw the neatline before the land layer, or break it where the land mask is set."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "gold band fill inside the ring, x 190 to 555, y 860 to 1080",
+      "problem": "The 35 percent band still renders muddy olive against the bright 2 px stroke (round 1 polish, unresolved).",
+      "fix": "Fill the band after AKPOST.grade in SVG at 0.22 with mix-blend-mode screen."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "fixtures, 'alaskaaihq.com' x 96 to 265, y 1285 to 1305 and the coordinates x 785 to 945, y 1285 to 1305",
+      "problem": "A faint darker lozenge is still visible behind both fixtures at 100 percent. It can't be seen at the thumb.",
+      "fix": "Use the same wide feathered knockout as the headline for the fixture rects, with no fill."
+    }
+  ],
+  "strengths": [
+    "The 1.65 numeral is the scroll stop at 432 px",
+    "Closed gold ring round Unalaska alone reads at thumb and sets up 04's callback",
+    "Soft, wide knockouts: lines end round lettering with no box",
+    "Subline breaks as authored, 22 and 23 characters",
+    "Unimak cut by the right edge, a clean tease into 02",
+    "Gold budget clean"
+  ],
+  "score_0_10": 7.4
+}

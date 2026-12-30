@@ -1,0 +1,79 @@
+{
+ "lines": [
+  "In a Railbelt model, one site's blackout benefit can be nearly threefold another's, by location.",
+  "Yet every site on this grid, based on the Alaska Railbelt, lowers blackout risk.",
+  "But for machine learning, whether a single failure spreads is close to unpredictable.",
+  "Five methods all cluster near point six one, where chance is point five.",
+  "Still, a failure's cost is more learnable, point nine four on a separate eight hundred bus grid.",
+  "But the authors call these results preliminary, a reason to test graph models next."
+ ],
+ "hook_options": [
+  "In a Railbelt model, one site's blackout benefit can be nearly threefold another's, by location.",
+  "In a model based on the Railbelt, one site's blackout benefit runs nearly threefold another's.",
+  "One site's blackout benefit can be nearly threefold another's, in a model based on the Alaska Railbelt."
+ ],
+ "hook_who": "Railbelt",
+ "hook_stake": "blackout",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.7
+ ],
+ "claims_by_line": [
+  [
+   "C05",
+   "C06"
+  ],
+  [
+   "C05",
+   "C06"
+  ],
+  [
+   "C08",
+   "C09"
+  ],
+  [
+   "C09",
+   "C14"
+  ],
+  [
+   "C10"
+  ],
+  [
+   "C12"
+  ]
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {},
+ "fact_check": {
+  "by": "fact-checker",
+  "status": "facts_signed_sha_pending",
+  "lines_sha256": null,
+  "open_flags": [
+   "lines_sha256 not computed. The fact-checker had no shell in this session, so the build producer must copy final_lines into lines, set hook_options[0] equal to lines[0], compute the sha with scene_plan.sha_of and write it here.",
+   "reel_voice.py --lint --film not run, same reason. Likely risks to check: H3 wants 'Railbelt' by 3.15 s and final line 1 says 'Alaska' (use line1_lint_fallback if H3 fails), and 94 words plus a 0.7 s pause lands near 35 s at the slow end of 160 to 185 words a minute."
+  ],
+  "final_lines": [
+   "One blackout study modeling an Alaska grid finds a new site's location can change its benefit nearly threefold.",
+   "Yet every site tested on this grid, based on the Alaska Railbelt, lowers blackout risk.",
+   "But when machine learning guesses which outages will spread, it does only somewhat better than chance.",
+   "Five methods all cluster near point six one, where chance is point five.",
+   "Still, on a separate grid, a graph model learned how costly an outage gets, scoring point nine four.",
+   "But the authors call these results preliminary, a reason to test graph models next."
+  ],
+  "line1_lint_fallback": "One blackout study modeling a Railbelt-based grid finds a new site's location can change its benefit nearly threefold.",
+  "claims_by_final_line": [["C05", "C06"], ["C05", "C06"], ["C08", "C09", "C14"], ["C09", "C14"], ["C10"], ["C12"]],
+  "word_counts": [18, 15, 16, 13, 18, 14],
+  "verdicts": [
+   "L1 CHANGED. 'Alaska blackout study' reads as a study of real Alaska blackouts, or one from Alaska (affiliation unknown, killed item 3), and nothing in it says model (killed item 4). 'modeling an Alaska grid' keeps it a model result (C05) and gives line 2 its 'this grid'. 'study' fits a 10-page conference paper of results (C03). 'can change its benefit nearly threefold' matches C06 'the benefit varies nearly threefold with location'. 'power' dropped to stay at 18 words.",
+   "L2 CHANGED (word order only). 'tested' fits, since the paper ranks candidate sites by blackout risk in the OPA model (C05) and 'Every site lowers risk' (C06). The showrunner's version opened with 'on this grid', a frame that carries into line 3 and suggests the 0.61 test ran on the Railbelt model (killed item 2). Binding the grid to 'every site tested' keeps it scoped to the siting result.",
+   "L3 SIGNED as written. 'which outages will spread' is C09 'Whether a failure propagates' and C08 'a line outage's consequence'. 'only somewhat better than chance' fits 0.61 against chance 0.5 (C14) and the paper's 'close to unpredictable'. No grid named. 'predicts' would be more exact than 'guesses', but 'guesses' is not wrong.",
+   "L4 CHANGED back to the drafted line. Without 'all', the showrunner's version is 12 words, under the 13-word floor. The figures match C09 (0.61) and C14 (0.5 is chance).",
+   "L5 CHANGED. 'it' pointed back to machine learning in general, but 0.94 is the graph neural network only (C10), and gradient boosting got 0.93 (C11). 'a graph model' fixes that. 'on a separate grid' keeps 0.94 off the Railbelt model (killed item 1). C10's note asks for '800-bus test grid'. 'separate' is exact for the voice, and the on-screen text should carry '800-bus grid'. 'learned how costly an outage gets' fits 'What it costs is more learnable'.",
+   "L6 SIGNED as written. 'graph models' is a fair plain word for 'graph surrogates' (a surrogate is a model), and 'a reason to' fairly renders 'motivate' (C12). 'preliminary' is the source's word."
+  ]
+ }
+}

@@ -29,7 +29,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 <div class="t mono" id="kicker" data-copy="kicker">UPDATE</div>
 <div class="t" id="n1" data-copy="numeral_1">1.65</div>
 <div class="t" id="n2" data-copy="numeral_2">percent.</div>
-<div class="t" id="sub" data-copy="subline">NMFS just set<br>the 2027 prices it's charged on.</div>
+<div class="t" id="sub" data-copy="subline">NMFS just set the 2027<br>prices it's charged on.</div>
 <div class="t lab" id="lu">UNALASKA</div>
 <div class="t lab" id="ld">DUTCH HARBOR</div>
 <div class="t fix" id="site" data-decorative>alaskaaihq.com</div>
@@ -62,10 +62,12 @@ window.renderReady = (async () => {
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   const art = $('art'), cx = art.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem', 'ak-unimak-dem']);
   await new Promise(r => setTimeout(r, 0));
   const proj = WL.chart(G.state, CENTER, AT, PX100);
-  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
+  /* round 3: Unimak at the right edge from the z10 Unimak DEM, blended into
+   * the z7 field, so the tease for 02 is crisp relief, not a stretched raster */
+  const F = WL.field(proj, WL.blendSampler(G.dem['ak-unimak-dem'], G.dem['ak-npacific-dem'], 0.05), { cell: 1.5, pad: 620, minKm2: 2, px100: PX100 });
 
   /* labels: each sits on open sea beside its point, never on the coast */
   const pu = AKGeo.place(proj, G.gaz, 'Unalaska', 'UNALASKA');
@@ -81,50 +83,75 @@ window.renderReady = (async () => {
   const hit = (a, b) => a && b && a[0] < b[0] + b[2] + 10 && b[0] < a[0] + a[2] + 10 && a[1] < b[1] + b[3] + 8 && b[1] < a[1] + a[3] + 8;
   const ring8 = (base) => { const o = []; for (let r = 0; r <= 120; r += 12) for (const [ax, ay] of base) o.push([ax * (1 + r / 60), ay * (1 + r / 60)]); return o; };
   const rd = placeLabel('ld', pd, ring8([[-250, -96], [-260, -60], [-240, -130]]));
+  /* round 3: UNALASKA straight above its own point, over Unalaska Bay's
+   * open water, so its leader drops through the bay into the town and the
+   * name can only belong to the gold-ringed island; never toward Unimak.
+   * Scored by clearance to land; must sit at least 30 px clear of every coast. */
   let ru = null;
-  { const e = $('lu'), w = e.offsetWidth, h = e.offsetHeight;
-    for (const [dx, dy] of ring8([[60, -96], [80, -70], [40, -130], [90, -40]])) { const r = [pu[0] + dx, pu[1] + dy, w, h]; if (seaBox(r[0], r[1], w, h) && !hit(r, rd)) { ru = r; break; } }
-    if (!ru) ru = [pu[0] + 60, pu[1] - 96, w, h];
+  { const e = $('lu'), w = e.offsetWidth, h = e.offsetHeight; let best = -1;
+    for (let top = 760; top <= 840; top += 4) for (let dx = -w * 0.7; dx <= w * 0.1; dx += 6) {
+      const r = [Math.round(pu[0] + dx), top, w, h];
+      if (!seaBox(r[0], r[1], w, h) || hit(r, rd)) continue;
+      let c = 60; for (let yy = r[1] - 4; yy <= r[1] + h + 4; yy += 4) for (let xx = r[0] - 4; xx <= r[0] + w + 4; xx += 6) c = Math.min(c, F.dAt(xx, yy));
+      if (c >= 30 && c > best + 0.5) { best = c; ru = r; } }
+    if (!ru) ru = [Math.round(pu[0] - w * 0.4), 800, w, h];
     e.style.left = ru[0] + 'px'; e.style.top = ru[1] + 'px'; }
 
-  /* ---- the engraved sea --------------------------------------------------- */
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 100, a0: 0.55, a1: 0.04 });
-
-  /* ---- the land plate: hillshade at the device pixel, lifted off the sea --- */
-  const plate = WL.relief(F, { z: 2.6, hyps: 1600, ao: 0.4, smooth: 2 });
-  WL.lift(sx, plate, {});
-  /* the coast, 1.25 px snow, outside-aligned toward the sea by half its width */
+  /* ---- round 2: three layers, so the knockout only ever thins strokes ----
+   * grooves (masked), the raised land plate (never masked), the coast stroke
+   * (masked). The ground under the type stays the sea plate. */
+  const mkC = () => { const c = document.createElement('canvas'); c.width = 2160; c.height = 2700; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); return [c, x]; };
+  const [gv, gx] = mkC(), [cs, csx] = mkC();
+  /* the grooves: alpha falls seaward on an eased curve, lit lip strongest on the first thirty */
+  /* round 3, the cover's own sea (distinct from 09's low, wide field): an
+   * engraved halo. The first twelve waterlines ring the land bright and close,
+   * then the field falls away fast to a near-bare plate, so the islands sit in
+   * lit water and the open sea is quiet */
+  WL.grooves(gx, F, { n: 100, a0: 0.75, a1: 0.02, alphaAt: (k, a) => k <= 12 ? 0.78 - 0.02 * (k - 1) : 0.02 + 0.54 * Math.exp(-(k - 12) / 9) });
+  /* the land plate: device-pixel hillshade, z 5, a neutral grey-blue ramp lit
+   * to #8496A3 on the northwest faces and falling to #04080D in lee */
+  const plate = WL.relief(F, { z: 3.6, hyps: 1600, ao: 0.45, smooth: 2,
+    ramp: [[0, '#04080D'], [0.35, '#0C141B'], [0.55, '#18232C'], [0.75, '#2E3C47'], [0.9, '#55656F'], [1, '#8496A3']], snow: '#A9B6BF' });
   const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
-  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.92; sx.lineWidth = 1.25; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
-  /* the two places, 6 px snow points */
-  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2;
-  [pu, pd].forEach(p => { sx.beginPath(); sx.arc(p[0], p[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke(); });
+  csx.save(); csx.beginPath(); WL.tracePath(csx, coast); csx.strokeStyle = P.snow; csx.globalAlpha = 0.92; csx.lineWidth = 1.25; csx.lineJoin = 'round'; csx.stroke(); csx.restore();
+  csx.fillStyle = P.snow; csx.strokeStyle = P.plate; csx.lineWidth = 1.2;
+  [pu, pd].forEach(p => { csx.beginPath(); csx.arc(p[0], p[1], 3, 0, Math.PI * 2); csx.fill(); csx.stroke(); });
 
-  /* ---- the knockout: every mark stops 28 px short of type ----------------- */
+  /* ---- the knockout v2: per text line, glyph-following, thins strokes only -- */
   const svg = $('chart');
   const kmEl = $('km');
   const ndl = [940, 1150], bar = [680, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
   const reserves = WL.lineRects('#mark, #count, #kicker, #n1, #n2, #sub', 28)
     .concat(WL.rectsOf('#lu, #ld, #km, #site, #coord').map(r => r.concat([9])))
-    .concat([[ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]);
-  WL.knockout(sea, reserves);
+    .concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0] - 6, bar[1] - 6, PX100 + 12, 12, 4]]);
+  const KO = WL.koMask(reserves, { seed: SEED });
+  WL.koApply(gv, KO); WL.koApply(cs, KO);
+  WL.shadowCut(gv, plate, { off: 7, blur: 12, k: 0.6 });
 
   /* ---- composite and grade ------------------------------------------------ */
   WL.seaPlate(cx, { foot: 0.3 });
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(gv, 0, 0); cx.restore();
+  WL.raise(cx, plate, { mask: KO, off: 7, blur: 12, drop: 0.85, ambient: 0.3, rim: 1.3, rimLit: 0.6, rimLee: 0.7 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(cs, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, contrast: 1.03, vignette: 0.14 });
 
-  /* ---- after the grade: the gold isoline and band, the furniture ---------- */
+  /* ---- after the grade: the gold isoline and band, the furniture ----------
+   * the gold is the 1.65 isoline of UNALASKA ISLAND'S OWN distance field, so it
+   * closes round that one island and never takes in Akutan or Umnak */
   const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-  const goldIso = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20 })[0].rings;
-  const ring = goldIso.filter(r => inRing(pu, r) && inRing(pd, r));
+  const keepU = (x, y) => proj.invert([x, y])[0] > -167.93;
+  const allR = WL.islandRings(F, pu, WL.PITCH * WL.FEE, { minArea: 20, keep: keepU });
+  const ring = allR.filter(r => inRing(pu, r));
+  /* the band is only the water within 9.9 px of the island: the isoline's own
+   * holes in the wide bays are cut out of it, so Unalaska Bay stays sea */
+  const holes = allR.filter(r => !inRing(pu, r) && ring.some(g => inRing(r[0], g)));
   const inner = coast.filter(r => ring.some(g => inRing(r[0], g)));
-  WL.gold(svg, WL.svgD(ring), { width: 2, bandD: WL.svgD(ring.concat(inner)), bandAlpha: 0.35 });
-  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #mark, #count') });
+  const KOurl = WL.koSvg(svg, KO);
+  const goldEl = WL.gold(svg, WL.svgD(ring), { width: 2, bandD: WL.svgD(ring.concat(holes, inner)), bandAlpha: 0.3 });
+  goldEl.setAttribute('mask', KOurl); if (goldEl.previousSibling) { goldEl.previousSibling.setAttribute('mask', KOurl); goldEl.previousSibling.style.mixBlendMode = 'screen'; }
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #mark, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, CENTER));
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
   /* leaders, 1 px, from the label to its own point */
@@ -145,6 +172,7 @@ window.renderReady = (async () => {
   window.__akAssert = [
     { what: 'the scale bar prints 100 KM as 270 px; the projection measures 100 km at the bar', expect: 270, actual: WL.pxPerKm(proj, proj.invert([bar[0] + PX100 / 2, bar[1]])) * 100, tol: 6, unit: 'px' },
     { what: 'the gold isoline closes around Unalaska Island', expect: 1, actual: ring.length, tol: 0, unit: 'rings' },
+    { what: 'the gold ring stays inside x 40 to 1040 (closed on the frame)', expect: 0, actual: Math.max(0, 40 - bx0, bx1 - 1040), tol: 0, unit: 'px' },
     { what: 'the subline ends above the knockout at y 700', expect: 0, actual: Math.max(0, sb.bottom - 700), tol: 0, unit: 'px' }
   ];
   return true;

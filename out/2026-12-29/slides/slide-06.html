@@ -19,7 +19,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 #site{left:96px;top:1284px}
 #coord{right:96px;top:1284px}
 #km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
-#quote{left:96px;top:440px;width:900px;font-family:"Manrope",sans-serif;font-weight:300;font-size:46px;line-height:1.22;letter-spacing:-.01em;color:#F4F8FF}
+#quote{left:96px;top:440px;width:860px;font-family:"Manrope",sans-serif;font-weight:300;font-size:46px;line-height:1.22;letter-spacing:-.01em;color:#F4F8FF}
 #mono{left:96px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:24px;line-height:30px;letter-spacing:.03em;color:#A7B4BC;width:900px;white-space:nowrap}
 #loop{left:96px;width:860px}
 #rl{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;line-height:28px;letter-spacing:.06em;color:#A7B4BC;white-space:nowrap}
@@ -65,10 +65,14 @@ window.renderReady = (async () => {
   $('loop').style.top = Math.round($('mono').getBoundingClientRect().bottom + 30) + 'px';
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   const art = $('art'), cx = art.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
-  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  const G = await WL.load('@@ASSETS@@', ['ak-kodiak-dem', 'ak-npacific-dem']);
   await new Promise(r => setTimeout(r, 0));
   const proj = WL.chart(G.state, KI, AT, PX100);
-  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, minKm2: 2, px100: PX100 });
+  /* round 2: the land (plate, coast, waterlines, gold) reads the z10 Kodiak DEM
+   * where it covers, so the island's ridges are ridges and not z7 blobs; the
+   * seabed reads the North Pacific DEM alone, so no DEM edge can print in it */
+  const F = WL.field(proj, WL.sampler([G.dem['ak-kodiak-dem'], G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, minKm2: 2, px100: PX100 });
+  const FN = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, px100: PX100 });
   const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
   /* KODIAK ISLAND over its own land, inside the gazetteer extent */
   const lk = put('lk', 210, 196);
@@ -76,56 +80,79 @@ window.renderReady = (async () => {
   /* the legend strip: five rings */
   const RY = 1185, RX = [120, 220, 320, 420, 520];
   put('rl', 556, RY - 14);
-
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 100, a0: 0.34, a1: 0.04 });
-  const plate = WL.relief(F, { z: 2.6, hyps: 1300, ao: 0.4, smooth: 2 });
-  WL.lift(sx, plate, {});
-  const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
-  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.85; sx.lineWidth = 1.1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
-
   const svg = $('chart'), kmEl = $('km');
   const ndl = [960, 1060], bar = [690, 1236];
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
-  const RES = WL.lineRects('#count, #quote, #mono, #loop', 28)
-    .concat(WL.rectsOf('#lk, #rl, #km, #site, #coord').map(r => r.concat([10])))
-    .concat([[RX[0] - 22, RY - 22, RX[4] - RX[0] + 44, 44, 8], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, PX100 + 12, 16, 6]]);
-  WL.knockout(sea, RES);
+
+  /* ONE LINE SYSTEM AT ANY POINT. The waterlines own the upper water and run
+   * out through the right edge (180 lines, alpha 0.34 to 0.08); the isobaths
+   * own the lower water. A single smooth weight in y (0 above y 680, 1 below
+   * y 830) hands one to the other, so the two pitches never cross as a seam. */
+  const wY = y => { const t = Math.max(0, Math.min(1, (y - 680) / 150)); return t * t * (3 - 2 * t); };
+  const handOff = (c, upper) => { const x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in';
+    const g = x.createLinearGradient(0, 0, 0, 2700); for (let i = 0; i <= 20; i++) { const y = i / 20 * 1350, w = wY(y); g.addColorStop(i / 20, 'rgba(0,0,0,' + (upper ? 1 - w : w).toFixed(3) + ')'); }
+    x.fillStyle = g; x.fillRect(0, 0, 2160, 2700); x.restore(); };
+
+  const lines = document.createElement('canvas'); lines.width = 2160; lines.height = 2700;
+  const sx = lines.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
+  WL.grooves(sx, F, { n: 180, a0: 0.34, a1: 0.08 });
+  handOff(lines, true);
   WL.seaPlate(cx, { foot: 0.2 });
-  /* the seabed under the quiet water (Phase 8, note 5): the Kodiak shelf, its
-   * break and the slope toward the trench as stepped depth tints between
-   * smoothed isobaths, a sounding chart's layer tints, strongest in the lower
-   * 40 percent so the breather is modelled water, not a void */
+  /* the seabed: stepped depth tints between smoothed isobaths, each step about
+   * 2 L* apart, from the shelf (rgb 22,37,51) down to the abyssal floor
+   * (rgb 5,10,16), weighted in by the same hand-off */
+  const ISO = [-200, -1000, -2000, -3000, -3500, -4000, -4250, -4500, -4750, -5000, -5250];
   {
-    const Fs = Object.assign({}, F, { h: WL.boxBlur(F.h, F.cols, F.rows, 5) });
-    /* the abyssal floor off Kodiak sits at 4,000 to 5,400 m (DEM samples at 55.5 to 56 N),
-     * so the isobaths step every 250 m below 3,000 m: the trench wall and the
-     * seamounts on the floor read as engraved rings, a second quiet landform */
-    const ISO = [-200, -1000, -2000, -3000, -3500, -3750, -4000, -4250, -4500, -4750, -5000, -5250];
-    const tint = ISO.map((v, i) => { const t = i / (ISO.length - 1), c0 = [19, 34, 48], c1 = [11, 21, 32]; return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * t)).join(',') + ')'; });
+    const Fs = Object.assign({}, FN, { h: WL.boxBlur(FN.h, FN.cols, FN.rows, 5) });
+    /* round 3: the steps carry the floor, so they are wider (about 3.5 L* apart) */
+    const tint = ISO.map((v, i) => { const t = i / (ISO.length - 1), c0 = [26, 43, 58], c1 = [3, 6, 10]; return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * Math.pow(t, 1.5))).join(',') + ')'; });
     const bc = document.createElement('canvas'); bc.width = 2160; bc.height = 2700;
     const bx = bc.getContext('2d'); bx.setTransform(2, 0, 0, 2, 0, 0);
-    bx.fillStyle = 'rgb(10,19,29)'; bx.fillRect(0, 0, 1080, 1350);
-    const lev = WL.isolines(Fs, 'h', ISO.slice().reverse(), { smooth: 3, minArea: 40 });
+    bx.fillStyle = 'rgb(24,40,54)'; bx.fillRect(0, 0, 1080, 1350);
+    const lev = WL.isolines(Fs, 'h', ISO.slice().reverse(), { smooth: 3, minArea: 40, crop: [-40, -40, 1120, 1390] });
     lev.forEach((L, i) => { bx.beginPath(); WL.tracePath(bx, L.rings); bx.fillStyle = tint[ISO.length - 1 - i]; bx.fill('evenodd'); });
-    /* each isobath: a 0.6 px hairline, and a lit lip toward the key on the shelf side */
+    handOff(bc, false);
+    /* round 3: each tint step is feathered over about 4 px, so no step ends on a raw fill edge */
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.filter = 'blur(4px)'; cx.drawImage(bc, 0, 0); cx.filter = 'none'; cx.restore();
+    /* each isobath engraved: a plate-shadow floor, a 0.75 px hairline at 0.6
+     * and a 0.5 px lit lip offset toward the key at 0.25 */
+    const L0 = WL.lightVec(WL.KEY.az, WL.KEY.el), lxo = L0[0] / Math.hypot(L0[0], L0[1]) * 0.6, lyo = L0[1] / Math.hypot(L0[0], L0[1]) * 0.6;
     const lc = document.createElement('canvas'); lc.width = 2160; lc.height = 2700;
-    const lx = lc.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0);
-    lev.forEach(L => { lx.beginPath(); WL.tracePath(lx, L.rings); lx.lineJoin = 'round';
-      lx.strokeStyle = 'rgba(2,5,9,0.5)'; lx.lineWidth = 1.2; lx.save(); lx.translate(0.6, 0.6); lx.stroke(); lx.restore();
-      lx.strokeStyle = '#9FB2C0'; lx.globalAlpha = 0.4; lx.lineWidth = 0.6; lx.stroke(); lx.globalAlpha = 1; });
-    /* the isobath hairlines stop short of type like every mark; the tints run under it */
-    WL.knockout(lc, RES, { irregular: 0.3 });
-    bx.save(); bx.setTransform(1, 0, 0, 1, 0, 0); bx.drawImage(lc, 0, 0); bx.restore();
-    /* weight: faint under the quote, full in the lower 40 percent */
-    bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalCompositeOperation = 'destination-in';
-    const gw = bx.createLinearGradient(0, 2 * 620, 0, 2 * 1000);
-    [[0, 0.2], [0.35, 0.35], [0.7, 0.75], [1, 1]].forEach(([t, a]) => gw.addColorStop(t, 'rgba(0,0,0,' + a + ')'));
-    bx.fillStyle = gw; bx.fillRect(0, 0, 2160, 2700);
-    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+    const lx = lc.getContext('2d'); lx.setTransform(2, 0, 0, 2, 0, 0); lx.lineJoin = 'round';
+    /* round 3: every step casts a soft floor shadow on the deeper side (drawn
+     * into the tint layer, so it is tone, not a stroke), and only the four main
+     * isobaths (-200, -1000, -2000, -3000) are engraved, at half alpha */
+    { const sh = document.createElement('canvas'); sh.width = 2160; sh.height = 2700; const shx = sh.getContext('2d'); shx.setTransform(2, 0, 0, 2, 0, 0);
+      shx.filter = 'blur(3px)'; shx.lineJoin = 'round';
+      lev.forEach(L => { shx.beginPath(); WL.tracePath(shx, L.rings); shx.strokeStyle = 'rgba(1,3,6,0.75)'; shx.lineWidth = 4; shx.save(); shx.translate(-lxo * 3, -lyo * 3); shx.stroke(); shx.restore(); });
+      shx.filter = 'none'; handOff(sh, false);
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sh, 0, 0); cx.restore(); }
+    const MAIN = [-200, -1000, -2000, -3000];
+    lev.filter(L => MAIN.includes(L.value)).forEach(L => { lx.beginPath(); WL.tracePath(lx, L.rings);
+      lx.strokeStyle = 'rgba(2,5,9,0.3)'; lx.lineWidth = 1.2; lx.save(); lx.translate(-lxo, -lyo); lx.stroke(); lx.restore();
+      lx.strokeStyle = '#9FB2C0'; lx.globalAlpha = 0.34; lx.lineWidth = 0.75; lx.stroke();
+      lx.save(); lx.translate(lxo, lyo); lx.strokeStyle = '#DCE6EC'; lx.globalAlpha = 0.12; lx.lineWidth = 0.5; lx.stroke(); lx.restore(); lx.globalAlpha = 1; });
+    /* no hairline enters the five legend rings: each ring (r + 6) is cut hard */
+    lx.save(); lx.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lx.beginPath(); lx.arc(x, RY, 24, 0, Math.PI * 2); lx.fill(); }); lx.restore();
+    handOff(lc, false);
+    sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.drawImage(lc, 0, 0); sx.restore();
   }
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  const plate = WL.relief(F, { z: 2.6, hyps: 1300, ao: 0.4, smooth: 1 });
+  WL.lift(cx, plate, {});
+  const coast = WL.isolines(F, 'h', [0.5], { minArea: 20 })[0].rings;
+  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.85; sx.lineWidth = 1.1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
+
+  /* the knockout (module v2, WL.koMask) on the line layer only: the plate,
+   * tints and sea stay. Text gets a glyph core and a noise-broken thinning
+   * feather; the rings, needle and bar small soft reserves, never a pill */
+  const KO = WL.koMask(WL.lineRects('#count, #quote, #mono, #loop', 28)
+    .concat(WL.rectsOf('#lk, #rl, #km, #site, #coord').map(r => r.concat([10])))
+    .concat(RX.map(x => [x - 20, RY - 20, 40, 40, 4])).concat([[ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0], bar[1] - 6, PX100, 12, 4]]), { seed: SEED });
+  WL.koApply(lines, KO);
+  { const lq = lines.getContext('2d'); lq.save(); lq.setTransform(2, 0, 0, 2, 0, 0); lq.globalCompositeOperation = 'destination-out'; RX.forEach(x => { lq.beginPath(); lq.arc(x, RY, 24, 0, Math.PI * 2); lq.fill(); }); lq.restore(); }
+  /* a hard floor: no stroke fragment fainter than 5 percent survives the fade */
+  { const lc2 = lines.getContext('2d'), im = lc2.getImageData(0, 0, 2160, 2700), d = im.data; for (let k = 3; k < d.length; k += 4) if (d[k] < 13) d[k] = 0; lc2.putImageData(im, 0, 0); }
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(lines, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, contrast: 1.03, vignette: 0.14 });
 
@@ -133,11 +160,9 @@ window.renderReady = (async () => {
   const kc = proj(KI);
   const gr = WL.isolines(F, 'd', [WL.PITCH * WL.FEE], { minArea: 20, crop: [-24, -24, 1128, 1398] })[0].rings.filter(r => inRing(kc, r));
   /* the hairline stops short of type, like every other mark */
-  const mk = WL.svgEl(svg, 'mask', { id: 'gm' }); WL.svgEl(mk, 'rect', { x: 0, y: 0, width: 1080, height: 1350, fill: '#fff' });
-  WL.lineRects('#quote, #mono, #loop', 20).concat(WL.rectsOf('#lk').map(r => r.concat([10]))).forEach(r => WL.svgEl(mk, 'rect', { x: r[0] - r[4], y: r[1] - r[4], width: r[2] + 2 * r[4], height: r[3] + 2 * r[4], fill: '#000' }));
-  WL.svgEl(svg, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1, 'stroke-linejoin': 'round', mask: 'url(#gm)' });
+  WL.svgEl(svg, 'path', { d: WL.svgD(gr), fill: 'none', stroke: P.gold, 'stroke-width': 1, 'stroke-linejoin': 'round', mask: WL.koSvg(svg, KO) });
   RX.forEach(x => WL.svgEl(svg, 'circle', { cx: x, cy: RY, r: 18, fill: 'none', stroke: P.silver, 'stroke-width': 1.25 }));
-  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.neatline(svg, proj, { tick: 0.5, breaks: WL.rectsOf('#site, #coord, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, [-153.0, 56.5]));
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 100);
 

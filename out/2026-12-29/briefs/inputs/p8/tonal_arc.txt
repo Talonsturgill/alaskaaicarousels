@@ -1,9 +1,10 @@
 TONAL ARC -- the CRAFT PLAN's line against each frame's mean L* at contact-sheet scale
   declared: dark plate on 01 and 02, it lifts on 03 as the stippled slope and the gold track fill the band, a mid key on 04 where the merged waterline field covers the frame, mid on 05, it falls to a quiet dark breather on 06, the brightest frame is 07 (the raking light on the plaster relief fills the lower hal
   declared peak 07, declared darkest 09
-  measured: 01 10  02 10  03 10  04 10  05 12  06 6  07 15  08 10  09 5
-  brightest 07, darkest 09, span 9.6 L*
-  [PASS] peak: 07 measures L* 14.9, 1st of 9 by lightness
-  [PASS] darkest: 09 measures L* 5.3, 1st of 9 by darkness
-  [WARN] plateau: 8 of 9 frames (01, 02, 03, 04, 05, 06, 08, 09) sit inside L* 5.3 to 11.8, one tone with 07 standing out. Move at least 2 of them clear of that band, toward the arc the line declares
-VERDICT: WARN, 1 warn(s). A census for the flow critic and the craft cycle; it never fails a run.
+  measured: 01 9  02 10  03 11  04 9  05 14  06 6  07 12  08 12  09 6
+  brightest 05, darkest 09, span 8.7 L*
+  [PASS] peak: 07 measures L* 11.7, 3rd of 9 by lightness
+  [PASS] darkest: 09 measures L* 5.8, 1st of 9 by darkness
+  [WARN] plateau: 8 of 9 frames (01, 02, 03, 04, 06, 07, 08, 09) sit inside L* 5.8 to 12.5, one tone with 05 standing out. Move at least 2 of them clear of that band, toward the arc the line declares
+  [WARN] the peak ties: 05 (L* 14.5), 08 (L* 12.5), 03 (L* 10.6) within 3 L* of the declared peak 07 (L* 11.7), so no one frame reads as the lit one. Lift 07 or lower 05, 08, 03
+VERDICT: WARN, 2 warn(s). A census for the flow critic and the craft cycle; it never fails a run.

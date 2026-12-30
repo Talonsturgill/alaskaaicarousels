@@ -1,56 +1,63 @@
 {
  "agent": "naive-viewer",
- "premortem": "I scrolled away at second 11 because after a percent, a federal notice and two fish prices I still did not know why this was in my feed or what it had to do with me, and the AI turn that explains it does not arrive until 17.8s.",
- "understood": "A federal fee on Alaska fish landings got its 2027 prices, the only 'AI' in that fee notice is the Aleutian Islands, and the real AI is one tentatively funded video-monitoring project in a separate NMFS plan.",
+ "premortem": "I scrolled away at second 6.6 because the opening number was a percentage of something called 'ex-vessel value' for an 'observer fee' I had no picture of, and the next line, 'But the bill waits', went into invoice dates without telling me why the search bar at the top said AI.",
+ "understood": "A federal fishing fee notice charged to Alaska buyers uses 'AI' only to mean the Aleutian Islands, and the actual artificial intelligence, AI tools for monitoring video, is one of five projects in a separate plan that may not happen without staff.",
  "notes": [
   {
    "id": "n1",
-   "rubric": "P2",
-   "where": "0.0s",
-   "evidence": "f0000.png: '1.65 PERCENT' over 'OBSERVER FEE, NORTH PACIFIC' and 'OF EX-VESSEL VALUE' on a map pinned at Unalaska, while the voice says 'one point six five percent, billed to Alaska buyers'",
-   "note": "I didn't know what an observer fee is, who is being observed, or what 'ex-vessel value' means; the opening number has no stake I can feel."
+   "rubric": "hook_test",
+   "where": "0.0-5.6s",
+   "evidence": "f0026.png: '1.65 PERCENT / OF EX-VESSEL VALUE' under 'OBSERVER FEE, 2027' over a contour map, with a search pill reading 'FEE NOTICE AI | 1 MEANING' above it, while the voice says 'One point six five percent, charged to Alaska buyers, is the twenty twenty seven observer fee.'",
+   "note": "I didn't know what an observer is, what ex-vessel value means or whose money this is. The search pill reads like a riddle I can't solve yet, so the first five seconds give me a number with nothing to care about attached."
   },
   {
    "id": "n2",
-   "rubric": "hook_test",
-   "where": "0.0s-16.6s",
-   "evidence": "the voice covers the fee, halibut and sablefish prices and a 2028 invoice date (lines 1 to 3) before the word 'AI' is first spoken at 17.8s",
-   "note": "For the first 17 seconds this felt like a fisheries billing notice; I had no reason to think it would be about AI and nearly stopped caring at the prices."
+   "rubric": "P2",
+   "where": "9.1-11.1s",
+   "evidence": "f0273.png shows 'INVOICES BY JANUARY 15TH 2028' as the voice says 'out by January fifteenth'. Then f0333.png at 11.1s shows an envelope reading 'INVOICE, 2027 FEE / DUE BY FEBRUARY 15TH 2028' in red under the voice's 'twenty eight.'",
+   "note": "Two dates in two seconds, and the voice only says one of them. I couldn't tell which date mattered, or whether the screen was correcting the narrator."
   },
   {
    "id": "n3",
-   "rubric": "T4",
-   "where": "8.9s-11.3s",
-   "evidence": "f0339.png: sablefish card shows '$2.33' 'ROUND WEIGHT' with no unit, the halibut card is cut off at the left frame edge showing only '05' and 'AND ...ED'; contact sheet cell 4 shows '$9.05 HEADED AND GUTTED'",
-   "note": "$9.05 per what? A pound? I couldn't tell, and I couldn't tell if these prices were the fee or what the fee is calculated from."
+   "rubric": "S2",
+   "where": "6.6-11.4s",
+   "evidence": "f0199-f0341: a man sits on a crate under a lamp beside a yellow timeline labelled '2027 LANDINGS', then the envelope, while the voice says 'But the bill waits, with invoices going out by January fifteenth, twenty twenty eight.'",
+   "note": "This is where I stopped caring. It's billing logistics, the 'But' answers nothing I was told, and nothing on screen connects back to AI."
   },
   {
    "id": "n4",
    "rubric": "P2",
-   "where": "11.4s-16.6s",
-   "evidence": "f0498.png: timeline 'JANUARY 1ST, 2027 PRICES START', 'JANUARY 15TH, 2028 INVOICES', 'FEBRUARY 15TH, 2028 FEES DUE' with a 'BILL' tag, over a map labeled 'PORT MOLLER'",
-   "note": "I didn't know why Port Moller was here; it is a place I've never heard of and nothing said why. The timeline is clear but the 'bill waits' felt like a detail, not a point."
+   "where": "12.9-16.6s",
+   "evidence": "f0389.png: a worker in a hard hat and vest measures a fish on a ruler holding a tablet, under '2027 FEE'. f0468.png: a camera on a cabin wall watches a man at a bench, with the label 'ELECTRONIC MONITORING', as the voice says 'observers and electronic monitoring in partial coverage.'",
+   "note": "The pictures finally showed me what an observer is, but only at second 13, ten seconds after the word was first spoken. 'Partial coverage' meant nothing to me."
   },
   {
    "id": "n5",
-   "rubric": "P3",
-   "where": "16.9s-21.6s",
-   "evidence": "f0648.png: 'AI = ALEUTIAN ISLANDS SUBAREA' callout pointing at the western Aleutians while the voice says 'the only AI in the fee notice stands for the Aleutian Islands subarea'",
-   "note": "This was the moment I got it and smiled; it is the only real surprise in the film, and it is buried in the middle."
+   "rubric": "T4",
+   "where": "19.97s",
+   "evidence": "f0599.png: the 'FEE NOTICE AI | 1 MEANING' search pill sits on top of the paper document, and directly below it the document repeats '1 MEANING, IN FOOTNOTES', followed by 'AI = ' and a blank dashed line.",
+   "note": "'1 MEANING' appears twice, stacked one above the other, and the pill covers the top of the page. For a moment I was reading the same words twice and not the reveal."
   },
   {
    "id": "n6",
-   "rubric": "T5",
-   "where": "27.9s",
-   "evidence": "f0837.png: the document title reads 'DEPLOYMENT PLA', cut at the right frame edge, and the 'EM IN THE PLAN: VIDEO' bar sits over the middle line of the project title, hiding it",
-   "note": "I couldn't read the project title in full, and 'EM' was never explained on screen; I only guessed 'electronic monitoring' from the last line of the card."
+   "rubric": "P2",
+   "where": "23.3-31.3s",
+   "evidence": "f0735.png: 'NMFS / FINAL 2027 ANNUAL DEPLOYMENT PLAN'. f0837.png: 'EM PROJECTS NMFS INTENDS TO SUPPORT' with '= EM'. f0935.png: 'AI TOOLS FOR EM VIDEO'. Meanwhile the voice says 'a different NMFS plan' and then 'five projects NOAA intends to support'.",
+   "note": "Three acronyms (NMFS, EM, NOAA) arrive inside eight seconds and none is spelled out. The voice says NOAA while the screen says NMFS, so I wasn't sure if they're the same agency or two different ones."
   },
   {
    "id": "n7",
-   "rubric": "P5",
-   "where": "28.4s-33.5s",
-   "evidence": "f0975.png: five dashed circles under '2027 EM PROJECTS', one marked 'AI TOOLS FOR EM VIDEO', a quote 'PENDING AVAILABILITY OF STAFF RESOURCES' and a 'KODIAK ISLAND' label",
-   "note": "The film ends on a bureaucratic hedge and I didn't know what to take from it: is that bad, normal, a scandal? Also, why Kodiak now? The ending gave me no conclusion."
+   "rubric": "P4",
+   "where": "33.8-35.7s",
+   "evidence": "f1005.png: five dashed circles, one marked AI, with '\"PENDING AVAILABILITY OF STAFF RESOURCES\"'. Then f1072.png at 35.7s, with no voice, is the opening '1.65 PERCENT' card again, its bar now empty.",
+   "note": "The last thing I heard was 'staff resources', and then I was back at the first frame. I didn't know whether the film had ended or what I was meant to take away: is the AI project in trouble, or is the fee the story?"
+  },
+  {
+   "id": "n8",
+   "rubric": "T5",
+   "where": "3.7-5.7s",
+   "evidence": "f0124.png and f0170.png: the 'INVOICED TO BUYERS AND PROCESSORS' label box sits over the left figure's head and raised arm, so all you see is a headless body reaching up to a lamp.",
+   "note": "My eye went to the figure with no head before it went to the fee notice the figure is supposed to be posting."
   }
  ]
 }

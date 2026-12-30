@@ -1,0 +1,110 @@
+{
+  "slide": 3,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "THE BILL",
+    "The bill for 2027 landings",
+    "comes in 2028.",
+    "NMFS sends invoices to processors and registered buyers by January 15th, 2028. Fees are due by February 15th, 2028. The final 2027 plan says partial coverage runs mainly on fees from the prior year's landings.",
+    "So what does that fee pay for?",
+    "JANUARY 1ST, / 2027 (two lines)",
+    "JANUARY 15TH, 2028",
+    "FEBRUARY 15TH, 2028",
+    "PORT MOLLER",
+    "BRISTOL BAY",
+    "03 / 09",
+    "100 KM",
+    "55°59'N 160°35'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the Alaska Peninsula land plate running diagonally from the lower left (x 0-300, y 850-1080) to the upper right (x 700-1080, y 0-700), with waterlines around it. The plan's largest object, the stippled Pacific shelf and slope, does not render as an object at all",
+      "where": "x 0-1080, y 950-1350 (where the stippled shelf should be); land plate x 0-1080, y 0-1080",
+      "why": "The CRAFT PLAN says the largest object is the Pacific shelf and slope, stipple graded from sparse on the shelf to dense ink on the slope. In the r3c1 and r3c2 tiles the Pacific below the Peninsula is the same 6 px waterline field as every other frame, with a few faint specks between the grooves. The only visible stipple is the speckle patch at x 960-1060, y 1170-1300, which reads as noise. The density cap in BUILD RECONCILIATION (0.50, alpha 0.40 to 0.70) took the slope's dense ink away. The land plate's hillshade is decent (lit NW faces, lee, the bright summit at x 540-600, y 780-830), but its large upper-right body (x 720-1080, y 0-560) is a near-flat mottled fill with no relief or event."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 900-1350, x 0-1080",
+      "why": "4a promises the stippled shelf and slope with dot density by depth, sparse silver on the shelf and dense ink-dark texture down toward the trench. The r3c1 and r3c2 tiles show the deck's standard waterline grooves, island coasts, the gold track and a near-black flat knockout channel (y 1080-1150, x 300-1080) that cuts across islands with a straight horizontal edge. There is no depth gradient in tone, and the slope toward the trench is no darker or denser than the shelf. The band also shows no progression from shallow to deep, so nothing happens in it except line texture."
+    },
+    "d": {
+      "ok": false,
+      "where": "r3c1 x 300-540, y 1080-1150 (straight knockout edge cutting islands); r1c2 x 860-940, y 150-330 and x 540-900, y 150-560 (knockout blobs over the land plate); r2c2 x 560-760, y 730-780 (BRISTOL BAY halo on land); r3c2 x 960-1060, y 1170-1300 (speckle)",
+      "why": "Read all six tiles. (1) The timeline knockout is a flat near-black band, darker than the #07101A sea plate, whose top edge is a straight horizontal line that slices the island tops at y about 1083 (r3c1). That is a reserve edge. (2) Over land the knockout halo turns into dark soft blobs: behind the counter 03 / 09, behind 'landings' and the body's line ends, where the land plate is cut to a straight vertical coast at about x 900, y 240-520, and behind BRISTOL BAY. These are the 'dark boxy plates' showrunner note 1 asked to remove, and they are still visible. (3) The speckle at the bottom right that note 2 asked to remove is still there as a loose scatter of bright dots against the neatline (r3c2). The waterline contours themselves are smooth, with no stair-stepping."
+    }
+  },
+  "checklist_results": [
+    {"item": "stipple is visibly denser down the slope than on the shelf", "pass": false},
+    {"item": "the gold track starts at Port Moller's coast and ends in the terminal at February 15th, 2028", "pass": false},
+    {"item": "the two 2028 labels don't collide and read at 432 px", "pass": true},
+    {"item": "headline in two lines at the given break", "pass": true},
+    {"item": "loop line 'So what does that fee pay for?' is the last text line", "pass": true},
+    {"item": "no stipple or groove inside 28 px of any text rect", "pass": true},
+    {"item": "gold only on the track, its two 2028 ticks and the terminal", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout plates) resolved", "pass": false},
+    {"item": "showrunner note 2 (speckle bottom right removed) resolved", "pass": false},
+    {"item": "showrunner note 3 (timeline labels separated, each tied to its tick) resolved", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "Pacific band x 0-1080, y 950-1350 (r3c1, r3c2)",
+      "problem": "The primary mark-making, stippled bathymetry with dot density by depth, barely renders. The Pacific reads as the same waterline field as slides 01, 02 and 04, so this frame has no mark of its own and the 'sparse shelf to dense slope' gradient is invisible at full size and at 432 px.",
+      "fix": "In the slide's stipple pass, lift the density cap: d = 0.05 + 0.85 * q^0.8 (q = clamp(depth/4000, 0, 1)), dot radius 0.9 px, alpha 0.55 to 0.85, and put the stipple OVER the waterlines with the grooves dropped to max alpha 0.18 in the Pacific band (y > 900). The slope south of the Peninsula, toward the bottom edge, should read as a visibly darker-by-density mass at 432 px. Keep the 40 px fade only at the neatline."
+    },
+    {
+      "severity": "major",
+      "where": "timeline channel x 300-1080, y 1080-1150; land behind counter and headline x 860-940, y 150-560; BRISTOL BAY halo x 410-610, y 730-790",
+      "problem": "The knockout still paints near-black plates, darker than the #07101A sea plate. Over land it cuts the hillshade plate into dark soft blobs and a straight vertical coast at about x 900. Under the track it leaves a straight-edged black band that slices island tops. Showrunner note 1 is not resolved on this frame.",
+      "fix": "In WL.knockout, apply the mask only to the waterline/stipple layers (destination-out on those canvases), never to the land plate or sea plate layer; the ground under a halo must stay at the sea plate #07101A or the land plate's own hillshade. For the timeline, replace the rectangular channel with per-glyph halos for the three labels plus a 10 px halo along the track line, so the islands above y 1083 keep their full outline."
+    },
+    {
+      "severity": "major",
+      "where": "x 960-1060, y 1170-1300 (r3c2)",
+      "problem": "A loose scatter of bright stipple dots against the right neatline reads as speckle noise. Showrunner note 2 says it is gone, but it is still present.",
+      "fix": "Clip the stipple to the neatline rect inset 8 px and fade alpha to 0 over the last 40 px inside it (the fade is either not applied or applied outside the neatline). If the density rebuild above makes the whole slope stippled, this patch stops reading as an isolated artifact."
+    },
+    {
+      "severity": "major",
+      "where": "gold track start, x 300, y 1015-1130",
+      "problem": "The gold track begins as a vertical stroke rising from the Pacific waterlines near x 300, y 1015. It does not leave Port Moller's coast (Port Moller is at about x 378, y 862, on the Bering side) and is not the 1.65 isoline straightening, so the motif's continuity from 01 and 02 breaks here.",
+      "fix": "Draw the track as the 1.65 isoline segment of the Peninsula's Pacific coast nearest Port Moller (about x 330-380, y 900-960) running down to x 300 and then turning along y 1130. Alternatively, start the vertical leg at the Pacific coastline point directly south of the Port Moller marker and add a 1 px silver leader from the marker to it."
+    },
+    {
+      "severity": "major",
+      "where": "BRISTOL BAY label x 415-600, y 735-770",
+      "problem": "The water label 'BRISTOL BAY' sits on the land plate (the Peninsula's hillshaded mountains), not on water. The reader sees a sea name printed on land, and Alaskan readers will notice.",
+      "fix": "Move the BRISTOL BAY label into the waterline-covered bay north of the Peninsula's coast, for example left-aligned at x 230, baseline y 690. Keep the gazetteer anchor and add a 1 px leader if the label moves more than 120 px from it."
+    },
+    {
+      "severity": "polish",
+      "where": "land plate x 720-1080, y 0-560 (r1c2)",
+      "problem": "This large mainland area is a nearly flat mottled fill with no relief event. It is the largest flat region on the frame, outside the type quiet zone.",
+      "fix": "Raise the hillshade z-factor to 4 for this window and add the 28 px ambient inner shade along the coast so the plate's edge lifts. Or shift the window 40 px left so less flat lowland shows."
+    },
+    {
+      "severity": "polish",
+      "where": "JANUARY 1ST, 2027 label x 72-282, y 1070-1120",
+      "problem": "The label wraps onto two lines and its left edge sits at about x 72, outside the x 96 text column.",
+      "fix": "Right-align the label to x 286 with max-width 190 so its left edge lands at x 96 or further right, or set it 24 px so 'JANUARY 1ST, 2027' fits one line above the start tick at y 1100."
+    },
+    {
+      "severity": "polish",
+      "where": "headline y 165-300",
+      "problem": "The line lengths 'The bill for 2027 landings' (about 820 px) and 'comes in 2028.' (about 500 px) differ by about 40 percent, against legibility law 3 (within 20 percent). The break is the dossier's own, so this goes to the copywriter.",
+      "fix": "Copy decision: re-break as 'The bill for 2027' / 'landings comes in 2028.' and update copy.json and the dossier together."
+    }
+  ],
+  "strengths": [
+    "Timeline data is honest and correct: the start tick at x 300, the January 15th, 2028 tick at x 910 and the gold terminal at x 960 match 1.61 px per day, and the two 2028 labels stack above and below without colliding (note 3 resolved).",
+    "Gold discipline: gold is only on the track, the 2028 ticks and the terminal dot.",
+    "Peninsula hillshade: lit northwest faces and lee valleys, with a bright summit at about x 560, y 800 that gives the land real relief.",
+    "Type is crisp and legible at 432 px: headline, body and loop all read on the thumb. The census marks are U+0027 in JetBrains Mono and Manrope (drawn slanted), with no dashes or emojis.",
+    "Waterline contours are smooth at 100 percent, with no stair-stepping."
+  ],
+  "score_0_10": 5.5
+}

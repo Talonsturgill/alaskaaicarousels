@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 .t{position:absolute;z-index:4;color:#F4F8FF}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:96px;top:80px;font-size:24px;line-height:24px;letter-spacing:.04em;color:#A7B4BC;white-space:nowrap}
-#kicker{left:96px;top:113px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
+#kicker{left:96px;top:105px;font-size:26px;line-height:30px;letter-spacing:.08em;color:#A7B4BC}
 .disp{font-family:"Manrope",sans-serif;font-weight:560;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .body{font-family:"Manrope",sans-serif;font-weight:400;font-size:34px;line-height:47px}
 .loop{font-family:"Manrope",sans-serif;font-weight:500;font-size:34px;line-height:47px}
@@ -19,7 +19,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
 #site{left:96px;top:1284px}
 #coord{right:96px;top:1284px}
 #km{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:20px;line-height:20px;color:#8A99A3;white-space:nowrap}
-#head{left:96px;top:150px;width:860px;height:180px;font-size:82px}
+#head{left:96px;top:143px;width:812px;height:180px;font-size:82px}
 #body{left:96px;top:360px;width:800px}
 #loop{left:96px;width:860px}
 #leg{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;line-height:30px;color:#F4F8FF;white-space:nowrap}
@@ -59,19 +59,26 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#03070C}
  * legend box with a silver leader down to the Aleutian Islands. Gold only on
  * the Unalaska isoline. No land west of the DEM's -176.0 edge. */
 const WL = AKWL, P = WL.PAL, SEED = WL.SEED + 4;
-const CENTER = [-169.5, 53.0], AT = [540, 1000], PX100 = 90;
+const CENTER = [-169.5, 53.0], AT = [575, 1000], PX100 = 90;  /* round 3: 35 px east, so the mainland coast clears the headline */
 const $ = id => document.getElementById(id);
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText($('head'), { min: 76, max: 86, maxLines: 2, authored: true });
+  AK.fitText($('head'), { min: 72, max: 80, maxLines: 2, authored: true });
   $('body').style.top = Math.round($('head').getBoundingClientRect().bottom + 26) + 'px';
   $('loop').style.top = Math.round($('body').getBoundingClientRect().bottom + 16) + 'px';
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   const art = $('art'), cx = art.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
-  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem']);
+  const G = await WL.load('@@ASSETS@@', ['ak-npacific-dem', 'ak-bering-dem']);
   await new Promise(r => setTimeout(r, 0));
   const proj = WL.chart(G.state, CENTER, AT, PX100);
-  const F = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, minKm2: 2, px100: PX100 });
+  /* round 2: the npacific DEM stops at 62 N and printed a straight land edge at
+   * the upper right; the Bering DEM carries the mainland on north of it. Neither
+   * is read west of -176.0, so no land is drawn west of the npacific edge */
+  const NP = G.dem['ak-npacific-dem'], BE = G.dem['ak-bering-dem'];
+  const samp = (lon, lat) => lon < -176.0 ? NaN : NP.inside(lon, lat) ? NP.sample(lon, lat) : BE.inside(lon, lat) ? BE.sample(lon, lat) : NaN;
+  /* round 3: the device-pixel hillshade reads the same choice through a cubic B-spline */
+  { const nb = WL.bspline(NP), bb = WL.bspline(BE); samp.shade = (lon, lat) => lon < -176.0 ? NaN : NP.inside(lon, lat) ? nb(lon, lat) : BE.inside(lon, lat) ? bb(lon, lat) : NaN; }
+  const F = WL.field(proj, samp, { cell: 1.5, pad: 640, minKm2: 6, px100: PX100 });
   const pu = AKGeo.place(proj, G.gaz, 'Unalaska', 'UNALASKA');
   const seaBox = (x, y, w, h, m) => { m = m == null ? 8 : m; for (let yy = y - m; yy <= y + h + m; yy += 3) for (let xx = x - m; xx <= x + w + m; xx += 3) if (F.hAt(xx, yy) > 0) return false; return true; };
   const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
@@ -93,47 +100,64 @@ window.renderReady = (async () => {
   for (const [dx, dy] of [[24, 18], [24, 34], [30, -44], [-150, 26], [-160, 44], [40, 50], [-140, -50]]) { const r = [pu[0] + dx, pu[1] + dy, $('lu').offsetWidth, $('lu').offsetHeight]; if (seaBox(...r, 5) && !hit(r, LB, 16) && !hit(r, ra, 16) && r[0] + r[2] < 1000) { ru = r; break; } }
   ru = ru || [pu[0] + 24, pu[1] + 24, $('lu').offsetWidth, $('lu').offsetHeight]; put('lu', ru[0], ru[1]);
 
-  /* ---- the merged waterline field (the primary mark) ---------------------- */
-  const sea = document.createElement('canvas'); sea.width = 2160; sea.height = 2700;
-  const sx = sea.getContext('2d'); sx.setTransform(2, 0, 0, 2, 0, 0);
-  WL.grooves(sx, F, { n: 100, a0: 0.6, a1: 0.05, width: 0.8 });
-  const plate = WL.relief(F, { z: 3.4, hyps: 1400, ao: 0.35, smooth: 1 });
-  WL.lift(sx, plate, { ambient: 0.3, drop: 0.7 });
+  /* ---- round 2 layers: grooves and coast (masked), land plates (never) ----- */
+  const mkC = () => { const c = document.createElement('canvas'); c.width = 2160; c.height = 2700; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); return [c, x]; };
+  const [gv, gx] = mkC(), [cs, csx] = mkC();
+  /* the merged field, alpha falling seaward on an exponential (round 1's linear
+   * ramp kept the far lines as bright as the near ones, since every point of
+   * this frame is near some island), the lit lip strongest on the first lines */
+  WL.grooves(gx, F, { n: 100, a0: 0.62, a1: 0.03, width: 0.8, alphaAt: (k, a) => 0.025 + 0.6 * Math.exp(-(k - 1) / 17) });
+  /* round 3: the trench isobath is gone. Its two dotted rows read as a ragged
+   * seam across the lower band (pixel critic round 2, cause d) */
+  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const plate = WL.relief(F, { z: 4.4, hyps: 1400, ao: 0.35, smooth: 1,
+    ramp: [[0, '#04080D'], [0.35, '#0D151C'], [0.55, '#1A2630'], [0.75, '#32424E'], [0.9, '#5D6E7A'], [1, '#93A4AF']], snow: '#B3C0C8' });
   const coast = WL.isolines(F, 'h', [0.5], { minArea: 4 })[0].rings;
-  sx.save(); sx.beginPath(); WL.tracePath(sx, coast); sx.strokeStyle = P.snow; sx.globalAlpha = 0.85; sx.lineWidth = 1; sx.lineJoin = 'round'; sx.stroke(); sx.restore();
-  sx.fillStyle = P.snow; sx.strokeStyle = P.plate; sx.lineWidth = 1.2; sx.beginPath(); sx.arc(pu[0], pu[1], 3, 0, Math.PI * 2); sx.fill(); sx.stroke();
+  csx.save(); csx.beginPath(); WL.tracePath(csx, coast); csx.strokeStyle = P.snow; csx.globalAlpha = 0.85; csx.lineWidth = 1; csx.lineJoin = 'round'; csx.stroke(); csx.restore();
+  csx.fillStyle = P.snow; csx.strokeStyle = P.plate; csx.lineWidth = 1.2; csx.beginPath(); csx.arc(pu[0], pu[1], 3, 0, Math.PI * 2); csx.fill(); csx.stroke();
 
   const svg = $('chart'), kmEl = $('km');
   const ndl = [960, 1150], bar = [560, 1236], BARPX = 450;
   kmEl.style.left = (bar[0] - kmEl.offsetWidth - 14) + 'px'; kmEl.style.top = (bar[1] - 10) + 'px';
-  WL.knockout(sea, WL.lineRects('#count, #kicker, #head, #body, #loop', 28)
+  const KO = WL.koMask(WL.lineRects('#count, #kicker, #head, #body, #loop, #leg', 28)
     .concat(WL.rectsOf('#la, #lu, #km, #site, #coord').map(r => r.concat([10])))
-    .concat([[LB[0], LB[1], LB[2], LB[3], 28], [ndl[0] - 46, ndl[1] - 46, 92, 92, 4], [bar[0] - 6, bar[1] - 8, BARPX + 12, 16, 6]]));
+    .concat([[LB[0], LB[1], LB[2], LB[3], 16], [ndl[0] - 30, ndl[1] - 40, 60, 80, 4], [bar[0] - 6, bar[1] - 6, BARPX + 12, 12, 4]]), { seed: SEED });
+  WL.koApply(gv, KO); WL.koApply(cs, KO);
+  WL.shadowCut(gv, plate, { off: 3, blur: 5, k: 0.6 });
   WL.seaPlate(cx, { foot: 0.3 });
-  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(sea, 0, 0); cx.restore();
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(gv, 0, 0); cx.restore();
+  WL.raise(cx, plate, { mask: KO, off: 3, blur: 5, drop: 0.85, ambient: 0.3, amb: 14, rim: 0.9, rimLit: 0.6, rimLee: 0.7 });
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(cs, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.04, contrast: 1.03, vignette: 0.12 });
+  /* the gold's mask: the type knockout plus every land plate, so land occludes
+   * the ring where it passes Umnak's east tip */
+  const goldKO = document.createElement('canvas'); goldKO.width = 2160; goldKO.height = 2700;
+  { const g2 = goldKO.getContext('2d'); g2.drawImage(KO, 0, 0); g2.drawImage(WL.silhouette(plate, '#000', 1, 0, 0, 0), 0, 0); }
 
   /* ---- after the grade ---------------------------------------------------- */
-  const inRing = (pt, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   /* the gold rings Unalaska Island alone (Phase 8, note 9): the shared field's
    * 1.65 isoline merged across the Fox Islands and read as a bounded subarea,
    * which no signed claim gives. One island's own distance field instead. */
   const ring = WL.islandRings(F, pu, WL.PITCH * WL.FEE, { minArea: 4 }).filter(r => inRing(pu, r));
-  WL.gold(svg, WL.svgD(ring), { width: 1.5 });
+  WL.gold(svg, WL.svgD(ring), { width: 1.5 }).setAttribute('mask', WL.koSvg(svg, goldKO));
   /* the legend box: 1 px border, a double top rule */
   WL.svgEl(svg, 'rect', { x: LB[0] + 0.5, y: LB[1] + 0.5, width: LB[2], height: LB[3], fill: '#07101A', 'fill-opacity': 0.55, stroke: P.furn, 'stroke-width': 1 });
   WL.svgEl(svg, 'line', { x1: LB[0], y1: LB[1] - 3.5, x2: LB[0] + LB[2] + 1, y2: LB[1] - 3.5, stroke: P.furn, 'stroke-width': 0.5 });
-  WL.neatline(svg, proj, { tick: 1, breaks: WL.rectsOf('#site, #coord, #count') });
+  WL.neatline(svg, proj, { tick: 1, breaks: WL.rectsOf('#site, #coord, #count'), field: F });
   WL.needle(svg, ndl[0], ndl[1], WL.north(proj, CENTER));
   WL.scaleBar(svg, bar[0], bar[1], PX100 / 100, 500);
   /* leaders: legend to the Aleutian Islands label, Unalaska label to its point */
-  const lf = [LB[0], LB[1] + LB[3]], lt = [aAt[0], ra[1] - 4];
+  /* round 3: the leader lands where its whole run stays clearest of land, so it never crosses an islet */
+  const lf = [LB[0], LB[1] + LB[3]];
+  const segClear = t => { let c = 1e9; for (let u = 0; u <= 1; u += 0.01) c = Math.min(c, F.dAt(lf[0] + (t[0] - lf[0]) * u, lf[1] + (t[1] - lf[1]) * u)); return c; };
+  let lt = [Math.round(ra[0] + ra[2] * 0.5), ra[1] - 4], ltC = segClear(lt);
+  for (let f = 0.3; f <= 0.95; f += 0.02) { const t = [Math.round(ra[0] + ra[2] * f), ra[1] - 4], c = segClear(t); if (c > ltC + 0.5) { ltC = c; lt = t; } }
   WL.svgEl(svg, 'line', { x1: lf[0], y1: lf[1], x2: lt[0], y2: lt[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.9 });
   const uf = [pu[0] < ru[0] ? ru[0] - 4 : ru[0] + ru[2] + 4, ru[1] + ru[3] / 2];
   WL.svgEl(svg, 'line', { x1: uf[0], y1: uf[1], x2: pu[0], y2: pu[1], stroke: P.silver, 'stroke-width': 1, 'stroke-opacity': 0.85 });
   window.__akLeaders = [
-    { target: 'the Aleutian Islands label anchor', at: aAt, to: lt, from: lf, label: 'AI = Aleutian Islands subarea' },
+    { target: 'the Aleutian Islands label, top edge', at: lt, to: lt, from: lf, label: 'AI = Aleutian Islands subarea' },
     { target: 'Unalaska, the GNIS point', at: pu, to: pu, from: uf, label: 'UNALASKA' }
   ];
   window.__akMotifs = [{ what: 'the merged waterline field around the eastern chain', rect: [600, 830, 400, 300], canvas: 'canvas#art' }];

@@ -1,0 +1,839 @@
+{
+ "film_id": "2026-12-29-velocity-1-film",
+ "edition": "2026-12-29-velocity-1",
+ "fps": 30,
+ "proposition": "In a blackout model based on the Alaska Railbelt, where new power connects shifts the drop in risk nearly threefold, while machine learning can barely tell which outages will spread.",
+ "payoff_frame": "Back at the planner table the model grid and its houses are lit, the authors hand stamps the conference paper card PRELIMINARY, and the frame settles into frame 0 for the loop.",
+ "hook_question": "Does it change anything where new power plugs into the grid?",
+ "hook_answered_at_s": 6.28,
+ "voice": {
+  "sha256": "096f438a02959206796085e97e548c904036eb4ca909c91617d0ce19360c0312",
+  "timing": "voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "blackout",
+  "on_screen_s": 0.42,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "planner",
+  "named_in_line": "l1",
+  "objective": "find where new power lowers blackout risk most",
+  "obstacle": "the drop in risk changes nearly threefold from site to site and outages are hard to forecast"
+ },
+ "cast": [
+  {
+   "cast_id": "planner",
+   "role": "the grid planner at the model table who sets new power, and each grid he tests, down on his table",
+   "named_in_line": "l1",
+   "named_words": "you"
+  },
+  {
+   "cast_id": "ml_model",
+   "role": "the machine learning forecaster",
+   "named_in_line": "l3",
+   "named_words": "machine learning"
+  },
+  {
+   "cast_id": "graph_model",
+   "role": "the graph model on the separate grid",
+   "named_in_line": "l5",
+   "named_words": "graph model"
+  },
+  {
+   "cast_id": "authors",
+   "role": "the paper authors, seen as one hand that stamps their own results preliminary",
+   "named_in_line": "l6",
+   "named_words": "the authors"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "B1",
+   "summary": "In a grid model based on the Alaska Railbelt, one site's blackout benefit can be nearly threefold another's.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One blackout model based on the Railbelt finds where you add power shifts the drop in risk nearly threefold.",
+     "start_s": 0.15,
+     "end_s": 7.14,
+     "accent_word": "nearly",
+     "accent_word_s": 6.07,
+     "claim_ids": [
+      "C05",
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 3.33,
+       "purpose": "open on the model grid going dark so the stake is a blackout from the first second",
+       "what_the_viewer_sees": "a planner behind a long table holds a power block while a long thin chain of lit bulbs runs across it to small houses on its spurs, and one stretch blinks out with the windows of its two houses",
+       "what_it_adds_beyond_the_words": "the model is a physical long thin chain on a table and when a stretch fails the houses at its end lose their lights, so the stake is people in the dark",
+       "action": {
+        "who": "a stretch of the model grid",
+        "verb": "blinks out red then dark",
+        "peak_s": 0.42,
+        "peak_word": "blackout"
+       },
+       "characters": [
+        {
+         "cast_id": "planner",
+         "acts_on_words": "blackout",
+         "verb": "turns to the dark stretch",
+         "peak_s": 0.42,
+         "objective": "find where new power lowers blackout risk most",
+         "obstacle": "the drop in risk changes nearly threefold from site to site",
+         "entrance": "E1",
+         "entrance_why": "he is already mid task at his table when the film opens"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "grid_label",
+         "carries_words": "Railbelt",
+         "text_on_screen": "MODEL GRID BASED ON THE RAILBELT, 1,102 BUSES",
+         "at_s": 2.15
+        },
+        {
+         "id": "table_grid",
+         "carries_words": "model"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "the planner leans toward the failed stretch",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the model grid and the planner table",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "hit",
+         "what": "a low thump as the stretch of bulbs blinks out",
+         "at_s": 0.42,
+         "why": "the outage is the stake and it lands on its word",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "One blackout model based on the Railbelt",
+       "framing": "wide",
+       "scene": "studio",
+       "hold": "moving hold while the stretch goes dark and the label lands"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 3.33,
+       "duration_s": 2.3,
+       "purpose": "show the planner acting, setting new power down on one bus and the lights holding",
+       "what_the_viewer_sees": "the planner leans in from behind the table and sets a small solar and wind block on a dark bulb, the bulbs and two houses beside it come back on and a red blackout risk bar shortens",
+       "what_it_adds_beyond_the_words": "new generation is a block placed at one bus and the blackout risk bar shrinks with it",
+       "action": {
+        "who": "the planner",
+        "verb": "sets a power block on one bus",
+        "peak_s": 3.72,
+        "peak_word": "add"
+       },
+       "characters": [
+        {
+         "cast_id": "planner",
+         "acts_on_words": "add",
+         "verb": "sets the block down",
+         "peak_s": 3.72,
+         "objective": "find where new power lowers blackout risk most",
+         "obstacle": "the drop in risk changes nearly threefold from site to site",
+         "entrance": "E3",
+         "entrance_why": "a hard cut into a closer framing while he is already reaching across the table"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "risk_bar",
+         "carries_words": "shifts",
+         "text_on_screen": "BLACKOUT RISK",
+         "at_s": 4.45
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "the hand carries the motion",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "pop",
+         "what": "a click as the block seats on the bus",
+         "at_s": 3.72,
+         "why": "the placement is the act that changes the grid",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "finds where you add power shifts",
+       "framing": "close",
+       "scene": "studio"
+      },
+      {
+       "shot_id": "s1c",
+       "start_s": 5.63,
+       "duration_s": 1.84,
+       "purpose": "answer the hook with the size of the difference between two sites",
+       "what_the_viewer_sees": "the planner notebook with two teal bars for two sites where the second bar runs out to nearly three times the first, no hand on the page",
+       "what_it_adds_beyond_the_words": "the comparison is one site against another on the same notebook page and the gap in length is visible",
+       "action": {
+        "who": "the second site bar",
+        "verb": "runs out and locks as NEARLY THREEFOLD stamps beside it",
+        "peak_s": 6.28,
+        "peak_word": "threefold"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "threefold_label",
+         "carries_words": "threefold",
+         "text_on_screen": "NEARLY THREEFOLD"
+        },
+        {
+         "id": "bars",
+         "carries_words": "risk",
+         "text_on_screen": "DROP IN BLACKOUT RISK"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "the bar is the only thing moving",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "the drop in risk nearly threefold",
+       "framing": "insert",
+       "scene": "studio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B2",
+   "summary": "Yet every candidate site on that model grid still lowers blackout risk.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "Yet every site they tried on it cut the risk of a blackout.",
+     "start_s": 7.44,
+     "end_s": 10.93,
+     "accent_word": "tried",
+     "accent_word_s": 8.75,
+     "claim_ids": [
+      "C05",
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2",
+       "start_s": 7.47,
+       "duration_s": 4.14,
+       "purpose": "turn the story to every site helping by showing blocks set down all along the grid",
+       "what_the_viewer_sees": "straight down on the table the planner, his head and shoulders at the bottom of frame, reaches across and sets blocks at site after site along the chain and green arrows point down at each one",
+       "what_it_adds_beyond_the_words": "the sites spread along the whole chain and spurs and each block carries a falling risk arrow",
+       "action": {
+        "who": "the planner",
+        "verb": "sets block after block along the chain",
+        "peak_s": 8.67,
+        "peak_word": "tried"
+       },
+       "characters": [
+        {
+         "cast_id": "planner",
+         "acts_on_words": "tried",
+         "verb": "places blocks along the chain",
+         "peak_s": 8.67,
+         "objective": "find where new power lowers blackout risk most",
+         "obstacle": "the drop in risk changes nearly threefold from site to site",
+         "entrance": "E3",
+         "entrance_why": "cut on the action of the next placement"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "risk_arrows",
+         "carries_words": "cut",
+         "at_s": 9.17
+        },
+        {
+         "id": "model_scope",
+         "carries_words": "blackout",
+         "text_on_screen": "ON THE MODEL GRID",
+         "at_s": 10.41
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "the hand moves along the chain",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Yet every site they tried cut the risk",
+       "framing": "overhead",
+       "scene": "studio",
+       "hold": "moving hold while block after block lands and the arrows turn down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B3",
+   "summary": "But for machine learning, whether a single failure spreads is close to unpredictable, with five methods near 0.61 where 0.5 is chance.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "But when machine learning guesses which outages will spread, it does only a bit better than chance.",
+     "start_s": 11.23,
+     "end_s": 16.98,
+     "accent_word": "chance",
+     "accent_word_s": 16.75,
+     "claim_ids": [
+      "C08",
+      "C09",
+      "C14"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 11.61,
+       "duration_s": 3.68,
+       "purpose": "introduce the machine learning model as a forecaster guessing whether one outage spreads",
+       "what_the_viewer_sees": "a boxy machine learning model powers on with its test board on machine, holds up a SPREADS card beside a small test network where one line trips and red runs through it",
+       "what_it_adds_beyond_the_words": "the model makes its guess before the failure plays out on a generic test network with no grid named",
+       "action": {
+        "who": "one test line",
+        "verb": "trips and red runs through the network",
+        "peak_s": 14.26,
+        "peak_word": "spread"
+       },
+       "characters": [
+        {
+         "cast_id": "ml_model",
+         "acts_on_words": "guesses",
+         "verb": "holds up its guess card",
+         "peak_s": 12.73,
+         "objective": "tell before an outage whether the failure will spread",
+         "obstacle": "whether a failure spreads is close to unpredictable, five methods near 0.61",
+         "entrance": "E3",
+         "entrance_why": "a hard cut on when as its lens and board switch on, the guess card rising on guesses"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "line_out",
+         "carries_words": "outages",
+         "text_on_screen": "ONE LINE OUT",
+         "at_s": 13.4
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "the failure moves across the board",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "hit",
+         "what": "a crackle thump as the test line trips",
+         "at_s": 13.4,
+         "why": "the trip is the failure the model must guess about",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "machine learning guesses what spreads",
+       "framing": "medium",
+       "scene": "studio"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 15.29,
+       "duration_s": 2.3,
+       "purpose": "show the model unable to choose between spreads and stays",
+       "what_the_viewer_sees": "close on the model weighing a SPREADS card against a STAYS card and shrugging",
+       "what_it_adds_beyond_the_words": "the model holds both answers at once and its lens dims when it shrugs",
+       "action": {
+        "who": "the model",
+        "verb": "shrugs with both cards up",
+        "peak_s": 16.76,
+        "peak_word": "chance"
+       },
+       "characters": [
+        {
+         "cast_id": "ml_model",
+         "acts_on_words": "chance",
+         "verb": "shrugs",
+         "peak_s": 16.76,
+         "objective": "tell before an outage whether the failure will spread",
+         "obstacle": "whether a failure spreads is close to unpredictable, five methods near 0.61",
+         "entrance": "E3",
+         "entrance_why": "cut into the close on the weighing gesture"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "guess_cards",
+         "carries_words": "better"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "the cards trade places",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "only a bit better than chance",
+       "framing": "close",
+       "scene": "studio"
+      }
+     ]
+    },
+    {
+     "line_id": "l4",
+     "text": "Five methods all land near point six one, and chance is point five.",
+     "start_s": 17.28,
+     "end_s": 21.95,
+     "accent_word": "land",
+     "accent_word_s": 18.57,
+     "claim_ids": [
+      "C09",
+      "C14"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4",
+       "start_s": 17.59,
+       "duration_s": 4.91,
+       "purpose": "put the five methods on the score scale right beside chance",
+       "what_the_viewer_sees": "a prediction score ruler runs from chance at 0.5 to 1.0 marked PERFECT, five small method robots drop onto it and pile up together over 0.61 then a chance post rises at 0.5",
+       "what_it_adds_beyond_the_words": "the AUROC scale itself with the five methods piled in one spot just past the chance post",
+       "action": {
+        "who": "five method markers",
+        "verb": "drop and land together on the ruler",
+        "peak_s": 18.65,
+        "peak_word": "land"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "score_061",
+         "carries_words": "six",
+         "text_on_screen": "0.61",
+         "at_s": 19.51
+        },
+        {
+         "id": "chance_post",
+         "carries_words": "chance",
+         "text_on_screen": "CHANCE 0.5",
+         "at_s": 20.58
+        },
+        {
+         "id": "ruler",
+         "carries_words": "methods",
+         "text_on_screen": "PREDICTION SCORE, AUROC"
+        },
+        {
+         "id": "ruler_end",
+         "carries_words": "point",
+         "text_on_screen": "1.0 PERFECT"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "the markers carry the motion",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "drop",
+         "what": "a falling tone as the five markers hit the ruler",
+         "at_s": 18.65,
+         "why": "the markers landing together is the cluster",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "Five methods all land near point six one",
+       "framing": "insert",
+       "scene": "studio",
+       "hold": "moving hold on the ruler as the pile, 0.61 and chance land in turn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B4",
+   "summary": "Still, what a failure costs is more learnable, reaching 0.94 on a separate 800-bus grid.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, on a separate grid, a graph model learned how bad an outage gets and scored point nine four.",
+     "start_s": 22.25,
+     "end_s": 28.58,
+     "accent_word": "separate",
+     "accent_word_s": 23.1,
+     "claim_ids": [
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 22.5,
+       "duration_s": 1.53,
+       "purpose": "set a separate grid down so the next number never sits on the Railbelt model",
+       "what_the_viewer_sees": "the planner slides a second dark card across his table with his hand and a violet meshed web lights under a SEPARATE 800-BUS GRID header",
+       "what_it_adds_beyond_the_words": "a different meshed web on its own card with its own bus count",
+       "action": {
+        "who": "the planner",
+        "verb": "sets the separate grid card down",
+        "peak_s": 23.22,
+        "peak_word": "separate"
+       },
+       "characters": [
+        {
+         "cast_id": "planner",
+         "acts_on_words": "separate",
+         "verb": "slides the card into place",
+         "peak_s": 23.22,
+         "objective": "find where new power lowers blackout risk most",
+         "obstacle": "the drop in risk changes nearly threefold from site to site",
+         "entrance": "E1",
+         "entrance_why": "he is already sliding the card when the cut lands under Still"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "mesh_header",
+         "carries_words": "grid",
+         "text_on_screen": "SEPARATE 800-BUS GRID",
+         "at_s": 23.72
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "the card slides into frame",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "a paper slide as the card lands on the table",
+         "at_s": 23.22,
+         "why": "the card landing sets the new grid apart",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "Still, on a separate grid,",
+       "framing": "wide",
+       "scene": "studio"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 24.03,
+       "duration_s": 5.37,
+       "purpose": "show the graph model reading the separate mesh and scoring how bad an outage gets",
+       "what_the_viewer_sees": "a violet graph model points at the meshed card as its nodes light in a sweep and one red outage swells then 0.94 lands on the card",
+       "what_it_adds_beyond_the_words": "the cost is drawn as the size of one red patch and the score sits on the separate card only",
+       "action": {
+        "who": "one outage on the mesh",
+        "verb": "swells to its cost",
+        "peak_s": 25.72,
+        "peak_word": "bad"
+       },
+       "characters": [
+        {
+         "cast_id": "graph_model",
+         "acts_on_words": "learned",
+         "verb": "reaches out and reads the mesh",
+         "peak_s": 25.18,
+         "objective": "learn how much an outage will cost on a separate meshed grid",
+         "obstacle": "it has only the grid state before the outage to go on",
+         "entrance": "E1",
+         "entrance_why": "the graph model is already standing at the separate card when the cut lands"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "score_094",
+         "carries_words": "nine",
+         "text_on_screen": "0.94",
+         "at_s": 27.92
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "the sweep of lit nodes carries the eye",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the eye stays on the moving part",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "a graph model learned how bad it gets",
+       "framing": "medium",
+       "scene": "studio",
+       "hold": "moving hold on the separate card until 0.94 lands"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B5",
+   "summary": "But the authors call these results preliminary, a reason to test graph models next.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "But the authors call these early results, a reason to test graph models next.",
+     "start_s": 29.18,
+     "end_s": 33.7,
+     "accent_word": "early",
+     "accent_word_s": 30.57,
+     "claim_ids": [
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6",
+       "start_s": 29.4,
+       "duration_s": 5.6,
+       "purpose": "return to the table so the results read as early and the film loops",
+       "what_the_viewer_sees": "back at the long table the planner holds a fresh block over the lit chain while the authors hand, in a grey sleeve, presses a rubber stamp and lifts it to show PRELIMINARY on the conference paper card",
+       "what_it_adds_beyond_the_words": "the results card names a conference paper posted December 27th and the stamp marks it preliminary",
+       "action": {
+        "who": "the authors hand",
+        "verb": "stamps the paper card PRELIMINARY",
+        "peak_s": 30.55,
+        "peak_word": "early"
+       },
+       "characters": [
+        {
+         "cast_id": "planner",
+         "acts_on_words": "test",
+         "verb": "lifts the fresh block to test next",
+         "peak_s": 32.41,
+         "objective": "find where new power lowers blackout risk most",
+         "obstacle": "the drop in risk changes nearly threefold from site to site",
+         "entrance": "E1",
+         "entrance_why": "he never left his table"
+        },
+        {
+         "cast_id": "authors",
+         "acts_on_words": "early",
+         "verb": "press the PRELIMINARY stamp onto their paper card",
+         "peak_s": 30.55,
+         "objective": "report what their model work found",
+         "obstacle": "the results are early and need testing",
+         "entrance": "E1",
+         "entrance_why": "their hand is already over the card holding the stamp when the shot opens"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "table_grid",
+         "carries_words": "test"
+        },
+        {
+         "id": "paper_card",
+         "carries_words": "results",
+         "text_on_screen": "CONFERENCE PAPER, POSTED DECEMBER 27TH"
+        },
+        {
+         "id": "stamp",
+         "carries_words": "early",
+         "text_on_screen": "PRELIMINARY"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "the stamp carries the motion",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the model grid and the planner table",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "a stamp thump with a paper slap",
+         "at_s": 30.55,
+         "why": "the stamp is the honest limit on every result",
+         "gain_db": -27
+        }
+       ],
+       "caption_chunk": "call these early results",
+       "framing": "wide",
+       "scene": "studio",
+       "hold": "payoff hold on the stamped card, then the card leaves before the credit and the lit grid holds into the loop"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "lfm_cant_stop_my_feet",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "real_ending": true,
+  "title": "Can't Stop My Feet !",
+  "bpm": 130.4,
+  "skip_s": 149.4,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "beats": [
+   0.11,
+   0.57,
+   1.03,
+   1.49,
+   1.95,
+   2.41,
+   2.87,
+   3.33,
+   3.79,
+   4.25,
+   4.71,
+   5.17,
+   5.63,
+   6.09,
+   6.55,
+   7.01,
+   7.47,
+   7.93,
+   8.39,
+   8.85,
+   9.31,
+   9.77,
+   10.23,
+   10.69,
+   11.15,
+   11.61,
+   12.07,
+   12.53,
+   12.99,
+   13.45,
+   13.91,
+   14.37,
+   14.83,
+   15.29,
+   15.75,
+   16.21,
+   16.67,
+   17.13,
+   17.59,
+   18.05,
+   18.51,
+   18.97,
+   19.43,
+   19.89,
+   20.35,
+   20.81,
+   21.27,
+   21.73,
+   22.19,
+   22.65,
+   23.11,
+   23.57,
+   24.03,
+   24.49,
+   24.95,
+   25.41,
+   25.87,
+   26.33,
+   26.79,
+   27.25,
+   27.71,
+   28.17,
+   28.63,
+   29.09,
+   29.55,
+   30.01,
+   30.47,
+   30.93,
+   31.39,
+   31.85,
+   32.31,
+   32.77,
+   33.23,
+   33.69,
+   34.15,
+   34.61
+  ],
+  "downbeats": [
+   1.03,
+   2.87,
+   4.71,
+   6.55,
+   8.39,
+   10.23,
+   12.07,
+   13.91,
+   15.75,
+   17.59,
+   19.43,
+   21.27,
+   23.11,
+   24.95,
+   26.79,
+   28.63,
+   30.47,
+   32.31,
+   34.15
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "the planner holds a fresh block over the lit model grid on the table exactly as in frame 0"
+ },
+ "length_s": 35.0,
+ "key_idea_metaphors": {
+  "candidates": [
+   "a planner setting power blocks on a long thin model grid on a table",
+   "a forecaster holding up a guess card before an outage plays out",
+   "a score ruler with chance at one end"
+  ],
+  "chosen": "the planner table with the forecaster as its second character"
+ },
+ "notes": "Weighed three pictures for the key idea. Every number on screen is spoken or in the signed claims. 0.94 sits only on its own card marked SEPARATE 800-BUS GRID. The 0.61 beat shows a generic test network and the score ruler and carries no Railbelt label. Sites on the table are illustrative and never counted. No map is drawn."
+}

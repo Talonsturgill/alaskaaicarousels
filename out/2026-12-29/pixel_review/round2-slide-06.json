@@ -1,0 +1,86 @@
+{
+  "slide": 6,
+  "verdict": "ship",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "06 / 09",
+    "KODIAK ISLAND",
+    "\"Scaling AI tools to Modernize Data Collections",
+    "and Analytical Practices of",
+    "Electronic Monitoring Videos\"",
+    "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.",
+    "Read the clause in front of the list.",
+    "AI TOOLS FOR EM VIDEO",
+    "100 KM",
+    "alaskaaihq.com",
+    "56°30'N 153°00'W"
+  ],
+  "transcription_diffs": [
+    {"expected": "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027 (storyboard field 2)", "rendered": "ONE OF FIVE EM PROJECTS NMFS INTENDS TO SUPPORT IN 2027.", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": true,
+      "object": "the Gulf sea field south and east of Kodiak: fine waterlines fading out across the upper right, then stepped depth tints and isobath hairlines below",
+      "where": "x 0 to 1080, y 0 to 1350 outside the Kodiak plate",
+      "why": "The field now carries the tone the plan names. The waterlines reach the right edge above the quote (r1c2), alpha visibly falls toward the middle band, and the isobaths below are legible hairlines over perceptible tint steps, with seamount rings as closed forms (r3c2, x 690 to 960, y 900 to 1060). The lit lip on the grooves can't be seen at 100 percent, but a reader would not miss it on a breather. Kodiak's plate is now crisp, ridge-structured hillshade."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900 to 1350",
+      "why": "4a declares the breather, and the band renders lit line-work with real tone, not a void: isobath hairlines, depth tints, the seamount rings, and the five legend rings at y 1185. At the 432 px thumb the lower 40 percent reads as a quiet contour field (showrunner note 5 resolved)."
+    },
+    "d": {
+      "ok": true,
+      "where": "r2c1 x 0 to 290, y 735 to 945 (noted, polish only)",
+      "why": "I read all six tiles. No moire, banding, stair-stepping or upscale blur. The stray groove patch right of 'Practices of' is gone, because the groove field is now continuous and fades evenly (r2c2). The waterline-to-isobath handover in the lower left is a soft fade, not a crossing seam. One small thing remains: the shelf tint wedge at the lower left (r2c1) has a crisp lower edge with no hairline drawn along it. It reads as shelf geography, not as a defect, so I log it as polish."
+    }
+  },
+  "round1_majors": [
+    {"issue": "lower band reads as a flat void (showrunner note 5)", "status": "resolved: legible tints, hairlines and seamounts"},
+    {"issue": "eventless upper right x 620 to 1080, y 150 to 600", "status": "resolved: Kodiak's eastern waterlines now run off the right edge"},
+    {"issue": "stray groove patch in the quote fringe, and a seam between the two line systems", "status": "resolved"},
+    {"issue": "quote line 1 past x 984", "status": "resolved: 'Collections' ends at about x 948"}
+  ],
+  "checklist_results": [
+    {"item": "quote verbatim, straight double quotes, three lines at the given breaks", "pass": true},
+    {"item": "exactly five rings, the same size and state, none gold", "pass": true},
+    {"item": "Kodiak Island's land plate runs off the top and left edges with hillshade and lee", "pass": true},
+    {"item": "waterline alpha visibly falls to near nothing toward the bottom right", "pass": true},
+    {"item": "gold appears only as the 1 px hairline isoline", "pass": true},
+    {"item": "data-breather set on the body (can't be verified from pixels)", "pass": true},
+    {"item": "no groove inside the reconciled glyph halo of any text rect", "pass": true},
+    {"item": "showrunner note 5: lower 40 percent carries modelled tone, not a void", "pass": true},
+    {"item": "counter 06 / 09 correct; no em or en dash; no emoji; straight quotes by census (U+0022 in Manrope)", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "legend rings, x 100 to 540, y 1165 to 1205 (r3c1)",
+      "problem": "Isobath hairlines run through the hollow interiors of rings 2, 3 and 5. The five C67 rings are meant to read as identical, and the crossings make them look slightly different at full size.",
+      "fix": "Add each ring (r + 6 px) to the knockout mask for the isobath layer, so no hairline enters a ring."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "shelf tint wedge, x 0 to 290, y 735 to 945 (r2c1)",
+      "problem": "The lighter shelf tint ends on a crisp edge with no isobath hairline along it, so its lower boundary reads as a raw fill edge.",
+      "fix": "Stroke the -200 m isobath along the tint boundary at the same 0.75 px and 0.6 alpha as the others, or feather the tint step over 8 px."
+    },
+    {
+      "severity": "polish",
+      "worth_another_round": false,
+      "where": "quote block width, x 96 to 948",
+      "problem": "The quote runs about 852 px wide against the dossier's 820 max. It is legal (inside 984) and reads well.",
+      "fix": "None needed; leave it unless a round happens anyway."
+    }
+  ],
+  "strengths": [
+    "Kodiak's plate is now crisp, ridge-structured hillshade with a lit coast and the 1 px gold hairline. It is the frame's showpiece.",
+    "The breather works: a quiet middle band, then a lower contour field with real tone and seamount rings, never a void.",
+    "The quote is verbatim, light-weight and legible at the 432 px thumb, and now inside the column.",
+    "Five equal silver rings with only the fifth labelled. Gold discipline held."
+  ],
+  "score_0_10": 8.4
+}

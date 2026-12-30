@@ -1,0 +1,95 @@
+{
+  "slide": 4,
+  "verdict": "revise",
+  "encoding_reads": "n/a, dossier field 11a states no wordless claim",
+  "transcription": [
+    "THE NOTICE",
+    "The fee notice's only AI",
+    "is the Aleutian Islands.",
+    "The fee funds observers and electronic monitoring systems in partial coverage. The notice never mentions artificial intelligence.",
+    "The artificial kind is in a different NMFS document.",
+    "AI = Aleutian Islands subarea",
+    "ALEUTIAN ISLANDS",
+    "UNALASKA",
+    "04 / 09",
+    "500 KM",
+    "53°00'N 169°30'W",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the merged waterline field covering the whole frame around the Aleutian chain",
+      "where": "x 0-1080, y 0-1350 (field); chain x 120-1080, y 780-1010",
+      "why": "The plan models the field as grooves lit toward the key, with alpha falling seaward so it reads as depth. In the tiles the far lines are as bright as the near ones: r1c1 (top left, roughly 600 px from any coast) and r3c1 (bottom left) carry the same line value as the grooves next to the islands. The 0.55 to 0.04 alpha ramp has not survived, and no lit lip offset toward 315 is visible at 100 percent. The result is a uniform engraved texture, not depth. The islands are thin 10 to 25 px slivers whose hillshade reads only on Unalaska and Unimak."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 56-1024, y 1010-1300",
+      "why": "4a promises the chain's merged envelope with alpha falling seaward, islands as hillshaded relief plates with lee, and the field running off the edges. The chain occupies only y 780-1010. Below it, a 290 px band (r3c1, r3c2) is evenly spaced parallel grooves at constant value with nothing in it but the scale bar, the needle disc and the fixtures. There is no falloff, no medial event and no tone change, so this is the uniform-texture case that fails cause c."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c2 x 950-1080, y 165-180 (straight land edge) and x 950-1000, y 190-350 (knockout blob on land); r2c1 x 0-80, y 560-660 (rings around no land)",
+      "why": "Read all six tiles. (1) The mainland plate at the upper right ends in a dead-straight horizontal edge at about y 170 (r1c2). That is a DEM or mask boundary, not a coast, and it shows as a seam with no coastline stroke. (2) The headline halo cuts a dark soft blob into that land plate behind 'Islands.' (r1c2), the knockout-plate problem from showrunner note 1. (3) A full bullseye of concentric waterlines is centred at about x 50, y 606 with no land plate or coast inside it (r2c1). It is an islet dropped from the drawing but kept in the distance-transform mask, and it reads as a target. The contours are otherwise smooth, without stair-stepping, and the medial creases (the triangle at x 300-340, y 650-720) are the intended medial lines."
+    }
+  },
+  "checklist_results": [
+    {"item": "the legend entry reads verbatim 'AI = Aleutian Islands subarea'", "pass": true},
+    {"item": "the leader runs from the legend to the ALEUTIAN ISLANDS label anchor and is declared in __akLeaders", "pass": true},
+    {"item": "waterlines visibly merge between islands into one envelope", "pass": true},
+    {"item": "gold only on the Unalaska isoline; legend and leader silver", "pass": true},
+    {"item": "headline in two lines, within 20 percent in length", "pass": true},
+    {"item": "no land drawn west of -176.0", "pass": true},
+    {"item": "no groove inside 28 px of any text rect or the legend box", "pass": true},
+    {"item": "showrunner note 1 (no visible knockout plates) resolved", "pass": false},
+    {"item": "showrunner note 9 (gold ring reads as the fee motif at Unalaska, nothing bounds the subarea) resolved", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "whole waterline field, especially x 0-540, y 0-450 and x 56-1024, y 1010-1300",
+      "problem": "The waterline alpha does not fall seaward. Lines 80 to 100 are as bright as lines 1 to 10, so the field is a flat uniform texture with no depth and the chain does not stand out from the sea. This fails cause b and cause c.",
+      "fix": "In the slide's waterline stroke loop, apply alpha = 0.55 - 0.51 * (k - 1) / 99 per contour k AFTER any grade (or pass it into WL as strokeAlpha per level), and check that AKPOST.grade is not normalising line luminance. Add the 0.5 px #DCE6EC lip offset (-0.35, -0.35) at alpha 0.8 x the line's alpha for k up to 30 only. The chain's envelope should then glow and the open sea should go quiet toward the frame corners."
+    },
+    {
+      "severity": "major",
+      "where": "x 56-1024, y 1010-1300",
+      "problem": "The lower band is about 290 px of uniform parallel grooves with no event.",
+      "fix": "Move the window centre 120 px down (zoomTo target (540, 1050)) so the chain arcs through y 900-1130 and the Pacific trench side shows below it, or add the falloff fix above so the band grades from the chain's bright envelope to quiet plate at the bottom edge. Either way the band should carry a visible tonal event."
+    },
+    {
+      "severity": "major",
+      "where": "mainland plate x 950-1080, y 165-560 (r1c2)",
+      "problem": "The land plate at the upper right ends in a straight horizontal edge at y about 170 with no coast stroke (a DEM or mask boundary), and the plate is a flat fill without hillshade. The headline halo also cuts a dark soft blob into it behind 'Islands.'.",
+      "fix": "Clip the land plate to the DEM's valid-data mask AND stroke only true coast (height crosses 0 m). Where the DEM ends inside the frame, fade the plate to sea plate over 60 px instead of a hard edge, or extend the window's pad so the northern edge falls outside y 0. In WL.knockout, apply the mask to the waterline layer only, never to the land or sea plate canvases."
+    },
+    {
+      "severity": "major",
+      "where": "x 0-110, y 540-680 (r2c1)",
+      "problem": "Concentric waterlines form a bullseye around a centre with no land drawn. An islet dropped by the 2 km2 filter (or a DEM height > 0 m seamount) is still in the distance-transform mask.",
+      "fix": "Build the EDT mask from the same filtered component set that draws the land plates: run the 2 km2 connected-component drop on the mask BEFORE AKS.edt. If the feature is real land in the gazetteer, draw its plate and coast instead."
+    },
+    {
+      "severity": "polish",
+      "where": "gold ring west end x 720-760, y 960-990 (r3c2)",
+      "problem": "The gold ring's west end crosses the neighbouring island's land (Umnak's east tip), so a sliver of that island sits inside the gold ring.",
+      "fix": "Draw the gold isoline before the land plates, or clip it with destination-out by the land mask, so land always occludes it."
+    },
+    {
+      "severity": "polish",
+      "where": "islands x 120-1080, y 780-1010",
+      "problem": "Most islands are 10 to 25 px slivers whose hillshade does not read, so the 'small lit relief stones' only read on Unalaska and Unimak.",
+      "fix": "Raise the hillshade z-factor to 5 for this window and lift the lit ramp end to #3A4F5E on islands so the lit NW lips catch at 432 px; keep the 2 px drop shadow."
+    }
+  ],
+  "strengths": [
+    "The legend box is a convincing chart abbreviations table: double top rule, verbatim mono entry 'AI = Aleutian Islands subarea', crisp at 432 px. Keep it.",
+    "Headline is a strong turn and reads at 432 px; line lengths match closely.",
+    "The gold ring is Unalaska's own isoline, reads as the fee motif from 01 and never bounds the chain (note 9 resolved).",
+    "The medial-line merging between islands is real and visible: waterlines nest into one envelope with crisp creases.",
+    "The census marks are U+0027 in JetBrains Mono and Manrope (drawn slanted), with no dashes or emojis. The counter reads 04 / 09."
+  ],
+  "score_0_10": 6.0
+}

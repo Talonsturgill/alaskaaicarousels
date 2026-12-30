@@ -1,0 +1,4 @@
+usage: motion_check.py [-h] [--kind {auto,film,slides}] [--sheet SHEET]
+                       [--no-record] [--self-test]
+                       [video]
+motion_check.py: error: argument --sheet: expected one argument
