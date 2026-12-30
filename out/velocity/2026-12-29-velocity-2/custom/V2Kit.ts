@@ -44,8 +44,9 @@ export const slam = (frame: number, at: number) => {
   return {o: 1, s: 1 + 0.025 * Math.exp(-t * 9) * Math.cos(t * 30)};
 };
 
-/** Every letter stays inside this box, in the tall frame and in the square window y 160 to 1240. */
-export const SAFE = {x0: 124, x1: 896, y0: 300, y1: 1230, cx: 510};
+/** Every letter stays inside this box, in the tall frame and in the square window y 330 to 1410. */
+export const SAFE = {x0: 124, x1: 896, y0: 380, y1: 1230, cx: 510};
+export const SQ = {y0: 330, y1: 1410};
 
 /** Seeded random in 0..1. */
 export const rnd = (i: number) => {

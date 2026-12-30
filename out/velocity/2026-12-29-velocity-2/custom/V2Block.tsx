@@ -3,13 +3,13 @@ import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {C, SANS, fromK, landK, lerp, rnd, wf} from './V2Kit';
-import {House, Tag} from './V2Parts';
+import {House, Illo, Tag} from './V2Parts';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s1b: rows of lit homes on the hill; one 1 MW block drops into its slot on "megawatt" and its glow runs out
 //      along the lines through every row; SITKA DRAFT ORDINANCE, FINDING B seats on "Sitka's".
-const BX = 540, BY = 610; // block centre when seated
+const BX = 540, BY = 700; // in scene px; the scene is drawn 150 px lower // block centre when seated
 
 const V2Block: React.FC<Props> = ({film, shot, frame}) => {
   const mF = wf(film, 'l1', 'megawatt');
@@ -21,11 +21,11 @@ const V2Block: React.FC<Props> = ({film, shot, frame}) => {
   const glow = fromK(frame, mF, 1.1, EASE.inOut);
   const src = fromK(frame, sF, 0.35);
   const cam = EASE.inOut(clamp01((frame - shot.from) / Math.max(1, shot.dur)));
-  const camY = lerp(-30, 10, cam);
+  const camY = lerp(-30, 10, cam) + 150;
   const walls = [C.wall1, C.wall2, C.wall3, C.wall4, C.wall5];
   // rows: far (top) to near (bottom); each row's houses get the glow as it passes
   const rows = [
-    {y: 760, s: 0.42, n: 9}, {y: 860, s: 0.55, n: 7}, {y: 985, s: 0.72, n: 6}, {y: 1140, s: 0.92, n: 5}, {y: 1330, s: 1.15, n: 4}, {y: 1560, s: 1.4, n: 4},
+    {y: 760, s: 0.42, n: 9}, {y: 860, s: 0.55, n: 7}, {y: 985, s: 0.72, n: 6}, {y: 1140, s: 0.92, n: 5}, {y: 1330, s: 1.15, n: 4}, {y: 1560, s: 1.4, n: 4}, {y: 1800, s: 1.6, n: 3},
   ];
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
@@ -42,7 +42,7 @@ const V2Block: React.FC<Props> = ({film, shot, frame}) => {
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="#1A2030" />
       <g transform={`translate(0 ${camY})`}>
-        <rect x={0} y={-60} width={1080} height={760} fill="url(#v2b-sky)" />
+        <rect x={0} y={-260} width={1080} height={960} fill="url(#v2b-sky)" />
         <path d="M0 560 L140 430 L260 500 L400 380 L540 470 L700 360 L860 480 L1080 400 L1080 760 L0 760 Z" fill={C.mtn2} />
         <path d={`M0 700 ${Array.from({length: 28}).map((_, i) => `L${i * 40 + 20} ${640 + (i % 3) * 14} L${i * 40 + 40} ${680 + (i % 2) * 10}`).join(' ')} L1080 700 L1080 1920 L0 1920 Z`} fill="#1E2A2C" />
         <rect x={0} y={1920 / 2} width={1080} height={1000} fill="url(#v2b-glow)" />
@@ -79,7 +79,9 @@ const V2Block: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={BX - 170} y={BY - 110} width={340} height={190} rx={12} fill={C.warm} opacity={0.18 * Math.exp(-Math.max(0, after) * 3) * (after >= 0 ? 1 : 0)} />
         </g>
       </g>
-      <Tag x={150} y={392} text="100 TO 300 HOMES" size={84} color={C.gold} />
+      <Illo />
+      <Tag x={150} y={560} text="100 TO 300" size={104} color={C.gold} />
+      <Tag x={150} y={648} text="HOMES" size={64} color={C.snow} />
       <g opacity={src} transform={`translate(0 ${(1 - src) * 12})`}>
         <Tag x={150} y={1028} text="SITKA DRAFT ORDINANCE" size={50} color={C.snow} />
         <Tag x={150} y={1094} text="FINDING B" size={50} color={C.dim} />

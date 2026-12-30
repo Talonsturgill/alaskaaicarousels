@@ -1,115 +1,115 @@
 {
  "judge": "video-judge",
  "stage": "plan",
- "video_sha256": "30656aca788f6bf9256796d55f12dd52e7a3c02deb78d66dab24734394d41d77",
+ "video_sha256": "5a9bb8cdfb85bbb64613f5a5b8347d329f47218a3a10ac95fcd2d13731f6deac",
  "items": {
   "hook_test": {
    "pass": true,
-   "evidence": "Words to 3.0s: 'One point six five percent, billed to Alaska buyers' (percent 1.483, billed 2.317). Frame 0 (stills4/f0000.png) is the big 1.65 PERCENT, value bar and search bar FEE NOTICE \"AI\" 1 MATCH. Frame 45 (stills4/f0050.png) is the gold sliver filled on 'percent'. Frame 90 is the dock with the INVOICED TO PROCESSORS AND REGISTERED BUYERS card (2.317). Q1: the 2027 prices for Alaska's 1.65 percent observer fee. Q2: Alaska buyers are the ones billed. Q3: what is the one AI the search found (only the picture asks it, the voice reaches AI at 17.737). Q4: yes, a big number."
+   "evidence": "Words to 3.0s: 'One point six five percent, charged to Alaska buyers'. Frame 0 (stills8/f0000.png) is IN THE FEE NOTICE, AI = ? in gold at about 210 px, 1.65 PERCENT and the empty value bar. At 1.333s (f0040.png) the magnifier sits on AI and the gold sliver has filled. By 2.333s (f0070.png) the buyers are on the dock under INVOICED TO BUYERS AND PROCESSORS. Q1: the 2027 observer fee is 1.65 percent, charged to Alaska buyers. Q2: buyers pay it. Q3: what does AI stand for in the fee notice. Q4: yes, a big number and a big question."
   },
   "hook_concrete_noun": {
    "pass": true,
-   "evidence": "l1 carries a number and a who: 'One point six five percent, billed to Alaska buyers'."
+   "evidence": "l1 names a number, a payer and a thing: 'One point six five percent, charged to Alaska buyers ... observer fee'."
   },
   "hook_answered": {
    "pass": true,
-   "evidence": "hook_answered_at_s 19.87. s4-b types out AI = ALEUTIAN ISLANDS SUBAREA as 'Aleutian' is spoken (measured onset 19.703), read on stills4/f0640.png at 21.333."
+   "evidence": "hook_answered_at_s 21.208, on 'Aleutian'. stills8/f0645.png at 21.5s shows AI = ALEUTIAN ISLANDS SUBAREA filled in on the footnote, the same AI = as frame 0."
   },
   "first_change_1_5s": {
    "pass": true,
-   "evidence": "The gold fee sliver fills on 'percent' at 1.383 (stills4/f0050.png at 1.667). The first cut is at 1.76. The motion check reads 0.054 motion in the first second."
+   "evidence": "The magnifier swings in during 0 to 0.8s and the gold sliver fills on 'percent' at 1.052 (f0000 to f0040, 1.333s). Motion check opening_first_second_motion 0.04."
   },
   "nothing_off_hook": {
    "pass": true,
-   "evidence": "0 to 3s: search bar (the hook question), OBSERVER FEE 2027, 1.65 PERCENT, value bar, then the buyers and the INVOICED card. All of them carry l1 or the hook question. The unlabelled chain is planted for s4-b and adds no text."
+   "evidence": "0 to 3s holds the question (AI = ?, magnifier), the fee (OBSERVER FEE, 2027, 1.65 PERCENT, value bar) and the payers (INVOICED card at 1.852, buyers). Each element carries l1 or the hook question. The unlabelled chain is set up for s4-b and has no text."
   },
   "links_but_therefore": {
-   "pass": false,
-   "evidence": "beats b3 to b4 are linked BUT ('But the bill waits...' at 11.463, then 'Yet the only AI in the fee notice...' at 16.87). 'Yet' contradicts nothing in the billing lag. It is a topic jump, an AND THEN in disguise, and the s3-b to s4-a carry admits it: 'From the bill in hand back to the notice'. b1 to b2 THEREFORE is an elaboration, not a consequence. FIX (round 3, the picture, because the voice is locked): make the turn a cause on screen. On 'Yet' at 16.87, the invoice the buyer caught opens into the fee notice page and the frame-0 search bar drops onto that page, so the buyer is the one searching the bill he was handed for AI, and s4-a continues that action."
+   "pass": true,
+   "evidence": "b1 BUT b2 (the fee is set, but the bill waits until January 15th, 2028), b2 BUT b3 ('Still', the late money pays for observers and EM), b3 BUT b4 ('Yet' the notice behind that EM money has no artificial intelligence), b4 THEREFORE b5 ('So', played as a consequence in s5-a: the stamp NOT IN THE NOTICE at 23.03, then the official puts down the other plan on 'project' at 24.25), b5 BUT b6 (pending staff). b4 to b5 is the weakest link, an inference more than a cause, but the picture carries it."
   },
   "stake_line": {
    "pass": true,
-   "evidence": "l1 'billed to Alaska buyers' names who pays. The card INVOICED TO PROCESSORS AND REGISTERED BUYERS lands at 2.317 (stills6/f0150.png)."
+   "evidence": "l1 'charged to Alaska buyers'. stake.on_screen_s 1.852, INVOICED TO BUYERS AND PROCESSORS card (f0070.png at 2.333s)."
   },
   "one_fact_per_sentence": {
    "pass": false,
-   "evidence": "l1 carries three new facts (1.65 percent, billed to Alaska buyers, 2027 prices). l2 carries two prices on two weight bases (9.05 headed and gutted, 2.33 round weight). The preflight2.json fix says the same: 'split it'. FIX: none in the picture. The voice is locked, so the 3 points stay lost unless the lines are re-voiced (round 2). The picture already gives each fact its own card or shot (s1-b card on 'billed' and sheet on 'prices', s2-a and s2-b), so it should stay that way."
+   "evidence": "l1 (0.052 to 5.73) packs three new facts: the 1.65 percent rate, that it is charged to Alaska buyers, and that it is the 2027 fee. l6 (29.24 to 34.171) carries two: one of five projects, and support pending staff resources. The voice is locked, so this stays lost unless the lines are re-voiced."
   },
   "three_metaphors": {
-   "pass": true,
-   "evidence": "key_idea_metaphors lists three distinct candidates (search bar, bill across a year line, five rings dashed under a clause). chosen gives the role of each pick (the search bar opens and closes the film, the rings are the payoff). The reason is thin but it is written."
+   "pass": false,
+   "evidence": "key_idea_metaphors.chosen is 'the magnifier opens the question and the gold fee line shows what the money buys; the dashed rings are the payoff'. It uses all three candidates and picks none, and gives no reason. S8 asks for a pick among three with a written reason. FIX: name the one picture that carries the key idea (the dashed rings under the clause) and write one sentence on why it beat the other two."
   },
   "adds_beyond_words": {
    "pass": true,
-   "evidence": "Every shot adds something the words don't say. s1-a shows 1.65 percent to scale. s1-b shows that processors are billed too. s2-a shows what headed looks like and that the price is Alaska-wide. s2-b shows a whole fish for round weight. s3-a shows the lag to scale and FEES DUE. s3-b shows the due date. s4-a shows the footnote's location. s4-b puts the place on the map. s5-a shows NOT IN THE NOTICE and the document title. s5-b shows the full title and that EM usually means video. s6-a shows five equal rings. s6-b shows the clause covering all five."
+   "evidence": "s1-a shows 1.65 percent to scale. s1-b shows that processors are invoiced too. s2-a shows the lag to scale. s2-b shows the 2028 postmark. s3-a shows what an observer does. s3-b shows the partial coverage tag. s4-a shows where the letters sit and the full 'subarea'. s4-b puts the place on the chart. s5-a shows NOT IN THE NOTICE and the plan's title. s5-b shows the full project title and EM = video per the plan. s6-a shows five equal rings, the AI one last. s6-b shows the clause covering all five."
   },
   "no_static_line_over_3s": {
    "pass": true,
-   "evidence": "Each line has two shots, and no gap between changes reaches 3s. In s1-b the changes come at 2.317, 3.383, 4.217 and 5.383. In s3-a they come at 12.097, 12.797 and 14.063, then the cut at 15.84. In s5-b they come at 25.893, 26.46 and 27.26, then the cut at 28.6. In s6-b they come at 31.443 and 32.943, then the settle."
+   "evidence": "Changes inside the long shots stay under 3s apart. s1-b: 1.852, 2.772, 3.912, cut 5.718. s2-a: 6.384, 6.624, bill leaves on 'invoices', 8.864, cut 9.677. s4-a: 17.088, pencil reading, 19.428, 19.728, 21.208. s5-b: tilt end 25.331, 26.63, 27.67, 28.07, cut 29.472. s6-b: 32.24, 33.56, then the named payoff hold."
   },
   "one_signal_per_word": {
    "pass": false,
-   "evidence": "s4-a on 'AI' at 17.737: the plan turns the search bar outline gold, recolours the result to 1 MATCH, FOOTNOTE in gold and lights the footnote AI gold, all on the same word. stills6/f0560.png (18.667) shows four gold pops at once: bar outline, query chip, result text and footnote chip. FIX (round 3 plan, then re-time): on 'AI' only the footnote AI lights gold. The bar's outline and result text change earlier, on 'only' (17.303), or stay neutral."
+   "evidence": "s6-b on 'pending' at 32.24: the quoted clause lands, all five rings turn dashed and start turning, the official lowers her hand and drops her eyes, and the chime plays, all on one word (stills8/f0975.png at 32.5s shows the clause and dashed rings together). That is four signals at once (P6, failure example F7). FIX: on 'pending' only the clause lands, with the chime. The rings go dashed on 'availability' (about 32.5) and the official's look comes on 'staff' (33.32) or holds."
   },
   "pairs_mean": {
    "pass": true,
-   "evidence": "Pairs carry cause, contrast or scale. s1-a to s1-b goes from the fee to who pays. s2-a to s2-b contrasts two weight bases. s2-b to s3-a contrasts prices set with a bill not yet sent. s3-a to s3-b goes from the lag to the arrival. s4-a to s4-b goes from the blank to the answer. s4-b to s5-a goes from the place name to 'not in the notice'. s5-b to s6-a goes from one project to one of five. s6-a to s6-b goes from five rings to all five pending."
+   "evidence": "s1-a/s1-b: the fee, then who pays. s1-b/s2-a: the notice, then how long the bill waits. s2-a/s2-b: the wait, then the arrival. s2-b/s3-a: a late bill against the work it funds. s3-a/s3-b: the two things it buys. s3-b/s4-a: money for monitoring against a notice with no AI. s4-a/s4-b: the letters, then the place. s4-b/s5-a: a place name, then 'not in the notice'. s5-a/s5-b: the document, then its line. s5-b/s6-a: one project, then one of five. s6-a/s6-b: five, then all five pending."
   },
   "sound_off_ease": {
    "pass": true,
-   "evidence": "Muted, the picture still says it: 1.65 PERCENT on frame 0, INVOICED TO ... BUYERS, $9.05 and $2.33 cards, the year line to FEES DUE, AI = ALEUTIAN ISLANDS SUBAREA, ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE (stills6/f0700.png), then five rings dashed under \"PENDING AVAILABILITY OF STAFF RESOURCES\" (stills4/f1000.png)."
+   "evidence": "Muted, the frames carry it: AI = ? and 1.65 PERCENT (f0000), INVOICED TO BUYERS AND PROCESSORS (f0070), INVOICES BY JANUARY 15TH 2028 (f0288), 2027 FEE to OBSERVERS (f0415), AI = ALEUTIAN ISLANDS SUBAREA (f0645), ARTIFICIAL INTELLIGENCE NOT IN THE NOTICE (f0695), Scaling AI tools highlighted (f0805), five dashed rings over \"PENDING AVAILABILITY OF STAFF RESOURCES\" (f1068)."
   },
   "verb_objective_obstacle": {
-   "pass": true,
-   "evidence": "buyers in s1-b, s2-a, s3-a and s3-b: lifts and looks up, lowers the halibut, checks the time, catches the invoice, against the objective of knowing the fee and the bill date and the obstacle of a bill that comes in 2028. It is a through-line obstacle copied into every scene, but it is coherent. nmfs in s5-a and s6-a: carries the plan in and sets it down, presents the five, against the objective of listing EM projects and the obstacle of pending staff resources."
+   "pass": false,
+   "evidence": "s2-a buyers: the plan's verb is 'lifts his wrist and checks his watch' (peak 6.384), but stills8/f0205.png (6.833s) and f0288.png (9.6s) show a watch face pasted over his eye with no wrist or hand holding it, while his only visible arm reaches toward the lamp. The verb isn't performed. s3-a observers: the objective is 'measure and record the catch', but the obstacle 'her place on the boat is paid for by a fee billed a year later' doesn't stand in the way of measuring, so the three fields don't make sense together. FIX: draw the forearm raised with the watch at the wrist, held up to his face. Give the observer an obstacle that bears on her work, or drop the obstacle claim and keep her as the subject of 'observers' with a plain verb."
   },
   "entrances_fit": {
-   "pass": false,
-   "evidence": "s5-a characters[nmfs].entrance is 'E2', but entrance_why says 'The official walks in from the right'. E2 is a camera reveal. A walk-on from the frame edge is not on the list, and E4 is only for a line literally about arriving ('So the artificial kind is a project...' is not). stills6/f0700.png at 23.333 shows the official already arrived at the right holding the page. FIX (round 3): E1. The official is already at the desk holding the plan when s5-a opens at 22.02 and sets it down on 'project' at 23.793."
+   "pass": true,
+   "evidence": "Every appearance is E1, mid-action. The buyer is in place in s1-b, s2-a and s2-b. The observer is at the board in s3-a (f0344, 11.467s). The official is already standing at the right with her page in s5-a (f0695, 23.167s) and at the board in s6-a/s6-b. Nothing walks on."
   },
   "recurring_job": {
    "pass": true,
-   "evidence": "The buyers appear only on the billing beats (l1 to l3) and the NMFS official only on the plan beats (l5, l6). Neither crosses into the other's job."
+   "evidence": "The buyers appear only on the billing lines (l1, l2), the observer only on l3 and the NMFS official only on the plan lines (l5, l6). None crosses into another's job."
   },
   "moving_holds_one_focal": {
    "pass": false,
-   "evidence": "s5-a: the official's walk-on (22.02 to about 23) is still moving when the stamp ARTIFICIAL INTELLIGENCE: NOT IN THE NOTICE hits at 22.293, so two focal motions run at once. s5-b: the gold highlight at 25.893 and the camera tilt peak at 26.093 are 6 frames apart (C11 says never within 6). s3-a: the buyer's time-check pose and the band start share the frame at 12.097. FIX (round 3): official E1, so nothing walks under the stamp. Move the s5-b tilt peak off 26.093 (finish it by 25.6, or peak after 26.6). Put the buyer's check on 'bill' at 11.863 and keep the band on 'waits' at 12.097, 7 frames apart."
+   "evidence": "s6-b at 32.24: the official's pose change (lowers her hand, drops her eyes) peaks on the same frame as the clause's text entrance and the rings turning dashed (C11 asks for at least 6 frames between them). Compare f0938 (31.267s, hand out) with f0975 (32.5s, hand down, clause in). s2-a: the buyer's knee 'starts bouncing ... for the rest of the shot' from 6.624 while the band fills, the bill travels and the 90 px date lands at 8.864, a perpetual secondary motion under a text entrance (C9 says no perpetual bobbing). FIX: official's swap on 'staff' (33.32), at least 6 frames off the clause and the underline (33.56). Knee bounce once on 'waits', then a still moving hold."
   },
   "lengths_vary_payoff_hold": {
    "pass": true,
-   "evidence": "Measured composition lengths run 2.0 to 5.0s. Every 10s window has longest/shortest at 2 or more (for example 4.84 against 1.76 in 0 to 10s, 4.4 against 2.18 in 20 to 30s). s6-b hold names the payoff hold, from 'pending' 31.443 to 34.25, then a 0.6s settle."
+   "evidence": "Shot lengths 1.76, 3.958, 3.959, 1.76, 3.079, 2.2, 4.838, 0.88, 2.199, 4.839, 1.76, 4.401. Every 10s window has longest/shortest of at least 2 (for example 0 to 10s 3.96/1.76, 20 to 30s 4.84/0.88). s6-b.hold names the payoff hold from 'pending' 32.24 to the last frame, 3.4s."
   },
   "half_cuts_carry": {
    "pass": true,
-   "evidence": "9 of 11 cuts carry something. The search bar is held across s1-a/s1-b/s2-a and s2-b/s3-a. The halibut price shrinks to a box (stills6/f0320.png). The bill on the line becomes the envelope. The footnote rides up into s4-b. The notice carries into s5-a. The plan page goes to its close-up. The lit project becomes a ring. The rings carry into s6-b."
+   "evidence": "8 of 11 cuts carry something: the envelope on the year line becomes the caught envelope (s2-a/s2-b), the invoice becomes the 2027 FEE card (s2-b/s3-a), the 2027 FEE card holds position across s3-a/s3-b (f0415, f0480 both at x 123, y 372), the footnote becomes the gold leader (s4-a/s4-b), the fee notice returns (s4-b/s5-a), the plan page goes to its close-up (s5-a/s5-b), the gold AI highlight becomes the gold AI ring (s5-b/s6-a), and the rings carry (s6-a/s6-b). s1-a/s1-b, s1-b/s2-a and s3-b/s4-a carry nothing you can see."
   },
   "ambient_quarter": {
    "pass": true,
-   "evidence": "No shot is drift alone. Each has an in-frame action on a word (sliver, pin, weigh, card, band, catch, search, type-out, stamp, highlight, rings, clause)."
+   "evidence": "No shot is drift alone. Each has an action on a word: sliver, card and pin, watch and band, catch, gold line and fish slide, camera light, pencil and fill, leader, stamp and set-down, highlighter, rings, clause."
   },
   "j_l_cuts": {
-   "pass": true,
-   "evidence": "Voice leads the picture into each new scene. l2 starts at 6.143 against the cut at 6.6, l4 at 16.87 against 17.16, l5 at 21.893 against 22.02 and l6 at 28.41 against 28.6. The bed runs continuously under every cut."
+   "pass": false,
+   "evidence": "At most scene changes the picture cuts ahead of the voice into silence, so the sound neither leads (J) nor carries over (L). s2-b/s3-a: cut 11.437, l2 ended 11.14, l3 starts 11.566. s3-b/s4-a: cut 16.716, l3 ended 16.637, l4 starts 17.088 (0.37s of new picture with only the bed). s4-b/s5-a: cut 22.434, l4 ended 22.239, l5 starts 22.73. s1-b/s2-a: cut 5.718, l2 starts 6.124. Only s6-a (cut 29.472, l6 at 29.24) is a J cut. There are no scene ambiences to lead or carry. FIX: move each scene cut to 2 to 4 frames after the next line's first word (J), or run a short room tone or effect from the next scene across the cut."
   },
   "effects_count_reason": {
    "pass": true,
-   "evidence": "6 effects in 34.85s, each with a why and none closer than 2s apart: tick 1.383, stamp 7.71, drop 16.197, hit 19.87, stamp 22.293, chime 31.443. That is inside 4 to 8 per 45s."
+   "evidence": "6 effects in 35.63s, each with a written why: tick 1.052, drop 10.864, beep 14.866, hit 21.208, stamp 23.03, chime 32.24. That is inside 4 to 8 per 45s."
   },
   "downbeats_real_ending": {
-   "pass": false,
-   "evidence": "music.real_ending is false, with fade_s 1.76 and ending 'The bed plays to the last frame (the track is too short for its real ending)'. The sound check reads the bed falling from -19.3 to -27.1 LUFS in the last fifth. The last 2s are a fade of a sustained section, not the track's ending. The only music edit, drop_at_s 7.92, is on a downbeat. FIX (remix, before render): back-time Covert Affair so its real final bar lands on 34.85 (set skip_s from the track's end, not from 104.37) with no fade, or take a rotation track whose ending fits, and set real_ending true."
+   "pass": true,
+   "evidence": "music.real_ending true, fade_s 0, back-timed from the end of the file (skip_s 155.835, beat 131). The last hit lands at 29.5 and the final chord rings out to the last frame. The sound check reads the bed at -19.1 LUFS for the first 80% and -24.1 for the last 20%, the decay, with longest_silence 0.0. Every cut sits on a beat in music.beats."
   },
   "pace_pause": {
    "pass": true,
-   "evidence": "92 words from 0.183 to 33.41 is about 166 wpm. The gap before the payoff line l6 is 0.75s (27.66 to 28.41), against 0.37 to 0.42s between the other lines."
+   "evidence": "91 words from 0.15 to 34.09 in voice_timing is 161 wpm, the low edge of the 160 to 185 band. The gap before the payoff line l6 is 0.85s (28.48 to 29.33), against 0.49 to 0.64s between the other lines."
   },
   "loops_to_frame_0": {
    "pass": true,
-   "evidence": "stills5/f1040.png at 34.667 matches stills4/f0000.png: same search bar, 1.65 PERCENT, empty value bar and unlabelled chain, in the same framing."
+   "evidence": "The last frame (stills8/f1068.png, 35.6s) holds the same engraved chart in the same framing as f0000.png: the chain across the middle and the mainland top right, with a gold AI that echoes frame 0's gold AI. The replay opens on AI = ?."
   },
   "length_l3": {
-   "pass": true,
-   "evidence": "length_s 34.85 (motion check 35.0 sampled, sound check 34.88). That is within the 20 to 35s default."
+   "pass": false,
+   "evidence": "length_s 35.6333 (sound check 35.65s), over the 35s ceiling of the L3 default (20 to 35s). FIX: trim 0.7s or more, for example by shortening the payoff tail after 'resources' (34.171 to 35.63, 1.46s) to about 0.8s, or by tightening a line gap."
   }
  },
  "hard_checked": {
@@ -119,7 +119,7 @@
   "S2": "clear",
   "P1": "clear",
   "P2": "clear",
-  "P4": "clear",
+  "P4": "fail",
   "P7": "clear",
   "C1": "clear",
   "C2": "clear",
@@ -130,55 +130,57 @@
   "A3": "clear",
   "A5": "clear",
   "A7": "clear",
-  "A9": "fail",
+  "A9": "clear",
   "T1": "n/a",
   "T2": "clear",
   "T4": "clear",
-  "T5": "fail",
+  "T5": "clear",
   "L1": "clear",
   "D1": "clear",
   "D2": "clear",
   "D4": "n/a",
   "D9": "clear",
-  "FACT": "clear"
+  "FACT": "fail"
  },
  "hard_fails": [
   {
-   "id": "A9",
-   "where": "music block (real_ending false, fade_s 1.76), last 2s, 32.85 to 34.85",
-   "evidence": "The plan says the track is too short for its real ending, so the bed fades over the last 1.76s. The sound check's bed_last_20_lufs is -27.1 against bed_first_80_lufs -19.3. A9 is never a fade of a sustained section. Fix in the remix (before render): back-time the track so its real ending lands on the last frame, or pick a rotation track that fits, with no fade."
+   "id": "FACT",
+   "where": "s3-b, 14.516 to 16.716 (stills8/f0480.png at 16.0s)",
+   "evidence": "The 2027 FEE card's gold line runs to a camera housing on the wheelhouse, labelled ELECTRONIC MONITORING (EM), with its field-of-view cone lit and PARTIAL COVERAGE, FEE FUNDED pinned beside it. In picture, that says the fee pays for EM cameras. claims.json kills exactly this: 'The fee pays for EM cameras, or EM video is reviewed by AI'. C04's note also says ''EM cameras' is not the notice's wording'. C68 supports only 'observer and EM services', and the video reading (C69) belongs to the plan, which s5-b only cites at 28.07. FIX: end the fee line on an EM SYSTEM box or tag rather than a camera, or have the fact checker sign a camera image attributed to the plan before render."
   },
   {
-   "id": "T5",
-   "where": "every label in the animatic, measured on full-size frames: stills6/f0320.png, f0240.png, f0150.png, f0440.png, f0820.png, f0880.png; stills4/f0640.png",
-   "evidence": "Label text is far under 48 px. Estimated from the mono character advance (about 0.6 em) on the full-size frames: ROUND WEIGHT, ALASKA-WIDE about 24 px (f0320, 359 px for 25 chars). HEADED AND GUTTED / WEIGHT, ALASKA-WIDE about 34 px (f0240). INVOICED TO PROCESSORS about 37 px (f0150, 490 px for 22 chars). Search bar FEE NOTICE \"AI\" 1 MATCH about 31 px. JANUARY 15TH, 2028 about 34 px (f0440, a key date that should be 90 px). EM PROJECTS NMFS INTENDS, PROJECT and = EM about 28 px (f0820). AI TOOLS FOR EM VIDEO about 34 px (f0880). FEE NOTICE, TABLE 1 FOOTNOTE about 28 px (stills4/f0640). Captions (about 64 px) and $9.05, $2.33 and 1.65 pass. Fix in the on-screen text (re-time/re-render the components): every label at 48 px or more, key dates 90 px or more. Shorten labels to fit 780 px at that size, for example ROUND WEIGHT and H&G WEIGHT, with ALASKA-WIDE once."
+   "id": "P4",
+   "where": "s2-a, 5.718 to 9.677 (stills8/f0205.png, f0288.png)",
+   "evidence": "A lit lamp on a gallows post, with a warm halo, sits in the middle of the frame. It is the brightest element after the watch, but it is not in props_and_labels and carries no words ('under a still lamp' appears only in what_the_viewer_sees and the notes). P4: every on-screen element names the words it carries, and unnamed elements are removed. FIX: cut the lamp (and its halo), or tie it to words it carries and list it."
   }
  ],
  "fixes_in_order": [
-  "A9 (hard, remix): real ending on the last frame, no fade.",
-  "T5 (hard, on-screen text, re-render): all labels 48 px or more, key dates 90 px or more, labels shortened to fit.",
-  "links_but_therefore (5, round 3 picture): the invoice opens into the fee notice and the search bar drops onto it on 'Yet' at 16.87, so the AI search grows out of the bill.",
-  "moving_holds_one_focal (4, round 3): s5-a official E1; s5-b tilt peak off 26.093; s3-a time check on 'bill' at 11.863.",
-  "entrances_fit (3, round 3): s5-a official E1, already holding the plan, sets it down on 'project' at 23.793.",
-  "one_signal_per_word (3, round 3 then re-time): s4-a only the footnote AI lights gold on 'AI'; the bar changes on 'only' at 17.303.",
-  "one_fact_per_sentence (3, locked voice): no fix in the picture, the points stay lost without a re-voice.",
-  "housekeeping: accent_word_s is still the estimate on l1 (1.093, measured 1.483) and l6 (30.998, measured 31.443); write the measured times into the plan."
+  "FACT (hard, s3-b): no camera on the fee's gold line. End it on an EM SYSTEM tag, or get a signed claim for a camera image attributed to the plan.",
+  "P4 (hard, s2-a): remove the unnamed lamp and its halo.",
+  "verb_objective_obstacle (5): s2-a draw the raised forearm and wrist holding the watch to his face. s3-a give the observer an obstacle that bears on her measuring, or a coherent set of fields.",
+  "three_metaphors (4): pick one key-idea picture (the dashed rings) and write why it beat the other two.",
+  "moving_holds_one_focal (4): s6-b official's swap on 'staff' (33.32), 6 or more frames off the clause (32.24) and the underline (33.56). s2-a knee bounce once on 'waits', then still.",
+  "one_signal_per_word (3): s6-b on 'pending' only the clause and the chime. Rings go dashed on 'availability'.",
+  "j_l_cuts (3): put scene cuts 2 to 4 frames after the next line's first word (11.566, 17.088, 22.73, 6.124), or lead each scene with its own room tone.",
+  "length_l3 (2): cut 0.7s or more, for example the tail after 'resources' to about 0.8s.",
+  "one_fact_per_sentence (3, locked voice): no fix in the picture.",
+  "craft notes, not scored: f0660 (22.0s) shows the map plate's top edge as a black band at y 0 to 75 during the s4-b pull back. f0732 (24.4s) has the official's head covering the T of DEPLOYMENT. f0850 (28.333s) has the highlighter tip covering '= EM'. f0480 has the EM label box covering the camera it names, so the red light never reads. f0125 (4.167s) has the clipboard tucked behind the INVOICED card. f0938 (31.267s) shows the lanyard broken into segments. f0320 (10.667s) has an envelope that dwarfs the glove catching it, with an unexplained box at left."
  ],
- "notes": "The video SHA is the one recorded in animatic2.mp4.checks.json; this judge had no shell to hash the file itself. stills6 has no frames for 0 to 4.9s, 20 to 22s or 30 to 34.85s, so those seconds were read from stills4/stills5, which may come from an earlier animatic pass (the dock's sky differs between stills4/f0175 and stills6/f0150). For the fact checker, not flagged here: the on-screen '1 MATCH' and 'TABLE 1' are specifics beyond C72's quote. The brief's first mandatory, what the fee pays for (C04), is never said in the film.",
+ "notes": "video_sha256 is the one recorded in film/animatic5.mp4.checks.json; this judge had no shell to hash the file itself. Plan times run about 0.098s earlier than room/voice_timing.json throughout (percent 1.152 against 1.25), consistent with the mix's voiced span starting at 0.08s, so P2 was checked in the plan's frame: every action peak is within 0.3s of its accent. Type sizes were estimated on full stills8 frames from mono character advance (about 0.6 em): labels run at about 48 px (OF EX-VESSEL VALUE 514 px for 18 characters in f0000; 2027 LANDINGS 370 px for 13 in f0205; INVOICED TO BUYERS 515 px for 18 in f0070), dates at 90 px or more (f0288), captions at about 64 px with the bottom edge at y 1235. These are at the floor, not above it. T2 is marked clear without the caption file: the 20-character chunk 'pending availability' is on screen from about 32.24 to no later than 33.33 (f0975, f1000), which is at least 18 cps and could exceed 20 if the chunk switches on 'of' at 33.0. Check it against the caption file before render. M1, T1 and D4 are left for the final render.",
  "result": {
   "stage": "plan",
-  "total": 79,
+  "total": 76,
   "bar": 85,
   "hard_fails": [
-   "A9",
-   "T5"
+   "FACT",
+   "P4"
   ],
   "pass": false,
-  "plan_sha": "0a42ce4742891e724ef9fece4a5f5159e39912a0cb45b5eb388f87dd3313db18",
-  "voice_sha": "5eed7835b11881b265485e50a3a9d26b58db35633210fa4adc36eaec68563cce",
+  "plan_sha": "f70a9e115efbfa03e26545ba231541c3c04aac0e6b89238dec46b3624817b8ef",
+  "voice_sha": "6ff99a648679ff2519b97797ac0bee7e5b29841d3ea23a263b25f9e5bf0db779",
   "judge": "video-judge",
   "debate_round": 0,
-  "review_round": 1,
-  "at": "2026-12-30T08:36:28Z"
+  "review_round": 2,
+  "at": "2026-12-30T10:40:05Z"
  }
 }

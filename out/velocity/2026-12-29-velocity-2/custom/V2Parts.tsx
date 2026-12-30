@@ -6,7 +6,9 @@ export const Tag: React.FC<{x: number; y: number; text: string; size?: number; o
   x, y, text, size = 52, o = 1, color = C.snow, anchor = 'start', mono = false, plate = true, weight = 800, dy = 0,
 }) => {
   if (o <= 0.001) return null;
-  const wdt = text.length * size * (mono ? 0.6 : 0.6);
+  let wdt = text.length * size * 0.6;
+  const room = SAFE.x1 - SAFE.x0 - size * 0.64 - 6;
+  if (wdt > room) { size = Math.max(48, size * room / wdt); wdt = text.length * size * 0.6; }
   let tx = anchor === 'middle' ? x - wdt / 2 : x;
   const pad = size * 0.32;
   tx = Math.max(SAFE.x0 + pad + 2, Math.min(tx, SAFE.x1 - pad - 2 - wdt));
@@ -60,47 +62,62 @@ const quad = (p: V, q: V, w1: number, w2: number) => {
 export type Item = 'none' | 'stamp' | 'marker' | 'highlighter' | 'page';
 export type Arm = {to: V; hand?: 'open' | 'grip' | 'point' | 'flat'; item?: Item; bend?: number};
 
-/** Arm drawn from a shoulder to a wrist target with a two-bone solve: sleeve, cuff and a hand with fingers. */
+/** Arm drawn from a shoulder to a wrist target with a two-bone solve. One silhouette: an outline pass under a fill
+ *  pass, so the sleeve reads as one tapered shape with a rounded elbow, a cuff and a hand with a thumb and fingers. */
 const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string}> = ({sh, arm, look, side, id}) => {
-  const {e, w} = ik(sh, arm.to, 168, 152, (arm.bend ?? 1) * side);
+  const {e, w} = ik(sh, arm.to, 150, 138, (arm.bend ?? 1) * side);
   const th = (Math.atan2(w.y - e.y, w.x - e.x) * 180) / Math.PI;
   const hand = arm.hand || 'open';
   const item = arm.item || 'none';
   const sk = look.skin;
   const out = '#0B0F16';
+  const shape = (pad: number, fill: string) => (
+    <g fill={fill}>
+      <path d={quad(sh, e, 66 + pad, 50 + pad)} />
+      <circle cx={sh.x} cy={sh.y} r={(70 + pad) / 2} />
+      <circle cx={e.x} cy={e.y} r={(50 + pad) / 2} />
+      <path d={quad(e, w, 50 + pad, 40 + pad)} />
+    </g>
+  );
+  const handShape = (pad: number, fill: string) => {
+    if (hand === 'grip') {
+      return (
+        <g fill={fill}>
+          <rect x={6 - pad / 2} y={-24 - pad / 2} width={46 + pad} height={48 + pad} rx={20} />
+          <ellipse cx={22} cy={-24 * side} rx={16 + pad / 2} ry={10 + pad / 2} transform={`rotate(${-25 * side} 22 ${-24 * side})`} />
+        </g>
+      );
+    }
+    if (hand === 'point') {
+      return (
+        <g fill={fill}>
+          <rect x={6 - pad / 2} y={-22 - pad / 2} width={40 + pad} height={44 + pad} rx={18} />
+          <rect x={36 - pad / 2} y={-9 - pad / 2} width={42 + pad} height={17 + pad} rx={8.5 + pad / 2} />
+          <ellipse cx={20} cy={-22 * side} rx={14 + pad / 2} ry={9 + pad / 2} />
+        </g>
+      );
+    }
+    return (
+      <g fill={fill}>
+        <rect x={6 - pad / 2} y={-24 - pad / 2} width={58 + pad} height={48 + pad} rx={20} />
+        <ellipse cx={20} cy={-26 * side} rx={17 + pad / 2} ry={10 + pad / 2} transform={`rotate(${-35 * side} 20 ${-26 * side})`} />
+      </g>
+    );
+  };
   return (
     <g>
-      <path d={quad(sh, e, 64, 52)} fill={look.coat} stroke={out} strokeWidth={3} strokeLinejoin="round" />
-      <circle cx={sh.x} cy={sh.y} r={32} fill={look.coat} />
-      <circle cx={e.x} cy={e.y} r={26} fill={look.coat} stroke={out} strokeWidth={3} />
-      <path d={quad(e, w, 52, 42)} fill={look.coat} stroke={out} strokeWidth={3} strokeLinejoin="round" />
-      <circle cx={e.x} cy={e.y} r={24} fill={look.coat} />
+      {shape(7, out)}
+      <g transform={`translate(${w.x} ${w.y}) rotate(${th})`}>{handShape(6, out)}</g>
+      {shape(0, look.coat)}
+      <path d={quad({x: lerpV(sh.x, e.x, 0.15), y: lerpV(sh.y, e.y, 0.15)}, e, 10, 8)} fill="#fff" opacity={0.12} />
       <g transform={`translate(${w.x} ${w.y}) rotate(${th})`}>
-        <rect x={-14} y={-24} width={18} height={48} rx={6} fill={look.coat2} stroke={out} strokeWidth={2.5} />
-        {hand === 'grip' ? (
-          <g>
-            <ellipse cx={22} cy={0} rx={24} ry={22} fill={sk} stroke={out} strokeWidth={2.5} />
-            <path d="M30 -16 Q46 -10 44 0 Q46 10 30 16" fill={sk} stroke={out} strokeWidth={2.5} />
-            <path d="M34 -7 L44 -6 M34 3 L44 4" stroke={out} strokeWidth={2} opacity={0.6} />
-            <ellipse cx={18} cy={-18 * side} rx={13} ry={8} fill={sk} stroke={out} strokeWidth={2.5} transform={`rotate(${-30 * side} 18 ${-18 * side})`} />
-          </g>
-        ) : hand === 'point' ? (
-          <g>
-            <ellipse cx={20} cy={0} rx={22} ry={20} fill={sk} stroke={out} strokeWidth={2.5} />
-            <rect x={30} y={-8} width={40} height={15} rx={7.5} fill={sk} stroke={out} strokeWidth={2.5} />
-            <ellipse cx={14} cy={-17 * side} rx={12} ry={7} fill={sk} stroke={out} strokeWidth={2.5} />
-          </g>
-        ) : (
-          <g>
-            <ellipse cx={22} cy={0} rx={25} ry={21} fill={sk} stroke={out} strokeWidth={2.5} />
-            <path d={`M36 -16 Q62 -14 64 -6 Q66 0 64 6 Q62 14 36 16 Z`} fill={sk} stroke={out} strokeWidth={2.5} />
-            <path d="M44 -6 L62 -5 M44 3 L62 4" stroke={out} strokeWidth={2} opacity={0.55} />
-            <ellipse cx={20} cy={-20 * side} rx={15} ry={8} fill={sk} stroke={out} strokeWidth={2.5} transform={`rotate(${-35 * side} 20 ${-20 * side})`} />
-          </g>
-        )}
+        {handShape(0, sk)}
+        {hand === 'open' ? <path d="M40 -8 L62 -8 M40 4 L62 4" stroke={out} strokeWidth={2.2} opacity={0.5} /> : null}
+        {hand === 'grip' ? <path d="M40 -10 L50 -10 M40 2 L50 2 M40 14 L50 14" stroke={out} strokeWidth={2.2} opacity={0.5} /> : null}
+        <rect x={-10} y={-23} width={16} height={46} rx={6} fill={look.coat2} />
       </g>
       {item === 'stamp' ? (
-        <g transform={`translate(${w.x + 18} ${w.y})`}>
+        <g transform={`translate(${w.x + 26} ${w.y})`}>
           <rect x={-12} y={-74} width={24} height={60} rx={8} fill={C.wood} stroke={out} strokeWidth={2.5} />
           <ellipse cx={0} cy={-80} rx={22} ry={16} fill={C.wood2} stroke={out} strokeWidth={2.5} />
           <rect x={-54} y={22} width={108} height={26} rx={4} fill={C.wood2} stroke={out} strokeWidth={2.5} />
@@ -109,7 +126,7 @@ const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string}> = 
         </g>
       ) : null}
       {item === 'marker' || item === 'highlighter' ? (
-        <g transform={`translate(${w.x + 22} ${w.y})`}>
+        <g transform={`translate(${w.x + 28} ${w.y})`}>
           <rect x={-9} y={-40} width={18} height={92} rx={6} fill={item === 'marker' ? '#C8322A' : C.hi} stroke={out} strokeWidth={2.5} />
           <path d={item === 'marker' ? 'M-6 52 L6 52 L2 66 L-2 66 Z' : 'M-8 52 L8 52 L8 60 L-8 68 Z'} fill={item === 'marker' ? '#7A1C18' : '#D4B800'} stroke={out} strokeWidth={2} />
         </g>
@@ -117,6 +134,7 @@ const ArmG: React.FC<{sh: V; arm: Arm; look: Look; side: 1 | -1; id: string}> = 
     </g>
   );
 };
+const lerpV = (a: number, b: number, k: number) => a + (b - a) * k;
 
 export type Pose = {left?: Arm; right?: Arm; lookX?: number; lookY?: number; smile?: number; lean?: number; blink?: boolean; brow?: number; mouthOpen?: number};
 
@@ -244,6 +262,9 @@ export const House: React.FC<{x: number; y: number; w: number; h: number; wall: 
     </g>
   );
 };
+
+/** The ILLUSTRATION tag, 48 px, inside the square window and the tall frame's safe box. */
+export const Illo: React.FC = () => <Tag x={150} y={436} text="ILLUSTRATION" size={48} color="#C9D2DC" weight={700} mono />;
 
 /** The ILLUSTRATION-style small note set in a plate, below the tag chip. */
 export const Note: React.FC<{x: number; y: number; text: string; o?: number}> = ({x, y, text, o = 1}) => (
