@@ -657,8 +657,8 @@ pronunciation for any name a narrator could miss (company names, people, Native 
 common Alaska names (Mat-Su, Kenai, Utqiagvik, Kotzebue, Chugach and more) are built in. Run
 `python3 scripts/reel_voice.py --lint <folder>/narration.json` until it prints clean, then render.
 deck_reel.py refuses a narration.json that breaks a rule; without one it derives the lines from
-the slides, which reads worse, so always write it. The music plays from the first frame and sits 12 to 15
-dB under the voice while it speaks, ducked by a sidechain on the voice and back up in the pauses
+the slides, which reads worse, so always write it. The music plays from the first frame and sits 21 to 26
+dB under the voice while it speaks (owner, December 18th, 2026, enforced by `scripts/sound_check.py`), ducked by a sidechain on the voice and back up in the pauses
 and on the end card (SOUND CHECK AND MOTION CHECK above), and each slide holds at least as long as
 its line takes to say. Record the printed `voice`, `narration_source` and
 `voice_over_music_db` in social_delivery.json. Every video has a Gemini voice (owner, December
@@ -4226,7 +4226,7 @@ The checklist:
     every credit names the MacLeod track actually used. A run that fell back to a backup track, or a
     Lyria that kept failing, gets its cause fixed.
 15. **Reel voice.** The newest run's `social_delivery.json` shows voice is not `none`,
-    `voice_over_music_db` 12 to 15, `sound_check` and `motion_check` pass, `voice_lufs` near -16, and a heard list that matches the
+    `voice_over_music_db` 21 to 26 (the `scripts/sound_check.py` band since December 18th, 2026), `sound_check` and `motion_check` pass, `voice_lufs` near -16, and a heard list that matches the
     narration, Alaska names included (`scripts/reel_voice.py` PRONOUNCE). The Instagram Reel has the
     voice with captions, and the Pinterest copy has the voice with no music. If voice is `none`
     because no key was found, make `GEMINI_API_KEY` reach `scripts/deck_reel.py`. A misheard name
