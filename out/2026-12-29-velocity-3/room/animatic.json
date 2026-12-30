@@ -1,10 +1,10 @@
 {
- "video": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
- "sha256": "3371357541644b9381ef85561f022059425a3a2eab3407d0c5d4e2564556506e",
+ "video": "out/velocity/2026-12-29-velocity-3/cut2/animatic2.mp4",
+ "sha256": "9f2666f195dd0391597418628ba2010497ed75097e9027b3e468d118b22e9c45",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
+  "file": "out/velocity/2026-12-29-velocity-3/cut2/animatic2.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -56,34 +56,35 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4",
+  "file": "out/velocity/2026-12-29-velocity-3/cut2/animatic2.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
    "seconds_sampled": 33.0,
    "samples": 66,
-   "mean_frame_change": 6.45,
-   "mean_change_after_pan_zoom": 7.05,
-   "cuts": 7,
-   "compositions": 8,
+   "mean_frame_change": 8.17,
+   "mean_change_after_pan_zoom": 9.06,
+   "cuts": 8,
+   "compositions": 9,
    "composition_seconds": [
     2.0,
     4.0,
     2.0,
     4.5,
     2.0,
-    11.5,
+    4.5,
+    7.0,
     1.5,
     5.5
    ],
-   "dominant_share": 0.348,
-   "live_motion_median": 0.0497,
-   "live_motion_mean": 0.0542,
+   "dominant_share": 0.212,
+   "live_motion_median": 0.054,
+   "live_motion_mean": 0.0603,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0376,
-   "opening_live_motion_median": 0.0545
+   "opening_first_second_motion": 0.047,
+   "opening_live_motion_median": 0.0716
   },
   "thresholds": {
    "min_compositions": 3,
@@ -94,7 +95,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/velocity/2026-12-29-velocity-3/render/animatic.mp4.sheet.jpg"
+  "contact_sheet": "out/velocity/2026-12-29-velocity-3/cut2/animatic2.mp4.sheet.jpg"
  },
  "duration_s": 32.8,
  "preflight": {

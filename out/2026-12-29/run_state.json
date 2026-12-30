@@ -107,10 +107,37 @@
    ],
    "note": "9 slides built from copy.json verbatim (copy_sync PASS 74 strings); render 9/9 OK; qa.py exit 0 (warns only: authored breaks on 04/06, breather 06 top-loaded, busy art under map labels); bespoke PASS median 0.204; 07 akthree relief snapshot ok. C76/C77 signed, fee line on 08 with round-weight. Phase 8 gates aggregate_check (no aggregates.json) and plan_drift (storyboard claims index stale vs copy.json, 13 drifts) still FAIL, untouched."
   },
-  "pixel_review": "pending",
-  "flow_review": "pending",
-  "assemble": "pending",
-  "scoring": "pending",
+  "pixel_review": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/pixel_review/",
+    "out/2026-12-29/render/",
+    "out/2026-12-29/render/machine_qa.json",
+    "out/2026-12-29/storyboard.md"
+   ],
+   "note": "3 rounds of 5. Critics read round 1 and round 2 (round 2: 03 and 06 ship, the rest revise); round 3 fixes and the close-out were checked by eye and qa, not re-read by pixel critics. qa WARN 0 fails 7 warns, copy_sync PASS, aggregate PASS, plan_drift PASS, bespoke PASS, tonal_arc WARN plateau (07 peak 17.4, span 12.0)."
+  },
+  "flow_review": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/flow_review.json"
+   ],
+   "note": "One flow read, after round 2: verdict revise, 7.5, predicted art 7.0. Its work order (05, 07, 06, 08, 02, 09) was applied in round 3. Not re-read after round 3: phase 8 needs no passing flow verdict before scoring, and review stood at 8.9 to 9.2 percent of the run against the 10 percent cap."
+  },
+  "assemble": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-29/final/carousel.pdf",
+    "out/2026-12-29/final/contact_sheet.png",
+    "out/2026-12-29/final/thumbs/",
+    "out/2026-12-29/final/assemble_report.json"
+   ],
+   "note": "9 slides, pdf vector 21.82 MB, 9 thumbs, title from copy.json"
+  },
+  "scoring": {
+   "status": "pending",
+   "note": "scorer brief briefs/10-1-scorer-1.md; threshold 8.0 at 3 revision rounds; craft floor 8.5 owes one cycle"
+  },
   "ship": "pending",
   "upgrade": "pending",
   "gmail": "pending",
@@ -132,5 +159,7 @@
    ],
    "note": "EXPLOIT day; view_choices.json is written in Phase 4 once the beat is chosen"
   }
- }
+ },
+ "revision_rounds": 3,
+ "revision_rounds_note": "Round 1 showrunner art pass, round 2 and round 3 parallel art rounds. Round 3 close-out by the phase runner (two small fixes, 05 lay beading and 06 KODIAK ISLAND label onto quiet sea) folded into round 3, not counted as a fourth."
 }

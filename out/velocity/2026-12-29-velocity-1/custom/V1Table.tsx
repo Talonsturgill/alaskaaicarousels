@@ -34,7 +34,7 @@ const V1Table: React.FC<Props> = ({film, shot, frame}) => {
     tool = ex >= 1 ? 0 : 1;
     toolDy = -250 * (f < er ? 1 - dn : upk);
     toolDx = 620 * ex;
-    toolDy -= 300 * ex;
+    toolDy -= 40 * ex;
     sqk = f >= er ? 1 - clamp01((f - er) / sec(0.2)) : 0;
     const te = wf(film, 'l6', 'test');
     const lf = landK(f, te - sec(0.2), 0.35) * outK(f, te + sec(0.9), 0.6);

@@ -74,8 +74,32 @@ window.renderReady = (async () => {
   const F = WL.field(proj, WL.sampler([G.dem['ak-kodiak-dem'], G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, minKm2: 2, px100: PX100 });
   const FN = WL.field(proj, WL.sampler([G.dem['ak-npacific-dem']]), { cell: 1.5, pad: 640, px100: PX100 });
   const put = (id, x, y) => { const e = $(id); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; return [Math.round(x), Math.round(y), e.offsetWidth, e.offsetHeight]; };
-  /* KODIAK ISLAND over its own land, inside the gazetteer extent */
-  const lk = put('lk', 210, 196);
+  /* KODIAK ISLAND in quiet sea off its east coast (final pass): the label sat
+   * half on the relief, so the spot is measured, not typed. A 2 px land mask
+   * of the upper water gets a chamfer distance transform; the label box takes
+   * the spot nearest the coast whose every pixel clears land by 28 px, kept
+   * inside the gazetteer extent plus 25 km (geo_check allows 30), clear of the
+   * neatline above and the quote below. */
+  const lk = (() => {
+    const e = $('lk'), w = e.offsetWidth, h = e.offsetHeight, S = 2, CL = 28;
+    const GW = Math.ceil(1080 / S), GH = Math.ceil(440 / S), D = new Float32Array(GW * GH);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) D[j * GW + i] = F.hAt(i * S, j * S) > 0 ? 0 : 1e9;
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { let v = D[j * GW + i]; if (i) v = Math.min(v, D[j * GW + i - 1] + S); if (j) v = Math.min(v, D[(j - 1) * GW + i] + S); if (i && j) v = Math.min(v, D[(j - 1) * GW + i - 1] + S * 1.414); if (j && i < GW - 1) v = Math.min(v, D[(j - 1) * GW + i + 1] + S * 1.414); D[j * GW + i] = v; }
+    for (let j = GH - 1; j >= 0; j--) for (let i = GW - 1; i >= 0; i--) { let v = D[j * GW + i]; if (i < GW - 1) v = Math.min(v, D[j * GW + i + 1] + S); if (j < GH - 1) v = Math.min(v, D[(j + 1) * GW + i] + S); if (i < GW - 1 && j < GH - 1) v = Math.min(v, D[(j + 1) * GW + i + 1] + S * 1.414); if (j < GH - 1 && i) v = Math.min(v, D[(j + 1) * GW + i - 1] + S * 1.414); D[j * GW + i] = v; }
+    const kmLon = 25 / (111.32 * Math.cos(57.4 * Math.PI / 180)), kmLat = 25 / 110.57, EX = [-153.4833333, 57.1269444, -152.1566667, 57.79];
+    let best = null;
+    for (let y = 100; y + h <= 384; y += 2) for (let x = 120; x + w <= 960; x += 2) {
+      let m = 1e9; for (let yy = y; yy <= y + h && m >= CL; yy += S) for (let xx = x; xx <= x + w; xx += S) { const v = D[Math.round(yy / S) * GW + Math.round(xx / S)]; if (v < m) m = v; }
+      if (m < CL) continue;
+      const ll = proj.invert([x + w / 2, y + h / 2]);
+      if (ll[0] < EX[0] - kmLon || ll[0] > EX[2] + kmLon || ll[1] < EX[1] - kmLat || ll[1] > EX[3] + kmLat) continue;
+      const cost = (m - CL) + Math.abs(y - 196) * 0.15;
+      if (!best || cost < best.c) best = { c: cost, x, y, m };
+    }
+    if (!best) throw new Error('slide 06: no quiet-sea spot for KODIAK ISLAND');
+    window.__lkClear = best.m;
+    return put('lk', best.x, best.y);
+  })();
   AKGeo.place(proj, G.gaz, 'Kodiak Island', 'KODIAK ISLAND', { at: [lk[0] + lk[2] / 2, lk[1] + lk[3] / 2] });
   /* the legend strip: five rings */
   const RY = 1185, RX = [120, 220, 320, 420, 520];

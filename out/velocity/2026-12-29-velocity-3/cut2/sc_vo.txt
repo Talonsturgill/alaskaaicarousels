@@ -1,0 +1,45 @@
+{
+ "check": "sound_check",
+ "version": 3,
+ "file": "out/velocity/2026-12-29-velocity-3/cut2/film2_voiceonly.mp4",
+ "voice_only": true,
+ "verdict": "pass",
+ "failures": [],
+ "measurements": {
+  "seconds": 32.81,
+  "integrated_lufs": -16.1,
+  "lra": 2.0,
+  "true_peak_dbtp": -2.7,
+  "narrated": true,
+  "lufs_target": -16.0,
+  "short_term_max_lufs": -15.1,
+  "first_second_lufs": -16.0,
+  "first_1_5_seconds_lufs": -16.3,
+  "longest_silence_seconds": 0.7,
+  "voice_map": "reel.json",
+  "voiced_seconds": 29.26,
+  "voiced_span": [
+   0.16,
+   31.4
+  ],
+  "narration_lines": 5,
+  "narration_words": 83,
+  "words_per_second": 2.84
+ },
+ "thresholds": {
+  "lufs": [
+   -17.0,
+   -15.0
+  ],
+  "max_true_peak": -1.0,
+  "first_second_min_lufs": -30.0,
+  "silence_lufs": -40.0,
+  "max_silence_seconds": 1.2,
+  "max_bed_jump_db": 6.0,
+  "voice_over_music_db": [
+   21.0,
+   26.0
+  ],
+  "pause_music_under_voice_db": 8.0
+ }
+}

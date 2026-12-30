@@ -26,8 +26,16 @@ const V148Find: React.FC<Props> = ({film, shot, frame}) => {
   const scroll = -330 * jump;          // the page is pulled up the desk so its footnotes sit under the hand
   const ps = 1.08 - 0.08 * drop;       // the notice drops onto the desk
   // the pencil tip: resting by the table, then down to the footnote on "only", a small tap on "AI"
-  const px0 = 820, py0 = 760, px1 = 300, py1 = 700;
-  const tx = px0 + (px1 - px0) * jump, ty = py0 + (py1 - py0) * jump + 14 * Math.sin(Math.PI * tap) * (tap < 1 ? 1 : 0);
+  // from "Yet" to "only" the pencil reads along the price table, a row at a time; on "only" it drops to the footnote;
+  // after "Aleutian" the hand draws back so the whole answer shows
+  const u = clamp01((frame - yetF) / Math.max(1, onlyF - sec(0.35) - yetF)) * 4;
+  const row = Math.min(3, Math.floor(u)), fr = u >= 4 ? 1 : u - Math.floor(u);
+  const px0 = 300 + 420 * EASE.inOut(fr), py0 = 520 + row * 40;
+  // after the tap the pencil runs along the blank while the voice says "stands for the", ahead of the answer
+  const along = clamp01((frame - (aiF + sec(0.25))) / Math.max(1, aleF - sec(0.1) - (aiF + sec(0.25))));
+  const px1 = 300 + 430 * EASE.inOut(along), py1 = 700 + 8 * along;
+  const away = fromK(frame, aleF + sec(0.3), 1.2, EASE.inOut);
+  const tx = px0 + (px1 - px0) * jump + 420 * away, ty = py0 + (py1 - py0) * jump + 14 * Math.sin(Math.PI * tap) * (tap < 1 ? 1 : 0) + 380 * away;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: '#2A2016', overflow: 'hidden'}}>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>

@@ -110,7 +110,7 @@ const V148Plan: React.FC<Props> = ({film, shot, frame}) => {
         </g>
         {/* the reader's highlighter runs over "AI tools" on "AI", the sleeve out of the bottom right of frame */}
         {(() => {
-          const arr = landK(frame, aiF - sec(0.04), 0.4);
+          const arr = landK(frame, aiF - sec(0.04), 0.4) * (1 - fromK(frame, vidF + sec(0.2), 1.0, EASE.inOut));
           const hx = 940 + (336 - 940) * arr + 188 * hi + (frame >= monF ? 260 * br : 0), hy = 1260 + (742 - 1260) * arr + py + (frame >= monF ? 190 * br : 0);
           return (
             <g>

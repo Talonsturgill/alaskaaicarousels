@@ -107,3 +107,8 @@ Left for critics: 02 UNIMAK ISLAND label touches coast; 08 table dot leaders; 08
 - 09: PWS on GNIS point in two lines (assert >=80% water); CORDOVA with no coast within 12 px; neatline land breaks only below y 860; own sea at 1.6x pitch; heavier hachure range; fillKm2 3.
 - BUILD RECONCILIATION rows 05-09 rewritten for round 3; gate_status --sync NOT run (brief). Tonal census: 01 8 02 10 03 11 04 8 05 11 06 6 07 17 08 12 09 5, plateau WARN remains (deck-level). Checkpoint saved.
 - Open: 05 lay still shows faint beading on lit lowland at 100 percent; 07 dashed ring now only its northern arc; 08 SELDOVIA near bottom safe edge (warn); assemble stale.
+- P4.6 step 1 re-sweep (velocity-2 only, 10:02Z Dec 30): PICK = Sitka ORD 2026-32, 12-month data center moratorium (one 6-month extension), Assembly first reading Dec 29th, final Jan 12th; ordinance cites ML/AI, islanded all-hydro microgrid. Stakes power, land, local_fight.
+- Gates: velocity.py check CLEAR, dedupe soft only, story_guard CLEAR 10 platforms, freshness PASS 0 days, beat_weight 9.84, voice_mode TRUE (x loosest; never linkedin/pinterest), claims_check on claims_draft.json PASS 15/15.
+- Files (worktree out/velocity/2026-12-29-velocity-2/): pick.md (old OPEN text kept below), candidates.json, freshness.json, claims_draft.json. Briefs: briefs/4.6-5-fact-checker-2.md, then 4.6-5-velocity-producer-2.md (script stage).
+- OPEN: Dec 29th vote outcome unverified (Legistar history empty, no KCAW result yet); copy says "took up", never "passed", unless the fact-checker signs it.
+- Blocked, not retried: war.gov contracts, webapi.legistar.com (Access Denied), KTOO feed. FR not called (Dec 30th issue due ~11:00Z). Gemini: worktree counter 38/60; -2 planned at most 11.

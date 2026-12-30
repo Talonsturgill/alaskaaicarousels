@@ -1,0 +1,193 @@
+{
+ "run_date": "2026-12-29",
+ "story": "sitka-data-center-moratorium-ord-2026-32. Sitka Ordinance 2026-32, a temporary data center moratorium, was on the Assembly's December 29th agenda for first reading; outcome unverified.",
+ "source_fetch_summary": {
+  "webfetch_calls": 9,
+  "distinct_urls_fetched": 2,
+  "repeat_reasons": [
+   {
+    "url": "https://www.kcaw.org/feed/",
+    "reason": "First response gave split or paraphrased passages for the KCAW agenda item; one targeted repeat to capture exact sentences for verbatims."
+   }
+  ],
+  "failed_fetches": [
+   "https://sitka.legistar.com/LegislationDetail.aspx?ID=8357763&GUID=37EB2EA2-0E57-489D-9761-7AA2FFB022A8 (HTTP 403, not retried)",
+   "https://sitka.legistar.com/View.ashx?M=F&ID=16225748&GUID=72A20766-0F83-4817-B618-903DF6931ECF (HTTP 403, not retried)",
+   "https://sitka.legistar.com/View.ashx?M=F&ID=16225750&GUID=C589C927-9B03-4829-8762-33EF2B5FEB04 (HTTP 403, not retried)",
+   "https://sitka.legistar.com/MeetingDetail.aspx?ID=1457467&GUID=35FCC07B-64CA-4010-87CE-B5A223EB71C1 (HTTP 403, not retried)",
+   "https://www.kcaw.org/2026/12/29/december-29-2026-heres-whats-on-the-agenda-when-the-sitka-assembly-meets-tonight/ (HTTP 307, not followed)",
+   "https://www.kcaw.org/ (HTTP 307, not followed)"
+  ]
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "Sitka Ordinance 2026-32 would put a temporary moratorium on the establishment, construction and expansion of data centers on zoned and unzoned lands in the City and Borough of Sitka.",
+   "value": "ORD 26-32",
+   "verbatim": "Instating a temporary moratorium on the establishment, construction, and expansion of data centers on zoned and unzoned lands within the City and Borough of Sitka",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf?x80884",
+   "source_outlet": "City and Borough of Sitka, Assembly Meeting Agenda for December 29, 2026 (copy hosted by KCAW)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-22",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Agenda page 2, item D, ORD 26-32; PDF line breaks fall inside the verbatim. Re-sourced from the Legistar detail page, which returned 403 this run. The agenda is the city's own document (printed 12/22/2026, Publish December 23) hosted on kcaw.org."
+  },
+  {
+   "id": "C02",
+   "claim": "The ordinance was listed for first reading on the Sitka Assembly's December 29th agenda.",
+   "value": "first reading",
+   "verbatim": "New Business First Reading D ORD 26-32 Instating a temporary moratorium",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf?x80884",
+   "source_outlet": "City and Borough of Sitka, Assembly Meeting Agenda for December 29, 2026 (copy hosted by KCAW)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-22",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Agenda page 2 under XII. NEW BUSINESS; a line break falls between 'First Reading' and 'D'. Agenda heading reads 'Tuesday, December 29, 2026 6:00 PM Assembly Chambers'. OUTCOME UNVERIFIED: frame as 'took up on first reading December 29th'. Never say it passed, failed or was amended."
+  },
+  {
+   "id": "C03",
+   "claim": "The Sitka Assembly's regular meeting with the ordinance on its agenda was set for 6 p.m. on December 29th.",
+   "value": "6 p.m. December 29th",
+   "verbatim": "Tuesday, December 29, 2026 6:00 PM Assembly Chambers",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf?x80884",
+   "source_outlet": "City and Borough of Sitka, Assembly Meeting Agenda for December 29, 2026 (copy hosted by KCAW)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-22",
+   "fetched": true,
+   "confidence": 0.96,
+   "notes": "Agenda page 1 header, under 'REGULAR MEETING'. A scheduled meeting, not a record of what happened."
+  },
+  {
+   "id": "C04",
+   "claim": "The ordinance's sponsors are Assembly members Katie Riley and Scott Saline, KCAW reported.",
+   "value": "Katie Riley and Scott Saline",
+   "verbatim": "In a memo, assembly member sponsors Katie Riley and Scott Saline say they want to ensure that Sitka is prepared",
+   "source_url": "https://www.kcaw.org/feed/",
+   "source_outlet": "KCAW (Raven Radio), feed item 'December 29, 2026: Here's what's on the agenda when the Sitka Assembly meets tonight'",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.85,
+   "notes": "Secondary, pre-meeting report, byline KCAW News. Corroboration that both sit on the Assembly comes from the primary agenda roster ('Vice Deputy Mayor Katie Riley,' and 'Scott Saline,'). The primary memo naming the sponsors was not reachable (Legistar 403)."
+  },
+  {
+   "id": "C05",
+   "claim": "KCAW reported the ordinance would set a year-long moratorium on data center construction with an option for a six-month extension.",
+   "value": "year-long, six-month extension",
+   "verbatim": "The ordinance the assembly is considering tonight would establish a year-long moratorium on data center construction, with an option for a six month extension.",
+   "source_url": "https://www.kcaw.org/feed/",
+   "source_outlet": "KCAW (Raven Radio), feed item 'December 29, 2026: Here's what's on the agenda when the Sitka Assembly meets tonight'",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.8,
+   "notes": "needs_softening true. Attribute to KCAW ('according to KCAW'); the primary ordinance text was not reachable this run (Legistar 403). The first half of the verbatim was quoted exactly in both feed reads; the extension clause was quoted in the first read and paraphrased in the second."
+  },
+  {
+   "id": "C06",
+   "claim": "KCAW reported that the development of artificial intelligence has spurred rapid data center construction across the country.",
+   "value": "artificial intelligence",
+   "verbatim": "The development of artificial intelligence has spurred rapid data center construction across the country,",
+   "source_url": "https://www.kcaw.org/feed/",
+   "source_outlet": "KCAW (Raven Radio), feed item 'December 29, 2026: Here's what's on the agenda when the Sitka Assembly meets tonight'",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.85,
+   "notes": "This is KCAW's background sentence, not the ordinance's own finding. The ordinance's purpose section (draft C06) was not reachable this run, so the AI link must be credited to KCAW. No AI company or project in Sitka is named."
+  },
+  {
+   "id": "C07",
+   "claim": "KCAW reported the Sitka Planning Commission voted to prohibit data center construction.",
+   "value": "prohibit",
+   "verbatim": "The Planning Commission ultimately voted to prohibit data center construction.",
+   "source_url": "https://www.kcaw.org/feed/",
+   "source_outlet": "KCAW (Raven Radio), feed item 'December 29, 2026: Here's what's on the agenda when the Sitka Assembly meets tonight'",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.85,
+   "notes": "Context, not the event. The same item says 'In October, the Sitka Planning Commission considered a code update to define data centers in city code', so October is supported; the exact date and the 4-0 count were not (minutes PDF 403). The Commission recommended a prohibition; the ordinance is a temporary moratorium."
+  },
+  {
+   "id": "C08",
+   "claim": "According to KCAW, the moratorium period would be used to analyze the impact of proposed data center projects on energy and water capacity.",
+   "value": "energy and water capacity",
+   "verbatim": "analyze the impact of proposed data center projects on energy and water capacity",
+   "source_url": "https://www.kcaw.org/feed/",
+   "source_outlet": "KCAW (Raven Radio), feed item 'December 29, 2026: Here's what's on the agenda when the Sitka Assembly meets tonight'",
+   "source_is_primary": false,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.75,
+   "notes": "needs_softening true. Only a fragment was captured verbatim, so attribute it to KCAW and do not name who does the analysis. The Electric Department work plan (draft C12) was not reachable."
+  }
+ ],
+ "stories_surviving": [
+  "sitka-data-center-moratorium-ord-2026-32"
+ ],
+ "killed": [
+  {
+   "claim": "The Assembly passed or approved the ordinance on first reading December 29th.",
+   "why": "Outcome unverified. Legistar legislation and meeting detail pages returned 403; the KCAW feed's only December 29th and 30th item on the subject is the pre-meeting agenda story; kcaw.org returned 307. Frame every line as 'took up on first reading December 29th'."
+  },
+  {
+   "claim": "A data center has been proposed in Sitka.",
+   "why": "No source names a Sitka proposal; the memo names Petersburg, Wrangell (proposed) and Cordova (installed 2024)."
+  },
+  {
+   "claim": "The moratorium is in effect.",
+   "why": "Effective the day after passage; no final vote is recorded."
+  },
+  {
+   "claim": "Sitka banned data centers.",
+   "why": "The Planning Commission recommended a ban; the ordinance is a temporary moratorium."
+  },
+  {
+   "claim": "Second and final reading is set for January 12th.",
+   "why": "Draft C03. Only source is the Legistar Memo and Ordinance PDF, which returned 403 this run; neither the agenda nor the KCAW item states it. Do not use 'final vote January 12th'."
+  },
+  {
+   "claim": "The ordinance says machine learning and artificial intelligence spurred the rapid growth of data center construction.",
+   "why": "Draft C06. Ordinance PDF returned 403. Replaced by C06, attributed to KCAW."
+  },
+  {
+   "claim": "Sitka runs on an islanded electric microgrid supplied entirely by hydroelectric power.",
+   "why": "Draft C07. Ordinance PDF returned 403; no other fetched source states it."
+  },
+  {
+   "claim": "A study cited in the ordinance projects Sitka's electric load may grow about 20 percent within 5 to 10 years.",
+   "why": "Draft C08. Ordinance PDF returned 403."
+  },
+  {
+   "claim": "The ordinance finds one megawatt of load can serve 100 to 300 high-demand homes.",
+   "why": "Draft C09. Ordinance PDF returned 403."
+  },
+  {
+   "claim": "No Sitka official could accept, process or approve a data center application, including an electric service request.",
+   "why": "Draft C10. Ordinance PDF returned 403."
+  },
+  {
+   "claim": "Computer equipment that mainly serves a business, institution or agency's own on-site operations is exempt.",
+   "why": "Draft C11. Ordinance PDF returned 403."
+  },
+  {
+   "claim": "The Electric Department would analyze system capacity, with a status report due by December 15th, 2027.",
+   "why": "Draft C12. Ordinance PDF returned 403. C08 keeps only KCAW's energy and water capacity fragment."
+  },
+  {
+   "claim": "On October 21st the Sitka Planning Commission voted 4 to 0 to recommend prohibiting data centers in all zones.",
+   "why": "Draft C13. Minutes PDF returned 403. C07 keeps KCAW's report of a vote to prohibit, without date or count."
+  },
+  {
+   "claim": "11 of the 16 people who testified supported banning data centers in all zones.",
+   "why": "Draft C14. Minutes PDF returned 403; no other fetched source states it."
+  },
+  {
+   "claim": "Petersburg and Houston recently adopted temporary data center moratoriums, the sponsors' memo says.",
+   "why": "Draft C15. Memo PDF returned 403."
+  }
+ ]
+}

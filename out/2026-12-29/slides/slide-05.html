@@ -119,29 +119,39 @@ window.renderReady = (async () => {
       const g = gen.contour(Float64Array.from(phiS), t);
       for (const poly of g.coordinates) for (const ring of poly) {
         /* round 3: consecutive segments of one style are stroked as ONE path
-         * (style quantised to 12 steps), so no joint or cap overlaps itself and
-         * the lay prints as continuous lines, never beads */
-        let prev = null, key = null, run = null;
+         * (style quantised to 12 steps), so no joint or cap overlaps itself.
+         * Final pass: the light and the coverage are smoothed along the line
+         * (7-point window) before quantising, so the style no longer flickers
+         * segment to segment, and runs abut with butt caps, so the one joint
+         * left between two styles never doubles its alpha into a bead. */
+        const N = ring.length, P0 = new Array(N), SL = new Float32Array(N), SA = new Float32Array(N), SW = new Float32Array(N), OK = new Uint8Array(N);
+        for (let m = 0; m < N; m++) {
+          const gi = ring[m][0] - 0.5, gj = ring[m][1] - 0.5, x = -12 + gi * c0, y = -12 + gj * c0, gq = toG(x, y);
+          P0[m] = [x, y, hs.at(gq[0], gq[1]), gi, gj];
+        }
+        for (let m = 1; m < N; m++) {
+          const p = P0[m], q = P0[m - 1];
+          if (!(p[2] > 4 && q[2] > 4)) continue;
+          const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, lv = lit(mx, my);
+          const gp = PF.grad(p[3], p[4]), spacing = c0 / Math.max(1e-6, Math.hypot(gp[0], gp[1]));
+          const cov = Math.min(1, Math.min(p[2], q[2]) / 30), crowd = Math.max(0, Math.min(1, (spacing - 1.6) / 1.4));
+          /* round 3: cull where the lay crowds under 1.6 px (the moire) */
+          if (spacing < 1.6 || cov * crowd < 0.08) continue;
+          OK[m] = 1; SL[m] = Math.max(0, Math.min(1, (lv - 0.15) / 0.8)); SA[m] = cov * crowd; SW[m] = spacing;
+        }
+        const sm = (A) => { const o = new Float32Array(N); for (let m = 0; m < N; m++) { if (!OK[m]) continue; let t = 0, c = 0; for (let d = -3; d <= 3; d++) { const k = m + d; if (k > 0 && k < N && OK[k]) { t += A[k]; c++; } } o[m] = t / c; } return o; };
+        const L2 = sm(SL), A2 = sm(SA);
+        let key = null, run = null;
         const flush = () => { if (run && run.pts.length > 1) { lx.strokeStyle = run.col; lx.lineWidth = run.w; lx.beginPath(); lx.moveTo(run.pts[0][0], run.pts[0][1]); for (let q = 1; q < run.pts.length; q++) lx.lineTo(run.pts[q][0], run.pts[q][1]); lx.stroke(); } run = null; key = null; };
-        for (let m = 0; m < ring.length; m++) {
-          const gi = ring[m][0] - 0.5, gj = ring[m][1] - 0.5;
-          const x = -12 + gi * c0, y = -12 + gj * c0;
-          const gq = toG(x, y), hv = hs.at(gq[0], gq[1]);
-          if (prev && hv > 4 && prev[2] > 4) {
-            const mx = (x + prev[0]) / 2, my = (y + prev[1]) / 2, lv = lit(mx, my), l = Math.max(0, Math.min(1, (lv - 0.15) / 0.8));
-            const gp = PF.grad(gi, gj), spacing = c0 / Math.max(1e-6, Math.hypot(gp[0], gp[1]));
-            const cov = Math.min(1, Math.min(hv, prev[2]) / 30);
-            const crowd = Math.max(0, Math.min(1, (spacing - 1.6) / 1.4));
-            /* round 3: cull where the lay crowds under 1.6 px (the moire) */
-            if (spacing < 1.6 || cov * crowd < 0.08) { flush(); prev = [x, y, hv]; continue; }
-            const w = Math.min(0.12 + 1.9 * Math.pow(l, 1.6), 0.5 * spacing);
-            if (l > 0.6) { nLit++; wLit += w; } else if (l < 0.25) { nLee++; wLee += w; }
-            const lq = Math.round(l * 12) / 12, aq = Math.round(cov * crowd * 6) / 6, wq = Math.round(w * 8) / 8, k2 = lq + '|' + aq + '|' + wq;
-            if (k2 !== key) { const last = run ? run.pts[run.pts.length - 1] : [prev[0], prev[1]]; flush(); key = k2;
-              run = { col: `rgba(${Math.round(ink[0].r + (ink[1].r - ink[0].r) * lq)},${Math.round(ink[0].g + (ink[1].g - ink[0].g) * lq)},${Math.round(ink[0].b + (ink[1].b - ink[0].b) * lq)},${aq.toFixed(3)})`, w: Math.max(0.12, wq), pts: [last] }; }
-            run.pts.push([x, y]);
-          } else flush();
-          prev = [x, y, hv];
+        lx.lineCap = 'butt'; lx.lineJoin = 'round';
+        for (let m = 1; m < N; m++) {
+          if (!OK[m]) { flush(); continue; }
+          const l = L2[m], a = A2[m], w = Math.min(0.12 + 1.9 * Math.pow(l, 1.6), 0.5 * SW[m]);
+          if (l > 0.6) { nLit++; wLit += w; } else if (l < 0.25) { nLee++; wLee += w; }
+          const lq = Math.round(l * 12) / 12, aq = Math.round(a * 6) / 6, wq = Math.round(w * 8) / 8, k2 = lq + '|' + aq + '|' + wq;
+          if (k2 !== key) { const last = run ? run.pts[run.pts.length - 1] : [P0[m - 1][0], P0[m - 1][1]]; flush(); key = k2;
+            run = { col: `rgba(${Math.round(ink[0].r + (ink[1].r - ink[0].r) * lq)},${Math.round(ink[0].g + (ink[1].g - ink[0].g) * lq)},${Math.round(ink[0].b + (ink[1].b - ink[0].b) * lq)},${aq.toFixed(3)})`, w: Math.max(0.12, wq), pts: [last] }; }
+          run.pts.push([P0[m][0], P0[m][1]]);
         }
         flush();
       }

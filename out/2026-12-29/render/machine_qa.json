@@ -116,10 +116,10 @@
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "canvas mark near reserved text: line 2 of 2 at (96,206) of 'In the plan's words, EM here usually mea' carries 151 px^2 of hard-edged canvas ink (densest 40px window 2.1%) while this block's other lines sit on clean paper (0.2%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
+        "canvas mark near reserved text: line 2 of 2 at (96,206) of 'In the plan's words, EM here usually mea' carries 147 px^2 of hard-edged canvas ink (densest 40px window 2.1%) while this block's other lines sit on clean paper (0.1%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "motifs": [
-        "'the engraved volcano front of the Alaska Peninsula': canvas 49.2 dE, page 51.7 dE, 100% of its rect is clear of opaque DOM"
+        "'the engraved volcano front of the Alaska Peninsula': canvas 47.6 dE, page 49.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'In the plan's words,EM here usually means vi' fits 2/2 lines at 67px"
@@ -136,7 +136,7 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 87% / mid 68% / bottom 49% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
+        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 85% / mid 68% / bottom 49% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
         "ragged display line: line 2 of 3 in '\"Scaling AI tools to Modernize Data Collecti' ends 'of' -- an article, conjunction or preposition left hanging at the line end. It reads at 41.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Electronic' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
       "motifs": [

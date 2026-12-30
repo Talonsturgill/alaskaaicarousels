@@ -2,7 +2,8 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, fromK, landK, wf, lamp} from './V148Kit';
+import {C, MONO, SANS, fromK, landK, wf, lamp, plate} from './V148Kit';
+import {CHAIN_DY} from './V148Cover';
 import {Fig} from './V148Fig';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -64,16 +65,18 @@ const V148Rings: React.FC<Props> = ({film, shot, frame}) => {
   const drop = landK(frame, penF, 0.45);
   const cl = landK(frame, penF, 0.22);
   const dash = fromK(frame, penF, 0.5);
-  const spin = frame >= penF ? -(frame - penF) * 0.6 : 0;
+  const spin = frame >= penF ? -(frame - penF) * 2.4 : 0; // the dashed rings turn like a wait: pending
   const breathe = 1 + 0.008 * Math.sin((frame - shot.from) / 18);
   const XS = [180, 325, 470, 615, 760];
   const LP = lamp(frame, {id: 'r6b', px: 470, py: 120, len: 80, amp: 20, period: 3.2, r: 640, op: 0.2});
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: '#070D14', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: C.plate, overflow: 'hidden'}}>
+      {/* the payoff sits on frame 0's own engraved chart, dimmed, so the replay opens on the same ground */}
+      <div style={{position: 'absolute', left: 0, top: CHAIN_DY, width: 1080, height: 1920}}>
+        {plate('chain', frame, {cx: 700, cy: 840, key: 'r6b', dim: 0.35})}
+      </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        {Array.from({length: 30}).map((_, i) => (
-          <line key={i} x1={-100} y1={200 + i * 40} x2={1180} y2={200 + i * 40} stroke={C.silver} strokeWidth={0.8} opacity={0.07} />
-        ))}
+        <rect x={0} y={0} width={1080} height={1240} fill={C.plate} opacity={0.55} />
         <text x={150} y={400} fontFamily={MONO} fontSize={48} fontWeight={700} fill={C.text2}>EM PROJECTS, 2027 PLAN</text>
         <g transform={`translate(470 550) scale(${breathe}) translate(-470 -550)`}>
           {XS.map((x, i) => <Ring key={i} x={x} y={550} r={60} k={1} dash={dash} spin={spin} ai={i === 4} />)}
