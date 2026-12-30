@@ -175,9 +175,31 @@
         "docs/views.json"
       ],
       "note": "EXPLOIT day; view_choices.json is written in Phase 4 once the beat is chosen"
+    },
+    "gmail_draft": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-29/gmail_payload.json",
+        "runs/2026-12-29/gmail_draft_id.txt"
+      ],
+      "note": "remote previews, to docket@alaskaaihq.com, draft only"
+    },
+    "nightly_check": {
+      "status": "done",
+      "line": "Nightly check: runbook voice band fixed (PR #753). Last 24 h on alaska_ai all succeeded, no overdue job, story_guard clean. Still open: gas watch has no new number (CINGSA stale since December 27th, incident filed), 2026-12-22 has no X post (media gone, needs a room re-render), velocity 0 of 3 on 12-28 (in retro), deck Reel 31 s against the stale 60 s item (owner's call); tonight's posts land after the run and are checked next run."
     }
   },
   "revision_rounds": 4,
   "revision_rounds_note": "Round 1 showrunner art pass, round 2 and round 3 parallel art rounds. Round 3 close-out by the phase runner (two small fixes, 05 lay beading and 06 KODIAK ISLAND label onto quiet sea) folded into round 3, not counted as a fourth. Round 4 = the Phase 10 craft cycle (frames 06, 07, 08, 03 from score_report_round3.json artwork_weakest_frames, plus the 01 cover subline),.",
-  "reel_note": "deck Reel released at the round cap 3: cut 1, 81 of 85, no hard fails, sha af12dc8a; artifacts in runs/2026-12-29/reel/"
+  "reel_note": "deck Reel released at the round cap 3: cut 1, 81 of 85, no hard fails, sha af12dc8a; artifacts in runs/2026-12-29/reel/",
+  "phase_3_6": {
+    "site_signoff": "WARN, 373 pages, 18 checks, UNFIXED gaswatch.jsonl is current (upstream, CINGSA still on its December 27th posting)",
+    "gaswatch_live": "FAIL, checked 2026-12-30T06:30:53Z, upstream blocker (CINGSA dashboard still Last Updated 12/27/2026 16:00, malformed injection capacity cell), gaswatch_incident.json written",
+    "gaswatch_pagecheck": "WARN, read 2026-12-27, 147 days on record, chart present",
+    "cron_health": "FAIL, 9 scheduled workflows checked, gaswatch.yml only, upstream CINGSA staleness after the self-test defect was repaired (PR #750), cron_incidents.json written",
+    "site_fixes": "gaswatch_build.py page self-test templated on live[-1], an unverified record with no reconciliation block, and aborted every collection from December 29th 10:39 UTC. Fixed on a maintenance branch with regression checks, PR #750 merged, collection resumed and committed the December 29th unverified record"
+  },
+  "status": "complete",
+  "completed_at": "2026-12-30T12:06:00Z",
+  "gmail_draft_id": "r-1336030879301990435"
 }
