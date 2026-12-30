@@ -1,0 +1,222 @@
+{
+ "edition_id": "2026-12-29",
+ "edition": "No.148",
+ "checked_at": "2026-12-30T11:40Z",
+ "reel": "released at the deck Reel round cap (3), not on a pass: cut 1 judged 81 of 85, no hard fails",
+ "video": {
+  "path": "out/2026-12-29/film/reel148.mp4",
+  "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16",
+  "square_path": "out/2026-12-29/film/reel148_square.mp4",
+  "square_sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8",
+  "voice_only_sha256": "b75f09dbe0b44b19ad374cbff53e38c8ea426b73968583e67f8e5ef61f8e2eb6",
+  "seconds": 35.63,
+  "tall": "1080x1920",
+  "square": "1080x1080"
+ },
+ "music": "Covert Affair",
+ "track_id": "covert_affair",
+ "music_log": "kept",
+ "credit": "Music \"Covert Affair\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "drawn end credit from 34.17 s",
+ "voice": "Sulafat via Gemini TTS",
+ "narration_source": "runs/2026-12-29/narration.json",
+ "voice_over_music_db": 23.0,
+ "voice_lufs": -15.8,
+ "integrated_lufs": -15.9,
+ "sound_check": "pass on tall, square and voice-only",
+ "motion_check": "pass on tall, square and voice-only",
+ "room_verdict": "runs/2026-12-29/reel/room_verdict.json",
+ "deck_format": "video on every feed platform (reel148_square.mp4 on linkedin, reel148.mp4 elsewhere), designed pin on pinterest (runs/2026-12-29/pinterest/pin-01.jpg); reel148_pin.mp4 not used",
+ "alert": {
+  "kind": "breaking",
+  "date": "2027-01-01",
+  "why": "NMFS announced decision: 2027 observer fee prices take effect January 1st, 2027 (FR 2026-26456); Telegram first, posted at once"
+ },
+ "docket_alerts": "docket_alerts.py --date 2026-12-29: no alerts due (no Buttondown email, no alert-slot Telegram post)",
+ "instagram_alert_ask": "no (Wednesday Alaska date; helper adds it Tuesdays and Fridays only)",
+ "route": {
+  "profile": "alaska_ai",
+  "facebook_pin": "2003130316607965",
+  "linkedin_pin": "urn:li:organization:117084989",
+  "accounts": "10 connected, none reauth",
+  "tiktok_settings": "PUBLIC_TO_EVERYONE",
+  "state_before": "no claims for 2026-12-29"
+ },
+ "connected": {
+  "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)"
+ },
+ "pinterest_link": "https://alaskaaihq.com/archive/2026-12-29/ (live, HTTP 200 before upload)",
+ "platforms": {
+  "threads": {
+   "request_id": "d82bdc5d29bf44338b810b47e1d12c26",
+   "job_id": "98452c79c9f8467d9c0f181a4c4e92ac",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-30T17:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-aef3891b8f94901d9669b8080465e0556346c370c3eb3c8f5ff0d2eec35659c5.json",
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "telegram": {
+   "request_id": "7985ed771ba642e18216cba3d94b79a4",
+   "job_id": "5488eb24faeb43e1a03ff4a1a5b47279",
+   "story_guard": "clear",
+   "state": "PUBLISHED",
+   "scheduled_utc": "posted at once (alert, Telegram first) 2026-12-30T11:31Z",
+   "status_read": "completed",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-1b08fad2beb5e36a57471ca2377d8d08a404246a2bee5583307b4350b41fd0eb.json",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   },
+   "platform_post_id": "169",
+   "permalink": "https://t.me/alaskaaihq/169",
+   "readback": "mcp_publish_guard readback telegram ok, 0 problems"
+  },
+  "tiktok": {
+   "request_id": "ec5a830f323d4240bc2b3861c8baedc0",
+   "job_id": "d73356e9d7ae4a16b6563fdcc1073265",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-31T04:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-89527f1fe58a684fc543ee1611e1c5e6f928911e00ad7a1701dd791a63154aea.json",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "x-2": {
+   "request_id": "9d3abbebb4cf445ca001b27a0ac0ea66",
+   "job_id": "a8e29710c7ed4886af432f9135f54541",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-30T19:30:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-d9adf446ed9f9232ba0a7acc32896a7f1bfe0a434a385e0282d77274ea1628f0.json",
+   "media": "text"
+  },
+  "pinterest": {
+   "request_id": "0aebeb7287ce44d6a543d0d333f50897",
+   "job_id": "51c2629aca514e7fa69e7449c6ac5573",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-31T03:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-da2b756b651980d388ad2253e991dffd21d8d26f889bcc675ff28e126b851982.json",
+   "media": {
+    "path": "/home/user/alaskaaicarousels/runs/2026-12-29/pinterest/pin-01.jpg",
+    "sha256": "0801769dc881df6d78421fecb84f899ada8c696316246e708f557fe677ed7dd9"
+   }
+  },
+  "instagram": {
+   "request_id": "683904a6cea14b0fb69247737acbfff2",
+   "job_id": "e0645a9b7fc24e9ca382ffb8c56fb048",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-31T02:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-3984c8f528473ccc9ad52ea9c644376970efe478ddca918719e5e28e21e591b6.json",
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "facebook": {
+   "request_id": "1127d1e350304993b102811f6594d183",
+   "job_id": "cb255bb95b1646a29621c779ae37200e",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-31T04:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-7182f2cfb2fd53fd01135630cfed99d1a31f37bc34bad50dd6a8ee2685812883.json",
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "youtube": {
+   "request_id": "38e55e9513cd4377845b296bff5a2bf7",
+   "job_id": "017f1cc88f8045e9839f862e564b75ab",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-30T18:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-bc3ef68e6faf45913c0c382fd2a9d6cf6c3f1de5e7e190ec23ba364941736ea3.json",
+   "human_pace": {
+    "from": "2026-12-30T12:17:00Z",
+    "local": "Wed 2026-12-30 09:00 AKST",
+    "minutes": 120,
+    "reason": "another youtube post sits inside the human pace spacing",
+    "to": "2026-12-30T18:00:00Z"
+   },
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "linkedin": {
+   "request_id": "2d0ee97c19e447f9abeacd17c7a028f0",
+   "job_id": "7f5ae3454ee0440481a452d72a2282da",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-30T20:30:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-6996c89d6861df9d0598dd6685c03a725a92a0592d1a9826fdb2c147c63a6988.json",
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148_square.mp4",
+    "sha256": "9baca6f9d3a6806fb026ed856b826548d20661f1517e3dd4eacee22b9e1e41e8"
+   }
+  },
+  "bluesky": {
+   "request_id": "67e1785a62d54f7b8ad1472b5bcdc30a",
+   "job_id": "b7f12f03727d484e8b66ee6cf786667a",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-31T05:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-1a3b5b56369d78cfd0328e0102b557664f09df7e6fa00b3a37cc4929ef3c86f3.json",
+   "first_comment": "UNKNOWN until published, reconcile next run",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  },
+  "x": {
+   "request_id": "9a17721b914f43ac88f0b0373dbd17dd",
+   "job_id": "1ad33eb0a70e45fe9b48813ca19768ca",
+   "story_guard": "clear",
+   "state": "SCHEDULED (job in read scheduled)",
+   "scheduled_utc": "2026-12-30T21:00:00Z",
+   "status_read": "queued",
+   "receipt": "out/2026-12-29/social/receipts/upload-post-5ad710ce1eed9428312479e1a346eda5c5ac55d8400a2b63f372de86a9e2d15d.json",
+   "media": {
+    "path": "out/2026-12-29/film/reel148.mp4",
+    "sha256": "af12dc8a768262f5663b7d103b2ce6577cff1cc60b88f0eb812ffe1538a1be16"
+   }
+  }
+ },
+ "x_series": {
+  "1": "DROPPED before upload: format_mix refuses it (photo would be still number 2 in the last 5 Alaska X posts). No claim made.",
+  "2": "SCHEDULED 2026-12-30T19:30:00Z, job a8e29710c7ed4886af432f9135f54541 (text)",
+  "3": "DROPPED before upload: format_mix refuses it (same reason as 1). No claim made."
+ },
+ "x_budget": "busiest rolling 24 h 8 of 10 with anchor 21:00Z, x2 19:30Z and velocity-2's x-room slot 23:15Z counted (history pages 1 to 5 plus read scheduled alaska_ai, film's X posts included); velocity-2 keeps room (x-room --reserve carousel: 7 after)",
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "caption_gate": "all 11 uploads passed the helper's caption gate, story_guard clear on every upload",
+ "captions": "out/2026-12-29/social/captions",
+ "manifests_dir": "out/2026-12-29/social/manifests",
+ "receipts_dir": "out/2026-12-29/social/receipts",
+ "yesterday_scheduled_posts": "not reconciled by this runner; PHASE 13.8 caption audit and the next run's startup reconciliation read them",
+ "platform_coverage": "platform_coverage.py edition --edition 2026-12-29 exit 0, 10/10 live or queued",
+ "gmail_draft": "pending (created after velocity results)",
+ "complete": true
+}
