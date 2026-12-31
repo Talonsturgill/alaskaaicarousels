@@ -78,8 +78,15 @@
    "note": "winner director-1 (SCENE/INVERTED PYRAMID/FORK) + critic fix + copywriter flags (timely; Cook Inlet cut from close; IG paper describing a deep learning framework); caption_check --copy PASS 891 chars hook 126; S01-C18 signed, 04 line kept"
   },
   "art_build": {
-   "status": "pending",
-   "setup": "engine render+GL check OK (scratch), modules aksdf/akthree/akpost.grade+holdInk/AK.grainTile/AK.fitText present, gazetteer view check out/2026-12-30/geo/view_check.json (05 summit x 639 match; 09 summit x 463 not 440)"
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/slides/",
+    "out/2026-12-30/render/",
+    "out/2026-12-30/final/",
+    "assets/js/akchain.js",
+    "assets/js/akcustody.js"
+   ],
+   "note": "Whole deck in render/: qa.py exit 0 (WARN), bespoke_check PASS 0.056, contact_probe 6 decls clear floor, copy_sync PASS, caption_check PASS, dossier_check 0 fail. S07/S09 wording 'Retained for review'; S08 body widow fixed by width 565."
   },
   "pixel_review": "pending",
   "flow_review": "pending",
