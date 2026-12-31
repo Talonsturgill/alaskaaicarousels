@@ -1,0 +1,93 @@
+{
+ "run_date": "2026-12-30",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "S01-dnr-cook-inlet-2027-lease-nsni",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "S02-smaltv2-soil-moisture-dataset",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "S03-iarc-era5-downscaling-code",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "S04-arrowtooth-explainable-ml",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  },
+  {
+   "id": "S05-cordova-telecom-fiber-easement",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 9
+  },
+  {
+   "id": "S06-fnsb-data-center-moratorium-update",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  },
+  {
+   "id": "S07-taps-permafrost-landslide",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 13
+  },
+  {
+   "id": "S08-noaa-ums-saildrone",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 9
+  },
+  {
+   "id": "S09-chugach-ta596-8-rate",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 8
+  },
+  {
+   "id": "S10-nsf-titan-3d",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 9
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "S01-dnr-cook-inlet-2027-lease-nsni",
+  "S02-smaltv2-soil-moisture-dataset",
+  "S03-iarc-era5-downscaling-code",
+  "S04-arrowtooth-explainable-ml",
+  "S05-cordova-telecom-fiber-easement",
+  "S06-fnsb-data-center-moratorium-update",
+  "S07-taps-permafrost-landslide",
+  "S08-noaa-ums-saildrone",
+  "S09-chugach-ta596-8-rate",
+  "S10-nsf-titan-3d"
+ ],
+ "lead": "S01-dnr-cook-inlet-2027-lease-nsni"
+}

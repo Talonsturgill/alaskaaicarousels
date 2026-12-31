@@ -1,0 +1,188 @@
+[
+ {
+  "id": "S01-dnr-cook-inlet-2027-lease-nsni",
+  "headline": "DNR keeps the 2027 Cook Inlet and Alaska Peninsula lease sales on their existing findings; the one comment, from ADF&G, carried a deep learning beluga listening paper",
+  "beat": "energy_data_centers",
+  "editorial": 7.5,
+  "beat_weight": 1.602,
+  "beat_bonus": 0.68,
+  "stakes": [
+   "power",
+   "fish_and_resources"
+  ],
+  "score": 9.68,
+  "can_lead": true,
+  "number": "1 comment, 15 publications",
+  "date_ahead": "2027-01-19",
+  "why": [
+   "local stakes (power, fish_and_resources), +1.50 points",
+   "energy_data_centers beat follows lift 1.82 over 37 posts, +0.68 points"
+  ]
+ },
+ {
+  "id": "S06-fnsb-data-center-moratorium-update",
+  "headline": "UPDATE of No.125: Fairbanks moratorium on data centers of 5 MW or more introduced December 17th, public hearing January 14th",
+  "beat": "energy_data_centers",
+  "editorial": 7.0,
+  "beat_weight": 1.602,
+  "beat_bonus": 0.68,
+  "stakes": [
+   "land",
+   "power"
+  ],
+  "score": 9.18,
+  "can_lead": true,
+  "number": "5 MW",
+  "date_ahead": "2027-01-14",
+  "why": [
+   "local stakes (land, power), +1.50 points",
+   "energy_data_centers beat follows lift 1.82 over 37 posts, +0.68 points"
+  ]
+ },
+ {
+  "id": "S04-arrowtooth-explainable-ml",
+  "headline": "Explainable machine learning model of eastern Bering Sea arrowtooth flounder: 59.8% of predicted density now in water at 4 C or warmer",
+  "beat": "maritime_arctic",
+  "editorial": 6.5,
+  "beat_weight": 0.966,
+  "beat_bonus": -0.05,
+  "stakes": [
+   "fish_and_resources"
+  ],
+  "score": 8.0,
+  "can_lead": true,
+  "number": "4.2% to 59.8%",
+  "date_ahead": null,
+  "why": [
+   "maritime_arctic beat lift 0.86 not counted against a story with local stakes",
+   "local stakes (fish_and_resources), +1.50 points"
+  ]
+ },
+ {
+  "id": "S05-cordova-telecom-fiber-easement",
+  "headline": "DNR clears a 528-mile state-land easement for Cordova Telecom subsea fiber from Juneau to Cordova, fee $521,780",
+  "beat": "business_economy",
+  "editorial": 6.0,
+  "beat_weight": 1.157,
+  "beat_bonus": 0.21,
+  "stakes": [
+   "land",
+   "money"
+  ],
+  "score": 7.71,
+  "can_lead": true,
+  "number": "528 miles",
+  "date_ahead": "2027-01-10",
+  "why": [
+   "local stakes (land, money), +1.50 points",
+   "business_economy beat follows lift 1.26 over 17 posts, +0.21 points"
+  ]
+ },
+ {
+  "id": "S09-chugach-ta596-8-rate",
+  "headline": "Chugach asks for 7.09% on base rates from February 1st; comments close January 5th",
+  "beat": "energy_data_centers",
+  "editorial": 5.5,
+  "beat_weight": 1.602,
+  "beat_bonus": 0.68,
+  "stakes": [
+   "power",
+   "money"
+  ],
+  "score": 7.68,
+  "can_lead": true,
+  "number": "7.09%",
+  "date_ahead": "2027-01-05",
+  "why": [
+   "local stakes (power, money), +1.50 points",
+   "energy_data_centers beat follows lift 1.82 over 37 posts, +0.68 points"
+  ]
+ },
+ {
+  "id": "S02-smaltv2-soil-moisture-dataset",
+  "headline": "Scientific Data publishes 385,000 in-situ soil moisture and thaw-depth observations from Alaska and northwestern Canada",
+  "beat": "science_climate",
+  "editorial": 5.0,
+  "beat_weight": 0.672,
+  "beat_bonus": -0.572,
+  "stakes": [
+   "land"
+  ],
+  "score": 6.5,
+  "can_lead": true,
+  "number": "385,000 observations",
+  "date_ahead": null,
+  "why": [
+   "science_climate beat lift 0.57 not counted against a story with local stakes",
+   "local stakes (land), +1.50 points"
+  ]
+ },
+ {
+  "id": "S07-taps-permafrost-landslide",
+  "headline": "UAF, Oregon State and Alyeska papers project a permafrost landslide reaches the Dalton Highway by 2036 and the pipeline by 2049",
+  "beat": "science_climate",
+  "editorial": 5.0,
+  "beat_weight": 0.672,
+  "beat_bonus": -0.572,
+  "stakes": [
+   "fish_and_resources",
+   "land"
+  ],
+  "score": 6.5,
+  "can_lead": true,
+  "number": "2049",
+  "date_ahead": null,
+  "why": [
+   "science_climate beat lift 0.57 not counted against a story with local stakes",
+   "local stakes (fish_and_resources, land), +1.50 points"
+  ]
+ },
+ {
+  "id": "S08-noaa-ums-saildrone",
+  "headline": "NOAA awards Saildrone a $74.9 million ceiling uncrewed marine systems contract",
+  "beat": "maritime_arctic",
+  "editorial": 3.5,
+  "beat_weight": 0.966,
+  "beat_bonus": -0.05,
+  "stakes": [],
+  "score": 3.45,
+  "can_lead": true,
+  "number": "$74.9 million",
+  "date_ahead": null,
+  "why": [
+   "maritime_arctic beat follows lift 0.86 over 3 posts, -0.05 points"
+  ]
+ },
+ {
+  "id": "S03-iarc-era5-downscaling-code",
+  "headline": "IARC posts final code for a 4 km and 12 km WRF downscaling of ERA5 for Alaska",
+  "beat": "science_climate",
+  "editorial": 3.5,
+  "beat_weight": 0.672,
+  "beat_bonus": -0.572,
+  "stakes": [],
+  "score": 2.928,
+  "can_lead": true,
+  "number": "4 km",
+  "date_ahead": null,
+  "why": [
+   "science_climate beat follows lift 0.57 over 24 posts, -0.57 points"
+  ]
+ },
+ {
+  "id": "S10-nsf-titan-3d",
+  "headline": "NSF awards UAF $459,185 for TITAN-3D upper-atmosphere observing",
+  "beat": "science_climate",
+  "editorial": 3.0,
+  "beat_weight": 0.672,
+  "beat_bonus": -0.572,
+  "stakes": [],
+  "score": 2.428,
+  "can_lead": true,
+  "number": "$459,185",
+  "date_ahead": null,
+  "why": [
+   "science_climate beat follows lift 0.57 over 24 posts, -0.57 points"
+  ]
+ }
+]

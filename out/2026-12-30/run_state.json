@@ -32,8 +32,10 @@
    "scout_gate": "PASS (power FULL, science FULL, four EMPTY_DECLARED); lead-eligible 3: S01 DNR Cook Inlet NSNI 12-30, S02 SMALTv2 12-30, S03 IARC dyndown code 12-30"
   },
   "claims": {
-   "status": "pending",
-   "brief": "out/2026-12-30/briefs/3-1-fact-checker-1.md"
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/claims.json"
+   ]
   },
   "docket": "pending",
   "gas_watch": {
@@ -51,7 +53,17 @@
     "SITE FIXES": "governor-ai promise board wrapped 9 then 1 on phone; now a 5 by 2 grid under 560px (scripts/governor_build.py CSS)"
    }
   },
-  "selection": "pending",
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/selection.md",
+    "out/2026-12-30/candidates.json",
+    "out/2026-12-30/freshness.json",
+    "out/2026-12-30/story_guard.json",
+    "out/2026-12-30/beat_rank.json",
+    "out/2026-12-30/view_choices.json"
+   ]
+  },
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",

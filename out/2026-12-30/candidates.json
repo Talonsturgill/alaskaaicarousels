@@ -1,0 +1,344 @@
+[
+ {
+  "id": "S01-dnr-cook-inlet-2027-lease-nsni",
+  "headline": "DNR keeps the 2027 Cook Inlet and Alaska Peninsula lease sales on their existing findings; the one comment, from ADF&G, carried a deep learning beluga listening paper",
+  "summary": "On December 30th DNR Oil and Gas Director Haley Paine found no substantial new information to supplement either finding. The only timely comment was ADF&G, citing 15 publications, one an open-source deep learning beluga acoustic monitoring paper; DNR says the material will strengthen future decisions and keeps it for the next findings.",
+  "editorial": 7.5,
+  "verified": true,
+  "number": "1 comment, 15 publications",
+  "date_ahead": "2027-01-19",
+  "stakes": [
+   "power",
+   "fish_and_resources"
+  ],
+  "who": "Southcentral households heated by Cook Inlet gas, and the endangered Cook Inlet belugas the AI paper listens for",
+  "beat": "energy_data_centers",
+  "entities": [
+   "Alaska DNR",
+   "Division of Oil and Gas",
+   "Haley Paine",
+   "ADF&G",
+   "Cook Inlet beluga",
+   "Microsoft AI for Good Research Lab",
+   "Manuel Castellote",
+   "NOAA Fisheries"
+  ],
+  "keywords": [
+   "Cook Inlet areawide lease sale 2027",
+   "Alaska Peninsula areawide",
+   "decision of no substantial new information",
+   "best interest finding",
+   "beluga passive acoustic monitoring",
+   "deep learning"
+  ],
+  "update_of": [
+   13
+  ],
+  "claims": [
+   "S01-C01",
+   "S01-C02",
+   "S01-C03",
+   "S01-C04",
+   "S01-C05",
+   "S01-C06",
+   "S01-C07",
+   "S01-C08",
+   "S01-C09",
+   "S01-C10",
+   "S01-C11",
+   "S01-C12",
+   "S01-C13",
+   "S01-C14",
+   "S01-C15",
+   "S01-C16",
+   "S01-C17"
+  ],
+  "primary_event": {
+   "kind": "decision",
+   "date": "2026-12-30",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+   "what": "DNR Division of Oil and Gas Director Haley Paine signs the Decision of No Substantial New Information for the 2027 Cook Inlet and Alaska Peninsula areawide lease sales, posted as Online Public Notice 226364"
+  },
+  "source_date": "2026-12-30",
+  "role": "lead"
+ },
+ {
+  "id": "S02-smaltv2-soil-moisture-dataset",
+  "headline": "Scientific Data publishes 385,000 in-situ soil moisture and thaw-depth observations from Alaska and northwestern Canada",
+  "summary": "Published December 30th, 18 field teams and 61 authors, built to calibrate and validate airborne and satellite remote sensing algorithms. The AI link is indirect: the paper names algorithms, not machine learning.",
+  "editorial": 5.0,
+  "verified": true,
+  "number": "385,000 observations",
+  "stakes": [
+   "land"
+  ],
+  "who": "Anyone relying on satellite permafrost maps of roads, pipelines and villages",
+  "beat": "science_climate",
+  "claims": [
+   "S02-C01",
+   "S02-C02",
+   "S02-C03",
+   "S02-C04",
+   "S02-C05",
+   "S02-C06"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.1038/s41597-026-08314-9",
+   "what": "Scientific Data article 2166 published; Crossref records first_online 30 December 2026, license start 2026-12-30"
+  },
+  "source_date": "2026-12-30",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S03-iarc-era5-downscaling-code",
+  "headline": "IARC posts final code for a 4 km and 12 km WRF downscaling of ERA5 for Alaska",
+  "summary": "Zenodo code release December 30th, CC0, USGS CASC funded; the dataset itself is not out. No AI element and few numbers.",
+  "editorial": 3.5,
+  "verified": true,
+  "number": "4 km",
+  "beat": "science_climate",
+  "claims": [
+   "S03-C01",
+   "S03-C02",
+   "S03-C03",
+   "S03-C04",
+   "S03-C05",
+   "S03-C06",
+   "S03-C07"
+  ],
+  "primary_event": {
+   "kind": "release",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.5281/zenodo.25811086",
+   "what": "Zenodo code release v1.0, dyndown-ak-era5 processing code, IARC"
+  },
+  "source_date": "2026-12-30",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S04-arrowtooth-explainable-ml",
+  "headline": "Explainable machine learning model of eastern Bering Sea arrowtooth flounder: 59.8% of predicted density now in water at 4 C or warmer",
+  "summary": "Frontiers paper December 16th: random forest and ExtraTrees on 3,795 records from 269 stations, explained with TreeSHAP; mean bottom temperature 2.06 C to 3.70 C; the gain from the hybrid model is small (R2 0.501 against 0.492).",
+  "editorial": 6.5,
+  "verified": true,
+  "number": "4.2% to 59.8%",
+  "stakes": [
+   "fish_and_resources"
+  ],
+  "who": "Bering Sea pollock and flatfish fleets out of Dutch Harbor and Kodiak",
+  "beat": "maritime_arctic",
+  "claims": [
+   "S04-C01",
+   "S04-C02",
+   "S04-C03",
+   "S04-C04",
+   "S04-C05",
+   "S04-C06",
+   "S04-C07",
+   "S04-C08"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-16",
+   "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full",
+   "what": "Frontiers in Ecology and Evolution publishes Lian et al., DOI 10.3389/fevo.2026.2017826 (Crossref published-online 2026-12-16)"
+  },
+  "source_date": "2026-12-16",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S05-cordova-telecom-fiber-easement",
+  "headline": "DNR clears a 528-mile state-land easement for Cordova Telecom subsea fiber from Juneau to Cordova, fee $521,780",
+  "summary": "Regional Manager decision December 21st under ADL 109504: 30-year easement, about 1,920 acres, landings at Gustavus, Hoonah, Pelican and Yakutat. AI link is indirect (connectivity).",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "528 miles",
+  "date_ahead": "2027-01-10",
+  "stakes": [
+   "land",
+   "money"
+  ],
+  "who": "Hoonah, Pelican, Gustavus, Yakutat and Cordova residents",
+  "beat": "business_economy",
+  "claims": [
+   "S05-C01",
+   "S05-C02",
+   "S05-C03",
+   "S05-C04",
+   "S05-C05",
+   "S05-C06",
+   "S05-C07",
+   "S05-C08",
+   "S05-C09",
+   "S05-C10",
+   "S05-C11",
+   "S05-C12"
+  ],
+  "primary_event": {
+   "kind": "decision",
+   "date": "2026-12-21",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929",
+   "what": "DNR DMLW Regional Manager's Decision for ADL 109504 grants Cordova Telecom Cooperative a 30-year subsea fiber easement, Juneau to Cordova, signed December 21st"
+  },
+  "source_date": "2026-12-21",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S06-fnsb-data-center-moratorium-update",
+  "headline": "UPDATE of No.125: Fairbanks moratorium on data centers of 5 MW or more introduced December 17th, public hearing January 14th",
+  "summary": "Ordinance 2026-42 revised with all five Planning Commission amendments: 40,000 sq ft, through June 30th, 2028, study in ten months. Committee of the Whole January 7th, hearing January 14th.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "5 MW",
+  "date_ahead": "2027-01-14",
+  "stakes": [
+   "land",
+   "power"
+  ],
+  "who": "Interior residents who can testify January 14th",
+  "beat": "energy_data_centers",
+  "update_of": [
+   125
+  ],
+  "claims": [
+   "S06-C01",
+   "S06-C02",
+   "S06-C03",
+   "S06-C04",
+   "S06-C05",
+   "S06-C06",
+   "S06-C07",
+   "S06-C08",
+   "S06-C09",
+   "S06-C10",
+   "S06-C11"
+  ],
+  "primary_event": {
+   "kind": "notice",
+   "date": "2026-12-17",
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "what": "FNSB Regular Assembly agenda of December 17th lists Ordinance 2026-42 (revised for introduction, memo dated December 17th) as consent item 18.c: introduced, referred to the Committee of the Whole on January 7th, 2027, and advanced to a public hearing on January 14th, 2027"
+  },
+  "source_date": "2026-12-17",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S07-taps-permafrost-landslide",
+  "headline": "UAF, Oregon State and Alyeska papers project a permafrost landslide reaches the Dalton Highway by 2036 and the pipeline by 2049",
+  "summary": "ASME IPC2026 papers published December 17th model Frozen Debris Lobe A. Physics and finite element modeling, no AI element.",
+  "editorial": 5.0,
+  "verified": true,
+  "number": "2049",
+  "stakes": [
+   "fish_and_resources",
+   "land"
+  ],
+  "beat": "science_climate",
+  "claims": [
+   "S07-C01",
+   "S07-C02",
+   "S07-C03",
+   "S07-C04",
+   "S07-C05",
+   "S07-C06",
+   "S07-C07"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-17",
+   "url": "https://doi.org/10.1115/ipc2026-184805",
+   "what": "ASME publishes the IPC2026 Volume 4 papers on FDL-A and the Jim River pingo (DOIs 10.1115/ipc2026-184805, -185819, -186423, -186421)"
+  },
+  "source_date": "2026-12-17",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S08-noaa-ums-saildrone",
+  "headline": "NOAA awards Saildrone a $74.9 million ceiling uncrewed marine systems contract",
+  "summary": "SAM.gov award December 21st. No source names Alaska; the Alaska link is inference.",
+  "editorial": 3.5,
+  "verified": true,
+  "number": "$74.9 million",
+  "beat": "maritime_arctic",
+  "claims": [
+   "S08-C01",
+   "S08-C02",
+   "S08-C03"
+  ],
+  "primary_event": {
+   "kind": "contract",
+   "date": "2026-12-21",
+   "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+   "what": "NOAA award notice to Saildrone Inc., award 1305M227D0001 under 1305M226R0029, $74.9M"
+  },
+  "source_date": "2026-12-21",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S09-chugach-ta596-8-rate",
+  "headline": "Chugach asks for 7.09% on base rates from February 1st; comments close January 5th",
+  "summary": "RCA notice dated December 22nd, residential energy charge $0.16182 to $0.17278 per kWh. AI link is context only (data center debate).",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "7.09%",
+  "date_ahead": "2027-01-05",
+  "stakes": [
+   "power",
+   "money"
+  ],
+  "who": "Anchorage-area Chugach members",
+  "beat": "energy_data_centers",
+  "claims": [
+   "S09-C01",
+   "S09-C02",
+   "S09-C03",
+   "S09-C04",
+   "S09-C05",
+   "S09-C06",
+   "S09-C07",
+   "S09-C08"
+  ],
+  "primary_event": {
+   "kind": "filing",
+   "date": "2026-12-22",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315",
+   "what": "RCA public notice of Chugach Electric's TA596-8 Simplified Rate Filing seeking 7.09% retail base rate increase, dated December 22nd"
+  },
+  "source_date": "2026-12-22",
+  "entities": [],
+  "keywords": []
+ },
+ {
+  "id": "S10-nsf-titan-3d",
+  "headline": "NSF awards UAF $459,185 for TITAN-3D upper-atmosphere observing",
+  "summary": "NSF award 2628482 dated December 21st. No AI element.",
+  "editorial": 3.0,
+  "verified": true,
+  "number": "$459,185",
+  "beat": "science_climate",
+  "claims": [
+   "S10-C01",
+   "S10-C02",
+   "S10-C03",
+   "S10-C04"
+  ],
+  "primary_event": {
+   "kind": "award",
+   "date": "2026-12-21",
+   "url": "https://api.nsf.gov/services/v1/awards.json?id=2628482",
+   "what": "NSF award 2628482 to UAF, $459,185"
+  },
+  "source_date": "2026-12-21",
+  "entities": [],
+  "keywords": []
+ }
+]
