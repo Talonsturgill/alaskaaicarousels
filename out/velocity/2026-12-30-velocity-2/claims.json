@@ -1,0 +1,175 @@
+{
+  "run_date": "2026-12-30",
+  "story": "Alaska Public Media reports Alaska has no massive data centers and no official count of small ones, among them a 20-foot-long DOT mobile data center that processes drone imagery",
+  "source_fetch_summary": {
+    "webfetch_calls": 3,
+    "distinct_urls_fetched": 3,
+    "repeat_reasons": []
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Alaska Public Media published \"What's going on with data centers in Alaska?\" by Hannah Flor on December 30th.",
+      "value": "December 30th",
+      "verbatim": "What's going on with data centers in Alaska? ... Hannah Flor, Alaska Public Media ... December 30, 2026",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Headline, byline and date read on the KTOO republication; the URL path also carries 2026/12/30. The alaskapublic.org original refuses fetches, so the KTOO copy is the fetched text. No primary document was reachable for any claim in this run; see killed and C05 notes."
+    },
+    {
+      "id": "C02",
+      "claim": "According to Alaska Public Media, Alaska does not yet have any massive data centers.",
+      "value": "no massive data centers",
+      "verbatim": "Alaska doesn't have any massive data centers yet.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "The page says \"massive\", not \"hyperscale\". Copy should say \"massive\" or attribute \"hyperscale\" as a paraphrase. Page also says: \"Alaska has no massive data centers, like the ones you're reading about in national news\"."
+    },
+    {
+      "id": "C03",
+      "claim": "According to Alaska Public Media, there is no official count of small data centers in Alaska.",
+      "value": "no official count",
+      "verbatim": "There's no official count because they range from closets full of servers in hospitals that store patient information",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "The range runs from hospital server closets to the DOT mobile unit (C04)."
+    },
+    {
+      "id": "C04",
+      "claim": "The Alaska Department of Transportation has a 20-foot-long mobile data center that processes drone imagery and creates terrain models, according to Alaska Public Media.",
+      "value": "20-foot-long",
+      "verbatim": "the Alaska Department of Transportation's 20-foot-long mobile data center that processes drone imagery ... creates terrain models.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "needs_softening true. The unit rests on the reporting alone: no DOT&PF page fetched confirms it (see C05 and killed). Attribute it, e.g. \"according to Alaska Public Media\". The page does not say the unit runs AI; never claim it does. \"20-foot\" and \"20-foot-long\" are the same figure."
+    },
+    {
+      "id": "C05",
+      "claim": "According to Alaska Public Media, data center servers process information, search for patterns, make predictions and train AI.",
+      "value": "train AI",
+      "verbatim": "The servers process information, search for patterns, make predictions and train AI.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "This is the article's general description of data centers, not of the DOT unit. Also on the page: \"And with artificial intelligence, we need a lot more, because AI requires so much computing and data storage.\" The verbatim contains a banned word inside a straight-quoted passage, which the house rule allows; paraphrase in copy should avoid it. Two DOT&PF pages were tried for a primary on the unit: https://dot.alaska.gov/stwddes/uas/ returned 404, and https://dot.alaska.gov/uas/ describes a DOT&PF drone program (Updated 08/25/2026) but says nothing about a mobile data center, drone imagery processing or terrain models. No primary document was reachable for this story."
+    },
+    {
+      "id": "C06",
+      "claim": "Governor Jonathan Kreiss-Tomkins has called for a moratorium on new data center development until the state establishes regulations, according to Alaska Public Media.",
+      "value": "moratorium",
+      "verbatim": "has called for tighter regulation of the industry, including a moratorium on new data center development ... until the state establishes regulations governing the industry.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.85,
+      "notes": "needs_softening true. Attributed to the article; no governor's office statement was fetched. Say \"according to Alaska Public Media\" or \"the governor has called for\"."
+    },
+    {
+      "id": "C07",
+      "claim": "The governor wants data centers to pay the full cost of their electricity, according to Alaska Public Media.",
+      "value": "full cost of their electricity",
+      "verbatim": "he wants data centers to pay the full cost of their electricity",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.85,
+      "notes": "needs_softening true. Attributed to the article only."
+    },
+    {
+      "id": "C08",
+      "claim": "The governor wants local approval before data center construction, according to Alaska Public Media.",
+      "value": "local approval",
+      "verbatim": "wants local approval before construction.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.85,
+      "notes": "needs_softening true. Attributed to the article only."
+    },
+    {
+      "id": "C09",
+      "claim": "Vanessa Raymond, deputy director of the Alaska Center for Energy and Power at the University of Alaska Fairbanks, said data centers could change how much internet Alaska has.",
+      "value": "Vanessa Raymond",
+      "verbatim": "\"They could change how much internet we have in our state,\" she said.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Title as the page gives it: deputy director for the Alaska Center for Energy and Power at the University of Alaska Fairbanks. Further verbatim: \"They could change how much power we have in our state, because they could create their own power,\" and \"or potentially expand the fiber optic connectivity.\" Use only these strings as quotes."
+    },
+    {
+      "id": "C10",
+      "claim": "Raymond said people are not mad about phones or streaming but are mad about data centers and AI.",
+      "value": "mad about data centers. And AI.",
+      "verbatim": "\"We're not mad at being able to binge watch our new favorite show. But we are mad about data centers. And AI.\"",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.8,
+      "notes": "needs_softening true. Preceding line: \"We're not mad at having a phone, and we're not mad at being able to FaceTime our grandparents,\" Raymond said. She appears to voice public sentiment, not her own view; the article adds she suspects AI risk concerns made data centers less popular. Do not present it as her personal opposition."
+    },
+    {
+      "id": "C11",
+      "claim": "Cordova Mayor Kristin Smith said a small data center in Cordova, a collaboration between the local utility cooperative and a data center company, was partly built before people became aware of it.",
+      "value": "partly built",
+      "verbatim": "a small data center, a collaboration between the local utility cooperative and a data center company, ... was partly built before people really became aware of it.",
+      "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+      "source_outlet": "Alaska Public Media (republished by KTOO)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.82,
+      "notes": "needs_softening true. These read as the article's paraphrase of Smith, not a direct quotation; attribute as \"Smith said\" without quotation marks unless the full quoted string is confirmed. Also on the page: \"it was on private property, and there are no laws in Cordova regulating data centers.\""
+    }
+  ],
+  "stories_surviving": [
+    "What's going on with data centers in Alaska? (Alaska Public Media, December 30th)"
+  ],
+  "killed": [
+    {
+      "claim": "A DOT&PF primary page confirms the 20-foot mobile data center.",
+      "why": "https://dot.alaska.gov/stwddes/uas/ returned 404; https://dot.alaska.gov/uas/ describes a drone program but carries no sentence on a mobile data center, imagery processing or terrain models. Fetch cap of two DOT pages reached. The unit rests on the reporting alone."
+    },
+    {
+      "claim": "Alaska has no hyperscale data centers (the word hyperscale).",
+      "why": "The page says \"massive\", not \"hyperscale\"; the fact survives as C02 with the page's word."
+    },
+    {
+      "claim": "The DOT mobile data center runs or trains AI.",
+      "why": "The page ties AI to data centers generally (C05), never to the DOT unit."
+    },
+    {
+      "claim": "Alaska DOT&PF operates a UAS program (primary claim from dot.alaska.gov/uas/).",
+      "why": "The fetch returned only a page date (Updated 08/25/2026) and no verbatim program sentence to anchor a claim."
+    }
+  ]
+}
