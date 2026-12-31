@@ -13,26 +13,11 @@
   "temporal_coverage": "2026-08-05/2026-12-31",
   "count": 149,
   "source_status": {
-    "state": "unavailable",
-    "last_verified_date": "2026-12-27",
-    "capacity_status": "unavailable",
-    "capacity_field_errors": {
-      "injection_available_mcfd": {
-        "status": "unavailable",
-        "row": "Available Capacity",
-        "raw_value": "0]",
-        "error": "expected a whole Mcf/d value in its labeled column"
-      },
-      "injection_in_progress_mcfd": {
-        "status": "unavailable",
-        "error": "required capacity input unavailable",
-        "depends_on": [
-          "injection_operating_mcfd",
-          "injection_available_mcfd"
-        ]
-      }
-    },
-    "last_collection_utc": "2026-12-31T12:43:34Z",
+    "state": "current",
+    "last_verified_date": "2026-12-31",
+    "capacity_status": "complete",
+    "capacity_field_errors": {},
+    "last_collection_utc": "2026-12-31T20:43:34Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -24739,42 +24724,35 @@
     },
     {
       "date": "2026-12-31",
-      "collected_utc": "2026-12-31T12:43:34Z",
+      "collected_utc": "2026-12-31T20:43:34Z",
       "collector_version": "1.3",
-      "verified": false,
+      "verified": true,
       "cingsa": {
         "fetch_status": "ok",
-        "data_status": "unavailable",
-        "field_errors": {
-          "injection_available_mcfd": {
-            "status": "unavailable",
-            "row": "Available Capacity",
-            "raw_value": "0]",
-            "error": "expected a whole Mcf/d value in its labeled column"
-          },
-          "injection_in_progress_mcfd": {
-            "status": "unavailable",
-            "error": "required capacity input unavailable",
-            "depends_on": [
-              "injection_operating_mcfd",
-              "injection_available_mcfd"
-            ]
-          }
-        },
-        "source_timestamp": "2026-12-27T16:00:00",
-        "source_timestamp_utc": "2026-12-28T01:00:00Z",
-        "operational_note": "Injection Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
-        "source_age_hours": 83.7
+        "data_status": "complete",
+        "field_errors": {},
+        "source_timestamp": "2026-12-31T09:00:00",
+        "source_timestamp_utc": "2026-12-31T18:00:00Z",
+        "inventory_mcf": 7424178,
+        "inventory_delta_mcf": -22666,
+        "storage_design_mcf": 13000000,
+        "inventory_pct_of_design": 57.1,
+        "withdrawal_design_mcfd": 215000,
+        "withdrawal_facility_mcfd": 166000,
+        "withdrawal_operating_mcfd": 166000,
+        "withdrawal_available_mcfd": 143333,
+        "withdrawal_restriction_mcfd": 0,
+        "injection_design_mcfd": 225000,
+        "injection_facility_mcfd": 206320,
+        "injection_operating_mcfd": 140660,
+        "injection_available_mcfd": 140660,
+        "injection_in_progress_mcfd": 0,
+        "injection_restriction_mcfd": 65660,
+        "capacity_identity_mismatches": [],
+        "operational_note": "Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
+        "source_age_hours": 2.7
       },
       "forecast": [
-        {
-          "date": "2026-12-31",
-          "hours": 21,
-          "mean_temp_f": 14.9,
-          "min_temp_f": 13,
-          "hdd65": 50.1,
-          "modeled_demand_mmcfd": 253
-        },
         {
           "date": "2027-01-01",
           "hours": 24,
@@ -24814,17 +24792,25 @@
           "min_temp_f": 18,
           "hdd65": 45.6,
           "modeled_demand_mmcfd": 238
+        },
+        {
+          "date": "2027-01-06",
+          "hours": 22,
+          "mean_temp_f": 18.6,
+          "min_temp_f": 16,
+          "hdd65": 46.4,
+          "modeled_demand_mmcfd": 240
         }
       ],
-      "forecast_source_updated": "2026-12-31T10:46:19+00:00",
+      "forecast_source_updated": "2026-12-31T16:33:14+00:00",
       "derived": {
-        "peak_forecast_date": "2026-12-31",
-        "peak_forecast_hdd": 50.1,
-        "peak_modeled_demand_mmcfd": 253,
-        "forecast_window_demand_bcf": 1.4,
-        "storage_withdrawal_mmcfd": null,
+        "peak_forecast_date": "2027-01-06",
+        "peak_forecast_hdd": 46.4,
+        "peak_modeled_demand_mmcfd": 240,
+        "forecast_window_demand_bcf": 1.38,
+        "storage_withdrawal_mmcfd": 22.7,
         "non_cingsa_supply_mmcfd": null,
-        "days_cover_at_peak": null,
+        "days_cover_at_peak": 30.9,
         "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
       },
       "reconciliation": {
@@ -24871,35 +24857,18 @@
           "name": "cingsa_dashboard",
           "url": "https://cingsa.com/operations/PublicDashBoard.html",
           "method": "GET",
-          "fetch_status": "partial",
-          "fetched_utc": "2026-12-31T12:43:35Z",
+          "fetch_status": "ok",
+          "fetched_utc": "2026-12-31T20:43:34Z",
           "http_status": 200,
           "attempts": 1,
-          "error": "CINGSA fields unavailable: injection_available_mcfd, injection_in_progress_mcfd",
-          "sha256": "4d7fd6d7ef6eb69c803f5d4494ecbbbc8eaf3227834c7994e96b9a06a24d495b",
-          "field_errors": {
-            "injection_available_mcfd": {
-              "status": "unavailable",
-              "row": "Available Capacity",
-              "raw_value": "0]",
-              "error": "expected a whole Mcf/d value in its labeled column"
-            },
-            "injection_in_progress_mcfd": {
-              "status": "unavailable",
-              "error": "required capacity input unavailable",
-              "depends_on": [
-                "injection_operating_mcfd",
-                "injection_available_mcfd"
-              ]
-            }
-          }
+          "sha256": "4176c99b5075f28ecdfce9a2a7e058211d2212ade0518a48559b653abcbfc757"
         },
         {
           "name": "nws_hourly_forecast",
           "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-31T12:43:35Z",
+          "fetched_utc": "2026-12-31T20:43:34Z",
           "http_status": 200,
           "attempts": 1
         },
@@ -24908,56 +24877,17 @@
           "url": "https://data.rcc-acis.org/StnData",
           "method": "POST",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-31T12:43:35Z",
+          "fetched_utc": "2026-12-31T20:43:34Z",
           "http_status": 200,
           "attempts": 1
         }
       ],
       "flags": [
         "balance_unresolved",
-        "cingsa_fields_unavailable",
-        "cingsa_stale"
+        "injection_restriction_active",
+        "inventory_declined"
       ],
-      "last_published_cingsa": {
-        "fetch_status": "ok",
-        "data_status": "partial",
-        "field_errors": {
-          "injection_available_mcfd": {
-            "status": "unavailable",
-            "row": "Available Capacity",
-            "raw_value": "0]",
-            "error": "expected a whole Mcf/d value in its labeled column"
-          },
-          "injection_in_progress_mcfd": {
-            "status": "unavailable",
-            "error": "required capacity input unavailable",
-            "depends_on": [
-              "injection_operating_mcfd",
-              "injection_available_mcfd"
-            ]
-          }
-        },
-        "source_timestamp": "2026-12-27T16:00:00",
-        "source_timestamp_utc": "2026-12-28T01:00:00Z",
-        "inventory_mcf": 7531844,
-        "inventory_delta_mcf": -52117,
-        "storage_design_mcf": 13000000,
-        "inventory_pct_of_design": 57.9,
-        "withdrawal_design_mcfd": 215000,
-        "withdrawal_facility_mcfd": 166000,
-        "withdrawal_operating_mcfd": 166000,
-        "withdrawal_available_mcfd": 113883,
-        "withdrawal_restriction_mcfd": 0,
-        "injection_design_mcfd": 225000,
-        "injection_facility_mcfd": 206320,
-        "injection_operating_mcfd": 140660,
-        "injection_available_mcfd": null,
-        "injection_in_progress_mcfd": null,
-        "injection_restriction_mcfd": 65660,
-        "capacity_identity_mismatches": [],
-        "operational_note": "Injection Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
-        "source_age_hours": 83.7
-      }
+      "supersedes_unverified": "2026-12-31T12:43:34Z"
     }
   ]
 }
