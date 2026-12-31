@@ -1,0 +1,16 @@
+{
+  "blocker": "upstream",
+  "reason": "CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-31T06:15Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as \"0]\", with Compressor B down for maintenance. The collector is healthy (every scheduled gaswatch.yml run on December 30th and 31st succeeded) and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable and the days since December 27th unverified, never an inferred value. The live page discloses the source gap.",
+  "attempts": [
+    "Ran gaswatch_health.py at 2026-12-31T06:12:22Z: source freshness (77.2 hours old) and capacity fields fail upstream, every other check passes, cron run 52870847366 succeeded 5.7 hours earlier",
+    "Read the CINGSA dashboard directly at about 2026-12-31T06:15Z: Last Updated 12/27/2026 16:00, injection capacity cell 0], Compressor B maintenance note, so a dispatch would re-read the same posting",
+    "Checked the last four gaswatch.yml runs (52833496000, 52845329630, 52855904778, 52870847366): all completed with success, no collector or workflow defect to repair",
+    "cron_health.py at the same run: PASS on every scheduled workflow, Pages deployment includes latest docs and the live gas-watch bytes match main"
+  ],
+  "evidence_urls": [
+    "https://cingsa.com/operations/PublicDashBoard.html",
+    "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52870847366",
+    "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52845329630"
+  ],
+  "audit_checked_utc": "2026-12-31T06:12:22Z"
+}

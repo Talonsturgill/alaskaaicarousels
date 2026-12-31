@@ -1,0 +1,17 @@
+[PASS] live dataset: 148 daily records
+[PASS] recent calendar days: last three days accounted for
+[PASS] unverified storage stays empty: no carried-forward measurements
+[FAIL] source capacity fields valid: injection_available_mcfd, injection_in_progress_mcfd
+  Next: Inspect CINGSA's archived source. Keep affected rates unavailable; do not infer corrections.
+[FAIL] source freshness: source 2026-12-27T16:00:00 Alaska, 77.2 hours old
+  Next: Check CINGSA and its archived snapshots. Keep missing storage unverified; disclose upstream unavailability.
+[PASS] live headline agrees: last verified 2026-12-27, 57.9 percent
+[PASS] source reading published: published 2026-12-27; source 2026-12-27T16:00:00
+[PASS] source gap disclosed: source notice present
+[PASS] history chart present: chart present
+[PASS] weather forecast current: forecast age 16.2 hours
+[PASS] live modeled peak agrees: page 267, computed 267
+[PASS] observations and true-ups: available observations reconciled
+[PASS] cron is running: last run 5.7 hours ago
+[PASS] cron completed successfully: success: https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/52870847366
+GAS WATCH LIVE: FAIL
