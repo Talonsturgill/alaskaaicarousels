@@ -1,0 +1,11 @@
+{
+ "payoff_frame": "The rule's effective date, March 1st, 2027, stamped on the page over the truck idling in the cold, after the human reviewers' check marks land on the drafted text",
+ "beats": [
+  {"id": "b1", "summary": "Commenters from Alaska raised safety concerns about SCR derates in subzero weather, and 200 mg/hp-hr is the NOx upper limit in EPA's new rule.", "traces_to": ["C10", "C13", "C01"], "link_to_next": "THEREFORE"},
+  {"id": "b2", "summary": "So some commenters asked for an upper limit above 200 mg/hp-hr for engines in extreme conditions like Alaska.", "traces_to": ["C11"], "link_to_next": "BUT"},
+  {"id": "b3", "summary": "But EPA kept 200 mg/hp-hr because manufacturers already certify all their engines at or below it.", "traces_to": ["C13", "C14"], "link_to_next": "THEREFORE"},
+  {"id": "b4", "summary": "So a nonconforming maker with engines at that limit would pay $7,722 for each MY 2027 Heavy HDE.", "traces_to": ["C16"], "link_to_next": "BUT"},
+  {"id": "b5", "summary": "Yet EPA says an EPA-approved Super Intelligence chat tool helped first draft some of the rule's comment summaries.", "traces_to": ["C06", "C07"], "link_to_next": "BUT"},
+  {"id": "b6", "summary": "Still, EPA says people verified all of that content, and the rule takes effect March 1st, 2027.", "traces_to": ["C08", "C09", "C04"]}
+ ]
+}

@@ -2,8 +2,8 @@
   "run_date": "2026-12-30",
   "story": "Alaska Public Media reports Alaska has no massive data centers and no official count of small ones, among them a 20-foot-long DOT mobile data center that processes drone imagery",
   "source_fetch_summary": {
-    "webfetch_calls": 3,
-    "distinct_urls_fetched": 3,
+    "webfetch_calls": 5,
+    "distinct_urls_fetched": 5,
     "repeat_reasons": []
   },
   "claims": [
@@ -18,7 +18,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.95,
-      "notes": "Headline, byline and date read on the KTOO republication; the URL path also carries 2026/12/30. The alaskapublic.org original refuses fetches, so the KTOO copy is the fetched text. No primary document was reachable for any claim in this run; see killed and C05 notes."
+      "notes": "Fetch counts are cumulative across both passes of this run: first pass 3 calls (KTOO, dot.alaska.gov/stwddes/uas/ 404, dot.alaska.gov/uas/); second pass 2 calls (jktforak.com press page and jktforak.com/platform, both HTTP 401 Unauthorized, body not retrieved). The KTOO page was not refetched in the second pass, per the brief. No primary document was reachable for any claim in this run: the governor's campaign pages refused the fetch and the DOT&PF pages did not carry the unit. The optional Cordova Electric Cooperative page was not tried because no search named one."
     },
     {
       "id": "C02",
@@ -31,7 +31,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.93,
-      "notes": "The page says \"massive\", not \"hyperscale\". Copy should say \"massive\" or attribute \"hyperscale\" as a paraphrase. Page also says: \"Alaska has no massive data centers, like the ones you're reading about in national news\"."
+      "notes": "The page says \"massive\", not \"hyperscale\". Page also says: \"Alaska has no massive data centers, like the ones you're reading about in national news\"."
     },
     {
       "id": "C03",
@@ -57,7 +57,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.88,
-      "notes": "needs_softening true. The unit rests on the reporting alone: no DOT&PF page fetched confirms it (see C05 and killed). Attribute it, e.g. \"according to Alaska Public Media\". The page does not say the unit runs AI; never claim it does. \"20-foot\" and \"20-foot-long\" are the same figure."
+      "notes": "needs_softening true. Rests on the reporting alone; no DOT&PF page confirms it. The page does not say the unit runs AI; never claim it does."
     },
     {
       "id": "C05",
@@ -70,7 +70,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.9,
-      "notes": "This is the article's general description of data centers, not of the DOT unit. Also on the page: \"And with artificial intelligence, we need a lot more, because AI requires so much computing and data storage.\" The verbatim contains a banned word inside a straight-quoted passage, which the house rule allows; paraphrase in copy should avoid it. Two DOT&PF pages were tried for a primary on the unit: https://dot.alaska.gov/stwddes/uas/ returned 404, and https://dot.alaska.gov/uas/ describes a DOT&PF drone program (Updated 08/25/2026) but says nothing about a mobile data center, drone imagery processing or terrain models. No primary document was reachable for this story."
+      "notes": "General description of data centers, not of the DOT unit. The verbatim holds a banned word inside a straight-quoted passage, which the house rule allows; paraphrase in copy should avoid it."
     },
     {
       "id": "C06",
@@ -83,7 +83,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.85,
-      "notes": "needs_softening true. Attributed to the article; no governor's office statement was fetched. Say \"according to Alaska Public Media\" or \"the governor has called for\"."
+      "notes": "needs_softening true. The second pass tried the governor's own campaign press release (https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai) and https://www.jktforak.com/platform; both returned HTTP 401, so no primary statement was read. Attributed to the article only. Nothing fetched shows this is an order or a bill."
     },
     {
       "id": "C07",
@@ -96,7 +96,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.85,
-      "notes": "needs_softening true. Attributed to the article only."
+      "notes": "needs_softening true. Primary campaign pages returned HTTP 401; attributed to the article only."
     },
     {
       "id": "C08",
@@ -109,7 +109,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.85,
-      "notes": "needs_softening true. Attributed to the article only."
+      "notes": "needs_softening true. Primary campaign pages returned HTTP 401; attributed to the article only."
     },
     {
       "id": "C09",
@@ -122,7 +122,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.88,
-      "notes": "Title as the page gives it: deputy director for the Alaska Center for Energy and Power at the University of Alaska Fairbanks. Further verbatim: \"They could change how much power we have in our state, because they could create their own power,\" and \"or potentially expand the fiber optic connectivity.\" Use only these strings as quotes."
+      "notes": "Quote told to Alaska Public Media; attribute it so. Further verbatim: \"They could change how much power we have in our state, because they could create their own power,\" and \"or potentially expand the fiber optic connectivity.\""
     },
     {
       "id": "C10",
@@ -135,7 +135,7 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.8,
-      "notes": "needs_softening true. Preceding line: \"We're not mad at having a phone, and we're not mad at being able to FaceTime our grandparents,\" Raymond said. She appears to voice public sentiment, not her own view; the article adds she suspects AI risk concerns made data centers less popular. Do not present it as her personal opposition."
+      "notes": "needs_softening true. She voices public sentiment, not her own view. Told to Alaska Public Media."
     },
     {
       "id": "C11",
@@ -148,16 +148,26 @@
       "date_of_source": "2026-12-30",
       "fetched": true,
       "confidence": 0.82,
-      "notes": "needs_softening true. These read as the article's paraphrase of Smith, not a direct quotation; attribute as \"Smith said\" without quotation marks unless the full quoted string is confirmed. Also on the page: \"it was on private property, and there are no laws in Cordova regulating data centers.\""
+      "notes": "needs_softening true. The article's paraphrase of Smith, not a direct quotation."
     }
   ],
-  "stories_surviving": [
-    "What's going on with data centers in Alaska? (Alaska Public Media, December 30th)"
-  ],
+  "stories_surviving": [],
   "killed": [
     {
+      "claim": "The governor's own campaign statement sets out a moratorium on data centers until the state sets rules (primary claim from jktforak.com press release).",
+      "why": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai returned HTTP 401 Unauthorized; no text, no date, no verbatim."
+    },
+    {
+      "claim": "The governor's campaign platform calls for data centers to pay the full cost of their power and for local approval (primary claim from jktforak.com/platform).",
+      "why": "https://www.jktforak.com/platform returned HTTP 401 Unauthorized; no text, no date, no verbatim."
+    },
+    {
+      "claim": "Story survives the primary-source gate.",
+      "why": "No claim in this file is primary. Both governor campaign pages refused the fetch, the DOT&PF pages did not carry the unit, and no Cordova Electric Cooperative page was named by a search. Per the brief the story stays only if its key positions trace to a primary, so it dies; the eleven KTOO claims remain verified as reporting but are not enough to ship."
+    },
+    {
       "claim": "A DOT&PF primary page confirms the 20-foot mobile data center.",
-      "why": "https://dot.alaska.gov/stwddes/uas/ returned 404; https://dot.alaska.gov/uas/ describes a drone program but carries no sentence on a mobile data center, imagery processing or terrain models. Fetch cap of two DOT pages reached. The unit rests on the reporting alone."
+      "why": "https://dot.alaska.gov/stwddes/uas/ returned 404; https://dot.alaska.gov/uas/ describes a drone program but carries no sentence on a mobile data center, imagery processing or terrain models. The unit rests on the reporting alone."
     },
     {
       "claim": "Alaska has no hyperscale data centers (the word hyperscale).",

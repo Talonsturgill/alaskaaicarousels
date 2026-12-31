@@ -1,0 +1,52 @@
+{
+ "payoff_frame": "A field probe in the tundra under a radar plane's track, the counter landing on 385,000 and the paper's December 30th publication stamp, open for anyone to read.",
+ "beats": [
+  {
+   "id": "b1",
+   "summary": "Over 385,000 soil readings from Alaska and northwestern Canada now sit in one new dataset.",
+   "traces_to": [
+    "S02-C02"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b2",
+   "summary": "It took eighteen field teams from 2005 to 2024 to gather them.",
+   "traces_to": [
+    "S02-C02"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "id": "b3",
+   "summary": "Many of those readings line up in place and time with NASA ABoVE radar flights overhead.",
+   "traces_to": [
+    "S02-C03"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "id": "b4",
+   "summary": "So the authors say the data can calibrate and check airborne and satellite remote sensing algorithms.",
+   "traces_to": [
+    "S02-C04"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b5",
+   "summary": "Yet the authors say its use reaches past radar, to tuning Earth system models.",
+   "traces_to": [
+    "S02-C05"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "id": "b6",
+   "summary": "So on December 30th Scientific Data published it, open for anyone to read and reuse.",
+   "traces_to": [
+    "S02-C01"
+   ]
+  }
+ ]
+}

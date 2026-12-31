@@ -1,0 +1,24 @@
+{
+ "run_date": "2026-12-30",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "FAIL",
+ "problems": [
+  "lead s06-fnsb-moratorium: LEAD primary event is 13 day(s) old; the lead must be within 5 days. For an UPDATE, the primary event IS the new development at its own primary source"
+ ],
+ "stories": [
+  {
+   "id": "s06-fnsb-moratorium",
+   "role": "lead",
+   "ok": false,
+   "reasons": [
+    "LEAD primary event is 13 day(s) old; the lead must be within 5 days. For an UPDATE, the primary event IS the new development at its own primary source"
+   ],
+   "primary_event_age": 13
+  }
+ ],
+ "rejected": [
+  "s06-fnsb-moratorium"
+ ],
+ "eligible": []
+}

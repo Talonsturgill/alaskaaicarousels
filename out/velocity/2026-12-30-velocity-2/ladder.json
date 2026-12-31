@@ -7,6 +7,13 @@
    "platform": null,
    "detail": "claims_check FAIL: 0 primary claims; all 11 rest on Alaska Public Media's Dec 30th explainer alone (DOT&PF page has no mobile data center sentence), and nothing ties the DOT unit to AI, so the AI element is data centers in general; data center pause topic ran yesterday as 2026-12-29-velocity-2",
    "next": "replace_story"
+  },
+  {
+   "at": "2026-12-31T06:58:22Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "claims_check FAIL again after fact-checker-3 re-pass (0 primary, no DOT&PF or governor primary). Replacement candidates from run claims.json all refused by freshness_gate candidates (5 day lead rule): S04 arrowtooth ML paper 14 days old (Dec 16), S06 FNSB Ord 2026-42 13 days old (Dec 17), S05 DNR AD",
+   "next": "replace_story"
   }
  ]
 }

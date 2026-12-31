@@ -79,3 +79,27 @@ Set aside: S03 IARC ERA5 code (no AI, no numbers), S07 FDL-A landslide papers (p
 Beat energy_data_centers (the follows leader; S01 is a Cook Inlet gas decision). Hook number (required). Length
 long where the platform allows (Instagram capped at 55 words). Lever tried and its honest limit are in
 out/2026-12-30/view_choices.json.
+
+## Phase 5, treatment judgment (showrunner's call, recorded by the phase runner)
+- Treatments: 1 editorial-essayist (THE ROOM OF ONE, paper still lifes on one desk), 2 historian-of-the-future
+  (THE RETAINED FILE, a folder on a records table), 3 field-documentarian (THE CHAIN OF CUSTODY, water plus desk).
+- Winner: treatment 3. Sharpest thesis (the place to hold the record to the evidence is the next finding, not
+  this decision) and the most swipeable world: the only one that shows the whale and the water, real objects at
+  true detail, which attacks the standing artwork-craft weakness with a new medium. Feasible on akthree, aksdf
+  and a 2D wash, with the mooring honestly labelled illustrative.
+- Organs taken: from treatment 1, its slide line that the words AI and deep learning appear nowhere in DNR's
+  decision (now on 04, pending its own signed claim, proposed S01-C18) and its LIMIT 2 picture of one answer laid
+  evenly over all 15 (here the clip on 06). Treatment 2 lent nothing structural (its folder world overlaps the desk
+  frames; its opener is weaker than a count).
+- Changes to treatment 3: the mooring is labelled `ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATION` on 04,
+  where it is largest; the twine is restrained (2.5 px, bottom band only, no curls, never under type); nothing
+  says or draws DNR judging the paper; "January 19th" and "November 2028" are dropped from the slides (computed,
+  notes only) for "20 calendar days" and "valid ten years" from November 2nd, 2018; the notice number and the six
+  earlier-decision ticks are dropped (notes only); every footer uses the Anchorage view reference, so no
+  coordinate reads as the mooring's location.
+- Light deck: NOT available. brand.yaml allows one light deck per 8 runs and No.142 (snow ground) and No.140
+  (chart buff) sit inside 141 to 148. The deck is a warm mid-key silt register instead (grounds L* 17 to 38),
+  never navy or plate black, with the light carried by paper, cards, beluga and ice; 05 is the bright peak.
+- Type moved from treatment 3's Fraunces (147 shipped Fraunces) to Instrument Serif plus Bricolage plus Mono.
+- Feedback experiment: none (read_social_feedback.py returned [] after attaching the repo).
+- storyboard.md written, dossier_check PASS 9/9 (0 fails, 0 warns).
