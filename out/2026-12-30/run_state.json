@@ -9,8 +9,20 @@
   "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
   "bootstrap_note": "First bootstrap failed on a pip hash mismatch for playwright==1.63.0 (transient download); a --no-cache-dir reinstall cleared it and the second bootstrap completed.",
   "phases": {
-    "wake": {"status": "done", "artifacts": ["out/2026-12-30/plan.md", "out/2026-12-30/run_state.json"]},
-    "craft_refresh": "pending",
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/plan.md",
+        "out/2026-12-30/run_state.json"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md"
+      ],
+      "note": "2 searches, 1 fetch. One entry: the story's own object drawn in its researched form (Pharmaceutical Journal art desk, December 16th) for the artwork craft weakness; LinkedIn nothing new."
+    },
     "research": "pending",
     "claims": "pending",
     "docket": "pending",
