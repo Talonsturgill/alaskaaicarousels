@@ -1,0 +1,31 @@
+{
+  "run_date": "2026-12-30",
+  "carousel_no": 149,
+  "effort": "medium",
+  "branch": "tsturg/amazing-newton-p23q2t",
+  "date_note": "Firing woke 2026-12-31 about 06:05 UTC = 2026-12-30 21:05 AKST (Wednesday). run_guard reported CLEAR for the Anchorage date 2026-12-30; runs/2026-12-30/ does not exist.",
+  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+  "model_note": "model_guard.py passed clean (main session): nothing put back.",
+  "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+  "bootstrap_note": "First bootstrap failed on a pip hash mismatch for playwright==1.63.0 (transient download); a --no-cache-dir reinstall cleared it and the second bootstrap completed.",
+  "phases": {
+    "wake": {"status": "done", "artifacts": ["out/2026-12-30/plan.md", "out/2026-12-30/run_state.json"]},
+    "craft_refresh": "pending",
+    "research": "pending",
+    "claims": "pending",
+    "docket": "pending",
+    "gas_watch": "pending",
+    "selection": "pending",
+    "directors_room": "pending",
+    "copy": "pending",
+    "art_build": "pending",
+    "pixel_review": "pending",
+    "flow_review": "pending",
+    "assemble": "pending",
+    "scoring": "pending",
+    "ship": "pending",
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending"
+  }
+}
