@@ -56,8 +56,20 @@
       }
     },
     "selection": "done",
-    "directors_room": "pending",
-    "copy": "pending",
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/treatments/",
+        "out/2026-12-30/selection.md",
+        "out/2026-12-30/storyboard.md",
+        "out/2026-12-30/room/state.json"
+      ],
+      "note": "winner treatment 3 (chain of custody, water plus desk) + treatment 1's 'AI and deep learning appear nowhere' line (on 04, pending S01-C18) and its LIMIT 2 picture; light deck refused by ledger (No.142 inside 8), mid-key silt instead; dossier_check PASS 9/9; deck Reel room opened (lane deck, brief round); feedback experiment none ([])"
+    },
+    "copy": {
+      "status": "in_progress",
+      "note": "caption briefs out/2026-12-30/briefs/6-2-caption-director-{1,2}.md (SCENE + INVERTED PYRAMID; CONTRADICTION + PUNCH THEN PROOF); voice false"
+    },
     "art_build": "pending",
     "pixel_review": "pending",
     "flow_review": "pending",
