@@ -1,0 +1,35 @@
+[
+ {
+  "id": "smaltv2-ground-truth",
+  "headline": "385,000 ground-truth soil moisture and thaw-depth measurements from Alaska and northwestern Canada, published to check radar algorithms",
+  "summary": "Scientific Data published the dataset December 30th: over 385,000 observations from 18 field teams and 61 authors, many under NASA ABoVE radar flights, built to calibrate and validate airborne and satellite remote sensing algorithms.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "385,000",
+  "stakes": [
+   "land"
+  ],
+  "who": "Alaskans whose roads, homes and villages sit on thawing permafrost that satellite maps are checked against these ground measurements",
+  "beat": "science_climate",
+  "source_date": "2026-12-30",
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.1038/s41597-026-08314-9",
+   "what": "Scientific Data publishes the SMALTv2 soil moisture and active layer thickness dataset paper (article 2166, first online December 30th)"
+  },
+  "sources": [
+   "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "https://www.nature.com/articles/s41597-026-08314-9"
+  ],
+  "claims_from_run": [
+   "S02-C01",
+   "S02-C02",
+   "S02-C03",
+   "S02-C04",
+   "S02-C05",
+   "S02-C06"
+  ],
+  "role": "lead"
+ }
+]

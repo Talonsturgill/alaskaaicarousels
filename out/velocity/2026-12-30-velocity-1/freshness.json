@@ -1,0 +1,21 @@
+{
+ "run_date": "2026-12-30",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "smaltv2-ground-truth",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "smaltv2-ground-truth"
+ ],
+ "lead": "smaltv2-ground-truth"
+}

@@ -1,0 +1,118 @@
+{
+ "run_date": "2026-12-30",
+ "edition": "2026-12-30-velocity-1",
+ "story": "SMALTv2: Scientific Data publishes over 385,000 soil moisture and active layer thickness observations from Alaska and northwestern Canada (December 30th)",
+ "source_fetch_summary": {
+  "note": "claims carried verbatim from the nightly run fact-checker (out/2026-12-30/claims.json, S02-C01 to S02-C06); no new fetch",
+  "reused": 6
+ },
+ "claims": [
+  {
+   "id": "S02-C01",
+   "story_id": "S02",
+   "claim": "Scientific Data published the SMALTv2 soil moisture and active layer thickness dataset paper online on December 30th, 2026, as article 2166.",
+   "value": "December 30th",
+   "verbatim": "30 December 2026",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": false,
+   "notes": "Title as deposited is 'In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005\u20132024' (en dash in the source). Article number 2166, CC BY 4.0 license starting 2026-12-30. The Nature article page did not load (303 to an auth endpoint). The name 'SMALTv2' was not seen in the fetched Crossref text, so use the paper's title or 'the dataset'."
+  },
+  {
+   "id": "S02-C02",
+   "story_id": "S02",
+   "claim": "The dataset holds over 385,000 soil moisture and active layer thickness observations from 18 field teams.",
+   "value": "over 385,000 observations",
+   "verbatim": "over 385,000 soil moisture and active layer thickness observations from 18 field teams",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "needs_softening": false,
+   "notes": "Abstract. The abstract gives the span as 2005 to 2024 ('spanning 2005\u20132024')."
+  },
+  {
+   "id": "S02-C03",
+   "story_id": "S02",
+   "claim": "Many of the observations coincide in space and time with NASA ABoVE airborne synthetic aperture radar acquisitions.",
+   "value": "ABoVE airborne SAR",
+   "verbatim": "Many observations are spatially and temporally coincident with ABoVE airborne synthetic aperture radar (SAR) acquisitions",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": false,
+   "notes": "Abstract."
+  },
+  {
+   "id": "S02-C04",
+   "story_id": "S02",
+   "claim": "The authors say the dataset enables calibration and validation of airborne and satellite remote sensing algorithms.",
+   "value": "remote sensing algorithms",
+   "verbatim": "enabling calibration and validation of airborne and satellite remote sensing algorithms",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": true,
+   "notes": "The AI link is indirect. The fetched abstract says 'remote sensing algorithms' and never says machine learning or AI. Don't call this an AI dataset. 'Ground truth for satellite and AI-era permafrost mapping' is the furthest the copy should go, and only as framing."
+  },
+  {
+   "id": "S02-C05",
+   "story_id": "S02",
+   "claim": "The authors say the dataset also supports parametrization of Earth system models.",
+   "value": "Earth system models",
+   "verbatim": "parametrization of Earth system models",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "needs_softening": false,
+   "notes": "Abstract."
+  },
+  {
+   "id": "S02-C06",
+   "story_id": "S02",
+   "claim": "The paper has 61 authors, led by Miles A. Moore and Elizabeth E. Hoy.",
+   "value": "61 authors",
+   "verbatim": "Miles A. Moore, Elizabeth E. Hoy",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "source_outlet": "Crossref (Springer Nature deposit for Scientific Data)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.85,
+   "needs_softening": false,
+   "notes": "The count of 61 comes from the Crossref author array and agrees with the scout, but no single string states it. Santosh K. Panda and Trevor Kaglik are in the author list. Crossref affiliation fields are empty, so no Alaska or UAF affiliation is verified."
+  }
+ ],
+ "stories_surviving": [
+  "S02"
+ ],
+ "killed": [
+  {
+   "claim": "S02: UAF and Alaska-based authors (for example Santosh Panda and Trevor Kaglik) are among the 61.",
+   "why": "Crossref affiliation fields are empty, and the Nature page failed to load (303 to an auth endpoint), so no affiliation is verified."
+  },
+  {
+   "claim": "S02: The paper lists 43 affiliations per the Nature page.",
+   "why": "The Nature page did not load."
+  },
+  {
+   "claim": "S02: The dataset is named SMALTv2 (Soil Moisture Active Layer Thickness version 2).",
+   "why": "The name wasn't seen in the fetched Crossref record, and the Nature page failed. Unverified."
+  }
+ ]
+}
