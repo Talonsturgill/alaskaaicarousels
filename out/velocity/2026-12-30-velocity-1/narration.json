@@ -1,6 +1,6 @@
 {
  "lines": [
-  "Over three hundred eighty-five thousand Alaska soil readings, and northwestern Canada's, now sit in one new dataset.",
+  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now sit in one new dataset.",
   "But it took eighteen field teams, from two thousand five to two thousand twenty-four, to gather them.",
   "Now many of those readings line up in place and time with NASA radar flights overhead.",
   "That's why the authors say it can calibrate and check airborne and satellite remote sensing algorithms.",
@@ -8,11 +8,11 @@
   "So on December 30th, Scientific Data published it, open for anyone to read."
  ],
  "hook_options": [
-  "Over three hundred eighty-five thousand Alaska soil readings, and northwestern Canada's, now sit in one new dataset.",
-  "Over three hundred eighty-five thousand soil readings from Alaska and northwestern Canada now sit in one dataset.",
-  "Over three hundred eighty-five thousand ground readings now check the radar that maps Alaska and northwestern Canada."
+  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now sit in one new dataset.",
+  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, are now open to anyone.",
+  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now help check satellites."
  ],
- "hook_who": "Alaska",
+ "hook_who": "Alaska's",
  "hook_stake": "soil",
  "pause_before_s": [
   0,
@@ -24,5 +24,6 @@
  ],
  "voice": "Sulafat",
  "voice_mode": false,
- "pronunciations": {}
+ "pronunciations": {},
+ "fact_check": {"by": "fact-checker", "lines_sha256": "5f6e20ab5937679e59c7a913d9350c983c16829f014ca70e96c0a07f59a514b8", "open_flags": []}
 }

@@ -2,7 +2,7 @@
 
 ## Deck header
 
-- **Thesis.** One state agency's comment carried fifteen publications into the record of the 2027 Cook Inlet and Alaska Peninsula lease sales, one of them a deep learning ear for the endangered Cook Inlet belugas, and DNR's answer to all of that material together was "retained and reviewed" for the next findings, so the place to hold the record to that evidence is the next Cook Inlet best interest finding, not the December 30th decision.
+- **Thesis.** One state agency's comment carried fifteen publications into the record of the 2027 Cook Inlet and Alaska Peninsula lease sales, one of them a paper describing a deep learning framework for hearing the endangered Cook Inlet belugas, and DNR's answer to all of that material together was "retained and reviewed" for the next findings, so the place to hold the record to that evidence is the next Cook Inlet best interest finding, not the December 30th decision.
 - **PDF title (50 chars).** `Cook Inlet Lease Decision and the Beluga AI Paper` (the copywriter reconciles it into copy.json `document_title`).
 - **Honesty (binding on every frame, the caption, the Reel and the first comment).**
   1. LIMIT 1. The AI label is the paper's own (S01-C10, S01-C11), never DNR's. Slide 04 prints that the words "AI" and "deep learning" appear nowhere in DNR's decision (C10 notes, fact-checker's read of the PDF; see Pending claims).
@@ -12,7 +12,7 @@
   5. THE MOORING IS ILLUSTRATIVE. No claim gives the paper's instrument, depth or site. The hydrophone mooring is generic passive acoustic monitoring hardware with no model number, no depth readout and no location. 04, where it is largest, prints `ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATION`. No coordinates footer names a station; every footer is the Anchorage view reference.
   6. No "January 19th" and no "November 2028" anywhere: both are computed (C16 notes, C15 notes) and dossier_check fails them. The deck prints "20 calendar days" (C16) and "valid for ten years" with "November 2nd, 2018" (C14, C15). The caption room may use "around January 19th" only as the fact-checker's computed, softened form.
   7. No. 13 (July 21st) told the detector itself. The detector is background here and the news is the decision. No callback line on the slides.
-- **Arc.** 01 hook, the count that narrows (1 comment, 15 publications, one that trains a machine to hear belugas). 02 pays at once: the decision on the desk, no supplement, one timely comment from ADF&G. 03 the keepable list, the drawer of 15 with card six pinned gold. 04 the turn into the water: card six is deep learning built to hear belugas, and DNR's decision never uses the words. 05 BREATHER, the inlet at noon with one white back. 06 the honest answer: one clip around all 15, "will strengthen future decisions". 07 the keepable clock: retained and reviewed, the appeal window, the 2018 finding's ten years. 08 synthesis, pulled wide in the water: watch the next finding. 09 close, save the reading list. Temperature: cool and documentary 01 to 03, intimate and close on 04, open and bright on 05, plain and sober on 06 and 07, deep and quiet on 08, calm light on 09.
+- **Arc.** 01 hook, the count that narrows (1 comment, 15 publications, one that describes deep learning that listens for belugas). 02 pays at once: the decision on the desk, no supplement, one timely comment from ADF&G. 03 the keepable list, the drawer of 15 with card six pinned gold. 04 the turn into the water: card six describes deep learning built to hear belugas, and DNR's decision never uses the words. 05 BREATHER, the inlet at noon with one white back. 06 the honest answer: one clip around all 15, "will strengthen future decisions". 07 the keepable clock: retained and reviewed, the appeal window, the 2018 finding's ten years. 08 synthesis, pulled wide in the water: watch the next finding. 09 close, save the reading list. Temperature: cool and documentary 01 to 03, intimate and close on 04, open and bright on 05, plain and sober on 06 and 07, deep and quiet on 08, calm light on 09.
 - **Links (BUT or THEREFORE).** 01 THEREFORE 02 (what decision, what comment). 02 BUT 03 (no supplement, BUT one comment came in, holding 15). 03 THEREFORE 04 (card six is unlike the rest). 04 BUT 05 (the decision never says AI, BUT the whale it is built for is right there). 05 THEREFORE 06 (so what did the state answer). 06 BUT 07 (no supplement now, BUT "retained and reviewed" sets a later test). 07 THEREFORE 08 (watch the next finding). 08 THEREFORE 09 (save the list).
 - **Slide count rationale.** 9. One primary decision PDF (S01-C01 to C17) and one paper's Crossref record (C09 to C11), 17 usable claims. Each frame carries its own claim family: the decision and its one comment (02), the 15 listed publications (03), the paper and its authors (04), the paper's own title (05), the director's response (06), the clock (07), the ten-year finding (08). Fewer would merge the list with the paper and lose the keepable drawer; more would pad a decision with one moving part.
 - **Synthesis.** Built on treatment 3 (field-documentarian, THE CHAIN OF CUSTODY): real objects at true detail in two worlds, the water and the record, with one twine carrying the evidence across frames. Taken from treatment 1 (editorial-essayist): its slide-06 line that the words AI and deep learning appear nowhere in DNR's decision, placed on 04 with the paper, and its LIMIT 2 picture (one answer laid evenly over all 15, here the clip). Treatment 2 (historian-of-the-future, the retained file) lent nothing structural; its folder-on-a-records-table world overlaps the desk frames and its speculative opener is weaker than a count. Reasoning recorded in selection.md.
@@ -79,7 +79,7 @@
   - Desk: state-office gray steel desk top, powder-coat microtexture (roughness 0.62, procedural grain normal at 0.15), key light directional from the upper left, azimuth 135 degrees screen, elevation 38 degrees, warm #FFF1DC intensity 2.2; fill hemisphere cool #9AA3A8 at 0.45 (about 5 to 1); PCFSoft shadow map 2048, every object with a pool, cast and seam contact declared in `data-contacts`.
   - Paper: subdivided planes 64 by 80 with seeded curl (max lift 4 mm at a corner), roughness 0.88, procedural tooth normal map, letter size 0.216 by 0.279 m.
 - **Feedback experiment.** None this week (read_social_feedback.py printed "unavailable" and `[]` after the repo was attached; earlier records this week are `[]`). runs/2026-12-30/social_feedback.json is `[]` at archive.
-- **Pending claims.** One line on 04 rests on the fact-checker's read of the PDF, recorded in S01-C10's notes and selection.md LIMIT 1: the words "AI" and "deep learning" appear nowhere in DNR's decision. It carries no figure, so dossier_check can't see it. It is sent to be signed as its own claim (proposed id S01-C18, "The DNR decision's text never uses the words AI, artificial intelligence, machine learning or deep learning", source the signed decision PDF) through the deck Reel room's brief round, whose fact-checker signs every claim. If it is not signed, the sentence is cut from 04 and the body closes on the authors line; nothing else moves.
+- **Pending claims.** RESOLVED (Phase 6 step 5): S01-C18 is signed (primary, decision PDF), so the 04 line stays in the copywriter's form, DNR's decision never uses the words "AI" or "deep learning." Original note: one line on 04 rests on the fact-checker's read of the PDF, recorded in S01-C10's notes and selection.md LIMIT 1: the words "AI" and "deep learning" appear nowhere in DNR's decision. It carries no figure, so dossier_check can't see it. It is sent to be signed as its own claim (proposed id S01-C18, "The DNR decision's text never uses the words AI, artificial intelligence, machine learning or deep learning", source the signed decision PDF) through the deck Reel room's brief round, whose fact-checker signs every claim. If it is not signed, the sentence is cut from 04 and the body closes on the authors line; nothing else moves.
 
 ## Claims index
 
@@ -124,18 +124,18 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 ## SLIDE 01 COVER
 
-1. **Beat.** Hook. The count that narrows: one comment, fifteen publications, and one of them trains a machine to hear belugas. Plants: what decision, and what did the state do with it? Link out THEREFORE.
+1. **Beat.** Hook. The count that narrows: one comment, fifteen publications, and one of them describes deep learning that listens for belugas. Plants: what decision, and what did the state do with it? Link out THEREFORE.
 2. **COPY**
 - kicker `COOK INLET LEASE DECISION, DECEMBER 30TH` (S01-C01), 40 chars
 - headline line 1 `1 comment.` (S01-C06), 10 chars
 - headline line 2 `15 publications.` (S01-C08), 16 chars
-- headline line 3 `One trains a machine` (S01-C10), 20 chars
-- headline line 4 `to hear belugas.` (S01-C10), 16 chars
+- headline line 3 `One describes deep learning` (S01-C10), 27 chars (copywriter correction: check the 560 px box at the AK.fitText 84 px floor, widen the box before shrinking the type)
+- headline line 4 `that listens for belugas.` (S01-C10), 25 chars
 - tag label on the mooring `PASSIVE ACOUSTIC MONITORING` (S01-C10), 27 chars
 - counter `01 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage, gazetteer, the deck's view reference)
 - site fixture `alaskaaihq.com`
-- Headline 11 words (cover cap 12).
+- Headline 12 words (cover cap 12).
 3. **Reader takeaway.** One comment to a Cook Inlet lease decision carried fifteen publications, and one is a machine that hears belugas.
 4. **Layout map.** Kicker columns 1 to 7 (x 80 to 700), cap-top y 112. Headline columns 1 to 7, x 80 to 640, y 160 to 560, four lines at about 92 px (the first two lines the count, the last two the turn). Mooring axis at screen x 737 (columns 9 to 10), running from the float cut by the top edge (y about -80 to 180) to the anchor base at y 1265. Beluga crossing behind, body centre about (600, 594), from x about 250 to the flukes cut at the right edge. Focal point: the hydrophone cage at (737, 379), upper right third intersection. Eye path: the count, the cage, the beluga's head at about (330, 600), along its body to the flukes off right. Quiet zone: the upper-left fog field, y 100 to 570, x 60 to 660. Grid violation: the flukes break the right margin.
 4a. **Lower-third treatment.** The bottom band carries the rippled silt floor in modelled light, graded from lit #8A7D68 crests to #4B4237 troughs near the camera and swallowed by exp2 fog toward y 886, with the clump anchor half bedded at the mooring's foot casting a contact pool, the chain's lit links rising from it, the manila tag tied to the chain and the twine leaving right at y 1080.
@@ -212,7 +212,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 5. **Depth plan.** Layers: desk; drawer outer box and its cast; cork floor with a shadowed well along the near rail; 15 cards each with a pool and cast (card six lifted 6 mm with a longer, softer cast); pins; DOM card labels projected; DOM type; grain. Cues: occlusion (rails over the floor), shadow (well, pools, casts), perspective (pitch -58), scale (near row larger than far), DOF (far rail softened 1 px). Camera: pitch -58 degrees, distance 0.78 m to the drawer centre, vertical fov 38, f = 675 / tan 19 = 1960 px. Drawer 0.46 by 0.31 m by 0.06 m deep; at 0.78 m its 0.46 m width spans about 1960 x 0.46 / 0.78 = 1156 px, so it is cut by the right edge.
 6. **Continuity device state.** Camera: desk world, the drawer. Twine: enters left at y 1010 over the drawer's left rail, tied round card six's pin shank, runs along the drawer floor under row 3, leaves right at y 1120. Tease: the drawer's right rail cut.
 7. **Technique stack.** `akthree.js` scene sharing 02's desk, key and fill. Drawer: lacquered wood box (roughness 0.35, #6A4A32), cork floor (roughness 0.95, #A8916E with a noise normal 0.3, seed 14903), cards 0.076 by 0.051 m boxes 0.3 mm thick, stock #ECE6D8 roughness 0.9, each with seeded rotation within plus or minus 0.8 degrees, pins steel heads 3 mm, card six's head gold. Labels: DOM, projected to each card's centre through the camera matrix, two lines max, `AK.fitText` within 150 by 60 px. `AKPOST.grade`, `AKPOST.holdInk` on the pin head, grain 0.06.
-8. **Data-in-art mapping and sourced details.** 15 cards, one per listed publication, in the decision's order (S01-C08). Card six = Castellote et al., the beluga deep learning paper (S01-C08, C09). Row 3 ends with USFWS, a federal review, which shows the list is not only ADF&G's own work (S01-C07 note), with no sub-count printed. Sourced details: the 15 author labels, card six's position, the "consider and reassess" quote.
+8. **Data-in-art mapping and sourced details.** 15 cards, one per listed publication, in the decision's order (S01-C08). Card six = Castellote et al., the beluga paper describing a deep learning framework (S01-C08, C09, C10). Row 3 ends with USFWS, a federal review, which shows the list is not only ADF&G's own work (S01-C07 note), with no sub-count printed. Sourced details: the 15 author labels, card six's position, the "consider and reassess" quote.
 9. **Palette.** Desk #5B5850 to #47443D; drawer #6A4A32; cork #A8916E; cards #ECE6D8 with label ink #2A2622; gold pin head #FFC72C only; twine #8A5A3C. Labels #2A2622 on #ECE6D8 about 13:1.
 10. **Type spec.** Kicker as 01. Headline Instrument Serif 84 px, leading 1.04, #F2EEE6, box 760 by 190, maxLines 2. Body Bricolage 34 px as 02, max width 680. Card labels Bricolage wdth 88 wght 600 19 px (far row) to 21 px (near row), leading 1.15, #2A2622, centred on the card.
 11. **Iconography/anchor spec.** Anchor: the specimen drawer as an object. No leaders. The gold pin is the only mark that singles out card six.
@@ -228,20 +228,20 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 ## SLIDE 04 TURN
 
-1. **Beat.** The turn into the water. Inherits: what is card six? Answers: a deep learning framework built to hear Cook Inlet belugas, five of eight authors with Microsoft's AI for Good lab, and the words AI and deep learning appear nowhere in DNR's decision. Plants: the animal it listens for. Link out BUT.
+1. **Beat.** The turn into the water. Inherits: what is card six? Answers: a paper describing a deep learning framework built to hear Cook Inlet belugas, five of eight authors with Microsoft's AI for Good lab, and the words AI and deep learning appear nowhere in DNR's decision. Plants: the animal it listens for. Link out BUT.
 2. **COPY**
 - kicker `CARD SIX, MARINE MAMMAL SCIENCE 42(3)` (S01-C09), 37 chars
-- headline line 1 `Card six is` (S01-C10), 11 chars
-- headline line 2 `deep learning, built` (S01-C10), 20 chars
+- headline line 1 `Card six describes` (S01-C10), 18 chars
+- headline line 2 `deep learning built` (S01-C10), 19 chars
 - headline line 3 `to hear belugas.` (S01-C10), 16 chars
-- body `Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. The words "AI" and "deep learning" appear nowhere in DNR's decision.` (S01-C09, C10, C11, C10 notes pending S01-C18), 41 words
+- body `Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words "AI" or "deep learning."` (S01-C09, C10, C11, C18), 40 words
 - citation tag on the art `MARINE MAMMAL SCIENCE 42(3), e70213` (S01-C09), 35 chars
 - author ticks legend on the tag `MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND` (S01-C11), 43 chars, and `OTHER AFFILIATIONS`, 18 chars
 - illustration note `ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATION`, 52 chars
 - counter `04 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
 - site fixture `alaskaaihq.com`
-3. **Reader takeaway.** Card six is a deep learning tool for hearing belugas, and DNR's decision never uses those words.
+3. **Reader takeaway.** Card six is a paper describing a deep learning framework for hearing belugas, and DNR's decision never uses those words.
 4. **Layout map.** Kicker x 80 to 600, cap-top y 112. Headline x 80 to 610, y 200 to 470, three lines at about 76 px (box 530 wide so it clears the cage at x 645). Body x 80 to 600, y 500 to 900, 34 px, about 9 lines. Cage: centre (790, 675), 290 px wide (x 645 to 935), 810 px tall (y 270 to 1080). Float: the gold lower cap cut by the top edge, centre (790, -131), r 323, visible y 0 to 192, x about 470 to 1080, the kicker clear of it by construction (at y 120 the float spans x 557 to 1023 and the kicker ends at x 520 with 28 px asserted; kicker box shortened to 440 px if needed). Shackle and the release cap below the cage to y 1320. Citation tag hanging from the shackle at x 820 to 1080 (its right corner cut), y 1090 to 1230. Illustration note x 80 to 700, y 1200 to 1222. Focal point: the potted sensor inside the cage at (790, 640). Eye path: headline, body, the cage, the tag's citation, the note. Quiet zone: the fog field behind the type, x 60 to 620, y 180 to 920. Grid violation: the float crossing the top edge.
 4a. **Lower-third treatment.** The bottom band carries the cage's lower bars and hoop, the lit stainless shackle and swivel, the anodised release's top cap with its specular rim, and the manila citation tag with its author ticks hanging in the fog, all PBR at full detail, with the twine under tension on the line below the shackle.
 5. **Depth plan.** Layers: fog gradient (#5A5043 top to #3F382F); suspended silt particles (sparse, defocused, 3 depths); the line; the cage, sensor and gland (akthree, focal plane); shackle, swivel, release cap; tag; DOM type; grain. Cues: DOF (particles and the far line out of focus, the cage sharp), atmosphere (fog), occlusion (bars over the sensor), light (down-welling, specular streaks on the bars), scale (macro). Camera: position (0.30, 1.35, 1.15) m relative to the mooring axis at x +0.30 offset so the cage sits at x 790, pitch 0, vertical fov 40, f = 1855 px. Cage 0.50 m at 1.15 m: 1855 x 0.5 / 1.15 = 806 px tall; 0.18 m wide: 290 px. Float centre 1.85 m: y = 675 - 1855 x 0.5 / 1.15 = -131; r = 1855 x 0.2 / 1.15 = 323. Release top 0.95 m: y = 675 + 1855 x 0.40 / 1.15 = 1320.
@@ -267,7 +267,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 1. **Beat.** Breather. Inherits: the machine is built for belugas. Gives the reader the animal and the place, the inlet at noon, with the paper's own title. Plants: so what did the state answer? Link out THEREFORE.
 2. **COPY**
 - line 1 `The paper's title calls them endangered.` (S01-C09), 40 chars
-- line 2 `Its listening is built for complex soundscapes.` (S01-C09), 47 chars
+- line 2 `Its title sets them in complex soundscapes.` (S01-C09), 43 chars
 - place label `MOUNT SUSITNA` (gazetteer)
 - counter `05 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
@@ -366,12 +366,12 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 ## SLIDE 08
 
-1. **Beat.** Synthesis. Inherits: where to look? Answers: the next finding, not this one; the Cook Inlet finding dates to November 2nd, 2018, as supplemented, valid ten years; the 15 publications, the deep learning paper among them, are on file for the next draft. Plants: the ask. Link out THEREFORE.
+1. **Beat.** Synthesis. Inherits: where to look? Answers: the next finding, not this one; the Cook Inlet finding dates to November 2nd, 2018, as supplemented, valid ten years; the 15 publications, the beluga paper describing a deep learning framework among them, are on file for the next draft. Plants: the ask. Link out THEREFORE.
 2. **COPY**
 - kicker `WHERE TO LOOK NEXT`, 18 chars
 - headline line 1 `Watch the next finding,` (S01-C13), 23 chars
 - headline line 2 `not this one.`, 13 chars
-- body `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the deep learning paper among them, are on file to be reviewed.` (S01-C08, C10, C13, C14, C15), 40 words
+- body `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.` (S01-C08, C10, C13, C14, C15), 44 words
 - counter `08 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
 - site fixture `alaskaaihq.com`

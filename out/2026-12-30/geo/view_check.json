@@ -1,0 +1,14 @@
+{
+  "run_date": "2026-12-30",
+  "what": "Phase 7 setup: gazetteer check for the two perspective views (slides 05 and 09) and the Anchorage footer. geo_check.py supports only conicEqualArea and plan projections, so a perspective view can't be declared in window.__akMap; this file is the computed check from the gazetteer points, recomputed by the Phase 7 setup runner.",
+  "gazetteer": {
+    "Anchorage": {"gnis_id": 1398242, "lat": 61.2180556, "lon": -149.9002778},
+    "Mount Susitna": {"gnis_id": 1410444, "lat": 61.4728945, "lon": -150.7364991, "elevation_m": "1340 [design figure in storyboard, not in the gazetteer; never printed]"}
+  },
+  "camera": {"eye": "Anchorage shore, about 10 m", "hfov_deg": 30, "focal_px": 2015.3, "horizon_y": 760},
+  "computed": {"distance_km": 52.83, "bearing_deg": 302.80, "apparent_height_px_above_horizon": 42.8},
+  "slide_05": {"heading_deg": 300, "summit_x": 639, "summit_y": 717, "storyboard": "x 639, y about 717", "status": "MATCH", "label": "MOUNT SUSITNA goes on the summit at (639, about 717); the ridge spans about 566 px around it"},
+  "slide_09": {"heading_deg": 305, "summit_x": 463, "summit_y": 717, "storyboard": "summit at about x 440", "status": "CORRECT TO 463 (storyboard is 23 px off at heading 305)", "label": "unlabelled"},
+  "slide_01_footer": {"text": "61°13'N 149°54'W", "status": "MATCH (Anchorage 61.2181 N, 149.9003 W)"},
+  "no_map": "No map on any slide (storyboard STANDING ORDER), so no window.__akMap. Do not load AKGeo data on 05 or 09: a slide with geo_loaded and an undeclared place label fails qa via geo_check.deck_problems."
+}

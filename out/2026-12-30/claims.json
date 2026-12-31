@@ -2,15 +2,19 @@
   "run_date": "2026-12-30",
   "story": "S01: DNR finds no substantial new information for the 2027 Cook Inlet and Alaska Peninsula areawide lease sales, and an ADF&G-submitted deep learning beluga paper did not trigger a supplement",
   "source_fetch_summary": {
-    "webfetch_calls": 25,
+    "webfetch_calls": 26,
     "distinct_urls_fetched": 24,
     "repeat_reasons": [
       {
         "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
         "reason": "Incomplete response. The first read of the 1.7 million character agenda packet paraphrased the Planning Commission vote and the five amendments, so one targeted re-read at the same offset retrieved those sentences verbatim."
+      },
+      {
+        "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+        "reason": "Incomplete evidence for an absence claim. The text extract in out/2026-12-30/evidence/dnr_decision_166054.txt dropped formatted lines, including parts of several citation titles, so the reel sign-off on December 31st re-fetched the signed decision once and read all four rendered pages to verify S01-C18."
       }
     ],
-    "notes": "24 distinct URLs were attempted. One failed (https://www.nature.com/articles/s41597-026-08314-9 answered with a 303 to an auth endpoint and was not followed), so 23 returned content. The two DNR decision PDFs (attachment ids 166054 and 165929) came back as binary through WebFetch and were read in full from WebFetch's saved copy of that same response with the Read tool, all pages. No second request was made for either. scripts/fetch_pdf_text.py was not run because this agent has no shell tool. Not fetched, because every claim they carried was verified on another fetched page: https://aws.state.ak.us/OnlinePublicNotices/View.aspx?id=226364 (path variant, the October 23rd date is on the decision PDF and on Notices/View.aspx?id=226364), the S04 Crossref search URL (the date is on the Frontiers page), and the doi.org redirect URLs. One URL not in the findings was fetched to verify the S01 AI element, https://api.crossref.org/works/10.1111/mms.70213. These are request counts, not token counts."
+    "notes": "24 distinct URLs were attempted. One failed (https://www.nature.com/articles/s41597-026-08314-9 answered with a 303 to an auth endpoint and was not followed), so 23 returned content. The two DNR decision PDFs (attachment ids 166054 and 165929) came back as binary through WebFetch and were read in full from WebFetch's saved copy of that same response with the Read tool, all pages. In the nightly run no second request was made for either. On December 31st the reel sign-off made one targeted repeat request for attachment 166054 to verify the absence claim S01-C18 (see repeat_reasons), and read the rendered page images of all four pages. scripts/fetch_pdf_text.py was not run because this agent has no shell tool. Not fetched, because every claim they carried was verified on another fetched page: https://aws.state.ak.us/OnlinePublicNotices/View.aspx?id=226364 (path variant, the October 23rd date is on the decision PDF and on Notices/View.aspx?id=226364), the S04 Crossref search URL (the date is on the Frontiers page), and the doi.org redirect URLs. One URL not in the findings was fetched to verify the S01 AI element, https://api.crossref.org/works/10.1111/mms.70213. These are request counts, not token counts."
   },
   "claims": [
     {
@@ -131,7 +135,7 @@
       "fetched": true,
       "confidence": 0.9,
       "needs_softening": true,
-      "notes": "The count is the fact-checker's own tally of the list on pages 3 and 4. The decision never states the number, so no single string proves it, and the verbatim shows one entry. The 11 entries on page 3 are Giefer and Evers (Southwest), Middleton and Russell, Vega et al., Bernard et al., Brewer et al., Castellote et al. (AI paper), Castellote and Knoth, Giefer and Evers (Southcentral), Hollowell et al., Kumar et al. and Olnes et al. The 4 on page 4 are Boveng et al., Dutro et al., Sweeney et al. and USFWS. This tally agrees with the scout's. Suggested phrasing: 'the decision lists 15 publications'."
+      "notes": "The count is the fact-checker's own tally of the list on pages 3 and 4. The decision never states the number, so no single string proves it, and the verbatim shows one entry. The 11 entries on page 3 are Giefer and Evers (Southwest), Middleton and Russell, Vega et al., Bernard et al., Brewer et al., Castellote et al. (AI paper), Castellote and Knoth, Giefer and Evers (Southcentral), Hollowell et al., Kumar et al. and Olnes et al. The 4 on page 4 are Boveng et al., Dutro et al., Sweeney et al. and USFWS. This tally agrees with the scout's. Recounted on December 31st from the rendered page images of all four pages, 11 plus 4 is 15. Suggested phrasing: 'the decision lists 15 publications'."
     },
     {
       "id": "S01-C09",
@@ -161,7 +165,7 @@
       "fetched": true,
       "confidence": 0.93,
       "needs_softening": false,
-      "notes": "This is the AI element of S01. The DNR decision never uses 'AI', 'machine learning' or 'deep learning', so the AI label comes from the paper's own abstract and not from DNR. The verbatim keeps the publisher's Unicode hyphen in 'open-source'. date_of_source is Crossref's online date of June 7th, 2026, reported by the fetch tool from metadata date fields, so the paper is background to an in-window decision. The abstract also mentions active learning and a classifier."
+      "notes": "This is the AI element of S01. The DNR decision never uses 'AI', 'machine learning' or 'deep learning' (see S01-C18), so the AI label comes from the paper's own abstract and not from DNR. The verbatim keeps the publisher's Unicode hyphen in 'open-source'. date_of_source is Crossref's online date of June 7th, 2026, reported by the fetch tool from metadata date fields, so the paper is background to an in-window decision. The abstract also mentions active learning and a classifier. The decision lists a journal paper, so say the paper describes the framework, not that the listed publication is the framework."
     },
     {
       "id": "S01-C11",
@@ -267,6 +271,21 @@
       "confidence": 0.95,
       "needs_softening": false,
       "notes": "Page 4 footer. This applies to an appeal that the commissioner doesn't act on, for purposes of a Superior Court appeal."
+    },
+    {
+      "id": "S01-C18",
+      "story_id": "S01",
+      "claim": "The DNR decision's text never uses the words AI, artificial intelligence, machine learning or deep learning.",
+      "value": "never uses the words",
+      "verbatim": "Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "source_outlet": "Alaska DNR Division of Oil and Gas",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-30",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": true,
+      "notes": "An absence claim, so no string proves it. The verbatim is the only way the decision names the beluga paper, by its title, which carries none of the four terms. Verified on December 31st from a fresh fetch of attachment 166054 by reading the rendered images of all four pages, including the full citation titles that the text extract dropped (Giefer and Evers, Vega et al., Bernard et al., Brewer et al., Castellote et al., Castellote and Knoth, Kumar et al., Olnes et al., Boveng et al., Sweeney et al.), plus the letterhead, decision tables, Director's Response, Decision and appeal footer. None of the four terms appears as a word. 'AI' was checked as a whole word, so letter runs inside other words do not count, and Sweeney et al.'s 'new analytical methods' is not one of the terms. Hedges: the claim covers the decision's own text, not the documents it lists, and it says nothing about what DNR thought of the paper. DNR never judged the AI paper (S01-C12 notes). 'Will strengthen future decisions' and 'retained and reviewed' cover all of ADF&G's material together. Write 'the decision never uses the words', never 'DNR ignored the AI' or 'DNR rejected the AI paper'."
     },
     {
       "id": "S02-C01",

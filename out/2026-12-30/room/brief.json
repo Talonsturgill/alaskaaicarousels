@@ -1,0 +1,154 @@
+{
+  "producer": "velocity-producer-1",
+  "lane": "deck",
+  "edition": "2026-12-30",
+  "proposition": "One Fish and Game comment brought fifteen publications, one of them describing a deep learning beluga listener, into the state's 2027 Cook Inlet lease decision, and the state filed all of it for the next finding without a supplement.",
+  "viewer": "An Alaskan on LinkedIn or Instagram who follows Cook Inlet energy and the belugas, has heard of AI wildlife tools, and has never read a DNR lease decision.",
+  "payoff_frame": "The retained file. The whole clipped stack of fifteen goes into the file box for the next Cook Inlet finding, held 0.7 s after the pause, the beluga's white back in the silt behind it.",
+  "mandatories": [
+    "LIMIT 1: the AI label is the paper's own (S01-C10, S01-C11), never DNR's; the decision never uses the words (S01-C18).",
+    "LIMIT 2: 'will strengthen future decisions' and 'retained and reviewed' (S01-C12, S01-C13) cover the whole ADF&G comment together; nothing says or draws DNR judging, weighing, reviewing or rejecting the beluga paper or AI.",
+    "Never 'the sales go ahead'; the 2027 sales stay on the existing findings with no supplement (S01-C03).",
+    "'Fifteen publications' is the fact-checker's tally, said as 'the decision lists fifteen' (S01-C08); no sub-count of beluga papers.",
+    "No 'January 19th' and no '2028' as stated facts (computed, S01-C15, S01-C16 notes).",
+    "The hydrophone mooring is illustrative and never called the study's.",
+    "The detector is background (No.13, July 21st); the news is the December 30th decision.",
+    "No first person, no colons, dashes or semicolons, no banned words; Sulafat voice."
+  ],
+  "target_runtime_s": 34,
+  "claims": [
+    {
+      "id": "S01-C01",
+      "text": "Alaska DNR's Division of Oil and Gas issued a Decision of No Substantial New Information for the 2027 Alaska Peninsula and Cook Inlet areawide lease sales dated December 30th, 2026.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "December 30, 2026 Decision of No Substantial New Information 2027 Alaska Peninsula and Cook Inlet Areawide Lease Sales"
+    },
+    {
+      "id": "S01-C02",
+      "text": "The decision is signed by Haley Paine, Director of the Division of Oil and Gas.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "Haley Paine Director, Division of Oil and Gas"
+    },
+    {
+      "id": "S01-C03",
+      "text": "The director found that no substantial new information was received to justify a supplement to either the Alaska Peninsula or the Cook Inlet areawide final best interest finding.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "The director finds that no substantial new information was received in response to the CFNI to justify a supplement to the Alaska Peninsula Areawide Final Best Interest Finding or the Cook Inlet Areawide Final Best Interest Finding."
+    },
+    {
+      "id": "S01-C04",
+      "text": "The Division of Oil and Gas issued its Call for New Information on the 2027 sales on September 23rd, 2026.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "On September 23, 2026, the DO&G issued a CFNI regarding the 2027 Alaska Peninsula and Cook Inlet areawide oil and gas lease sales."
+    },
+    {
+      "id": "S01-C05",
+      "text": "The submission period for new information ended on October 23rd, 2026.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "The submission period ended on October 23, 2026."
+    },
+    {
+      "id": "S01-C06",
+      "text": "The division received one timely comment in response to the Call for New Information.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "In response to the CFNI, the DO&G received one timely comment."
+    },
+    {
+      "id": "S01-C07",
+      "text": "The one timely comment came from the Alaska Department of Fish and Game, which asked the division to consider new ADF&G publications.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "ADF&G commented that DO&G should consider and reassess new ADF&G publications that are publicly available in a number of documents that referenced the Cook Inlet and Alaska Peninsula Lease Sale Areas."
+    },
+    {
+      "id": "S01-C08",
+      "text": "The decision lists 15 publications cited in the ADF&G comment.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "Castellote, M., Dodhia, R., Ruiz, D., Miao, Z., Arbelaez, P., Gill, V., ... & Lavista Ferres, J. M. (2026)."
+    },
+    {
+      "id": "S01-C09",
+      "text": "One of the cited publications is Castellote and colleagues, 'Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes', Marine Mammal Science 42(3), e70213.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "Castellote, M., Dodhia, R., Ruiz, D., Miao, Z., Arbelaez, P., Gill, V., ... & Lavista Ferres, J. M. (2026). Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes. Marine Mammal Science, 42(3), e70213."
+    },
+    {
+      "id": "S01-C10",
+      "text": "The beluga paper's abstract describes an open-source deep learning framework for passive acoustic monitoring of the Cook Inlet beluga population.",
+      "source_url": "https://api.crossref.org/works/10.1111/mms.70213",
+      "quote": "an open\u2010source deep learning framework designed to improve robustness, adaptability, and domain generalization of PAM analyses for this population"
+    },
+    {
+      "id": "S01-C11",
+      "text": "Five of the beluga paper's eight authors are listed with the Microsoft AI for Good Research Lab in Redmond, Washington.",
+      "source_url": "https://api.crossref.org/works/10.1111/mms.70213",
+      "quote": "Microsoft AI for Good Research Lab  Redmond Washington USA"
+    },
+    {
+      "id": "S01-C12",
+      "text": "DNR said the information ADF&G provided will strengthen future decisions but does not justify a supplement to the most recent best interest findings.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "This information provided will strengthen future decisions but does not provide substantial information that justifies a supplement to the most recent best interest findings."
+    },
+    {
+      "id": "S01-C13",
+      "text": "DNR said the information will be retained and reviewed when the division begins drafting new best interest findings for the Cook Inlet and Alaska Peninsula sales.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "This information will be retained and reviewed when DO&G begins drafting new best interest finding for the Cook Inlet and Alaska Peninsula Areawide Lease Sales."
+    },
+    {
+      "id": "S01-C14",
+      "text": "The Cook Inlet Areawide Final Finding of the Director is dated November 2nd, 2018.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "November 2, 2018 Final Finding of the Director"
+    },
+    {
+      "id": "S01-C15",
+      "text": "A written best interest finding for areawide lease sales is valid for ten years from issuance.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "A written best interest finding for areawide lease sales is valid for ten years from the date of issuance."
+    },
+    {
+      "id": "S01-C16",
+      "text": "An appeal of the decision must be received by the DNR Commissioner within 20 calendar days after issuance.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "Any appeal must be received within 20 calendar days after the date of issuance of this decision"
+    },
+    {
+      "id": "S01-C17",
+      "text": "If the commissioner does not act on an appeal within 30 days, the decision becomes a final administrative order on the 31st day after issuance.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "this decision becomes a final administrative order and decision on the 31st day after issuance"
+    },
+    {
+      "id": "S01-C18",
+      "text": "The DNR decision's text never uses the words AI, artificial intelligence, machine learning or deep learning.",
+      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+      "quote": "NEW, PROPOSED: an absence claim, so no verbatim string proves it. The fact-checker signs it from a full read of all four pages of the signed decision PDF (S01-C10 notes already record that the decision never uses 'AI', 'machine learning' or 'deep learning').",
+      "status": "proposed, needs the fact-checker's signature"
+    }
+  ],
+  "fact_check": {
+    "by": "fact-checker",
+    "signed": [
+      "S01-C01",
+      "S01-C02",
+      "S01-C03",
+      "S01-C04",
+      "S01-C05",
+      "S01-C06",
+      "S01-C07",
+      "S01-C08",
+      "S01-C09",
+      "S01-C10",
+      "S01-C11",
+      "S01-C12",
+      "S01-C13",
+      "S01-C14",
+      "S01-C15",
+      "S01-C16",
+      "S01-C17",
+      "S01-C18"
+    ],
+    "open_flags": []
+  }
+}

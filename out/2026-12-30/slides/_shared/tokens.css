@@ -1,0 +1,36 @@
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}

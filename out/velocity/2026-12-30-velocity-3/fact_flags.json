@@ -1,0 +1,33 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-30-velocity-3",
+ "signed": false,
+ "premortem": "a viewer wrote in to say the number was wrong, because 200 mg/hp-hr is not the emission limit in the new rule, only the NCP upper limit, and the rule never says Alaskans as a whole fear anything",
+ "flags": [
+  {
+   "id": "f1",
+   "rubric": "FACT",
+   "where": "line 1",
+   "line": "Alaskans fear subzero derates, and two hundred milligrams is the limit in EPA's new diesel rule.",
+   "problems": [
+    "\"Alaskans fear\" widens the source. C10 says only \"Commenters from Alaska described concerns about safety of SCR-related derates when operating equipment and trucks in subzero weather.\" That is EPA summarizing some commenters. It is not a statement about Alaskans in general.",
+    "\"the limit\" reads as the emission limit or standard. C13 says \"the EPA is finalizing the upper limit for NOX for this NCP rule at 200 mg/hp-hr, which is the level of the NOX standard that applies to MYs 2026 and earlier heavy-duty engines.\" 200 is the NCP upper limit and never the MY 2027 standard, so the line has to say \"upper limit\"."
+   ],
+   "evidence": "C10 verbatim: \"Commenters from Alaska described concerns about safety of SCR-related derates\". C13 verbatim: \"finalizing the upper limit for NOX for this NCP rule at 200 mg/hp-hr\"",
+   "corrected_line": "Alaska commenters fear derates, and two hundred milligrams is the upper limit in EPA's new diesel rule.",
+   "corrected_word_count": 17,
+   "corrected_claim_ids": ["C10", "C13"],
+   "build_notes": "The number run starts at word 6, so hook_concrete_noun still holds. If the line ships, also set lines[0] and hook_options[0] to it, set hook_who to \"Alaska commenters\" and hook_stake to \"derates\" so H3 finds them in the first 9 tokens, run the --film lint again and ask for a new signature on the new lines_sha256. The handoff's sha 6edd4295... is for the old lines and is void."
+  }
+ ],
+ "lines_checked_ok": {
+  "2": "C11. Some commenters asked for above 200 for extreme conditions like Alaska.",
+  "3": "C13 and C14. Makers certify all engines at or below 200. \"kept\" is consistent with C17, since the proposal used the same limit.",
+  "4": "C16. $7,722 per MY 2027 Heavy HDE, paid by a nonconforming manufacturer (the maker) at the 200 upper limit. On screen, keep PER HEAVY ENGINE (MY 2027) and never call it a fine on truckers.",
+  "5": "C06. Only some comment summaries were drafted with help from the EPA-approved SI chat tool. That is writing help only, consistent with C07 and C09.",
+  "6": "C08 (attributed to EPA) and C04 (March 1st, 2027). Four amendatory instructions take effect earlier, and the line leaves them out without contradicting them."
+ },
+ "soft_spots": [
+  "Spoken \"two hundred milligrams\" omits per horsepower-hour. On screen it must read 200 mg/hp-hr NOx UPPER LIMIT."
+ ]
+}

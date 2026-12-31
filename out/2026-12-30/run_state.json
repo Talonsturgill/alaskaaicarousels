@@ -68,9 +68,12 @@
     },
     "copy": {
       "status": "in_progress",
-      "note": "caption briefs out/2026-12-30/briefs/6-2-caption-director-{1,2}.md (SCENE + INVERTED PYRAMID; CONTRADICTION + PUNCH THEN PROOF); voice false"
+      "note": "caption briefs out/2026-12-30/briefs/6-2-caption-director-{1,2}.md (SCENE + INVERTED PYRAMID; CONTRADICTION + PUNCH THEN PROOF); voice false; step 3: A (director-1) caption_check PASS, B (director-2) FAIL variety (CONTRADICTION 12-23) and rests on pending S01-C18; critic brief briefs/6-3-caption-critic-1.md"
     },
-    "art_build": "pending",
+    "art_build": {
+      "status": "pending",
+      "setup": "engine render+GL check OK (scratch), modules aksdf/akthree/akpost.grade+holdInk/AK.grainTile/AK.fitText present, gazetteer view check out/2026-12-30/geo/view_check.json (05 summit x 639 match; 09 summit x 463 not 440)"
+    },
     "pixel_review": "pending",
     "flow_review": "pending",
     "assemble": "pending",
