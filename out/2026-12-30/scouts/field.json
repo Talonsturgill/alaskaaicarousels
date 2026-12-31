@@ -1,0 +1,131 @@
+{
+  "beat": "Field AI, robotics & national-with-AK-teeth [field] (Beat E, run 2026-12-30, No.149)",
+  "stories": [
+    {
+      "story_title": "BACKGROUND ONLY: Alaska DOT&PF runs a 20-foot mobile data center that processes drone imagery into terrain models",
+      "summary_2_sentences": "Alaska Public Media's December 30th data center explainer by Hannah Flor counts a 20-foot-long mobile data center at the Alaska Department of Transportation, which processes drone imagery and builds terrain models, among the state's small, unofficially counted data centers. The article is a roundup, and it gives no date, procurement record or specification for the unit.",
+      "why_it_matters_to_alaskans": "It is the only concrete state-owned field compute asset tied to drones that the feeds surfaced tonight. If DOT&PF's procurement or ARROW/SOAR records date it, it could become a real object the deck can draw.",
+      "the_numbers": [
+        {"value": "20 feet", "what": "length of the DOT mobile data center that processes drone imagery and creates terrain models", "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/"}
+      ],
+      "visual_potential": "A shipping-container-scale trailer drawn at true scale against a drone survey footprint and the terrain mesh it outputs. Needs the DOT&PF spec sheet first.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/", "outlet": "KTOO / Alaska Public Media", "pub_date": "2026-12-30", "author": "Hannah Flor", "primary_source": false}
+      ],
+      "confidence": "low",
+      "is_in_window": false,
+      "background_context": true
+    },
+    {
+      "story_title": "BACKGROUND ONLY: EPA's December 29th heavy-duty engine final rule says it used 'Super Intelligence' to draft, and names Alaska only through commenters",
+      "summary_2_sentences": "EPA's final rule FR Doc. 2026-26458 (91 FR 87508, published December 29th, docket EPA-HQ-OAR-2026-0728, effective March 1st, 2027, with four amendatory instructions effective December 29th) says in Section I.G that an EPA-approved SI chat tool helped write some comment summaries, draft responses and draft preamble text, and that people reviewed and verified that material. Alaska appears only because commenters argued that a NOx limit above 200 mg/hp-hr would help diesel reliability in harsh conditions such as Alaska. EPA kept the 200 mg/hp-hr limit anyway.",
+      "why_it_matters_to_alaskans": "The Alaska link is a commenter's argument, not a provision. It fails the beat's provable-Alaska-impact test, so it can't count toward the minimum.",
+      "the_numbers": [
+        {"value": "200 mg/hp-hr", "what": "NOx upper limit EPA finalized despite Alaska harsh-conditions comments", "source_url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[document_numbers][]=2026-26458&fields[]=excerpts&fields[]=title"},
+        {"value": "253 pages", "what": "length of the final rule", "source_url": "https://www.federalregister.gov/api/v1/documents/2026-26458.json"}
+      ],
+      "visual_potential": "Weak: a document stack with one SI-drafted section flagged.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.federalregister.gov/documents/full_text/text/2026/12/29/2026-26458.txt", "outlet": "Federal Register", "pub_date": "2026-12-29", "author": "Environmental Protection Agency", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json", "why": "Keyless and fetches fine. It is the only way to see the next day's documents, such as the still-unpublished FAA Part 108, a day early. Article pages on federalregister.gov 302 to unblock.federalregister.gov, but the API JSON and the /documents/full_text/text/ routes work."},
+    {"url": "https://www.federalregister.gov/public-inspection/raw_text/202/626/646.txt", "why": "Pattern for the readable raw text of public-inspection documents (raw_text_url from the API), which sidesteps the PDF hole."},
+    {"url": "https://dot.alaska.gov/comm/pressbox/", "why": "DOT&PF press index with ANC and FAI airport releases. Worth adding as a field feed: aviation and drone (ARROW/SOAR) announcements land here."},
+    {"url": "https://www.petroleumnews.com/", "why": "A weekly North Slope trade index (issue of December 20th) with headlines readable without a login. Add it as a field-beat feed for oil and gas and seismic permits."},
+    {"url": "https://zenodo.org/records/23175112", "why": "UAF ACEP (Vanessa Raymond) data center conversation guide, linked from the December 30th Alaska Public Media explainer. Possible primary source for other beats."}
+  ],
+  "searches_used": 20,
+  "queries": [
+    "Alaska drone December 2026 FAA waiver delivery village",
+    "North Slope Hilcorp ConocoPhillips robot autonomous inspection AI December 2026",
+    "Alaska mining exploration artificial intelligence announces December 2026",
+    "University of Alaska Fairbanks ACUASI drone flight December 2026",
+    "Alaska wildlife survey machine learning caribou moose bears study published December 2026",
+    "Alaska Department of Fish and Game drone OR AI survey count December 2026",
+    "\"Alaska\" Army OR Air Force drone counter-UAS exercise JBER Eielson December 2026",
+    "Alaska Airlines AI announces December 2026",
+    "Alaska oil gas AI data \"December 29, 2026\" OR \"December 28, 2026\" OR \"December 30, 2026\"",
+    "Alaska drone program grant awarded tribe borough December 2026",
+    "Alaska Native corporation subsidiary awarded contract artificial intelligence autonomous December 2026",
+    "Waymo Alaska winter testing Fairbanks Anchorage update December 2026",
+    "Alaska \"machine learning\" OR \"deep learning\" permafrost OR sea ice OR glacier paper published December 2026",
+    "FAA Alaska weather cameras visibility estimation image analytics VEIA 2026",
+    "Alaska wildfire AI detection cameras Division of Forestry contract 2026",
+    "site:usgs.gov Alaska \"machine learning\" OR \"deep learning\" OR drone 2026 publication December",
+    "\"Super Intelligence\" OR \"artificial intelligence\" Alaska federal agency notice December 30 2026",
+    "Anduril OR \"Shield AI\" OR \"Skydio\" Alaska contract test Arctic December 2026",
+    "Alaska robot OR robotics OR autonomous school district university deploys \"December 2026\""
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.ktoo.org/feed/ (offset 100000)",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/",
+    "https://www.akbizmag.com/feed/ (offset 100000)",
+    "https://alaskabeacon.com/feed/",
+    "https://www.adn.com/arc/outboundfeeds/rss/?outputType=xml",
+    "https://www.arctictoday.com/feed/",
+    "https://www.uaf.edu/news/",
+    "https://www.gi.alaska.edu/news",
+    "https://acuasi.alaska.edu/news",
+    "https://dot.alaska.gov/comm/pressbox/",
+    "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+    "https://www.adfg.alaska.gov/index.cfm?adfg=pressreleases.main",
+    "https://www.petroleumnews.com/",
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/Search.aspx?keywords=drone",
+    "https://www.federalregister.gov/api/v1/documents.json (Alaska + drone|unmanned|AI|ML|autonomous|Super Intelligence, since 2026-12-16)",
+    "https://www.federalregister.gov/api/v1/documents.json (Alaska, since 2026-12-29)",
+    "https://www.federalregister.gov/api/v1/documents.json (\"unmanned aircraft\", since 2026-12-22)",
+    "https://www.federalregister.gov/api/v1/documents.json (\"artificial intelligence\" | \"Super Intelligence\", since 2026-12-24)",
+    "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json (both halves)",
+    "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/10/2026",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=story&hitsPerPage=30"
+  ],
+  "nothing_new": {
+    "searched": 19,
+    "queries": [
+      "Alaska drone December 2026 FAA waiver delivery village",
+      "North Slope Hilcorp ConocoPhillips robot autonomous inspection AI December 2026",
+      "Alaska mining exploration artificial intelligence announces December 2026",
+      "University of Alaska Fairbanks ACUASI drone flight December 2026",
+      "Alaska wildlife survey machine learning caribou moose bears study published December 2026",
+      "Alaska Department of Fish and Game drone OR AI survey count December 2026",
+      "\"Alaska\" Army OR Air Force drone counter-UAS exercise JBER Eielson December 2026",
+      "Alaska Airlines AI announces December 2026",
+      "Alaska oil gas AI data \"December 29, 2026\" OR \"December 28, 2026\" OR \"December 30, 2026\"",
+      "Alaska drone program grant awarded tribe borough December 2026",
+      "Alaska Native corporation subsidiary awarded contract artificial intelligence autonomous December 2026",
+      "Waymo Alaska winter testing Fairbanks Anchorage update December 2026",
+      "Alaska \"machine learning\" OR \"deep learning\" permafrost OR sea ice OR glacier paper published December 2026",
+      "FAA Alaska weather cameras visibility estimation image analytics VEIA 2026",
+      "Alaska wildfire AI detection cameras Division of Forestry contract 2026",
+      "site:usgs.gov Alaska \"machine learning\" OR \"deep learning\" OR drone 2026 publication December",
+      "\"Super Intelligence\" OR \"artificial intelligence\" Alaska federal agency notice December 30 2026",
+      "Anduril OR \"Shield AI\" OR \"Skydio\" Alaska contract test Arctic December 2026",
+      "Alaska robot OR robotics OR autonomous school district university deploys \"December 2026\""
+    ],
+    "statement": "searched 19 queries, found nothing new. I ran 19 WebSearch queries and fell back to the keyless routes: three of the brief's feeds plus five more outlets, five agency news pages, the state Online Public Notices, four Federal Register API pulls, public inspection, the NSF awards API and HN Algolia. None of it turned up a field-beat story (aviation, land drones, oil and gas, mining, wildlife or robotics) with a primary event on or after December 16th that is both on the beat and not already covered. Federal Register hits in the window were already taken (No.142 NMFS drone seal rule, No.145 BSEE OT rule, No.147 DOE bulk-power rule, No.148 observer fee) or already posted (the BLM OHV unmanned-vehicle rule, posted December 24th and 25th). FAA Part 108 is still not in the Federal Register or on public inspection as of December 31st's list. Zero fresh stories qualify, so the field beat contributes no lead tonight."
+  },
+  "dead_ends": [
+    "Search cap reached: 20 WebSearch calls by my count, though the queries list above holds 19, so the count may be off by one. After the cap I worked by WebFetch only.",
+    "https://www.miningstockeducation.com/2026/12/geomorphic-ai-seeks-joint-venture-partner-for-kisa-golden-dyke-gold-project-in-southwest-alaska/ returned HTTP 403. This December 2026 listing (Geomorphic AI seeks a JV partner for Kisa-Golden Dyke, 5,088 ha, 80 state claims) could be an UPDATE of No.92 (October 21st), but I could not read it or date it at a primary source. Find Geomorphic AI's own release.",
+    "https://www.miningnewsnorth.com/search/AI returned HTTP 403.",
+    "federalregister.gov article and public-inspection HTML pages 302 to https://unblock.federalregister.gov/. Workaround that worked: the API JSON plus the raw_text_url and /documents/full_text/text/ routes.",
+    "https://www.federalregister.gov/api/v1/public-inspection-documents/search.json returned 404. Workaround: current.json read in two offsets.",
+    "https://www.blm.gov/media/news-releases/alaska returned 404, and https://www.fws.gov/press-release?region=Alaska rendered no listings. BLM and FWS Alaska newsrooms were not reachable this way.",
+    "https://www.dvidshub.net/search/?q=alaska+unmanned rendered empty, so 11th Airborne and JBER drone releases were not reachable by WebFetch.",
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/Search.aspx?keywords=drone ignores the keyword and returns the latest 100 notices. I scanned all 100 from December 18th to 30th: none is AI, drone or robotics on this beat.",
+    "Online Public Notice 226377 (Health, Person Centered Transportation Pilot Project RFP, December 30th): the RFP itself is a PDF attachment. The notice page mentions no AI or autonomy. Not pursued (PDF, no HTML rendering found).",
+    "Petroleum News December 20th items (SAExploration ANWR-adjacent seismic permit, DNR application December 8th, notice December 9th, about 24 sq mi; AIDEA delays its 550 sq mi ANWR seismic to winter 2027-28 on December 15th) carry no AI or robotics content, so I did not use them."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "beat": "Community signal [community]",
+  "stories": [
+    {
+      "story_title": "UPDATE of No.125: Fairbanks Assembly sets January 14th public hearing on data center moratorium Ordinance 2026-42",
+      "summary_2_sentences": "At its December 17th regular meeting, the Fairbanks North Star Borough Assembly approved a consent agenda 7 to 0 that included item 18.c, Ordinance 2026-42 ('An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers', sponsored by Mayor Hopkins and Assemblymember Armstrong). The approval refers the ordinance to the Committee of the Whole on January 7th, 2027 and advances it to a public hearing on January 14th, 2027, where citizens testify before the final vote.",
+      "why_it_matters_to_alaskans": "This is the moratorium the Planning Commission recommended in November. It now has fixed dates for public testimony and a final vote, so Interior residents, GVEA members and developers know exactly when the borough's data center pause will be decided.",
+      "the_numbers": [
+        {"value": "7-0", "what": "vote approving the agenda and consent agenda (motion by Brett Rotermund, second by Kristan Kelly), which carried Ordinance 2026-42 as consent item 18.c", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364"},
+        {"value": "January 7th, 2027", "what": "referral to the Committee of the Whole", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "January 14th, 2027", "what": "public hearing date for Ordinance 2026-42", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "7 attachments", "what": "the packet item carries the ordinance, staff report, staff presentation, Planning Commission recommendation memo, public comments to the Planning Commission (as of 2026-11-16), November 10th Planning Commission minutes and an urge memorandum", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364"}
+      ],
+      "visual_potential": "A procedural timeline from Mayor Hopkins's October proposal through the November Planning Commission vote and the December 17th introduction to the January 7th and January 14th dates, with the vote ahead left blank. FNSB zoning districts are available keyless from the borough ArcGIS REST route in config/sources.yaml if the art wants the map the moratorium would cover.",
+      "primary_event": {"kind": "vote", "date": "2026-12-17", "url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364", "what": "FNSB Assembly approved its consent agenda 7-0, introducing Ordinance 2026-42 (large scale data center moratorium) and advancing it to a January 14th, 2027 public hearing"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364", "outlet": "FNSB CivicClerk meeting record (Regular Assembly Meeting, agendaId 5364)", "pub_date": "2026-12-21", "author": "FNSB Clerk's Office", "primary_source": true},
+        {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "outlet": "FNSB Assembly agenda, December 17th, 2026", "pub_date": "2026-12-10", "author": "FNSB Clerk's Office", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "DNR grants Cordova Telecom a 30-year subsea fiber easement, Juneau to Cordova through four Southeast towns",
+      "summary_2_sentences": "An Online Public Notice published December 21st reports that the Division of Mining, Land and Water granted Cordova Telecom Cooperative (ADL 109504) a 30-year public utility easement under AS 38.05.850 for the FISH in SEAK subsea fiber cable. The easement covers about 1,920 acres of state tide and submerged land from Juneau through Gustavus, Hoonah, Pelican and Yakutat to Cordova, and appeals are due within 20 calendar days.",
+      "why_it_matters_to_alaskans": "This is the state land decision for terabit-class fiber to Pelican, which has no service, and to three other Southeast towns. It also adds a backup path for Alaska's network. Connectivity is one of the three inputs ACEP's Vanessa Raymond lists for any data center (KTOO, December 30th), so the cable bears on where Alaska could host compute. The AI link is indirect: the notice mentions neither AI nor data centers.",
+      "the_numbers": [
+        {"value": "30 years", "what": "term of the public utility easement", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296"},
+        {"value": "about 1,920 acres", "what": "state tide and submerged land in the easement, under Saginaw Channel, Lynn Canal, Icy Strait, Cross Sound, Yakutat Bay and Orca Inlet", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296"},
+        {"value": "20 calendar days, $200 fee", "what": "appeal window and fee; only people who commented on time may appeal", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296"},
+        {"value": "560 miles", "what": "FISH in SEAK length, Cordova to Juneau (FISH West, Cordova to Seward, is 171 miles)", "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"},
+        {"value": "$35 million", "what": "USDA ReConnect grant, alongside more than $12 million from GCI and $12 million matched by Cordova Telecom", "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"},
+        {"value": "2027", "what": "expected deployment year", "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"}
+      ],
+      "visual_potential": "A route map along the Gulf of Alaska and Inside Passage coast: Juneau, Gustavus, Hoonah, Pelican, Yakutat and Cordova as landings, with the six named waterways labeled from the gazetteer. The cable itself is a real object to draw: an armored submarine fiber cross-section. Xtera is the system vendor, and its January 2026 announcement may carry specs.",
+      "primary_event": {"kind": "decision", "date": "2026-12-21", "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296", "what": "Alaska DNR Division of Mining, Land and Water notice of decision granting Cordova Telecom Cooperative a 30-year public utility easement (ADL 109504) for a submerged fiber optic cable; the signing date is not on the notice page, which was published December 21st"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296", "outlet": "State of Alaska Online Public Notices (DNR DMLW)", "pub_date": "2026-12-21", "author": "Alaska DNR Division of Mining, Land and Water", "primary_source": true},
+        {"url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/", "outlet": "Alaska Business", "pub_date": "2025-12-03", "author": "not listed", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Petersburg adopts a nine-month data center moratorium, 5 to 2 (background, vote before window)",
+      "summary_2_sentences": "On December 14th, the Petersburg Borough Assembly adopted Ord-2026-24A 5 to 2 (Marsh and Mayor Lynn opposed). It freezes permits for all data centers, on-grid and off-grid, through September 30th, 2027, and a motion to go back to the narrower original failed 4 to 3. Mazzella Alaska's plan for the former Ocean Beauty cannery, which has an existing 2 MW grid feed, is the only project affected, and the borough plans a data center town hall in late February 2027.",
+      "why_it_matters_to_alaskans": "This is the first Southeast borough to adopt a full freeze. Its staff found that Alaska has no permanent data center ordinance to copy, so whatever Petersburg drafts may become the template. The vote is dated December 14th, two days before the 14 day window, so this is background only. It is also an update of No.123.",
+      "the_numbers": [
+        {"value": "5-2", "what": "final adoption vote, December 14th", "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"},
+        {"value": "September 30th, 2027", "what": "moratorium expiry", "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"},
+        {"value": "2 MW", "what": "existing grid feed at the Mazzella Alaska waterfront site", "source_url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/"}
+      ],
+      "visual_potential": "A vote tally of 5 against 2 and a nine-month calendar bar to September 30th, 2027.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.ktoo.org/2026/12/28/petersburg-borough-assembly-adopts-data-center-moratorium/", "outlet": "KTOO (KFSK, Olivia Rose)", "pub_date": "2026-12-28", "author": "Olivia Rose", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/", "outlet": "KTOO / Alaska Public Media", "pub_date": "2026-12-30", "author": "Hannah Flor", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/<agendaId>", "why": "Returns structured agenda items with motions, movers and per-member votes as JSON (for example agendaId 5364 for December 17th). It is the vote record itself, whereas GetMeetingFileStream gives only the agenda text. Find the agendaId through /v1/Events?$filter=startDateTime ge ..."},
+    {"url": "https://aws.state.ak.us/OnlinePublicNotices/Feeds/RSS.aspx", "why": "Answered WebFetch cleanly on 2026-12-31 with 100 notices from December 18th to 30th, and the notice View pages also read. This contradicts the 2026-10-25 refusal entry in config/sources.yaml for aws.state.ak.us, which should be updated."},
+    {"url": "https://www.juneauindependent.com/alaska-news", "why": "Republishes Beacon and ADN/ProPublica stories in readable form (the ADN host refuses fetches), but index pages carry no dates."},
+    {"url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/", "why": "Community-signal angle: Alaska Public Media is collecting reader questions (hflor@alaskapublic.org) for a Talk of Alaska show on data centers in early 2027. It also names DOT&PF's 20-foot mobile data center that processes drone imagery, a drawable object with no dated event yet."}
+  ],
+  "searches_used": 15,
+  "queries": [
+    "Anchorage Assembly public testimony artificial intelligence December 2026",
+    "Sitka Assembly data center ordinance 2026-32 public comment December 2026",
+    "Alaska Beacon opinion AI data centers December 2026",
+    "Cordova data center Cordova Electric Cooperative city council December 2026",
+    "Wrangell assembly data center AIDEA loan December 2026",
+    "Must Read Alaska artificial intelligence Kreiss-Tomkins December 2026",
+    "Fairbanks North Star Borough Assembly data center moratorium ordinance 2026-42 vote December",
+    "Sitka data center pause ordinance assembly December 2026",
+    "Regulatory Commission of Alaska public comments data center artificial intelligence December 2026",
+    "Governor Kreiss-Tomkins administrative order artificial intelligence OR \"data center\" announced December 2026",
+    "Alaska school board AI policy vote December 2026 Anchorage OR Mat-Su OR Juneau OR Kenai",
+    "Talk of Alaska data centers AI listeners call December 2026",
+    "site:aws.state.ak.us OnlinePublicNotices artificial intelligence December 2026",
+    "Juneau Assembly OR \"Kenai Peninsula Borough Assembly\" data center OR \"artificial intelligence\" testimony December 2026",
+    "Cordova Telecom Cooperative subsea fiber Juneau Gustavus Hoonah Pelican Yakutat Cordova 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.juneauempire.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.alaskalandmine.com/feed/",
+    "https://www.juneauindependent.com/alaska-news",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20",
+    "https://aws.state.ak.us/OnlinePublicNotices/Feeds/RSS.aspx",
+    "https://fnsb.api.civicclerk.com/v1/Events"
+  ],
+  "nothing_new": {
+    "searched": 15,
+    "queries": [
+      "Anchorage Assembly public testimony artificial intelligence December 2026",
+      "Sitka Assembly data center ordinance 2026-32 public comment December 2026",
+      "Alaska Beacon opinion AI data centers December 2026",
+      "Cordova data center Cordova Electric Cooperative city council December 2026",
+      "Wrangell assembly data center AIDEA loan December 2026",
+      "Must Read Alaska artificial intelligence Kreiss-Tomkins December 2026",
+      "Fairbanks North Star Borough Assembly data center moratorium ordinance 2026-42 vote December",
+      "Sitka data center pause ordinance assembly December 2026",
+      "Regulatory Commission of Alaska public comments data center artificial intelligence December 2026",
+      "Governor Kreiss-Tomkins administrative order artificial intelligence OR \"data center\" announced December 2026",
+      "Alaska school board AI policy vote December 2026 Anchorage OR Mat-Su OR Juneau OR Kenai",
+      "Talk of Alaska data centers AI listeners call December 2026",
+      "site:aws.state.ak.us OnlinePublicNotices artificial intelligence December 2026",
+      "Juneau Assembly OR \"Kenai Peninsula Borough Assembly\" data center OR \"artificial intelligence\" testimony December 2026",
+      "Cordova Telecom Cooperative subsea fiber Juneau Gustavus Hoonah Pelican Yakutat Cordova 2026"
+    ],
+    "statement": "searched 15 queries, found nothing new beyond 2 in-window stories (minimum 3). Neither is lead-eligible (December 17th and December 21st, both before December 25th), and the second ties to AI only through connectivity. No minuted testimony, letter or op-ed on Alaska AI dated December 16th or later turned up in any feed or search. The holiday lull is real on this beat."
+  },
+  "dead_ends": [
+    "rca.alaska.gov Public Notices page: HTTP 403. Used the RCA tariff notices republished on Online Public Notices instead (Chugach TA596-8, 7.09% retail, comments due January 5th, 2027; APC TA935-2, 12.58% interim and 25.16% permanent, comments due January 15th, 2027). Neither mentions data centers or large loads, so neither is used.",
+    "Chugach TA596-8 filing attachment on aws.state.ak.us notice 226315: PDF, no HTML rendering found.",
+    "FNSB Ordinance 2026-42 text, staff report, Planning Commission recommendation memo and public comments (attachments on CivicClerk agendaId 5364): PDF, no HTML rendering found. The moratorium length and the data center definition are therefore not cited.",
+    "FNSB CivicClerk GetMeetingFileStream(plainText=true) returned an empty body for the December 17th Assembly action memo (fileId 13556) and the December 15th Planning Commission action memo (fileId 13553). The agenda (fileId 13528) and the structured /v1/Meetings/5364 record both read.",
+    "webapi.legistar.com for matsu, fnsb and kpb: HTTP 403 on 2026-12-31, although sources.yaml lists it as a working keyless route.",
+    "Sitka DRAFT Ordinance 2026-32 (data center pause): two searches found nothing. Already posted 12-29/12-30 per story_guard.",
+    "Hacker News Algolia: one query, no Alaska AI conversation (as measured 2026-08-31).",
+    "Juneau Empire and Homer News feeds: no AI, tech or data center items December 16th to 30th, letters and op-eds included.",
+    "Alaska IRIS payroll outage after a CGI cyberattack (Beacon via Juneau Independent, December 16th): tech, but not AI, and the outage started before the window, so not used.",
+    "Fairbanks school district AI community conversation (KTUU, December 14th): before the window and already posted 12-26."
+  ]
+}

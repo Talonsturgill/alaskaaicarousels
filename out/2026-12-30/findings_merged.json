@@ -1,0 +1,706 @@
+{
+ "run_date": "2026-12-30",
+ "note": "Merged in-window scout findings, deduplicated. S01 to S03 have a primary event on or after 2026-12-25 (lead eligible). S04 to S10 are dated 2026-12-16 or later (secondary, runner-up and velocity candidates). background_only stories are context and need no claims unless a later step uses them.",
+ "stories": [
+  {
+   "story_title": "DNR keeps the 2027 Cook Inlet gas lease sale on its 2018 finding, and an AI beluga-listening paper did not move it",
+   "summary_2_sentences": "On December 30th, DNR's Division of Oil and Gas (Director Haley Paine) signed a Decision of No Substantial New Information for the 2027 Cook Inlet and Alaska Peninsula areawide oil and gas lease sales. That means the sales go ahead on the existing best interest findings, with no supplement. The only timely comment came from ADF&G, which submitted 15 recent publications. One of them is an AI paper, 'Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes' (Castellote, Dodhia, ... Lavista Ferres, Marine Mammal Science 42(3), e70213). DNR found the material 'will strengthen future decisions' but does not justify a supplement, and is keeping it for the next finding.",
+   "why_it_matters_to_alaskans": "Cook Inlet gas is what heats Southcentral and runs the Railbelt's power plants, and new leasing is one of the state's levers on a supply shortfall that is already pushing Chugach and Enstar toward imported LNG. The decision also shows how machine-learning wildlife monitoring does and doesn't enter a state energy decision. Appeals are due within 20 days (around January 19th, 2027), and the Cook Inlet finding dates from November 2nd, 2018.",
+   "the_numbers": [
+    {
+     "value": "1",
+     "what": "timely comments received in response to the September 23rd call for new information (ADF&G)",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"
+    },
+    {
+     "value": "15",
+     "what": "publications ADF&G cited (salmon management reports, anadromous waters catalogs, five Cook Inlet beluga papers including the AI acoustic-monitoring paper, harbor seal, Steller sea lion and sea otter reviews); count is the scout's own tally of the decision's list",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"
+    },
+    {
+     "value": "November 2nd, 2018",
+     "what": "date of the Cook Inlet Areawide Final Finding of the Director, which the decision leaves unsupplemented (findings are valid ten years)",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"
+    },
+    {
+     "value": "20 days",
+     "what": "appeal window to the DNR Commissioner after issuance; the decision becomes final on day 31 if the commissioner doesn't act",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"
+    },
+    {
+     "value": "October 23rd",
+     "what": "close of the call for new information submission period",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/View.aspx?id=226364"
+    }
+   ],
+   "visual_potential": "Cook Inlet map: the areawide lease sale area with the beluga critical habitat in upper Cook Inlet laid over it, and hydrophone moorings as the instrument. Also a timeline of the Cook Inlet decision history (2018 finding, then the run of 'no substantial new information' decisions to December 30th, 2026), or a stack of 15 submitted papers with the one AI paper picked out against a single 'no' verdict.",
+   "primary_event": {
+    "kind": "decision",
+    "date": "2026-12-30",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+    "what": "DNR Division of Oil and Gas Director Haley Paine signs the Decision of No Substantial New Information for the 2027 Cook Inlet and Alaska Peninsula areawide lease sales, posted as Online Public Notice 226364"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054",
+     "outlet": "Alaska DNR Division of Oil and Gas (signed decision PDF, read in full)",
+     "pub_date": "2026-12-30",
+     "author": "Haley Paine, Director",
+     "primary_source": true
+    },
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226364",
+     "outlet": "Alaska Online Public Notices",
+     "pub_date": "2026-12-30",
+     "author": "DNR Division of Oil and Gas",
+     "primary_source": true
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S01",
+   "tier": "lead_eligible",
+   "scout_beat": "power"
+  },
+  {
+   "story_title": "SMALTv2: 385,000 ground-truth soil moisture and thaw-depth measurements from Alaska, published to calibrate satellite and airborne radar algorithms",
+   "summary_2_sentences": "Scientific Data published SMALTv2 (Soil Moisture Active Layer Thickness version 2), an open record of more than 385,000 in-situ soil moisture and active layer thickness observations from 18 field teams across Alaska and northwestern Canada, 2005 to 2024. It was built under NASA's Arctic-Boreal Vulnerability Experiment (ABoVE) with 61 authors, many of its points coincide with ABoVE airborne SAR flights, and its stated purpose is calibrating and validating airborne and satellite remote sensing algorithms and parameterizing Earth system models.",
+   "why_it_matters_to_alaskans": "Every satellite or AI permafrost map of Alaska, from road and pipeline risk to village thaw, is only as good as the ground truth used to check it, and this is the largest such record for the region. UAF and Alaska-based authors are among the 61 (for example Santosh Panda and Trevor Kaglik). The AI link is indirect: the paper names 'remote sensing algorithms', not machine learning.",
+   "the_numbers": [
+    {
+     "value": "over 385,000",
+     "what": "soil moisture and active layer thickness observations",
+     "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"
+    },
+    {
+     "value": "18",
+     "what": "field teams contributing",
+     "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"
+    },
+    {
+     "value": "2005 to 2024",
+     "what": "years spanned",
+     "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"
+    },
+    {
+     "value": "61",
+     "what": "authors (43 affiliations per the Nature page)",
+     "source_url": "https://www.nature.com/articles/s41597-026-08314-9"
+    }
+   ],
+   "visual_potential": "A dense point cloud of measurement sites over Alaska and northwestern Canada, with ABoVE radar flight lines drawn over it, where ground truth meets the instrument. A depth probe (thaw-depth rod) drawn to scale is the real object.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-30",
+    "url": "https://doi.org/10.1038/s41597-026-08314-9",
+    "what": "Scientific Data article 2166 published; Crossref records first_online 30 December 2026, license start 2026-12-30"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+     "outlet": "Crossref (Springer Nature deposit)",
+     "pub_date": "2026-12-30",
+     "author": "Miles A. Moore, Elizabeth E. Hoy et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.nature.com/articles/s41597-026-08314-9",
+     "outlet": "Scientific Data",
+     "pub_date": "2026-12-30",
+     "author": "Miles A. Moore, Elizabeth E. Hoy et al.",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S02",
+   "tier": "lead_eligible",
+   "scout_beat": "science"
+  },
+  {
+   "story_title": "IARC releases the final code for a 4 km downscaled ERA5 climate record of Alaska, with the USGS dataset still to publish",
+   "summary_2_sentences": "On December 30th Christine Waigl of UAF's International Arctic Research Center published version 1.0 of the orchestration code (CC0, labelled 'Final code release pre publication') for dyndown-ak-era5, a WRF dynamical downscaling of ERA5 for Alaska at 4 km and 12 km. It is funded under USGS Climate Adaptation Science Center agreements G23AC0047 and G17AC00213 and supplements USGS dataset DOI 10.5066/P1BK9ZEQ, which does not resolve yet.",
+   "why_it_matters_to_alaskans": "A state-wide 4 km historical climate grid is the base layer that fire, hydrology and AI models of Alaska get trained against, and the code going public first suggests the dataset release is near. Thin on numbers: the record gives no years, data volume or compute figures.",
+   "the_numbers": [
+    {
+     "value": "4 km and 12 km",
+     "what": "grid resolutions of the downscaled ERA5 record",
+     "source_url": "https://zenodo.org/api/records/25811086"
+    },
+    {
+     "value": "G23AC0047, G17AC00213",
+     "what": "USGS CASC cooperative agreements funding it",
+     "source_url": "https://zenodo.org/api/records/25811086"
+    },
+    {
+     "value": "2022 to 2026",
+     "what": "project period per the GitHub README",
+     "source_url": "https://github.com/chryss/dyndowntools"
+    }
+   ],
+   "visual_potential": "Two nested grids over Alaska (12 km outer, 4 km inner), cell size drawn to scale against a coarse ERA5 grid cell.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-30",
+    "url": "https://doi.org/10.5281/zenodo.25811086",
+    "what": "Zenodo code release v1.0, dyndown-ak-era5 processing code, IARC"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/25811086",
+     "outlet": "Zenodo",
+     "pub_date": "2026-12-30",
+     "author": "Christine Waigl (IARC)",
+     "primary_source": true
+    },
+    {
+     "url": "https://github.com/chryss/dyndowntools",
+     "outlet": "GitHub",
+     "pub_date": "undated",
+     "author": "Chris Waigl",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S03",
+   "tier": "lead_eligible",
+   "scout_beat": "science"
+  },
+  {
+   "story_title": "An explainable machine learning model of the eastern Bering Sea shows arrowtooth flounder catch concentrating in water at 4 C and warmer",
+   "summary_2_sentences": "A peer-reviewed paper in Frontiers in Ecology and Evolution, published December 16th, trains random forest and ExtraTrees models on 3,795 positive arrowtooth flounder bottom-trawl records from 269 eastern Bering Sea stations (1993 to 2019) and explains them with exact TreeSHAP. Between 2007 to 2013 and 2014 to 2019, mean bottom temperature at the 118 recurrent stations rose from 2.06 C to 3.70 C, and the share of predicted density sitting in water at 4 C or warmer rose from 4.2% to 59.8%.",
+   "why_it_matters_to_alaskans": "Arrowtooth flounder is the Bering Sea's most abundant groundfish predator and a bycatch and allocation issue for the pollock and flatfish fleets out of Dutch Harbor and Kodiak. The paper is also an honest AI case: the history-augmented model beat its baseline by only R2 0.501 to 0.492, it overestimated the change at matched stations (predicted +0.698 against observed +0.274), and the authors say outright that it does not estimate biomass or a range shift. Caveat: all six authors are at Chinese institutions and use FISHGLOB's harmonised copy of the trawl survey, so no Alaska scientist is involved.",
+   "the_numbers": [
+    {
+     "value": "3,795 records, 269 stations, 1993 to 2019",
+     "what": "positive arrowtooth flounder bottom-trawl records used (June to August surveys)",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    },
+    {
+     "value": "2.06 C to 3.70 C",
+     "what": "mean measured bottom temperature, 2007 to 2013 against 2014 to 2019, at 118 recurrent stations (1,534 station-years)",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    },
+    {
+     "value": "44.8% to 8.9%; 1.7% to 51.6%",
+     "what": "share of stations below 2 C, and share at or above 4 C, between the two periods",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    },
+    {
+     "value": "4.2% to 59.8%",
+     "what": "share of normalised predicted density in the 4 C and warmer class",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    },
+    {
+     "value": "R2 0.501 against 0.492",
+     "what": "hybrid model against the shared ExtraTrees baseline; the authors call the gain small and uncertain",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    },
+    {
+     "value": "66.4%",
+     "what": "share of mean absolute SHAP attribution from depth (29.4%), bottom temperature (20.6%) and spring bottom temperature (16.4%)",
+     "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+    }
+   ],
+   "visual_potential": "The 118 fixed survey stations on the eastern Bering Sea shelf (the paper's Figure 1A uses Alaska Albers), each dot coloured by its bottom-temperature class in two periods: a cold shelf turning warm, with predicted density flowing into the 4 C class. A SHAP bar for the three drivers. A small honesty panel with the 0.501 against 0.492 gain.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-16",
+    "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full",
+    "what": "Frontiers in Ecology and Evolution publishes Lian et al., DOI 10.3389/fevo.2026.2017826 (Crossref published-online 2026-12-16)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full",
+     "outlet": "Frontiers in Ecology and Evolution",
+     "pub_date": "2026-12-16",
+     "author": "Peng Lian, Xindong Pan, Zhanxian Cui, Hui Zhang, Qingpeng Han, Jing Zhao",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works?query.bibliographic=Bering%20Sea&filter=from-online-pub-date:2026-12-16,until-online-pub-date:2026-12-31",
+     "outlet": "Crossref",
+     "pub_date": "2026-12-16",
+     "author": "Crossref metadata",
+     "primary_source": true
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S04",
+   "tier": "other",
+   "scout_beat": "science"
+  },
+  {
+   "story_title": "528 miles of seabed, $521,780: DNR clears the Juneau-to-Cordova subsea fiber route",
+   "summary_2_sentences": "On December 21st, DNR's Southeast Regional Manager Kaitlyn Raffier signed a decision under ADL 109504 for Cordova Telecom Cooperative. It grants a 30-year public utility easement, about 1,920 acres of state tide and submerged land, for a subsea fiber cable from Juneau to Gustavus, Hoonah, Pelican and Yakutat, ending in Cordova. First comes a 2-year entry authorization for construction and survey, with a one-time $521,780 easement fee. The cable is up to 47 mm in diameter and is partly funded by a USDA ReConnect grant. Alaska Business reported in December 2025 that this is the FISH in SEAK project: a $35 million ReConnect grant, more than $12 million from GCI for spare capacity to Juneau, and deployment expected in 2027.",
+   "why_it_matters_to_alaskans": "Hoonah, Pelican, Gustavus and Yakutat would get terabit-class fiber, and Southeast would get a second route for the connectivity that compute, telehealth and any data center pitch depend on. DNR's own decision calls it 'additional geographic redundancy.' Appeals close 20 days after issuance, around January 10th, 2027.",
+   "the_numbers": [
+    {
+     "value": "528 miles",
+     "what": "length of the easement on state tide and submerged land (2,789,000 linear feet, 30 feet wide)",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"
+    },
+    {
+     "value": "1,920 acres",
+     "what": "state land in the 30-year public utility easement",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296"
+    },
+    {
+     "value": "$521,780",
+     "what": "one-time easement fee ($0.56/ft for the first 100 miles plus $0.10/ft after), plus a $20,000 annual entry authorization fee at the regulatory cap",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"
+    },
+    {
+     "value": "47 mm",
+     "what": "maximum cable diameter, buried or laid on the surface depending on depth",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"
+    },
+    {
+     "value": "$35 million",
+     "what": "USDA ReConnect grant to the FISH in SEAK project, with more than $12 million from GCI (December 2025 report)",
+     "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"
+    },
+    {
+     "value": "560 miles",
+     "what": "total route length as Alaska Business reported it in 2025 (the 528 miles is state-owned seabed only; the cable also crosses federal waters)",
+     "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"
+    }
+   ],
+   "visual_potential": "A true route map: Juneau through Saginaw Channel, Lynn Canal, Icy Strait and Cross Sound to Pelican, across the Gulf to Yakutat Bay, and on to Orca Inlet at Cordova, with five landings and beach manholes. Three existing fiber easements the route crosses (AP&T ADL 109223, GCI ADL 107374, Alaska Northstar ADL 227308) make network nodes. The 47 mm cable cross-section can be drawn at true scale. The development diagram (Attachment 1, notice attachment id 165930) has the geometry.",
+   "primary_event": {
+    "kind": "decision",
+    "date": "2026-12-21",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929",
+    "what": "DNR DMLW Regional Manager's Decision for ADL 109504 grants Cordova Telecom Cooperative a 30-year subsea fiber easement, Juneau to Cordova, signed December 21st"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929",
+     "outlet": "Alaska DNR Division of Mining, Land and Water (Regional Manager's Decision PDF, all 13 pages read)",
+     "pub_date": "2026-12-21",
+     "author": "Muriel Walatka; Kaitlyn Raffier",
+     "primary_source": true
+    },
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296",
+     "outlet": "Alaska Online Public Notices",
+     "pub_date": "2026-12-21",
+     "author": "DNR DMLW",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/",
+     "outlet": "Alaska Business",
+     "pub_date": "2025-12-03",
+     "author": "not listed",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S05",
+   "tier": "other",
+   "scout_beat": "power",
+   "also_found_by": {
+    "beat": "community",
+    "story_title": "DNR grants Cordova Telecom a 30-year subsea fiber easement, Juneau to Cordova through four Southeast towns",
+    "primary_event": {
+     "kind": "decision",
+     "date": "2026-12-21",
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296",
+     "what": "Alaska DNR Division of Mining, Land and Water notice of decision granting Cordova Telecom Cooperative a 30-year public utility easement (ADL 109504) for a submerged fiber optic cable; the signing date is not on the notice page, which was published December 21st"
+    },
+    "sources": [
+     {
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296",
+      "outlet": "State of Alaska Online Public Notices (DNR DMLW)",
+      "pub_date": "2026-12-21",
+      "author": "Alaska DNR Division of Mining, Land and Water",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/",
+      "outlet": "Alaska Business",
+      "pub_date": "2025-12-03",
+      "author": "not listed",
+      "primary_source": false
+     }
+    ]
+   }
+  },
+  {
+   "story_title": "UPDATE of No.125: Fairbanks moratorium on data centers of 5 MW or more introduced December 17th, with a public hearing on January 14th",
+   "summary_2_sentences": "At its December 17th Regular Assembly meeting, the Fairbanks North Star Borough Assembly took up Ordinance No. 2026-42 as consent item 18.c. The ordinance sets a temporary moratorium on land use permits for large scale data centers and was sent to the Committee of the Whole on January 7th, 2027 and to a public hearing on January 14th, 2027. The revised version introduced that night includes all five Planning Commission amendments (the Commission voted 11 to 0 on November 10th): 40,000 square feet of gross floor area instead of 50,000, 18 months instead of 12 (to June 30th, 2028), and a study report due in ten months instead of six.",
+   "why_it_matters_to_alaskans": "It's the next scheduled vote on the first borough-wide AI data center pause on the Railbelt. It would block applications in GU-1 and GU-5 General Use land, the only zoning where large data centers are allowed now, while the borough finishes its first Comprehensive Plan update since 2005. Interior residents can testify on January 14th.",
+   "the_numbers": [
+    {
+     "value": "5 MW",
+     "what": "aggregate peak electrical demand, or onsite generation capacity, at which a facility counts as a large scale data center",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "40,000 sq ft",
+     "what": "gross floor area threshold for data center operations (cut from 50,000 by a Planning Commission amendment)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "June 30th, 2028",
+     "what": "moratorium end date unless ended sooner or extended by ordinance (18 months, up from 12)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "11 to 0",
+     "what": "Planning Commission vote recommending the ordinance, November 10th, 2026",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "10 months",
+     "what": "deadline for the Community Planning Department's impact study report (energy, air, water, noise), up from 6",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "2005",
+     "what": "year the borough Comprehensive Plan was last updated; Ordinance 2026-50 (the major update) was introduced the same night",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+    }
+   ],
+   "visual_potential": "Use the keyless FNSB zoning ArcGIS layer (config/sources.yaml) to map the GU-1 and GU-5 General Use districts, the only land the moratorium touches. Add a three-threshold gate (5 MW demand, 40,000 sq ft, 5 MW onsite generation, any one triggers it) and a timeline: November 10th PC 11-0, December 17th introduction, January 7th Committee of the Whole, January 14th hearing, June 30th, 2028 sunset.",
+   "primary_event": {
+    "kind": "notice",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "FNSB Regular Assembly agenda of December 17th lists Ordinance 2026-42 (revised for introduction, memo dated December 17th) as consent item 18.c: introduced, referred to the Committee of the Whole on January 7th, 2027, and advanced to a public hearing on January 14th, 2027"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk), Regular Assembly agenda",
+     "pub_date": "2026-12-17",
+     "author": "FNSB Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "Fairbanks North Star Borough (CivicClerk), Regular Assembly agenda packet (ordinance text near character offset 1,650,000 of 1,738,755)",
+     "pub_date": "2026-12-17",
+     "author": "Kellen Spillman, Director of Community Planning (memo to Presiding Officer Scott Crass)",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S06",
+   "tier": "other",
+   "scout_beat": "policy",
+   "also_found_by": {
+    "beat": "community",
+    "story_title": "UPDATE of No.125: Fairbanks Assembly sets January 14th public hearing on data center moratorium Ordinance 2026-42",
+    "primary_event": {
+     "kind": "vote",
+     "date": "2026-12-17",
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+     "what": "FNSB Assembly approved its consent agenda 7-0, introducing Ordinance 2026-42 (large scale data center moratorium) and advancing it to a January 14th, 2027 public hearing"
+    },
+    "sources": [
+     {
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+      "outlet": "FNSB CivicClerk meeting record (Regular Assembly Meeting, agendaId 5364)",
+      "pub_date": "2026-12-21",
+      "author": "FNSB Clerk's Office",
+      "primary_source": true
+     },
+     {
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "outlet": "FNSB Assembly agenda, December 17th, 2026",
+      "pub_date": "2026-12-10",
+      "author": "FNSB Clerk's Office",
+      "primary_source": true
+     }
+    ]
+   }
+  },
+  {
+   "story_title": "Alyeska and UAF papers put dates on the permafrost landslide creeping toward the trans-Alaska pipeline: highway by 2036, pipe by 2049",
+   "summary_2_sentences": "Four International Pipeline Conference papers by UAF, Oregon State, SSD Inc. and Alyeska engineers were published online December 17th. They model Frozen Debris Lobe A, a 1,200 m long permafrost landslide in the Brooks Range that is expected to reach the realigned Dalton Highway by 2036 and the buried pipeline by 2049, test cooling and excavation as mitigations, and calculate that pipe strain could pass 2% at 2.3 m of encroachment. A companion paper describes Alyeska's first replacement of a key anchor since construction at the Jim River pingo, where the ground settled more than 2 m and IMU in-line inspection and LiDAR checked a finite element model.",
+   "why_it_matters_to_alaskans": "The pipeline carries the state's oil revenue (Newsweek puts 2025 throughput at 463,000 barrels a day), and the Dalton Highway is the only road north. The papers turn a known threat into dated, modeled projections just as BLM reviews Alyeska's 30-year right-of-way renewal. Caveat: this is physics and finite element modeling plus instrumented inspection, not AI.",
+   "the_numbers": [
+    {
+     "value": "2036 and 2049",
+     "what": "projected years FDL-A reaches the realigned Dalton Highway and then the buried pipeline",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "about 1,200 m by 260 m, shearing 20 to 23 m deep",
+     "what": "size of FDL-A, the largest of 43 frozen debris lobes in the corridor",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"
+    },
+    {
+     "value": "over 2% strain at 2.3 m; ultimate tensile strength at 13 to 18 m",
+     "what": "pipe strain demand and axial tension against encroachment amplitude",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"
+    },
+    {
+     "value": "12 m ice core; more than 2 m settlement; 55 km south of Coldfoot",
+     "what": "Jim River pingo crossing where Alyeska re-supported and releveled the line in 2025",
+     "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186421"
+    },
+    {
+     "value": "about 240 feet; about 27 feet a year",
+     "what": "FDL-A's leading edge distance from the new highway as of July 14th, 2026 and its average movement rate (secondary)",
+     "source_url": "https://newsweek.com/alaska-landslide-threatens-pipeline-as-trump-pushes-faster-permitting-12788251"
+    }
+   ],
+   "visual_potential": "A true-scale cross-section: the lobe's tongue, the 2018 realigned highway embankment, and the 48-inch pipe downslope, with dated arrival markers (2022 old road, 2036 new road, 2049 pipe). The pipe's W-shaped curvature profile from the deformation paper is a drawable line.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1115/ipc2026-184805",
+    "what": "ASME publishes the IPC2026 Volume 4 papers on FDL-A and the Jim River pingo (DOIs 10.1115/ipc2026-184805, -185819, -186423, -186421)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-184805",
+     "outlet": "ASME IPC2026 Proceedings (Crossref)",
+     "pub_date": "2026-12-17",
+     "author": "Margaret M. Darrow, Matthew T. Bray, Ben Leshchinsky, Frank Wuttig, Charles Schulz",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-185819",
+     "outlet": "ASME IPC2026 Proceedings (Crossref)",
+     "pub_date": "2026-12-17",
+     "author": "Ben Leshchinsky et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-186423",
+     "outlet": "ASME IPC2026 Proceedings (Crossref)",
+     "pub_date": "2026-12-17",
+     "author": "James D. Hart et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.crossref.org/works/10.1115/ipc2026-186421",
+     "outlet": "ASME IPC2026 Proceedings (Crossref)",
+     "pub_date": "2026-12-17",
+     "author": "James D. Hart et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://newsweek.com/alaska-landslide-threatens-pipeline-as-trump-pushes-faster-permitting-12788251",
+     "outlet": "Newsweek",
+     "pub_date": "2026-12 (undated on page)",
+     "author": "Lars Hanson",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S07",
+   "tier": "other",
+   "scout_beat": "science"
+  },
+  {
+   "story_title": "NOAA awards a $74.9 million uncrewed marine systems data contract to seven drone-boat firms, Saildrone first",
+   "summary_2_sentences": "On December 21st NOAA awarded solicitation 1305M226R0029 ('OMAO/UxSOC, UMS Support Services'), a $74.9 million multiple-award contract under which NOAA buys data from company-owned ocean drones rather than owning them. Saildrone's award is 1305M227D0001; DroneXL lists the seven awardees, an ordering period of September 25th, 2026 to September 24th, 2031, a $2,000 minimum per contract, and work spanning Arctic waters and fish and marine mammal surveys.",
+   "why_it_matters_to_alaskans": "Saildrone has flown NOAA's Alaska pollock acoustic work and mapped the Aleutians, so this is the vehicle future Alaska drone surveys would most likely be ordered through. Caveat: neither the SAM.gov record nor DroneXL names Alaska, so the Alaska link is inference, and the beat may overlap with maritime.",
+   "the_numbers": [
+    {
+     "value": "$74,900,000",
+     "what": "award amount on Saildrone's SAM.gov award record (shared ceiling)",
+     "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56"
+    },
+    {
+     "value": "7",
+     "what": "small businesses selected: Saildrone, Seasats, Jaia Robotics, @Orchard, XOCEAN USA, Deep Exploration Solutions, Chance Technologies",
+     "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+    },
+    {
+     "value": "September 25th, 2026 to September 24th, 2031",
+     "what": "ordering period",
+     "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+    },
+    {
+     "value": "$22.5 million, 5 firms",
+     "what": "the prior 2023 round, for comparison",
+     "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+    }
+   ],
+   "visual_potential": "Seven hulls drawn to relative scale in a fleet line, with the ceiling growing from $22.5M to $74.9M. A Saildrone Explorer or Surveyor is a precise, well-photographed object to draw.",
+   "primary_event": {
+    "kind": "contract",
+    "date": "2026-12-21",
+    "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+    "what": "NOAA award notice to Saildrone Inc., award 1305M227D0001 under 1305M226R0029, $74.9M"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+     "outlet": "SAM.gov",
+     "pub_date": "2026-12-21",
+     "author": "NOAA contracting (POC Amy L. McLiverty)",
+     "primary_source": true
+    },
+    {
+     "url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/",
+     "outlet": "DroneXL",
+     "pub_date": "2026-12-22",
+     "author": "Haye Kesteloo",
+     "primary_source": false
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S08",
+   "tier": "other",
+   "scout_beat": "science"
+  },
+  {
+   "story_title": "Chugach asks for 7.09% on base rates from February 1st; comments close January 5th",
+   "summary_2_sentences": "An RCA notice dated December 22nd says Chugach Electric filed TA596-8 to re-enter the Simplified Rate Filing process. The filing would raise retail base demand and energy rates 7.09% and wholesale service to Seward Electric 6.13%, effective February 1st, 2027, and adjust base rates twice a year after that. The proposed residential energy charge goes from $0.16182 to $0.17278 per kWh. Public comment closes at 5 p.m. on January 5th, 2027.",
+   "why_it_matters_to_alaskans": "This is a base-rate increase for Anchorage-area members, separate from the LNG import and Beluga sale cost recovery already in RCA dockets U-26-030 and U-26-031 (Nos. 132 and 137). It lands as the data center debate turns on who pays for Railbelt power. The same week, Alaska Power Company filed TA935-2 (December 21st): a 12.58% interim increase and a 25.16% permanent request, with Interior Villages going from $0.5219 to $0.5876 per kWh. Note the AI tie is contextual only: neither notice mentions data centers or large loads.",
+   "the_numbers": [
+    {
+     "value": "7.09%",
+     "what": "requested increase to Chugach retail base demand and energy rates",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"
+    },
+    {
+     "value": "6.13%",
+     "what": "requested increase for wholesale service to the City of Seward",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"
+    },
+    {
+     "value": "$0.16182 to $0.17278 per kWh",
+     "what": "residential energy charge, current interim to proposed",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"
+    },
+    {
+     "value": "February 1st, 2027",
+     "what": "requested effective date; comments due January 5th, 2027",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"
+    },
+    {
+     "value": "12.58% interim, 25.16% permanent",
+     "what": "Alaska Power Company TA935-2 request, effective February 1st, 2027, comments due January 15th, 2027",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226299"
+    }
+   ],
+   "visual_potential": "Comparison bars of current and proposed cents per kWh: Chugach residential (16.2 to 17.3) beside APC's five service areas (Prince of Wales at 16.0 up to Interior Villages at 52.2 to 58.8). It shows a threefold spread in what a kilowatt-hour costs across Alaska. A calendar strip marks January 5th, January 15th and February 1st.",
+   "primary_event": {
+    "kind": "filing",
+    "date": "2026-12-22",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315",
+    "what": "RCA public notice of Chugach Electric's TA596-8 Simplified Rate Filing seeking 7.09% retail base rate increase, dated December 22nd"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315",
+     "outlet": "Regulatory Commission of Alaska via Alaska Online Public Notices",
+     "pub_date": "2026-12-22",
+     "author": "Gretchen Larsen, Chief, Finance Section",
+     "primary_source": true
+    },
+    {
+     "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226299",
+     "outlet": "Regulatory Commission of Alaska via Alaska Online Public Notices",
+     "pub_date": "2026-12-21",
+     "author": "Gretchen Larsen, Chief, Finance Section",
+     "primary_source": true
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S09",
+   "tier": "other",
+   "scout_beat": "power"
+  },
+  {
+   "story_title": "NSF awards UAF $459,185 for TITAN-3D upper-atmosphere observing, paired with Europe's EISCAT-3D radar",
+   "summary_2_sentences": "NSF award 2628482 (dated December 21st, Aeronomy and EPSCoR program codes) gives the University of Alaska Fairbanks $459,185 from January 15th, 2027 to December 31st, 2029 to study how energy from space couples into the high-latitude neutral upper atmosphere. PI Mark Conde and co-PIs Miguel Larsen, Donald Hampton and Kylee Branning will combine the three-site TITAN-3D network (Fabry-Perot spectrometers, all-sky cameras, magnetometers, GNSS receivers) with EISCAT-3D data and publish an open multi-instrument dataset.",
+   "why_it_matters_to_alaskans": "It funds Fairbanks-based space-weather science and a prototype distributed observing array, the kind of work that underpins aurora and GPS-disruption forecasting. Caveat: the abstract never mentions AI or machine learning, so this sits on the science beat but not on the AI brand.",
+   "the_numbers": [
+    {
+     "value": "$459,185",
+     "what": "funds obligated in FY2027",
+     "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"
+    },
+    {
+     "value": "3",
+     "what": "TITAN-3D observing sites",
+     "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"
+    },
+    {
+     "value": "January 15th, 2027 to December 31st, 2029",
+     "what": "award period",
+     "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"
+    }
+   ],
+   "visual_potential": "Three ground sites under an auroral oval, each with a Fabry-Perot etalon (a real instrument with drawable interference rings) and an all-sky camera fisheye.",
+   "primary_event": {
+    "kind": "award",
+    "date": "2026-12-21",
+    "url": "https://api.nsf.gov/services/v1/awards.json?id=2628482",
+    "what": "NSF award 2628482 to UAF, $459,185"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.nsf.gov/services/v1/awards.json?id=2628482",
+     "outlet": "NSF Award API",
+     "pub_date": "2026-12-21",
+     "author": "NSF (PD Shikha Raizada)",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false,
+   "id": "S10",
+   "tier": "other",
+   "scout_beat": "science"
+  }
+ ],
+ "background_only": [
+  {
+   "beat": "power",
+   "story_title": "BACKGROUND: Petersburg adopts a nine-month data center moratorium, 5 to 2",
+   "summary": "The Petersburg Borough Assembly adopted the broadened Ordinance 2026-24A on December 14th by a 5 to 2 vote. It is a nine-month moratorium, through September 30th, 2027, on all data center permits, on-grid and off-grid, pending applications included. It covers Mazzella Alaska's planned small data center on a former cannery site with a 2 MW grid feed."
+  },
+  {
+   "beat": "community",
+   "story_title": "Petersburg adopts a nine-month data center moratorium, 5 to 2 (background, vote before window)",
+   "summary": "On December 14th, the Petersburg Borough Assembly adopted Ord-2026-24A 5 to 2 (Marsh and Mayor Lynn opposed). It freezes permits for all data centers, on-grid and off-grid, through September 30th, 2027, and a motion to go back to the narrower original failed 4 to 3. Mazzella Alaska's plan for the former Ocean Beauty cannery, which has an existing 2 MW grid feed, is the only project affected, and the borough plans a data center town hall in late February 2027."
+  },
+  {
+   "beat": "field",
+   "story_title": "BACKGROUND ONLY: Alaska DOT&PF runs a 20-foot mobile data center that processes drone imagery into terrain models",
+   "summary": "Alaska Public Media's December 30th data center explainer by Hannah Flor counts a 20-foot-long mobile data center at the Alaska Department of Transportation, which processes drone imagery and builds terrain models, among the state's small, unofficially counted data centers. The article is a roundup, and it gives no date, procurement record or specification for the unit."
+  },
+  {
+   "beat": "field",
+   "story_title": "BACKGROUND ONLY: EPA's December 29th heavy-duty engine final rule says it used 'Super Intelligence' to draft, and names Alaska only through commenters",
+   "summary": "EPA's final rule FR Doc. 2026-26458 (91 FR 87508, published December 29th, docket EPA-HQ-OAR-2026-0728, effective March 1st, 2027, with four amendatory instructions effective December 29th) says in Section I.G that an EPA-approved SI chat tool helped write some comment summaries, draft responses and draft preamble text, and that people reviewed and verified that material. Alaska appears only because commenters argued that a NOx limit above 200 mg/hp-hr would help diesel reliability in harsh conditions such as Alaska. EPA kept the 200 mg/hp-hr limit anyway."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+  "beat": "Power & compute [power]",
+  "stories": [
+    {
+      "story_title": "DNR keeps the 2027 Cook Inlet gas lease sale on its 2018 finding, and an AI beluga-listening paper did not move it",
+      "summary_2_sentences": "On December 30th, DNR's Division of Oil and Gas (Director Haley Paine) signed a Decision of No Substantial New Information for the 2027 Cook Inlet and Alaska Peninsula areawide oil and gas lease sales. That means the sales go ahead on the existing best interest findings, with no supplement. The only timely comment came from ADF&G, which submitted 15 recent publications. One of them is an AI paper, 'Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes' (Castellote, Dodhia, ... Lavista Ferres, Marine Mammal Science 42(3), e70213). DNR found the material 'will strengthen future decisions' but does not justify a supplement, and is keeping it for the next finding.",
+      "why_it_matters_to_alaskans": "Cook Inlet gas is what heats Southcentral and runs the Railbelt's power plants, and new leasing is one of the state's levers on a supply shortfall that is already pushing Chugach and Enstar toward imported LNG. The decision also shows how machine-learning wildlife monitoring does and doesn't enter a state energy decision. Appeals are due within 20 days (around January 19th, 2027), and the Cook Inlet finding dates from November 2nd, 2018.",
+      "the_numbers": [
+        {"value": "1", "what": "timely comments received in response to the September 23rd call for new information (ADF&G)", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"},
+        {"value": "15", "what": "publications ADF&G cited (salmon management reports, anadromous waters catalogs, five Cook Inlet beluga papers including the AI acoustic-monitoring paper, harbor seal, Steller sea lion and sea otter reviews); count is the scout's own tally of the decision's list", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"},
+        {"value": "November 2nd, 2018", "what": "date of the Cook Inlet Areawide Final Finding of the Director, which the decision leaves unsupplemented (findings are valid ten years)", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"},
+        {"value": "20 days", "what": "appeal window to the DNR Commissioner after issuance; the decision becomes final on day 31 if the commissioner doesn't act", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054"},
+        {"value": "October 23rd", "what": "close of the call for new information submission period", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/View.aspx?id=226364"}
+      ],
+      "visual_potential": "Cook Inlet map: the areawide lease sale area with the beluga critical habitat in upper Cook Inlet laid over it, and hydrophone moorings as the instrument. Also a timeline of the Cook Inlet decision history (2018 finding, then the run of 'no substantial new information' decisions to December 30th, 2026), or a stack of 15 submitted papers with the one AI paper picked out against a single 'no' verdict.",
+      "primary_event": {"kind": "decision", "date": "2026-12-30", "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054", "what": "DNR Division of Oil and Gas Director Haley Paine signs the Decision of No Substantial New Information for the 2027 Cook Inlet and Alaska Peninsula areawide lease sales, posted as Online Public Notice 226364"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=166054", "outlet": "Alaska DNR Division of Oil and Gas (signed decision PDF, read in full)", "pub_date": "2026-12-30", "author": "Haley Paine, Director", "primary_source": true},
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226364", "outlet": "Alaska Online Public Notices", "pub_date": "2026-12-30", "author": "DNR Division of Oil and Gas", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "528 miles of seabed, $521,780: DNR clears the Juneau-to-Cordova subsea fiber route",
+      "summary_2_sentences": "On December 21st, DNR's Southeast Regional Manager Kaitlyn Raffier signed a decision under ADL 109504 for Cordova Telecom Cooperative. It grants a 30-year public utility easement, about 1,920 acres of state tide and submerged land, for a subsea fiber cable from Juneau to Gustavus, Hoonah, Pelican and Yakutat, ending in Cordova. First comes a 2-year entry authorization for construction and survey, with a one-time $521,780 easement fee. The cable is up to 47 mm in diameter and is partly funded by a USDA ReConnect grant. Alaska Business reported in December 2025 that this is the FISH in SEAK project: a $35 million ReConnect grant, more than $12 million from GCI for spare capacity to Juneau, and deployment expected in 2027.",
+      "why_it_matters_to_alaskans": "Hoonah, Pelican, Gustavus and Yakutat would get terabit-class fiber, and Southeast would get a second route for the connectivity that compute, telehealth and any data center pitch depend on. DNR's own decision calls it 'additional geographic redundancy.' Appeals close 20 days after issuance, around January 10th, 2027.",
+      "the_numbers": [
+        {"value": "528 miles", "what": "length of the easement on state tide and submerged land (2,789,000 linear feet, 30 feet wide)", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"},
+        {"value": "1,920 acres", "what": "state land in the 30-year public utility easement", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296"},
+        {"value": "$521,780", "what": "one-time easement fee ($0.56/ft for the first 100 miles plus $0.10/ft after), plus a $20,000 annual entry authorization fee at the regulatory cap", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"},
+        {"value": "47 mm", "what": "maximum cable diameter, buried or laid on the surface depending on depth", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929"},
+        {"value": "$35 million", "what": "USDA ReConnect grant to the FISH in SEAK project, with more than $12 million from GCI (December 2025 report)", "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"},
+        {"value": "560 miles", "what": "total route length as Alaska Business reported it in 2025 (the 528 miles is state-owned seabed only; the cable also crosses federal waters)", "source_url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/"}
+      ],
+      "visual_potential": "A true route map: Juneau through Saginaw Channel, Lynn Canal, Icy Strait and Cross Sound to Pelican, across the Gulf to Yakutat Bay, and on to Orca Inlet at Cordova, with five landings and beach manholes. Three existing fiber easements the route crosses (AP&T ADL 109223, GCI ADL 107374, Alaska Northstar ADL 227308) make network nodes. The 47 mm cable cross-section can be drawn at true scale. The development diagram (Attachment 1, notice attachment id 165930) has the geometry.",
+      "primary_event": {"kind": "decision", "date": "2026-12-21", "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929", "what": "DNR DMLW Regional Manager's Decision for ADL 109504 grants Cordova Telecom Cooperative a 30-year subsea fiber easement, Juneau to Cordova, signed December 21st"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165929", "outlet": "Alaska DNR Division of Mining, Land and Water (Regional Manager's Decision PDF, all 13 pages read)", "pub_date": "2026-12-21", "author": "Muriel Walatka; Kaitlyn Raffier", "primary_source": true},
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226296", "outlet": "Alaska Online Public Notices", "pub_date": "2026-12-21", "author": "DNR DMLW", "primary_source": true},
+        {"url": "https://www.akbizmag.com/industry/telecom-tech/gci-invests-12m-in-cordova-telecom-subsea-cable-to-southeast/", "outlet": "Alaska Business", "pub_date": "2025-12-03", "author": "not listed", "primary_source": false}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Chugach asks for 7.09% on base rates from February 1st; comments close January 5th",
+      "summary_2_sentences": "An RCA notice dated December 22nd says Chugach Electric filed TA596-8 to re-enter the Simplified Rate Filing process. The filing would raise retail base demand and energy rates 7.09% and wholesale service to Seward Electric 6.13%, effective February 1st, 2027, and adjust base rates twice a year after that. The proposed residential energy charge goes from $0.16182 to $0.17278 per kWh. Public comment closes at 5 p.m. on January 5th, 2027.",
+      "why_it_matters_to_alaskans": "This is a base-rate increase for Anchorage-area members, separate from the LNG import and Beluga sale cost recovery already in RCA dockets U-26-030 and U-26-031 (Nos. 132 and 137). It lands as the data center debate turns on who pays for Railbelt power. The same week, Alaska Power Company filed TA935-2 (December 21st): a 12.58% interim increase and a 25.16% permanent request, with Interior Villages going from $0.5219 to $0.5876 per kWh. Note the AI tie is contextual only: neither notice mentions data centers or large loads.",
+      "the_numbers": [
+        {"value": "7.09%", "what": "requested increase to Chugach retail base demand and energy rates", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"},
+        {"value": "6.13%", "what": "requested increase for wholesale service to the City of Seward", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"},
+        {"value": "$0.16182 to $0.17278 per kWh", "what": "residential energy charge, current interim to proposed", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"},
+        {"value": "February 1st, 2027", "what": "requested effective date; comments due January 5th, 2027", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315"},
+        {"value": "12.58% interim, 25.16% permanent", "what": "Alaska Power Company TA935-2 request, effective February 1st, 2027, comments due January 15th, 2027", "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226299"}
+      ],
+      "visual_potential": "Comparison bars of current and proposed cents per kWh: Chugach residential (16.2 to 17.3) beside APC's five service areas (Prince of Wales at 16.0 up to Interior Villages at 52.2 to 58.8). It shows a threefold spread in what a kilowatt-hour costs across Alaska. A calendar strip marks January 5th, January 15th and February 1st.",
+      "primary_event": {"kind": "filing", "date": "2026-12-22", "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315", "what": "RCA public notice of Chugach Electric's TA596-8 Simplified Rate Filing seeking 7.09% retail base rate increase, dated December 22nd"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226315", "outlet": "Regulatory Commission of Alaska via Alaska Online Public Notices", "pub_date": "2026-12-22", "author": "Gretchen Larsen, Chief, Finance Section", "primary_source": true},
+        {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226299", "outlet": "Regulatory Commission of Alaska via Alaska Online Public Notices", "pub_date": "2026-12-21", "author": "Gretchen Larsen, Chief, Finance Section", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "BACKGROUND: Petersburg adopts a nine-month data center moratorium, 5 to 2",
+      "summary_2_sentences": "The Petersburg Borough Assembly adopted the broadened Ordinance 2026-24A on December 14th by a 5 to 2 vote. It is a nine-month moratorium, through September 30th, 2027, on all data center permits, on-grid and off-grid, pending applications included. It covers Mazzella Alaska's planned small data center on a former cannery site with a 2 MW grid feed.",
+      "why_it_matters_to_alaskans": "This is the material development on No.123, but the vote predates the December 16th window, so it is background only. A town hall is tentatively set for late February 2027.",
+      "the_numbers": [
+        {"value": "5 to 2", "what": "final reading vote, December 14th", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "September 30th, 2027", "what": "moratorium expiry", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "2 MW", "what": "grid feed at the Mazzella waterfront site", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"}
+      ],
+      "visual_potential": "Timeline of a nine-month freeze",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/", "outlet": "KFSK", "pub_date": "2026-12-18", "author": "KFSK", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://aws.state.ak.us/OnlinePublicNotices/Feeds/RSS.aspx", "why": "Keyless state notice RSS. It produced all three fresh stories tonight (RCA tariff notices, DNR decisions, RTO meetings) for zero searches. It belongs in the power beat's feed list ahead of the four news feeds, whose newest relevant items were explainers and roundups."},
+    {"url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/", "why": "December 30th Alaska Public Media explainer (Hannah Flor). It's a roundup, not an event, but it's a useful checklist of open threads: the STAK lease reconsideration, JBER sites, the Wrangell loan, Cordova's partly built data center, and SB 250."},
+    {"url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226365", "why": "Railbelt Transmission Organization technical, tariff and finance subcommittees meet January 6th and 7th, 2027 (notices 226365, 226367, 226369, posted December 30th). They're closed to the public, but the agendas may surface a large-load or tariff item."}
+  ],
+  "searches_used": 15,
+  "queries": [
+    "Cordova Electric Cooperative data center December 2026",
+    "Alaska data center moratorium Kreiss-Tomkins December 2026",
+    "Regulatory Commission of Alaska data center tariff filing December 2026",
+    "Sitka Assembly data center ordinance 2026-32 December",
+    "STAK Energy DNR reconsideration decision North Slope lease December 2026",
+    "JBER data center enhanced use lease Air Force selection December 2026",
+    "Golden Valley Electric Association board December 2026 large load data center",
+    "\"DAF takes steps for potential Alaskan AI data centers\"",
+    "RCA U-26-030 Chugach LNG order December 2026",
+    "AIDEA Wrangell data center loan December 2026",
+    "Alaska fiber GCI Quintillion subsea cable announcement late December 2026",
+    "Fairbanks North Star Borough Assembly data center moratorium Ordinance 2026-42 vote December",
+    "site:aws.state.ak.us OnlinePublicNotices data center December 2026",
+    "Alaska Energy Authority announces December 29 2026",
+    "\"Adaptive Acoustic Monitoring for Endangered Cook Inlet Beluga Whales in Complex Soundscapes\""
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/",
+    "https://aws.state.ak.us/OnlinePublicNotices/Feeds/RSS.aspx",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska%20electric&conditions[publication_date][gte]=2026-12-16",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska%20%22data%20center%22&conditions[publication_date][gte]=2026-12-16"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "Only one story is lead-eligible (dated December 25th or later): the DNR Cook Inlet decision of December 30th. The fiber easement (December 21st) and the Chugach filing (December 22nd) are inside the 14-day window but not the 5-day lead window.",
+    "The AI tie is weak across the beat tonight. Cook Inlet carries an AI paper as an exhibit DNR set aside. The fiber and rate stories are compute infrastructure and power-bill context, and neither primary document mentions AI or data centers.",
+    "The EO 14434 'Super Intelligence' Federal Register query was not run. The FR API was queried only for 'Alaska electric' and 'Alaska data center' from December 16th, which returned only the DOE bulk-power rule (No.147, covered) and unrelated items. Phase 3 or the frontier scan should run an AI/'Super Intelligence' FR term if needed.",
+    "https://www.af.mil/News/Article-Display/Article/4456660/ and its afrc/spangdahlem mirrors returned HTTP 403. Search results date the release to April 10th, 2026, so it's stale anyway. No JBER, Eielson or Clear data center selection was found.",
+    "https://alaskabeacon.com/2026/12/29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1000/ returned HTTP 403. The Anchorage Press mirror (https://anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/) is untried. Its primary, the Northwest Arctic energy cost crisis meeting summary (DocumentCloud 29051436), is dated December 10th, outside the window.",
+    "The Castellote et al. Marine Mammal Science paper (doi 10.1111/mms.70213): Wiley and the WILDLABS post both returned 403. Its results are uncited, and only its listing in the DNR decision is used.",
+    "The Chugach TA596-8 notice attachment PDF and the full RCA filing were not fetched. The HTML notice page carried the rates, dates and percentages used.",
+    "Homer Electric's 3% rate filing (board authorized, CEO email December 18th, per Homer News December 26th): no RCA notice was found yet in the state RSS, so there's no primary.",
+    "Kogoluktuk River hydro ($2.3M DOE design grant to NANA's Atautchikun, up to about 700 kW, KTOO December 30th): the grant is dated October, so it's stale and has no AI tie.",
+    "FNSB data center moratorium final Assembly vote is expected January 14th, 2027 (per Alaska's News Source, November 17th). It hasn't happened yet."
+  ]
+}

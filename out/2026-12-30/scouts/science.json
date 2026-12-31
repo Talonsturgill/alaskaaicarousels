@@ -1,0 +1,194 @@
+{
+  "beat": "Science & climate [science], run 2026-12-30 (No.149)",
+  "stories": [
+    {
+      "story_title": "An explainable machine learning model of the eastern Bering Sea shows arrowtooth flounder catch concentrating in water at 4 C and warmer",
+      "summary_2_sentences": "A peer-reviewed paper in Frontiers in Ecology and Evolution, published December 16th, trains random forest and ExtraTrees models on 3,795 positive arrowtooth flounder bottom-trawl records from 269 eastern Bering Sea stations (1993 to 2019) and explains them with exact TreeSHAP. Between 2007 to 2013 and 2014 to 2019, mean bottom temperature at the 118 recurrent stations rose from 2.06 C to 3.70 C, and the share of predicted density sitting in water at 4 C or warmer rose from 4.2% to 59.8%.",
+      "why_it_matters_to_alaskans": "Arrowtooth flounder is the Bering Sea's most abundant groundfish predator and a bycatch and allocation issue for the pollock and flatfish fleets out of Dutch Harbor and Kodiak. The paper is also an honest AI case: the history-augmented model beat its baseline by only R2 0.501 to 0.492, it overestimated the change at matched stations (predicted +0.698 against observed +0.274), and the authors say outright that it does not estimate biomass or a range shift. Caveat: all six authors are at Chinese institutions and use FISHGLOB's harmonised copy of the trawl survey, so no Alaska scientist is involved.",
+      "the_numbers": [
+        {"value": "3,795 records, 269 stations, 1993 to 2019", "what": "positive arrowtooth flounder bottom-trawl records used (June to August surveys)", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "2.06 C to 3.70 C", "what": "mean measured bottom temperature, 2007 to 2013 against 2014 to 2019, at 118 recurrent stations (1,534 station-years)", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "44.8% to 8.9%; 1.7% to 51.6%", "what": "share of stations below 2 C, and share at or above 4 C, between the two periods", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "4.2% to 59.8%", "what": "share of normalised predicted density in the 4 C and warmer class", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "R2 0.501 against 0.492", "what": "hybrid model against the shared ExtraTrees baseline; the authors call the gain small and uncertain", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "66.4%", "what": "share of mean absolute SHAP attribution from depth (29.4%), bottom temperature (20.6%) and spring bottom temperature (16.4%)", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"}
+      ],
+      "visual_potential": "The 118 fixed survey stations on the eastern Bering Sea shelf (the paper's Figure 1A uses Alaska Albers), each dot coloured by its bottom-temperature class in two periods: a cold shelf turning warm, with predicted density flowing into the 4 C class. A SHAP bar for the three drivers. A small honesty panel with the 0.501 against 0.492 gain.",
+      "primary_event": {"kind": "publication", "date": "2026-12-16", "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full", "what": "Frontiers in Ecology and Evolution publishes Lian et al., DOI 10.3389/fevo.2026.2017826 (Crossref published-online 2026-12-16)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full", "outlet": "Frontiers in Ecology and Evolution", "pub_date": "2026-12-16", "author": "Peng Lian, Xindong Pan, Zhanxian Cui, Hui Zhang, Qingpeng Han, Jing Zhao", "primary_source": true},
+        {"url": "https://api.crossref.org/works?query.bibliographic=Bering%20Sea&filter=from-online-pub-date:2026-12-16,until-online-pub-date:2026-12-31", "outlet": "Crossref", "pub_date": "2026-12-16", "author": "Crossref metadata", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "SMALTv2: 385,000 ground-truth soil moisture and thaw-depth measurements from Alaska, published to calibrate satellite and airborne radar algorithms",
+      "summary_2_sentences": "Scientific Data published SMALTv2 (Soil Moisture Active Layer Thickness version 2), an open record of more than 385,000 in-situ soil moisture and active layer thickness observations from 18 field teams across Alaska and northwestern Canada, 2005 to 2024. It was built under NASA's Arctic-Boreal Vulnerability Experiment (ABoVE) with 61 authors, many of its points coincide with ABoVE airborne SAR flights, and its stated purpose is calibrating and validating airborne and satellite remote sensing algorithms and parameterizing Earth system models.",
+      "why_it_matters_to_alaskans": "Every satellite or AI permafrost map of Alaska, from road and pipeline risk to village thaw, is only as good as the ground truth used to check it, and this is the largest such record for the region. UAF and Alaska-based authors are among the 61 (for example Santosh Panda and Trevor Kaglik). The AI link is indirect: the paper names 'remote sensing algorithms', not machine learning.",
+      "the_numbers": [
+        {"value": "over 385,000", "what": "soil moisture and active layer thickness observations", "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"},
+        {"value": "18", "what": "field teams contributing", "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"},
+        {"value": "2005 to 2024", "what": "years spanned", "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9"},
+        {"value": "61", "what": "authors (43 affiliations per the Nature page)", "source_url": "https://www.nature.com/articles/s41597-026-08314-9"}
+      ],
+      "visual_potential": "A dense point cloud of measurement sites over Alaska and northwestern Canada, with ABoVE radar flight lines drawn over it, where ground truth meets the instrument. A depth probe (thaw-depth rod) drawn to scale is the real object.",
+      "primary_event": {"kind": "publication", "date": "2026-12-30", "url": "https://doi.org/10.1038/s41597-026-08314-9", "what": "Scientific Data article 2166 published; Crossref records first_online 30 December 2026, license start 2026-12-30"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9", "outlet": "Crossref (Springer Nature deposit)", "pub_date": "2026-12-30", "author": "Miles A. Moore, Elizabeth E. Hoy et al.", "primary_source": true},
+        {"url": "https://www.nature.com/articles/s41597-026-08314-9", "outlet": "Scientific Data", "pub_date": "2026-12-30", "author": "Miles A. Moore, Elizabeth E. Hoy et al.", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Alyeska and UAF papers put dates on the permafrost landslide creeping toward the trans-Alaska pipeline: highway by 2036, pipe by 2049",
+      "summary_2_sentences": "Four International Pipeline Conference papers by UAF, Oregon State, SSD Inc. and Alyeska engineers were published online December 17th. They model Frozen Debris Lobe A, a 1,200 m long permafrost landslide in the Brooks Range that is expected to reach the realigned Dalton Highway by 2036 and the buried pipeline by 2049, test cooling and excavation as mitigations, and calculate that pipe strain could pass 2% at 2.3 m of encroachment. A companion paper describes Alyeska's first replacement of a key anchor since construction at the Jim River pingo, where the ground settled more than 2 m and IMU in-line inspection and LiDAR checked a finite element model.",
+      "why_it_matters_to_alaskans": "The pipeline carries the state's oil revenue (Newsweek puts 2025 throughput at 463,000 barrels a day), and the Dalton Highway is the only road north. The papers turn a known threat into dated, modeled projections just as BLM reviews Alyeska's 30-year right-of-way renewal. Caveat: this is physics and finite element modeling plus instrumented inspection, not AI.",
+      "the_numbers": [
+        {"value": "2036 and 2049", "what": "projected years FDL-A reaches the realigned Dalton Highway and then the buried pipeline", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"},
+        {"value": "about 1,200 m by 260 m, shearing 20 to 23 m deep", "what": "size of FDL-A, the largest of 43 frozen debris lobes in the corridor", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-184805"},
+        {"value": "over 2% strain at 2.3 m; ultimate tensile strength at 13 to 18 m", "what": "pipe strain demand and axial tension against encroachment amplitude", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186423"},
+        {"value": "12 m ice core; more than 2 m settlement; 55 km south of Coldfoot", "what": "Jim River pingo crossing where Alyeska re-supported and releveled the line in 2025", "source_url": "https://api.crossref.org/works/10.1115/ipc2026-186421"},
+        {"value": "about 240 feet; about 27 feet a year", "what": "FDL-A's leading edge distance from the new highway as of July 14th, 2026 and its average movement rate (secondary)", "source_url": "https://newsweek.com/alaska-landslide-threatens-pipeline-as-trump-pushes-faster-permitting-12788251"}
+      ],
+      "visual_potential": "A true-scale cross-section: the lobe's tongue, the 2018 realigned highway embankment, and the 48-inch pipe downslope, with dated arrival markers (2022 old road, 2036 new road, 2049 pipe). The pipe's W-shaped curvature profile from the deformation paper is a drawable line.",
+      "primary_event": {"kind": "publication", "date": "2026-12-17", "url": "https://doi.org/10.1115/ipc2026-184805", "what": "ASME publishes the IPC2026 Volume 4 papers on FDL-A and the Jim River pingo (DOIs 10.1115/ipc2026-184805, -185819, -186423, -186421)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-184805", "outlet": "ASME IPC2026 Proceedings (Crossref)", "pub_date": "2026-12-17", "author": "Margaret M. Darrow, Matthew T. Bray, Ben Leshchinsky, Frank Wuttig, Charles Schulz", "primary_source": true},
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-185819", "outlet": "ASME IPC2026 Proceedings (Crossref)", "pub_date": "2026-12-17", "author": "Ben Leshchinsky et al.", "primary_source": true},
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-186423", "outlet": "ASME IPC2026 Proceedings (Crossref)", "pub_date": "2026-12-17", "author": "James D. Hart et al.", "primary_source": true},
+        {"url": "https://api.crossref.org/works/10.1115/ipc2026-186421", "outlet": "ASME IPC2026 Proceedings (Crossref)", "pub_date": "2026-12-17", "author": "James D. Hart et al.", "primary_source": true},
+        {"url": "https://newsweek.com/alaska-landslide-threatens-pipeline-as-trump-pushes-faster-permitting-12788251", "outlet": "Newsweek", "pub_date": "2026-12 (undated on page)", "author": "Lars Hanson", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "NOAA awards a $74.9 million uncrewed marine systems data contract to seven drone-boat firms, Saildrone first",
+      "summary_2_sentences": "On December 21st NOAA awarded solicitation 1305M226R0029 ('OMAO/UxSOC, UMS Support Services'), a $74.9 million multiple-award contract under which NOAA buys data from company-owned ocean drones rather than owning them. Saildrone's award is 1305M227D0001; DroneXL lists the seven awardees, an ordering period of September 25th, 2026 to September 24th, 2031, a $2,000 minimum per contract, and work spanning Arctic waters and fish and marine mammal surveys.",
+      "why_it_matters_to_alaskans": "Saildrone has flown NOAA's Alaska pollock acoustic work and mapped the Aleutians, so this is the vehicle future Alaska drone surveys would most likely be ordered through. Caveat: neither the SAM.gov record nor DroneXL names Alaska, so the Alaska link is inference, and the beat may overlap with maritime.",
+      "the_numbers": [
+        {"value": "$74,900,000", "what": "award amount on Saildrone's SAM.gov award record (shared ceiling)", "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56"},
+        {"value": "7", "what": "small businesses selected: Saildrone, Seasats, Jaia Robotics, @Orchard, XOCEAN USA, Deep Exploration Solutions, Chance Technologies", "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"},
+        {"value": "September 25th, 2026 to September 24th, 2031", "what": "ordering period", "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"},
+        {"value": "$22.5 million, 5 firms", "what": "the prior 2023 round, for comparison", "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"}
+      ],
+      "visual_potential": "Seven hulls drawn to relative scale in a fleet line, with the ceiling growing from $22.5M to $74.9M. A Saildrone Explorer or Surveyor is a precise, well-photographed object to draw.",
+      "primary_event": {"kind": "contract", "date": "2026-12-21", "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56", "what": "NOAA award notice to Saildrone Inc., award 1305M227D0001 under 1305M226R0029, $74.9M"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56", "outlet": "SAM.gov", "pub_date": "2026-12-21", "author": "NOAA contracting (POC Amy L. McLiverty)", "primary_source": true},
+        {"url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/", "outlet": "DroneXL", "pub_date": "2026-12-22", "author": "Haye Kesteloo", "primary_source": false}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "IARC releases the final code for a 4 km downscaled ERA5 climate record of Alaska, with the USGS dataset still to publish",
+      "summary_2_sentences": "On December 30th Christine Waigl of UAF's International Arctic Research Center published version 1.0 of the orchestration code (CC0, labelled 'Final code release pre publication') for dyndown-ak-era5, a WRF dynamical downscaling of ERA5 for Alaska at 4 km and 12 km. It is funded under USGS Climate Adaptation Science Center agreements G23AC0047 and G17AC00213 and supplements USGS dataset DOI 10.5066/P1BK9ZEQ, which does not resolve yet.",
+      "why_it_matters_to_alaskans": "A state-wide 4 km historical climate grid is the base layer that fire, hydrology and AI models of Alaska get trained against, and the code going public first suggests the dataset release is near. Thin on numbers: the record gives no years, data volume or compute figures.",
+      "the_numbers": [
+        {"value": "4 km and 12 km", "what": "grid resolutions of the downscaled ERA5 record", "source_url": "https://zenodo.org/api/records/25811086"},
+        {"value": "G23AC0047, G17AC00213", "what": "USGS CASC cooperative agreements funding it", "source_url": "https://zenodo.org/api/records/25811086"},
+        {"value": "2022 to 2026", "what": "project period per the GitHub README", "source_url": "https://github.com/chryss/dyndowntools"}
+      ],
+      "visual_potential": "Two nested grids over Alaska (12 km outer, 4 km inner), cell size drawn to scale against a coarse ERA5 grid cell.",
+      "primary_event": {"kind": "release", "date": "2026-12-30", "url": "https://doi.org/10.5281/zenodo.25811086", "what": "Zenodo code release v1.0, dyndown-ak-era5 processing code, IARC"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://zenodo.org/api/records/25811086", "outlet": "Zenodo", "pub_date": "2026-12-30", "author": "Christine Waigl (IARC)", "primary_source": true},
+        {"url": "https://github.com/chryss/dyndowntools", "outlet": "GitHub", "pub_date": "undated", "author": "Chris Waigl", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "NSF awards UAF $459,185 for TITAN-3D upper-atmosphere observing, paired with Europe's EISCAT-3D radar",
+      "summary_2_sentences": "NSF award 2628482 (dated December 21st, Aeronomy and EPSCoR program codes) gives the University of Alaska Fairbanks $459,185 from January 15th, 2027 to December 31st, 2029 to study how energy from space couples into the high-latitude neutral upper atmosphere. PI Mark Conde and co-PIs Miguel Larsen, Donald Hampton and Kylee Branning will combine the three-site TITAN-3D network (Fabry-Perot spectrometers, all-sky cameras, magnetometers, GNSS receivers) with EISCAT-3D data and publish an open multi-instrument dataset.",
+      "why_it_matters_to_alaskans": "It funds Fairbanks-based space-weather science and a prototype distributed observing array, the kind of work that underpins aurora and GPS-disruption forecasting. Caveat: the abstract never mentions AI or machine learning, so this sits on the science beat but not on the AI brand.",
+      "the_numbers": [
+        {"value": "$459,185", "what": "funds obligated in FY2027", "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"},
+        {"value": "3", "what": "TITAN-3D observing sites", "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"},
+        {"value": "January 15th, 2027 to December 31st, 2029", "what": "award period", "source_url": "https://api.nsf.gov/services/v1/awards.json?id=2628482"}
+      ],
+      "visual_potential": "Three ground sites under an auroral oval, each with a Fabry-Perot etalon (a real instrument with drawable interference rings) and an all-sky camera fisheye.",
+      "primary_event": {"kind": "award", "date": "2026-12-21", "url": "https://api.nsf.gov/services/v1/awards.json?id=2628482", "what": "NSF award 2628482 to UAF, $459,185"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.nsf.gov/services/v1/awards.json?id=2628482", "outlet": "NSF Award API", "pub_date": "2026-12-21", "author": "NSF (PD Shikha Raizada)", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://api.crossref.org/works?query.bibliographic=Alaska&filter=from-online-pub-date:YYYY-MM-DD,until-online-pub-date:YYYY-MM-DD&rows=100&select=DOI,title,container-title,published-online,author", "why": "A keyless route to every paper with Alaska in the title by exact online date. It found three of tonight's six stories, which WebSearch never surfaced. Swap the term for Bering Sea, Aleutian, permafrost and so on. Use the single-DOI route for affiliations and abstracts."},
+    {"url": "https://zenodo.org/api/records?q=<terms>&sort=newest&size=25", "why": "Keyless and sorted newest first; surfaced the December 30th IARC code release. Broad queries can time out."},
+    {"url": "https://sam.gov/api/prod/opps/v2/opportunities/<uuid>", "why": "Confirmed working 2026-12-31 for an award record (amount, awardee, award number, date)."},
+    {"url": "https://aoos.org/news/", "why": "Alaska Ocean Observing System newsroom, dated cards. December 16th Ocean Technology Day: about 90 students from 3 Anchorage high schools piloted mini ROVs and saw gliders and IFCBs. Too weak for a story tonight."},
+    {"url": "https://uaf-iarc.org/news/", "why": "IARC newsroom with dated cards; nothing AI in window tonight."},
+    {"url": "https://arcticdata.io/all/news/", "why": "NSF Arctic Data Center news. Its December 1st post on the 139.9 TB Alaska and Yukon 4 km hydroclimate dataset is out of window but is useful compute background."}
+  ],
+  "searches_used": 27,
+  "queries": [
+    "University of Alaska Fairbanks machine learning study published December 2026",
+    "Alaska Volcano Observatory machine learning December 2026",
+    "UAF Geophysical Institute news December 2026",
+    "Alaska permafrost deep learning paper published December 2026",
+    "NOAA Alaska artificial intelligence sea ice forecast announced December 2026",
+    "Alaska Native language AI model announced December 2026",
+    "\"Alaska\" wildfire machine learning study December 2026 boreal",
+    "\"Alaska\" AI drone glacier OR landslide OR tsunami research news December 29 2026",
+    "NOAA Fisheries Alaska Fisheries Science Center machine learning feature December 2026",
+    "Alaska Satellite Facility OR ACUASI announcement December 2026",
+    "Sealaska Heritage Institute Tlingit AI translator December 2026",
+    "USGS Alaska Science Center news release December 2026",
+    "\"University of Alaska\" artificial intelligence research grant awarded December 2026",
+    "Alaska Earthquake Center machine learning earthquake catalog 2026 study",
+    "Alaska scientists AI study eurekalert December 2026 Arctic",
+    "\"Alaska\" \"machine learning\" OR \"deep learning\" study published \"December 2026\" glacier OR sea ice OR permafrost OR salmon",
+    "National Weather Service Alaska AI weather model forecast change December 2026",
+    "UAF drone OR uncrewed aircraft research news late December 2026",
+    "Alaska Native data sovereignty AI tribal research December 2026",
+    "Alaska Fisheries Science Center automated OR \"artificial intelligence\" survey Bering Sea paper December 2026",
+    "Alyeska pipeline landslide frozen debris lobe FDL-A Dalton Highway 2036 study",
+    "Saildrone OR uncrewed vessel Alaska NOAA contract OR award December 2026",
+    "Alaska Ocean Observing System OR AOOS AI news December 2026",
+    "site:alaska.edu artificial intelligence December 2026",
+    "site:usgs.gov Alaska machine learning 2026 December publication",
+    "Yup'ik OR Inupiaq OR Tlingit language app AI launched December 2026",
+    "walrus OR beluga OR ice seal AI detection Alaska study December 2026"
+  ],
+  "feeds_read": [
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://alaska-native-news.com/category/science/feed/",
+    "https://www.uaf.edu/news/"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "No AI-forward science story with a primary event on or after December 25th turned up anywhere. The two lead-eligible items (SMALTv2 and the IARC code, both December 30th) carry AI only indirectly. The strongest AI science story is the December 16th arrowtooth flounder paper, which is not lead-eligible. The deck lead probably belongs to another beat tonight.",
+    "SMALTv2 date conflict: Crossref records first_online 30 December 2026 (published, issued and license start all 2026-12-30), but the Nature page as fetched read 'Published 1 December 2026', shared early and subject to edits, and Crossref 'created' is 2026-12-01. That suggests an accelerated preview on December 1st and the version of record on December 30th. If freshness_gate or the claims phase dates it from first appearance, it falls out of the lead window, though it stays inside the 14-day window only if dated December 30th.",
+    "usgs.gov timed out (no data for 30s) on https://www.usgs.gov/observatories/avo/news, https://www.usgs.gov/centers/alaska-science-center/science/alaska-science-center-weekly-highlights and https://www.usgs.gov/centers/alaska-science-center/science/weekly-findings. AVO and USGS Alaska Science Center December items are unchecked.",
+    "https://deepblue.lib.umich.edu/items/1ef3025c-8302-4d09-9dd8-fccc3d963598/full (NOAA-funded Alaska Sea Ice Forecast Project 2026 community workshop report) returned 403; its date and contents are unread.",
+    "nature.com redirects through idp.nature.com. It read on the third hop with ?error=cookies_not_supported&code=..., but full text was summarized only.",
+    "DataCite returned 404 for USGS dataset DOI 10.5066/P1BK9ZEQ: not yet registered, consistent with 'pre publication'.",
+    "The NSF Award API for awardeeStateCode=AK, December 1st to 31st, returned only one award (2628482). Alaska keyword awards to other states, December 10th to 31st, returned the same single award.",
+    "Federal Register API, December 16th onward, for Alaska with artificial intelligence, machine learning, \"Super Intelligence\" and unmanned, drone, autonomous, sonar or algorithm found only DOE 2026-26453 and EPA 2026-26458, both off-beat or already covered (No.147). FR 2026-26451 'King Pile Markers' turned out to be the Columbia River, not Alaska.",
+    "arXiv API (export.arxiv.org) showed no Alaska ML preprint newer than September 2026, so its index is stale or thin for this window.",
+    "The Alaska Beacon and KTOO feeds were each read past the first 100,000 characters only partly (the Beacon feed is 1.27M characters). Nothing on the science and AI beat was in the portions read.",
+    "Out of window or already covered: Barcheck and Ruppert's ML earthquake catalog (published October 28th), the Kuo thaw ponds deep learning paper of December 23rd (posted 12-25 and 12-26), the Zenodo quake-model preprint of December 29th (posted 12-29 and 12-30), NPR's December 24th landslide-tsunami monitoring piece (overlaps the Glacier View drone posts), and the NOAA ice seal studies feature (March 23rd)."
+  ]
+}
