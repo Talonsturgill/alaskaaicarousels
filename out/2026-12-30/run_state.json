@@ -52,6 +52,17 @@
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
-    "retro": "pending"
+    "retro": "pending",
+    "view_scorecard": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/view_scorecard.txt",
+        "out/2026-12-30/view_choices.json",
+        "ledger/views/scorecard.json",
+        "ledger/views/posts.json",
+        "docs/views.json"
+      ],
+      "note": "collect hit live rate limit after 63 reads and FB follows 429; scored from stored history; EXPLORE day"
+    }
   }
 }
