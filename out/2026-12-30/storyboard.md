@@ -327,10 +327,10 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 ## SLIDE 07 KEEPABLE
 
-1. **Beat.** The keepable clock. Inherits: future decisions, which and when? Answers: retained and reviewed when new findings are drafted; the dates of this round; the appeal window; the 2018 finding's ten years. Plants: so where should a reader look? Link out THEREFORE.
+1. **Beat.** The keepable clock. Inherits: future decisions, which and when? Answers: retained, to be reviewed when new findings are drafted; the dates of this round; the appeal window; the 2018 finding's ten years. Plants: so where should a reader look? Link out THEREFORE.
 2. **COPY**
 - kicker `ON THE RECORD` , 13 chars
-- headline line 1 `Retained, reviewed,` (S01-C13), 19 chars
+- headline line 1 `Retained for review,` (S01-C13), 20 chars
 - headline line 2 `and on a clock.` (S01-C13, C16), 15 chars
 - body `DNR says the material will be "retained and reviewed" when it begins drafting new Cook Inlet and Alaska Peninsula findings. An appeal must reach the commissioner within 20 calendar days after the decision is issued.` (S01-C13, C16), 35 words
 - timeline entry `SEPTEMBER 23RD` / `CALL FOR NEW INFORMATION OPENS` (S01-C04)
@@ -402,7 +402,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 - headline line 1 `Save this.`, 10 chars
 - headline line 2 `It's the reading list for` , 25 chars
 - headline line 3 `Cook Inlet's next best interest finding.` (S01-C13), 40 chars
-- tag on the art `RETAINED AND REVIEWED` (S01-C13), 21 chars
+- tag on the art `RETAINED FOR REVIEW` (S01-C13), 19 chars
 - wordmark `ALASKA.AI`
 - counter `09 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
@@ -423,7 +423,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 14. **Acceptance checklist.**
 - [ ] one ask only, "Save this.", and no source line anywhere
 - [ ] the twine ends in a knot on the tag and does not leave the frame
-- [ ] the tag reads RETAINED AND REVIEWED at full size
+- [ ] the tag reads RETAINED FOR REVIEW at full size
 - [ ] the Polaris glyph is the only gold
 - [ ] alaskaaihq.com present as the fixture at the bottom
 - [ ] the headline sets in three lines at 432 px

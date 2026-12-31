@@ -1,0 +1,38 @@
+[
+ {
+  "at_s": 1.051,
+  "what": "soft sonar ping as the hydrophone hears the call",
+  "kind": "beep",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 14.757,
+  "what": "soft beep as the detector box snaps onto the call",
+  "kind": "beep",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 25.858,
+  "what": "clip snaps shut on the gathered cards",
+  "kind": "hit",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 29.334,
+  "what": "rubber stamp press on paper",
+  "kind": "stamp",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 31.402,
+  "what": "folder drops into the box",
+  "kind": "drop",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 33.246,
+  "what": "lid thump as the box closes",
+  "kind": "hit",
+  "gain_db": -26.0
+ }
+]

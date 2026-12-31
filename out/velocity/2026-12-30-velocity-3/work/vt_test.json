@@ -1,0 +1,817 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "0f16807e361588f069a722dd708265008c5867a4c14fbe4e41e745fcdb5e2e9d",
+ "locked_utc": "2026-12-31T07:18:19Z",
+ "voice": "Sulafat",
+ "narration_sha256": "4be340ad3f738c07a3cbfd498567d76101f26b4bdc7e45874095b7ad4303d793",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "695001f914892b746040a947eb3ac1e291ee6632e653cfdfbb8de5bff9e8614c",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Alaska commenters fear derates, and two hundred milligrams is the upper limit in EPA's new diesel rule.",
+   "start_s": 0.15,
+   "end_s": 6.46,
+   "take": null,
+   "seconds": 6.31
+  },
+  {
+   "index": 1,
+   "text": "So some commenters wanted it above two hundred, for extreme conditions like Alaska.",
+   "start_s": 6.76,
+   "end_s": 12.07,
+   "take": null,
+   "seconds": 5.31
+  },
+  {
+   "index": 2,
+   "text": "But EPA kept two hundred, since makers already certify every engine at or below it.",
+   "start_s": 12.37,
+   "end_s": 17.61,
+   "take": null,
+   "seconds": 5.24
+  },
+  {
+   "index": 3,
+   "text": "So a maker at that limit would pay seven thousand seven hundred twenty two dollars per heavy engine.",
+   "start_s": 17.91,
+   "end_s": 23.39,
+   "take": null,
+   "seconds": 5.48
+  },
+  {
+   "index": 4,
+   "text": "Yet EPA says an approved Super Intelligence chat tool helped draft some comment summaries.",
+   "start_s": 23.69,
+   "end_s": 29.75,
+   "take": null,
+   "seconds": 6.06
+  },
+  {
+   "index": 5,
+   "text": "Still, EPA says people verified it all. The rule takes effect March first, twenty twenty seven.",
+   "start_s": 30.45,
+   "end_s": 36.97,
+   "take": null,
+   "seconds": 6.52
+  }
+ ],
+ "words": [
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 0.15,
+   "end_s": 0.751,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "commenters",
+   "norm": "commenters",
+   "start_s": 0.751,
+   "end_s": 1.352,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "fear",
+   "norm": "fear",
+   "start_s": 1.352,
+   "end_s": 1.552,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "derates",
+   "norm": "derates",
+   "start_s": 1.552,
+   "end_s": 2.153,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 2.253,
+   "end_s": 2.454,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 2.454,
+   "end_s": 2.654,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 2.654,
+   "end_s": 3.055,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "milligrams",
+   "norm": "milligrams",
+   "start_s": 3.055,
+   "end_s": 3.656,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 3.656,
+   "end_s": 3.856,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.856,
+   "end_s": 4.056,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "upper",
+   "norm": "upper",
+   "start_s": 4.056,
+   "end_s": 4.457,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "limit",
+   "norm": "limit",
+   "start_s": 4.457,
+   "end_s": 4.857,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 4.857,
+   "end_s": 5.058,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "EPA's",
+   "norm": "epas",
+   "start_s": 5.058,
+   "end_s": 5.458,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 5.458,
+   "end_s": 5.659,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "diesel",
+   "norm": "diesel",
+   "start_s": 5.659,
+   "end_s": 6.059,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 6.059,
+   "end_s": 6.46,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 6.76,
+   "end_s": 6.986,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "some",
+   "norm": "some",
+   "start_s": 6.986,
+   "end_s": 7.212,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "commenters",
+   "norm": "commenters",
+   "start_s": 7.212,
+   "end_s": 7.89,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "wanted",
+   "norm": "wanted",
+   "start_s": 7.89,
+   "end_s": 8.342,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 8.342,
+   "end_s": 8.568,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "above",
+   "norm": "above",
+   "start_s": 8.568,
+   "end_s": 9.02,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 9.02,
+   "end_s": 9.246,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 9.246,
+   "end_s": 9.697,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 9.81,
+   "end_s": 10.036,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "extreme",
+   "norm": "extreme",
+   "start_s": 10.036,
+   "end_s": 10.488,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "conditions",
+   "norm": "conditions",
+   "start_s": 10.488,
+   "end_s": 11.166,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "like",
+   "norm": "like",
+   "start_s": 11.166,
+   "end_s": 11.392,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 11.392,
+   "end_s": 12.07,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 12.37,
+   "end_s": 12.568,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "EPA",
+   "norm": "epa",
+   "start_s": 12.568,
+   "end_s": 12.963,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "kept",
+   "norm": "kept",
+   "start_s": 12.963,
+   "end_s": 13.161,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 13.161,
+   "end_s": 13.359,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 13.359,
+   "end_s": 13.754,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "since",
+   "norm": "since",
+   "start_s": 13.853,
+   "end_s": 14.051,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "makers",
+   "norm": "makers",
+   "start_s": 14.051,
+   "end_s": 14.446,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "already",
+   "norm": "already",
+   "start_s": 14.446,
+   "end_s": 15.039,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "certify",
+   "norm": "certify",
+   "start_s": 15.039,
+   "end_s": 15.633,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 15.633,
+   "end_s": 16.226,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "engine",
+   "norm": "engine",
+   "start_s": 16.226,
+   "end_s": 16.621,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 16.621,
+   "end_s": 16.819,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 16.819,
+   "end_s": 17.017,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "below",
+   "norm": "below",
+   "start_s": 17.017,
+   "end_s": 17.412,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 17.412,
+   "end_s": 17.61,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 17.91,
+   "end_s": 18.106,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 18.106,
+   "end_s": 18.301,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "maker",
+   "norm": "maker",
+   "start_s": 18.301,
+   "end_s": 18.693,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 18.693,
+   "end_s": 18.889,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 18.889,
+   "end_s": 19.084,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "limit",
+   "norm": "limit",
+   "start_s": 19.084,
+   "end_s": 19.476,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 19.476,
+   "end_s": 19.671,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "pay",
+   "norm": "pay",
+   "start_s": 19.671,
+   "end_s": 19.867,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 19.867,
+   "end_s": 20.259,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 20.259,
+   "end_s": 20.65,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 20.65,
+   "end_s": 21.041,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 21.041,
+   "end_s": 21.433,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 21.433,
+   "end_s": 21.824,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 21.824,
+   "end_s": 22.02,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 22.02,
+   "end_s": 22.411,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "per",
+   "norm": "per",
+   "start_s": 22.411,
+   "end_s": 22.607,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "heavy",
+   "norm": "heavy",
+   "start_s": 22.607,
+   "end_s": 22.999,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "engine",
+   "norm": "engine",
+   "start_s": 22.999,
+   "end_s": 23.39,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 23.69,
+   "end_s": 23.932,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "EPA",
+   "norm": "epa",
+   "start_s": 23.932,
+   "end_s": 24.417,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 24.417,
+   "end_s": 24.66,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 24.66,
+   "end_s": 24.902,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "approved",
+   "norm": "approved",
+   "start_s": 24.902,
+   "end_s": 25.629,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "Super",
+   "norm": "super",
+   "start_s": 25.629,
+   "end_s": 26.114,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "Intelligence",
+   "norm": "intelligence",
+   "start_s": 26.114,
+   "end_s": 27.084,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "chat",
+   "norm": "chat",
+   "start_s": 27.084,
+   "end_s": 27.326,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "tool",
+   "norm": "tool",
+   "start_s": 27.326,
+   "end_s": 27.568,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "helped",
+   "norm": "helped",
+   "start_s": 27.568,
+   "end_s": 28.053,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "draft",
+   "norm": "draft",
+   "start_s": 28.053,
+   "end_s": 28.296,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "some",
+   "norm": "some",
+   "start_s": 28.296,
+   "end_s": 28.538,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "comment",
+   "norm": "comment",
+   "start_s": 28.538,
+   "end_s": 29.023,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "summaries",
+   "norm": "summaries",
+   "start_s": 29.023,
+   "end_s": 29.75,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 30.45,
+   "end_s": 30.685,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "EPA",
+   "norm": "epa",
+   "start_s": 30.802,
+   "end_s": 31.271,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 31.271,
+   "end_s": 31.505,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "people",
+   "norm": "people",
+   "start_s": 31.505,
+   "end_s": 31.974,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "verified",
+   "norm": "verified",
+   "start_s": 31.974,
+   "end_s": 32.678,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 32.678,
+   "end_s": 32.913,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 32.913,
+   "end_s": 33.147,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "The",
+   "norm": "the",
+   "start_s": 33.335,
+   "end_s": 33.569,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 33.569,
+   "end_s": 34.038,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "takes",
+   "norm": "takes",
+   "start_s": 34.038,
+   "end_s": 34.507,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "effect",
+   "norm": "effect",
+   "start_s": 34.507,
+   "end_s": 34.976,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "March",
+   "norm": "march",
+   "start_s": 34.976,
+   "end_s": 35.211,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 35.211,
+   "end_s": 35.446,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 35.563,
+   "end_s": 36.032,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 36.032,
+   "end_s": 36.501,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 36.501,
+   "end_s": 36.97,
+   "line": 5,
+   "i": 92
+  }
+ ],
+ "length_s": 36.97
+}

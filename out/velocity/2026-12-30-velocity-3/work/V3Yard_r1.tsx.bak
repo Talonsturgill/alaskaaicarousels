@@ -1,0 +1,733 @@
+import React from 'react';
+import {H, W} from '../core';
+
+// SUBZERO YARD AT NIGHT, edition 2026-12-30-velocity-3. Every shot of the film is drawn here.
+// Palette: ice #CFE3EE, frost #F2F6F8, steel #4A5560, night slate #1E2830, sodium amber #E39B3A.
+
+const ICE = '#CFE3EE';
+const FROST = '#F2F6F8';
+const STEEL = '#4A5560';
+const SLATE = '#1E2830';
+const NIGHT = '#0E151B';
+const AMBER = '#E39B3A';
+const INK = '#141B21';
+const SANS = 'Inter, DejaVu Sans, sans-serif';
+const MONO = 'JetBrains Mono, DejaVu Sans Mono, monospace';
+const FPS = 30;
+const TX = 510; // centre of the text-safe band x 120 to 900
+
+type Props = {film: any; shot: any; frame: number; cam: any; scene: any};
+
+const c01 = (x: number) => Math.max(0, Math.min(1, x));
+const sm = (x: number) => {
+  const t = c01(x);
+  return t * t * (3 - 2 * t);
+};
+const outCubic = (x: number) => 1 - Math.pow(1 - c01(x), 3);
+const backOut = (x: number) => {
+  const t = c01(x);
+  const s = 1.6;
+  return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+};
+const hash = (i: number) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+// word time in film seconds, from prep's film.json timing
+function wordS(film: any, line: string, word: string, occ = 1): number {
+  const L = (film?.timing?.lines || []).find((l: any) => l.line_id === line);
+  if (!L) return 0;
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let n = 0;
+  for (const w of L.words || []) {
+    if (norm(w.w) === norm(word)) {
+      n += 1;
+      if (n === occ) return w.s;
+    }
+  }
+  return L.start_s;
+}
+
+const Label: React.FC<{x?: number; y: number; size: number; text: string; k: number; color?: string; font?: string; weight?: number; anchor?: string; spacing?: number}> = ({
+  x = TX, y, size, text, k, color = FROST, font = SANS, weight = 800, anchor = 'middle', spacing = 1,
+}) => (
+  <text x={x} y={y + (1 - outCubic(k)) * 18} fontFamily={font} fontWeight={weight} fontSize={size}
+    fill={color} textAnchor={anchor as any} letterSpacing={spacing} opacity={outCubic(k)}
+    style={{paintOrder: 'stroke'}} stroke={NIGHT} strokeWidth={size * 0.08} strokeOpacity={0.55}>
+    {text}
+  </text>
+);
+
+// ---------------------------------------------------------------- snow
+function Snow({T, n, wind, speed, seed, big = 1}: {T: number; n: number; wind: number; speed: number; seed: number; big?: number}) {
+  const out: any[] = [];
+  for (let i = 0; i < n; i++) {
+    const r = (1.2 + hash(i + seed) * 3.2) * big;
+    const sp = speed * (0.6 + hash(i * 3 + seed) * 0.8);
+    const x = ((hash(i * 7 + seed) * (W + 300) + wind * sp * T + Math.sin(T * 1.3 + i) * 12) % (W + 300) + (W + 300)) % (W + 300) - 150;
+    const y = ((hash(i * 11 + seed) * (H + 200) + sp * T) % (H + 200)) - 100;
+    out.push(<circle key={i} cx={x} cy={y} r={r} fill={FROST} opacity={0.35 + hash(i + 9) * 0.45} />);
+  }
+  return <g>{out}</g>;
+}
+
+// ---------------------------------------------------------------- truck (side view, facing left)
+function Truck({x, y, s, T, frost = 0, lampOn = 0}: {x: number; y: number; s: number; T: number; frost?: number; lampOn?: number}) {
+  const puffs: any[] = [];
+  for (let i = 0; i < 9; i++) {
+    const age = ((T * 0.55 + i / 9) % 1);
+    const px = 520 + age * 160 + Math.sin(age * 6 + i) * 18;
+    const py = -360 - age * 420;
+    puffs.push(<circle key={i} cx={px} cy={py} r={26 + age * 90} fill={ICE} opacity={(1 - age) * 0.22} />);
+  }
+  return (
+    <g transform={`translate(${x},${y}) scale(${s})`}>
+      {/* shadow */}
+      <ellipse cx={420} cy={6} rx={520} ry={22} fill={NIGHT} opacity={0.6} />
+      {/* frame rail and fuel tank */}
+      <rect x={-20} y={-150} width={880} height={36} fill={INK} />
+      <rect x={300} y={-140} width={190} height={84} rx={36} fill={STEEL} />
+      <rect x={300} y={-128} width={190} height={14} rx={7} fill={FROST} opacity={0.5} />
+      {/* hood */}
+      <path d="M -40 -150 L -40 -300 Q -36 -340 10 -348 L 250 -362 L 262 -150 Z" fill={'#2C3843'} />
+      <path d="M -36 -296 L 250 -330" stroke={ICE} strokeWidth={4} opacity={0.35} />
+      {/* grille and bumper */}
+      <rect x={-58} y={-312} width={34} height={150} rx={6} fill={STEEL} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} x={-54} y={-302 + i * 20} width={26} height={7} fill={INK} />)}
+      <rect x={-74} y={-170} width={70} height={40} rx={6} fill={STEEL} />
+      {/* headlight */}
+      <circle cx={-34} cy={-200} r={14} fill={FROST} opacity={0.9} />
+      <path d="M -40 -200 L -420 -260 L -420 -120 Z" fill={FROST} opacity={0.06} />
+      {/* cab */}
+      <path d="M 250 -362 L 300 -560 Q 306 -582 330 -582 L 470 -582 L 470 -150 L 262 -150 Z" fill={'#33414D'} />
+      {/* windshield with frost */}
+      <path d="M 280 -380 L 318 -540 L 452 -540 L 452 -380 Z" fill={'#0b1116'} />
+      <path d="M 280 -380 L 318 -540 L 452 -540 L 452 -380 Z" fill={FROST} opacity={0.12 + 0.55 * frost} />
+      {frost > 0.02 && [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <path key={i} d={`M ${300 + i * 15} ${-385 - hash(i) * 20} l ${8 + hash(i + 3) * 30} ${-40 * frost - hash(i + 5) * 60 * frost} l ${10} ${-20 * frost}`}
+          stroke={FROST} strokeWidth={2.4} opacity={0.75 * frost} fill="none" />
+      ))}
+      {/* dash glow seen through the glass */}
+      <rect x={300} y={-400} width={60} height={18} fill={AMBER} opacity={0.15 + 0.6 * lampOn} />
+      {/* door, step, mirror */}
+      <rect x={330} y={-360} width={120} height={190} rx={8} fill="none" stroke={INK} strokeWidth={5} />
+      <rect x={350} y={-250} width={34} height={8} rx={4} fill={FROST} opacity={0.6} />
+      <rect x={340} y={-150} width={90} height={14} fill={STEEL} />
+      <rect x={262} y={-520} width={10} height={110} fill={STEEL} />
+      {/* sleeper */}
+      <rect x={470} y={-600} width={200} height={450} rx={10} fill={'#2C3843'} />
+      <rect x={470} y={-600} width={200} height={12} fill={ICE} opacity={0.6} />
+      {/* stack */}
+      <rect x={510} y={-760} width={26} height={600} rx={8} fill={'#8A98A4'} />
+      <rect x={514} y={-760} width={8} height={600} fill={FROST} opacity={0.6} />
+      {/* frost on top edges */}
+      <path d="M -40 -300 Q -36 -340 10 -348 L 250 -362" stroke={FROST} strokeWidth={7} fill="none" opacity={0.75} />
+      <path d="M 300 -580 L 470 -582" stroke={FROST} strokeWidth={8} opacity={0.8} />
+      {/* fifth wheel and back */}
+      <rect x={670} y={-200} width={210} height={50} fill={INK} />
+      {/* wheels */}
+      {[60, 640, 790].map((wx, i) => (
+        <g key={i}>
+          <circle cx={wx} cy={-60} r={78} fill={INK} />
+          <circle cx={wx} cy={-60} r={40} fill={STEEL} />
+          <circle cx={wx} cy={-60} r={14} fill={ICE} opacity={0.7} />
+          <path d={`M ${wx - 70} ${-112} A 78 78 0 0 1 ${wx + 70} ${-112}`} stroke={FROST} strokeWidth={5} fill="none" opacity={0.5} />
+        </g>
+      ))}
+      {/* exhaust in the lamp light */}
+      <g>{puffs}</g>
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- driver (hooded parka, no face)
+function Driver({x, y, s, turn, lean = 0, T}: {x: number; y: number; s: number; turn: number; lean?: number; T: number}) {
+  // turn 0 faces the viewer's left, 1 faces the truck (right)
+  const fx = lerp(-14, 16, turn);
+  const breath = (T * 0.8) % 1;
+  return (
+    <g transform={`translate(${x},${y}) rotate(${lean}) scale(${s})`}>
+      <ellipse cx={0} cy={4} rx={90} ry={12} fill={NIGHT} opacity={0.6} />
+      {/* boots and legs */}
+      <rect x={-46} y={-150} width={36} height={150} rx={10} fill={INK} />
+      <rect x={10} y={-150} width={36} height={150} rx={10} fill={INK} />
+      {/* parka */}
+      <path d="M -78 -150 Q -86 -330 -54 -380 L 54 -380 Q 86 -330 78 -150 Z" fill={'#26313B'} />
+      <path d="M 0 -380 L 0 -150" stroke={INK} strokeWidth={4} />
+      <path d="M -78 -170 L 78 -170" stroke={AMBER} strokeWidth={8} opacity={0.85} />
+      {/* arm toward the truck */}
+      <path d={`M 50 -350 Q ${90 + turn * 20} -280 ${70 + turn * 30} -210`} stroke={'#26313B'} strokeWidth={34} strokeLinecap="round" fill="none" />
+      {/* hood with fur ring and dark opening */}
+      <ellipse cx={0} cy={-430} rx={62} ry={70} fill={'#26313B'} />
+      <ellipse cx={fx} cy={-424} rx={40} ry={48} fill={"#8FA1AD"} opacity={0.85} />
+      <ellipse cx={fx * 1.2} cy={-422} rx={28} ry={36} fill={INK} />
+      {/* breath */}
+      <circle cx={fx * 3 + (turn > 0.5 ? 40 : -40) * breath} cy={-420 - breath * 30} r={10 + breath * 26} fill={FROST} opacity={(1 - breath) * 0.3} />
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- lamp
+function Lamp({x, top, ground, glow}: {x: number; top: number; ground: number; glow: number}) {
+  return (
+    <g>
+      <defs>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={AMBER} stopOpacity={0.55 * glow} />
+          <stop offset="1" stopColor={AMBER} stopOpacity={0.05} />
+        </linearGradient>
+        <radialGradient id="pool">
+          <stop offset="0" stopColor={AMBER} stopOpacity={0.45 * glow} />
+          <stop offset="1" stopColor={AMBER} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={x - 260} cy={ground} rx={520} ry={90} fill="url(#pool)" />
+      <path d={`M ${x - 40} ${top + 20} L ${x - 680} ${ground} L ${x + 120} ${ground} Z`} fill="url(#cone)" />
+      <rect x={x} y={top} width={16} height={ground - top} fill={INK} />
+      <path d={`M ${x + 8} ${top} L ${x - 50} ${top} L ${x - 60} ${top + 18}`} stroke={INK} strokeWidth={12} fill="none" />
+      <ellipse cx={x - 58} cy={top + 22} rx={34} ry={12} fill={AMBER} />
+      <circle cx={x - 58} cy={top + 26} r={60} fill={AMBER} opacity={0.25 * glow} />
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- the yard (s1-a, s2-b, s6-b)
+function Yard({T, film, variant, shot}: {T: number; film: any; variant: 'low' | 'high'; shot: any}) {
+  const low = variant === 'low';
+  const horizon = low ? 1010 : 640;
+  const ground = low ? 1180 : 1080;
+  let frost = 0.15;
+  let turn = 0;
+  let lean = 0;
+  let lampOn = 0;
+  let dx = 0;
+  const sid = shot.shot_id;
+  if (sid === 's1-a') {
+    const tc = wordS(film, 'l1', 'commenters');
+    turn = sm((T - (tc - 0.3)) / 0.35);
+  }
+  if (sid === 's2-b') {
+    const te = wordS(film, 'l2', 'extreme');
+    const tc = wordS(film, 'l2', 'conditions');
+    lean = -9 * sm((T - (te - 0.3)) / 0.35);
+    dx = 40 * sm((T - (te - 0.3)) / 1.6);
+    frost = 0.15 + 0.85 * sm((T - (tc - 0.35)) / 0.55);
+    turn = 1;
+  }
+  if (sid === 's6-b') {
+    const ts = wordS(film, 'l6', 'starts');
+    const end = shot.from / FPS + shot.dur / FPS;
+    turn = sm((T - (ts - 0.3)) / 0.35) * (1 - sm((T - (end - 0.9)) / 0.5));
+    lampOn = 0;
+  }
+  return (
+    <g>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={'#081016'} />
+          <stop offset="1" stopColor={SLATE} />
+        </linearGradient>
+        <linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={'#7C909D'} />
+          <stop offset="1" stopColor={ICE} />
+        </linearGradient>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} fill="url(#sky)" />
+      {/* far ridge and yard fence */}
+      <path d={`M 0 ${horizon - 60} L 160 ${horizon - 130} L 330 ${horizon - 80} L 520 ${horizon - 170} L 760 ${horizon - 90} L 1080 ${horizon - 150} L 1080 ${horizon} L 0 ${horizon} Z`} fill={'#233039'} />
+      <path d={`M 0 ${horizon - 60} L 160 ${horizon - 130} L 330 ${horizon - 80} L 520 ${horizon - 170} L 760 ${horizon - 90} L 1080 ${horizon - 150}`} stroke={ICE} strokeWidth={3} opacity={0.35} fill="none" />
+      <rect x={0} y={horizon} width={W} height={H - horizon} fill="url(#snowg)" />
+      {[...Array(14)].map((_, i) => (
+        <rect key={i} x={i * 80} y={horizon - 50} width={5} height={50} fill={INK} opacity={0.7} />
+      ))}
+      <rect x={0} y={horizon - 44} width={W} height={3} fill={INK} opacity={0.6} />
+      <rect x={0} y={horizon - 24} width={W} height={3} fill={INK} opacity={0.6} />
+      {/* tracks in the snow */}
+      <path d={`M 0 ${ground + 40} Q 540 ${ground - 20} 1080 ${ground + 30}`} stroke={'#93A8B5'} strokeWidth={18} fill="none" opacity={0.5} />
+      {low ? (
+        <>
+          <Lamp x={930} top={250} ground={ground} glow={1} />
+          <Truck x={150} y={ground} s={0.92} T={T} frost={frost} lampOn={lampOn} />
+          <Driver x={110 + dx} y={ground + 20} s={0.95} turn={turn} lean={lean} T={T} />
+        </>
+      ) : (
+        <>
+          <Lamp x={880} top={330} ground={ground} glow={1} />
+          <Truck x={300} y={ground - 60} s={0.6} T={T} frost={frost} lampOn={lampOn} />
+          <Driver x={210 + dx} y={ground - 30} s={0.6} turn={turn} lean={lean} T={T} />
+        </>
+      )}
+      <Snow T={T} n={low ? 70 : 150} wind={low ? 0.3 : 1.6} speed={low ? 90 : 220} seed={low ? 3 : 17} big={low ? 1.1 : 1.3} />
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- paper
+function Paper({x, y, w, h, rot = 0, children}: {x: number; y: number; w: number; h: number; rot?: number; children?: any}) {
+  return (
+    <g transform={`rotate(${rot} ${x + w / 2} ${y + h / 2})`}>
+      <rect x={x + 14} y={y + 18} width={w} height={h} fill={NIGHT} opacity={0.55} />
+      <rect x={x} y={y} width={w} height={h} fill={FROST} />
+      <rect x={x} y={y} width={w} height={h} fill={ICE} opacity={0.35} />
+      {children}
+    </g>
+  );
+}
+
+function Rows({x, y, w, n, gap, k = 1, color = '#9AA9B4', seed = 1, h = 12}: {x: number; y: number; w: number; n: number; gap: number; k?: number; color?: string; seed?: number; h?: number}) {
+  const out: any[] = [];
+  for (let i = 0; i < n; i++) {
+    const ki = c01(k * (n + 3) - i);
+    const len = w * (0.62 + hash(i + seed) * 0.38) * (i % 6 === 5 ? 0.55 : 1);
+    out.push(<rect key={i} x={x} y={y + i * gap} width={len * outCubic(ki)} height={h} rx={3} fill={color} opacity={0.85} />);
+  }
+  return <g>{out}</g>;
+}
+
+function Stamp({x, y, text, size, k, rot = -6, color = AMBER}: {x: number; y: number; text: string; size: number; k: number; rot?: number; color?: string}) {
+  const sc = lerp(1.35, 1, outCubic(k));
+  const w = text.length * size * 0.62 + 50;
+  return (
+    <g opacity={c01(k * 3)} transform={`translate(${x},${y}) rotate(${rot}) scale(${sc})`}>
+      <rect x={-w / 2} y={-size * 0.95} width={w} height={size * 1.3} rx={10} fill="none" stroke={color} strokeWidth={8} />
+      <text x={0} y={0} fontFamily={MONO} fontWeight={800} fontSize={size} fill={color} textAnchor="middle">{text}</text>
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- shots
+function Dash({T, film}: {T: number; film: any}) {
+  const td = wordS(film, 'l1', 'derates');
+  const on = sm((T - (td - 0.05)) / 0.12);
+  const flick = on * (0.85 + 0.15 * Math.sin(T * 40));
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={NIGHT} />
+      <rect x={40} y={420} width={1000} height={620} rx={60} fill={'#121a20'} stroke={STEEL} strokeWidth={6} />
+      {[260, 820].map((cx, i) => (
+        <g key={i}>
+          <circle cx={cx} cy={720} r={170} fill={'#0b1116'} stroke={STEEL} strokeWidth={8} />
+          {[...Array(13)].map((_, j) => {
+            const a = (-210 + j * 20) * Math.PI / 180;
+            return <line key={j} x1={cx + Math.cos(a) * 150} y1={720 + Math.sin(a) * 150} x2={cx + Math.cos(a) * 128} y2={720 + Math.sin(a) * 128} stroke={ICE} strokeWidth={4} opacity={0.7} />;
+          })}
+          <line x1={cx} y1={720} x2={cx + Math.cos((i ? -150 : -120) * Math.PI / 180) * 120} y2={720 + Math.sin((i ? -150 : -120) * Math.PI / 180) * 120} stroke={ICE} strokeWidth={6} />
+        </g>
+      ))}
+      {/* engine lamp pictogram */}
+      <g transform="translate(540,640)" opacity={0.25 + 0.75 * flick}>
+        <circle cx={0} cy={20} r={120 * on} fill={AMBER} opacity={0.25} />
+        <path d="M -70 -10 L -40 -10 L -40 -30 L 30 -30 L 30 -10 L 60 -10 L 60 30 L 76 30 L 76 -2 L 90 -2 L 90 70 L 76 70 L 76 46 L 60 46 L 60 70 L -20 70 L -40 50 L -70 50 Z"
+          fill={on > 0.5 ? AMBER : STEEL} />
+      </g>
+      <text x={540} y={830} fontFamily={MONO} fontWeight={800} fontSize={72} fill={on > 0.5 ? AMBER : '#33414D'} textAnchor="middle" opacity={0.4 + 0.6 * flick}>DERATE</text>
+      {/* frost on the glass */}
+      {[...Array(40)].map((_, i) => {
+        const side = i % 4;
+        const px = side === 0 ? hash(i) * 200 : side === 1 ? W - hash(i) * 200 : hash(i) * W;
+        const py = side === 2 ? 380 + hash(i + 1) * 120 : side === 3 ? 1060 - hash(i + 1) * 100 : 400 + hash(i + 2) * 700;
+        return <path key={i} d={`M ${px} ${py} l ${20 - hash(i + 4) * 40} ${-30 + hash(i + 6) * 60} l ${15} ${10}`} stroke={FROST} strokeWidth={2} opacity={0.5} fill="none" />;
+      })}
+      <rect x={0} y={0} width={W} height={H} fill={ICE} opacity={0.05} />
+    </g>
+  );
+}
+
+function Gauge({T, film}: {T: number; film: any}) {
+  const tm = wordS(film, 'l1', 'milligrams');
+  const tu = wordS(film, 'l1', 'upper');
+  const cx = 540, cy = 820, R = 270;
+  const k = backOut((T - (tm - 0.55)) / 0.55);
+  const val = 200 * k;
+  const ang = (v: number) => (-225 + (v / 300) * 270) * Math.PI / 180;
+  const a = ang(val);
+  const lk = c01((T - tu) / 0.3);
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={NIGHT} />
+      <circle cx={cx} cy={cy} r={R + 40} fill={STEEL} />
+      <circle cx={cx} cy={cy} r={R + 40} fill="none" stroke={FROST} strokeWidth={6} opacity={0.6} />
+      <circle cx={cx} cy={cy} r={R + 10} fill={'#0b1116'} />
+      <path d={`M ${cx + Math.cos(ang(200)) * (R - 20)} ${cy + Math.sin(ang(200)) * (R - 20)} A ${R - 20} ${R - 20} 0 0 1 ${cx + Math.cos(ang(300)) * (R - 20)} ${cy + Math.sin(ang(300)) * (R - 20)}`}
+        stroke={AMBER} strokeWidth={14} fill="none" opacity={0.35} />
+      {[...Array(13)].map((_, j) => {
+        const v = j * 25;
+        const aa = ang(v);
+        const major = v % 100 === 0;
+        return <line key={j} x1={cx + Math.cos(aa) * (R - 10)} y1={cy + Math.sin(aa) * (R - 10)} x2={cx + Math.cos(aa) * (R - (major ? 70 : 42))} y2={cy + Math.sin(aa) * (R - (major ? 70 : 42))}
+          stroke={v === 200 ? AMBER : ICE} strokeWidth={major ? 9 : 4} />;
+      })}
+      <text x={cx + Math.cos(ang(200)) * (R + 95)} y={cy + Math.sin(ang(200)) * (R + 95) + 10} fontFamily={MONO} fontWeight={800} fontSize={64} fill={AMBER} textAnchor="middle">200</text>
+      <line x1={cx - Math.cos(a) * 40} y1={cy - Math.sin(a) * 40} x2={cx + Math.cos(a) * (R - 40)} y2={cy + Math.sin(a) * (R - 40)} stroke={AMBER} strokeWidth={12} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={34} fill={STEEL} stroke={FROST} strokeWidth={4} />
+      {/* frost crystals on the bezel */}
+      {[...Array(30)].map((_, i) => {
+        const aa = hash(i) * Math.PI * 2;
+        const rr = R + 20 + hash(i + 3) * 30;
+        return <path key={i} d={`M ${cx + Math.cos(aa) * rr} ${cy + Math.sin(aa) * rr} l ${10 - hash(i + 5) * 20} ${10 - hash(i + 7) * 20}`} stroke={FROST} strokeWidth={3} opacity={0.7} />;
+      })}
+      <Label y={398} size={72} text="200 mg/hp-hr" k={lk} color={AMBER} font={MONO} />
+      <Label y={470} size={60} text="NOx UPPER LIMIT" k={c01((T - tu - 0.12) / 0.3)} />
+    </g>
+  );
+}
+
+function RulePage({T, film, T0}: {T: number; film: any; T0: number}) {
+  const tr = wordS(film, 'l1', 'rule');
+  const tn = wordS(film, 'l1', 'new');
+  const blur = 10 * (1 - sm((T - T0) / 0.6));
+  const sweep = sm((T - T0) / 1.6);
+  const rows = sm((T - (tr - 0.9)) / 0.9);
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={SLATE} />
+      <defs>
+        <filter id="rack"><feGaussianBlur stdDeviation={blur} /></filter>
+        <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+          <stop offset={Math.max(0, sweep - 0.25)} stopColor={FROST} stopOpacity={0} />
+          <stop offset={sweep} stopColor={FROST} stopOpacity={0.35} />
+          <stop offset={Math.min(1, sweep + 0.05)} stopColor={FROST} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <g filter="url(#rack)">
+        <Paper x={110} y={290} w={860} h={820} rot={-1.5}>
+          <text x={165} y={380} fontFamily={SANS} fontWeight={800} fontSize={64} fill={SLATE}>FINAL RULE</text>
+          <text x={165} y={446} fontFamily={SANS} fontWeight={700} fontSize={48} fill={STEEL}>NOx UPPER LIMIT FOR NCP</text>
+          <rect x={150} y={470} width={720} height={5} fill={AMBER} />
+          <Rows x={150} y={640} w={720} n={14} gap={30} k={rows} color={'#8E9DA8'} seed={4} />
+          <g opacity={c01((T - tn) / 0.25)}>
+            <text x={165} y={540} fontFamily={MONO} fontWeight={800} fontSize={50} fill={SLATE}>91 FR 87508</text>
+            <text x={165} y={600} fontFamily={MONO} fontWeight={800} fontSize={50} fill={STEEL}>DECEMBER 29TH</text>
+          </g>
+        </Paper>
+        <rect x={0} y={0} width={W} height={H} fill="url(#sweep)" />
+      </g>
+    </g>
+  );
+}
+
+function Cards({T, film}: {T: number; film: any}) {
+  const tm = wordS(film, 'l2', 'more');
+  const th = wordS(film, 'l2', 'hundred');
+  const mk = outCubic((T - (tm - 0.45)) / 0.55);
+  const mx = lerp(360, 790, mk);
+  const tick = 640;
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={STEEL} />
+      {[...Array(60)].map((_, i) => (
+        <path key={i} d={`M ${hash(i) * W} ${hash(i + 2) * H} l ${30 - hash(i + 4) * 60} ${30 - hash(i + 6) * 60}`} stroke={FROST} strokeWidth={2} opacity={0.35} />
+      ))}
+      <Paper x={170} y={330} w={760} h={760} rot={6} />
+      <Paper x={140} y={310} w={760} h={760} rot={-3} />
+      <rect x={430} y={280} width={200} height={60} rx={12} fill={'#8A98A4'} />
+      <Paper x={120} y={300} w={800} h={780} rot={0}>
+        <text x={160} y={390} fontFamily={SANS} fontWeight={800} fontSize={56} fill={SLATE}>COMMENTS TO EPA</text>
+        <Rows x={160} y={440} w={700} n={7} gap={34} color={'#8E9DA8'} seed={9} />
+        {/* limit scale */}
+        <rect x={160} y={790} width={720} height={16} rx={8} fill={'#B8C6CF'} />
+        {[...Array(7)].map((_, i) => <rect key={i} x={160 + i * 120} y={776} width={4} height={44} fill={STEEL} />)}
+        <rect x={tick - 4} y={752} width={10} height={90} fill={SLATE} />
+        <text x={tick} y={738} fontFamily={MONO} fontWeight={800} fontSize={56} fill={SLATE} textAnchor="middle">200</text>
+        <rect x={160} y={790} width={mx - 160} height={16} rx={8} fill={AMBER} />
+        <path d={`M ${mx} 770 l 26 28 l -26 28 Z`} fill={AMBER} />
+      </Paper>
+      <g opacity={outCubic((T - th) / 0.3)}>
+        <rect x={180} y={900} width={660} height={96} rx={14} fill={AMBER} />
+        <text x={TX} y={968} fontFamily={SANS} fontWeight={800} fontSize={60} fill={NIGHT} textAnchor="middle">ASKED: ABOVE 200</text>
+      </g>
+    </g>
+  );
+}
+
+function StampShot({T, film}: {T: number; film: any}) {
+  const tk = wordS(film, 'l3', 'kept');
+  const down = sm((T - (tk - 0.35)) / 0.35);
+  const up = sm((T - (tk + 0.2)) / 0.35);
+  const lift = (1 - down) * 380 + up * 300;
+  const ink = c01((T - tk) / 0.06);
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={SLATE} />
+      {/* cold desk lamp light */}
+      <ellipse cx={540} cy={760} rx={620} ry={520} fill={ICE} opacity={0.08} />
+      <Paper x={110} y={360} w={860} h={760} rot={2}>
+        <text x={160} y={450} fontFamily={SANS} fontWeight={800} fontSize={52} fill={SLATE}>RESPONSE TO COMMENTS</text>
+        <Rows x={160} y={500} w={760} n={18} gap={32} color={'#8E9DA8'} seed={21} />
+      </Paper>
+      {ink > 0 && <Stamp x={TX} y={820} text="KEPT AT 200" size={96} k={ink} />}
+      {/* official, silhouette, no likeness */}
+      <path d="M 700 0 Q 760 180 980 220 L 1080 220 L 1080 0 Z" fill={INK} />
+      <g transform={`translate(0,${-lift})`}>
+        <path d={`M 1080 300 Q 860 420 640 640`} stroke={INK} strokeWidth={90} strokeLinecap="round" fill="none" />
+        <rect x={500} y={600} width={200} height={70} rx={12} fill={'#26313B'} />
+        <rect x={570} y={480} width={60} height={130} rx={16} fill={'#5B6773'} />
+        <rect x={470} y={668} width={260} height={30} rx={6} fill={AMBER} opacity={0.85} />
+      </g>
+    </g>
+  );
+}
+
+function Plates({T, film, T0}: {T: number; film: any; T0: number}) {
+  const tc = wordS(film, 'l3', 'certify');
+  const tb = wordS(film, 'l3', 'below');
+  const line = 640, base = 980;
+  const fr = [0.62, 0.86, 0.74, 0.95, 0.8];
+  const glow = sm((T - tb) / 0.3);
+  const track = -30 * sm((T - T0) / 4);
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={NIGHT} />
+      <g transform={`translate(${track},0)`}>
+        {fr.map((f, i) => {
+          const x = 130 + i * 168;
+          const k = outCubic((T - (tc - 0.4 + i * 0.12)) / 0.7);
+          const h = (base - line - 20) * f * k;
+          return (
+            <g key={i}>
+              <rect x={x} y={560} width={150} height={460} rx={12} fill={STEEL} />
+              <rect x={x} y={560} width={150} height={8} fill={FROST} opacity={0.6} />
+              {[0, 1].map((b) => <circle key={b} cx={x + 20 + b * 110} cy={585} r={7} fill={ICE} />)}
+              <rect x={x + 35} y={base - h} width={80} height={h} rx={6} fill={ICE} />
+            </g>
+          );
+        })}
+      </g>
+      <rect x={100} y={line - 4} width={900} height={8 + 6 * glow} fill={AMBER} />
+      <rect x={100} y={line - 20} width={900} height={40} fill={AMBER} opacity={0.25 * glow} />
+      <text x={130} y={line - 26} fontFamily={MONO} fontWeight={800} fontSize={56} fill={AMBER}>200</text>
+      <Label y={420} size={56} text="ALL AT OR BELOW 200" k={c01((T - tb) / 0.3)} />
+      <Label y={1082} size={48} text="NOT REAL ENGINE DATA" k={1} color={ICE} weight={600} />
+    </g>
+  );
+}
+
+function Engine({T, film, T0}: {T: number; film: any; T0: number}) {
+  const tl = wordS(film, 'l4', 'limit');
+  const k = outCubic((T - (tl - 0.6)) / 0.6);
+  const shake = Math.sin(T * 60) * 1.5;
+  const line = 520;
+  const barTop = lerp(900, line, k);
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={SLATE} />
+      <rect x={0} y={1000} width={W} height={H - 1000} fill={'#2C3843'} />
+      <g transform={`translate(${shake},0)`}>
+        {/* stand */}
+        <rect x={150} y={940} width={520} height={30} fill={INK} />
+        <rect x={190} y={960} width={26} height={120} fill={INK} />
+        <rect x={600} y={960} width={26} height={120} fill={INK} />
+        {/* block */}
+        <rect x={160} y={640} width={500} height={300} rx={18} fill={STEEL} />
+        <rect x={180} y={560} width={460} height={90} rx={16} fill={'#5B6773'} />
+        {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={200 + i * 72} y={580} width={50} height={50} rx={8} fill={'#3B4651'} />)}
+        <circle cx={240} cy={800} r={70} fill={'#3B4651'} stroke={FROST} strokeWidth={4} opacity={0.9} />
+        <rect x={560} y={680} width={140} height={120} rx={60} fill={'#6E7B87'} />
+        <path d="M 180 560 L 640 560" stroke={FROST} strokeWidth={6} opacity={0.7} />
+      </g>
+      {[...Array(6)].map((_, i) => {
+        const age = ((T - T0) * 0.6 + i / 6) % 1;
+        return <circle key={i} cx={300 + i * 60 + age * 40} cy={540 - age * 260} r={30 + age * 70} fill={ICE} opacity={(1 - age) * 0.2} />;
+      })}
+      {/* readout */}
+      <rect x={760} y={440} width={140} height={520} rx={14} fill={'#0b1116'} stroke={STEEL} strokeWidth={6} />
+      <rect x={790} y={barTop} width={80} height={940 - barTop} rx={6} fill={k > 0.98 ? AMBER : ICE} />
+      <rect x={750} y={line - 4} width={160} height={8} fill={AMBER} />
+      <text x={830} y={line - 18} fontFamily={MONO} fontWeight={800} fontSize={48} fill={AMBER} textAnchor="middle">200</text>
+      <Label y={380} size={72} text="AT THE LIMIT" k={c01((T - tl) / 0.25)} color={AMBER} />
+    </g>
+  );
+}
+
+function PriceTag({T, film, T0}: {T: number; film: any; T0: number}) {
+  const tp = wordS(film, 'l4', 'thousand');
+  const td = wordS(film, 'l4', 'dollars');
+  const th = wordS(film, 'l4', 'heavy');
+  const swing = 5 * Math.exp(-(T - T0) * 0.8) * Math.sin((T - T0) * 4);
+  const pk = c01((T - td) / 0.12);
+  const sc = 1 + 0.02 * sm((T - T0) / 4);
+  return (
+    <g transform={`translate(540,760) scale(${sc}) translate(-540,-760)`}>
+      <rect x={0} y={0} width={W} height={H} fill={'#3B4651'} />
+      {[...Array(40)].map((_, i) => <rect key={i} x={0} y={i * 48} width={W} height={2} fill={FROST} opacity={0.06} />)}
+      {[120, 960].map((bx, i) => [300, 1100].map((by, j) => <circle key={`${i}${j}`} cx={bx} cy={by} r={16} fill={STEEL} stroke={FROST} strokeWidth={3} />))}
+      <Label y={330} size={56} text="PAID BY A" k={c01((T - tp) / 0.3)} color={ICE} />
+      <Label y={398} size={56} text="NONCONFORMING MAKER" k={c01((T - tp - 0.05) / 0.3)} color={ICE} />
+      <g transform={`rotate(${swing} 540 450)`}>
+        <path d="M 540 450 L 540 560" stroke={'#8A98A4'} strokeWidth={6} />
+        <rect x={170} y={560} width={740} height={380} rx={26} fill={FROST} />
+        <rect x={170} y={560} width={740} height={380} rx={26} fill={ICE} opacity={0.4} />
+        <circle cx={540} cy={600} r={18} fill={'#3B4651'} />
+        {pk > 0 && (
+          <g transform={`translate(540,830) scale(${lerp(1.3, 1, outCubic(pk))})`} opacity={c01(pk * 3)}>
+            <text x={0} y={0} fontFamily={MONO} fontWeight={800} fontSize={180} fill={AMBER} textAnchor="middle" stroke={NIGHT} strokeWidth={3}>$7,722</text>
+          </g>
+        )}
+      </g>
+      <Label y={1030} size={60} text="PER HEAVY ENGINE" k={c01((T - th) / 0.3)} />
+      <Label y={1100} size={52} text="(MY 2027)" k={c01((T - th - 0.1) / 0.3)} color={ICE} />
+    </g>
+  );
+}
+
+function Boxes({T, film, mode, T0}: {T: number; film: any; mode: 'draft' | 'check'; T0: number}) {
+  const drafted = [1, 3];
+  const td = wordS(film, 'l5', 'draft');
+  const ts = wordS(film, 'l5', 'of');
+  const tc = wordS(film, 'l6', 'checked');
+  const ta = wordS(film, 'l6', 'all');
+  const y0 = 540;
+  const bh = 100, gap = 10;
+  const typeK = mode === 'draft' ? c01((T - (td - 0.35)) / 1.6) : 1;
+  const pencilK = mode === 'check' ? sm((T - (tc - 0.45)) / 0.6) : 0;
+  const py = y0 + pencilK * (5 * (bh + gap) - 40);
+  const rot = mode === 'check' ? -2 : 0;
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={mode === 'check' ? STEEL : SLATE} />
+      <g transform={`rotate(${rot} 540 760)`}>
+        <Paper x={110} y={430} w={860} h={1000}>
+          <text x={150} y={505} fontFamily={SANS} fontWeight={800} fontSize={54} fill={SLATE}>SUMMARY OF COMMENTS</text>
+          {[0, 1, 2, 3, 4].map((i) => {
+            const y = y0 + i * (bh + gap);
+            const isD = drafted.includes(i);
+            const k = isD ? c01(typeK * 2 - (i === 3 ? 0.6 : 0)) : 1;
+            const checked = mode === 'check' && py > y + 40;
+            return (
+              <g key={i}>
+                <rect x={150} y={y} width={780} height={bh} rx={10} fill="none" stroke={isD ? AMBER : '#8E9DA8'} strokeWidth={isD ? 5 : 3} />
+                <Rows x={176} y={y + 22} w={isD ? 560 : 600} n={3} gap={26} k={k} color={isD ? AMBER : '#8E9DA8'} seed={i * 5 + 2} h={11} />
+                {isD && mode === 'draft' && k > 0 && k < 1 && Math.floor(T * 4) % 2 === 0 && (
+                  <rect x={176 + 560 * outCubic(k)} y={y + 22} width={14} height={70} fill={AMBER} />
+                )}
+                {checked && (
+                  <path d={`M 820 ${y + 52} l 22 26 l 44 -54`} stroke={'#2E7D5B'} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                )}
+              </g>
+            );
+          })}
+        </Paper>
+      </g>
+      {mode === 'draft' && (
+        <g opacity={outCubic((T - ts) / 0.3)}>
+          <rect x={150} y={296} width={720} height={84} rx={14} fill={AMBER} />
+          <text x={TX} y={360} fontFamily={SANS} fontWeight={800} fontSize={52} fill={NIGHT} textAnchor="middle">SOME, AS FIRST DRAFTS</text>
+        </g>
+      )}
+      {mode === 'check' && (
+        <>
+          {/* reviewer's hand and pencil */}
+          <g transform={`translate(0,${py - 470})`}>
+            <path d="M 1080 640 Q 980 600 900 560" stroke={INK} strokeWidth={70} strokeLinecap="round" fill="none" />
+            <rect x={760} y={500} width={200} height={20} rx={6} fill={AMBER} transform="rotate(30 860 510)" />
+            <path d="M 770 470 l -28 -14 l 30 -4 Z" fill={INK} />
+          </g>
+          <Label y={340} size={48} text="PEOPLE VERIFIED IT ALL," k={c01((T - ta) / 0.3)} color={FROST} />
+          <Label y={404} size={48} text="EPA SAYS" k={c01((T - ta - 0.08) / 0.3)} color={ICE} />
+        </>
+      )}
+    </g>
+  );
+}
+
+function Tool({T, film}: {T: number; film: any}) {
+  const ts = wordS(film, 'l5', 'super');
+  const k = outCubic((T - (ts - 0.2)) / 0.3);
+  const blink = Math.floor(T * 3) % 2 === 0 ? 1 : 0;
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill={SLATE} />
+      <Paper x={80} y={280} w={920} h={860} rot={-1}>
+        <text x={175} y={370} fontFamily={SANS} fontWeight={800} fontSize={50} fill={SLATE}>RESPONSE TO COMMENTS</text>
+        <Rows x={175} y={420} w={720} n={20} gap={33} color={'#8E9DA8'} seed={33} />
+      </Paper>
+      <g transform={`translate(540,760) scale(1,${k}) translate(-540,-760)`} opacity={c01(k * 2)}>
+        <rect x={140} y={600} width={760} height={320} rx={22} fill={NIGHT} stroke={AMBER} strokeWidth={6} />
+        <text x={TX} y={705} fontFamily={SANS} fontWeight={800} fontSize={58} fill={AMBER} textAnchor="middle">EPA-APPROVED</text>
+        <text x={TX} y={780} fontFamily={SANS} fontWeight={800} fontSize={58} fill={FROST} textAnchor="middle">SI CHAT TOOL</text>
+        <rect x={190} y={830} width={360} height={10} rx={5} fill={ICE} opacity={0.5} />
+        <rect x={570} y={812} width={18} height={46} fill={AMBER} opacity={blink} />
+      </g>
+    </g>
+  );
+}
+
+function DateStamp({T, film, endS}: {T: number; film: any; endS: number}) {
+  const tm = wordS(film, 'l6', 'march');
+  const k = c01((T - tm) / 0.15);
+  const fade = 1 - sm((T - (endS - 0.55)) / 0.45);
+  if (k <= 0 || fade <= 0) return null;
+  return (
+    <g opacity={fade}>
+      <rect x={130} y={300} width={760} height={230} rx={18} fill={NIGHT} opacity={0.55 * outCubic(k)} />
+      <g transform={`translate(${TX},420) scale(${lerp(1.3, 1, outCubic(k))}) translate(${-TX},-420)`} opacity={c01(k * 3)}>
+        <rect x={145} y={315} width={730} height={200} rx={16} fill="none" stroke={AMBER} strokeWidth={8} />
+        <text x={TX} y={392} fontFamily={MONO} fontWeight={800} fontSize={56} fill={ICE} textAnchor="middle">EFFECTIVE</text>
+        <text x={TX} y={482} fontFamily={MONO} fontWeight={800} fontSize={70} fill={AMBER} textAnchor="middle">MARCH 1ST, 2027</text>
+      </g>
+    </g>
+  );
+}
+
+function WeatherTag({T, film}: {T: number; film: any}) {
+  const ta = wordS(film, 'l2', 'alaska');
+  return <Label y={420} size={64} text="SUBZERO WEATHER" k={c01((T - ta) / 0.3)} color={FROST} />;
+}
+
+// ---------------------------------------------------------------- camera per shot
+function camOf(sid: string, k: number): {s: number; cx: number; cy: number; dy: number} {
+  switch (sid) {
+    case 's1-a': return {s: lerp(1.0, 1.04, k), cx: 540, cy: 1100, dy: 0};
+    case 's1-b': return {s: lerp(1.0, 1.12, k), cx: 540, cy: 680, dy: 0};
+    case 's1-c': return {s: lerp(1.0, 1.06, k), cx: 540, cy: 820, dy: 0};
+    case 's1-d': return {s: lerp(1.05, 1.0, k), cx: 540, cy: 700, dy: 0};
+    case 's2-a': return {s: 1.02, cx: 540, cy: 700, dy: lerp(0, -20, k)};
+    case 's2-b': return {s: 1.0, cx: 540, cy: 900, dy: lerp(-60, 0, k)};
+    case 's3-a': return {s: lerp(1.0, 1.08, k), cx: 540, cy: 820, dy: 0};
+    case 's3-b': return {s: 1.0, cx: 540, cy: 760, dy: 0};
+    case 's4-a': return {s: lerp(1.0, 1.07, k), cx: 520, cy: 700, dy: 0};
+    case 's4-b': return {s: 1.0, cx: 540, cy: 760, dy: 0};
+    case 's5-a': return {s: lerp(1.0, 1.06, k), cx: 540, cy: 760, dy: 0};
+    case 's5-b': return {s: lerp(1.0, 1.03, k), cx: 540, cy: 760, dy: 0};
+    case 's6-a': return {s: 1.0, cx: 540, cy: 760, dy: lerp(10, -10, k)};
+    default: return {s: 1.0, cx: 540, cy: 1100, dy: 0};
+  }
+}
+
+const V3Yard: React.FC<Props> = ({film, shot, frame}) => {
+  const T = frame / FPS;
+  const T0 = shot.from / FPS;
+  const endS = (shot.from + shot.dur) / FPS;
+  const k = sm((frame - shot.from) / Math.max(1, shot.dur));
+  const sid: string = shot.shot_id;
+  const c = camOf(sid, k);
+  let body: any = null;
+  let over: any = null;
+  switch (sid) {
+    case 's1-a': body = <Yard T={T} film={film} variant="low" shot={shot} />; break;
+    case 's1-b': body = <Dash T={T} film={film} />; break;
+    case 's1-c': body = <Gauge T={T} film={film} />; break;
+    case 's1-d': body = <RulePage T={T} film={film} T0={T0} />; break;
+    case 's2-a': body = <Cards T={T} film={film} />; break;
+    case 's2-b': body = <Yard T={T} film={film} variant="high" shot={shot} />; over = <WeatherTag T={T} film={film} />; break;
+    case 's3-a': body = <StampShot T={T} film={film} />; break;
+    case 's3-b': body = <Plates T={T} film={film} T0={T0} />; break;
+    case 's4-a': body = <Engine T={T} film={film} T0={T0} />; break;
+    case 's4-b': body = <PriceTag T={T} film={film} T0={T0} />; break;
+    case 's5-a': body = <Tool T={T} film={film} />; break;
+    case 's5-b': body = <Boxes T={T} film={film} mode="draft" T0={T0} />; break;
+    case 's6-a': body = <Boxes T={T} film={film} mode="check" T0={T0} />; break;
+    default: body = <Yard T={T} film={film} variant="low" shot={shot} />; over = <DateStamp T={T} film={film} endS={endS} />;
+  }
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+      <rect x={0} y={0} width={W} height={H} fill={NIGHT} />
+      <g transform={`translate(${c.cx},${c.cy + c.dy}) scale(${c.s}) translate(${-c.cx},${-c.cy})`}>{body}</g>
+      {over}
+    </svg>
+  );
+};
+
+export default V3Yard;

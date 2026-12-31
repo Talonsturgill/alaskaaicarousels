@@ -1,30 +1,32 @@
-# handoff: 2026-12-30-velocity-1, SCRIPT stage done (worktree /home/user/velocity-worktree)
+# handoff: 2026-12-30-velocity-1, BUILD stage stopped at the voice lock (worktree /home/user/velocity-worktree)
 
-## Done and locked
-- Room: out/2026-12-30-velocity-1/room/ (init --lane velocity; brief signed, 6 claims S02-C01..C06; beats broken, 6 beats BUT/THEREFORE/THEREFORE/BUT/THEREFORE). Files: brief.json, beats.json, state.json.
-- Script: out/velocity/2026-12-30-velocity-1/narration.json (6 lines, 93 words, 13 to 17 a line, pause_before_s 0.7 on the last line, hook_who "Alaska's", hook_stake "soil", 3 hook_options, voice Sulafat, voice_mode false). `reel_voice.py --lint ... --film` prints "clean, 93 words".
-- copy.json beside it (document_title, deck_summary_line).
+## Status
+- Room round: voice (unchanged). `director_room.py status` next: voice the lines and `submit EDITION voice narration.json result.json`.
+- Brief, beats and the signed narration.json are unchanged (lines_sha256 5f6e20ab...b8 still matches; pronunciations back to {}).
+- Takes result for the signed lines: out/velocity/2026-12-30-velocity-1/voice/result.json (cached takes, .tmp/reel-voice/*.wav).
 
-## Lines (claim per line)
-1. Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now sit in one new dataset. (C02) [reworded after the script stage; hook_who "Alaska's", hook_stake "soil"; lint --film clean, 93 words]
-2. But it took eighteen field teams, from two thousand five to two thousand twenty-four, to gather them. (C02, span from C02 notes / C01 title)
-3. Now many of those readings line up in place and time with NASA radar flights overhead. (C03)
-4. That's why the authors say it can calibrate and check airborne and satellite remote sensing algorithms. (C04, attributed)
-5. Yet the authors say its use reaches past radar, to tuning Earth system models. (C05, attributed; "tuning" glosses parametrization)
-6. So on December 30th, Scientific Data published it, open for anyone to read. (C01; "open for anyone to read" rests on the CC BY 4.0 license in C01 notes)
+## The gate refused the signed script (the gate is right; the fix needs words, so a new sign-off)
+`director_room.py submit 2026-12-30-velocity-1 voice out/velocity/2026-12-30-velocity-1/narration.json out/velocity/2026-12-30-velocity-1/voice/result.json`:
+```
+REFUSED
+  A11: the takes read at 155 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch
+  L3: the voice runs 36.23s; a velocity film is 35s at most. Cut words, never speed up
+  H3: hook_who "Alaska's" is not in the words said by 3 seconds (missing ["alaska's"]); move it into the hook
+```
+Sheet correction: the sheet's lint says H3 passes on "the first 9 tokens" without timing, but at the voice lock the 385,000 alone takes 2.24 s of speech (whisper), so "Alaska's" (token 8) starts at 3.47 s. `--lint --film` clean does not mean H3 passes at submit voice.
 
-## Signed (2026-12-31 07:07Z)
-- narration.json fact_check {by: fact-checker, lines_sha256: 5f6e20ab5937679e59c7a913d9350c983c16829f014ca70e96c0a07f59a514b8, open_flags: []}; sha_of(lines) matches. Lines 2 to 6 unchanged from the script stage. Any change to a line voids this and needs re-lint and re-sign.
+## Measured takes (seconds, Sulafat)
+L1 7.49 (one re-roll with a pronunciation guide read 8.07, worse), L2 5.56, L3 5.63, L4 5.88, L5 5.09, L6 4.53. Speech 34.18 s; lead 0.15 + gaps 4 x 0.30 + pause 0.70 = 36.23 s.
+Lines 2 to 6 read at about 171 wpm; line 1 (the spoken number plus the comma list) reads at about 140 and drags the film under 160.
 
-## Next
-- Then build producer, step 3: `deck_reel.py --film x --measure --copy out/velocity/2026-12-30-velocity-1/copy.json --out x`, then `director_room.py submit 2026-12-30-velocity-1 voice ...` (status `next` is the voice round).
-- Engine clone ready: out/velocity/engine/video-engine (npm ci done).
-
-## Open notes
-- H3 lint uses the first 9 tokens; "eighty-five" splits into two, so who/stake had to sit in words 7 and 8, the script stage wrote "Alaska soil readings, and northwestern Canada's"; the signed line 1 is "soil readings, Alaska's and northwestern Canada's" (who and stake still inside the first 9 tokens, lint clean). Line 1 keeps "Over" (claim says over 385,000).
-- Fact-checker judgment calls: line 6 "open for anyone to read" (CC BY in C01 notes), line 5 "tuning" for parametrization, line 3 "radar flights" for airborne SAR acquisitions. If any is refused, drop "open for anyone to read" first.
-- Never: SMALTv2, AI/machine learning, Alaska author names, affiliation count. 61 authors (C06) not used in the voice.
-- Picture ideas: field probe in tundra, radar plane track overhead, counter landing on 385,000, satellite algorithm check, publication stamp December 30th. Stake is land; who sentence in pick.md is framing only.
+## What passes (for the orchestrator and fact-checker)
+- Only line 1 must change (lines 2 to 6 stay cached and free). Constraints: number run in the first 6 words; "Alaska" and "soil" said by about 2.9 s into the take; line 1 take at most about 6.2 s; with pause_before_s 0.6 on the last line (preflight floor 0.53, agent file 0.6 to 0.8) the film is 0.15 + L1 + 26.69 + 1.8 s.
+- Candidate (14 words, Alaska and soil before the number): "Alaska and Canada soil, over three hundred eighty-five thousand readings, now share one dataset." (fact-checker: "Canada" for "northwestern Canada").
+- Caveat: even at 6.0 s for line 1, wpm is about 158; A11 needs line 1 read at about 160 wpm or faster. If the re-voiced line 1 still reads slow, the room drops A11, L3 and H3 only when it can no longer re-voice (budget left under 6 or 2 re-voices spent), so plan on at most two paid tries of the new line 1, then lock.
+- Then: re-lint (`reel_voice.py --lint ... --film`), fact-checker re-signs lines_sha256, a build producer re-voices with `deck_reel.py --film x --measure --copy out/velocity/2026-12-30-velocity-1/copy.json --out x`, rebuilds voice/result.json from the cached takes (match `line` in .tmp/reel-voice/*.json), and submits voice. Everything after (plan, music, preflight, stills, animatic, render, voice, pin) is not started.
 
 ## Gemini takes
-- Spent (post, run): (0, 0). 18 left for this post. No take spent in this stage.
+- spent('2026-12-30-velocity-1') = (7, 14): 11 left for this post (one spent tonight on the line 1 re-roll), 46 left for the run.
+
+## Locks (unchanged)
+Never SMALTv2, AI or machine learning about this paper, Alaska author names, affiliation count; 61 authors not shown; S02-C04 and S02-C05 attributed; stake is land. No cut, no render, no pin exist yet: a caption writer must not claim a film for this edition.

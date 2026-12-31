@@ -1,29 +1,33 @@
 {
  "lines": [
-  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now sit in one new dataset.",
-  "But it took eighteen field teams, from two thousand five to two thousand twenty-four, to gather them.",
-  "Now many of those readings line up in place and time with NASA radar flights overhead.",
-  "That's why the authors say it can calibrate and check airborne and satellite remote sensing algorithms.",
-  "Yet the authors say its use reaches past radar, to tuning Earth system models.",
-  "So on December 30th, Scientific Data published it, open for anyone to read."
+  "Eighteen field teams measured how wet the ground is in Alaska and northwest Canada, for years.",
+  "But that only tells you about the spots where they stood.",
+  "Yet many of those readings line up in place and time with NASA radar flights overhead.",
+  "So the authors say they can check and tune what planes and satellites see from above.",
+  "And now over three hundred eighty-five thousand readings sit in one open dataset.",
+  "So satellite maps of Alaska's wet ground can be checked against people who stood on it."
  ],
  "hook_options": [
-  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now sit in one new dataset.",
-  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, are now open to anyone.",
-  "Over three hundred eighty-five thousand soil readings, Alaska's and northwestern Canada's, now help check satellites."
+  "Eighteen field teams measured how wet the ground is in Alaska and northwest Canada, for years.",
+  "Eighteen field teams measured how wet the ground is in Alaska, one spot at a time.",
+  "Eighteen field teams stood on Alaska's wet ground. Satellites can be checked against them."
  ],
- "hook_who": "Alaska's",
- "hook_stake": "soil",
+ "hook_who": "field teams",
+ "hook_stake": "the ground",
  "pause_before_s": [
   0,
   0,
   0,
   0,
   0,
-  0.7
+  0.6
  ],
  "voice": "Sulafat",
  "voice_mode": false,
  "pronunciations": {},
- "fact_check": {"by": "fact-checker", "lines_sha256": "5f6e20ab5937679e59c7a913d9350c983c16829f014ca70e96c0a07f59a514b8", "open_flags": []}
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "940f8e0ad85deac4ea160ccf0de0a1bd3125ca1f6f2a1873375214fa7b9100eb",
+  "open_flags": []
+ }
 }

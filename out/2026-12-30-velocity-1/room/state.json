@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-30-velocity-1",
  "lane": "velocity",
- "round": "voice",
- "attempt": 1,
+ "round": "render",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": null,
- "plan_verdict": null,
+ "plan_sha": "e755afe648a6bd9ca5129cb4299f6808810368b849c0855f814dc6a22bd4c940",
+ "voice_sha": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "e755afe648a6bd9ca5129cb4299f6808810368b849c0855f814dc6a22bd4c940",
+  "voice_sha": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+  "at": "2026-12-31T08:38:11Z"
+ },
  "final": {},
  "history": [
   {
@@ -30,10 +38,131 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-31T07:24:44Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "a0a9fb81621ddfb5c0d5c64ea45a4b2f6776499603f2fd03416419fde65e51fe",
+   "seconds": 33.79,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T07:28:14Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: Same cached takes, no new words or paid takes: re-lock the timing. Whisper cut each line's last word 0.3 to 0.4 s before the take's measured speech end, so prep would refuse lines 1, 3, 4 and 5 (take past end_s + 0.15). The words file now carries the measured speech ends.",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-31T07:28:14Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "Same cached takes, no new words or paid takes: re-lock the timing. Whisper cut each line's last word 0.3 to 0.4 s before the take's measured speech end, so prep would refuse lines 1, 3, 4 and 5 (take past end_s + 0.15). The words file now carries the measured speech ends.",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-31T07:28:14Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "2e589f3412237938d9709ca790c5161d0decfb36caf9e0c5e27048303f32464e",
+   "seconds": 33.97,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T07:46:49Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "7cca6751f760d5ef873aa3eb8b800f9eb6e1b0020160e4b2f3ad92656d700c62",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-31T07:47:14Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-31T08:12:37Z",
+   "round": "cut",
+   "event": "archived",
+   "why": "the cut needs round beats",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-31T08:12:37Z",
+   "round": "beats",
+   "event": "escalated",
+   "to": "beats",
+   "rules": [
+    "A7",
+    "T5",
+    "entrances_fit",
+    "hook_test",
+    "length_l3",
+    "links_but_therefore",
+    "one_fact_per_sentence",
+    "stake_line",
+    "verb_objective_obstacle"
+   ],
+   "why": "the cut needs round beats"
+  },
+  {
+   "at": "2026-12-31T08:15:02Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2026-12-31T08:16:14Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+   "seconds": 30.21,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T08:37:49Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "e755afe648a6bd9ca5129cb4299f6808810368b849c0855f814dc6a22bd4c940",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-31T08:38:11Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "073d4168b20568ffa0aa946e0f4d97029afb6a15e6c067a5fc720ab8fb573888",
+   "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "af94eca8ab67feb8ffe8781957e6b5949de1486971c6b9eb5b2c67a0159fdad4",
+   "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
+   "plan_sha": "7cca6751f760d5ef873aa3eb8b800f9eb6e1b0020160e4b2f3ad92656d700c62",
+   "voice_sha": "2e589f3412237938d9709ca790c5161d0decfb36caf9e0c5e27048303f32464e",
+   "total": 71,
+   "hard_fails": [
+    "A7",
+    "T5"
+   ],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-31T08:12:37Z",
+   "fixes": 9,
+   "scored": true
+  }
+ ],
  "panel": "judge",
- "deadline_utc": "2026-12-31T09:56:28Z"
+ "deadline_utc": "2026-12-31T09:56:28Z",
+ "voice_lines": 6,
+ "revoices": 2,
+ "needs_replan": false,
+ "animatic_plan_sha": "e755afe648a6bd9ca5129cb4299f6808810368b849c0855f814dc6a22bd4c940",
+ "panel_done": false,
+ "best_plan_total": null
 }

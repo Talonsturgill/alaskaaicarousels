@@ -1,0 +1,121 @@
+{
+  "path": "out/velocity/2026-12-30-velocity-3/anim/animatic.mp4",
+  "seconds": 34.97,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-30-velocity-3/anim/silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.06,
+    6.67,
+    11.31,
+    16.85,
+    22.63,
+    28.33
+  ],
+  "audio": true,
+  "music": "Street Coffee",
+  "track_id": "daniel_matzinas_street_coffee",
+  "music_log": "off",
+  "credit": "Music \"Street Coffee\" by Daniel Matzinas (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.47,
+  "credit_drawn_text": "Music \"Street Coffee\" by Daniel Matzinas / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-30-velocity-3/narration.json",
+  "narration": [
+    "Alaska commenters fear derates, and two hundred milligrams is the upper limit in EPA's new diesel rule.",
+    "But others asked for more than two hundred, for extreme conditions like Alaska.",
+    "But EPA kept two hundred, since makers already certify every engine at or below it.",
+    "So a maker at that limit would pay seven thousand seven hundred twenty two dollars per heavy engine.",
+    "Yet EPA says a Super Intelligence chat tool helped draft some of the comment summaries.",
+    "Still, EPA says people checked it all, and the rule starts March first, twenty twenty seven."
+  ],
+  "heard": [
+    "Alaska commenters fear de-rates, and 200 milligrams is the upper limit in EPA's new diesel rule.",
+    "But others asked for more than 200 for extreme conditions like Alaska.",
+    "But EPA kept 200, since makers already certify every engine at or below it.",
+    "So a maker at that limit would pay $7,722 per heavy engine.",
+    "Yet EPA says a super intelligence chat tool helped draft some of the comment summaries.",
+    "Still, EPA says people checked it all, and the rule starts March 1, 2027."
+  ],
+  "voice_seconds": 31.76,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -43.0,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 217.75,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -4.1,
+  "pause_under_voice_db": 27.1,
+  "voiced": [
+    [
+      0.08,
+      6.32
+    ],
+    [
+      6.68,
+      10.94
+    ],
+    [
+      11.32,
+      16.5
+    ],
+    [
+      16.86,
+      22.28
+    ],
+    [
+      22.64,
+      27.68
+    ],
+    [
+      28.36,
+      33.56
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-30-velocity-3/anim/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.0,
+    "samples": 70,
+    "mean_frame_change": 16.15,
+    "mean_change_after_pan_zoom": 16.65,
+    "cuts": 15,
+    "compositions": 12,
+    "composition_seconds": [
+      1.5,
+      2.5,
+      2.0,
+      2.5,
+      1.5,
+      4.0,
+      2.0,
+      4.0,
+      1.5,
+      4.0,
+      2.5,
+      4.0
+    ],
+    "dominant_share": 0.114,
+    "live_motion_median": 0.0711,
+    "live_motion_mean": 0.0932,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0547,
+    "opening_live_motion_median": 0.0738
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "first_second_lufs": -15.2,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -1.4,
+    "voice_over_music_db": 22.0
+  },
+  "lufs": -16.0,
+  "sha256": "cd07886eb97a7ad545bd1de21f646b2dc636ec50584ccca857cfc1222f19e8cb"
+}

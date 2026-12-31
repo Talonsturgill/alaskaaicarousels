@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+/* the counter is the one fixture over open water on this frame: light ink so it reads */
+.fx.light .counter{color:#EEEAE2;opacity:.92}
+html,body{background:#D6D4CC}
+#grain{opacity:.05}
+#head{left:80px;top:150px;width:920px;height:280px;font-size:70px;line-height:1.08;color:#2A2622}
+#wm{left:80px;top:478px;font-family:"Instrument Serif",serif;font-size:44px;line-height:44px;letter-spacing:.04em;color:#2A2622;white-space:nowrap}
+#star{position:absolute;z-index:6;overflow:visible}
+#ttag{left:0;top:0;width:220px;height:84px;transform-origin:0 0}
+#ttag .tagmono{position:absolute;left:46px;top:21px;width:160px;font-size:18px;line-height:21px}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the brand Polaris glyph by the wordmark","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t disp" id="head" data-copy="headline">Save this.<br>It's the reading list for<br>Cook Inlet's next best interest finding.</div>
+<div class="t" id="wm" data-copy="wordmark">ALASKA.AI</div>
+<svg id="star" width="28" height="28"><path id="starp" fill="#FFC72C"/></svg>
+<div class="t" id="ttag"><div class="tagmono" data-copy="tag">RETAINED FOR<br>REVIEW</div></div>
+<div class="fx light" data-decorative><div class="abs mon counter">09 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script type="module">
+/* SLIDE 09, CLOSE. The same shore as 05, a second look, nearer the ice:
+ * camera 10 m up, heading 305, horizontal fov 30 (f = 2015 px), pitched so
+ * the horizon falls at y 700. Mount Susitna's summit, bearing 302.8, comes
+ * in at x = 540 - 2015 tan 2.2 deg = 463, 43 px above the horizon, the
+ * ridge and the mid floes held 2 px soft behind the sharp foreground. The
+ * twine's last run crosses the near floe and ends in an overhand knot at
+ * the manila tag's eyelet; nothing leaves the frame. */
+const SEED = 14910, HORIZON = 700, PEAK = { x: 463, y: 657 };
+const el = id => document.getElementById(id);
+
+class Painter {
+  constructor(ctx, seed) { this.g = ctx; this.r = AK.rng(seed); this.s = seed * 0.001; }
+  edge(poly, jitter) {
+    // resample a closed outline every 7 px and let noise nudge each point
+    const res = [];
+    poly.forEach((a, i) => {
+      const b = poly[(i + 1) % poly.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.ceil(d / 7));
+      for (let k = 0; k < m; k++) {
+        const u = k / m, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
+        res.push([x + jitter * AK.simplex2(x * 0.04 + this.s, y * 0.04 - 3), y + jitter * AK.simplex2(x * 0.04 - 9, y * 0.04 + this.s)]);
+      }
+    });
+    return res;
+  }
+  trace(poly) { const g = this.g; g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); for (let i = 1; i < poly.length; i++) g.lineTo(poly[i][0], poly[i][1]); g.closePath(); }
+  // a glaze: two drifting passes and a pooled rim of the same pigment
+  glaze(poly, fill, a, rim, jitter = 1.8) {
+    const g = this.g;
+    g.save();
+    for (let p = 0; p < 2; p++) { this.s += 1.3; g.globalAlpha = a * (p ? 0.55 : 0.75); g.fillStyle = fill; this.trace(this.edge(poly, jitter)); g.fill(); }
+    if (rim) { g.globalAlpha = Math.min(1, a * 0.6); g.strokeStyle = rim; g.lineWidth = 1.4; g.filter = 'blur(0.5px)'; this.trace(this.edge(poly, jitter * 0.5)); g.stroke(); }
+    g.restore();
+  }
+  floe(x, y, w, opts = {}) {
+    const g = this.g, depth = (y - HORIZON) / 650, ht = w * (0.22 + depth * 0.25), lip = Math.max(1.4, w * 0.045 * (0.5 + depth));
+    const ring = [], ph = this.r() * 20;
+    for (let i = 0; i < 30; i++) {
+      const t = i / 30 * Math.PI * 2, k = 0.9 + 0.22 * AK.fbm2(Math.cos(t) + ph, Math.sin(t), { octaves: 2 });
+      ring.push([x + Math.cos(t) * w * 0.5 * k, y + Math.sin(t) * ht * 0.5 * k]);
+    }
+    this.glaze(ring.map(p => [p[0] + lip * 1.7, p[1] + lip * 2]), '#55514A', 0.3, null, 1);
+    this.glaze(ring.map(p => [p[0] + lip * 0.3, p[1] + lip]), '#8E9590', 0.95, '#7B827E', 0.6);
+    this.glaze(ring, '#E2E4E0', 0.96, '#C6CAC6', 0.6);
+    // Cook Inlet pans carry the inlet's silt frozen in, and a raised rim
+    // ground up where they jostle, catching the low sun
+    g.save(); this.trace(ring); g.clip();
+    for (let i = 0; i < 4; i++) {
+      g.globalAlpha = 0.1 + this.r() * 0.12; g.fillStyle = this.r() < 0.6 ? '#A3967F' : '#8E8471'; g.filter = 'blur(' + (1 + w / 70).toFixed(1) + 'px)';
+      g.beginPath(); g.ellipse(x + (this.r() - 0.5) * w * 0.6, y + (this.r() - 0.5) * ht * 0.5, w * (0.1 + this.r() * 0.14), ht * (0.1 + this.r() * 0.14), this.r() * 3, 0, Math.PI * 2); g.fill();
+    }
+    g.filter = 'none'; g.globalAlpha = 0.55; g.strokeStyle = '#F8F7F2'; g.lineWidth = Math.max(1, w / 55);
+    this.trace(ring.map(([px, py]) => [x + (px - x) * 0.92, y + (py - y) * 0.88])); g.stroke();
+    g.restore();
+    g.save(); g.strokeStyle = '#EFA463'; g.globalAlpha = 0.82; g.lineWidth = Math.max(1, Math.min(3, w / 55)); g.lineJoin = 'round';
+    g.beginPath(); for (let i = 9; i <= 19; i++) { const q = ring[i]; i === 9 ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); } g.stroke(); g.restore();
+  }
+  // a tapered rope ribbon, darker on its lee side, with a twist tick every 5 px
+  rope(pts, w0, w1, under) {
+    const g = this.g, n = pts.length;
+    for (let pass = 0; pass < 2; pass++) {
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      for (let i = 1; i < n; i++) {
+        const t = i / (n - 1), w = w0 + (w1 - w0) * t;
+        g.strokeStyle = pass ? (under ? '#7A4E34' : '#9A6846') : '#4A3426';
+        g.lineWidth = pass ? w : w + 1.4;
+        g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1] + (pass ? 0 : 0.5)); g.lineTo(pts[i][0], pts[i][1] + (pass ? 0 : 0.5)); g.stroke();
+      }
+      g.restore();
+    }
+    g.save(); g.strokeStyle = 'rgba(60,40,28,0.5)'; g.lineWidth = 0.7;
+    let acc = 0;
+    for (let i = 1; i < n; i++) {
+      const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], d = Math.hypot(dx, dy); acc += d;
+      if (acc > 5) { acc = 0; const nx = -dy / d, ny = dx / d, w = (w0 + (w1 - w0) * i / (n - 1)) * 0.45;
+        g.beginPath(); g.moveTo(pts[i][0] - nx * w - dx / d * 1.2, pts[i][1] - ny * w - dy / d * 1.2); g.lineTo(pts[i][0] + nx * w + dx / d * 1.2, pts[i][1] + ny * w + dy / d * 1.2); g.stroke(); }
+    }
+    g.restore();
+  }
+}
+const spline = (ctrl, per) => {
+  const out = [];
+  for (let i = 0; i < ctrl.length - 1; i++) {
+    const p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) {
+      const t = k / per, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map(j => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  out.push(ctrl[ctrl.length - 1]);
+  return out;
+};
+
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(el('head'), { min: 56, max: 72, maxLines: 3, authored: true });
+  AK.grainOn(el('grain'), { size: 280, strength: 46, seed: SEED });
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  const g = el('art').getContext('2d');
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const P = new Painter(g, SEED);
+
+  // the afternoon sky, a shade lower in key than 05: cool above, warm at the
+  // shore, and a few bleeds of soft cloud laid wet
+  const skyG = g.createLinearGradient(0, 0, 0, HORIZON);
+  [[0, '#C4C8C6'], [0.6, '#D4D4CD'], [1, '#E6E0D4']].forEach(([o, c]) => skyG.addColorStop(o, c));
+  g.fillStyle = skyG; g.fillRect(0, 0, 1080, HORIZON + 2);
+  g.save(); g.filter = 'blur(20px)';
+  for (let i = 0; i < 9; i++) {
+    g.globalAlpha = 0.08 + P.r() * 0.08; g.fillStyle = i % 3 ? '#BCC1C0' : '#ECE7DD';
+    g.beginPath(); g.ellipse(P.r() * 1080, 60 + P.r() * 520, 180 + P.r() * 260, 22 + P.r() * 40, 0, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+
+  // Mount Susitna and the far shore, 2 px soft: drawn to a layer, then blurred
+  const far = document.createElement('canvas'); far.width = 2160; far.height = 2700;
+  const fg = far.getContext('2d'); fg.setTransform(2, 0, 0, 2, 0, 0);
+  const FP = new Painter(fg, SEED + 1);
+  const heights = [0, 4, 9, 12, 15, 20, 23, 22, 25, 29, 32, 35, 39, 43, 40, 36, 31, 26, 19, 11, 4, 0];
+  const xs = [120, 160, 196, 228, 258, 284, 310, 336, 362, 390, 414, 434, 450, PEAK.x, 478, 500, 530, 566, 610, 656, 700, 740];
+  const crest = xs.map((x, i) => [x, HORIZON - heights[i]]);
+  FP.glaze([[100, HORIZON + 1], ...crest, [760, HORIZON + 1]], '#BBBAB3', 0.92, '#A7A69F', 0.5);
+  const sh = [[-10, HORIZON + 2]];
+  for (let x = -10; x <= 1090; x += 10) sh.push([x, HORIZON - 2 - 2 * (1 + AK.fbm2(x * 0.012, 5, { octaves: 3 }))]);
+  sh.push([1090, HORIZON + 2]);
+  FP.glaze(sh, '#9C9A91', 0.85, '#8C8A82', 0.3);
+  // the water band and its mid floes, also behind the focal plane
+  const wg = fg.createLinearGradient(0, HORIZON, 0, 1350);
+  [[0, '#A4A298'], [0.15, '#8A877D'], [0.5, '#75716A'], [1, '#6A665D']].forEach(([o, c]) => wg.addColorStop(o, c));
+  fg.fillStyle = wg; fg.fillRect(0, HORIZON + 1, 1080, 650);
+  for (let i = 0; i < 160; i++) {
+    const y = HORIZON + 3 + Math.pow(FP.r(), 1.5) * 640, x = FP.r() * 1080;
+    fg.globalAlpha = 0.07 + FP.r() * 0.1; fg.strokeStyle = FP.r() < 0.5 ? '#C7C4BA' : '#5C584F'; fg.lineWidth = 0.6 + (y - HORIZON) / 280;
+    fg.beginPath(); fg.moveTo(x, y); fg.lineTo(x + 20 + (y - HORIZON) * (0.5 + FP.r()), y); fg.stroke();
+  }
+  fg.globalAlpha = 1;
+  [[620, 726, 60], [860, 742, 92], [960, 790, 120], [300, 760, 80], [720, 820, 150], [960, 880, 110]].forEach(([x, y, w]) => FP.floe(x, y, w));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'blur(2px)'; g.drawImage(far, 0, 0); g.restore();
+
+  // the near floe, from the left edge to x 860, y 900 to the bottom
+  const slab = [[-30, 912], [120, 902], [300, 906], [480, 918], [660, 932], [790, 956], [860, 1000], [850, 1100], [820, 1210], [840, 1300], [800, 1380], [-30, 1380]];
+  P.glaze(slab.map(p => [p[0] + 26, p[1] + 22]), '#4E4A43', 0.4, null, 3);
+  P.glaze(slab.map(p => [p[0] + 10, p[1] + 16]), '#8E9590', 1, '#77807A', 2);
+  P.glaze(slab, '#E2E4E0', 1, '#C2C7C3', 2.2);
+  g.save(); P.trace(slab); g.clip();
+  // wind-packed drifts and blue hollows across the top, foreshortened
+  for (let i = 0; i < 40; i++) {
+    const x = P.r() * 860, y = 920 + P.r() * 430, w = 50 + P.r() * 180 * (0.5 + (y - 900) / 450);
+    g.globalAlpha = 0.12 + P.r() * 0.14; g.fillStyle = P.r() < 0.45 ? '#BCC5C8' : '#F6F5F0';
+    g.beginPath(); g.ellipse(x, y, w / 2, 3 + (y - 900) / 60, -0.04, 0, Math.PI * 2); g.fill();
+  }
+  // silt frozen into the floe: tan-gray clouds under the snow skin, the mark
+  // of Cook Inlet ice, kept away from where the tag lies
+  for (let i = 0; i < 14; i++) {
+    const x = 20 + P.r() * 800, y = 950 + P.r() * 380;
+    if (x > 470 && x < 780 && y > 990 && y < 1150) continue;
+    g.globalAlpha = 0.07 + P.r() * 0.09; g.fillStyle = P.r() < 0.6 ? '#A3967F' : '#8E8471'; g.filter = 'blur(4px)';
+    g.beginPath(); g.ellipse(x, y, 30 + P.r() * 90, 5 + (y - 900) / 40, -0.03, 0, Math.PI * 2); g.fill();
+  }
+  g.filter = 'none';
+  const lit = g.createLinearGradient(0, 0, 860, 0);
+  lit.addColorStop(0, 'rgba(255,240,222,0.22)'); lit.addColorStop(1, 'rgba(150,162,166,0.2)');
+  g.globalAlpha = 1; g.fillStyle = lit; g.fillRect(0, 880, 880, 470);
+  g.restore();
+  g.save(); g.strokeStyle = '#EFA463'; g.lineWidth = 3; g.lineCap = 'round'; g.globalAlpha = 0.9;
+  g.beginPath(); g.moveTo(-10, 911); g.lineTo(120, 901); g.lineTo(300, 905); g.lineTo(430, 914); g.stroke(); g.restore();
+
+  // the manila tag lying on the ice at (600, 1060): a cast wash first, then
+  // the paper slab with a chamfered head and a reinforced eyelet
+  const TAG = { x: 512, y: 1022, w: 220, h: 84, rot: -0.07 };
+  const ca = Math.cos(TAG.rot), sa = Math.sin(TAG.rot);
+  const T = (u, v) => [TAG.x + u * ca - v * sa, TAG.y + u * sa + v * ca];
+  const tagPoly = [[0, 16], [16, 0], [220, 0], [220, 84], [16, 84], [0, 68]].map(([u, v]) => T(u, v));
+  g.save(); g.filter = 'blur(3px)'; g.globalAlpha = 0.42; g.fillStyle = '#6E7672';
+  P.trace(tagPoly.map(p => [p[0] + 6, p[1] + 7])); g.fill(); g.restore();
+  g.save(); P.trace(tagPoly);
+  const tg = g.createLinearGradient(TAG.x, TAG.y, TAG.x + 220, TAG.y + 84);
+  tg.addColorStop(0, '#DCC28C'); tg.addColorStop(1, '#C9AC74');
+  g.fillStyle = tg; g.fill();
+  g.strokeStyle = 'rgba(120,92,52,0.55)'; g.lineWidth = 1; g.stroke();
+  g.clip();
+  for (let i = 0; i < 260; i++) { const p = T(P.r() * 220, P.r() * 84); g.fillStyle = 'rgba(140,108,62,' + (0.04 + P.r() * 0.06).toFixed(3) + ')'; g.fillRect(p[0], p[1], 1, 1); }
+  g.restore();
+  const eye = T(22, 42);
+  g.save(); g.fillStyle = '#C0A26A'; g.beginPath(); g.arc(eye[0], eye[1], 12, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#8C836F'; g.lineWidth = 3; g.beginPath(); g.arc(eye[0], eye[1], 6, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#B9BDB8'; g.beginPath(); g.arc(eye[0], eye[1], 4.2, 0, Math.PI * 2); g.fill(); g.restore();
+
+  // the twine: in from the left edge at y 1120, across the ice, through the
+  // eyelet, and back over itself in an overhand knot; the tail stops short
+  const run = spline([[-20, 1120], [140, 1132], [300, 1118], [420, 1092], [eye[0] - 34, eye[1] + 14], [eye[0] - 10, eye[1] + 4], eye], 18);
+  g.save(); g.filter = 'blur(1.5px)'; g.globalAlpha = 0.35; g.strokeStyle = '#5E6764'; g.lineWidth = 4;
+  g.beginPath(); run.forEach((p, i) => i ? g.lineTo(p[0] + 2, p[1] + 3) : g.moveTo(p[0] + 2, p[1] + 3)); g.stroke(); g.restore();
+  P.rope(run, 3.0, 3.4, false);
+  const K = [eye[0] - 44, eye[1] + 20];
+  const loop = spline([eye, [eye[0] + 6, eye[1] + 16], [K[0] + 18, K[1] + 22], [K[0] - 4, K[1] + 14], [K[0] - 6, K[1] - 4], [K[0] + 10, K[1] - 8]], 14);
+  P.rope(loop, 3.4, 3.6, true);
+  const tail = spline([[K[0] + 10, K[1] - 8], [K[0] + 16, K[1] + 4], [K[0] + 6, K[1] + 20], [K[0] - 14, K[1] + 36], [K[0] - 34, K[1] + 40]], 14);
+  P.rope(tail, 3.6, 2.5, false);
+  g.save(); g.strokeStyle = 'rgba(214,176,130,0.6)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(K[0] - 36, K[1] + 39); g.lineTo(K[0] - 40, K[1] + 42); g.stroke(); g.restore();
+
+  // granulation, seed 14910: fbm at frequency 0.004, laid soft-light
+  const gr = document.createElement('canvas'); gr.width = 2160; gr.height = 2700;
+  const gq = gr.getContext('2d'), id = gq.createImageData(2160, 2700);
+  for (let j = 0, o = 0; j < 2700; j++) for (let i = 0; i < 2160; i++, o += 4) {
+    const v = 128 + 70 * (0.6 * AK.fbm2(i * 0.002 + 77, j * 0.002, { octaves: 4 }) + 0.4 * AK.simplex2(i * 0.1, j * 0.1 + 40));
+    id.data[o] = id.data[o + 1] = id.data[o + 2] = v; id.data[o + 3] = 255;
+  }
+  gq.putImageData(id, 0, 0);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.45; g.drawImage(gr, 0, 0); g.restore();
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.reserve(g, [[80, 150, 920, 280]], { color: '#D6D4CC', feather: 30, strength: 0.35 });
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(g, { w: 1080, h: 1350, filmic: false, exposure: -0.03, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.004, 0.003], gain: [1.0, 0.995, 0.985], vignette: 0.08, dither: true });
+
+  // DOM placements: the tag's words on the tag, the Polaris by the wordmark
+  el('ttag').style.transform = `translate(${TAG.x}px, ${TAG.y}px) rotate(${TAG.rot}rad)`;
+  const wm = el('wm').getBoundingClientRect(), st = el('star');
+  st.style.left = (wm.right + 14) + 'px'; st.style.top = (wm.top + wm.height / 2 - 16) + 'px';
+  const c = 14, r = 12;
+  el('starp').setAttribute('d', `M${c} ${c - r}L${c + r * 0.22} ${c - r * 0.22}L${c + r} ${c}L${c + r * 0.22} ${c + r * 0.22}L${c} ${c + r}L${c - r * 0.22} ${c + r * 0.22}L${c - r} ${c}L${c - r * 0.22} ${c - r * 0.22}Z`);
+  window.__akMotifs = [
+    { what: 'the overhand knot at the tag eyelet, where the twine ends', rect: [K[0] - 44, eye[1] - 16, 80, 82] },
+    { what: 'Mount Susitna on the far shore, unlabelled', rect: [160, PEAK.y - 4, 560, HORIZON - PEAK.y + 6] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

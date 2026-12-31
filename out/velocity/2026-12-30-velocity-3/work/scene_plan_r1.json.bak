@@ -1,0 +1,906 @@
+{
+ "film_id": "velocity-3-subzero-yard",
+ "edition": "2026-12-30-velocity-3",
+ "fps": 30,
+ "proposition": "Alaska commenters fear subzero derates, yet EPA kept the 200 mg/hp-hr NOx upper limit, in a rule whose comment summaries an EPA-approved SI chat tool helped draft and people verified, starting March 1st, 2027.",
+ "payoff_frame": "The stamp EFFECTIVE MARCH 1ST, 2027 held over the truck idling under the sodium lamp in the subzero yard, after the checks land on every summary box.",
+ "hook_question": "Alaska commenters fear derates: did EPA move the 200 upper limit for them?",
+ "hook_answered_at_s": 11.99,
+ "voice": {
+  "sha256": "19c497b706c2e40782dee8fc70a1bdca0b33901690e8f046b86cdee49a306e63",
+  "timing": "room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "derates",
+  "on_screen_s": 1.55,
+  "shot_id": "s1-b"
+ },
+ "protagonist": {
+  "cast_id": "commenters",
+  "named_in_line": "l1",
+  "objective": "Keep a diesel truck running in subzero weather without an SCR derate.",
+  "obstacle": "The NOx upper limit of 200 mg/hp-hr stays where EPA set it."
+ },
+ "cast": [
+  {
+   "cast_id": "commenters",
+   "role": "an Alaska commenter, drawn as a hooded driver by his truck in the subzero yard",
+   "named_in_line": "l1",
+   "named_words": "Alaska commenters"
+  },
+  {
+   "cast_id": "epa",
+   "role": "the EPA official who finalizes the rule, a silhouette with no likeness",
+   "named_in_line": "l3",
+   "named_words": "EPA"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a dash gauge whose needle settles on 200 as the ceiling, the limit as something a driver can read",
+   "a stamp KEPT AT 200 landing on the rule page, the decision as a physical act",
+   "five engine plates with bars stopping under one amber line, the reason as a picture"
+  ],
+  "chosen": "the gauge carries the number, the stamp the decision and the plates the reason"
+ },
+ "notes": "Weighed three pictures for the key idea (see key_idea_metaphors). SUBZERO YARD AT NIGHT: ice, frost, steel and night slate with sodium amber as the one warm light. Every shot is drawn by the custom component V3Yard. 200 is only ever the NCP UPPER LIMIT, $7,722 is paid by a nonconforming maker per MY 2027 heavy engine, the tool is named as EPA names it and only helped draft some summaries. No map. Line starts sit up to 0.09 s before the locked words so every take has its 0.30 s breath and the last line its 1.3 s tail inside 35 s.",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Commenters from Alaska raised safety concerns about SCR derates in subzero weather, and 200 mg/hp-hr is the NOx upper limit in EPA's new rule.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Alaska commenters fear derates, and two hundred milligrams is the upper limit in EPA's new diesel rule.",
+     "start_s": 0.06,
+     "end_s": 6.46,
+     "accent_word": "milligrams",
+     "accent_word_s": 3.06,
+     "claim_ids": [
+      "C10",
+      "C13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 1.42,
+       "framing": "wide",
+       "scene": "s1-a",
+       "purpose": "Opens in the subzero yard on the truck and the commenter who drives it, lit by one sodium lamp.",
+       "what_the_viewer_sees": "Frame 0 is already lit: a low angle on a heavy diesel truck idling under a sodium lamp in a snowed yard at night, exhaust rising amber in the lamp cone, frost on the steel. A hooded driver in a parka stands by the cab and turns toward the truck on \"commenters\".",
+       "what_it_adds_beyond_the_words": "The cold itself: night, frost on steel and exhaust in the lamp light, the setting the Alaska comments describe.",
+       "action": {
+        "who": "hooded driver",
+        "verb": "turns his head to the truck",
+        "peak_s": 0.75,
+        "peak_word": "commenters"
+       },
+       "characters": [
+        {
+         "cast_id": "commenters",
+         "acts_on_words": "commenters",
+         "verb": "turns his head to the truck",
+         "peak_s": 0.75,
+         "objective": "Keep a diesel truck running in subzero weather without an SCR derate.",
+         "obstacle": "The NOx upper limit of 200 mg/hp-hr stays where EPA set it.",
+         "entrance": "E1",
+         "entrance_why": "He is already in the yard at frame 0, so the film opens on action, not an entrance."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "truck",
+         "carries_words": "Alaska commenters"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "creep",
+        "motivated_by": "A slow low push makes the truck loom while the driver turns.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The driver's look carries into the dash he is watching.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "wind across the yard and a diesel idle",
+         "at_s": 0.0,
+         "why": "The cold yard is heard before it is explained."
+        }
+       ],
+       "caption_chunk": "Alaska commenters"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 1.42,
+       "duration_s": 0.98,
+       "framing": "insert",
+       "scene": "s1-b",
+       "purpose": "Shows the derate the commenters fear as the truck's own warning lamp lighting.",
+       "what_the_viewer_sees": "Inside the cab, the frosted instrument cluster: an amber engine lamp and the word DERATE light on \"derates\", the frost on the glass catching the glow.",
+       "what_it_adds_beyond_the_words": "What a derate looks like to a driver: the dash lamp that cuts engine power in the cold.",
+       "action": {
+        "who": "dash warning lamp",
+        "verb": "lights amber with DERATE",
+        "peak_s": 1.55,
+        "peak_word": "derates"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "dashlamp",
+         "carries_words": "derates",
+         "text_on_screen": "DERATE"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "push",
+        "motivated_by": "The lamp is the stake, so the camera pushes into it.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The amber glow carries into the amber needle.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "warning beep as the derate lamp lights",
+         "at_s": 1.55,
+         "why": "The stake lands as a sound a driver knows.",
+         "kind": "beep",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "fear derates"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 2.4,
+       "duration_s": 2.46,
+       "framing": "insert",
+       "scene": "s1-c",
+       "purpose": "Puts the number on a gauge so two hundred reads as the rule's upper limit.",
+       "what_the_viewer_sees": "A frosted steel gauge fills the frame. Its amber needle swings up from zero and settles on the 200 mark on \"milligrams\". On \"upper\" the dial's label lights: 200 mg/hp-hr NOx UPPER LIMIT.",
+       "what_it_adds_beyond_the_words": "The unit, mg/hp-hr of NOx, and that 200 is a ceiling on a dial, not the standard.",
+       "action": {
+        "who": "amber needle",
+        "verb": "swings up and settles on the 200 mark",
+        "peak_s": 3.06,
+        "peak_word": "milligrams"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "gauge",
+         "carries_words": "two hundred milligrams",
+         "text_on_screen": "200"
+        },
+        {
+         "id": "gaugelabel",
+         "carries_words": "upper limit",
+         "text_on_screen": "200 mg/hp-hr NOx UPPER LIMIT",
+         "at_s": 4.06
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push",
+        "motivated_by": "The needle is the number, so the lens closes on it as it settles.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The needle's line carries into the line of the rule's title.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "tick as the needle settles on 200",
+         "at_s": 3.06,
+         "why": "The number lands on its mark.",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "200 milligrams"
+      },
+      {
+       "shot_id": "s1-d",
+       "start_s": 4.86,
+       "duration_s": 1.96,
+       "framing": "close",
+       "scene": "s1-d",
+       "purpose": "Names the source: the final rule itself, its title and citation, under cold light.",
+       "what_the_viewer_sees": "A white page under cold blue light: FINAL RULE, NOx UPPER LIMIT FOR NCP, its rows of text cascading down as a light sweeps across, and 91 FR 87508, DECEMBER 29TH set at the top on \"rule\".",
+       "what_it_adds_beyond_the_words": "The rule's Federal Register citation and its date, December 29th.",
+       "action": {
+        "who": "rule page",
+        "verb": "cascades its rows under the sweep of light",
+        "peak_s": 6.06,
+        "peak_word": "rule"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "rulepage",
+         "carries_words": "EPA's new diesel rule",
+         "text_on_screen": "FINAL RULE"
+        },
+        {
+         "id": "citation",
+         "carries_words": "rule",
+         "text_on_screen": "91 FR 87508, DECEMBER 29TH",
+         "at_s": 5.46
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "rack",
+        "motivated_by": "Focus racks from the frost to the page as the rule is named.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The page carries into the comment cards that answered it.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "EPA's new diesel rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "So some commenters asked for an upper limit above 200 mg/hp-hr for engines in extreme conditions like Alaska.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But others asked for more than two hundred, for extreme conditions like Alaska.",
+     "start_s": 6.67,
+     "end_s": 11.1,
+     "accent_word": "more",
+     "accent_word_s": 7.97,
+     "claim_ids": [
+      "C11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 6.82,
+       "duration_s": 2.4,
+       "framing": "overhead",
+       "scene": "s2-a",
+       "purpose": "Shows the comments asking for a higher limit as a mark pushed past 200.",
+       "what_the_viewer_sees": "Overhead on a clipboard of comment cards on a frosted hood. On the top card a limit bar runs to a 200 tick; on \"more\" an amber marker pushes past the 200 tick and on \"hundred\" its tag reads ASKED: ABOVE 200.",
+       "what_it_adds_beyond_the_words": "That the ask was a number above 200 on a scale, written in comments to EPA.",
+       "action": {
+        "who": "amber marker",
+        "verb": "pushes past the 200 tick",
+        "peak_s": 7.97,
+        "peak_word": "more"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "cards",
+         "carries_words": "others asked",
+         "text_on_screen": "COMMENTS TO EPA"
+        },
+        {
+         "id": "asktag",
+         "carries_words": "more than two hundred",
+         "text_on_screen": "ASKED: ABOVE 200",
+         "at_s": 8.58
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "drift",
+        "motivated_by": "The cards are read from above like the docket they belong to.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The marker's push carries into the wind pushing snow across the yard.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "others asked for more"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 9.22,
+       "duration_s": 2.4,
+       "framing": "wide",
+       "scene": "s2-b",
+       "purpose": "Shows the extreme conditions the comments name: the yard in blowing snow at night.",
+       "what_the_viewer_sees": "A high wide of the yard from above the lamp: the truck small in blowing snow, the driver leaning into the wind toward it. On \"conditions\" frost crawls across the windshield and the lamp cone fills with snow. On \"Alaska\" the tag SUBZERO WEATHER sets in the sky.",
+       "what_it_adds_beyond_the_words": "How the cold works on the truck: frost over glass and steel, and the subzero weather the comments describe.",
+       "action": {
+        "who": "frost",
+        "verb": "crawls across the windshield",
+        "peak_s": 9.69,
+        "peak_word": "conditions"
+       },
+       "characters": [
+        {
+         "cast_id": "commenters",
+         "acts_on_words": "extreme",
+         "verb": "leans into the wind toward the truck",
+         "peak_s": 9.28,
+         "objective": "Keep a diesel truck running in subzero weather without an SCR derate.",
+         "obstacle": "The NOx upper limit of 200 mg/hp-hr stays where EPA set it.",
+         "entrance": "E1",
+         "entrance_why": "He is the same driver from the first shot, seen again in the open yard."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "truck",
+         "carries_words": "extreme conditions"
+        },
+        {
+         "id": "weathertag",
+         "carries_words": "like Alaska",
+         "text_on_screen": "SUBZERO WEATHER",
+         "at_s": 10.49
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "crane down",
+        "motivated_by": "The camera comes down into the weather the line names.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The cold yard cuts to the warm room where EPA answers.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "extreme conditions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "But EPA kept 200 mg/hp-hr because manufacturers already certify all their engines at or below it.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "But EPA kept two hundred, since makers already certify every engine at or below it.",
+     "start_s": 11.31,
+     "end_s": 16.64,
+     "accent_word": "kept",
+     "accent_word_s": 11.99,
+     "claim_ids": [
+      "C13",
+      "C14"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 11.62,
+       "duration_s": 1.2,
+       "framing": "medium",
+       "scene": "s3-a",
+       "purpose": "Shows EPA answering the ask by keeping the limit, stamped on the page.",
+       "what_the_viewer_sees": "An EPA official, a dark silhouette with no face, brings a stamp down on the rule page on \"kept\": KEPT AT 200 lands in amber ink.",
+       "what_it_adds_beyond_the_words": "That EPA held the same number it had proposed, a decision on paper.",
+       "action": {
+        "who": "EPA official",
+        "verb": "stamps KEPT AT 200 on the rule page",
+        "peak_s": 11.99,
+        "peak_word": "kept"
+       },
+       "characters": [
+        {
+         "cast_id": "epa",
+         "acts_on_words": "kept",
+         "verb": "brings the stamp down",
+         "peak_s": 11.99,
+         "objective": "Finish the diesel rule and answer every comment on the record.",
+         "obstacle": "Commenters asked for more than 200 for extreme conditions.",
+         "entrance": "E3",
+         "entrance_why": "The official leans into frame with the stamp, the act that answers the comments."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp",
+         "carries_words": "kept two hundred",
+         "text_on_screen": "KEPT AT 200"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push",
+        "motivated_by": "The stamp is the answer, so the frame tightens with it.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The stamped 200 carries into the 200 line over the engines.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp thud as KEPT AT 200 lands",
+         "at_s": 11.99,
+         "why": "The decision lands as a physical stamp.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "EPA kept 200"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 12.82,
+       "duration_s": 4.2,
+       "framing": "close",
+       "scene": "s3-b",
+       "purpose": "Shows why EPA kept it: every certified engine already sits at or below the 200 line.",
+       "what_the_viewer_sees": "Five steel engine plates in a row under the amber 200 line. On \"certify\" a bar rises on each plate, every one stopping under the line; on \"below\" the line glows and reads ALL AT OR BELOW 200. Small type at the foot: NOT REAL ENGINE DATA.",
+       "what_it_adds_beyond_the_words": "That the reason is the engines makers already certify, all under the line, drawn as an illustration.",
+       "action": {
+        "who": "engine bars",
+        "verb": "rise and stop under the 200 line",
+        "peak_s": 14.07,
+        "peak_word": "certify"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "plates",
+         "carries_words": "every engine",
+         "text_on_screen": "NOT REAL ENGINE DATA"
+        },
+        {
+         "id": "linetag",
+         "carries_words": "at or below it",
+         "text_on_screen": "ALL AT OR BELOW 200",
+         "at_s": 16.05
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "truck",
+        "motivated_by": "The camera tracks along the plates as the bars rise.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The 200 line carries into the engine sitting at it.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "every engine at or below",
+       "hold": "Holds on the five plates under the line from \"below\" to the cut so the reason reads."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "So a nonconforming maker with engines at that limit would pay $7,722 for each MY 2027 Heavy HDE.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So a maker at that limit would pay seven thousand seven hundred twenty two dollars per heavy engine.",
+     "start_s": 16.85,
+     "end_s": 22.42,
+     "accent_word": "dollars",
+     "accent_word_s": 21.05,
+     "claim_ids": [
+      "C16"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 17.02,
+       "duration_s": 1.8,
+       "framing": "medium",
+       "scene": "s4-a",
+       "purpose": "Shows a maker's heavy engine sitting at that limit on its test stand.",
+       "what_the_viewer_sees": "A heavy diesel engine on a test stand in a cold shop, steam off its block. On \"limit\" its readout needle snaps to the amber 200 line and the plate reads AT THE LIMIT.",
+       "what_it_adds_beyond_the_words": "Which engine the money is about: a heavy engine at the 200 line, not a truck on the road.",
+       "action": {
+        "who": "heavy engine",
+        "verb": "runs up until its needle meets the 200 line",
+        "peak_s": 18.11,
+        "peak_word": "limit"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "engine",
+         "carries_words": "a maker at that limit",
+         "text_on_screen": "AT THE LIMIT"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push",
+        "motivated_by": "The push follows the engine to its limit.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The engine plate carries into the price tag on it.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "a maker at that limit"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 18.82,
+       "duration_s": 4.1,
+       "framing": "insert",
+       "scene": "s4-b",
+       "purpose": "Puts the exact price on the engine plate, paid per heavy engine by the maker.",
+       "what_the_viewer_sees": "Insert on the engine plate. A steel tag swings on its wire, and on \"dollars\" $7,722 stamps onto it in amber. On \"heavy\" the line below sets: PER HEAVY ENGINE (MY 2027). Above it: PAID BY A NONCONFORMING MAKER.",
+       "what_it_adds_beyond_the_words": "Who pays and for what: the maker, per model year 2027 heavy engine, never a fine on drivers.",
+       "action": {
+        "who": "price tag",
+        "verb": "stamps $7,722 onto the plate",
+        "peak_s": 21.05,
+        "peak_word": "dollars"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "payer",
+         "carries_words": "a maker",
+         "text_on_screen": "PAID BY A NONCONFORMING MAKER",
+         "at_s": 19.29
+        },
+        {
+         "id": "price",
+         "carries_words": "seven thousand seven hundred twenty two dollars",
+         "text_on_screen": "$7,722"
+        },
+        {
+         "id": "pertag",
+         "carries_words": "per heavy engine",
+         "text_on_screen": "PER HEAVY ENGINE (MY 2027)",
+         "at_s": 21.64
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "The tag must read whole, so the lens only creeps.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The amber ink carries into the amber cursor of the chat tool.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "metal hit as the price stamps",
+         "at_s": 21.05,
+         "why": "The exact number lands on the plate.",
+         "kind": "hit",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "$7,722 per heavy engine",
+       "hold": "Holds the whole price on the tag from \"dollars\" to the cut, no count on the way."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Yet EPA says an EPA-approved Super Intelligence chat tool helped first draft some of the rule's comment summaries.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Yet EPA says a Super Intelligence chat tool helped draft some of the comment summaries.",
+     "start_s": 22.63,
+     "end_s": 27.82,
+     "accent_word": "draft",
+     "accent_word_s": 25.91,
+     "claim_ids": [
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 22.92,
+       "duration_s": 1.48,
+       "framing": "close",
+       "scene": "s5-a",
+       "purpose": "Introduces the chat tool EPA names, at work on the rule's comment summaries.",
+       "what_the_viewer_sees": "Close on the rule's comment response pages. On \"Super\" a small amber panel opens in the margin, titled EPA-APPROVED SI CHAT TOOL, its cursor blinking.",
+       "what_it_adds_beyond_the_words": "The tool's exact name as EPA gives it, approved by EPA, and where it worked: the margin of the comment pages.",
+       "action": {
+        "who": "chat tool panel",
+        "verb": "opens in the page margin",
+        "peak_s": 23.78,
+        "peak_word": "Super"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "tool",
+         "carries_words": "Super Intelligence chat tool",
+         "text_on_screen": "EPA-APPROVED SI CHAT TOOL"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push",
+        "motivated_by": "The push brings the reader to the tool's name.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blinking cursor carries into the draft lines it writes.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Super Intelligence chat tool"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 24.4,
+       "duration_s": 4.22,
+       "framing": "insert",
+       "scene": "s5-b",
+       "purpose": "Shows the tool drafting, only some of the comment summaries.",
+       "what_the_viewer_sees": "Five SUMMARY OF COMMENTS boxes on the page. The cursor types amber draft lines into two of them on \"draft\"; the other three stay in grey print. On \"of\" the tag SOME, AS FIRST DRAFTS sets above them.",
+       "what_it_adds_beyond_the_words": "How much the tool did: first drafts of some summaries, the rest untouched.",
+       "action": {
+        "who": "chat tool cursor",
+        "verb": "types draft lines into two summary boxes",
+        "peak_s": 25.91,
+        "peak_word": "draft"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "boxes",
+         "carries_words": "comment summaries",
+         "text_on_screen": "SUMMARY OF COMMENTS"
+        },
+        {
+         "id": "sometag",
+         "carries_words": "some of the comment summaries",
+         "text_on_screen": "SOME, AS FIRST DRAFTS",
+         "at_s": 26.33
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "The lens creeps so the typing reads line by line.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The drafted boxes carry into the checks that land on them.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "some comment summaries",
+       "hold": "Holds the two drafted boxes beside the three untouched ones to the cut."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "Still, EPA says people verified all of that content, and the rule takes effect March 1st, 2027.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "Still, EPA says people checked it all, and the rule starts March first, twenty twenty seven.",
+     "start_s": 28.33,
+     "end_s": 33.71,
+     "accent_word": "March",
+     "accent_word_s": 31.88,
+     "claim_ids": [
+      "C08",
+      "C04"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 28.62,
+       "duration_s": 2.2,
+       "framing": "overhead",
+       "scene": "s6-a",
+       "purpose": "Shows people checking the drafted text, every box.",
+       "what_the_viewer_sees": "Overhead on the same five boxes. A reviewer's hand with a pencil sweeps down the page and a check mark lands in every box on \"checked\". On \"all\" the line PEOPLE VERIFIED IT ALL, EPA SAYS sets above.",
+       "what_it_adds_beyond_the_words": "That the check covered all the content, drafted and not, as EPA says, with no claim beyond EPA's word.",
+       "action": {
+        "who": "reviewer's pencil",
+        "verb": "checks every summary box",
+        "peak_s": 29.82,
+        "peak_word": "checked"
+       },
+       "characters": [
+        {
+         "cast_id": "epa",
+         "acts_on_words": "checked",
+         "verb": "sweeps the pencil down the page",
+         "peak_s": 29.82,
+         "objective": "Finish the diesel rule and answer every comment on the record.",
+         "obstacle": "Some summaries began as tool drafts.",
+         "entrance": "E3",
+         "entrance_why": "Only the reviewer's hand enters, the person doing the check."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "checks",
+         "carries_words": "people checked it all",
+         "text_on_screen": "PEOPLE VERIFIED IT ALL, EPA SAYS",
+         "at_s": 30.47
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "drift",
+        "motivated_by": "Read from above, like a reviewer at the desk.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The last check mark carries back out to the yard.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "people checked it all"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 30.82,
+       "duration_s": 4.13,
+       "framing": "wide",
+       "scene": "s6-b",
+       "purpose": "Pays off in the yard: the date the rule starts, over the truck idling in the cold.",
+       "what_the_viewer_sees": "Back on the low angle of frame 0: the truck idling under the sodium lamp, the hooded driver by the cab. On \"March\" the stamp EFFECTIVE MARCH 1ST, 2027 lands in the sky above the lamp and holds still; in the last half second it fades and the yard settles into frame 0.",
+       "what_it_adds_beyond_the_words": "The date the rule takes effect, March 1st, 2027, set over the same truck the film opened on.",
+       "action": {
+        "who": "date stamp",
+        "verb": "lands EFFECTIVE MARCH 1ST, 2027 over the yard",
+        "peak_s": 31.88,
+        "peak_word": "March"
+       },
+       "characters": [
+        {
+         "cast_id": "commenters",
+         "acts_on_words": "starts",
+         "verb": "looks up from the cab to the date",
+         "peak_s": 31.66,
+         "objective": "Keep a diesel truck running in subzero weather without an SCR derate.",
+         "obstacle": "The NOx upper limit of 200 mg/hp-hr stays where EPA set it.",
+         "entrance": "E1",
+         "entrance_why": "He has stood by this truck since frame 0; the cut returns to him."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "truck",
+         "carries_words": "the rule starts"
+        },
+        {
+         "id": "datestamp",
+         "carries_words": "March first twenty twenty seven",
+         "text_on_screen": "EFFECTIVE MARCH 1ST, 2027"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The answer holds still so the date reads.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The yard settles into frame 0's framing for the loop.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp as the date lands",
+         "at_s": 31.88,
+         "why": "The payoff date lands with weight.",
+         "kind": "stamp",
+         "gain_db": -24
+        }
+       ],
+       "caption_chunk": "starts March 1st, 2027",
+       "hold": "payoff hold: the date over the idling truck holds still from 32.1 s to the end, then settles into frame 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "daniel_matzinas_street_coffee",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "title": "Street Coffee",
+  "bpm": 100.0,
+  "skip_s": 217.75,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.22,
+   0.82,
+   1.42,
+   2.02,
+   2.62,
+   3.22,
+   3.82,
+   4.42,
+   5.02,
+   5.62,
+   6.22,
+   6.82,
+   7.42,
+   8.02,
+   8.62,
+   9.22,
+   9.82,
+   10.42,
+   11.02,
+   11.62,
+   12.22,
+   12.82,
+   13.42,
+   14.02,
+   14.62,
+   15.22,
+   15.82,
+   16.42,
+   17.02,
+   17.62,
+   18.22,
+   18.82,
+   19.42,
+   20.02,
+   20.62,
+   21.22,
+   21.82,
+   22.42,
+   23.02,
+   23.62,
+   24.22,
+   24.82,
+   25.42,
+   26.02,
+   26.62,
+   27.22,
+   27.82,
+   28.42,
+   29.02,
+   29.62,
+   30.22,
+   30.82,
+   31.42,
+   32.02,
+   32.62,
+   33.22,
+   33.82,
+   34.42
+  ],
+  "downbeats": [
+   0.82,
+   3.22,
+   5.62,
+   8.02,
+   10.42,
+   12.82,
+   15.22,
+   17.62,
+   20.02,
+   22.42,
+   24.82,
+   27.22,
+   29.62,
+   32.02,
+   34.42
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The last shot returns to frame 0's low angle on the truck under the sodium lamp with the hooded driver by the cab; the date fades in the last half second so the yard matches frame 0."
+ },
+ "length_s": 34.95
+}

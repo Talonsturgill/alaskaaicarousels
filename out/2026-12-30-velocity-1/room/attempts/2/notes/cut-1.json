@@ -1,0 +1,78 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
+ "sha256": "073d4168b20568ffa0aa946e0f4d97029afb6a15e6c067a5fc720ab8fb573888",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "af94eca8ab67feb8ffe8781957e6b5949de1486971c6b9eb5b2c67a0159fdad4",
+ "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
+ "plan_sha": "7cca6751f760d5ef873aa3eb8b800f9eb6e1b0020160e4b2f3ad92656d700c62",
+ "voice_sha": "2e589f3412237938d9709ca790c5161d0decfb36caf9e0c5e27048303f32464e",
+ "total": 71,
+ "bar": 85,
+ "hard_fails": [
+  "A7",
+  "T5"
+ ],
+ "transcript_match": 1.0,
+ "fixes": [
+  {
+   "rule": "A7",
+   "problem": "judge hard fail A7: the stamp sound plays at 30.03s (sfx.json, on '30th'). But the PUBLISHED DECEMBER 30TH stamp is already landed, at full size and still, in t060.png (29.75s), and t061.png (30.25s) matches it. The visual lands at least 8 frames before the hit, past the 2 frame limit",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: t046.png (23.25s): SATELLITE PIXELS is pale olive fill on a grey-blue sky with only a thin dark edge, far under 4.5:1, a full second after its 22.14 entrance. t000.png: the ILLUSTRATION tag letters are about 16 px tall in a 36 px pill (x 714 to 900, y 252 to 288), well under the 48 px text floor",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q2 fails. The first 3s of voice (0.15 to 3.25s, 'One new set of Alaska and northwest Canada soil readings') name no stake and nobody in Alaska who gains or loses. Q3 is weak because line 1 answers its own question ('now sits all in one place', 4.61s) in the same sentence. The one number, OVER 385,000 on screen in t000.png, is never said: the voice says 'one new set', so the picture and the words disagree on what the hook is)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b2 to b3 is labeled THEREFORE, but 'Now many of those readings line up ... with NASA radar flights' (11.71s) doesn't follow from eighteen teams taking the readings. That is 'and then'. b5 to b6 'So on December 30th, Scientific Data published it' (29.51s) is a false 'so', because publication isn't caused by the Earth system model use)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (no line in narration.json says who in Alaska gains or loses. The handoff's stake 'land' is never spoken or drawn)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l2 (5.85 to 11.41s) carries eighteen teams and the 2005 to 2024 span. l6 (29.51 to 33.97s) carries the date, the journal and open access. Preflight also took this point)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s3-b verb 'looks up to the plane' peak 16.43s is not performed. In t033.png (16.75s) the technician faces right, away from the plane at the left edge, head level. The obstacle 'thousands of square miles ... short thaw season' is never shown: one figure on a gentle green hill (t013, t015))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "entrances_fit",
+   "problem": "judge: no on Entrances from E1 to E6 and fit their use (plan s2-a, s2-b and s3-b all mark E3 (cut on action into a close framing). But s2-a is a wide, s2-b's own entrance_why says 'stays on the same plot; time moves, not the person', which is E1, and s3-b has the technician already at the probe, also E1)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (runtime 35.37s (sound check seconds) is over the 35s velocity cap and the L3 default of 20 to 35s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-31T08:12:37Z"
+}

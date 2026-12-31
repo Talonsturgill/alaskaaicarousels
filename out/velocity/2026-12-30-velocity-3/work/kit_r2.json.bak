@@ -1,0 +1,212 @@
+{
+ "scenes": {
+  "yard": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "g",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "zero"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "derates"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "safety"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "rule"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Super"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "draft"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "edited"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "verified"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "nothing"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "decide"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "looser"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "conditions"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "set"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "certify"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "every"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s1-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s1-c": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s2-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s2-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s2-c": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s3-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s3-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s4-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s4-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s5-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s5-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s6-a": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s6-b": {
+   "scene": "yard",
+   "component": "V3Yard"
+  },
+  "s6-c": {
+   "scene": "yard",
+   "component": "V3Yard"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": -0.06,
+  "vignette": 0.55,
+  "grain": 0.04,
+  "bloom": 0.55
+ }
+}

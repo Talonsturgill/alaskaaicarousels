@@ -1,0 +1,25 @@
+{
+ "estimate": 83,
+ "bar": 92,
+ "pass": false,
+ "measured_points": 61,
+ "hard": [],
+ "fixes": [
+  "links_but_therefore: every inner link is BUT or THEREFORE and the next line says it in its first words (but, yet, so, that's why, which means)",
+  "one_signal_per_word: move one of each pair at least 0.12s (a camera peak lands after the action, a label on its own word)",
+  "moving_holds_one_focal: one focal motion at a time",
+  "pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+  "length_l3: 20 to 35 seconds"
+ ],
+ "unchecked": [
+  "hook_test",
+  "nothing_off_hook",
+  "adds_beyond_words",
+  "pairs_mean",
+  "sound_off_ease",
+  "verb_objective_obstacle",
+  "entrances_fit",
+  "recurring_job",
+  "half_cuts_carry"
+ ]
+}

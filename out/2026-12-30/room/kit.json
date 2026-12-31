@@ -1,0 +1,317 @@
+{
+ "scenes": {
+  "desk": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "m0",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m1",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m2",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m3",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m4",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m5",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m6",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m7",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m8",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m9",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m10",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m11",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m12",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    },
+    {
+     "id": "m13",
+     "type": "chip",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "text": "MARK"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "m0",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "comment"
+     }
+    },
+    {
+     "prop": "m1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "belugas"
+     }
+    },
+    {
+     "prop": "m2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "decision"
+     }
+    },
+    {
+     "prop": "m3",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "fifteen"
+     }
+    },
+    {
+     "prop": "m4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "federal"
+     }
+    },
+    {
+     "prop": "m5",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "describes"
+     }
+    },
+    {
+     "prop": "m6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "hear"
+     }
+    },
+    {
+     "prop": "m7",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "read"
+     }
+    },
+    {
+     "prop": "m8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "AI"
+     }
+    },
+    {
+     "prop": "m9",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "wrote"
+     }
+    },
+    {
+     "prop": "m10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "whole"
+     }
+    },
+    {
+     "prop": "m11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "supplement"
+     }
+    },
+    {
+     "prop": "m12",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "file"
+     }
+    },
+    {
+     "prop": "m13",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "drafts"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s1-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s1-c": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s2-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s2-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s3-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s3-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s4-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s4-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s5-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s5-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s5-c": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s6-a": {
+   "scene": "desk",
+   "component": "V0Chain"
+  },
+  "s6-b": {
+   "scene": "desk",
+   "component": "V0Chain"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.07,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.3
+ }
+}

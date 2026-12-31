@@ -1,0 +1,777 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+ "locked_utc": "2026-12-31T08:16:14Z",
+ "voice": "Sulafat",
+ "narration_sha256": "940f8e0ad85deac4ea160ccf0de0a1bd3125ca1f6f2a1873375214fa7b9100eb",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "1dcd2070972921b837af2d094d6fb3a885db5f5b1b49c522b851c2a0c225fbc1",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Eighteen field teams measured how wet the ground is in Alaska and northwest Canada, for years.",
+   "start_s": 0.15,
+   "end_s": 5.78,
+   "take": ".tmp/reel-voice/efeb458481b05bd05cc7.wav",
+   "seconds": 5.69
+  },
+  {
+   "index": 1,
+   "text": "But that only tells you about the spots where they stood.",
+   "start_s": 6.14,
+   "end_s": 8.61,
+   "take": ".tmp/reel-voice/403c38888db21f271c41.wav",
+   "seconds": 2.53
+  },
+  {
+   "index": 2,
+   "text": "Yet many of those readings line up in place and time with NASA radar flights overhead.",
+   "start_s": 8.97,
+   "end_s": 14.3,
+   "take": ".tmp/reel-voice/cee1967cf0d42bf2780f.wav",
+   "seconds": 5.38
+  },
+  {
+   "index": 3,
+   "text": "So the authors say they can check and tune what planes and satellites see from above.",
+   "start_s": 14.65,
+   "end_s": 18.96,
+   "take": ".tmp/reel-voice/1ad059475a6e8ffbc236.wav",
+   "seconds": 4.38
+  },
+  {
+   "index": 4,
+   "text": "And now over three hundred eighty-five thousand readings sit in one open dataset.",
+   "start_s": 19.33,
+   "end_s": 24.8,
+   "take": ".tmp/reel-voice/0d74e014c13e61b58b9d.wav",
+   "seconds": 5.47
+  },
+  {
+   "index": 5,
+   "text": "So satellite maps of Alaska's wet ground can be checked against people who stood on it.",
+   "start_s": 25.4,
+   "end_s": 30.21,
+   "take": ".tmp/reel-voice/dbf2647d54f0c73534d4.wav",
+   "seconds": 4.88
+  }
+ ],
+ "words": [
+  {
+   "w": "Eighteen",
+   "norm": "eighteen",
+   "start_s": 0.15,
+   "end_s": 0.49,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "field",
+   "norm": "field",
+   "start_s": 0.49,
+   "end_s": 0.85,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "teams",
+   "norm": "teams",
+   "start_s": 0.85,
+   "end_s": 1.31,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "measured",
+   "norm": "measured",
+   "start_s": 1.31,
+   "end_s": 1.67,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "how",
+   "norm": "how",
+   "start_s": 1.67,
+   "end_s": 1.99,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "wet",
+   "norm": "wet",
+   "start_s": 1.99,
+   "end_s": 2.25,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 2.25,
+   "end_s": 2.41,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "ground",
+   "norm": "ground",
+   "start_s": 2.41,
+   "end_s": 2.61,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 2.61,
+   "end_s": 2.87,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 2.87,
+   "end_s": 3.07,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 3.07,
+   "end_s": 3.39,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 3.39,
+   "end_s": 3.85,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "northwest",
+   "norm": "northwest",
+   "start_s": 3.85,
+   "end_s": 4.15,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "Canada",
+   "norm": "canada",
+   "start_s": 4.15,
+   "end_s": 4.63,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 4.63,
+   "end_s": 5.09,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "years",
+   "norm": "years",
+   "start_s": 5.09,
+   "end_s": 5.78,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.14,
+   "end_s": 6.26,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 6.26,
+   "end_s": 6.42,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 6.42,
+   "end_s": 6.6,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "tells",
+   "norm": "tells",
+   "start_s": 6.6,
+   "end_s": 6.88,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 6.88,
+   "end_s": 7.06,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "about",
+   "norm": "about",
+   "start_s": 7.06,
+   "end_s": 7.24,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.24,
+   "end_s": 7.4,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "spots",
+   "norm": "spots",
+   "start_s": 7.4,
+   "end_s": 7.58,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "where",
+   "norm": "where",
+   "start_s": 7.58,
+   "end_s": 7.88,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 7.88,
+   "end_s": 8.02,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "stood",
+   "norm": "stood",
+   "start_s": 8.02,
+   "end_s": 8.61,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 8.97,
+   "end_s": 9.21,
+   "line": 2,
+   "i": 27
+  },
+  {
+   "w": "many",
+   "norm": "many",
+   "start_s": 9.21,
+   "end_s": 9.59,
+   "line": 2,
+   "i": 28
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 9.59,
+   "end_s": 9.81,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "those",
+   "norm": "those",
+   "start_s": 9.81,
+   "end_s": 9.99,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "readings",
+   "norm": "readings",
+   "start_s": 9.99,
+   "end_s": 10.31,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "line",
+   "norm": "line",
+   "start_s": 10.31,
+   "end_s": 10.77,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "up",
+   "norm": "up",
+   "start_s": 10.77,
+   "end_s": 11.07,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 11.07,
+   "end_s": 11.27,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "place",
+   "norm": "place",
+   "start_s": 11.27,
+   "end_s": 11.53,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 11.53,
+   "end_s": 11.75,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "time",
+   "norm": "time",
+   "start_s": 11.75,
+   "end_s": 12.07,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 12.07,
+   "end_s": 12.39,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "NASA",
+   "norm": "nasa",
+   "start_s": 12.39,
+   "end_s": 12.75,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "radar",
+   "norm": "radar",
+   "start_s": 12.75,
+   "end_s": 13.17,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "flights",
+   "norm": "flights",
+   "start_s": 13.17,
+   "end_s": 13.53,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "overhead",
+   "norm": "overhead",
+   "start_s": 13.53,
+   "end_s": 14.3,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 14.65,
+   "end_s": 14.79,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 14.79,
+   "end_s": 14.89,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "authors",
+   "norm": "authors",
+   "start_s": 14.89,
+   "end_s": 15.19,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "say",
+   "norm": "say",
+   "start_s": 15.19,
+   "end_s": 15.55,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 15.55,
+   "end_s": 15.71,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 15.71,
+   "end_s": 15.87,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "check",
+   "norm": "check",
+   "start_s": 15.87,
+   "end_s": 16.09,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 16.09,
+   "end_s": 16.31,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "tune",
+   "norm": "tune",
+   "start_s": 16.31,
+   "end_s": 16.57,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "what",
+   "norm": "what",
+   "start_s": 16.57,
+   "end_s": 16.89,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "planes",
+   "norm": "planes",
+   "start_s": 16.89,
+   "end_s": 17.19,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 17.19,
+   "end_s": 17.49,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "satellites",
+   "norm": "satellites",
+   "start_s": 17.49,
+   "end_s": 17.83,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "see",
+   "norm": "see",
+   "start_s": 17.83,
+   "end_s": 18.25,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 18.25,
+   "end_s": 18.41,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "above",
+   "norm": "above",
+   "start_s": 18.41,
+   "end_s": 18.96,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "And",
+   "norm": "and",
+   "start_s": 19.33,
+   "end_s": 19.579,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "now",
+   "norm": "now",
+   "start_s": 19.579,
+   "end_s": 19.827,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "over",
+   "norm": "over",
+   "start_s": 19.827,
+   "end_s": 20.325,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 20.325,
+   "end_s": 20.573,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 20.573,
+   "end_s": 21.07,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "eighty-five",
+   "norm": "eighty-five",
+   "start_s": 21.07,
+   "end_s": 21.816,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 21.816,
+   "end_s": 22.314,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "readings",
+   "norm": "readings",
+   "start_s": 22.314,
+   "end_s": 22.811,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "sit",
+   "norm": "sit",
+   "start_s": 22.811,
+   "end_s": 23.06,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 23.06,
+   "end_s": 23.308,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 23.308,
+   "end_s": 23.557,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "open",
+   "norm": "open",
+   "start_s": 23.557,
+   "end_s": 24.054,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "dataset",
+   "norm": "dataset",
+   "start_s": 24.054,
+   "end_s": 24.8,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 25.4,
+   "end_s": 25.58,
+   "line": 5,
+   "i": 72
+  },
+  {
+   "w": "satellite",
+   "norm": "satellite",
+   "start_s": 25.58,
+   "end_s": 26.0,
+   "line": 5,
+   "i": 73
+  },
+  {
+   "w": "maps",
+   "norm": "maps",
+   "start_s": 26.0,
+   "end_s": 26.4,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 26.4,
+   "end_s": 26.7,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 26.7,
+   "end_s": 27.26,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "wet",
+   "norm": "wet",
+   "start_s": 27.26,
+   "end_s": 27.46,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "ground",
+   "norm": "ground",
+   "start_s": 27.46,
+   "end_s": 27.78,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 27.78,
+   "end_s": 28.1,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "be",
+   "norm": "be",
+   "start_s": 28.1,
+   "end_s": 28.24,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "checked",
+   "norm": "checked",
+   "start_s": 28.24,
+   "end_s": 28.5,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "against",
+   "norm": "against",
+   "start_s": 28.5,
+   "end_s": 28.8,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "people",
+   "norm": "people",
+   "start_s": 28.8,
+   "end_s": 29.12,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 29.12,
+   "end_s": 29.4,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "stood",
+   "norm": "stood",
+   "start_s": 29.4,
+   "end_s": 29.68,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 29.68,
+   "end_s": 29.94,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 29.94,
+   "end_s": 30.21,
+   "line": 5,
+   "i": 87
+  }
+ ],
+ "length_s": 30.21
+}

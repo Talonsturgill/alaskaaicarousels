@@ -1,0 +1,241 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#4A4238}
+#kicker{line-height:28px;white-space:normal;width:470px}
+#head{left:80px;top:196px;width:530px;height:270px;font-size:76px}
+#body{left:80px;top:496px;width:520px}
+#note{left:80px;top:1170px;font-size:20px;line-height:28px;letter-spacing:.06em;color:var(--type2);white-space:nowrap}
+#ctag{left:0;top:0;width:280px;height:170px;transform-origin:0 0}
+#ctag .cite{position:absolute;left:44px;top:12px;font-size:17px;line-height:20px;letter-spacing:0}
+#ctag .leg{position:absolute;left:22px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:13px;line-height:15px;letter-spacing:0;color:var(--ink);white-space:nowrap}
+#ctag svg{position:absolute;left:44px;overflow:visible}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the evidence, here the float cap only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kicker" id="kicker" data-copy="kicker">CARD SIX,<br>MARINE MAMMAL SCIENCE 42(3)</div>
+<div class="t disp" id="head" data-copy="headline">Card six describes<br>deep learning built<br>to hear belugas.</div>
+<div class="t body" id="body" data-copy="body">Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words "AI" or "deep learning."</div>
+<div class="t mon" id="note" data-copy="note">ILLUSTRATIVE HYDROPHONE MOORING,<br>NO SPECIFIC STATION</div>
+<div class="t" id="ctag">
+  <div class="tagmono cite" data-copy="tag_citation">MARINE MAMMAL SCIENCE<br>42(3), e70213</div>
+  <svg id="ticks" width="40" height="80" style="top:66px"></svg>
+  <div class="leg" style="top:64px;left:90px" data-copy="tag_legend_a">MICROSOFT AI FOR GOOD<br>RESEARCH LAB, REDMOND</div>
+  <div class="leg" style="top:110px;left:90px" data-copy="tag_legend_b">OTHER AFFILIATIONS</div>
+</div>
+<div class="fx" data-decorative><div class="abs mon counter">04 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script type="module">
+/* SLIDE 04, THE TURN INTO THE WATER. A product macro of the same mooring as
+ * 01, the cage at 2.7 times the scale: camera at (0, 1.35, 1.15), level,
+ * vertical fov 40, f = 1855 px, the mooring axis at world x +0.155 so the
+ * cage centre lands at (790, 675), 290 px wide and 806 px tall. The float's
+ * gold lower cap is cut by the top edge (centre y -131, r 323). Focus sits
+ * on the potted sensor; the silt floor beyond is rendered on its own pass
+ * and thrown out of focus, so depth comes from the lens and the medium.
+ * Key light down-welling from the upper left, so the bars carry their
+ * specular streak on the left and fall to a dark lee on the right. */
+const $ = id => document.getElementById(id);
+const SEED = 2026123004;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 68, max: 80, maxLines: 3, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  // the eight author ticks: five under the lab, three under the rest (S01-C11)
+  const tk = $('ticks'), NS = 'http://www.w3.org/2000/svg', tickAt = [];
+  for (let i = 0; i < 8; i++) {
+    const dark = i < 5, x = dark ? i * 8 : (i - 5) * 8, y = dark ? 0 : 46;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 2); r.setAttribute('height', 18);
+    r.setAttribute('fill', dark ? '#2A2622' : '#8C8577'); tk.appendChild(r); tickAt.push([x, y]);
+  }
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const CH = await import('@@ASSETS@@/js/akchain.js');
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const rnd = AK.rng(SEED);
+  const bg = cx.createLinearGradient(0, 0, 0, 1350);
+  bg.addColorStop(0, '#5C5245'); bg.addColorStop(0.45, '#4C4439'); bg.addColorStop(0.62, '#433B32'); bg.addColorStop(1, '#3B352D');
+  cx.fillStyle = bg; cx.fillRect(0, 0, 1080, 1350);
+
+  // particles BEHIND the focal plane: soft, large, defocused, dim
+  const textRects = [[60, 90, 560, 840], [60, 1160, 480, 70]];
+  const clear = (x, y, r) => !textRects.some(k => x > k[0] - r - 28 && x < k[0] + k[2] + r + 28 && y > k[1] - r - 28 && y < k[1] + k[3] + r + 28);
+
+  let shot = { ok: false };
+  const motifs = [];
+  if (AKT.webglOK()) {
+    const W = CH.init(THREE, AKT);
+    const glc = W.glCanvas(1080, 1350, 2);
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.08, softShadows: 4 });
+    R.renderer.setClearColor(0x000000, 0);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#3F382F'), CH.FOG_DENSITY);
+    W.waterEnv(R, { intensity: 1.05, window: 3.6 });
+    AKT.frame(R, { from: [0, 1.35, 1.15], look: [0, 1.35, -10], fov: 40 });
+    R.camera.far = 60; R.camera.updateProjectionMatrix();
+    const key = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 2.3);
+    key.position.set(-2.4, 8, 3.0); key.target.position.set(0.155, 1.3, 0);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.8, near: 2, far: 14 });
+    key.shadow.radius = 4; key.shadow.blurSamples = 16; key.shadow.bias = -0.0003;
+    R.scene.add(key, key.target);
+    R.scene.add(new THREE.HemisphereLight(new THREE.Color('#BFAF90'), new THREE.Color('#2E2A24'), 0.6));
+    // a cool kicker from behind right, so the lee bars keep a thin edge
+    const rim = new THREE.DirectionalLight(new THREE.Color('#D8CFBA'), 1.25);
+    rim.position.set(3, 2.4, -4); R.scene.add(rim);
+    const rim2 = new THREE.DirectionalLight(new THREE.Color('#E6DAC0'), 0.7);
+    rim2.position.set(-3.5, 1.2, -3); R.scene.add(rim2);
+
+    const FL = W.floor(R, { size: 40, segments: 200, cz: -12, normal: 1.6 });
+    const M = W.mooring({ detail: 2 });
+    M.group.position.set(0.155, 0, 0);
+    M.group.rotation.y = -0.25;
+    R.scene.add(M.group);
+    [M.parts.float, M.parts.floatCap].forEach(o => o && o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#FFC72C'); m.material.emissiveIntensity = 0.32; } }));
+
+    // the twine, under tension, from off the left edge to the line just
+    // below the shackle, and on out to the right edge behind the tag
+    const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
+    const inW = W.unproject(R, -20, 1120, 1.4), outW = W.unproject(R, 1110, 1150, 1.25);
+    const knot = new THREE.Vector3(0.155 - 0.006, 1.082, 0.03);
+    R.scene.add(AKT.tube([[inW.x, inW.y, inW.z], [(inW.x + knot.x) / 2, (inW.y + knot.y) / 2 - 0.004, (inW.z + knot.z) / 2], [knot.x, knot.y, knot.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
+    R.scene.add(AKT.tube([[knot.x, knot.y, knot.z], [knot.x + 0.02, knot.y - 0.004, knot.z + 0.01], [outW.x, outW.y, outW.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
+    // the citation tag, tied to the shackle's bow, hanging off to the right
+    const TW = 280 / 1874, TH = 170 / 1874, chm = 0.016;
+    const shape = [[0, chm], [chm, 0], [TW, 0], [TW, TH], [chm, TH], [0, TH - chm]].map(p => [p[0], p[1] - TH / 2]);
+    const tagG = new THREE.Group();
+    tagG.add(AKT.extrude(shape, 0.0016, new THREE.MeshStandardMaterial({ color: new THREE.Color('#D2B57E'), roughness: 0.85 }), { bevel: false }));
+    const patch = new THREE.Mesh(new THREE.CircleGeometry(0.014, 32), new THREE.MeshStandardMaterial({ color: new THREE.Color('#C3A46B'), roughness: 0.8 }));
+    patch.position.set(0.0107, 0, 0.0018); tagG.add(patch);
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0018, 10, 28), new THREE.MeshStandardMaterial({ color: new THREE.Color('#9A8F7A'), metalness: 0.5, roughness: 0.4 }));
+    eye.position.set(0.0107, 0, 0.0022); tagG.add(eye);
+    tagG.position.set(0.1254, 1.097, 0.16); tagG.rotation.set(0.0, -0.06, -0.03);
+    R.scene.add(tagG); tagG.updateMatrixWorld(true);
+    const eyeW = new THREE.Vector3(0.0107, 0, 0.002).applyMatrix4(tagG.matrixWorld);
+    R.scene.add(AKT.tube([[0.155, 1.075, 0.02], [0.15, 1.08, 0.09], [eyeW.x, eyeW.y + 0.004, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0011, twMat, { segments: 30, radial: 8 }));
+    R.scene.traverse(m => { if (m.isMesh) { m.castShadow = m.name !== 'silt'; m.receiveShadow = true; } });
+
+    // pass 1: the floor alone, thrown out of focus behind the hardware
+    M.group.visible = false; tagG.visible = false;
+    R.scene.children.forEach(c => { if (c.isMesh && c !== FL) c.visible = false; });
+    let s1 = await AKT.snapshot(R);
+    if (s1.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.filter = 'blur(9px)'; cx.drawImage(glc, 0, 0); cx.restore(); }
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * 1080, y = rnd() * 1300, r = 5 + rnd() * 9;
+      if (!clear(x, y, r)) continue;
+      const g = cx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(210,194,160,0.10)'); g.addColorStop(1, 'rgba(210,194,160,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    // pass 2: the hardware, tack sharp
+    FL.visible = false; M.group.visible = true; tagG.visible = true;
+    R.scene.children.forEach(c => { if (c.isMesh && c !== FL) c.visible = true; });
+    shot = await AKT.snapshot(R);
+    if (shot.ok) {
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore();
+      const corner = (u, v) => { const p = new THREE.Vector3(u * TW, (0.5 - v) * TH, 0.002).applyMatrix4(tagG.matrixWorld); const s = AKT.projectPoint(R, p.x, p.y, p.z); return [s.x, s.y]; };
+      $('ctag').style.transform = CH.matrix3d(280, 170, [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]);
+      const cage = AKT.screenBox(R, M.parts.bars, { pad: 4 });
+      const sen = AKT.screenBox(R, M.parts.sensor, { pad: 2 });
+      const fl = AKT.screenBox(R, M.parts.float, { pad: 0 });
+      motifs.push({ what: 'the stainless cage bars at macro scale', rect: [cage.x, cage.y, cage.w, cage.h] });
+      motifs.push({ what: 'the recorder housing inside the cage, the focal point', rect: [sen.x, sen.y, sen.w, sen.h] });
+      const el = AKT.screenBox(R, M.parts.element, { pad: 3 });
+      motifs.push({ what: 'the hydrophone element below the recorder', rect: [el.x, el.y, el.w, el.h] });
+      window.__chain = { fl, cage, sen };
+    }
+  }
+  if (!shot.ok) {
+    // DESIGNED CANVAS FALLBACK: the cage as lit 2D bars around the sensor
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.arc(790, -131, 323, 0, Math.PI * 2); cx.fill();
+    for (let i = 0; i < 8; i++) {
+      const x = 650 + i * 40, g = cx.createLinearGradient(x - 4, 0, x + 4, 0);
+      g.addColorStop(0, '#C9CCCC'); g.addColorStop(1, '#4E5354');
+      cx.fillStyle = g; cx.beginPath(); cx.roundRect(x - 4, 270, 8, 810, 3); cx.fill();
+    }
+    cx.fillStyle = '#2B2A28'; cx.beginPath(); cx.roundRect(735, 420, 110, 470, 40); cx.fill();
+  }
+  // particles IN FRONT of the focal plane: a few, very soft
+  cx.save(); cx.filter = 'blur(5px)';
+  for (let i = 0; i < 18; i++) {
+    const x = rnd() * 1080, y = rnd() * 1300, r = 6 + rnd() * 10;
+    if (!clear(x, y, r + 10)) continue;
+    cx.fillStyle = 'rgba(222,206,172,0.07)'; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+  }
+  cx.restore();
+  // and the sharp ones on the focal plane, fine as dust
+  for (let i = 0; i < 150; i++) {
+    const x = 600 + rnd() * 480, y = rnd() * 1300, r = 0.5 + rnd() * 1.1;
+    if (!clear(x, y, r)) continue;
+    cx.fillStyle = 'rgba(226,212,182,' + (0.12 + rnd() * 0.18).toFixed(3) + ')';
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+  }
+  // the footer band: the release falls out of the down-welling into shade at
+  // the frame's foot, so the fixtures read on one calm field at every x
+  const fb = cx.createLinearGradient(0, 1200, 0, 1350);
+  fb.addColorStop(0, 'rgba(40,35,29,0)'); fb.addColorStop(0.42, 'rgba(38,33,28,0.80)'); fb.addColorStop(0.6, 'rgba(36,31,26,0.93)'); fb.addColorStop(1, 'rgba(34,30,25,0.95)');
+  cx.fillStyle = fb; cx.fillRect(0, 1200, 1080, 150);
+  // the calm field behind the type, in the fog's own tone
+  AKPOST.reserve(cx, [[80, 106, 460, 56], [80, 196, 530, 260], [80, 496, 520, 400]], { color: '#4A4238', feather: 22, strength: 0.75 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.07,
+    lift: [0.012, 0.010, 0.006], gain: [1.01, 1.0, 0.985], vignette: 0.12, dither: true, sharpen: 0.3 });
+  const fr = window.__chain ? window.__chain.fl : { x: 467, y: -454, w: 646, h: 646 };
+  // the gold is a brush, not a filter: a colour glaze over the float's own
+  // shading, so the foam keeps its light and its lee and reads #FFC72C
+  cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.beginPath(); cx.ellipse(fr.x + fr.w / 2, fr.y + fr.h * 0.48, fr.w * 0.47, fr.h * 0.45, 0, 0, Math.PI * 2); cx.clip();
+  cx.globalCompositeOperation = 'color'; cx.globalAlpha = 0.5; cx.fillStyle = '#FFC72C'; cx.fillRect(fr.x, fr.y, fr.w, fr.h);
+  cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x - 6), 0, fr.w + 12, Math.max(10, fr.y + fr.h + 8)] });
+  window.__akMotifs = motifs;
+  return true;
+})();
+</script>
+</body></html>

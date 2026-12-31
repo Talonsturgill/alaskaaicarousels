@@ -1,0 +1,623 @@
+import React from 'react';
+import {EASE, H, W, clamp01, resolveAt, sec} from '../core';
+import type {Cam, FilmData, NShot} from '../core';
+import type {RScene} from '../World';
+import {MONO, SERIF} from '../props/props';
+
+type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
+
+// SILT NOON, THE CHAIN OF CUSTODY, replan after the panel. Deck Reel No.149 (2026-12-30).
+// Every label is centred on x 510 and kept inside x 120 to 900, at least 48 px.
+const CX = 510;
+const SILT = '#2E2A24';
+const STEEL = '#57524A';
+const STEEL_D = '#46413A';
+const PAPER = '#E7DCC3';
+const PAPER_D = '#D6C9AC';
+const MANILA = '#CDAA6C';
+const MANILA_D = '#A9874E';
+const TWINE = '#8A5A3C';
+const INK = '#2B2620';
+const RED = '#8E3B2A';
+const WHITE = '#ECE8DC';
+const WOOD = '#5C4630';
+
+const Defs: React.FC = () => (
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#7A715A" />
+      <stop offset="0.45" stopColor="#524B3B" />
+      <stop offset="1" stopColor="#2A261F" />
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#B9A27A" />
+      <stop offset="1" stopColor="#E3CFA6" />
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stopColor="#F2D7A0" stopOpacity={0.4} />
+      <stop offset="1" stopColor="#000" stopOpacity={0} />
+    </radialGradient>
+  </defs>
+);
+
+// The house tag, drawn here at 48 px (the kit chip is hidden).
+const Tag: React.FC = () => (
+  <g>
+    <rect x={540} y={96} width={360} height={70} rx={10} fill="#1E1B17" opacity={0.82} />
+    <text x={720} y={148} textAnchor="middle" fontFamily={MONO} fontSize={48} fill="#E9C77E">ILLUSTRATION</text>
+  </g>
+);
+
+const Label: React.FC<{y: number; text: string; size?: number; k?: number; color?: string; serif?: boolean; italic?: boolean; band?: string}> = ({
+  y, text, size = 52, k = 1, color = PAPER, serif = false, italic = false, band,
+}) => {
+  const w = text.length * size * (serif ? 0.5 : 0.6) + 50;
+  return (
+    <g opacity={k} transform={`translate(0,${16 * (1 - k)})`}>
+      {band ? <rect x={CX - w / 2} y={y - size * 0.95} width={w} height={size * 1.35} rx={8} fill={band} opacity={0.88} /> : null}
+      <text x={CX} y={y} textAnchor="middle" fontFamily={serif ? SERIF : MONO} fontStyle={italic ? 'italic' : 'normal'} fontSize={size} fill={color}>{text}</text>
+    </g>
+  );
+};
+
+const Water: React.FC<{f: number; top?: number}> = ({f, top = 0}) => {
+  const silt = Array.from({length: 80}, (_, i) => {
+    const x = ((i * 151 + f * (1.0 + (i % 4) * 0.7)) % 1180) - 50;
+    const y = ((i * 97) % 1300) + 40 + 22 * Math.sin(f / 18 + i);
+    return <circle key={i} cx={1080 - x} cy={y} r={2 + (i % 4)} fill="#C2B694" opacity={0.28} />;
+  });
+  return (
+    <g>
+      <rect x={0} y={top} width={W} height={H} fill="url(#wat)" />
+      {[0, 1, 2, 3].map((i) => (
+        <polygon key={i} points={`${120 + i * 260 + 40 * Math.sin(f / 25 + i)},${top} ${230 + i * 260 + 40 * Math.sin(f / 25 + i)},${top} ${380 + i * 230},1300 ${200 + i * 230},1300`}
+          fill="#EEDDAA" opacity={0.08 + 0.05 * Math.sin(f / 16 + i * 2)} />
+      ))}
+      {silt}
+    </g>
+  );
+};
+
+const Beluga: React.FC<{x: number; y: number; s: number; f: number; rot?: number}> = ({x, y, s, f, rot = 0}) => (
+  <g transform={`translate(${x},${y}) rotate(${rot + 2 * Math.sin(f / 10 + 1)}) scale(${s})`}>
+    <path d="M -300 18 C -312 -30 -290 -78 -235 -92 C -170 -110 -60 -112 60 -86 C 160 -64 240 -34 300 -14 L 300 16 C 240 34 150 70 40 80 C -80 90 -200 84 -262 58 C -282 50 -296 36 -300 18 Z" fill={WHITE} />
+    <path d="M -300 18 C -320 22 -330 30 -322 40 C -310 50 -286 48 -270 42" fill="#E2DED2" />
+    <path d="M -60 66 C 40 70 160 46 280 6" fill="none" stroke="#CFC9B8" strokeWidth={8} opacity={0.7} />
+    <g transform={`translate(300,0) rotate(${14 * Math.sin(f / 5)})`}>
+      <path d="M 0 -14 C 30 -18 50 -12 60 -4 L 60 4 C 50 12 30 18 0 14 Z" fill={WHITE} />
+      <path d="M 50 -4 C 80 -30 120 -40 150 -36 C 130 -16 118 -4 116 0 C 118 4 130 16 150 36 C 120 40 80 30 50 4 Z" fill="#E6E2D6" />
+    </g>
+    <circle cx={-232} cy={2} r={7} fill="#3A372F" />
+    <path d="M -296 30 C -280 36 -262 36 -246 30" fill="none" stroke="#BDB7A6" strokeWidth={4} />
+    <g transform={`rotate(${10 * Math.sin(f / 7)} -130 66)`}>
+      <path d="M -150 62 C -130 110 -100 132 -78 130 C -86 104 -100 80 -112 66 Z" fill="#DCD6C6" />
+    </g>
+  </g>
+);
+
+const Mooring: React.FC<{x: number; f: number; floatY?: number; phoneY?: number; base?: number}> = ({x, f, floatY = 230, phoneY = 760, base = 1240}) => {
+  const sx = x + 10 * Math.sin(f / 30);
+  return (
+    <g>
+      <line x1={x} y1={base} x2={sx} y2={floatY} stroke="#A49C84" strokeWidth={5} />
+      <rect x={x - 55} y={base - 20} width={110} height={50} fill="#3C3A33" />
+      <circle cx={sx} cy={floatY} r={38} fill="#C9A86A" />
+      <rect x={sx - 20} y={phoneY} width={40} height={140} rx={16} fill="#3D3B36" stroke="#B5AD95" strokeWidth={4} />
+    </g>
+  );
+};
+
+const Rings: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) => (
+  <g>
+    {[0, 1, 2].map((i) => {
+      const r = 30 + k * 300 + i * 60;
+      return k > 0 && k < 1 ? <circle key={i} cx={x} cy={y} r={r} fill="none" stroke="#F1E6C8" strokeWidth={4} opacity={(1 - k) * 0.7} /> : null;
+    })}
+  </g>
+);
+
+const Desk: React.FC<{f: number}> = ({f}) => (
+  <g>
+    <rect x={-20} y={-20} width={1120} height={1960} fill={STEEL} />
+    {Array.from({length: 78}, (_, i) => (
+      <rect key={i} x={-20} y={i * 25} width={1120} height={2} fill={i % 2 ? STEEL_D : '#615B52'} opacity={0.35} />
+    ))}
+    <ellipse cx={540 + 90 * Math.sin(f / 70)} cy={700 + 40 * Math.sin(f / 55)} rx={700} ry={800} fill="url(#pool)" />
+    {Array.from({length: 22}, (_, i) => (
+      <circle key={i} cx={(i * 137 + f * 0.6) % 1080} cy={(i * 263) % 1250 + 80 + 30 * Math.sin(f / 30 + i)} r={2 + (i % 3)} fill="#F3E2BC" opacity={0.22} />
+    ))}
+  </g>
+);
+
+const Rows: React.FC<{x: number; y: number; w: number; n: number; gap?: number; seed?: number; color?: string}> = ({x, y, w, n, gap = 30, seed = 1, color = '#AFA38B'}) => (
+  <g>
+    {Array.from({length: n}, (_, i) => (
+      <rect key={i} x={x} y={y + i * gap} width={w * (0.6 + 0.38 * (((i + seed) * 37) % 11) / 11)} height={10} fill={color} />
+    ))}
+  </g>
+);
+
+// The protagonist: the one Fish and Game comment, a manila folder of fifteen cards with its tag.
+const Folder: React.FC<{x: number; y: number; s?: number; rot?: number; f: number; clip?: number; tag?: boolean}> = ({x, y, s = 1, rot = 0, f, clip = 0, tag = true}) => (
+  <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
+    <rect x={-250} y={-150} width={520} height={340} fill="#000" opacity={0.35} filter="url(#soft)" />
+    <rect x={-260} y={-170} width={520} height={340} rx={8} fill={MANILA} stroke={MANILA_D} strokeWidth={3} />
+    <rect x={-260} y={-200} width={180} height={40} rx={8} fill={MANILA} />
+    {Array.from({length: 5}, (_, i) => (
+      <rect key={i} x={-232 + i * 3} y={-150 + i * 4} width={470} height={290} fill={i % 2 ? PAPER : PAPER_D} stroke="#B7A988" strokeWidth={1} />
+    ))}
+    <Rows x={-200} y={-100} w={380} n={7} gap={34} seed={2} color="#A79C86" />
+    {clip > 0 ? (
+      <g transform={`translate(0,${-158 - 40 * (1 - clip)})`} opacity={clip}>
+        <path d="M -70 0 L 70 0 L 56 34 L -56 34 Z" fill="#24211D" />
+        <path d="M -40 0 C -44 -40 -20 -58 0 -58 C 20 -58 44 -40 40 0" fill="none" stroke="#B9B4AA" strokeWidth={6} />
+      </g>
+    ) : null}
+    {tag ? (
+      <g transform={`translate(200,150) rotate(${-6 + 5 * Math.sin(f / 11)})`}>
+        <path d="M 0 0 C 0 20 -6 36 -12 50" stroke={TWINE} strokeWidth={4} fill="none" />
+        <g transform="translate(-260,50)">
+          <path d="M 0 0 L 300 0 L 300 76 L 0 76 L -26 38 Z" fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
+          <circle cx={-4} cy={38} r={8} fill={SILT} />
+          <text x={150} y={55} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FISH AND GAME</text>
+        </g>
+      </g>
+    ) : null}
+  </g>
+);
+
+const Chain: React.FC<Props> = ({film, shot, frame}) => {
+  const f = frame;
+  const at = (line: string, word: string, occurrence?: number) => resolveAt({line, word, occurrence} as never, film.timing);
+  const ease = (a: number, d: number) => EASE.standard(clamp01((f - a) / sec(d)));
+  const dec = (a: number, d: number) => EASE.decel(clamp01((f - a) / sec(d)));
+  const local = clamp01((f - shot.from) / Math.max(1, shot.dur));
+  const id = shot.shot_id;
+  let body: React.ReactNode = null;
+  let zoom = 1;
+  let zc = [540, 700];
+
+  if (id === 's1-a') {
+    // Underwater at frame 0: a big beluga moves through silt past an illustrative mooring that hears it.
+    const bx = 620 - (f / 30) * 120;
+    const ring = clamp01((f - at('l1', 'comment') + sec(0.1)) / sec(0.8));
+    const w1 = ease(at('l1', 'One') - sec(0.05), 0.2);
+    const w2 = ease(at('l1', 'Fish') - sec(0.05), 0.2);
+    const w3 = ease(at('l1', 'comment') - sec(0.05), 0.2);
+    zoom = 1 + 0.03 * EASE.inOut(local);
+    body = (
+      <g>
+        <Water f={f} />
+        <rect x={0} y={1240} width={W} height={700} fill="#2A271F" />
+        <Mooring x={830} f={f} floatY={200} phoneY={800} />
+        <Beluga x={bx} y={600} s={1.4} f={f} />
+        <Rings x={830} y={870} k={ring} />
+        <g transform={`translate(0,0)`}>
+          <rect x={150} y={950} width={720} height={150} rx={10} fill="#1E1B17" opacity={0.72 * w1} />
+          <text x={CX} y={1010} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={PAPER}>
+            <tspan opacity={w1}>ONE </tspan>
+            <tspan opacity={w2}>FISH AND GAME</tspan>
+          </text>
+          <text x={CX} y={1076} textAnchor="middle" fontFamily={MONO} fontSize={52} fill="#E9C77E" opacity={w3}>COMMENT</text>
+        </g>
+        <Label y={250} text="ILLUSTRATIVE MOORING" size={48} band="#1E1B17" />
+      </g>
+    );
+  } else if (id === 's1-b') {
+    // At the surface: the beluga's back breaks the silty water, the stake names the sales.
+    const tb = at('l1', 'beluga');
+    const up = clamp01((f - tb + sec(0.5)) / sec(1.2));
+    const arc = Math.sin(Math.PI * up);
+    const c1 = ease(at('l1', 'Cook') - sec(0.05), 0.25);
+    const c2 = ease(at('l1', 'Inlet') + sec(0.15), 0.25);
+    const en = ease(tb + sec(0.2), 0.25);
+    zoom = 1 + 0.02 * local;
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={760} fill="url(#sky)" />
+        <path d="M 0 640 L 140 600 L 260 625 L 420 560 L 560 610 L 700 575 L 860 615 L 1080 590 L 1080 760 L 0 760 Z" fill="#8C7D62" opacity={0.8} />
+        <rect x={0} y={740} width={W} height={1200} fill="#7A6E55" />
+        {Array.from({length: 14}, (_, i) => (
+          <rect key={i} x={((i * 173 + f * 2) % 1200) - 100} y={770 + i * 34} width={160 + (i % 3) * 60} height={5} rx={3} fill="#C9BB98" opacity={0.35} />
+        ))}
+        <g transform={`translate(0,${8 * Math.sin(f / 14)})`}>
+          <line x1={860} y1={760} x2={860} y2={860} stroke="#A49C84" strokeWidth={5} />
+          <circle cx={860} cy={748} r={40} fill="#C9A86A" />
+        </g>
+        <g transform={`translate(${CX - 40 + 160 * (0.5 - up)},${930 - 150 * arc})`}>
+          <path d="M -330 60 C -240 -40 120 -60 330 40 L 330 120 L -330 120 Z" fill={WHITE} />
+          <path d="M -360 70 C -200 50 200 50 360 70 L 360 160 L -360 160 Z" fill="#7A6E55" />
+          {[0, 1, 2].map((i) => (
+            <ellipse key={i} cx={-250 + i * 250} cy={70} rx={120} ry={10} fill="#E7DDC2" opacity={0.5 * arc} />
+          ))}
+        </g>
+        <Label y={580} text="ENDANGERED" size={52} k={en} color={INK} band="#E7DCC3" />
+        <g>
+          <rect x={150} y={250} width={720} height={200} rx={12} fill="#1E1B17" opacity={0.8 * c1} />
+          <Label y={330} text="COOK INLET" size={64} k={c1} />
+          <Label y={410} text="OIL AND GAS LEASE SALES" size={48} k={c2} color="#E9C77E" />
+        </g>
+      </g>
+    );
+  } else if (id === 's1-c') {
+    // Low angle across the desk: the comment folder lands on the state's decision page.
+    const d = dec(at('l1', 'decision') - sec(0.3), 0.3);
+    zoom = 1 + 0.03 * local;
+    body = (
+      <g>
+        <Desk f={f} />
+        <rect x={0} y={0} width={W} height={330} fill={SILT} />
+        <ellipse cx={540} cy={330} rx={700} ry={40} fill="#3A352D" />
+        <g transform="translate(510,700) scale(1,0.66)">
+          <rect x={-420 + 20} y={-560 + 30} width={840} height={1100} fill="#000" opacity={0.35} filter="url(#soft)" />
+          <rect x={-420} y={-560} width={840} height={1100} fill={PAPER} />
+          <text x={0} y={-440} textAnchor="middle" fontFamily={MONO} fontSize={74} fill={INK}>DIVISION OF OIL</text>
+          <text x={0} y={-350} textAnchor="middle" fontFamily={MONO} fontSize={74} fill={INK}>AND GAS</text>
+          <text x={0} y={-200} textAnchor="middle" fontFamily={SERIF} fontSize={150} fontWeight={700} fill={INK}>Decision</text>
+          <Rows x={-330} y={-80} w={660} n={9} gap={50} seed={3} />
+        </g>
+        <g transform={`translate(${560 - 300 * (1 - d)},${830 - 500 * (1 - d)}) rotate(${-6 + 20 * (1 - d)}) scale(${0.75 + 0.25 * (1 - d)})`}>
+          <Folder x={0} y={0} f={f} />
+        </g>
+        <rect x={0} y={1250} width={W} height={700} fill={SILT} opacity={0.6} />
+      </g>
+    );
+  } else if (id === 's2-a') {
+    // Over the reader's shoulder: a pencil counts the decision's list to fifteen.
+    const tl = at('l2', 'lists');
+    const tf = at('l2', 'fifteen');
+    const n = clamp01((f - tf) / sec(0.25));
+    const ci = ease(at('l2', 'cited') - sec(0.05), 0.25);
+    const rows = 15;
+    const shown = Array.from({length: rows}, (_, i) => ease(tl + sec(0.012 * i), 0.12));
+    const py = 400 + 14 * 44 * clamp01((f - tl) / sec(0.3));
+    zoom = 1 + 0.025 * local;
+    body = (
+      <g>
+        <Desk f={f} />
+        <g transform="rotate(-3 510 700)">
+          <rect x={150} y={200} width={760} height={1000} fill={PAPER} />
+          <text x={CX} y={290} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>LISTED IN THE DECISION</text>
+          {shown.map((k, i) => (
+            <g key={i} opacity={k}>
+              <circle cx={200} cy={366 + i * 44} r={6} fill={INK} />
+              <rect x={220} y={360 + i * 44} width={300 + ((i * 53) % 220)} height={11} fill="#8F8470" />
+            </g>
+          ))}
+          <g opacity={n} transform={`translate(680,${640 + 20 * (1 - n)})`}>
+            <text x={0} y={0} textAnchor="middle" fontFamily={SERIF} fontSize={220} fontWeight={700} fill={RED}>15</text>
+          </g>
+          <text x={680} y={720} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={RED} opacity={n}>PUBLICATIONS</text>
+        </g>
+        <g transform={`translate(${560 + 40 * Math.sin(f / 9)},${py})`}>
+          <path d="M 0 0 L 30 -14 L 360 600 L 320 620 Z" fill="#B5492F" />
+          <path d="M 0 0 L 30 -14 L 20 6 Z" fill={INK} />
+        </g>
+        <g>
+          <ellipse cx={60} cy={1260} rx={320} ry={260} fill="#1A1714" />
+          <ellipse cx={120} cy={930} rx={150} ry={175} fill="#221E1A" />
+          <path d="M 220 860 C 260 900 270 960 250 1010" stroke="#3A332B" strokeWidth={10} fill="none" />
+        </g>
+        <Label y={1090} text="CITED IN THE COMMENT" size={52} k={ci} band="#1E1B17" />
+      </g>
+    );
+  } else if (id === 's2-b') {
+    // Eye level on two rows of the list: a journal paper ticked, then a federal review ticked.
+    const tj = at('l2', 'journal');
+    const tf = at('l2', 'federal');
+    const tick = (a: number) => clamp01((f - a) / sec(0.2));
+    zoom = 1.0 + 0.03 * local;
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={H} fill={SILT} />
+        <rect x={60} y={260} width={960} height={900} fill={PAPER} />
+        <rect x={60} y={260} width={960} height={900} fill="url(#pool)" />
+        <g>
+          <circle cx={170} cy={430} r={14} fill={INK} />
+          <text x={210} y={450} fontFamily={SERIF} fontStyle="italic" fontSize={60} fill={INK}>Marine Mammal Science</text>
+          <rect x={210} y={490} width={560} height={16} fill="#B3A78F" />
+          <path d="M 150 560 l 22 26 l 42 -58" fill="none" stroke={RED} strokeWidth={11} strokeDasharray="130" strokeDashoffset={130 * (1 - tick(tj))} />
+        </g>
+        <Rows x={210} y={640} w={560} n={3} gap={50} seed={4} color="#C4B89E" />
+        <g>
+          <circle cx={170} cy={890} r={14} fill={INK} />
+          <circle cx={290} cy={900} r={70} fill="none" stroke="#6E6450" strokeWidth={10} />
+          <circle cx={290} cy={900} r={44} fill="none" stroke="#6E6450" strokeWidth={4} />
+          <rect x={390} y={870} width={420} height={22} fill="#8F8470" />
+          <rect x={390} y={912} width={300} height={16} fill="#B3A78F" />
+          <path d="M 150 1010 l 22 26 l 42 -58" fill="none" stroke={RED} strokeWidth={11} strokeDasharray="130" strokeDashoffset={130 * (1 - tick(tf))} />
+        </g>
+      </g>
+    );
+  } else if (id === 's3-a') {
+    // One card of the fifteen rises, in the paper's own words.
+    const up = ease(at('l3', 'describes') - sec(0.15), 0.4);
+    const hl = clamp01((f - at('l3', 'deep')) / sec(0.45));
+    zoom = 1 + 0.025 * local;
+    body = (
+      <g>
+        <Desk f={f} />
+        <g opacity={0.45}>
+          <rect x={100} y={180} width={820} height={1050} fill={PAPER_D} />
+          <Rows x={160} y={240} w={700} n={26} gap={36} seed={5} />
+        </g>
+        <g transform={`translate(${CX},${680 + 260 * (1 - up)}) rotate(${-1.5 + 3 * (1 - up)}) scale(${0.75 + 0.25 * up})`}>
+          <rect x={-370 + 20} y={-380 + 30} width={740} height={760} fill="#000" opacity={0.45} filter="url(#soft)" />
+          <rect x={-370} y={-380} width={740} height={760} rx={6} fill={PAPER} />
+          <rect x={-330} y={-340} width={420} height={76} rx={6} fill={MANILA} stroke={MANILA_D} strokeWidth={2} />
+          <text x={-120} y={-286} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>ONE OF FIFTEEN</text>
+          <rect x={-334} y={-180} width={668 * hl} height={86} fill="#D9B45E" opacity={0.75} />
+          <rect x={-334} y={-80} width={668 * clamp01(hl * 1.6 - 0.3)} height={86} fill="#D9B45E" opacity={0.75} />
+          <rect x={-334} y={20} width={668 * clamp01(hl * 2 - 1)} height={86} fill="#D9B45E" opacity={0.75} />
+          <text x={-320} y={-115} fontFamily={SERIF} fontSize={76} fill={INK}>an open source</text>
+          <text x={-320} y={-15} fontFamily={SERIF} fontSize={76} fontWeight={700} fill={INK}>deep learning</text>
+          <text x={-320} y={85} fontFamily={SERIF} fontSize={76} fill={INK}>framework</text>
+          <rect x={-370} y={220} width={740} height={100} fill={SILT} />
+          <text x={0} y={287} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={PAPER}>THE PAPER'S OWN WORDS</text>
+        </g>
+      </g>
+    );
+  } else if (id === 's3-b') {
+    // Back underwater: the framework at work on the mooring's sound, boxing each beluga call.
+    const th = at('l3', 'hear');
+    const tw = at('l3', 'whales');
+    const speed = 300 / 30;
+    const calls = [th, tw + sec(0.15)];
+    const noiseAt = at('l3', 'endangered') + sec(0.3);
+    const head = 620;
+    const xOf = (t0: number) => head + (t0 - f) * speed;
+    const top = 560;
+    const cols = Array.from({length: 64}, (_, c) => {
+      const gc = Math.floor((f * speed) / 18) + c;
+      const x = 120 + c * 18 - ((f * speed) % 18);
+      if (x < 120 || x > 900) return null;
+      return Array.from({length: 22}, (_, r) => {
+        const low = Math.max(0, (r - 14) / 8);
+        const v = 0.1 + 0.45 * low + 0.14 * (0.5 + 0.5 * Math.sin(gc * 0.37 + r * 0.9)) * (0.5 + 0.5 * Math.sin(gc * 1.31 - r * 0.21));
+        return <rect key={`${c}-${r}`} x={x} y={top + r * 18} width={18} height={18} fill="#C9B98E" opacity={Math.min(0.85, v)} />;
+      });
+    });
+    const nx = xOf(noiseAt);
+    body = (
+      <g>
+        <Water f={f} />
+        <Beluga x={420 - ((f - shot.from) / 30) * 60} y={440} s={0.55} f={f} rot={-4} />
+        <line x1={980} y1={0} x2={980 + 6 * Math.sin(f / 30)} y2={1300} stroke="#A49C84" strokeWidth={5} />
+        <rect x={960} y={300} width={40} height={140} rx={16} fill="#3D3B36" stroke="#B5AD95" strokeWidth={4} />
+        <path d={`M 980 440 C 980 500 940 520 900 540`} stroke="#3D3B36" strokeWidth={6} fill="none" />
+        <rect x={110} y={540} width={800} height={440} rx={10} fill="#1F1C17" opacity={0.9} />
+        <g>{cols}</g>
+        {[0, 1, 2, 3].map((i) => (
+          nx > 0 && nx < 1080 ? <rect key={i} x={Math.max(120, nx - 170)} y={830 + i * 30} width={Math.min(340, 900 - Math.max(120, nx - 170))} height={8} rx={4} fill="#E2D3A8" opacity={0.5} /> : null
+        ))}
+        {calls.map((t0) => {
+          const x = xOf(t0);
+          return x > 160 && x < 860 ? <path key={`c${t0}`} d={`M ${x - 60} 800 C ${x - 25} 770 ${x + 15} 680 ${x + 60} 640`} fill="none" stroke={WHITE} strokeWidth={10} strokeLinecap="round" /> : null;
+        })}
+        {calls.map((t0) => {
+          const k = clamp01((f - t0) / sec(0.12));
+          const x = xOf(t0);
+          return k > 0 && x > 200 && x < 820 ? (
+            <rect key={`b${t0}`} x={x - 90 - 24 * (1 - k)} y={610 - 24 * (1 - k)} width={180 + 48 * (1 - k)} height={220 + 48 * (1 - k)} fill="none" stroke={MANILA} strokeWidth={7} />
+          ) : null;
+        })}
+        <rect x={head - 2} y={548} width={4} height={424} fill={RED} />
+        <Label y={1060} text="BELUGA CALL" size={52} k={clamp01((f - th) / sec(0.15))} color="#E9C77E" band="#1E1B17" />
+        <Label y={250} text="ILLUSTRATIVE," size={48} band="#1E1B17" />
+        <Label y={320} text="NOT STUDY DATA" size={48} />
+      </g>
+    );
+  } else if (id === 's4-a') {
+    // Overhead on the desk: the decision's four pages, read in order with a lens.
+    const tr = at('l4', 'read');
+    const p = clamp01((f - tr) / sec(1.25));
+    const pages = [[320, 520], [700, 520], [320, 960], [700, 960]];
+    const seg = Math.min(3, Math.floor(p * 4));
+    const sp = p * 4 - seg;
+    const [px, py] = pages[seg];
+    const lens = {x: px - 80 + 160 * sp, y: py - 120 + 240 * sp};
+    const k0 = ease(tr - sec(0.15), 0.2);
+    zoom = 1 + 0.02 * local;
+    body = (
+      <g>
+        <Desk f={f} />
+        <Label y={270} text="THE DECISION" size={56} band="#1E1B17" />
+        {pages.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x},${y}) rotate(${[-2, 1.5, 1, -1.5][i]})`}>
+            <rect x={-170 + 12} y={-200 + 18} width={340} height={400} fill="#000" opacity={0.35} filter="url(#soft)" />
+            <rect x={-170} y={-200} width={340} height={400} fill={PAPER} />
+            <Rows x={-135} y={-160} w={270} n={9} gap={30} seed={i * 4} />
+          </g>
+        ))}
+        <g opacity={k0} transform={`translate(${lens.x},${lens.y})`}>
+          <circle r={105} fill="#F3E6C4" opacity={0.25} stroke="#2A2622" strokeWidth={14} />
+          <rect x={70} y={70} width={150} height={30} rx={14} transform="rotate(45 70 70)" fill="#2A2622" />
+        </g>
+      </g>
+    );
+  } else if (id === 's4-b') {
+    // One search card, one build: each term lands on its word, each comes back not found.
+    const slips: [string, number][] = [
+      ['AI', at('l4', 'AI')],
+      ['MACHINE LEARNING', at('l4', 'machine')],
+      ['DEEP LEARNING', at('l4', 'deep')],
+    ];
+    const hd = ease(at('l4', 'find') - sec(0.1), 0.3);
+    zoom = 1 + 0.06 * EASE.inOut(local);
+    zc = [510, 640];
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={H} fill={SILT} />
+        <rect x={0} y={1180} width={W} height={760} fill={WOOD} />
+        <rect x={130} y={230} width={760} height={900} rx={10} fill={MANILA} stroke={MANILA_D} strokeWidth={3} />
+        <circle cx={510} cy={270} r={12} fill={SILT} />
+        <path d={`M 510 270 C 500 200 530 140 520 60`} stroke={TWINE} strokeWidth={4} fill="none" />
+        <g opacity={hd}>
+          <text x={CX} y={360} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>IN THE DECISION'S</text>
+          <text x={CX} y={420} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>TEXT</text>
+          <rect x={170} y={450} width={680} height={4} fill={MANILA_D} />
+        </g>
+        {slips.map(([t, a], i) => {
+          const k = EASE.decel(clamp01((f - a + sec(0.1)) / sec(0.2)));
+          const v = clamp01((f - a - sec(0.2)) / sec(0.15));
+          const y = 540 + i * 200;
+          return (
+            <g key={t} opacity={k} transform={`translate(${-60 * (1 - k)},0)`}>
+              <text x={CX} y={y} textAnchor="middle" fontFamily={MONO} fontSize={62} fill={INK}>{t}</text>
+              <g opacity={v}>
+                <text x={CX} y={y + 70} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={RED}>NOT FOUND</text>
+              </g>
+            </g>
+          );
+        })}
+      </g>
+    );
+  } else if (id === 's5-a') {
+    // The open folder: fifteen loose cards gather and one clip closes on them for the first time.
+    const tw = at('l5', 'whole');
+    const g = ease(tw - sec(0.35), 0.35);
+    const c = ease(tw - sec(0.05), 0.15);
+    const dr = ease(at('l5', 'director') - sec(0.05), 0.3);
+    const q = ease(at('l5', 'strengthen') - sec(0.05), 0.3);
+    zoom = 1 + 0.03 * local;
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={H} fill={SILT} />
+        <rect x={0} y={760} width={W} height={1200} fill={STEEL} />
+        <rect x={0} y={760} width={W} height={10} fill="#6B655B" />
+        <g>
+          <rect x={150} y={175} width={720} height={170} rx={10} fill="#1E1B17" opacity={0.85 * dr} />
+          <Label y={248} text="DIRECTOR, DIVISION" size={52} k={dr} />
+          <Label y={316} text="OF OIL AND GAS" size={52} k={dr} />
+        </g>
+        <rect x={130} y={720} width={760} height={360} rx={8} fill={MANILA} stroke={MANILA_D} strokeWidth={3} />
+        {Array.from({length: 15}, (_, i) => {
+          const a = (i - 7) * 7;
+          const r = a * (1 - g);
+          const dx = (i - 7) * 26 * (1 - g);
+          return (
+            <g key={i} transform={`translate(${CX + dx},${880 - i * 2 * g}) rotate(${r})`}>
+              <rect x={-170} y={-260} width={340} height={300} fill={i % 2 ? PAPER : PAPER_D} stroke="#B7A988" strokeWidth={1.5} />
+              <rect x={-130} y={-220} width={200 + ((i * 37) % 60)} height={9} fill="#A79C86" />
+              <rect x={-130} y={-196} width={140 + ((i * 53) % 90)} height={9} fill="#B8AD95" />
+            </g>
+          );
+        })}
+        <g transform={`translate(${CX},${600 - 30 - 80 * (1 - c)})`} opacity={c}>
+          <path d="M -90 0 L 90 0 L 72 44 L -72 44 Z" fill="#24211D" />
+          <path d="M -50 0 C -56 -50 -26 -72 0 -72 C 26 -72 56 -50 50 0" fill="none" stroke="#B9B4AA" strokeWidth={7} />
+        </g>
+        <g transform={`translate(${CX + 150},1020) rotate(${-4 + 4 * Math.sin(f / 11)})`}>
+          <rect x={-180} y={0} width={360} height={76} rx={6} fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
+          <text x={0} y={55} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FISH AND GAME</text>
+        </g>
+        <g opacity={q} transform={`translate(0,${20 * (1 - q)})`}>
+          <rect x={150} y={390} width={720} height={170} rx={10} fill={PAPER} />
+          <text x={CX} y={460} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={INK}>"will strengthen</text>
+          <text x={CX} y={530} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={INK}>future decisions"</text>
+        </g>
+      </g>
+    );
+  } else if (id === 's5-b') {
+    // Low angle on page four: the stamp presses NO SUPPLEMENT beside the clipped comment, then lifts clear.
+    const ts = at('l5', 'supplement');
+    const down = EASE.accel(clamp01((f - ts + sec(0.25)) / sec(0.25)));
+    const inked = f >= ts ? 1 : 0;
+    const up = EASE.decel(clamp01((f - ts - sec(0.03)) / sec(0.2)));
+    const gl = ease(ts + sec(0.35), 0.3);
+    const press = f >= ts ? 1 : 0;
+    zoom = 1 + 0.02 * local;
+    body = (
+      <g>
+        <Desk f={f} />
+        <rect x={0} y={0} width={W} height={300} fill={SILT} />
+        <g transform="translate(510,760) scale(1,0.72)">
+          <rect x={-430 + 20} y={-640 + 30} width={860} height={1200} fill="#000" opacity={0.35} filter="url(#soft)" />
+          <rect x={-430} y={-640} width={860} height={1200} fill={PAPER} />
+          <text x={0} y={-540} textAnchor="middle" fontFamily={MONO} fontSize={68} fill={INK}>THE DECISION</text>
+          <Rows x={-360} y={-460} w={720} n={5} gap={44} seed={2} color="#9E927B" />
+          <g opacity={inked} transform="translate(0,-40) rotate(-5)">
+            <rect x={-370} y={-120} width={740} height={210} rx={10} fill="none" stroke={RED} strokeWidth={10} />
+            <text x={0} y={30} textAnchor="middle" fontFamily={MONO} fontSize={96} fontWeight={700} fill={RED}>NO SUPPLEMENT</text>
+          </g>
+          <g opacity={gl}>
+            <text x={0} y={200} textAnchor="middle" fontFamily={MONO} fontSize={70} fill={INK}>TO THE FINAL BEST</text>
+            <text x={0} y={290} textAnchor="middle" fontFamily={MONO} fontSize={70} fill={INK}>INTEREST FINDING</text>
+          </g>
+        </g>
+        <g transform={`translate(780,${545 + 6 * press}) rotate(8) scale(${0.45},${0.45 * (1 - 0.08 * press)})`}>
+          <Folder x={0} y={0} f={f} clip={1} tag={false} />
+        </g>
+        <g transform={`translate(${510 + 380 * up},${700 - 760 * (1 - down) - 300 * up}) rotate(${-5 + 20 * up})`} opacity={up < 1 ? 1 : 0}>
+          <rect x={-220} y={-250} width={440} height={130} rx={12} fill="#3A2E24" />
+          <rect x={-60} y={-430} width={120} height={190} rx={40} fill="#5B4632" />
+          <rect x={-395} y={-125} width={790} height={200} rx={10} fill="#2A2622" />
+        </g>
+      </g>
+    );
+  } else if (id === 's6-a' || id === 's6-b') {
+    // Eye level at the file shelf: the comment drops into the box, then its lid closes on it.
+    const tf = at('l6', 'file');
+    const d = clamp01((f - tf + sec(0.35)) / sec(0.35));
+    const bounce = f > tf ? 10 * Math.exp(-(f - tf) / 4) * Math.sin((f - tf) / 2) : 0;
+    const sy = -480 + 560 * EASE.accel(d) + bounce;
+    const lid = id === 's6-b' ? EASE.inOut(clamp01((f - at('l6', 'drafts') + sec(0.3)) / sec(0.45))) : 0;
+    const tagk = id === 's6-b' ? ease(at('l6', 'drafts') + sec(0.2), 0.3) : 0;
+    const close = id === 's6-b';
+    if (close) {
+      zoom = 1.12 + 0.03 * local;
+      zc = [510, 760];
+    } else {
+      zoom = 1 + 0.02 * local;
+    }
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={H} fill={SILT} />
+        {[300, 1120].map((y, j) => (
+          <g key={j}>
+            <rect x={0} y={y} width={W} height={26} fill="#6B5A42" />
+            {[0, 1, 2, 3].map((i) => (
+              <rect key={i} x={-60 + i * 330} y={y - 210} width={250} height={210} fill={j ? '#7E6440' : MANILA_D} opacity={0.75} />
+            ))}
+          </g>
+        ))}
+        <rect x={0} y={1146} width={W} height={800} fill="#3A3128" />
+        <g transform={`translate(510,${680 + sy})`}>
+          <Folder x={0} y={0} s={0.8} f={f} clip={1} tag={false} />
+        </g>
+        <g>
+          <path d="M 170 700 L 850 700 L 850 1120 L 170 1120 Z" fill={MANILA} />
+          <path d="M 170 700 L 850 700 L 850 740 L 170 740 Z" fill={MANILA_D} />
+          <rect x={210} y={800} width={600} height={170} fill={PAPER} stroke={MANILA_D} strokeWidth={4} />
+          <text x={CX} y={872} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>NEW BEST INTEREST</text>
+          <text x={CX} y={936} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FINDING</text>
+        </g>
+        {close ? (
+          <g transform={`translate(0,${-260 * (1 - lid)})`} opacity={clamp01(lid * 3)}>
+            <path d="M 150 560 L 870 560 L 870 720 L 150 720 Z" fill="#B8955A" stroke={MANILA_D} strokeWidth={3} />
+          </g>
+        ) : null}
+        {close ? (
+          <g opacity={tagk} transform={`translate(0,${20 * (1 - tagk)}) rotate(${1.5 * Math.sin(f / 13)} 510 600)`}>
+            <rect x={185} y={595} width={650} height={90} rx={8} fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
+            <text x={CX} y={657} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>RETAINED AND REVIEWED</text>
+          </g>
+        ) : null}
+      </g>
+    );
+  }
+
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+      <Defs />
+      <rect x={0} y={0} width={W} height={H} fill={SILT} />
+      <g transform={`translate(${zc[0]},${zc[1]}) scale(${zoom}) translate(${-zc[0]},${-zc[1]})`}>{body}</g>
+      <Tag />
+    </svg>
+  );
+};
+
+export default Chain;

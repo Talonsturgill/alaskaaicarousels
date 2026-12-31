@@ -1,0 +1,245 @@
+{
+  "slides": [
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 68% / mid 65% / bottom 46% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "tiny-text: 'DIVISION OF OIL AND GAS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Haley Paine' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Director, Division of Oil and Gas' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'ADF&G COMMENT' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'the four pages of the decision on the steel desk': shadow L* 14.0 vs ground L* 21.9, dL 7.9 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "canvas mark near reserved text: line 2 of 2 at (80,231) of 'The 2027 lease sales stay on the existin' carries 156 px^2 of hard-edged canvas ink (densest 40px window 2.9%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "worst-point contrast 4.0 on 'On December 30th, the Division of Oil an' (box mean 7.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "outside safe zone: 'Decision of No Substantial New Informati' at 766,560 297x61 (margin 80px)",
+        "busy art under text (bg edge density 0.03) beneath 'Decision of No Substantial New Informati' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "contacts": [
+        "'the ADF&G envelope on the steel desk': shadow L* 19.1 vs ground L* 29.6, dL 10.4 at 432w"
+      ],
+      "motifs": [
+        "'the four pages of the decision, fanned': canvas 85.6 dE, page 85.9 dE, 89% of its rect is clear of opaque DOM (div.ti stands on the rest)",
+        "'the gold file flag on the ADF&G envelope': canvas 69.4 dE, page 70.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The 2027 lease sales stayon the existing fin' fits 2/2 lines at 89.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'THE ONE COMMENT, AS THE DECISION LISTS IT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Giefer and Evers (Southwest)' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Middleton and Russell' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Vega et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Bernard et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Brewer et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Castellote et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Castellote and Knoth' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Giefer and Evers (Southcentral)' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Hollowell et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Kumar et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Olnes et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Boveng et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Dutro et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Sweeney et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'USFWS' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'the specimen drawer on the steel desk': shadow L* 2.4 vs ground L* 7.0, dL 4.5 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "canvas mark near reserved text: line 1 of 2 at (80,138) of 'Inside the one comment, 15 publications.' carries 157 px^2 of hard-edged canvas ink (densest 40px window 2.8%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "worst-point contrast 4.1 on 'ADF&G asked the division to \"consider an' (box mean 9.3) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "outside safe zone: 'Brewer et al.' at 893,750 130x48 (margin 80px)",
+        "outside safe zone: 'Kumar et al.' at 909,894 136x53 (margin 80px)",
+        "outside safe zone: 'USFWS' at 926,1051 144x58 (margin 80px)"
+      ],
+      "motifs": [
+        "'card six, lifted on its gold pin': canvas 71.6 dE, page 80.6 dE, 55% of its rect is clear of opaque DOM (div.lbl stands on the rest)",
+        "'the gold pin head on card six': canvas 73.2 dE, page 73.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Inside the one comment,15 publications.' fits 2/2 lines at 87.5px",
+        "div 'Giefer and Evers (Southwest)' fits 2/2 lines at 20.5px",
+        "div 'Middleton and Russell' fits 2/2 lines at 20.5px",
+        "div 'Vega et al.' fits 1/2 lines at 20.5px",
+        "div 'Bernard et al.' fits 1/2 lines at 20.5px",
+        "div 'Brewer et al.' fits 1/2 lines at 20.5px",
+        "div 'Castellote et al.' fits 1/2 lines at 20.5px",
+        "div 'Castellote and Knoth' fits 2/2 lines at 20.5px",
+        "div 'Giefer and Evers (Southcentral)' fits 2/2 lines at 20.5px",
+        "div 'Hollowell et al.' fits 1/2 lines at 20.5px",
+        "div 'Kumar et al.' fits 1/2 lines at 20.5px",
+        "div 'Olnes et al.' fits 1/2 lines at 20.5px",
+        "div 'Boveng et al.' fits 1/2 lines at 20.5px",
+        "div 'Dutro et al.' fits 1/2 lines at 20.5px",
+        "div 'Sweeney et al.' fits 1/2 lines at 20.5px",
+        "div 'USFWS' fits 1/2 lines at 20.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'THE DIRECTOR'S RESPONSE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "art touching glyphs (3% of the ring around 'This information provided will strengthe', spanning 28%) -- pixel critic verify the label is not crossed"
+      ],
+      "contacts": [
+        "'the clipped stack of fifteen cards on the desk': shadow L* 2.0 vs ground L* 28.0, dL 26.0 at 432w"
+      ],
+      "motifs": [
+        "'the gold binder clip holding all fifteen cards': canvas 83.3 dE, page 89.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the stack of fifteen cards, card six in its place': canvas 92.8 dE, page 92.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'One answerfor all 15.' fits 2/2 lines at 95.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'ON THE RECORD' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'SEPTEMBER 23RD' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'CALL FOR NEW INFORMATION OPENS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '20 CALENDAR DAYS' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'TO APPEAL' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'NOVEMBER 2ND, 2018' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'COOK INLET FINDING, AS SUPPLEMENTED' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'VALID TEN YEARS FROM ISSUANCE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'OCTOBER 23RD' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'CALL CLOSES' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'DECEMBER 30TH' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'DECISION' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '31ST DAY' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'FINAL ORDER IF AN APPEAL GOES UNANSWERED' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'COOK INLET AREAWIDE, RETAINED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "worst-point contrast 4.4 on 'ON THE RECORD' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "outside safe zone: 'COOK INLET AREAWIDE, RETAINED' at 883,865 182x141 (margin 80px)"
+      ],
+      "contacts": [
+        "'the field book on the steel desk': shadow L* 1.7 vs ground L* 25.8, dL 24.1 at 432w",
+        "'the archive document box on the steel desk': shadow L* 2.2 vs ground L* 22.3, dL 20.1 at 432w"
+      ],
+      "motifs": [
+        "'the gold tag tied to the file box lid': page 69.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the field book carrying the timeline': canvas 39.1 dE, page 84.3 dE, 77% of its rect is clear of opaque DOM (div.e stands on the rest)"
+      ],
+      "scales": [
+        "'the 2018 segment, drawn at the clock axis days per pixel' runs -5.06 days from November 2nd, 2018 at 110 to 21.25 days from November 2nd, 2018 at 214; 3 declared mark(s), and the band's census finds no others",
+        "'the call and appeal clock' runs 0 days from September 23rd at 230 to 129 days from September 23rd at 740; 5 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Retained, reviewed,and on a clock.' fits 2/2 lines at 87.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 51,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 4,
+    "helpers": [
+      {
+        "call": "akcustody.desk",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.finish",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.greek",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.lights",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.pageCanvas",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.screenToDesk",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.stage",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.toothMap",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akcustody.twine",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akthree.contactShadow",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akthree.environment",
+        "slides": [
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

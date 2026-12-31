@@ -1,0 +1,181 @@
+{
+ "moderator": "room-moderator",
+ "director": "velocity-producer-1",
+ "merged": [
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "naive-viewer:n1"
+   ],
+   "summary": "Frame 0 is a beige file box of grey placeholder lines under an acronym tag, with no face, number or motion and a beluga print too small to read, so it fails H1 and hook-test question 4 (hard).",
+   "response": "accept",
+   "change": "Frame 0 is now underwater: a beluga about 840 px long, moving left through silty Cook Inlet water past an illustrative hydrophone mooring, with ONE FISH AND GAME COMMENT typing in word by word on One, Fish and comment. No file box, no tab, no acronym."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3"
+   ],
+   "summary": "No line ever says who gains or loses, oil and gas is never spoken and the hook resolves to a procedural non-event, so hook-test question 2 and S3 have no answer.",
+   "response": "counter",
+   "change": "The voice is locked, so the stake goes on screen: s1-b names COOK INLET OIL AND GAS LEASE SALES (S01-C04) on Cook, by 3.0 s, over the surfacing beluga marked ENDANGERED (S01-C09). Who gains or loses beyond that would need a claim we do not hold."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "naive-viewer:n11"
+   ],
+   "summary": "The RETAINED AND REVIEWED tab that answers the hook is already on screen at frame 0, so the payoff hold at s6-b repeats the opening image with no new information and ends on 1.5s of silence after the voice stops at 35.09s.",
+   "response": "accept",
+   "change": "The RETAINED AND REVIEWED words now first show on the lid of the file box in the last shot, on drafts, after the comment is filed; frame 0 is the water. The tail is cut from 36.6 s to 36.0 s, so 0.9 s follows the last word, and the hold is on the box closing."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "summary": "From 4.4s to 32.3s, apart from s3-b, every shot is a cream page on the same desk and the only thing that changes is text landing on it, so the film reads as a document slideshow (detector item 10).",
+   "response": "accept",
+   "change": "The desk now carries only s1-c, s4-a and s5-b. The rest changes place: underwater (s1-a, s3-b), the surface (s1-b), over the reader's shoulder (s2-a), eye level on the list (s2-b), the card (s3-a), the search card (s4-b), the open folder (s5-a) and eye level at the file shelf (s6-a, s6-b)."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "summary": "Eight shots in a row from s2-a to s5-b share one straight-down, centred angle and change only scale, so the cuts read as one card swapped for the next (R4).",
+   "response": "accept",
+   "change": "No three angles in a row: wide, medium, close, pov, insert, close, wide, overhead, medium, medium, close, wide, medium, each a different place or framing, with the low angle on the pages in s1-c and s5-b."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5"
+   ],
+   "summary": "In the only indexed frame after the stamp peaks at 29.334s, the stamp block covers NO SUPPLEMENT, so a muted viewer can't read the hook's answer (P7, hard).",
+   "response": "accept",
+   "change": "The stamp lifts clear within 0.2 s of supplement and never comes back; NO SUPPLEMENT and its gloss TO THE FINAL BEST INTEREST FINDING stay readable to the cut."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "summary": "The protagonist stack is absent from s5-b, where its obstacle lands, and its last verb at s6-b is 'rests', which is idling, so C1 and detector item 2 fail on the payoff (hard).",
+   "response": "accept",
+   "change": "The comment folder (FISH AND GAME tag, clipped stack) lies on page four under the stamp in s5-b and is pressed flat by it (the obstacle lands on it), and its last verb is filed: it drops into the box in s6-a and the lid closes over it in s6-b."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n7"
+   ],
+   "summary": "There is no caption box at 21.7s while the voice says 'AI, machine learning', so the captions don't run word for word on the key line (T1, hard; the note filed this under C1).",
+   "response": "accept",
+   "change": "film.json word ends now run to the next word's onset inside each line (retime_film.py), so caption cards no longer leave a hole between AI, machine and learning; checked on a still at 21.7 s."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "summary": "Text runs outside the x 120 to 900 safe zone in five shots, including the 15 LISTED count and every NOT FOUND verdict (T4, hard).",
+   "response": "accept",
+   "change": "Every label is laid out against a centre of x 510 with its width measured at 0.6 em, inside x 120 to 900, including 15 and every NOT FOUND."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9"
+   ],
+   "summary": "Labels that carry a job, among them THE PAPER'S OWN WORDS, the ILLUSTRATIVE disclaimers and the PAGE ONE to FOUR tags, have caps of 14 to 20 px, under the 48 px minimum (T5, hard), and the fact checker's premortem says THE PAPER'S OWN WORDS must stay legible for the s3-a card to hold up.",
+   "response": "accept",
+   "change": "Every label, THE PAPER'S OWN WORDS, ILLUSTRATIVE, the page numbers and the ILLUSTRATION tag (now drawn in the component at 48 px; the kit chip is hidden), is at least 48 px."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n8"
+   ],
+   "summary": "The 'strengthen future' caption at 26.7s is grey on a dim grey box, well below the contrast of every other caption (T5 contrast, hard; the note filed this under C1).",
+   "response": "counter",
+   "change": "The caption card is the kit's opaque dark box with light 64 px type on every word; the grey read at 26.7 s came from my pale quote strip behind a fading card. The quote now sits high on the frame, well above the caption band, so the card reads on dark ground."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n9",
+    "naive-viewer:n10"
+   ],
+   "summary": "Insider terms arrive in the last 12 seconds with no explanation ('the director', 'supplement', 'existing findings', 'best interest finding'), and this is where the cold viewer stopped caring.",
+   "response": "accept",
+   "change": "Plain glosses from the claims: DIRECTOR, DIVISION OF OIL AND GAS lands on director (S01-C02); NO SUPPLEMENT carries TO THE FINAL BEST INTEREST FINDING (S01-C03); the box reads NEW BEST INTEREST FINDING (S01-C13). The terms existing findings and best interest finding file are gone."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5"
+   ],
+   "summary": "Neither voice nor picture mentions AI until 13.2s ('deep learning framework'), so for 11 seconds the film looks like a lease paperwork story on an AI account.",
+   "response": "accept",
+   "change": "The listening idea is in the picture from frame 0: the hydrophone mooring at work, call rings reaching it on comment, labelled ILLUSTRATIVE MOORING, so the AI story reads well before 13 s."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "critic-craft:c5"
+   ],
+   "summary": "Shots s4-a to s4-c spend the film's longest line (6.72s) on three cuts of the same 'NOT FOUND' slip action, and the cut from s4-b to s4-c at 22.77s is a small jump on an uncropped, near-identical framing instead of the planned move in.",
+   "response": "accept",
+   "change": "The absence beat is one 4.6 s shot with one build: a single search card, IN THE DECISION'S TEXT, whose three rows land on AI, machine and deep, each NOT FOUND, under one slow push."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "summary": "The binder clip that 'closes over all fifteen' on 'whole' at 25.858s has been on the stack since frame 0, so the chosen key-idea picture adds nothing when it lands.",
+   "response": "accept",
+   "change": "The fifteen cards lie loose and fanned in the open folder until whole, when they gather into one stack and the clip closes on it for the first time."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c6"
+   ],
+   "summary": "The cut from s6-a to s6-b at 32.27s goes from a BEST INTEREST FINDING FILE folder box with no tag to a dark wood tray carrying the ADF&G tag, so the viewer can't tell where the comment ended up.",
+   "response": "accept",
+   "change": "The box labelled NEW BEST INTEREST FINDING is the same box in s6-a and s6-b: the comment drops into it on file, and in s6-b the lid closes on that same box."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n3"
+   ],
+   "summary": "At 7.2s the voice says 'the decision lists fifteen' while the page heading reads ADF&G Comment Summary, so it's unclear whose list the 15 belongs to.",
+   "response": "accept",
+   "change": "The page in s2-a is headed LISTED IN THE DECISION, the reader's pencil counts the rows to 15 PUBLICATIONS, and CITED IN THE COMMENT lands on cited (S01-C08)."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n4",
+    "naive-viewer:n6"
+   ],
+   "summary": "'Pages three and four' at 10.3s and the four untitled pages at 17.0s to 19.5s never say which document they belong to, and the checks against the hollow circle go unexplained, so 'not find the words' reads as if it refers to the deep learning paper.",
+   "response": "accept",
+   "change": "The four pages in s4-a sit under THE DECISION, and the search card says IN THE DECISION'S TEXT, so the absent words belong to DNR's decision, not the paper. The hollow circle checks are gone."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n2"
+   ],
+   "summary": "The tag reads ADF&G while the voice says 'Fish and Game', and the full agency name doesn't appear until 7.2s, so the first 7 seconds don't connect the label to the words.",
+   "response": "accept",
+   "change": "The tag reads FISH AND GAME everywhere, matching the voice; ONE FISH AND GAME COMMENT types in on the voice's own words from 0.15 s."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "summary": "The s3-a card carries a 13-word title, the journal, an abstract phrase and two tags while three things move in 1.8s under different voice words, so the shot's main new fact can't be read in time (detector item 13).",
+   "response": "accept",
+   "change": "The card now carries only ONE OF FIFTEEN, the paper's phrase (an open source / deep learning / framework, large) and THE PAPER'S OWN WORDS at 48 px, for 2.8 s; the title and journal sit on the s2-b row instead. One move per word: rise on describes, highlight on deep."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6"
+   ],
+   "summary": "At 36.6s the runtime is over the L3 range of 20 to 35s, and 7.3s of it comes after the hook is answered at 29.334s.",
+   "response": "counter",
+   "change": "The locked voice ends at 35.09 s and L1 allows 2.0 s after; the cut now ends at 36.0 s (0.9 s tail, was 1.5 s) with the lid closing on drafts and a 2.75 s payoff hold. The answer at 29.33 s is followed by the filing beat the voice speaks, which I keep; the 0.6 s over 35 s is set by the locked voice."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Director velocity-producer-1, 2026-12-31. Accepted 18, countered 3, rejected none. The class of problem was a document slideshow on one overhead desk, so the replan changes place: open underwater on a large moving beluga at a hydrophone mooring (illustrative), surface with the stake COOK INLET OIL AND GAS LEASE SALES by 3 s, low angle on the decision, over the reader's shoulder for the count, eye level on the list and the card in the paper's own words, back underwater for the detector at work, one search card build for the absence, the clip closing on whole for the first time, the stamp that lifts clear, and the comment filed in one box at eye level whose lid closes. Voice locked and not re-voiced (6 paid takes left). Every new string traces to S01 claims; LIMIT 1 and LIMIT 2 kept: DNR never judged or picked out the paper, the decision only never uses the words, mooring and spectrogram labelled illustrative. Length 36.0 s."
+}

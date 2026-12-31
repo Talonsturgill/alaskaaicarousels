@@ -1,0 +1,165 @@
+{
+ "scenes": {
+  "field": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " ",
+      "fill": "#000000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 1.03
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 4.61
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 6.545
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 9.673
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 12.87
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 15.55
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 19.26
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 21.3
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 25.78
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 27.14
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 30.03
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 32.61
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s1-b": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s2-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s2-b": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s3-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s3-b": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s4-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s4-b": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s5-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s5-b": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s6-a": {
+   "scene": "field",
+   "component": "V1Field"
+  },
+  "s6-b": {
+   "scene": "field",
+   "component": "V1Field"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.0,
+  "vignette": 0.35,
+  "grain": 0.06,
+  "bloom": 0.25
+ }
+}

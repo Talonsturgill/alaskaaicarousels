@@ -1,0 +1,7 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "fail", "numbers_match": "fail", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "true_geography": "t054.png and t057.png (27.25 to 28.75s): the s5-b globe has an invented olive landmass blob under the model grid. The handoff says 'a graticule with no coastline', but a made-up continent shape is drawn. Remove it, or draw the real polar coastline in code",
+  "numbers_match": "t000.png, t065.png, t070.png and pin.jpg show OVER 385,000 / 385,000+ SOIL READINGS, but the narration never says the number. Line 1 says 'One new set', and the plan maps the count label to the words 'One new set' (s1-a) and 'published it' (s6-b)",
+  "polish": "t051.png (25.75s): the plane seen from above is malformed, with lopsided swept wings and a tailplane on one side only. t039.png (19.75s): an empty field with a dashed arc under 'can calibrate'. t067.png (33.75s): the small page's stamp letters P, D and H run through the stamp's own border. t033.png (16.75s): the technician faces away from the plane on 'overhead'. t046.png: the SATELLITE PIXELS label is washed out"
+ }}

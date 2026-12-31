@@ -1,0 +1,61 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-30-velocity-3/reel.mp4",
+ "sha256": "1a5621d1e06a6afe5e1c0e8984a92fcd4d7d47ad3f77bdbce2e82ae8dd82f765",
+ "voice_only_sha256": "959af98ef3d2e715bb8968bc3c6fbcb9b48c2063853a55ba70b50d3507b24052",
+ "voice_only": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
+ "square_sha256": "96dd63872c500d3eb6bfd35653305ef6b36ff979d1c8881973adee464f5712c5",
+ "square": "out/velocity/2026-12-30-velocity-3/reel_square.mp4",
+ "plan_sha": "6848e462d79c5a54a089468646db84505646932dd1f99ecd28d81d624a3f49f6",
+ "voice_sha": "19c497b706c2e40782dee8fc70a1bdca0b33901690e8f046b86cdee49a306e63",
+ "total": 75,
+ "bar": 85,
+ "hard_fails": [
+  "T5"
+ ],
+ "transcript_match": 0.936,
+ "fixes": [
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: In t000.png the ILLUSTRATION tag at x 728 to 889, y 262 to 279 has letters about 17 px tall, about 24 px type, against the 48 px floor, and it is on screen for the whole film (same size in t029.png, t043.png, t069.png). The key number 200 on the gauge in t006.png (3.25s) and t008.png (4.25s) has digits about 50 px tall, about 70 px type, under the 90 px floor for key numbers",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q1, Q2 and Q4 pass: t000.png (0.0s) is the truck under the sodium lamp, and t003.png (1.75s) lights DERATE. Q3 fails: by 3.0s the words are 'Alaska commenters fear derates, and two hundred' (l1, 0.06 to 2.89s). The 'and' sets two facts side by side and opens no question. The film never says how a 200 limit bears on a derate, so nothing is waiting for an answer until 'But others asked for more' at 6.67s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5 at 22.63s is an 'and then' dressed as a BUT. 'So a maker at that limit would pay $7,722' is followed by 'Yet EPA says a Super Intelligence chat tool helped draft some of the comment summaries'. The tool drafting summaries does not counter or follow from the price, so the 'Yet' links two unrelated facts)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l1 (0.06s) holds two facts joined by 'and': commenters fear derates, and 200 mg is the upper limit. l6 (28.36s) also holds two: people checked it all, and the rule starts March 1st, 2027)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "pairs_mean",
+   "problem": "judge: no on Adjacent pairs carry meaning (The 22.92s cut from s4-b (the $7,722 price tag, t043.png) to s5-a (the RESPONSE TO COMMENTS page, t046.png) means nothing as a pair. A price on a maker and an AI drafting tool share no contrast, cause or scale, and the plan's carry is only 'amber ink to amber cursor')",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (The commenters cast (s1-a, s2-b, s6-b) wants to keep a truck running without an SCR derate, and its obstacle is 'The NOx upper limit of 200 mg/hp-hr stays where EPA set it'. The film's own l3 (11.31s) says makers already certify every engine at or below 200, so the limit isn't what stands between the driver and a derate. The cold is. Objective and obstacle don't make sense together)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-31T08:01:18Z",
+ "escalated_to": "beats",
+ "next": "beats"
+}

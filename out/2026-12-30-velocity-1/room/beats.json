@@ -1,9 +1,9 @@
 {
- "payoff_frame": "A field probe in the tundra under a radar plane's track, the counter landing on 385,000 and the paper's December 30th publication stamp, open for anyone to read.",
+ "payoff_frame": "The field technician back at her one spot on the tundra, probe in the moss, with the satellite map tile settled over her own reading and both agreeing, the same framing as frame 0.",
  "beats": [
   {
    "id": "b1",
-   "summary": "Over 385,000 soil readings from Alaska and northwestern Canada now sit in one new dataset.",
+   "summary": "Eighteen field teams measured how wet the ground is in Alaska and northwest Canada, for years.",
    "traces_to": [
     "S02-C02"
    ],
@@ -11,15 +11,15 @@
   },
   {
    "id": "b2",
-   "summary": "It took eighteen field teams from 2005 to 2024 to gather them.",
+   "summary": "But each reading only tells you about the one spot where a person stood.",
    "traces_to": [
     "S02-C02"
    ],
-   "link_to_next": "THEREFORE"
+   "link_to_next": "BUT"
   },
   {
    "id": "b3",
-   "summary": "Many of those readings line up in place and time with NASA ABoVE radar flights overhead.",
+   "summary": "Yet many of those readings line up in place and time with NASA radar flights overhead.",
    "traces_to": [
     "S02-C03"
    ],
@@ -27,25 +27,26 @@
   },
   {
    "id": "b4",
-   "summary": "So the authors say the data can calibrate and check airborne and satellite remote sensing algorithms.",
+   "summary": "So the authors say the readings can check and tune what planes and satellites see from above.",
    "traces_to": [
     "S02-C04"
    ],
-   "link_to_next": "BUT"
+   "link_to_next": "AND THEN"
   },
   {
    "id": "b5",
-   "summary": "Yet the authors say its use reaches past radar, to tuning Earth system models.",
+   "summary": "And now over 385,000 of those readings sit in one open dataset.",
    "traces_to": [
-    "S02-C05"
+    "S02-C02",
+    "S02-C01"
    ],
    "link_to_next": "THEREFORE"
   },
   {
    "id": "b6",
-   "summary": "So on December 30th Scientific Data published it, open for anyone to read and reuse.",
+   "summary": "So satellite maps of Alaska's wet ground can be checked against the people who stood on it.",
    "traces_to": [
-    "S02-C01"
+    "S02-C04"
    ]
   }
  ]

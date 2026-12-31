@@ -1,0 +1,274 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#3F382F}
+#head{left:80px;top:200px;width:560px;height:320px;font-size:72px}
+#tag{left:0;top:0;width:150px;height:72px;transform-origin:0 0;z-index:5}
+#taglab{position:absolute;left:12px;top:5px;font-size:20px;line-height:21px;letter-spacing:.02em}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the evidence, here the subsurface float only","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kicker" id="kicker" data-copy="kicker" style="line-height:28px">COOK INLET LEASE DECISION,<br>DECEMBER 30TH</div>
+<div class="t disp" id="head" data-copy="headline">1 comment.<br>15 publications.<br>One describes deep learning<br>that listens for belugas.</div>
+<div class="t" id="tag"><div class="tagmono" id="taglab" data-copy="tag">PASSIVE<br>ACOUSTIC<br>MONITORING</div></div>
+<div class="fx" data-decorative><div class="abs mon counter">01 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksdf.js"></script>
+<script type="module">
+/* SLIDE 01, THE COUNT THAT NARROWS. A field still in Cook Inlet silt water:
+ * the illustrative hydrophone mooring standing full height on the right third
+ * at 2.2 m, tack sharp, and a beluga crossing behind it at 7.2 m, kept at 35
+ * percent contrast by the exp2 silt fog (density 0.142), the rippled floor
+ * running from the anchor's lit pool to nothing at about 12 m.
+ * Camera (0, 0.9, 2.2), pitch 0, vertical fov 50, f = 1447 px: the mooring
+ * axis x +0.30 m lands at screen x 737, the cage centre (1.35 m) at y 379,
+ * the float centre at y 50 (cut by the top edge), the anchor base at y 1267.
+ * Down-welling light comes from the upper left, so every part has its lit
+ * face on the left and its lee on the right. */
+const $ = id => document.getElementById(id);
+const SEED = 2026123001;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('head'), { min: 58, max: 76, maxLines: 4, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const CH = await import('@@ASSETS@@/js/akchain.js');
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const rnd = AK.rng(SEED);
+
+  /* 1. the water column: upper haze toward the surface, the text field at
+   * mid height, the fog colour at the far horizon (y 675) */
+  const bg = cx.createLinearGradient(0, 0, 0, 900);
+  bg.addColorStop(0.00, '#5E5446');
+  bg.addColorStop(0.30, '#52493D');
+  bg.addColorStop(0.62, '#463E34');
+  bg.addColorStop(0.75, '#3F382F');
+  bg.addColorStop(1.00, '#37312A');
+  cx.fillStyle = bg; cx.fillRect(0, 0, 1080, 1350);
+  // down-welling shafts from the surface window, upper left, broken by the
+  // surface chop: soft wedges, strongest at the top, gone by mid frame
+  cx.save();
+  cx.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 9; i++) {
+    const x0 = 520 + i * 70 + rnd() * 40, w = 18 + rnd() * 46, lean = 0.34 + rnd() * 0.06;
+    const len = 520 + rnd() * 260;
+    const gr = cx.createLinearGradient(x0, 0, x0 + lean * len, len);
+    const a = 0.035 + rnd() * 0.05;
+    gr.addColorStop(0, 'rgba(232,214,178,' + a + ')');
+    gr.addColorStop(0.55, 'rgba(232,214,178,' + (a * 0.4) + ')');
+    gr.addColorStop(1, 'rgba(232,214,178,0)');
+    cx.fillStyle = gr;
+    cx.beginPath();
+    cx.moveTo(x0, -10); cx.lineTo(x0 + w, -10);
+    cx.quadraticCurveTo(x0 + w + lean * len * 0.5, len * 0.5, x0 + w * 1.8 + lean * len, len);
+    cx.lineTo(x0 + lean * len - w * 0.4, len);
+    cx.quadraticCurveTo(x0 + lean * len * 0.5, len * 0.5, x0, -10);
+    cx.fill();
+  }
+  cx.restore();
+
+  /* 2. the GL scene: mooring, floor, beluga billboard, tag and twine */
+  let glOK = AKT.webglOK(), shot = { ok: false };
+  const motifs = [];
+  if (glOK) {
+    const glc = (await (async () => CH.init(THREE, AKT).glCanvas(1080, 1350, 2))());
+    const W = CH.init(THREE, AKT);
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, softShadows: 6 });
+    R.renderer.setClearColor(0x000000, 0);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#3F382F'), CH.FOG_DENSITY);
+    W.waterEnv(R, { intensity: 0.95 });
+    // pitched down 2.5 degrees so the anchor's foot clears the footer band
+    AKT.frame(R, { from: [0, 0.9, 2.2], look: [0, 0.9 - 12.2 * Math.tan(2.5 * Math.PI / 180), -10], fov: 50 });
+    R.camera.far = 80; R.camera.updateProjectionMatrix();
+
+    // lights: down-welling key from the upper left and slightly toward camera
+    const key = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 2.1);
+    key.position.set(-2.5, 8, 2.4); key.target.position.set(0.4, 0.6, 0);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5, near: 1, far: 20 });
+    key.shadow.radius = 6; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
+    R.scene.add(key, key.target);
+    R.scene.add(new THREE.HemisphereLight(new THREE.Color('#B8A98C'), new THREE.Color('#2E2A24'), 0.55));
+    // the lit pool on the silt where the mooring stands: a soft shaft from above
+    const pool = new THREE.SpotLight(new THREE.Color('#F3E2C2'), 26, 12, 0.34, 0.95, 1.4);
+    pool.position.set(-0.5, 6.5, 1.3); pool.target.position.set(0.52, 0, 0.1);
+    R.scene.add(pool, pool.target);
+
+    // the silt floor and the anchor's bedding
+    const FL = W.floor(R, { size: 34, segments: 260, cz: -9, normal: 1.8 });
+    W.bedding(R, FL, [0.40, 0, 0], { rIn: 0.16, rOut: 0.8, h: 0.06 });
+
+    // the mooring, axis at world x +0.40 (moved right of the dossier's 0.30 so
+    // the headline breathes and the animal's head owns the open water)
+    const M = W.mooring({ detail: 1 });
+    M.group.position.set(0.40, 0, 0);
+    M.group.rotation.y = -0.25;
+    R.scene.add(M.group);
+    AKT.contactShadow(R, M.parts.anchor, { y: 0, height: 0.22, blur: 3.2, darkness: 1.25, opacity: 0.8, pad: 1.7 });
+
+    // the beluga, nearer than the dossier's 7.2 m so it is the living white
+    // thing on the cover: centre 6.3 m out, yawed 0.55 rad so the head comes
+    // toward the open water on the left (rostrum about 5.3 m, flukes about 7.3 m),
+    // swimming low over the silt. The mooring crosses its tail stock, never
+    // the body. Fog is applied per pixel by the shader at each pixel's own
+    // path length, so the billboard itself takes no scene fog.
+    const bel = new THREE.Vector3(0.42, 0.82, -4.1), psi = 0.52;
+    const camP = new THREE.Vector3(0, 0.9, 2.2);
+    const rel = camP.clone().sub(bel);
+    const D = rel.length();
+    const loc = [rel.x * Math.cos(psi) - rel.z * Math.sin(psi), rel.y, rel.x * Math.sin(psi) + rel.z * Math.cos(psi)];
+    const BW = 6.0, BH = 2.1;
+    const lw = [-0.3, 1, 0.25], ll = [lw[0] * Math.cos(psi) - lw[2] * Math.sin(psi), lw[1], lw[0] * Math.sin(psi) + lw[2] * Math.cos(psi)];
+    const B = CH.belugaLive(AKSDF, { width: 2000, height: 700, stroke: 0.16, roll: 0.62, light: ll, side: loc[2] > 0 ? 1 : -1,
+      fog: [0x44 / 255, 0x3C / 255, 0x32 / 255], density: CH.FOG_DENSITY, gain: 1.06,
+      cam: { pos: loc, look: [0, 0, 0], vfov: 2 * Math.atan(BH / 2 / D) * 180 / Math.PI } });
+    const btex = new THREE.CanvasTexture(B.canvas); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
+    const bb = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH),
+      new THREE.MeshBasicMaterial({ map: btex, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+    bb.position.copy(bel); bb.lookAt(camP);
+    bb.renderOrder = -2;
+    R.scene.add(bb);
+
+    // the manila tag, tied to the chain at 0.40 m, and the twine off right
+    const TW = 0.25, TH = 0.12, ch = 0.03;
+    const tagShape = [[0, ch], [ch, 0], [TW, 0], [TW, TH], [ch, TH], [0, TH - ch]].map(p => [p[0], p[1] - TH / 2]);
+    const tagMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#D2B57E'), roughness: 0.85, metalness: 0 });
+    const tag = AKT.extrude(tagShape, 0.0016, tagMat, { bevel: false });
+    const tagG = new THREE.Group(); tagG.add(tag);
+    const patch = new THREE.Mesh(new THREE.CircleGeometry(0.017, 32), new THREE.MeshStandardMaterial({ color: new THREE.Color('#C3A46B'), roughness: 0.8 }));
+    patch.position.set(0.026, 0, 0.0018); tagG.add(patch);
+    const eyelet = new THREE.Mesh(new THREE.TorusGeometry(0.0075, 0.0022, 10, 28), new THREE.MeshStandardMaterial({ color: new THREE.Color('#9A8F7A'), metalness: 0.5, roughness: 0.4 }));
+    eyelet.position.set(0.026, 0, 0.0022); tagG.add(eyelet);
+    tagG.position.set(0.46, 0.33, 0.05);
+    tagG.rotation.set(0.05, -0.12, -0.16);
+    R.scene.add(tagG);
+    tagG.updateMatrixWorld(true);
+    const eyeW = new THREE.Vector3(0.026, 0, 0.002).applyMatrix4(tagG.matrixWorld);
+    const exitW = W.unproject(R, 1110, 1080, 2.05);
+    const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
+    const tie = AKT.tube([[0.41, 0.405, 0.012], [0.43, 0.39, 0.03], [eyeW.x - 0.004, eyeW.y + 0.01, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0018, twMat, { segments: 40, radial: 8 });
+    R.scene.add(tie);
+    const run = AKT.tube([[eyeW.x, eyeW.y, eyeW.z], [eyeW.x + 0.08, eyeW.y - 0.03, eyeW.z + 0.04],
+      [(eyeW.x + exitW.x) / 2, Math.min(eyeW.y, exitW.y) - 0.03, (eyeW.z + exitW.z) / 2], [exitW.x, exitW.y, exitW.z]], 0.0018, twMat, { segments: 80, radial: 8 });
+    R.scene.add(run);
+    R.scene.traverse(m => { if (m.isMesh && m !== bb && m.name !== 'contactShadow') { m.castShadow = m.castShadow || m.name !== 'silt'; m.receiveShadow = true; } });
+    bb.castShadow = false; bb.receiveShadow = false;
+
+    shot = await AKT.snapshot(R);
+    if (shot.ok) {
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore();
+      // the tag's type, set on the tag face through its own perspective
+      const corner = (u, v) => { const p = new THREE.Vector3(0.05 + u * (TW - 0.065), (0.5 - v) * TH * 0.86, 0.002).applyMatrix4(tagG.matrixWorld); const s = AKT.projectPoint(R, p.x, p.y, p.z); return [s.x, s.y]; };
+      $('tag').style.transform = CH.matrix3d(150, 72, [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]);
+      const cage = AKT.screenBox(R, M.parts.bars, { pad: 4 });
+      const fl = AKT.screenBox(R, M.parts.float, { pad: 0 });
+      motifs.push({ what: 'the hydrophone cage, bars and potted sensor', rect: [cage.x, cage.y, cage.w, cage.h] });
+      motifs.push({ what: 'the gold subsurface float, cut by the top edge', rect: [fl.x, Math.max(0, fl.y), fl.w, Math.max(4, Math.min(fl.y + fl.h, 1350) - Math.max(0, fl.y))] });
+      window.__chain = { anchor: AKT.projectPoint(R, 0.40, 0, 0), fl, cage, exit: AKT.projectPoint(R, exitW.x, exitW.y, exitW.z) };
+    }
+  }
+  if (!shot.ok) {
+    /* DESIGNED CANVAS FALLBACK: the same frame drawn flat, the beluga from the
+     * SDF render placed by the same camera, the mooring as lit 2D parts. */
+    const B = CH.init(THREE, AKT).belugaCanvas(AKSDF, { width: 900, height: 360, cam: { pos: [-2.2, -0.4, 6.9], look: [0, 0, 0], vfov: 16 } });
+    cx.save(); cx.globalAlpha = 0.35; cx.drawImage(B.canvas, 280, 470, 900, 360); cx.restore();
+    const floor = cx.createLinearGradient(0, 675, 0, 1350);
+    floor.addColorStop(0, '#3F382F'); floor.addColorStop(0.4, '#5C5243'); floor.addColorStop(1, '#7A6E5B');
+    cx.fillStyle = floor; cx.fillRect(0, 760, 1080, 590);
+    const st = cx.createLinearGradient(692, 0, 782, 0);
+    st.addColorStop(0, '#9EA3A3'); st.addColorStop(1, '#4E5354');
+    cx.fillStyle = st; cx.beginPath(); cx.roundRect(678, 215, 118, 330, 10); cx.fill();
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.arc(737, 50, 132, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#6C7376'; cx.beginPath(); cx.roundRect(671, 675, 132, 230, 8); cx.fill();
+    cx.fillStyle = '#6F685C'; cx.beginPath(); cx.roundRect(570, 1100, 334, 170, 6); cx.fill();
+  }
+
+  /* 3. suspended silt at three depths, kept off the type */
+  const keep = [[60, 90, 640, 490]];
+  const off = (x, y, r) => keep.some(k => x > k[0] - r - 28 && x < k[0] + k[2] + r + 28 && y > k[1] - r - 28 && y < k[1] + k[3] + r + 28);
+  for (const [n, r0, r1, a0, a1, blur] of [[260, 0.6, 1.3, 0.10, 0.22, 0], [120, 1.4, 2.6, 0.08, 0.16, 1.2], [26, 4, 9, 0.05, 0.10, 4]]) {
+    cx.save(); if (blur) cx.filter = 'blur(' + blur + 'px)';
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * 1080, y = rnd() * 1300, r = r0 + rnd() * (r1 - r0);
+      if (off(x, y, r)) continue;
+      cx.fillStyle = 'rgba(214,198,166,' + (a0 + rnd() * (a1 - a0)).toFixed(3) + ')';
+      cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  }
+
+  /* 3b. the footer band: the near silt falls out of the down-welling into its
+   * own shade at the frame's foot, so the three fixtures sit on one calm dark
+   * field at every x and no object reaches them (anchor foot ends near y 1215) */
+  const fb = cx.createLinearGradient(0, 1150, 0, 1350);
+  fb.addColorStop(0, 'rgba(38,33,27,0)');
+  fb.addColorStop(0.45, 'rgba(38,33,27,0.55)');
+  fb.addColorStop(0.75, 'rgba(36,31,26,0.86)');
+  fb.addColorStop(1, 'rgba(34,30,25,0.92)');
+  cx.fillStyle = fb; cx.fillRect(0, 1150, 1080, 200);
+
+  /* 4. the grade, then the gold held on the float alone */
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.06,
+    lift: [0.012, 0.010, 0.006], gain: [1.01, 1.0, 0.985], vignette: 0.12, dither: true, sharpen: 0.25 });
+  const fr = window.__chain ? window.__chain.fl : { x: 600, y: -90, w: 280, h: 280 };
+  // the gold is a brush, not a filter: a colour glaze over the float's own
+  // shading, so the foam keeps its light and its lee and reads #FFC72C
+  cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.beginPath(); cx.ellipse(fr.x + fr.w / 2, fr.y + fr.h * 0.48, fr.w * 0.47, fr.h * 0.45, 0, 0, Math.PI * 2); cx.clip();
+  cx.globalCompositeOperation = 'color'; cx.globalAlpha = 0.5; cx.fillStyle = '#FFC72C'; cx.fillRect(fr.x, fr.y, fr.w, fr.h);
+  cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x - 6), 0, fr.w + 12, Math.max(10, fr.y + fr.h + 6)] });
+
+  window.__akMotifs = motifs;
+  return true;
+})();
+</script>
+</body></html>

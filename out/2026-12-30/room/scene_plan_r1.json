@@ -1,0 +1,939 @@
+{
+ "film_id": "deck-2026-12-30-no149",
+ "edition": "2026-12-30",
+ "fps": 30,
+ "planned_utc": "2026-12-31T08:04:22Z",
+ "proposition": "One Fish and Game comment brought fifteen publications, one of them describing a deep learning beluga listener, into the state's 2027 Cook Inlet lease decision, and the state filed all of it for the next finding without a supplement.",
+ "payoff_frame": "The retained file. The whole clipped stack of fifteen goes into the file box for the next Cook Inlet finding, held 0.7 s after the pause, the beluga's white back in the silt behind it.",
+ "hook_question": "What did one beluga science comment change in the state's Cook Inlet lease decision?",
+ "hook_answered_at_s": 29.334,
+ "voice": {
+  "sha256": "8be3aef53176b848c0c77b71ecba68e61f5778105a4303a51ce5cded45f3fb31",
+  "timing": "voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "Cook Inlet",
+  "on_screen_s": 1.952,
+  "shot_id": "s1-b"
+ },
+ "protagonist": {
+  "cast_id": "comment",
+  "named_in_line": "l1",
+  "objective": "carry the beluga science into the state's lease decision",
+  "obstacle": "the decision finds nothing in it that justifies a supplement"
+ },
+ "cast": [
+  {
+   "cast_id": "comment",
+   "role": "the one ADF&G comment, a clipped stack of fifteen publications",
+   "named_in_line": "l1",
+   "named_words": "Fish and Game comment"
+  },
+  {
+   "cast_id": "framework",
+   "role": "the paper's open source deep learning framework that listens for belugas",
+   "named_in_line": "l3",
+   "named_words": "deep learning framework"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a chain of custody: the comment as a clipped evidence stack carried from the water to the file box",
+   "a search that comes back empty: three slips marked NOT FOUND",
+   "one clip over fifteen cards: one answer for the whole comment"
+  ],
+  "chosen": "a chain of custody"
+ },
+ "notes": "Replan after the panel (round room, 2026-12-31): out of the overhead desk into the water, the surface, low angles, over a shoulder and the file shelf; 13 shots, 36.5 s (the last take needs 1.3 s after it). Weighed three pictures for the key idea (chain of custody, empty searches, one clip); the film uses all three in order. LIMIT 2: the clip holds all fifteen evenly; no shot shows DNR picking out the beluga card. The mooring and spectrogram are labelled illustrative. Look: SILT NOON, warm silt grounds, paper and beluga carry the light.",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "One Fish and Game comment carried Cook Inlet beluga science into a state lease decision.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One Fish and Game comment carried Cook Inlet beluga science into a state lease decision.",
+     "start_s": 0.15,
+     "end_s": 5.33,
+     "accent_word": "beluga",
+     "accent_word_s": 2.627,
+     "claim_ids": [
+      "S01-C01",
+      "S01-C04",
+      "S01-C06",
+      "S01-C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 1.5,
+       "framing": "wide",
+       "scene": "desk",
+       "purpose": "Opens in the living water: a large beluga moving through silty Cook Inlet water past a listening mooring.",
+       "what_the_viewer_sees": "Frame 0 underwater in warm silt green: a white beluga about 840 px long swims left through drifting silt and light shafts. At right a generic mooring line rises to a manila float with a hydrophone midway, labelled ILLUSTRATIVE MOORING. ONE FISH AND GAME COMMENT types in word by word on One, Fish and comment, and on comment rings spread from the hydrophone as it hears the whale.",
+       "what_it_adds_beyond_the_words": "That belugas are studied by listening, with a hydrophone on a mooring, drawn as illustrative, before any paper is named.",
+       "action": {
+        "who": "hydrophone",
+        "verb": "hears the beluga, rings spreading",
+        "peak_s": 1.051,
+        "peak_word": "comment"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "count_line",
+         "carries_words": "One Fish and Game comment",
+         "text_on_screen": "ONE FISH AND GAME COMMENT"
+        },
+        {
+         "id": "mooring_tag",
+         "carries_words": "comment",
+         "text_on_screen": "ILLUSTRATIVE MOORING"
+        },
+        {
+         "id": "beluga",
+         "carries_words": "comment"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "push in, creep",
+        "motivated_by": "The whale swims toward frame left, so the lens leans in with it.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The whale swims up out of frame; the cut meets it at the surface.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft sonar ping as the hydrophone hears the call",
+         "at_s": 1.051,
+         "why": "The listening idea lands on frame one.",
+         "kind": "beep",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "One Fish and Game"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 1.5,
+       "duration_s": 2.25,
+       "framing": "medium",
+       "scene": "desk",
+       "purpose": "Names the stake on screen, the Cook Inlet oil and gas lease sales, over a surfacing beluga.",
+       "what_the_viewer_sees": "At the silty surface under a warm sky, the mooring's float bobs; on beluga the whale's white back arcs out of the water. A dark band reads COOK INLET on Cook and OIL AND GAS LEASE SALES just after Inlet; ENDANGERED lands under it after beluga.",
+       "what_it_adds_beyond_the_words": "That the decision is about oil and gas lease sales in the same water, and that the whale is endangered.",
+       "action": {
+        "who": "beluga",
+        "verb": "surfaces, its back arcing out of the water",
+        "peak_s": 2.627,
+        "peak_word": "beluga"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "stake_place",
+         "carries_words": "Cook Inlet",
+         "text_on_screen": "COOK INLET",
+         "at_s": 1.952
+        },
+        {
+         "id": "stake_sales",
+         "carries_words": "Cook Inlet",
+         "text_on_screen": "OIL AND GAS LEASE SALES",
+         "at_s": 2.327
+        },
+        {
+         "id": "endangered",
+         "carries_words": "beluga",
+         "text_on_screen": "ENDANGERED",
+         "at_s": 2.827
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "creep",
+        "motivated_by": "The surface is wide and calm, so the camera barely creeps toward the whale.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The whale dives; the cut drops low onto the desk where the state writes about it.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Cook Inlet beluga"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 3.75,
+       "duration_s": 2.25,
+       "framing": "close",
+       "scene": "desk",
+       "purpose": "Lands the comment folder on the state's decision page, seen from a low angle across the desk.",
+       "what_the_viewer_sees": "Low angle across a steel desk: the decision's first page recedes, DIVISION OF OIL AND GAS and Decision across its top. The manila comment folder with its FISH AND GAME tag swings in from above and lands on the page on decision.",
+       "what_it_adds_beyond_the_words": "Which office decides (the Division of Oil and Gas) and that the comment now physically sits inside its decision.",
+       "action": {
+        "who": "comment folder",
+        "verb": "lands on the decision page",
+        "peak_s": 4.654,
+        "peak_word": "decision"
+       },
+       "characters": [
+        {
+         "cast_id": "comment",
+         "acts_on_words": "decision",
+         "verb": "lands on the decision page",
+         "peak_s": 4.654,
+         "objective": "carry the beluga science into the state's lease decision",
+         "obstacle": "the decision finds nothing in it that justifies a supplement",
+         "entrance": "E3",
+         "entrance_why": "It falls into frame already tagged, carried from the water."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "division",
+         "carries_words": "state lease decision",
+         "text_on_screen": "DIVISION OF OIL AND GAS"
+        },
+        {
+         "id": "decision_word",
+         "carries_words": "decision",
+         "text_on_screen": "Decision"
+        },
+        {
+         "id": "folder_tag",
+         "carries_words": "decision",
+         "text_on_screen": "FISH AND GAME"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep",
+        "motivated_by": "The folder lands toward the lens, so the camera holds low and creeps.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The folder is on the decision; the cut looks over a reader's shoulder at its list.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "a state lease decision"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "The decision lists fifteen publications that comment cited, from journal papers to a federal review.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "So the decision lists fifteen publications cited in it, from journal papers to a federal review.",
+     "start_s": 5.63,
+     "end_s": 11.07,
+     "accent_word": "fifteen",
+     "accent_word_s": 6.775,
+     "claim_ids": [
+      "S01-C08",
+      "S01-C07",
+      "S01-C09"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 6.0,
+       "duration_s": 2.25,
+       "framing": "medium",
+       "scene": "desk",
+       "purpose": "Counts the decision's own list of the comment's publications to fifteen, over a reader's shoulder.",
+       "what_the_viewer_sees": "Over a dark shoulder and head in the foreground, a page headed LISTED IN THE DECISION; on lists fifteen rows cascade down it as a red pencil runs down them; on fifteen a red 15 and PUBLICATIONS land in the margin; on cited a band reads CITED IN THE COMMENT.",
+       "what_it_adds_beyond_the_words": "Whose list it is (the decision's), and that the fifteen are the ones the comment cited.",
+       "action": {
+        "who": "reader's pencil",
+        "verb": "runs down the rows to fifteen",
+        "peak_s": 6.775,
+        "peak_word": "fifteen"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "list_head",
+         "carries_words": "the decision lists",
+         "text_on_screen": "LISTED IN THE DECISION"
+        },
+        {
+         "id": "count",
+         "carries_words": "fifteen publications",
+         "text_on_screen": "15 PUBLICATIONS"
+        },
+        {
+         "id": "cited",
+         "carries_words": "cited in it",
+         "text_on_screen": "CITED IN THE COMMENT",
+         "at_s": 7.921
+        }
+       ],
+       "camera": {
+        "angle": "pov",
+        "move": "creep",
+        "motivated_by": "We read along with the reader, so the camera stays behind the shoulder and creeps.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The pencil stops at the foot of the list; the cut goes eye level on two of its rows.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "fifteen publications"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 8.25,
+       "duration_s": 3.0,
+       "framing": "insert",
+       "scene": "desk",
+       "purpose": "Ticks two kinds of source on the list, a journal paper and a federal review, at eye level.",
+       "what_the_viewer_sees": "Eye level, close on two rows of the list: on journal a red tick marks the row in italic Marine Mammal Science; on federal a tick marks a row carrying a round seal.",
+       "what_it_adds_beyond_the_words": "The journal's real name, Marine Mammal Science, which the line does not say.",
+       "action": {
+        "who": "red tick",
+        "verb": "marks the federal review row",
+        "peak_s": 10.166,
+        "peak_word": "federal"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "journal",
+         "carries_words": "journal papers",
+         "text_on_screen": "Marine Mammal Science",
+         "at_s": 8.97
+        },
+        {
+         "id": "seal",
+         "carries_words": "federal review"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "Two rows only, so the camera creeps to keep both readable.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The journal row is the one that rises in the next cut.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "from journal papers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "One of the fifteen is an open source deep learning framework built to hear endangered belugas.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Yet one describes an open source deep learning framework built to hear endangered beluga whales.",
+     "start_s": 11.37,
+     "end_s": 16.75,
+     "accent_word": "hear",
+     "accent_word_s": 14.757,
+     "claim_ids": [
+      "S01-C09",
+      "S01-C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 11.25,
+       "duration_s": 2.25,
+       "framing": "close",
+       "scene": "desk",
+       "purpose": "Lifts one of the fifteen off the list and shows the paper's own words for what it built.",
+       "what_the_viewer_sees": "On describes one card rises off the dimmed list, tagged ONE OF FIFTEEN. On deep a highlighter sweeps the paper's phrase, an open source / deep learning / framework, in large type; a dark band under it reads THE PAPER'S OWN WORDS.",
+       "what_it_adds_beyond_the_words": "That the phrase is the paper's own, not the state's, and that this card is one of fifteen, never singled out by DNR.",
+       "action": {
+        "who": "paper card",
+        "verb": "rises off the list",
+        "peak_s": 11.819,
+        "peak_word": "describes"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "one_of",
+         "carries_words": "one",
+         "text_on_screen": "ONE OF FIFTEEN"
+        },
+        {
+         "id": "phrase",
+         "carries_words": "open source deep learning framework",
+         "text_on_screen": "an open source deep learning framework",
+         "at_s": 13.163
+        },
+        {
+         "id": "own_words",
+         "carries_words": "describes",
+         "text_on_screen": "THE PAPER'S OWN WORDS"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push in, creep",
+        "motivated_by": "The card comes toward the viewer, so the lens leans in to read it.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The highlighted framework hands over to the framework itself at work underwater.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "deep learning framework"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 13.5,
+       "duration_s": 4.5,
+       "framing": "wide",
+       "scene": "desk",
+       "purpose": "Shows the framework doing its job underwater: boxing beluga calls inside vessel noise for over two seconds.",
+       "what_the_viewer_sees": "Back underwater at the mooring, a smaller beluga swims behind; a hydrophone cable feeds a dark panel where a sound picture scrolls past a red reading line. On hear a manila box snaps around a white beluga whistle, BELUGA CALL; a broad noise band passes unboxed; after whales a second box snaps on. ILLUSTRATIVE, NOT STUDY DATA at the top.",
+       "what_it_adds_beyond_the_words": "What hearing belugas means in practice, a call picked out of noise, and that the picture is illustrative.",
+       "action": {
+        "who": "detector box",
+        "verb": "snaps around a beluga whistle",
+        "peak_s": 14.757,
+        "peak_word": "hear"
+       },
+       "characters": [
+        {
+         "cast_id": "framework",
+         "acts_on_words": "hear",
+         "verb": "snaps a box around each beluga call",
+         "peak_s": 14.757,
+         "objective": "pick beluga calls out of a noisy inlet",
+         "obstacle": "vessel noise covers the calls",
+         "entrance": "E3",
+         "entrance_why": "It is already running when the shot opens, mid scroll."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "call_box",
+         "carries_words": "hear",
+         "text_on_screen": "BELUGA CALL"
+        },
+        {
+         "id": "illus",
+         "carries_words": "built to hear",
+         "text_on_screen": "ILLUSTRATIVE, NOT STUDY DATA"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The sound moves past the reading line, so the camera holds to keep the line fixed.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The calls scroll out; the cut rises out of the water to the decision's pages.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft beep as the detector box snaps onto the call",
+         "at_s": 14.757,
+         "why": "The framework finds a beluga call.",
+         "kind": "beep",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "built to hear belugas",
+       "hold": "holds 4.5 s on the detector at work, two calls boxed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The decision itself never uses the words AI, machine learning or deep learning.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "Still, you can read all four pages and not find the words AI, machine learning or deep learning.",
+     "start_s": 17.05,
+     "end_s": 23.77,
+     "accent_word": "AI",
+     "accent_word_s": 20.994,
+     "claim_ids": [
+      "S01-C18"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 18.0,
+       "duration_s": 1.5,
+       "framing": "overhead",
+       "scene": "desk",
+       "purpose": "Lays out the decision's four pages under THE DECISION and reads them in order with a lens.",
+       "what_the_viewer_sees": "Overhead on the desk: THE DECISION over its four pages in a two by two grid. On read a reading lens lands on the first page and travels across all four in order.",
+       "what_it_adds_beyond_the_words": "That the document searched is DNR's decision, not the paper, and that it is short enough to read whole.",
+       "action": {
+        "who": "reading lens",
+        "verb": "travels across the four pages",
+        "peak_s": 18.123,
+        "peak_word": "read"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "doc",
+         "carries_words": "four pages",
+         "text_on_screen": "THE DECISION"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "creep",
+        "motivated_by": "All four pages must stay in frame, so the camera only creeps.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The lens finishes on the last page; the cut lands on the search card that reports what it found.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "all four pages"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 19.5,
+       "duration_s": 4.5,
+       "framing": "medium",
+       "scene": "desk",
+       "purpose": "Builds one search card, term by term on its word, each term not found in the decision's text.",
+       "what_the_viewer_sees": "Eye level on one manila card on twine headed IN THE DECISION'S TEXT; on AI the row AI lands and NOT FOUND follows in red; on machine MACHINE LEARNING lands, NOT FOUND; on deep DEEP LEARNING lands, NOT FOUND, while the camera pushes slowly in on the whole card.",
+       "what_it_adds_beyond_the_words": "That each term was looked for separately in DNR's own text, and the paper's own term is the last one missing.",
+       "action": {
+        "who": "search card",
+        "verb": "fills row by row, each not found",
+        "peak_s": 20.994,
+        "peak_word": "AI"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "card_head",
+         "carries_words": "find the words",
+         "text_on_screen": "IN THE DECISION'S TEXT",
+         "at_s": 20.018
+        },
+        {
+         "id": "row_ai",
+         "carries_words": "AI",
+         "text_on_screen": "AI NOT FOUND"
+        },
+        {
+         "id": "row_ml",
+         "carries_words": "machine learning",
+         "text_on_screen": "MACHINE LEARNING NOT FOUND",
+         "at_s": 21.433
+        },
+        {
+         "id": "row_dl",
+         "carries_words": "deep learning",
+         "text_on_screen": "DEEP LEARNING NOT FOUND",
+         "at_s": 22.893
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in, slow",
+        "motivated_by": "The card fills as the line runs, so one slow push carries the build.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The finished card hands over to what the director did write.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "not find the words",
+       "hold": "one build, 4.6 s on one card, the last row holds 1.1 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "The director wrote that the whole comment will strengthen future decisions but justifies no supplement.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Instead the director wrote that the whole comment will strengthen future decisions, but justifies no supplement.",
+     "start_s": 24.07,
+     "end_s": 29.93,
+     "accent_word": "whole",
+     "accent_word_s": 25.858,
+     "claim_ids": [
+      "S01-C12",
+      "S01-C02",
+      "S01-C03"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 24.0,
+       "duration_s": 4.5,
+       "framing": "medium",
+       "scene": "desk",
+       "purpose": "Shows one answer laid over the whole comment: fifteen loose cards gathered under one clip for the first time.",
+       "what_the_viewer_sees": "Eye level on the open manila folder, fifteen cards fanned loose, FISH AND GAME tag swinging. On director a band reads DIRECTOR, DIVISION OF OIL AND GAS. On whole the cards gather square and a black binder clip closes on them for the first time. On strengthen a strip reads \"will strengthen future decisions\".",
+       "what_it_adds_beyond_the_words": "Who the director is (the Division of Oil and Gas's), and that the answer covers all fifteen together, in the decision's own words.",
+       "action": {
+        "who": "binder clip",
+        "verb": "closes on all fifteen cards",
+        "peak_s": 25.858,
+        "peak_word": "whole"
+       },
+       "characters": [
+        {
+         "cast_id": "comment",
+         "acts_on_words": "whole comment",
+         "verb": "gathers under one clip",
+         "peak_s": 25.858,
+         "objective": "carry the beluga science into the state's lease decision",
+         "obstacle": "the decision finds nothing in it that justifies a supplement",
+         "entrance": "E3",
+         "entrance_why": "The same folder, open on the desk."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "director_gloss",
+         "carries_words": "the director",
+         "text_on_screen": "DIRECTOR, DIVISION OF OIL AND GAS",
+         "at_s": 24.666
+        },
+        {
+         "id": "folder_tag",
+         "carries_words": "whole comment",
+         "text_on_screen": "FISH AND GAME"
+        },
+        {
+         "id": "quote",
+         "carries_words": "strengthen future decisions",
+         "text_on_screen": "\"will strengthen future decisions\"",
+         "at_s": 26.851
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "creep",
+        "motivated_by": "The clip is the answer, so the lens creeps in while it closes.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The clipped comment is carried to page four in the next cut.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "clip snaps shut on the gathered cards",
+         "at_s": 25.858,
+         "why": "One answer closes over everything at once.",
+         "kind": "hit",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "the whole comment",
+       "hold": "holds 2.2 s on the clipped stack and the quote after whole"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 28.5,
+       "duration_s": 2.25,
+       "framing": "close",
+       "scene": "desk",
+       "purpose": "Lands the decision on page four: the stamp NO SUPPLEMENT beside the clipped comment, then lifts clear.",
+       "what_the_viewer_sees": "Low angle on page four headed THE DECISION, the clipped comment folder lying at its top right. On supplement a stamp drops, presses NO SUPPLEMENT in red, jolting the folder, and lifts clear in 0.2 s; under it TO THE FINAL BEST INTEREST FINDING lands and holds, all readable.",
+       "what_it_adds_beyond_the_words": "What a supplement would have been, a change to the final best interest finding, and that the comment is the thing it lands on.",
+       "action": {
+        "who": "stamp",
+        "verb": "presses NO SUPPLEMENT onto page four",
+        "peak_s": 29.334,
+        "peak_word": "supplement"
+       },
+       "characters": [
+        {
+         "cast_id": "comment",
+         "acts_on_words": "supplement",
+         "verb": "is jolted flat under the stamp's press",
+         "peak_s": 29.334,
+         "objective": "carry the beluga science into the state's lease decision",
+         "obstacle": "the decision finds nothing in it that justifies a supplement",
+         "entrance": "E3",
+         "entrance_why": "It lies on the page already, carried from the folder."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "page_head",
+         "carries_words": "justifies",
+         "text_on_screen": "THE DECISION"
+        },
+        {
+         "id": "stamp",
+         "carries_words": "no supplement",
+         "text_on_screen": "NO SUPPLEMENT"
+        },
+        {
+         "id": "gloss",
+         "carries_words": "supplement",
+         "text_on_screen": "TO THE FINAL BEST INTEREST FINDING",
+         "at_s": 29.684
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep",
+        "motivated_by": "The stamp is the answer to the hook, so the camera stays close and low on it.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The stamp is gone; the cut finds the clipped comment at the file shelf.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp press on paper",
+         "at_s": 29.334,
+         "why": "The decision lands, the hook is answered.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "no supplement"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The comment is retained and reviewed when the state drafts its next Cook Inlet finding.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "So it stays on file for review when the state drafts its next Cook Inlet finding.",
+     "start_s": 30.48,
+     "end_s": 35.09,
+     "accent_word": "file",
+     "accent_word_s": 31.402,
+     "claim_ids": [
+      "S01-C13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 30.75,
+       "duration_s": 1.5,
+       "framing": "wide",
+       "scene": "desk",
+       "purpose": "Files the clipped comment at eye level: it drops into the shelf box marked for the next finding.",
+       "what_the_viewer_sees": "Eye level at a file shelf of manila boxes; the open box at centre is labelled NEW BEST INTEREST FINDING. The clipped comment folder drops into it on file and settles with a small bounce.",
+       "what_it_adds_beyond_the_words": "That the next document is a new best interest finding, and that the comment is kept whole.",
+       "action": {
+        "who": "comment folder",
+        "verb": "drops into the box",
+        "peak_s": 31.402,
+        "peak_word": "file"
+       },
+       "characters": [
+        {
+         "cast_id": "comment",
+         "acts_on_words": "file",
+         "verb": "drops into the box",
+         "peak_s": 31.402,
+         "objective": "carry the beluga science into the state's lease decision",
+         "obstacle": "the decision finds nothing in it that justifies a supplement",
+         "entrance": "E3",
+         "entrance_why": "It falls in from the top of frame, already clipped."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "box_label",
+         "carries_words": "file",
+         "text_on_screen": "NEW BEST INTEREST FINDING"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "creep",
+        "motivated_by": "The drop needs a still frame to read as weight, so the camera barely creeps.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The comment is in the box; the cut moves in on the same box.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "folder drops into the box",
+         "at_s": 31.402,
+         "why": "The comment is kept.",
+         "kind": "drop",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "stays on file"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 32.25,
+       "duration_s": 4.25,
+       "framing": "medium",
+       "scene": "desk",
+       "purpose": "Closes the same box over the comment and holds the payoff: retained and reviewed for the next finding.",
+       "what_the_viewer_sees": "Closer on the same box at eye level, the folder's top inside. On drafts the lid comes down and closes the box over the comment; a tag on the lid reads RETAINED AND REVIEWED and the frame holds on the closed box and its label NEW BEST INTEREST FINDING.",
+       "what_it_adds_beyond_the_words": "The decision's own words for what happens to the comment, retained and reviewed, shut in one box.",
+       "action": {
+        "who": "box lid",
+        "verb": "closes over the comment",
+        "peak_s": 33.246,
+        "peak_word": "drafts"
+       },
+       "characters": [
+        {
+         "cast_id": "comment",
+         "acts_on_words": "drafts",
+         "verb": "is shut in the box under its lid",
+         "peak_s": 33.246,
+         "objective": "carry the beluga science into the state's lease decision",
+         "obstacle": "the decision finds nothing in it that justifies a supplement",
+         "entrance": "E3",
+         "entrance_why": "It is already in the box from the drop."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lid_tag",
+         "carries_words": "review",
+         "text_on_screen": "RETAINED AND REVIEWED",
+         "at_s": 33.446
+        },
+        {
+         "id": "box_label",
+         "carries_words": "finding",
+         "text_on_screen": "NEW BEST INTEREST FINDING"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "creep",
+        "motivated_by": "The box is the payoff, so the lens creeps toward it and holds.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The closed box holds to the last frame; the loop goes back to the water the comment came from.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "lid thump as the box closes",
+         "at_s": 33.246,
+         "why": "The comment is filed.",
+         "kind": "hit",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "its next Cook Inlet finding",
+       "hold": "payoff hold, 3.25 s on the closed box after the lid lands"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "as_i_figure",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "title": "As I Figure",
+  "bpm": 80.0,
+  "skip_s": 167.55,
+  "fade_s": 3.0,
+  "drop_at_s": 29.25,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.75,
+   1.5,
+   2.25,
+   3.0,
+   3.75,
+   4.5,
+   5.25,
+   6.0,
+   6.75,
+   7.5,
+   8.25,
+   9.0,
+   9.75,
+   10.5,
+   11.25,
+   12.0,
+   12.75,
+   13.5,
+   14.25,
+   15.0,
+   15.75,
+   16.5,
+   17.25,
+   18.0,
+   18.75,
+   19.5,
+   20.25,
+   21.0,
+   21.75,
+   22.5,
+   23.25,
+   24.0,
+   24.75,
+   25.5,
+   26.25,
+   27.0,
+   27.75,
+   28.5,
+   29.25,
+   30.0,
+   30.75,
+   31.5,
+   32.25,
+   33.0,
+   33.75,
+   34.5,
+   35.25,
+   36.0
+  ],
+  "downbeats": [
+   2.25,
+   5.25,
+   8.25,
+   11.25,
+   14.25,
+   17.25,
+   20.25,
+   23.25,
+   26.25,
+   29.25,
+   32.25,
+   35.25
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The closed box holds the comment that frame 0 introduced in the water: the film loops from the filed comment back to the beluga and the mooring that heard it."
+ },
+ "length_s": 36.5
+}

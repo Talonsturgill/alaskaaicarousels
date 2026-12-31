@@ -1,0 +1,63 @@
+{
+ "producer": "velocity-producer (script stage)",
+ "proposition": "Over 385,000 ground readings of soil moisture and thaw depth from Alaska and northwestern Canada now sit in one new dataset in Scientific Data, and the authors say it can check the airborne and satellite algorithms that map that land.",
+ "viewer": "An Alaskan on LinkedIn who lives on ground that thaws each summer and has never thought about how a satellite map of it gets checked.",
+ "payoff_frame": "A field probe in the tundra under a radar plane's track, the counter landing on 385,000 and the paper's December 30th publication stamp, open for anyone to read.",
+ "mandatories": [
+  "say 'a new dataset in Scientific Data', never the name SMALTv2",
+  "attribute S02-C04 and S02-C05 to the authors",
+  "never say AI or machine learning about this paper",
+  "no Alaska author names, no affiliation count"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "S02-C01",
+   "text": "Scientific Data published the SMALTv2 soil moisture and active layer thickness dataset paper online on December 30th, 2026, as article 2166.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "30 December 2026"
+  },
+  {
+   "id": "S02-C02",
+   "text": "The dataset holds over 385,000 soil moisture and active layer thickness observations from 18 field teams.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "over 385,000 soil moisture and active layer thickness observations from 18 field teams"
+  },
+  {
+   "id": "S02-C03",
+   "text": "Many of the observations coincide in space and time with NASA ABoVE airborne synthetic aperture radar acquisitions.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "Many observations are spatially and temporally coincident with ABoVE airborne synthetic aperture radar (SAR) acquisitions"
+  },
+  {
+   "id": "S02-C04",
+   "text": "The authors say the dataset enables calibration and validation of airborne and satellite remote sensing algorithms.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "enabling calibration and validation of airborne and satellite remote sensing algorithms"
+  },
+  {
+   "id": "S02-C05",
+   "text": "The authors say the dataset also supports parametrization of Earth system models.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "parametrization of Earth system models"
+  },
+  {
+   "id": "S02-C06",
+   "text": "The paper has 61 authors, led by Miles A. Moore and Elizabeth E. Hoy.",
+   "source_url": "https://api.crossref.org/works/10.1038/s41597-026-08314-9",
+   "quote": "Miles A. Moore, Elizabeth E. Hoy"
+  }
+ ],
+ "fact_check": {
+  "by": "nightly-fact-checker (out/2026-12-30/claims.json, claims_check PASS)",
+  "signed": [
+   "S02-C01",
+   "S02-C02",
+   "S02-C03",
+   "S02-C04",
+   "S02-C05",
+   "S02-C06"
+  ],
+  "open_flags": []
+ }
+}

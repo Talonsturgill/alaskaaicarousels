@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-30",
  "lane": "deck",
- "round": "brief",
- "attempt": 1,
+ "round": "plan",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "a2c01e550542943ecb2a09edb50e4706f689b9d1171cad1c0e591bb04b582031",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -18,9 +18,156 @@
    "round": "brief",
    "event": "init",
    "lane": "deck"
+  },
+  {
+   "at": "2026-12-31T07:16:42Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 18
+  },
+  {
+   "at": "2026-12-31T07:16:43Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2026-12-31T07:24:59Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "8be3aef53176b848c0c77b71ecba68e61f5778105a4303a51ce5cded45f3fb31",
+   "seconds": 35.09,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T07:49:03Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "0c5c7724bb969a60ea6b8e79f823d169c5d7650143861554146a01f075b228ed",
+   "scored_notes": 7
+  },
+  {
+   "at": "2026-12-31T07:49:20Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-31T07:53:07Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 11
+  },
+  {
+   "at": "2026-12-31T07:53:07Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 6
+  },
+  {
+   "at": "2026-12-31T07:53:08Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 9
+  },
+  {
+   "at": "2026-12-31T07:53:08Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 0
+  },
+  {
+   "at": "2026-12-31T07:58:29Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 26
+  },
+  {
+   "at": "2026-12-31T08:09:06Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "e3c3655def8b43752e683ea3b9eb4a764668dc21c05bbf53d69eb668f0ea55f2",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-31T08:09:17Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-31T08:15:36Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 1
+  },
+  {
+   "at": "2026-12-31T08:15:47Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 1
+  },
+  {
+   "at": "2026-12-31T08:16:01Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: stake and oil and gas are never spoken",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-31T08:16:01Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "stake and oil and gas are never spoken",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-31T08:16:23Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "6122d5c1a1ccd74d3606d8577004f78cb531a4cd09cd9fc9a75e74b3999b700d",
+   "seconds": 35.7,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T08:18:38Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: relock the same signed takes on their heard word times so captions and events sit on the spoken words (T1); no new take",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-31T08:18:38Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "relock the same signed takes on their heard word times so captions and events sit on the spoken words (T1); no new take",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-31T08:18:38Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "a2c01e550542943ecb2a09edb50e4706f689b9d1171cad1c0e591bb04b582031",
+   "seconds": 35.47,
+   "notes": []
   }
  ],
  "review_round": 0,
  "cuts": [],
- "panel": "full"
+ "panel": "full",
+ "voice_lines": 6,
+ "notes_plan_sha": "0c5c7724bb969a60ea6b8e79f823d169c5d7650143861554146a01f075b228ed",
+ "animatic_plan_sha": null,
+ "needs_replan": false,
+ "panel_done": true,
+ "director": "velocity-producer-1",
+ "debate_plan_sha": "e3c3655def8b43752e683ea3b9eb4a764668dc21c05bbf53d69eb668f0ea55f2",
+ "revoices": 2
 }

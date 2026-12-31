@@ -1,0 +1,49 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "Nobody got past second three because frame 0 is a beige box of grey placeholder lines on a brown desk. There is no face, no number and no motion, and the beluga, the one living thing in the story, is a grey hump on a print in the corner that you can't read at thumb speed. The first line names an agency and a 'lease decision' but never says what is at stake or for whom. Oil and gas is never said, and AI, the reason this account exists, does not come up until 11 seconds in. The swiper who did look closer saw RETAINED AND REVIEWED already printed on the tab at frame 0, which is the film's own ending, so there was no question left to wait for. Anyone still there sat through six seconds of 'not found' slips, then an answer that comes down to 'nothing changed', then a hold on the same image they swiped past at 0.0s, in a film that runs over the length limit.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "H1",
+   "where": "0.0s, frame 0, shot s1-a",
+   "evidence": "Read from /home/user/alaskaaicarousels/out/2026-12-30/room/stills/f0000.png. Frame 0 shows a tan file box holding a page of nine grey bars, a tag reading 'ADF&G / ONE TIMELY COMMENT', a tab reading 'RETAINED AND REVIEWED', and a print labelled 'ILLUSTRATIVE' whose content is a white-grey arc you can't recognise as a beluga. The bottom 22% of the frame (from about y 1500 down) is an empty dark band. Nothing moves until the lift at 1.071s.",
+   "note": "Frame 0 fails hook-test question 4. It has no face, no number and no motion, and its one big object is generic paperwork. With the sound off, nothing in it stops a thumb in the first quarter second. The only image tied to the stake, the beluga print, can't be read at this size."
+  },
+  {
+   "id": "s2",
+   "rubric": "H5",
+   "where": "0.0s to 1.4s (f0000, f0040) against 32.27s to 36.6s, shot s6-b",
+   "evidence": "f0000.png already shows the tab 'RETAINED AND REVIEWED' standing behind the box. The plan's payoff beat s6-b says that on 'next' (33.737s) 'the tab behind the stack rises, RETAINED AND REVIEWED'. f1030.png (34.33s) and f1097.png (36.57s) show the same tab in the same place as f0000. hook_question: 'What did one beluga science comment change in the state's Cook Inlet lease decision?'",
+   "note": "The answer to the hook is printed on screen at frame 0, before the question is even asked, so there is nothing left to wait for. The payoff's one action, the tab rising, shows the viewer nothing they didn't see in the first second. The loop is bought by spoiling the ending."
+  },
+  {
+   "id": "s3",
+   "rubric": "S3",
+   "where": "0.15s to 5.33s, line l1, and the script as a whole",
+   "evidence": "l1: 'One Fish and Game comment carried Cook Inlet beluga science into a state lease decision.' None of the six lines names who gains or loses. 'Oil and gas' is never spoken (it shows only as small header type on the decision page in f0150.png). l5 resolves the hook with 'justifies no supplement' and l6 with 'stays on file for review'.",
+   "note": "Hook-test question 2 (why would an Alaskan care, in a sentence that names a stake) has no answer in the first 3s or later. The question the film opens resolves to a procedural non-event, so the viewer has no reason to stay for the answer."
+  },
+  {
+   "id": "s4",
+   "rubric": "P8",
+   "where": "20.27s to 24.3s, shots s4-b and s4-c",
+   "evidence": "s4-b: 'Manila search slips on twine land one per word: AI on \"AI\", MACHINE LEARNING on \"machine\", each with NOT FOUND in red.' s4-c: 'Close on the lowest slip as it lands on \"deep\": DEEP LEARNING, NOT FOUND'. Both actions read 'lands with NOT FOUND'. This comes after s4-a's 3.0s lens sweep over four pages of grey bars (f0560.png). Line l4 runs 6.72s, the longest line in the film.",
+   "note": "Three cuts in a row repeat one beat, 'this word is absent', with the same prop and the same red stamp, and only the size changes. The longest line in the film is spent on an absence, right in the middle where the playbook expects a re-engagement turn."
+  },
+  {
+   "id": "s5",
+   "rubric": "P7",
+   "where": "29.33s to 29.5s, shot s5-b, the hook's answer",
+   "evidence": "Read from /home/user/alaskaaicarousels/out/2026-12-30/room/stills/f0885.png (29.5s, 0.17s after the stamp's peak at 29.334s). The dark stamp block covers the top of 'NO SUPPLEMENT', so only the lower part of the letters shows under its edge. 'Decision' and the line bars are partly hidden behind the handle. This is the only frame in the index between 29.334s and the cut at 30.77s.",
+   "note": "On the frame that answers the hook, the answer is hidden under the prop that delivers it. From this index I can't tell how long the stamp face stays readable before the cut at 30.77s. A muted viewer at this moment reads the stamp, not the decision."
+  },
+  {
+   "id": "s6",
+   "rubric": "L3",
+   "where": "whole film, 0.0s to 36.6s",
+   "evidence": "scene_plan length_s 36.6. The voice ends at 35.09 (voice_timing length_s). hook_answered_at_s 29.334.",
+   "note": "The runtime is over the L3 default range of 20 to 35s, and 7.3s of it comes after the hook has been answered."
+  }
+ ]
+}

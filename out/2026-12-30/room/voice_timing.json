@@ -1,0 +1,857 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "a2c01e550542943ecb2a09edb50e4706f689b9d1171cad1c0e591bb04b582031",
+ "locked_utc": "2026-12-31T08:18:38Z",
+ "voice": "Sulafat",
+ "narration_sha256": "bd712054ffbeeb49cfa114a0f321dc53a987ae4ef19402f8341875f7b41fbbb0",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.55
+ ],
+ "takes_sha256": "6d067bb6a4e8ec87abe6054e8040629c7fa9949576ec1298847b06e1f4cc64e3",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One comment put endangered Cook Inlet belugas in front of a state oil and gas lease decision.",
+   "start_s": 0.15,
+   "end_s": 5.21,
+   "take": "l1_v4.wav",
+   "seconds": 5.79
+  },
+  {
+   "index": 1,
+   "text": "So the decision lists fifteen publications cited in it, from journal papers to a federal review.",
+   "start_s": 6.24,
+   "end_s": 11.46,
+   "take": "l2.wav",
+   "seconds": 5.44
+  },
+  {
+   "index": 2,
+   "text": "Yet one describes an open source deep learning framework built to hear endangered beluga whales.",
+   "start_s": 11.98,
+   "end_s": 17.1,
+   "take": "l3_v2.wav",
+   "seconds": 5.38
+  },
+  {
+   "index": 3,
+   "text": "Still, you can read all four pages and not find the words AI, machine learning or deep learning.",
+   "start_s": 17.66,
+   "end_s": 24.16,
+   "take": "l4_v3.wav",
+   "seconds": 6.72
+  },
+  {
+   "index": 4,
+   "text": "Instead the director wrote that the whole comment will strengthen future decisions, but justifies no supplement.",
+   "start_s": 24.68,
+   "end_s": 30.28,
+   "take": "l5.wav",
+   "seconds": 5.86
+  },
+  {
+   "index": 5,
+   "text": "So it stays on file for review when the state drafts its next Cook Inlet finding.",
+   "start_s": 31.09,
+   "end_s": 35.47,
+   "take": "l6_v3.wav",
+   "seconds": 4.61
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.39,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "comment",
+   "norm": "comment",
+   "start_s": 0.39,
+   "end_s": 0.83,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "put",
+   "norm": "put",
+   "start_s": 0.83,
+   "end_s": 1.07,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "endangered",
+   "norm": "endangered",
+   "start_s": 1.07,
+   "end_s": 1.61,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "Cook",
+   "norm": "cook",
+   "start_s": 1.61,
+   "end_s": 1.95,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "Inlet",
+   "norm": "inlet",
+   "start_s": 1.95,
+   "end_s": 2.33,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "belugas",
+   "norm": "belugas",
+   "start_s": 2.33,
+   "end_s": 2.85,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 2.85,
+   "end_s": 2.99,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "front",
+   "norm": "front",
+   "start_s": 2.99,
+   "end_s": 3.27,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 3.27,
+   "end_s": 3.41,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 3.41,
+   "end_s": 3.51,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 3.51,
+   "end_s": 3.79,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "oil",
+   "norm": "oil",
+   "start_s": 3.79,
+   "end_s": 4.09,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 4.09,
+   "end_s": 4.31,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "gas",
+   "norm": "gas",
+   "start_s": 4.31,
+   "end_s": 4.53,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "lease",
+   "norm": "lease",
+   "start_s": 4.53,
+   "end_s": 4.79,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "decision",
+   "norm": "decision",
+   "start_s": 4.79,
+   "end_s": 5.21,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 6.24,
+   "end_s": 6.42,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.42,
+   "end_s": 6.58,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "decision",
+   "norm": "decision",
+   "start_s": 6.58,
+   "end_s": 7.0,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "lists",
+   "norm": "lists",
+   "start_s": 7.0,
+   "end_s": 7.32,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "fifteen",
+   "norm": "fifteen",
+   "start_s": 7.32,
+   "end_s": 7.84,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "publications",
+   "norm": "publications",
+   "start_s": 7.84,
+   "end_s": 8.38,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "cited",
+   "norm": "cited",
+   "start_s": 8.38,
+   "end_s": 8.94,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 8.94,
+   "end_s": 9.16,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 9.16,
+   "end_s": 9.34,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 9.54,
+   "end_s": 9.64,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "journal",
+   "norm": "journal",
+   "start_s": 9.64,
+   "end_s": 9.96,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "papers",
+   "norm": "papers",
+   "start_s": 9.96,
+   "end_s": 10.32,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 10.32,
+   "end_s": 10.66,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 10.66,
+   "end_s": 10.76,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 10.76,
+   "end_s": 11.06,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 11.06,
+   "end_s": 11.46,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 11.98,
+   "end_s": 12.14,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 12.14,
+   "end_s": 12.44,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "describes",
+   "norm": "describes",
+   "start_s": 12.44,
+   "end_s": 12.88,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 12.88,
+   "end_s": 13.1,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "open",
+   "norm": "open",
+   "start_s": 13.1,
+   "end_s": 13.42,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "source",
+   "norm": "source",
+   "start_s": 13.42,
+   "end_s": 13.78,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "deep",
+   "norm": "deep",
+   "start_s": 13.78,
+   "end_s": 14.1,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "learning",
+   "norm": "learning",
+   "start_s": 14.1,
+   "end_s": 14.38,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "framework",
+   "norm": "framework",
+   "start_s": 14.38,
+   "end_s": 14.9,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "built",
+   "norm": "built",
+   "start_s": 14.9,
+   "end_s": 15.3,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 15.3,
+   "end_s": 15.54,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "hear",
+   "norm": "hear",
+   "start_s": 15.54,
+   "end_s": 15.7,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "endangered",
+   "norm": "endangered",
+   "start_s": 15.7,
+   "end_s": 16.24,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "beluga",
+   "norm": "beluga",
+   "start_s": 16.24,
+   "end_s": 16.78,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "whales",
+   "norm": "whales",
+   "start_s": 16.78,
+   "end_s": 17.1,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 17.66,
+   "end_s": 18.02,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 18.38,
+   "end_s": 18.6,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 18.6,
+   "end_s": 18.78,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "read",
+   "norm": "read",
+   "start_s": 18.78,
+   "end_s": 19.0,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 19.0,
+   "end_s": 19.3,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 19.3,
+   "end_s": 19.72,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "pages",
+   "norm": "pages",
+   "start_s": 19.72,
+   "end_s": 20.22,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 20.22,
+   "end_s": 20.66,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 20.66,
+   "end_s": 21.02,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "find",
+   "norm": "find",
+   "start_s": 21.02,
+   "end_s": 21.26,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 21.26,
+   "end_s": 21.4,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "words",
+   "norm": "words",
+   "start_s": 21.4,
+   "end_s": 21.64,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 21.64,
+   "end_s": 22.16,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "machine",
+   "norm": "machine",
+   "start_s": 22.54,
+   "end_s": 22.82,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "learning",
+   "norm": "learning",
+   "start_s": 22.82,
+   "end_s": 23.28,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 23.28,
+   "end_s": 23.58,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "deep",
+   "norm": "deep",
+   "start_s": 23.58,
+   "end_s": 23.84,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "learning",
+   "norm": "learning",
+   "start_s": 23.84,
+   "end_s": 24.16,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "Instead",
+   "norm": "instead",
+   "start_s": 24.68,
+   "end_s": 25.04,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 25.04,
+   "end_s": 25.42,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "director",
+   "norm": "director",
+   "start_s": 25.42,
+   "end_s": 25.7,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "wrote",
+   "norm": "wrote",
+   "start_s": 25.7,
+   "end_s": 26.0,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 26.0,
+   "end_s": 26.2,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.2,
+   "end_s": 26.34,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "whole",
+   "norm": "whole",
+   "start_s": 26.34,
+   "end_s": 26.58,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "comment",
+   "norm": "comment",
+   "start_s": 26.58,
+   "end_s": 27.04,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "will",
+   "norm": "will",
+   "start_s": 27.04,
+   "end_s": 27.26,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "strengthen",
+   "norm": "strengthen",
+   "start_s": 27.26,
+   "end_s": 27.76,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "future",
+   "norm": "future",
+   "start_s": 27.76,
+   "end_s": 28.12,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "decisions",
+   "norm": "decisions",
+   "start_s": 28.12,
+   "end_s": 28.72,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "but",
+   "norm": "but",
+   "start_s": 28.98,
+   "end_s": 29.08,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "justifies",
+   "norm": "justifies",
+   "start_s": 29.08,
+   "end_s": 29.58,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 29.58,
+   "end_s": 29.9,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "supplement",
+   "norm": "supplement",
+   "start_s": 29.9,
+   "end_s": 30.28,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 31.09,
+   "end_s": 31.25,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 31.25,
+   "end_s": 31.39,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "stays",
+   "norm": "stays",
+   "start_s": 31.39,
+   "end_s": 31.69,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 31.69,
+   "end_s": 31.93,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "file",
+   "norm": "file",
+   "start_s": 31.93,
+   "end_s": 32.29,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 32.29,
+   "end_s": 32.55,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 32.55,
+   "end_s": 32.97,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "when",
+   "norm": "when",
+   "start_s": 32.97,
+   "end_s": 33.25,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 33.25,
+   "end_s": 33.37,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 33.37,
+   "end_s": 33.61,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "drafts",
+   "norm": "drafts",
+   "start_s": 33.61,
+   "end_s": 34.03,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 34.03,
+   "end_s": 34.15,
+   "line": 5,
+   "i": 93
+  },
+  {
+   "w": "next",
+   "norm": "next",
+   "start_s": 34.15,
+   "end_s": 34.49,
+   "line": 5,
+   "i": 94
+  },
+  {
+   "w": "Cook",
+   "norm": "cook",
+   "start_s": 34.49,
+   "end_s": 34.83,
+   "line": 5,
+   "i": 95
+  },
+  {
+   "w": "Inlet",
+   "norm": "inlet",
+   "start_s": 34.83,
+   "end_s": 35.11,
+   "line": 5,
+   "i": 96
+  },
+  {
+   "w": "finding",
+   "norm": "finding",
+   "start_s": 35.11,
+   "end_s": 35.47,
+   "line": 5,
+   "i": 97
+  }
+ ],
+ "length_s": 35.47
+}

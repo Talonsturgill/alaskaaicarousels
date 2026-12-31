@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#DAD8D1}
+#grain{opacity:.05}
+#copy{left:80px;top:150px;width:690px;height:240px;font-size:58px;line-height:1.12;color:#2A2622}
+#sus{left:0;top:0;font-size:20px;line-height:20px;letter-spacing:.08em;color:#4E4C47;white-space:nowrap}
+#lead{position:absolute;left:0;top:0;z-index:5;overflow:visible}
+#polaris{position:absolute;left:0;top:1288px;z-index:6;overflow:visible}
+</style></head>
+<body data-breather data-ink='[{"hex":"#FFC72C","means":"the brand Polaris glyph by the counter","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t disp" id="copy" data-copy="headline">The paper's title calls<br>them endangered.<br>Its title sets them<br>in complex soundscapes.</div>
+<div class="t mon" id="sus" data-copy="label_place">MOUNT SUSITNA</div>
+<svg id="lead" width="1080" height="1350"><line id="leadl" stroke="#4E4C47" stroke-width="1"/></svg>
+<div class="fx light" data-decorative><div class="abs mon counter" id="ctr">05 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<svg id="polaris" width="24" height="24"><path id="pstar" fill="#FFC72C"/></svg>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script type="module">
+/* SLIDE 05, BREATHER. Cook Inlet at noon from the Anchorage shore, painted
+ * as a watercolour multiplane. Camera at 10 m eye height, heading 300 true,
+ * horizontal fov 30, f = 2015 px. Mount Susitna (gazetteer 61.4729 N,
+ * 150.7365 W) sits on bearing 302.8 at 52.8 km: x = 540 + 2015 tan 2.8 deg
+ * = 639; 1,340 m less 0.22 km of curvature drop = 1.12 km, so the summit
+ * stands 43 px above the horizon at y 760, the whole massif about 566 px
+ * wide. The low sun (5.6 deg, due south) is out of frame left, so every pan
+ * takes an apricot edge on its left and a blue-gray lee on its right. */
+const $ = id => document.getElementById(id);
+const SEED = 14906;
+const HZ = 760, SUM = [639, 717];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText($('copy'), { min: 52, max: 60, maxLines: 4, authored: true });
+  AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
+  const CH = await import('@@ASSETS@@/js/akchain.js');
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  const rnd = AK.rng(SEED);
+  const art = $('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  // a wobbled outline: every edge subdivided and pushed by noise, the way a
+  // loaded brush never runs a ruled line
+  const wob = (pts, amp, step, s) => {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+      for (let k = 0; k < n; k++) {
+        const t = k / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+        out.push([x + AK.simplex2(x * 0.03 + s, y * 0.03) * amp, y + AK.simplex2(y * 0.03 - s, x * 0.03 + 7) * amp]);
+      }
+    }
+    return out;
+  };
+  const path = (pts) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); };
+  // one wash: three thin layers with drifting edges, then pigment pooled at the rim
+  const wash = (pts, color, alpha, o = {}) => {
+    const layers = o.layers || 3, amp = o.amp || 2.2;
+    for (let l = 0; l < layers; l++) {
+      cx.save(); cx.globalAlpha = alpha / layers * 1.6; cx.fillStyle = color;
+      path(wob(pts, amp, 9, SEED * 0.01 + l * 3.1)); cx.fill(); cx.restore();
+    }
+    if (o.rim !== false) {
+      cx.save(); cx.globalAlpha = Math.min(1, alpha * 0.55); cx.strokeStyle = o.rim || color; cx.lineWidth = 1.5;
+      cx.filter = 'blur(0.6px)'; path(wob(pts, amp * 0.6, 9, SEED * 0.01 + 1.7)); cx.stroke(); cx.restore();
+    }
+  };
+
+  /* 1. the noon sky, wet in wet: the ground wash, then soft bleeds laid
+   * into it while it is still wet (two passes, blur 18 px) */
+  const sky = cx.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, '#C9CDCB'); sky.addColorStop(0.55, '#D9D9D3'); sky.addColorStop(1, '#E9E4DA');
+  cx.fillStyle = sky; cx.fillRect(0, 0, 1080, HZ + 2);
+  for (let pass = 0; pass < 2; pass++) {
+    cx.save(); cx.filter = 'blur(18px)';
+    for (let i = 0; i < 7; i++) {
+      const x = rnd() * 1180 - 50, y = 40 + rnd() * 560, w = 260 + rnd() * 380, h = 30 + rnd() * 60;
+      cx.globalAlpha = 0.10 + rnd() * 0.08;
+      cx.fillStyle = pass ? '#EFEBE2' : '#BFC4C3';
+      cx.beginPath(); cx.ellipse(x, y, w / 2, h / 2, (rnd() - 0.5) * 0.08, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  }
+  // a warm band low over the far shore, the light coming off the snow
+  const glow = cx.createLinearGradient(0, HZ - 120, 0, HZ);
+  glow.addColorStop(0, 'rgba(240,226,204,0)'); glow.addColorStop(1, 'rgba(240,226,204,0.55)');
+  cx.fillStyle = glow; cx.fillRect(0, HZ - 120, 1080, 120);
+
+  /* 2. Mount Susitna in aerial perspective. The Sleeping Lady's long low
+   * profile, hand-specified [design] to the computed span and summit, in
+   * the ridge colour lifted 60 percent toward the sky (contrast 0.35). */
+  const prof = [[230, 0], [280, 3], [318, 9], [352, 13], [384, 15], [410, 21], [436, 24], [462, 22], [490, 25], [520, 29], [552, 31], [580, 33], [606, 37], [624, 41], [639, 43], [652, 41], [672, 38], [698, 34], [724, 30], [752, 24], [782, 17], [812, 9], [840, 3], [880, 0]];
+  const ridge = prof.map(([x, h]) => [x, HZ - h + AK.simplex2(x * 0.05, 3) * (h > 6 ? 1.2 : 0.4)]);
+  ridge[14] = [SUM[0], SUM[1]];
+  const mount = [[200, HZ + 1], ...ridge, [910, HZ + 1]];
+  wash(mount, '#BDBCB5', 0.9, { amp: 0.8, rim: '#A7A69F' });
+  // snow fields on the lit (south, left) flanks, and gullies on the lee
+  cx.save(); path(mount); cx.clip();
+  for (let i = 0; i < 26; i++) {
+    const x = 300 + rnd() * 520, top = HZ - 40;
+    cx.globalAlpha = 0.08 + rnd() * 0.1; cx.filter = 'blur(1px)';
+    cx.strokeStyle = x < SUM[0] ? '#EEECE6' : '#A9A8A1'; cx.lineWidth = 2 + rnd() * 3;
+    cx.beginPath(); cx.moveTo(x, top); cx.quadraticCurveTo(x + 6 + rnd() * 10, HZ - 14, x + 14 + rnd() * 16, HZ + 2); cx.stroke();
+  }
+  cx.restore();
+  // the far shore: a thin low line of land and forest under the whole range
+  const shore = [[-10, HZ + 1]];
+  for (let x = -10; x <= 1090; x += 12) shore.push([x, HZ - 2.5 - (AK.fbm2(x * 0.01, 1, { octaves: 3 }) + 1) * 2.2]);
+  shore.push([1090, HZ + 2], [-10, HZ + 2]);
+  wash(shore, '#9E9C93', 0.85, { amp: 0.4, rim: '#8E8C84' });
+
+  /* 3. the inlet: silt water under a pale sky, lighter at the horizon where
+   * it mirrors the snow light, with fine horizontal wash streaks */
+  const wat = cx.createLinearGradient(0, HZ, 0, 1350);
+  wat.addColorStop(0, '#A8A69D'); wat.addColorStop(0.18, '#8E8B81'); wat.addColorStop(0.5, '#7A766C'); wat.addColorStop(1, '#6E6A60');
+  cx.fillStyle = wat; cx.fillRect(0, HZ + 1, 1080, 1350 - HZ);
+  cx.save(); cx.filter = 'blur(10px)';
+  for (let i = 0; i < 16; i++) {
+    const y = HZ + 20 + Math.pow(rnd(), 1.3) * 560, w = 300 + rnd() * 700;
+    cx.globalAlpha = 0.07 + rnd() * 0.07; cx.fillStyle = rnd() < 0.5 ? '#B4B1A7' : '#5F5B52';
+    cx.beginPath(); cx.ellipse(rnd() * 1080, y, w / 2, 6 + (y - HZ) * 0.04, 0, 0, Math.PI * 2); cx.fill();
+  }
+  cx.restore();
+  for (let i = 0; i < 240; i++) {
+    const t = rnd(), y = HZ + 4 + Math.pow(t, 1.6) * 590;
+    const len = 30 + (y - HZ) * (0.4 + rnd() * 0.9), x = rnd() * 1080;
+    cx.globalAlpha = 0.08 + rnd() * 0.12;
+    cx.strokeStyle = rnd() < 0.55 ? '#C9C7BE' : '#5E5A51';
+    cx.lineWidth = 0.6 + (y - HZ) / 260;
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + len, y + (rnd() - 0.5) * 1.2); cx.stroke();
+  }
+  cx.globalAlpha = 1;
+
+  /* 4. ice pans: a slab with a lit top wash, a 3 px apricot south edge on
+   * the left, a blue-gray lee face on the right, and a cast wash onto the
+   * water. Size and thickness shrink toward the horizon. */
+  const pan = (cxp, cyp, w, o = {}) => {
+    const sc = (cyp - HZ) / 600, h = w * (0.2 + sc * 0.24), th = Math.max(1.5, w * 0.05 * (0.4 + sc));
+    const n = 28, top = [], ph = rnd() * 9, rot = (rnd() - 0.5) * 0.25;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      // broken floe edges: low-frequency lobes plus a few sharp bites
+      let r = 0.88 + AK.fbm2(Math.cos(a) * 0.9 + ph, Math.sin(a) * 0.9, { octaves: 2 }) * 0.26;
+      const ex = Math.cos(a) * w / 2 * r, ey = Math.sin(a) * h / 2 * r;
+      top.push([cxp + ex * Math.cos(rot) - ey * Math.sin(rot) * 0.3, cyp + ey + ex * Math.sin(rot) * 0.12]);
+    }
+    wash(top.map(([x, y]) => [x + th * 1.6, y + th * 1.9]), '#57534B', 0.3, { rim: false, amp: 1.2 });
+    // a slush rim at the waterline, grey and soft
+    cx.save(); cx.filter = 'blur(' + (0.8 + sc * 1.5).toFixed(1) + 'px)'; cx.globalAlpha = 0.5; cx.strokeStyle = '#B4B5AE'; cx.lineWidth = 1 + sc * 3;
+    path(top.map(([x, y]) => [x + th * 0.2, y + th * 1.1])); cx.stroke(); cx.restore();
+    wash(top.map(([x, y]) => [x + th * 0.35, y + th]), '#8E9590', 0.95, { amp: 0.6, rim: '#7D8480' });
+    wash(top, '#E4E6E2', 0.97, { amp: 0.7, rim: '#C9CDC9' });
+    // a cold hollow on the top, away from the sun
+    cx.save(); path(top); cx.clip();
+    const hg = cx.createLinearGradient(cxp - w / 2, 0, cxp + w / 2, 0);
+    hg.addColorStop(0, 'rgba(255,246,232,0.25)'); hg.addColorStop(1, 'rgba(160,172,174,0.28)');
+    cx.fillStyle = hg; cx.fillRect(cxp - w, cyp - h, w * 2, h * 2); cx.restore();
+    // Cook Inlet pan ice: silt frozen into the floe as tan-gray stains, and
+    // a raised rim where the pans grind each other, lit on the sun side
+    cx.save(); path(top); cx.clip();
+    for (let i = 0; i < 5; i++) {
+      const sx = cxp + (rnd() - 0.5) * w * 0.7, sy = cyp + (rnd() - 0.5) * h * 0.6;
+      cx.globalAlpha = 0.10 + rnd() * 0.12; cx.fillStyle = rnd() < 0.6 ? '#A3967F' : '#8E8471';
+      cx.filter = 'blur(' + (1 + w / 80).toFixed(1) + 'px)';
+      cx.beginPath(); cx.ellipse(sx, sy, w * (0.08 + rnd() * 0.16), h * (0.08 + rnd() * 0.14), rnd() * 3, 0, Math.PI * 2); cx.fill();
+    }
+    cx.filter = 'none';
+    const inset = top.map(([x, y]) => [cxp + (x - cxp) * 0.86, cyp + (y - cyp) * 0.8 + th * 0.2]);
+    cx.globalAlpha = 0.22; cx.strokeStyle = '#9CA4A2'; cx.lineWidth = Math.max(1, w / 45); cx.filter = 'blur(' + (0.6 + w / 120).toFixed(1) + 'px)';
+    path(inset); cx.stroke(); cx.filter = 'none';
+    cx.globalAlpha = 0.6; cx.strokeStyle = '#F7F6F1'; cx.lineWidth = Math.max(1, w / 60);
+    path(top.map(([x, y]) => [cxp + (x - cxp) * 0.93, cyp + (y - cyp) * 0.9])); cx.stroke();
+    cx.restore();
+    // the apricot edge along the sunward arc of the rim, in perimeter order
+    cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = o.edge || Math.max(1, Math.min(3, w / 55)); cx.lineCap = 'round'; cx.lineJoin = 'round';
+    cx.globalAlpha = 0.85; cx.beginPath();
+    const k0 = Math.round(n * 0.30), k1 = Math.round(n * 0.62);
+    for (let k = k0; k <= k1; k++) { const q = top[k % n]; k === k0 ? cx.moveTo(q[0], q[1]) : cx.lineTo(q[0], q[1]); }
+    cx.stroke(); cx.restore();
+    return top;
+  };
+  // the mid pans keep clear of the whale's water (x 200 to 700, y 850 to 960)
+  const mids = [[720, 806, 70], [902, 822, 96], [150, 832, 118], [520, 812, 62], [990, 880, 140], [110, 985, 116], [845, 968, 196], [725, 1036, 116]];
+  mids.forEach(([x, y, w], i) => {
+    pan(x, y, w);
+    // rafting: on the bigger pans a second plate has ridden up over the first
+    if (w > 110 && i % 2 === 1) pan(x + w * 0.2, y - w * 0.035, w * 0.52);
+  });
+
+  /* 5. the beluga surfacing, head to the left, travelling left: a long low
+   * white back about 410 px long, no fin, the low dorsal ridge on its rear
+   * half, a wet highlight from the sun on the left, the waterline in foam,
+   * a bow wave at the head, a V of wake opening behind, and the breath
+   * hanging above the blowhole in the cold air. */
+  const B0 = 232, B1 = 642, BY = 922, BL = B1 - B0;
+  // the wake: two arms opening to the right behind the animal, lighter water
+  // and broken foam, fading with distance
+  for (const sg of [-1, 1]) {
+    for (let k = 0; k < 26; k++) {
+      const t = k / 25, x = B0 + BL * 0.35 + t * 360, y = BY + 3 + sg * (2 + t * (sg > 0 ? 26 : 9));
+      cx.save(); cx.globalAlpha = (0.32 - t * 0.26) * (0.6 + rnd() * 0.4); cx.fillStyle = '#E7E7E1'; cx.filter = 'blur(' + (0.6 + t * 1.4).toFixed(1) + 'px)';
+      cx.beginPath(); cx.ellipse(x + (rnd() - 0.5) * 8, y, 6 + t * 10 + rnd() * 6, 1.2 + t * 1.4, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+    }
+  }
+  // the smooth slick of water it leaves, darker and glassy, between the arms
+  cx.save(); cx.globalAlpha = 0.22; cx.fillStyle = '#5C584F'; cx.filter = 'blur(3px)';
+  cx.beginPath(); cx.moveTo(B0 + BL * 0.5, BY + 4); cx.lineTo(B1 + 330, BY + 6); cx.lineTo(B1 + 330, BY + 26); cx.closePath(); cx.fill(); cx.restore();
+  // rings pushed out ahead of the head
+  cx.save(); cx.filter = 'blur(1px)';
+  for (let k = 0; k < 3; k++) {
+    cx.globalAlpha = 0.22 - k * 0.06; cx.strokeStyle = k % 2 ? '#5A564D' : '#CFCDC4'; cx.lineWidth = 1.8 - k * 0.4;
+    cx.beginPath(); cx.ellipse(B0 + 30 - k * 10, BY + 4 + k, 70 + k * 30, 6 + k * 2.6, 0, Math.PI * 0.5, Math.PI * 1.5); cx.stroke();
+  }
+  cx.restore();
+  // the profile: melon, the blowhole dip, the broad back, and the dorsal
+  // ridge's low serrated crest sloping away to the right
+  const hof = t => 15 * Math.exp(-Math.pow((t - 0.08) / 0.07, 2)) + 50 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, t))), 0.5) * (1 - 0.34 * t)
+    - 3.5 * Math.exp(-Math.pow((t - 0.2) / 0.03, 2));
+  const back = [];
+  for (let i = 0; i <= 90; i++) { const t = i / 90; back.push([B0 + BL * t, BY - hof(t)]); }
+  // its reflection, broken by the chop
+  cx.save(); cx.globalAlpha = 0.3; cx.filter = 'blur(2px)';
+  for (let y = 0; y < 30; y += 3) {
+    cx.fillStyle = '#E6E8E3';
+    const t0 = 0.04 + rnd() * 0.1, t1 = 0.86 - rnd() * 0.2;
+    cx.fillRect(B0 + BL * t0 + (rnd() - 0.5) * 10, BY + 5 + y, BL * (t1 - t0) * (1 - y / 38), 2);
+  }
+  cx.restore();
+  const body = [...back, [B1, BY + 3], [B0, BY + 3]];
+  cx.save(); path(body); cx.clip();
+  const bg = cx.createLinearGradient(0, BY - 56, 0, BY + 3);
+  bg.addColorStop(0, '#FAFAF6'); bg.addColorStop(0.45, '#EEF1EC'); bg.addColorStop(0.8, '#C2C7C1'); bg.addColorStop(1, '#9EA39D');
+  cx.fillStyle = bg; cx.fillRect(B0 - 4, BY - 60, BL + 8, 64);
+  const side = cx.createLinearGradient(B0, 0, B1, 0);
+  side.addColorStop(0, 'rgba(252,226,196,0.42)'); side.addColorStop(0.3, 'rgba(252,226,196,0.06)'); side.addColorStop(1, 'rgba(110,118,116,0.42)');
+  cx.fillStyle = side; cx.fillRect(B0 - 4, BY - 60, BL + 8, 64);
+  // the dorsal ridge: a low, slightly serrated crest on the rear half, lit on its sun face
+  for (let i = 0; i < 26; i++) {
+    const t = 0.5 + i * 0.012, x = B0 + BL * t, y = BY - hof(t);
+    cx.globalAlpha = 0.5; cx.fillStyle = '#9EA49F'; cx.beginPath(); cx.ellipse(x + 2, y + 3.2, 3.2, 1.3, 0.1, 0, Math.PI * 2); cx.fill();
+    cx.globalAlpha = 0.8; cx.fillStyle = '#FFFFFB'; cx.beginPath(); cx.ellipse(x - 1, y + 1.3, 2.2, 0.9, 0.1, 0, Math.PI * 2); cx.fill();
+  }
+  // skin: old scars and creases
+  cx.globalAlpha = 0.18; cx.strokeStyle = '#8A908B'; cx.lineWidth = 0.9;
+  for (let k = 0; k < 12; k++) { const x = B0 + 60 + rnd() * 280; cx.beginPath(); cx.moveTo(x, BY - hof((x - B0) / BL) + 6); cx.lineTo(x + 8 + rnd() * 14, BY - 3); cx.stroke(); }
+  // the blowhole crescent on the crown
+  cx.globalAlpha = 0.55; cx.strokeStyle = '#6E736F'; cx.lineWidth = 1.6;
+  const bhx = B0 + BL * 0.2, bhy = BY - hof(0.2) + 3;
+  cx.beginPath(); cx.ellipse(bhx, bhy, 6, 2, 0, Math.PI * 0.05, Math.PI * 0.95); cx.stroke();
+  cx.restore();
+  // the wet highlight along the crest, broad and bright on the sun side
+  cx.save(); cx.lineCap = 'round';
+  cx.strokeStyle = 'rgba(255,252,244,0.55)'; cx.lineWidth = 5; cx.filter = 'blur(2px)';
+  cx.beginPath(); back.slice(4, 46).forEach((p, i) => i ? cx.lineTo(p[0], p[1] + 5) : cx.moveTo(p[0], p[1] + 5)); cx.stroke();
+  cx.strokeStyle = 'rgba(255,255,252,0.95)'; cx.lineWidth = 1.6; cx.filter = 'blur(0.4px)';
+  cx.beginPath(); back.slice(6, 38).forEach((p, i) => i ? cx.lineTo(p[0], p[1] + 2) : cx.moveTo(p[0], p[1] + 2)); cx.stroke();
+  cx.restore();
+  // the waterline: dark wet foot, then foam broken along it, piled at the bow
+  cx.save(); cx.filter = 'blur(1.4px)'; cx.globalAlpha = 0.6; cx.fillStyle = '#3E3A33';
+  cx.beginPath(); cx.ellipse(B0 + BL / 2, BY + 3, BL / 2 + 6, 3.2, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+  for (let k = 0; k < 46; k++) {
+    const t = Math.pow(rnd(), 2.2), x = B0 - 18 + t * (BL + 40), bow = x < B0 + 40 ? 1 : 0;
+    const r = (bow ? 2.5 + rnd() * 4 : 0.9 + rnd() * 1.8) * (1 - t * 0.5);
+    cx.save(); cx.globalAlpha = (bow ? 0.6 : 0.35) + rnd() * 0.3; cx.filter = 'blur(0.5px)'; cx.fillStyle = rnd() < 0.8 ? '#F4F5F0' : '#C9CBC4';
+    cx.beginPath(); cx.ellipse(x, BY + 2 - (bow ? rnd() * 7 : rnd() * 2), r * 1.6, r * 0.6, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+  }
+  // the breath: vapour above the blowhole, drifting downwind to the right
+  // a beluga's blow is low and bushy, a puff that spreads and drifts, never a jet
+  for (let k = 0; k < 22; k++) {
+    const t = k / 21, x = bhx + 6 + t * 30 + (rnd() - 0.5) * 22 * (0.4 + t), y = bhy - 6 - t * 34 + (rnd() - 0.5) * 8;
+    cx.save(); cx.globalAlpha = (0.16 - t * 0.08) * (0.6 + rnd() * 0.6); cx.fillStyle = '#F3F1EA'; cx.filter = 'blur(' + (4 + t * 8).toFixed(1) + 'px)';
+    cx.beginPath(); cx.ellipse(x, y, 10 + t * 22, 7 + t * 12, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+  }
+
+  /* 6. the twine, slack, from under the near pan out to the right edge */
+  CH.twine2D(cx, [[-20, 1150], [300, 1168], [700, 1150], [880, 1094], [1100, 1060]], { w0: 2.6, w1: 1.8, color: '#8A5A3C', alpha: 0.95 });
+
+  /* 7. the near pan, a lit slab from the left edge to x 700 */
+  const near = [[-30, 1088], [140, 1078], [330, 1090], [520, 1100], [640, 1128], [700, 1170], [718, 1240], [730, 1300], [738, 1370], [-30, 1370]];
+  wash(near.map(([x, y]) => [x + 22, y + 26]), '#4F4B43', 0.4, { rim: false, amp: 3 });
+  wash(near.map(([x, y]) => [x + 8, y + 18]), '#8E9590', 1, { amp: 2, rim: '#788079' });
+  wash(near, '#E4E6E2', 1, { amp: 2.2, rim: '#C3C8C4' });
+  // the top's own modelling: wind-scoured drifts and a cold blue hollow
+  cx.save(); path(near); cx.clip();
+  for (let i = 0; i < 34; i++) {
+    const x = rnd() * 680, y = 1100 + rnd() * 250, w = 40 + rnd() * 140;
+    cx.globalAlpha = 0.08 + rnd() * 0.1; cx.fillStyle = rnd() < 0.5 ? '#C7CFD0' : '#F5F4EF';
+    cx.beginPath(); cx.ellipse(x, y, w / 2, 4 + rnd() * 6, -0.03, 0, Math.PI * 2); cx.fill();
+  }
+  cx.restore();
+  cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.globalAlpha = 0.92;
+  cx.beginPath(); cx.moveTo(-10, 1086); cx.lineTo(140, 1077); cx.lineTo(330, 1089); cx.stroke(); cx.restore();
+  /* 7b. a second near floe cut by the bottom and right edges (the frame's
+   * edge-tease), so the counter reads on ice at the frame's foot */
+  const near2 = [[790, 1262], [900, 1238], [1010, 1232], [1110, 1240], [1110, 1370], [770, 1370], [776, 1310]];
+  wash(near2.map(([x, y]) => [x + 10, y + 16]), '#4F4B43', 0.35, { rim: false, amp: 2.4 });
+  wash(near2.map(([x, y]) => [x + 4, y + 10]), '#8E9590', 1, { amp: 1.6, rim: '#788079' });
+  wash(near2, '#E4E6E2', 1, { amp: 1.8, rim: '#C3C8C4' });
+  cx.save(); path(near2); cx.clip();
+  for (let i = 0; i < 8; i++) { cx.globalAlpha = 0.08 + rnd() * 0.1; cx.fillStyle = rnd() < 0.5 ? '#A3967F' : '#C7CFD0'; cx.filter = 'blur(3px)'; cx.beginPath(); cx.ellipse(800 + rnd() * 280, 1260 + rnd() * 90, 20 + rnd() * 50, 4 + rnd() * 6, 0, 0, Math.PI * 2); cx.fill(); }
+  cx.restore();
+  cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.globalAlpha = 0.9;
+  cx.beginPath(); cx.moveTo(792, 1262); cx.lineTo(900, 1238); cx.lineTo(960, 1234); cx.stroke(); cx.restore();
+  /* 8. granulation over every wash: fbm, 4 octaves, frequency 0.004 */
+  // computed at the device pixel and laid 1:1, so the grain is pigment, not blur
+  const G = document.createElement('canvas'); G.width = 2160; G.height = 2700;
+  const gx = G.getContext('2d'), gi = gx.createImageData(2160, 2700);
+  for (let y = 0; y < 2700; y++) for (let x = 0; x < 2160; x++) {
+    const v = AK.fbm2(x * 0.002 + 31, y * 0.002, { octaves: 4 }) * 0.6 + AK.simplex2(x * 0.11, y * 0.11) * 0.4;
+    const c = 128 + v * 60, o = (y * 2160 + x) * 4;
+    gi.data[o] = gi.data[o + 1] = gi.data[o + 2] = c; gi.data[o + 3] = 255;
+  }
+  gx.putImageData(gi, 0, 0);
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = 0.5; cx.drawImage(G, 0, 0); cx.restore();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  // paper bloom behind the copy, so the type sits on calm sky
+  AKPOST.reserve(cx, [[80, 150, 690, 240]], { color: '#DAD8D1', feather: 30, strength: 0.4 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.02,
+    lift: [0.004, 0.004, 0.003], gain: [1.0, 1.0, 0.99], vignette: 0.05, dither: true });
+
+  /* DOM: the place label on its leader, ending on the summit; the Polaris */
+  const lab = $('sus'), lw = lab.getBoundingClientRect().width;
+  lab.style.left = (SUM[0] - lw / 2) + 'px'; lab.style.top = (SUM[1] - 26 - 20 - 4) + 'px';
+  const L = $('leadl'); L.setAttribute('x1', SUM[0]); L.setAttribute('x2', SUM[0]); L.setAttribute('y1', SUM[1] - 26); L.setAttribute('y2', SUM[1] - 2);
+  window.__akLeaders = [{ target: "Mount Susitna's summit, from the gazetteer bearing", at: [SUM[0], SUM[1]], to: [SUM[0], SUM[1] - 2], from: [SUM[0], SUM[1] - 26], label: 'MOUNT SUSITNA' }];
+  const ctr = $('ctr').getBoundingClientRect();
+  const P = $('polaris'); P.style.left = (ctr.left - 34) + 'px'; P.style.top = (ctr.top + ctr.height / 2 - 12) + 'px';
+  const r = 10, c = 12;
+  $('pstar').setAttribute('d', `M${c} ${c - r}L${c + r * 0.22} ${c - r * 0.22}L${c + r} ${c}L${c + r * 0.22} ${c + r * 0.22}L${c} ${c + r}L${c - r * 0.22} ${c + r * 0.22}L${c - r} ${c}L${c - r * 0.22} ${c - r * 0.22}Z`);
+  window.__akMotifs = [
+    { what: "the beluga's white back breaking the water", rect: [B0, BY - 52, B1 - B0, 58] },
+    { what: 'Mount Susitna, the Sleeping Lady, at true angular height', rect: [280, SUM[1] - 4, 560, HZ - SUM[1] + 6] },
+    { what: 'the near ice pan with its apricot south edge', rect: [0, 1076, 730, 274] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

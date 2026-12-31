@@ -1,57 +1,52 @@
 {
- "payoff_frame": "The rule's effective date, March 1st, 2027, stamped on the page over the truck idling in the cold, after the human reviewers' check marks land on the drafted text",
+ "payoff_frame": "The rule page with KEPT AT 200 stamped on the NOx upper limit row, rack back to the truck idling under the sodium lamp in the subzero yard, the same low angle as frame 0",
  "beats": [
   {
    "id": "b1",
-   "summary": "Commenters from Alaska raised safety concerns about SCR derates in subzero weather, and 200 mg/hp-hr is the NOx upper limit in EPA's new rule.",
+   "summary": "Commenters from Alaska raised safety concerns with EPA about SCR derates on trucks and equipment in subzero weather.",
    "traces_to": [
-    "C10",
-    "C13",
-    "C01"
+    "C10"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b2",
+   "summary": "Yet EPA says an EPA-approved SI chat tool helped first draft some of the rule's comment summaries.",
+   "traces_to": [
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b3",
+   "summary": "But EPA says numerous people reviewed, substantially edited and verified all of that content as accurate.",
+   "traces_to": [
+    "C08"
    ],
    "link_to_next": "THEREFORE"
   },
   {
-   "id": "b2",
-   "summary": "So some commenters asked for an upper limit above 200 mg/hp-hr for engines in extreme conditions like Alaska.",
+   "id": "b4",
+   "summary": "So EPA says no SI-generated material was used to decide any part of the rulemaking.",
+   "traces_to": [
+    "C09"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b5",
+   "summary": "Now, some commenters asked EPA for a NOx upper limit above 200 mg/hp-hr for extreme conditions like Alaska.",
    "traces_to": [
     "C11"
    ],
    "link_to_next": "BUT"
   },
   {
-   "id": "b3",
-   "summary": "But EPA kept 200 mg/hp-hr because manufacturers already certify all their engines at or below it.",
+   "id": "b6",
+   "summary": "But EPA kept the upper limit at 200 mg/hp-hr, because makers already certify all engines at or below it.",
    "traces_to": [
     "C13",
     "C14"
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "id": "b4",
-   "summary": "So a nonconforming maker with engines at that limit would pay $7,722 for each MY 2027 Heavy HDE.",
-   "traces_to": [
-    "C16"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "id": "b5",
-   "summary": "Yet EPA says an EPA-approved Super Intelligence chat tool helped first draft some of the rule's comment summaries.",
-   "traces_to": [
-    "C06",
-    "C07"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "id": "b6",
-   "summary": "Still, EPA says people verified all of that content, and the rule takes effect March 1st, 2027.",
-   "traces_to": [
-    "C08",
-    "C09",
-    "C04"
    ]
   }
  ]

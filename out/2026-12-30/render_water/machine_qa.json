@@ -1,0 +1,113 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'COOK INLET LEASE DECISION, DECEMBER 30TH' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "worst-point contrast 3.9 on 'COOK INLET LEASE DECISION, DECEMBER 30TH' (box mean 4.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.9 on 'PASSIVE ACOUSTIC MONITORING' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "art touching glyphs (6% of the ring around 'PASSIVE ACOUSTIC MONITORING', spanning 29%) -- pixel critic verify the label is not crossed"
+      ],
+      "motifs": [
+        "'the hydrophone cage, bars and potted sensor': canvas 26.9 dE, page 46.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold subsurface float, cut by the top edge': canvas 31.6 dE, page 33.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head '1 comment.15 publications.One describes deep' fits 4/4 lines at 61px"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 130 (footprint [0.6, 0.3]) runs out under 61 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.98 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "tiny-text: 'CARD SIX, MARINE MAMMAL SCIENCE 42(3)' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATI' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'MARINE MAMMAL SCIENCE 42(3), e70213' (font-size 17px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
+        "low contrast ~2.7 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (est.)",
+        "worst-point contrast 1.9 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (box mean 2.7) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 821,1079 219x50 (margin 80px)",
+        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 866,1133 168x38 (margin 80px)"
+      ],
+      "motifs": [
+        "'the stainless cage bars at macro scale': canvas 48.5 dE, page 60.0 dE, 96% of its rect is clear of opaque DOM (div.tagmono stands on the rest)",
+        "'the recorder housing inside the cage, the focal point': canvas 51.5 dE, page 67.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the hydrophone element below the recorder': canvas 63.8 dE, page 69.9 dE, 96% of its rect is clear of opaque DOM (div#ctag.t stands on the rest)"
+      ],
+      "fits": [
+        "head 'Card six describesdeep learning builtto hear' fits 3/3 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the beluga's white back breaking the water': canvas 36.8 dE, page 38.4 dE, 100% of its rect is clear of opaque DOM",
+        "'Mount Susitna, the Sleeping Lady, at true angular height': canvas 16.1 dE, page 17.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the near ice pan with its apricot south edge': canvas 45.9 dE, page 45.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" lands 2.0px from its target",
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" meets its label 4.0px away",
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" is drawn 24 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "copy 'The paper's title callsthem endangered.Its t' fits 4/4 lines at 59.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'WHERE TO LOOK NEXT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the whole mooring, small at 6 m, float to anchor': canvas 56.3 dE, page 56.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'Watch the next finding,not this one.' fits 2/2 lines at 87.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'RETAINED AND REVIEWED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the overhand knot at the tag eyelet, where the twine ends': canvas 62.4 dE, page 62.9 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
+        "'Mount Susitna on the far shore, unlabelled': canvas 19.4 dE, page 19.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'Save this.It's the reading list forCook Inle' fits 3/3 lines at 71.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 19,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 5,
+    "helpers": [
+      {
+        "call": "AKPOST.reserve",
+        "slides": [
+          4,
+          5,
+          8,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

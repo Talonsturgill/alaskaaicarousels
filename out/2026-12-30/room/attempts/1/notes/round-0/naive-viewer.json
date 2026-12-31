@@ -1,0 +1,84 @@
+{
+ "agent": "naive-viewer",
+ "premortem": "I scrolled away at second 24 because the AI point had already landed at 23s, then a 'director' nobody introduced 'justifies no supplement' (a word I can't decode), and nothing on screen told me why I should care what happens next.",
+ "understood": "A state oil and gas lease decision for Cook Inlet listed a Fish and Game comment that cited an AI study for hearing beluga whales, but the decision never mentions AI and changes nothing, so the comment just sits on file.",
+ "notes": [
+  {
+   "id": "n1",
+   "rubric": "H1",
+   "where": "0.0s",
+   "evidence": "f0000.png: a clipboard in a tray under a tag reading RETAINED AND REVIEWED, with a luggage tag 'ADF&G / ONE TIMELY COMMENT'. No number, no whale, no AI on screen. The voice starts on 'One Fish and Game comment'",
+   "note": "The first frame is a stack of paperwork with an acronym I don't know. Nothing gave me a reason to stay for the second frame."
+  },
+  {
+   "id": "n2",
+   "rubric": "P2",
+   "where": "0.0s-1.3s",
+   "evidence": "f0000.png and f0040.png: the tag says 'ADF&G' while the voice says 'Fish and Game'. The full name 'ALASKA DEPARTMENT OF FISH AND GAME (ADF&G)' only appears at 7.2s (f0215.png)",
+   "note": "For the first 7 seconds I didn't connect the acronym on the tag to the words I was hearing, or know what state agency this was."
+  },
+  {
+   "id": "n3",
+   "rubric": "P2",
+   "where": "5.0s-7.2s",
+   "evidence": "f0150.png shows the 'Decision of No Substantial New Information' title page, with 'decision.' as the caption. f0215.png then puts a big '15 LISTED' on a page headed 'ALASKA DEPARTMENT OF FISH AND GAME (ADF&G) Comment Summary' while the voice says 'the decision lists fifteen publications'",
+   "note": "I couldn't tell whose list the 15 was. The voice said the decision, but the page I was looking at said Fish and Game's comment summary."
+  },
+  {
+   "id": "n4",
+   "rubric": "P2",
+   "where": "10.3s",
+   "evidence": "f0310.png: a zoomed bullet list with two red checkmarks, a hollow circle and a banner 'ON PAGES THREE AND FOUR', under the caption 'papers to a federal'",
+   "note": "Pages three and four of what? Nothing was explained about why two items got checks and one got a circle. This is the first time I lost the thread."
+  },
+  {
+   "id": "n5",
+   "rubric": "P4",
+   "where": "11.4s-13.2s",
+   "evidence": "The AI idea first reaches the voice at 13.2s ('deep learning framework'), on f0395.png's paper card 'AN OPEN SOURCE DEEP LEARNING FRAMEWORK'. Before that, 11 seconds of documents and lists",
+   "note": "Only at 13 seconds did I learn there was a technology angle at all. Until then it looked like a lease paperwork story."
+  },
+  {
+   "id": "n6",
+   "rubric": "P2",
+   "where": "17.0s-19.5s",
+   "evidence": "Voice: 'Still, you can read all four pages and not find the words AI'. f0560.png shows four blank pages labeled PAGE ONE to PAGE FOUR with a magnifier, and no title on any of them",
+   "note": "I wasn't sure which four pages were searched. The last named document was the deep learning paper, which obviously says deep learning, so 'not find the words' made no sense until I guessed it meant the decision."
+  },
+  {
+   "id": "n7",
+   "rubric": "C1",
+   "where": "21.7s",
+   "evidence": "f0650.png: the voice is on 'AI, machine learning' and there's no caption box anywhere in the frame. Only the tag 'AI ... NOT FOUND' and 'SEARCHED, PAGES ONE TO FOUR' show",
+   "note": "With the sound off, the caption disappears right on the key line."
+  },
+  {
+   "id": "n8",
+   "rubric": "C1",
+   "where": "26.7s",
+   "evidence": "f0800.png: the caption 'strengthen future' is grey text on a dim grey box, much lower contrast than the white-on-black captions in every other frame (compare f0885.png 'supplement.')",
+   "note": "I had to squint at this caption. It looked like it was fading out mid-sentence."
+  },
+  {
+   "id": "n9",
+   "rubric": "P2",
+   "where": "24.1s-29.9s",
+   "evidence": "Voice: 'Instead the director wrote that the whole comment will strengthen future decisions, but justifies no supplement.' f0885.png: a stamp 'NO SUPPLEMENT / 2027 SALES STAY ON EXISTING FINDINGS' under 'DIRECTOR'S DECISION, PAGE FOUR'",
+   "note": "Who is the director? Nobody was introduced. 'Supplement' and 'existing findings' are insider words. This is where I stopped caring."
+  },
+  {
+   "id": "n10",
+   "rubric": "P2",
+   "where": "31.5s",
+   "evidence": "f0945.png: a folder labeled 'BEST INTEREST FINDING FILE' under the caption 'So it stays on file'",
+   "note": "'Best interest finding' is a new term in the last five seconds, with no explanation. I didn't know what it was or whose interest."
+  },
+  {
+   "id": "n11",
+   "rubric": "M1",
+   "where": "34.3s-36.6s",
+   "evidence": "f1030.png and f1097.png repeat the opening clipboard (RETAINED AND REVIEWED, ADF&G ONE TIMELY COMMENT) exactly. The voice ends at 35.09s and the last 1.5s are silent on the same image",
+   "note": "The ending put me back on the opening picture with no new information and no conclusion. I didn't know if the outcome was good, bad or nothing, so the film just stopped."
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#47443D}
+#hl{left:80px;top:150px;width:760px;height:190px;font-size:84px}
+#body{left:80px;top:357px;width:680px}
+/* the fifteen specimen labels, set on each card's face by matrix3d */
+.lbl{position:absolute;z-index:4;left:0;top:0;width:150px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:88%;font-size:21px;line-height:1.15;color:var(--ink);white-space:normal}
+</style></head>
+<body data-contacts='[{"what": "the specimen drawer on the steel desk", "shadow": [[533, 1238, 26, 10]], "ground": [[608, 1238, 26, 10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kicker" data-copy="kicker">THE ONE COMMENT, AS THE DECISION LISTS IT</div>
+<h1 class="t disp" id="hl" data-copy="headline">Inside the one comment,<br>15 publications.</h1>
+<p class="t body" id="body" data-copy="body">ADF&amp;G asked the division to "consider and reassess" publications it cited on the Cook Inlet and Alaska Peninsula sale areas. The decision lists 15 of them. Card six is unlike the rest.</p>
+<div id="labels"></div>
+<div class="fx" data-decorative><div class="abs mon counter">03 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script type="module">
+/* The fifteen, in the decision's order, row by row (S01-C08 tally). */
+const LABELS = [
+  "Giefer and Evers (Southwest)", "Middleton and Russell", "Vega et al.", "Bernard et al.", "Brewer et al.",
+  "Castellote et al.", "Castellote and Knoth", "Giefer and Evers (Southcentral)", "Hollowell et al.", "Kumar et al.",
+  "Olnes et al.", "Boveng et al.", "Dutro et al.", "Sweeney et al.", "USFWS"];
+window.renderReady = (async () => {
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const K = (await import('@@ASSETS@@/js/akcustody.js')).init(THREE, AKT, AK);
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 76, max: 88, maxLines: 2 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 44, seed: 1490302 });
+  document.getElementById('grain').style.opacity = '0.06';
+  const cv = document.getElementById('art');
+  if (!AKT.webglOK()) return fallback();
+
+  /* THE CAMERA (storyboard 03.5): pitch -58, 0.78 m to the drawer, vertical
+     fov 38, f = 675 / tan 19 = 1960 px. Set back to 1.06 m (from 0.78) and the
+     drawer widened to 520 mm so the whole tray sits under a four line body. The aim sits up and left of the
+     drawer's centre so the drawer fills the lower frame under the type. */
+  const DC = [0.0, 0, 0.0];                         // the drawer's centre on the desk
+  const R = K.stage(cv, { pitch: -58, dist: 1.06, target: [DC[0] - 0.027, 0, DC[2] - 0.150], fov: 38, exposure: 0.95 });
+  K.lights(R, { aim: [DC[0] - 0.02, DC[2] - 0.02], key: 7.8, fill: 1.9, angle: 0.5, penumbra: 1.0, dist: 1.5, env: 0 });
+  AKT.environment(R, { intensity: 0.7 });           // lacquer and the steel pins reflect the room
+  K.desk(R, { seed: 14903 });
+
+  /* ---------- THE SPECIMEN DRAWER: 460 x 310 mm, 60 mm deep, lacquered ---------- */
+  const OW = 0.52, OD = 0.31, OH = 0.06, WT = 0.016, BT = 0.012;
+  const rnd = AK.rng(14903);
+  AK.reseed(14903);
+  // wood: long fbm grain along the board, warm amber lacquer over walnut-brown
+  function woodCanvas(w, h, seed) {
+    const c = K.canvas(w, h), g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+    AK.reseed(seed);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const warp = AK.fbm2(x / 260, y / 40, { octaves: 3 }) * 6;
+      const ring = 0.5 + 0.5 * Math.sin(y / 3.1 + warp + AK.simplex2(x / 90, y / 12) * 1.6);
+      const fleck = AK.simplex2(x / 2.5, y / 1.2) * 0.04;
+      const t = 0.62 + ring * 0.24 + fleck;
+      const i = (y * w + x) * 4;
+      d[i] = 106 * t + 18; d[i + 1] = 74 * t + 8; d[i + 2] = 50 * t + 2; d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+  }
+  const woodMat = (seed, rep) => new THREE.MeshStandardMaterial({ map: K.tex(woodCanvas(1024, 256, seed), { repeat: rep || [1, 1] }),
+    roughness: 0.35, metalness: 0, color: 0xffffff, envMapIntensity: 0.8 });
+  const drawer = new THREE.Group(); drawer.name = 'drawer';
+  const wall = (w, h, d, x, y, z, seed, rotY) => {
+    // a board with a 1 mm rounded arris so the top edges catch the window
+    const geo = new THREE.BoxGeometry(w, h, d, 1, 1, 1);
+    const m = new THREE.Mesh(geo, woodMat(seed));
+    m.position.set(x, y, z); if (rotY) m.rotation.y = rotY;
+    drawer.add(m); return m;
+  };
+  wall(OW - 2 * WT + 0.002, BT, OD - 2 * WT + 0.002, 0, BT / 2 + 0.0005, 0, 31);                                   // bottom board
+  const front = wall(OW, OH, WT, 0, OH / 2, OD / 2 - WT / 2, 32);       // near rail
+  wall(OW, OH, WT, 0, OH / 2, -OD / 2 + WT / 2, 33);                    // far rail
+  wall(WT, OH, OD - 2 * WT, -OW / 2 + WT / 2, OH / 2, 0, 34);           // left rail
+  wall(WT, OH, OD - 2 * WT, OW / 2 - WT / 2, OH / 2, 0, 35);            // right rail
+  // the arris: a lit round on every top edge, 1.2 mm
+  const arrisMat = new THREE.MeshStandardMaterial({ color: 0x9A6E48, roughness: 0.28, metalness: 0 });
+  const arris = (len, x, z, rotY) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.00112, 0.00112, len - 0.0008, 16), arrisMat);
+    m.rotation.z = Math.PI / 2; m.rotation.y = rotY || 0; m.position.set(x, OH - 0.0008, z); drawer.add(m);
+  };
+  for (const zz of [OD / 2 - 0.0012, OD / 2 - WT + 0.0012, -OD / 2 + 0.0012, -OD / 2 + WT - 0.0012]) arris(OW, 0, zz);
+  for (const xx of [-OW / 2 + 0.0012, -OW / 2 + WT - 0.0012, OW / 2 - 0.0012, OW / 2 - WT + 0.0012]) arris(OD, xx, 0, Math.PI / 2);
+  // the brass label holder and finger pull on the near rail's face
+  const brass = new THREE.MeshStandardMaterial({ color: 0xB8924E, metalness: 0.9, roughness: 0.32, envMapIntensity: 1.2 });
+  const holder = new THREE.Group();
+  const frameW = 0.07, frameH = 0.026;
+  for (const [w, h, x, y] of [[frameW, 0.002, 0, frameH / 2], [frameW, 0.002, 0, -frameH / 2], [0.002, frameH, -frameW / 2, 0], [0.002, frameH, frameW / 2, 0]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.0015), brass); b.position.set(x, y, 0); holder.add(b);
+  }
+  const slipC = K.pageCanvas(0.066, 0.022, { seed: 14904, ppm: 6000, color: '#E8E1D1' });
+  K.greek(slipC, { seed: 14905, x: 0.008, y: 0.013, w: 0.050, lines: 1, xh: 0.0028, ragLast: false, ink: 'rgba(42,38,34,0.55)' });
+  const slip = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.022), new THREE.MeshStandardMaterial({ map: K.tex(slipC), roughness: 0.9 }));
+  slip.position.z = -0.0004; holder.add(slip);
+  holder.position.set(0, OH * 0.62, OD / 2 + 0.0009); drawer.add(holder);
+  const pull = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.0028, 16, 40, Math.PI), brass);
+  pull.rotation.z = Math.PI; pull.position.set(0, OH * 0.22 + 0.014, OD / 2 + 0.004); pull.rotation.x = -0.35; drawer.add(pull);
+  for (const sx of [-1, 1]) { const ros = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.0045, 0.002, 24), brass); ros.rotation.x = Math.PI / 2; ros.position.set(sx * 0.014, OH * 0.22 + 0.014, OD / 2 + 0.001); drawer.add(ros); }
+
+  /* the cork floor, 4 mm, with every card's contact occlusion baked into it */
+  const IW = OW - 2 * WT, ID = OD - 2 * WT, CORK_Y = BT + 0.004;
+  const cork = K.canvas(1712, Math.round(1712 * (OD - 2 * WT) / (OW - 2 * WT))), cg = cork.getContext('2d');
+  {
+    const img = cg.createImageData(cork.width, cork.height), d = img.data;
+    AK.reseed(14906);
+    for (let y = 0; y < cork.height; y++) for (let x = 0; x < cork.width; x++) {
+      const n = AK.simplex2(x / 2.2, y / 2.2) * 0.10 + AK.simplex2(x / 7, y / 7) * 0.07 + AK.fbm2(x / 60, y / 60, { octaves: 3 }) * 0.05;
+      const grit = ((x * 7919 + y * 104729) % 97) / 97 < 0.05 ? -0.14 : 0;
+      const t = 1 + n + grit, i = (y * cork.width + x) * 4;
+      d[i] = 168 * t; d[i + 1] = 145 * t; d[i + 2] = 110 * t; d[i + 3] = 255;
+    }
+    cg.putImageData(img, 0, 0);
+  }
+  const corkPPM = cork.width / IW;
+  // the well: soft occlusion where the floor meets the four walls, heavier on the far and left walls (the window side casts there)
+  {
+    const g = cg; const s = corkPPM;
+    const edge = (x0, y0, x1, y1, a) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(20,12,6,' + a + ')'); gr.addColorStop(1, 'rgba(20,12,6,0)'); g.fillStyle = gr; };
+    edge(0, 0, 0, 0.022 * s, 0.55); g.fillRect(0, 0, cork.width, 0.022 * s);
+    edge(0, 0, 0.022 * s, 0, 0.50); g.fillRect(0, 0, 0.022 * s, cork.height);
+    edge(0, cork.height, 0, cork.height - 0.010 * s, 0.30); g.fillRect(0, cork.height - 0.010 * s, cork.width, 0.010 * s);
+    edge(cork.width, 0, cork.width - 0.010 * s, 0, 0.30); g.fillRect(cork.width - 0.010 * s, 0, 0.010 * s, cork.height);
+  }
+  const corkMesh = new THREE.Mesh(new THREE.BoxGeometry(IW, 0.004, ID), new THREE.MeshStandardMaterial({ map: K.tex(cork),
+    roughness: 0.95, metalness: 0, normalMap: K.normalMap(256, (x, y) => AK.simplex2(x / 1.8, y / 1.8), 1.4), normalScale: new THREE.Vector2(0.3, 0.3) }));
+  corkMesh.material.normalMap.repeat.set(6, 4);
+  corkMesh.position.set(0, BT + 0.002, 0); drawer.add(corkMesh);
+
+  /* ---------- the fifteen cards, 76 x 51 mm, 0.3 mm board, pinned ---------- */
+  const CW = 0.076, CH = 0.051, CT = 0.0003;
+  const pitchX = (IW - 5 * CW) / 6, pitchZ = (ID - 3 * CH) / 4;
+  const tooth = K.toothMap(14907);
+  const cardGeo = K.cardGeometry(CW, CH, CT);
+  const steel = new THREE.MeshStandardMaterial({ color: 0xC9CDCD, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.4 });
+  const gold = new THREE.MeshStandardMaterial({ map: K.inkMap('#FFC72C'), color: 0xFFFFFF, metalness: 0.35, roughness: 0.3, envMapIntensity: 1.0 });
+  const cards = [];
+  const LIFT6 = 0.006;                                  // card six rides 6 mm up its pin
+  for (let i = 0; i < 15; i++) {
+    const r = Math.floor(i / 5), c = i % 5;
+    const cx = -IW / 2 + pitchX + CW / 2 + c * (CW + pitchX);
+    const cz = -ID / 2 + pitchZ + CH / 2 + r * (CH + pitchZ);
+    const rot = (rnd() - 0.5) * 1.6 * Math.PI / 180;
+    const six = i === 5;
+    // the card's printed face: a thin double rule border, the label is DOM
+    const fc = K.pageCanvas(CW, CH, { seed: 14910 + i, ppm: 7000, color: '#ECE6D8' });
+    { const g = fc.getContext('2d'), s = fc.ppm; g.strokeStyle = 'rgba(42,38,34,0.45)'; g.lineWidth = 2;
+      g.strokeRect(0.0035 * s, 0.0035 * s, (CW - 0.007) * s, (CH - 0.007) * s);
+      g.lineWidth = 1; g.strokeRect(0.0048 * s, 0.0048 * s, (CW - 0.0096) * s, (CH - 0.0096) * s);
+      // a catalogue number, greeked, bottom right
+      K.greek(fc, { seed: 14930 + i, x: CW - 0.022, y: CH - 0.0075, w: 0.014, lines: 1, xh: 0.0013, ragLast: false, ink: 'rgba(42,38,34,0.5)' }); }
+    const m = new THREE.Mesh(cardGeo, K.cardMaterials(fc, { tooth }));
+    const y = CORK_Y + (six ? LIFT6 : 0.00005);
+    m.position.set(cx, y, cz); m.rotation.y = rot;
+    m.castShadow = true; m.receiveShadow = true;
+    drawer.add(m);
+    // the pin: 0.45 mm shank through the card's top centre into the cork, a 3 mm head
+    const pz = -CH / 2 + 0.0075;
+    const pw = [cx + Math.sin(rot) * pz, cz + Math.cos(rot) * pz];
+    const headY = y + CT + (six ? 0.0042 : 0.0032);
+    const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.00023, 0.00023, headY - CORK_Y + 0.003, 10), steel);
+    shank.position.set(pw[0], (headY + CORK_Y - 0.003) / 2, pw[1]); drawer.add(shank);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(six ? 0.0032 : 0.0022, 28, 20), six ? gold : steel);
+    head.position.set(pw[0], headY, pw[1]); drawer.add(head);
+    cards.push({ m, cx, cz, rot, y, six, head, pin: pw });
+    // contact occlusion of each card on the cork (card six's comes from the window's own cast, it is 6 mm up)
+    const ox = (cx + IW / 2) * corkPPM, oz = (cz + ID / 2) * corkPPM;
+    cg.save(); cg.translate(ox + 0.0009 * corkPPM, oz + 0.0012 * corkPPM); cg.rotate(-rot);
+    cg.filter = 'blur(' + (six ? 0.006 : 0.0014) * corkPPM + 'px)';
+    cg.fillStyle = six ? 'rgba(25,14,6,0.22)' : 'rgba(25,14,6,0.55)';
+    const gw = six ? 0.004 : 0.0012;
+    cg.fillRect(-(CW / 2 + gw) * corkPPM, -(CH / 2 + gw) * corkPPM, (CW + 2 * gw) * corkPPM, (CH + 2 * gw) * corkPPM);
+    cg.restore();
+    // and the pinhole's dark ring in the cork
+    cg.fillStyle = 'rgba(30,18,8,0.5)'; cg.beginPath();
+    cg.arc((pw[0] + IW / 2) * corkPPM, (pw[1] + ID / 2) * corkPPM, 0.0006 * corkPPM, 0, 7); cg.fill();
+  }
+  corkMesh.material.map.needsUpdate = true;
+  drawer.position.set(DC[0], 0, DC[2]);
+  AKT.add(R, drawer);
+
+  /* ---------- the twine: over the left rail at y 1010, a turn round card six's shank, along the floor under row 3, out right at y 1120 ---------- */
+  const six = cards[5];
+  const wx = DC[0] + six.pin[0], wz = DC[2] + six.pin[1];
+  const lowY = CORK_Y + 0.0007;
+  const enter = K.screenToDesk(R, -30, 1010, OH + 0.0007);
+  const nearZ = DC[2] + ID / 2 - pitchZ * 0.45;          // the gap between row 3 and the near rail
+  const tw = [enter, [DC[0] - OW / 2 - 0.004, OH + 0.0009, enter[2] + (wz - enter[2]) * 0.2],
+    [DC[0] - OW / 2 + WT / 2, OH + 0.0012, wz - 0.004], [DC[0] - OW / 2 + WT + 0.004, OH - 0.012, wz - 0.002],
+    [DC[0] - OW / 2 + WT + 0.010, lowY + 0.0015, wz - 0.001],
+    [wx - 0.0018, CORK_Y + 0.0025, wz - 0.0008], [wx, CORK_Y + 0.0028, wz - 0.0019], [wx + 0.0018, CORK_Y + 0.0025, wz - 0.0004],
+    [wx + 0.0008, CORK_Y + 0.0020, wz + 0.0017], [wx - 0.0012, CORK_Y + 0.0012, wz + 0.012],
+    [wx - 0.004, lowY, wz + 0.028], [DC[0] - IW / 2 + 0.030, lowY, nearZ - 0.004],
+    [DC[0] - 0.05, lowY, nearZ + 0.0015], [DC[0] + 0.12, lowY, nearZ - 0.001],
+    [DC[0] + IW / 2 - 0.004, lowY + 0.001, nearZ + 0.002], [DC[0] + IW / 2 + 0.002, OH - 0.010, nearZ + 0.004],
+    [DC[0] + OW / 2 - WT / 2, OH + 0.0012, nearZ + 0.006], K.screenToDesk(R, 1110, 1120, OH + 0.0007)];
+  K.twine(R, tw, { segments: 360 });
+
+  // the drawer meets the steel desk: a soft cast round its foot, laid under it
+  const dcl = AKT.contactShadow(R, drawer, { y: -0.0019, height: 0.03, blur: 3.0, darkness: 1.3, opacity: 0.8, pad: 1.12 });
+  dcl.position.y = 0.00003; dcl.material.polygonOffset = false;
+
+  /* ---------- the labels on the cards ---------- */
+  const box = document.getElementById('labels');
+  cards.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'lbl'; el.textContent = LABELS[i]; el.dataset.copy = 'art_card_' + (i + 1);
+    box.appendChild(el);
+    AK.fitText(el, { min: 17, max: 21, maxLines: 2 });
+    const top = c.y + CT + 0.00003;
+    const loc = [[-CW / 2 + 0.006, -CH / 2 + 0.014], [CW / 2 - 0.006, -CH / 2 + 0.014], [CW / 2 - 0.006, CH / 2 - 0.009], [-CW / 2 + 0.006, CH / 2 - 0.009]];
+    const world = loc.map(p => [DC[0] + c.cx + p[0] * Math.cos(c.rot) + p[1] * Math.sin(c.rot), top, DC[2] + c.cz - p[0] * Math.sin(c.rot) + p[1] * Math.cos(c.rot)]);
+    K.onQuad(R, el, world);
+  });
+
+  const hb = AKT.screenBox(R, six.head, { pad: 5 });
+  const shot = await K.finish(R, { holds: [[hb.x, hb.y, hb.w, hb.h]], grain: 0, seed: 1490301 });
+  if (!shot.ok) return fallback();
+  const db = AKT.screenBox(R, drawer);
+  const sb = AKT.screenBox(R, six.m);
+  window.__akMotifs = [
+    { what: "card six, lifted on its gold pin", rect: [sb.x, sb.y, sb.w, sb.h] },
+    { what: "the gold pin head on card six", rect: [hb.x, hb.y, hb.w, hb.h] },
+  ];
+  console.log('DEBUG03 ' + JSON.stringify({ drawer: db, six: sb, head: hb }));
+  return true;
+
+  function fallback() {
+    const cx = cv.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.fillStyle = '#47443D'; cx.fillRect(0, 0, 1080, 1350);
+    return true;
+  }
+})();
+</script></body></html>

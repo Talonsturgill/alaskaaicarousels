@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-30-velocity-3",
  "lane": "velocity",
- "round": "voice",
- "attempt": 1,
+ "round": "animatic",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": null,
+ "plan_sha": "c26e5251a1d1bbdc75c88a359bc1398d219313b41c4b195c5877570ed4183e8b",
+ "voice_sha": "8c262d1cf5169cb19c426a507c286a321047a60ed110ad8ec548c68857f63be8",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -30,10 +30,152 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-31T07:24:55Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "19c497b706c2e40782dee8fc70a1bdca0b33901690e8f046b86cdee49a306e63",
+   "seconds": 33.71,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T07:38:36Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "6848e462d79c5a54a089468646db84505646932dd1f99ecd28d81d624a3f49f6",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-31T07:38:45Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-31T08:01:19Z",
+   "round": "cut",
+   "event": "archived",
+   "why": "the cut needs round beats",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-31T08:01:19Z",
+   "round": "beats",
+   "event": "escalated",
+   "to": "beats",
+   "rules": [
+    "T5",
+    "hook_test",
+    "links_but_therefore",
+    "one_fact_per_sentence",
+    "pairs_mean",
+    "verb_objective_obstacle"
+   ],
+   "why": "the cut needs round beats"
+  },
+  {
+   "at": "2026-12-31T08:03:07Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2026-12-31T08:07:24Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "97de6c24139795bed80e66a3d6605916b509c69ca342e90ed26cf157cc4fcf85",
+   "seconds": 34.53,
+   "notes": [
+    "locked over budget: H3: hook_stake \"derates\" is not in the words said by 3 seconds (missing ['derates']); move it into the hook"
+   ]
+  },
+  {
+   "at": "2026-12-31T08:26:05Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "7509560572fa570c0685ccd28843d09747c42406e9d2442ace98976d82636f24",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-31T08:26:20Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 90 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  links_but_therefore: every inner link is BUT or THEREFORE and the next line says it in its first words (but, yet, so, that's why, which means)",
+    "  stake_line: say who is affected and what is at stake by 3.0s (hook_who, hook_stake)",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-31T08:28:53Z",
+   "round": "animatic",
+   "event": "archived",
+   "why": "revoice: the hook stake was said after 3 s and the film ran over 35 s",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-31T08:28:53Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "the hook stake was said after 3 s and the film ran over 35 s",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-31T08:29:25Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "8c262d1cf5169cb19c426a507c286a321047a60ed110ad8ec548c68857f63be8",
+   "seconds": 34.06,
+   "notes": [
+    "locked over budget: A11: the takes read at 159 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
+   ]
+  },
+  {
+   "at": "2026-12-31T08:36:24Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "eaf5c0c057249a2b3dea64a8e13f58f495a0afb146d6ea08905bcb6e56f797d5",
+   "scored_notes": 2
+  },
+  {
+   "at": "2026-12-31T08:39:06Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "c26e5251a1d1bbdc75c88a359bc1398d219313b41c4b195c5877570ed4183e8b",
+   "scored_notes": 2
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "1a5621d1e06a6afe5e1c0e8984a92fcd4d7d47ad3f77bdbce2e82ae8dd82f765",
+   "video": "out/velocity/2026-12-30-velocity-3/reel.mp4",
+   "voice_only_sha256": "959af98ef3d2e715bb8968bc3c6fbcb9b48c2063853a55ba70b50d3507b24052",
+   "voice_only": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
+   "square_sha256": "96dd63872c500d3eb6bfd35653305ef6b36ff979d1c8881973adee464f5712c5",
+   "square": "out/velocity/2026-12-30-velocity-3/reel_square.mp4",
+   "plan_sha": "6848e462d79c5a54a089468646db84505646932dd1f99ecd28d81d624a3f49f6",
+   "voice_sha": "19c497b706c2e40782dee8fc70a1bdca0b33901690e8f046b86cdee49a306e63",
+   "total": 75,
+   "hard_fails": [
+    "T5"
+   ],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-31T08:01:18Z",
+   "fixes": 6,
+   "scored": true
+  }
+ ],
  "panel": "judge",
- "deadline_utc": "2026-12-31T09:56:28Z"
+ "deadline_utc": "2026-12-31T09:56:28Z",
+ "voice_lines": 6,
+ "animatic_plan_sha": null,
+ "panel_done": false,
+ "best_plan_total": null,
+ "revoices": 2,
+ "preflight_refusals": 1,
+ "needs_replan": false
 }

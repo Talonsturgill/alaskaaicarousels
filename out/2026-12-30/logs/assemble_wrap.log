@@ -1,0 +1,121 @@
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:1072: SyntaxWarning: invalid escape sequence '\('
+  for (const m of f.matchAll(/opacity\(\s*([0-9.]+)(%?)\s*\)/g))
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:2603: SyntaxWarning: invalid escape sequence '\('
+  const m = /rgba?\(([^)]+)\)/.exec(col || "");
+{
+  "pdf": "/home/user/alaskaaicarousels/out/2026-12-30/final/carousel.pdf",
+  "pdf_mode": "vector",
+  "pdf_bytes": 15270801,
+  "pdf_mb": 15.27,
+  "slides": 9,
+  "contact_sheet": "/home/user/alaskaaicarousels/out/2026-12-30/final/contact_sheet.png",
+  "thumbs": [
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-01-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-02-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-03-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-04-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-05-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-06-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-07-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-08-thumb.png",
+    "/home/user/alaskaaicarousels/out/2026-12-30/final/thumbs/slide-09-thumb.png"
+  ],
+  "title": "The 2027 Cook Inlet Lease Decision and 15 Publications",
+  "title_source": "copy.json",
+  "sources": {
+    "render_pngs": [
+      {
+        "name": "slide-01.png",
+        "sha256": "e3a74bfa6cd859a0b30120ac7c55324025454e158212a2a8d0b4bc9caf000678",
+        "bytes": 5735622
+      },
+      {
+        "name": "slide-02.png",
+        "sha256": "2cee31b5eb815aa54a38be4d001111f1a17392b3a36dc2602c2e562ff322f699",
+        "bytes": 8857206
+      },
+      {
+        "name": "slide-03.png",
+        "sha256": "3e66b16d08af188124c683e26bc34555ce40043a7b285576fe10f45fe12ab3aa",
+        "bytes": 8297633
+      },
+      {
+        "name": "slide-04.png",
+        "sha256": "fc83256261a265519b82608a7f4d0671a8aacc60797fede475b90655ccb02f00",
+        "bytes": 5262362
+      },
+      {
+        "name": "slide-05.png",
+        "sha256": "9312cae337a634ae6bd1b0224a8b3c54c2f3b657f970b6b057054c561e93ecb0",
+        "bytes": 5404333
+      },
+      {
+        "name": "slide-06.png",
+        "sha256": "b4299bf76a6ab9b6b8f804f0dfea4da4a541b334447f833c685e38b695d2a46c",
+        "bytes": 8580007
+      },
+      {
+        "name": "slide-07.png",
+        "sha256": "c428954b651b657cf80979e6f8c5ff8305a821f42c6ca28b3fcfa99cca21f78c",
+        "bytes": 7693003
+      },
+      {
+        "name": "slide-08.png",
+        "sha256": "ef786683dec08587f22cd0926271a3e78468c414a026c48640a70f7f24bd1618",
+        "bytes": 5674165
+      },
+      {
+        "name": "slide-09.png",
+        "sha256": "916f55ec8d223fcfc1ec20473cdb8ce30ece86d69d6ec95e613bf14225850107",
+        "bytes": 5573221
+      }
+    ],
+    "slide_html": [
+      {
+        "name": "slide-01.html",
+        "sha256": "cd9b572e1bcc6ba02e75bea99e906ba0221c3322e55b8d78a14f3c775060345e",
+        "bytes": 17574
+      },
+      {
+        "name": "slide-02.html",
+        "sha256": "5e8b847230d5b1479b73ba576b34656ab0ada0d384beed920c171565e0dbb3b7",
+        "bytes": 18362
+      },
+      {
+        "name": "slide-03.html",
+        "sha256": "ea4ab19a61aec5f965918315ff000a9d17b961d3b16ed851f631a3cc00ec5b87",
+        "bytes": 19015
+      },
+      {
+        "name": "slide-04.html",
+        "sha256": "f33aee6cdf2bd4caf407fbab67f1bc8d15767101a40b7185e31dba615f1c7f23",
+        "bytes": 16646
+      },
+      {
+        "name": "slide-05.html",
+        "sha256": "ef62bc43b8a61888f489b37e700d4872fadf2ecc4235f19efd7e5bdb433a5f89",
+        "bytes": 25572
+      },
+      {
+        "name": "slide-06.html",
+        "sha256": "dd4ee5142fd3606cb2a0f42b6dc795691c94f9b02111858decf13e23063f2e85",
+        "bytes": 15952
+      },
+      {
+        "name": "slide-07.html",
+        "sha256": "920c5c0c1f5807408f0374c4a17d9b8e5aa124ecdd0f4efd260887f603922037",
+        "bytes": 25791
+      },
+      {
+        "name": "slide-08.html",
+        "sha256": "3447024d1739acee2d5543f6f0db278567f454f67bcf1562f9b477896723af3d",
+        "bytes": 16454
+      },
+      {
+        "name": "slide-09.html",
+        "sha256": "69b85c9f4760cb606609604d2c1d25fa1e1090feae4ed25646a5c69d1abf3ff7",
+        "bytes": 19236
+      }
+    ]
+  }
+}

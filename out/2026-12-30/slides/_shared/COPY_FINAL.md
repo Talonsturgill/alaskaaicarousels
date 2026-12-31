@@ -99,7 +99,7 @@ Never print that the paper, card or publication IS deep learning or listens.
 
 ## Slide 07 (keepable clock)
 - kicker: `ON THE RECORD`
-- headline line 1: `Retained, reviewed,`
+- headline line 1: `Retained for review,`
 - headline line 2: `and on a clock.`
 - body: `DNR says the material will be "retained and reviewed" when it begins drafting new Cook Inlet and Alaska Peninsula findings. An appeal must reach the commissioner within 20 calendar days after the decision is issued.`
 - label: `SEPTEMBER 23RD`
@@ -135,7 +135,7 @@ Never print that the paper, card or publication IS deep learning or listens.
 - headline line 1: `Save this.`
 - headline line 2: `It's the reading list for`
 - headline line 3: `Cook Inlet's next best interest finding.`
-- label: `RETAINED AND REVIEWED`
+- label: `RETAINED FOR REVIEW`
 - label: `ALASKA.AI`
 - label: `09 / 09`
 - label: `61°13'N 149°54'W`

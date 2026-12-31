@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#47443D}
+#hl{left:80px;top:150px;width:440px;height:200px;font-size:92px}
+#body{left:80px;top:372px;width:415px}
+/* type ON the art: set in page space, carried onto page 4 by matrix3d */
+.onart{position:absolute;z-index:4;left:0;top:0;transform-origin:0 0;color:var(--ink)}
+#quote{width:560px;white-space:nowrap;height:auto;font-family:"Instrument Serif",serif;font-size:52px;line-height:1.26;letter-spacing:-.005em;color:#2A2622}
+</style></head>
+<body data-contacts='[{"what": "the clipped stack of fifteen cards on the desk", "shadow": [[787, 1030, 26, 10]], "ground": [[787, 1079, 26, 10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kicker" data-copy="kicker">THE DIRECTOR'S RESPONSE</div>
+<h1 class="t disp" id="hl" data-copy="headline">One answer<br>for all 15.</h1>
+<p class="t body" id="body" data-copy="body">The director's response covers all of ADF&amp;G's material together. It never singles out the beluga paper. Card six sits in the stack like every other card.</p>
+<div class="onart" id="quote" data-copy="art_page_quote">This information provided will<br>strengthen future decisions<br>but does not provide substantial<br>information that justifies<br>a supplement to the most recent<br>best interest findings.</div>
+<div class="fx" data-decorative><div class="abs mon counter">06 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script type="module">
+window.renderReady = (async () => {
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const K = (await import('@@ASSETS@@/js/akcustody.js')).init(THREE, AKT, AK);
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 84, max: 96, maxLines: 2 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1490602 });
+  document.getElementById('grain').style.opacity = '0.06';
+  const cv = document.getElementById('art');
+  if (!AKT.webglOK()) return fallback();
+
+  /* THE CAMERA (storyboard 06.5): pitch -40. The page and the 76 mm stack hit
+     the layout map at about 4.75 px per mm at the target. Craft pass: the same
+     scale from a longer lens (fov 22 at 0.73 m, not fov 40 at 0.39 m) so the
+     page converges half as hard and the quote's margin sits square on the
+     page instead of leaning; the storyboard's own distance was 0.72 m. */
+  const R = K.stage(cv, { pitch: -40, dist: 0.73, target: [0, 0, -0.012], fov: 22, exposure: 0.95, soft: 4 });
+  K.lights(R, { aim: [0.10, 0.02], key: 7.4, fill: 0.7, angle: 0.5, penumbra: 1.0, dist: 1.4, env: 0 });
+  AKT.environment(R, { intensity: 0.75 });   // the room the clip and its handles reflect
+  K.desk(R, { seed: 14906, repeat: 96, nScale: 0.045 });
+  const tooth = K.toothMap(14906);
+  const W = 0.2159, H = 0.2794, M = 0.020;
+
+  /* ---------- page 4 of the decision ----------
+     Its left edge on the screen's centre line (x = 0 projects to x 540 at
+     every depth), its top 0.19 m beyond the target, its right side and top
+     right corner past the frame. The quote occupies the band 0.115 to 0.198
+     m down the page, a short measure from the left margin; everything else
+     on the page is greeked. Seed 14907 (storyboard 06.7). */
+  const PX = W / 2, PZ = -0.19 + H / 2;
+  // the quote: an indented block, 8 mm in from the text margin, ending where the
+  // frame still holds the page with room to spare (world x 0.028 to 0.097)
+  const q = document.getElementById('quote');
+  const QX0 = 0.028, QX1 = 0.097, QY0 = 0.121;            // page-down metres for its top
+  const qScale = (QX1 - QX0) / q.offsetWidth;              // metres per element px
+  const QH = q.offsetHeight * qScale, QY1 = QY0 + QH;
+  const pc = K.pageCanvas(W, H, { seed: 14907, ppm: 9000 });
+  {
+    const gr = (o) => K.greek(pc, Object.assign({ seed: 1490700 + (o.y * 1000 | 0) }, o));
+    // running header (page 4 of 4), then the director's discussion above the quote
+    gr({ x: M, y: 0.017, w: 0.060, lines: 1, xh: 0.0013, ragLast: false, bold: true });
+    gr({ x: M, y: 0.0215, w: 0.048, lines: 2, lead: 0.0036, xh: 0.0012, ragLast: false });
+    let y = gr({ x: M, y: 0.036, w: W - 2 * M, lines: 6, lead: 0.0046, xh: 0.0017 });
+    y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 7, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 2, lead: 0.0046, xh: 0.0017, ragLast: true });
+    // below the quote band: the rest of the response, the Decision heading and the appeal notice
+    y = gr({ x: M, y: QY1 + 0.012, w: W - 2 * M, lines: 3, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: y + 0.006, w: 0.022, lines: 1, xh: 0.0018, bold: true, ragLast: false });
+    gr({ x: M, y: y + 0.013, w: W - 2 * M, lines: 4, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: 0.255, w: W - 2 * M, lines: 4, lead: 0.0034, xh: 0.0012 });
+  }
+  const page = K.sheet({ w: W, h: H, x: PX, z: PZ, rot: 0, seed: 14907, map: pc, tooth,
+    corners: [0.0035, 0.0018, 0.0012, 0.0], bow: 0.0, curlR: 0.07 });
+  AKT.add(R, page); page.material.map.needsUpdate = true;
+  const pageTop = 0.00012 + 0.00022;   // rest + thickness + the ripple's top, under the stack
+
+  /* ---------- the stack of fifteen cards, clipped ----------
+     76 x 51 x 0.3 mm each, plus or minus 0.3 mm of edge jitter and a third of a
+     degree of turn, card six exactly like the rest (storyboard 06.8, LIMIT 2). */
+  const CW = 0.076, CD = 0.051, CT = 0.0003, N = 15;
+  const SX = 0.046, SZ = 0.066, SROT = -2.0;     // the stack's centre and its turn on the page
+  const sr = SROT * Math.PI / 180;
+  const S2W = (u, v) => [SX + u * Math.cos(sr) + v * Math.sin(sr), SZ - u * Math.sin(sr) + v * Math.cos(sr)];
+  const lowerPlate = 0.0005;                    // the clip's lower plate under the stack's left end
+  const base = pageTop + lowerPlate;
+  const rnd = AK.rng(1490610);
+  const cardGeo = K.cardGeometry(CW, CD, CT);
+  const JAW = -CW / 2 + 0.012;                  // the jaw line, 12 mm in from the stack's left edge
+  // the top card's face: a printed double rule and a greeked catalogue line, with the
+  // upper plate's shade baked where the clip covers it (the left end)
+  function cardFace(seed, top) {
+    const c = K.pageCanvas(CW, CD, { seed, ppm: 9000, color: '#ECE6D8' });
+    const g = c.getContext('2d'), s = c.ppm;
+    g.strokeStyle = 'rgba(42,38,34,0.30)'; g.lineWidth = 2.2;
+    g.strokeRect(0.004 * s, 0.004 * s, (CW - 0.008) * s, (CD - 0.008) * s);
+    g.lineWidth = 1.2; g.strokeRect(0.0052 * s, 0.0052 * s, (CW - 0.0104) * s, (CD - 0.0104) * s);
+    // a catalogue card: author line in bold, the title and journal in three short lines, a number at the foot
+    K.greek(c, { seed: seed + 1, x: 0.018, y: 0.015, w: 0.040, lines: 1, xh: 0.0014, bold: true, ragLast: false });
+    K.greek(c, { seed: seed + 3, x: 0.018, y: 0.0215, w: 0.050, lines: 3, lead: 0.0042, xh: 0.0011, ragLast: true });
+    K.greek(c, { seed: seed + 2, x: 0.052, y: 0.043, w: 0.016, lines: 1, xh: 0.0010, ragLast: false });
+    if (top) {
+      // the jaw's contact shade: a soft band just right of the jaw, over the clip's width
+      const v0 = (CD / 2 - 0.0165) * s, v1 = (CD / 2 + 0.0165) * s, j = (CW / 2 + JAW) * s;
+      const gd = g.createLinearGradient(j, 0, j + 0.004 * s, 0);
+      gd.addColorStop(0, 'rgba(30,24,18,0.34)'); gd.addColorStop(1, 'rgba(30,24,18,0)');
+      g.fillStyle = gd; g.fillRect(j, v0, 0.004 * s, v1 - v0);
+    }
+    return c;
+  }
+  const stack = new THREE.Group();
+  const shades = [0xD9D1BF, 0xCFC6B2, 0xD6CDBA, 0xCBC2AE, 0xD3CAB6];
+  for (let i = 0; i < N; i++) {
+    const top = i === N - 1;
+    const mats = K.cardMaterials(cardFace(1490620 + i * 7, top), { tooth });
+    mats[1] = new THREE.MeshStandardMaterial({ color: shades[i % shades.length], roughness: 0.95 });
+    const m = new THREE.Mesh(cardGeo, mats);
+    m.position.set(SX + (rnd() - 0.5) * 0.0006, base + i * CT, SZ + (rnd() - 0.5) * 0.0006);
+    m.rotation.y = (SROT + (rnd() - 0.5) * 0.6) * Math.PI / 180;
+    m.castShadow = true; m.receiveShadow = true;
+    m.name = 'card' + (i + 1);
+    stack.add(m);
+  }
+  AKT.add(R, stack);
+  const stackTop = base + N * CT;
+
+  /* ---------- the binder clip: 32 mm, gold powder coat, nickel handles ----------
+     Craft pass: on the stack's left end, square to it and centred on it, so the
+     reader sees the clip's end face, the folded triangle, and the jaw bites
+     12 mm in. Its upper handle lies forward, flat on the stack; its lower handle
+     lies back, flat on the page past the spine. */
+  const clip = K.binderClip({ width: 0.032, gripBase: lowerPlate + pageTop * 0, gripTop: stackTop - pageTop + 0.0001,
+    depth: 0.0165, spineH: 0.0135, handleLen: 0.029, fold: 'forwardBack' });
+  clip.rotation.y = -Math.PI / 2 + sr;          // clip +z (jaw to spine) runs to the stack's -u, its width along v
+  { const j = S2W(JAW, 0); clip.position.set(j[0], pageTop, j[1]); }
+  clip.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  AKT.add(R, clip);
+
+  /* ---------- the twine: in at the left, y 1060; into the clip's mouth at its near end,
+     once under the jaw, out across the stack and off its near edge; out right at y 1100 ---------- */
+  const ty = stackTop + 0.00062, U = (u, v, y) => { const w = S2W(u, v); return [w[0], y, w[1]]; };
+  const tw = [
+    K.screenToDesk(R, -40, 1060, 0.0007), K.screenToDesk(R, 150, 1062, 0.0007), K.screenToDesk(R, 320, 1048, 0.0007),
+    U(-CW / 2 + 0.004, CD / 2 + 0.012, pageTop + 0.0007),
+    U(-CW / 2 + 0.005, CD / 2 + 0.0015, base + 0.0016),
+    U(-CW / 2 + 0.006, CD / 2 - 0.004, ty),
+    U(-CW / 2 + 0.007, 0.010, ty),                      // under the upper plate, out of sight
+    U(JAW - 0.003, 0.0055, ty - 0.00005),
+    U(JAW + 0.003, 0.0055, ty),                         // out from under the jaw, square to it
+    U(JAW + 0.011, 0.0065, ty), U(JAW + 0.019, 0.011, ty), U(JAW + 0.025, 0.018, ty),
+    U(JAW + 0.029, CD / 2 - 0.001, ty), U(JAW + 0.031, CD / 2 + 0.0012, base + 0.0015), U(JAW + 0.034, CD / 2 + 0.007, pageTop + 0.0007),
+    K.screenToDesk(R, 940, 1097, pageTop + 0.0007), K.screenToDesk(R, 1120, 1100, pageTop + 0.0007),
+  ];
+  K.twine(R, tw);
+
+  // contact: the page meets the steel, the stack meets the page
+  {
+    const d1 = AKT.contactShadow(R, page, { y: -0.0019, height: 0.008, blur: 2.4, darkness: 1.3, opacity: 0.7, pad: 1.15 });
+    d1.position.y = 0.00003; d1.material.polygonOffset = false;
+    const d2 = AKT.contactShadow(R, stack, { y: pageTop, height: 0.006, blur: 2.0, darkness: 1.5, opacity: 0.8, pad: 1.25 });
+    d2.position.y = pageTop + 0.00004; d2.material.polygonOffset = false;
+    const d3 = AKT.contactShadow(R, clip, { y: pageTop, height: 0.008, blur: 1.6, darkness: 1.4, opacity: 0.7, pad: 1.3 });
+    d3.position.y = pageTop + 0.00005; d3.material.polygonOffset = false;
+  }
+
+  /* ---------- the quote, on the page plane ---------- */
+  const ql = [QX0 - PX, QY0 - H / 2, QX1 - PX, QY1 - H / 2];
+  K.onSheet(R, q, page.S, ql);
+
+  const goldParts = []; clip.traverse(o => { if (o.isMesh && /^clipBody/.test(o.name)) goldParts.push(o); });
+  const cb = AKT.screenBox(R, goldParts, { pad: 4 });
+  const shot = await K.finish(R, { holds: [{ rect: [cb.x, cb.y, cb.w, cb.h], minChroma: 40 }], grain: 0, seed: 1490601 });
+  if (!shot.ok) return fallback();
+  /* the kicker's calm field: the desk falls off a little further behind the
+     mono kicker, a soft burn under it, so its worst point clears 4.5 to 1 */
+  {
+    const cx = R.target.getContext('2d'); cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.translate(250, 116); cx.scale(1, 0.28);
+    const gb = cx.createRadialGradient(0, 0, 0, 0, 0, 430);
+    gb.addColorStop(0, 'rgba(24,20,16,0.30)'); gb.addColorStop(0.55, 'rgba(24,20,16,0.22)'); gb.addColorStop(1, 'rgba(24,20,16,0)');
+    cx.fillStyle = gb; cx.fillRect(-430, -430, 860, 860); cx.restore();
+  }
+  const sb = AKT.screenBox(R, stack);
+  window.__akMotifs = [
+    { what: "the gold binder clip holding all fifteen cards", rect: [cb.x, cb.y, cb.w, cb.h] },
+    { what: "the stack of fifteen cards, card six in its place", rect: [Math.max(0, sb.x), sb.y, Math.min(1080, sb.x + sb.w) - Math.max(0, sb.x), sb.h] },
+  ];
+  window.__slideDebug = { clip: cb, stack: sb, page: AKT.screenBox(R, page), quote: q.getBoundingClientRect() };
+  console.log('DEBUG06 ' + JSON.stringify(window.__slideDebug));
+  return true;
+
+  function fallback() {
+    const cx = cv.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+    const g = cx.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#47443D'); g.addColorStop(1, '#5B5850');
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+    return true;
+  }
+})();
+</script></body></html>

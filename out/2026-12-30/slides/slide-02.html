@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<style>
+/* @@SHARED tokens.css BEGIN */
+/* No.149 THE CHAIN OF CUSTODY, shared type and tokens (storyboard "Type system", "Palette",
+ * "Legibility law"). Inlined into every slide's <style> by _shared/sync.py between the
+ * @@SHARED markers; never edit the copy inside a slide, edit this file and run sync.py. */
+:root{
+  --water-deep:#2E2A24; --water-text:#3F382F; --water-haze:#5A5043;
+  --silt-lit:#8A7D68; --silt-shade:#4B4237;
+  --desk-lit:#5B5850; --desk-fall:#47443D;
+  --paper:#F2EEE6; --card:#ECE6D8; --manila:#D2B57E; --ink:#2A2622;
+  --beluga:#EEF1EC; --beluga-shade:#A9AEA8; --ice:#E4E6E2;
+  --sky-hi:#C9CDCB; --sky-lo:#E9E4DA; --inlet:#6E6A60; --apricot:#EFA463;
+  --twine:#8A5A3C; --type:#F2EEE6; --type2:#B9AF9E;
+  --steel-lit:#9EA3A3; --steel-lee:#4E5354; --gold:#FFC72C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
+.abs{position:absolute}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2;pointer-events:none;opacity:.07;background-repeat:repeat;mix-blend-mode:overlay}
+.t{position:absolute;z-index:5}
+/* display: Instrument Serif roman only, -1 percent, leading 1.04, broken by hand */
+.disp{font-family:"Instrument Serif",serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.04;color:var(--type);font-variant-numeric:lining-nums}
+/* body: Bricolage Grotesque wdth 92 wght 400, 34 / 47 */
+.body{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-optical-sizing:auto;font-size:34px;line-height:47px;color:var(--type)}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:400}
+/* kicker: Mono Medium 22 caps +8 percent, cap-top at y 112 */
+.kicker{position:absolute;z-index:5;left:80px;top:106px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;line-height:22px;letter-spacing:.08em;color:var(--type2);white-space:nowrap;text-transform:uppercase}
+/* object labels: Bricolage 600 or Mono on tags */
+.lab{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%}
+.tagmono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+/* fixtures: counter, coordinates, site, Mono Regular 20 #B9AF9E at 0.7, decorative */
+.fx{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
+.counter,.foot{position:absolute;top:1292px;font-size:20px;line-height:20px;color:var(--type2);opacity:.7;white-space:nowrap}
+.counter{right:80px}
+#coord{left:440px;width:200px;text-align:center}
+#site{left:80px}
+.fx.light .counter,.fx.light .foot{color:#4E4C47;opacity:.75}
+
+/* @@SHARED tokens.css END */
+html,body{background:#47443D}
+#hl{left:80px;top:150px;width:820px;height:190px;font-size:84px}
+#body{left:80px;top:362px;width:540px}
+/* type ON the art: set in page space, carried onto the paper by matrix3d */
+.onart{position:absolute;z-index:4;left:0;top:0;transform-origin:0 0;color:var(--ink);white-space:nowrap}
+#p1head{width:320px;font-family:"Instrument Serif",serif;font-size:25px;line-height:28px;text-align:center}
+#sig{width:300px;height:64px}
+#sig .nm{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:92%;font-size:20px;line-height:30px}
+#sig .ti{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-size:18px;line-height:28px}
+#envlab{width:236px;height:40px;line-height:40px;text-align:center}
+</style></head>
+<body data-contacts='[{"what": "the four pages of the decision on the steel desk", "shadow": [[637, 1224, 26, 10]], "ground": [[637, 1276, 26, 10]]}, {"what": "the ADF&amp;G envelope on the steel desk", "shadow": [[287, 1199, 26, 10]], "ground": [[287, 1229, 26, 10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kicker" data-copy="kicker">DIVISION OF OIL AND GAS</div>
+<h1 class="t disp" id="hl" data-copy="headline">The 2027 lease sales stay<br>on the existing findings.</h1>
+<p class="t body" id="body" data-copy="body">On December 30th, the Division of Oil and Gas found no substantial new information for the 2027 Cook Inlet and Alaska Peninsula areawide sales. No supplement. Its call for new information drew one timely comment, from ADF&amp;G.</p>
+<div class="onart" id="p1head" data-copy="art_page1_heading">Decision of No Substantial<br>New Information</div>
+<div class="onart" id="sig"><div class="nm" data-copy="art_signature_name">Haley Paine</div><div class="ti" data-copy="art_signature_title">Director, Division of Oil and Gas</div></div>
+<div class="onart tagmono" id="envlab" data-copy="art_envelope_label">ADF&amp;G COMMENT</div>
+<div class="fx" data-decorative><div class="abs mon counter">02 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
+<script type="module">
+window.renderReady = (async () => {
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const K = (await import('@@ASSETS@@/js/akcustody.js')).init(THREE, AKT, AK);
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 78, max: 90, maxLines: 2 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 44, seed: 1490202 });
+  document.getElementById('grain').style.opacity = '0.06';
+  const cv = document.getElementById('art');
+  if (!AKT.webglOK()) return fallback();
+
+  /* THE CAMERA (storyboard 02.5): pitch -62, 0.95 m to the desk point
+     (0.05, 0, 0.08), vertical fov 40, so f = 675 / tan 20 = 1855 px. */
+  const R = K.stage(cv, { pitch: -62, dist: 0.95, target: [0.05, 0, 0.08], fov: 40, exposure: 0.95 });
+  K.lights(R, { aim: [0.16, 0.20], key: 7.5, fill: 1.45, angle: 0.52, penumbra: 1.0, dist: 1.5, env: 0 });
+  AKT.environment(R, { intensity: 0.6 });   // the room the eyelet and clip reflect
+  K.desk(R, { seed: 14902 });
+  const tooth = K.toothMap(14902);
+  const mm = 0.001;
+  const LETTER = [0.2159, 0.2794];
+
+  /* ---------- the four pages of the decision, laid by hand ----------
+     Page 1 lies furthest back so its heading shows above page 2; each later
+     page is pulled toward the reader and turned a little more, the way a
+     four page decision lies after it has been read once. Fan angles
+     -8, -3, 2, 7 degrees (storyboard 02.7). */
+  const P = [
+    { x: 0.258, z: 0.112, rot: 8,  seed: 149021, lift: 0.0042 },
+    { x: 0.232, z: 0.190, rot: 3,  seed: 149022, lift: 0.0026 },
+    { x: 0.210, z: 0.208, rot: -2, seed: 149023, lift: 0.0030 },
+    { x: 0.188, z: 0.226, rot: -7, seed: 149024, lift: 0.0058 },
+  ];
+  const W = LETTER[0], H = LETTER[1];
+  const M = 0.025;                      // one inch margins
+  // page text, greeked; returns the canvas
+  function page(n) {
+    const c = K.pageCanvas(W, H, { seed: 1490210 + n, ppm: 5400 });
+    const gr = (o) => K.greek(c, Object.assign({ seed: 1490300 + n * 37 + (o.y * 1000 | 0) }, o));
+    if (n === 1) {
+      // letterhead block: department line, division line, address, never the seal or the logotype
+      gr({ x: 0.118, y: 0.020, w: 0.072, lines: 2, lead: 0.0040, xh: 0.0017, ragLast: false, ragged: true });
+      gr({ x: 0.118, y: 0.030, w: 0.060, lines: 1, lead: 0.0034, xh: 0.0011, ragLast: false });
+      gr({ x: M, y: 0.036, w: W - 2 * M, lines: 1, lead: 0.0030, xh: 0.0010, ragLast: false, wide: 0.7 });
+      // the date line, right; the heading is DOM (blank band at 0.050 to 0.064)
+      gr({ x: 0.150, y: 0.046, w: 0.040, lines: 1, xh: 0.0016, ragLast: false });
+      gr({ x: 0.050, y: 0.0705, w: 0.116, lines: 1, xh: 0.0017, ragLast: false, bold: true });
+      gr({ x: M, y: 0.081, w: 0.034, lines: 1, xh: 0.0017, ragLast: false, bold: true });
+      let y = gr({ x: M, y: 0.088, w: W - 2 * M, lines: 8, lead: 0.0046, xh: 0.0017 });
+      y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 4, lead: 0.0046, xh: 0.0017 });
+      // the two decision-history tables
+      for (const t0 of [y + 0.006, y + 0.040]) {
+        gr({ x: M + 0.02, y: t0, w: 0.13, lines: 1, xh: 0.0017, bold: true, ragLast: false });
+        const g = c.getContext('2d'); g.fillStyle = 'rgba(42,38,34,0.55)';
+        for (let r = 0; r < (t0 > y + 0.03 ? 6 : 3); r++) {
+          const yy = t0 + 0.006 + r * 0.0046;
+          K.greek(c, { seed: 77 + r, x: M + 0.004, y: yy, w: 0.034, lines: 1, xh: 0.0015, ragLast: false });
+          K.greek(c, { seed: 91 + r, x: M + 0.050, y: yy, w: 0.090, lines: 1, xh: 0.0015, ragLast: false });
+          g.fillRect(M, (yy + 0.0012) * c.ppm, (W - 2 * M) * c.ppm, 1.2);
+        }
+      }
+    } else if (n === 2) {
+      let y = gr({ x: M, y: 0.034, w: W - 2 * M, lines: 4, lead: 0.0046, xh: 0.0017 });
+      // the AS 38.05.035(g) list: eleven bullets with hanging indents
+      const g = c.getContext('2d'); g.fillStyle = 'rgba(42,38,34,0.85)';
+      y += 0.003;
+      for (let b = 0; b < 11; b++) {
+        g.beginPath(); g.arc((M + 0.008) * c.ppm, (y - 0.0008) * c.ppm, 0.0008 * c.ppm, 0, Math.PI * 2); g.fill();
+        y = gr({ x: M + 0.014, y, w: W - 2 * M - 0.014, lines: 1 + (b % 3 === 1 ? 2 : b % 2), lead: 0.0046, xh: 0.0017 });
+      }
+      y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 2, lead: 0.0046, xh: 0.0017 });
+      gr({ x: 0.065, y: y + 0.006, w: 0.090, lines: 1, xh: 0.0017, bold: true, ragLast: false });
+      gr({ x: M, y: y + 0.014, w: 0.11, lines: 1, xh: 0.0017, bold: true, ragLast: false });
+      gr({ x: M + 0.008, y: y + 0.022, w: W - 2 * M - 0.008, lines: 3, lead: 0.0046, xh: 0.0017 });
+    } else if (n === 3) {
+      let y = gr({ x: M, y: 0.034, w: W - 2 * M, lines: 3, lead: 0.0046, xh: 0.0017 });
+      // the reference list: hanging indents, one entry after another
+      for (let r = 0; r < 11; r++) {
+        y = gr({ x: M, y: y + 0.0042, w: W - 2 * M, lines: 1, lead: 0.0046, xh: 0.0017, ragLast: false });
+        y = gr({ x: M + 0.010, y, w: W - 2 * M - 0.010, lines: 1 + (r % 2), lead: 0.0046, xh: 0.0017 });
+      }
+    } else {
+      let y = gr({ x: M, y: 0.034, w: W - 2 * M, lines: 4, lead: 0.0046, xh: 0.0017 });
+      y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 10, lead: 0.0046, xh: 0.0017 });
+      gr({ x: M, y: y + 0.008, w: 0.022, lines: 1, xh: 0.0018, bold: true, ragLast: false });
+      gr({ x: M, y: y + 0.016, w: W - 2 * M, lines: 2, lead: 0.0046, xh: 0.0017 });
+      // the signature block is DOM between 0.172 and 0.194; one typed rule above the name
+      const g = c.getContext('2d'); g.fillStyle = 'rgba(42,38,34,0.75)';
+      g.fillRect(M * c.ppm, 0.1705 * c.ppm, 0.070 * c.ppm, 2);
+      // nothing greeked between the rule and the notice: the block stands alone
+      // the appeal notice in small type at the foot
+      gr({ x: M, y: 0.222, w: W - 2 * M, lines: 7, lead: 0.0034, xh: 0.0012 });
+    }
+    // page footer, "Page n of 4" as a short greeked line, page 2 to 4 header
+    if (n > 1) {
+      gr({ x: M, y: 0.017, w: 0.060, lines: 1, xh: 0.0013, ragLast: false, bold: true });
+      gr({ x: M, y: 0.0215, w: 0.048, lines: 2, lead: 0.0036, xh: 0.0012, ragLast: false });
+    }
+    return c;
+  }
+  const sheets = [];
+  const under = [];
+  for (let i = 0; i < 4; i++) {
+    const c = page(i + 1);
+    const m = K.sheet({ w: W, h: H, x: P[i].x, z: P[i].z, rot: P[i].rot, seed: P[i].seed, lift: P[i].lift,
+      map: c, under: under.slice(), tooth, y: 0.0 });
+    sheets.push(m); under.push(m.S);
+  }
+  // seams: each page darkens the ones under it, baked into their paper
+  for (let i = 0; i < 3; i++) K.bakeSeams(sheets[i].S, sheets.slice(i + 1).map(s => s.S), { alpha: 0.34, tight: 0.26 });
+  const fan = new THREE.Group(); sheets.forEach(s => fan.add(s)); AKT.add(R, fan);
+  sheets.forEach(s => { s.material.map.needsUpdate = true; });
+
+  /* ---------- the ADF&G envelope: a #10 kraft, 241 x 105 mm, 3 mm full ---------- */
+  const EW = 0.241, EH = 0.105;
+  const ec = K.pageCanvas(EW, EH, { seed: 1490240, ppm: 5400, color: '#9A7F55' });
+  {
+    const g = ec.getContext('2d'), s = ec.ppm, rnd = AK.rng(1490241);
+    // kraft fibre, darker flecks and a faint laid texture
+    for (let k = 0; k < 2600; k++) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '96,70,40' : '235,214,170') + ',' + (0.04 + rnd() * 0.07) + ')'; g.fillRect(rnd() * ec.width, rnd() * ec.height, 1 + rnd() * 5, 0.7); }
+    // the flap is on the back: the face shows the seam of the side panels as two faint diagonals
+    g.strokeStyle = 'rgba(80,58,32,0.16)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, 0.004 * s); g.lineTo(0.03 * s, EH * s); g.moveTo(EW * s, 0.004 * s); g.lineTo((EW - 0.03) * s, EH * s); g.stroke();
+    // the typed address label, white, 66 x 25 mm, a little crooked; DOM sets the line on it
+    g.save(); g.translate(0.124 * s, 0.058 * s); g.rotate(-0.012);
+    g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(-0.0325 * s + 3, -0.0115 * s + 4, 0.066 * s, 0.024 * s);
+    g.fillStyle = '#F4F1EA'; g.fillRect(-0.0335 * s, -0.0125 * s, 0.066 * s, 0.024 * s);
+    g.restore();
+    // a received stamp, greeked, in faded violet ink, off to the left
+    g.strokeStyle = 'rgba(92,70,110,0.32)'; g.lineWidth = 3;
+    g.strokeRect(0.020 * s, 0.020 * s, 0.040 * s, 0.018 * s);
+    K.greek(ec, { seed: 1490242, x: 0.024, y: 0.027, w: 0.032, lines: 2, lead: 0.0055, xh: 0.0016, ink: 'rgba(92,70,110,0.38)', ragLast: false });
+  }
+  const env = K.sheet({ w: EW, h: EH, x: -0.112, z: 0.300, rot: 9, seed: 1490243, lift: 0.0012, map: ec,
+    t: 0.003, tooth, rough: 0.92, bow: 0.0009, curlR: 0.05 });
+  AKT.add(R, env);
+  env.material.map.needsUpdate = true;
+
+  /* ---------- the gold file flag: card stock tab, 14 x 40 mm, at the envelope's top right ---------- */
+  const flagLocal = [EW / 2 - 0.018, -EH / 2 - 0.010];
+  const fw = K.toWorld(env.S, flagLocal[0], flagLocal[1]);
+  const flagGeo = K.cardGeometry(0.016, 0.040, 0.0004);
+  const flagMat = new THREE.MeshStandardMaterial({ color: 0xE0A418, roughness: 0.62, metalness: 0 });
+  const flag = new THREE.Mesh(flagGeo, [flagMat, new THREE.MeshStandardMaterial({ map: K.inkMap('#FFC72C'), color: 0xE0D28C, roughness: 0.7 })]);   // the cut edge, painted through the ink brush
+  flag.position.set(fw[0], env.S.hLocal(EW / 2 - 0.018, -EH / 2 + 0.008) + 0.0002, fw[1]);
+  flag.rotation.y = env.S.rot;
+  AKT.add(R, flag);
+  // its punched eyelet: a dark disc with a brass ring
+  const eyeW = K.toWorld(env.S, flagLocal[0], flagLocal[1] - 0.012);
+  const eyelet = new THREE.Mesh(new THREE.TorusGeometry(0.0022, 0.0007, 12, 32), new THREE.MeshStandardMaterial({ color: 0xA88A56, metalness: 0.85, roughness: 0.3 }));
+  eyelet.rotation.x = Math.PI / 2; eyelet.position.set(eyeW[0], flag.position.y + 0.0005, eyeW[1]); AKT.add(R, eyelet);
+
+  /* ---------- the twine: enters left at y 1080, through the flag's eyelet, under the fan, out right at y 1010 ---------- */
+  const inL = K.screenToDesk(R, -30, 1080, 0.0007);
+  const outR = K.screenToDesk(R, 1110, 1010, 0.0007);
+  const ey = flag.position.y + 0.0012;
+  const tw = [inL, K.screenToDesk(R, 120, 1120, 0.0007), K.screenToDesk(R, 300, 1150, 0.0007),
+    [eyeW[0] + 0.02, 0.0008, eyeW[1] + 0.035], [eyeW[0] + 0.004, ey, eyeW[1] + 0.004], [eyeW[0], ey + 0.0006, eyeW[1] - 0.0015],
+    [eyeW[0] + 0.006, 0.0009, eyeW[1] - 0.012], [eyeW[0] + 0.03, 0.0008, eyeW[1] - 0.004],
+    K.screenToDesk(R, 520, 1060, 0.0007), K.screenToDesk(R, 600, 1052, 0.0006),
+    K.screenToDesk(R, 660, 1046, -0.0025), K.screenToDesk(R, 900, 1020, -0.0025), K.screenToDesk(R, 1110, 1010, -0.0025)];
+  // past x 640 the twine runs on under the fan and leaves the frame beneath page 2 at y 1010
+  K.twine(R, tw);
+
+  // contact: the fan and the envelope each meet the desk with their own soft cast (craft pass: deeper, so the fan sits)
+  // the decal is laid 0.03 mm over the steel, under every sheet's 0.12 mm top, with no depth offset,
+  // so it darkens only the desk round each object and never prints on the paper
+  for (const [obj, h, op, dk] of [[fan, 0.011, 0.95, 2.1], [env, 0.012, 0.9, 1.8]]) {
+    const dcl = AKT.contactShadow(R, obj, { y: -0.0019, height: h, blur: 2.2, darkness: dk, opacity: op, pad: 1.2 });
+    dcl.position.y = 0.00003; dcl.material.polygonOffset = false;
+  }
+
+  /* ---------- type on the art, set on the paper ---------- */
+  const p1 = sheets[0].S, p4 = sheets[3].S;
+  K.onSheet(R, document.getElementById('p1head'), p1, [-W / 2 + 0.030, -H / 2 + 0.049, W / 2 - 0.030, -H / 2 + 0.0645]);
+  K.onSheet(R, document.getElementById('sig'), p4, [-W / 2 + M, -H / 2 + 0.172, -W / 2 + M + 0.150, -H / 2 + 0.2040]);
+  {
+    const s = env.S, c0 = [0.124 - EW / 2 - 0.0335 + 0.0005, 0.058 - EH / 2 - 0.0125 + 0.002];
+    K.onSheet(R, document.getElementById('envlab'), s, [c0[0], c0[1], c0[0] + 0.065, c0[1] + 0.020]);
+  }
+
+  const fb = AKT.screenBox(R, flag, { pad: 6 });
+  const shot = await K.finish(R, { holds: [{ rect: [fb.x, fb.y, fb.w, fb.h], minChroma: 40 }], grain: 0, seed: 1490201 });
+  if (!shot.ok) return fallback();
+  window.__akMotifs = [
+    { what: "the four pages of the decision, fanned", rect: (() => { const b = AKT.screenBox(R, fan); return [Math.max(0, b.x), Math.max(0, b.y), Math.min(1080, b.x + b.w) - Math.max(0, b.x), Math.min(1350, b.y + b.h) - Math.max(0, b.y)]; })() },
+    { what: "the gold file flag on the ADF&G envelope", rect: [fb.x, fb.y, fb.w, fb.h] },
+  ];
+  window.__slideDebug = { fan: AKT.screenBox(R, fan), env: AKT.screenBox(R, env), flag: fb,
+    p1head: document.getElementById('p1head').getBoundingClientRect(), sig: document.getElementById('sig').getBoundingClientRect() };
+  console.log('DEBUG02 ' + JSON.stringify(window.__slideDebug));
+  return true;
+
+  function fallback() {
+    const cx = cv.getContext('2d'); cx.setTransform(2, 0, 0, 2, 0, 0);
+    const g = cx.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#47443D'); g.addColorStop(1, '#5B5850');
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+    return true;
+  }
+})();
+</script></body></html>
