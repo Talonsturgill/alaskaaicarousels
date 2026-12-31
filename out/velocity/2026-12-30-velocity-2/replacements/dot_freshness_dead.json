@@ -1,0 +1,21 @@
+{
+ "run_date": "2026-12-30",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "dot-mobile-data-center",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "dot-mobile-data-center"
+ ],
+ "lead": "dot-mobile-data-center"
+}

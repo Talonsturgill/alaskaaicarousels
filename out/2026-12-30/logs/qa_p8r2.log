@@ -1,0 +1,44 @@
+[warn] slide-01.html  fails=0 warns=2
+    warn: tiny-text: 'COOK INLET LEASE DECISION, DECEMBER 30TH' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-02.html  fails=0 warns=7
+    warn: tiny-text: 'DIVISION OF OIL AND GAS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Haley Paine' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Director, Division of Oil and Gas' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ADF&G COMMENT' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))
+    warn: text collision (49% overprint): 'Haley Paine' x 'Director, Division of Oil and Gas' near 613,961 [marked data-overlap-ok]
+    warn: outside safe zone: 'Decision of No Substantial New Informati' at 766,517 292x69 (margin 80px)
+[warn] slide-03.html  fails=0 warns=21
+    warn: tiny-text: 'THE ONE COMMENT, AS THE DECISION LISTS IT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Giefer and Evers (Southwest)' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Middleton and Russell' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Vega et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Bernard et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Brewer et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-04.html  fails=0 warns=10
+    warn: the ground ends inside the picture: mesh 132 (footprint [0.4, 0.4]) runs out under 58 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.99 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh
+    warn: tiny-text: 'CARD SIX, MARINE MAMMAL SCIENCE 42(3)' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATI' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'MARINE MAMMAL SCIENCE 42(3), e70213' (font-size 17px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-05.html  fails=0 warns=1
+    warn: tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-06.html  fails=0 warns=3
+    warn: tiny-text: 'THE DIRECTOR'S RESPONSE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: art touching glyphs (2% of the ring around 'This information provided will strengthe', spanning 47%) -- pixel critic verify the label is not crossed
+    warn: canvas mark near reserved text: line 1 of 6 at (627,355) of 'This information provided will strengthe' carries 122 px^2 of hard-edged canvas ink (densest 40px window 5.0%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended
+[warn] slide-07.html  fails=0 warns=17
+    warn: top-loaded composition: the bottom third carries 65% of this slide's own average craft density (top 74% / mid 53% / bottom 34% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: tiny-text: 'ON THE RECORD' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'SEPTEMBER 23RD' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'CALL FOR NEW INFORMATION OPENS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: '20 CALENDAR DAYS' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'TO APPEAL' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-08.html  fails=0 warns=1
+    warn: tiny-text: 'WHERE TO LOOK NEXT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-09.html  fails=0 warns=2
+    warn: tiny-text: 'RETAINED FOR REVIEW' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))
+    warn: ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: akcustody.desk on 02,03,06,07; akcustody.finish on 02,03,06,07; akcustody.greek on 02,03,06,07; akcustody.lights on 02,03,06,07; akcustody.pageCanvas on 02,03,06,07; akcustody.screenToDesk on 02,03,06,07; akcustody.stage on 02,03,06,07; akcustody.toothMap on 02,03,06,07; akcustody.twine on 02,03,06,07; akthree.contactShadow on 02,03,06,07; akthree.environment on 02,03,06,07
+verdict: WARN  (report -> out/2026-12-30/render/machine_qa.json)

@@ -1,0 +1,226 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "COOK INLET LEASE DECISION,",
+      "DECEMBER 30TH",
+      "1 comment.",
+      "15 publications.",
+      "One describes deep learning",
+      "that listens for belugas.",
+      "PASSIVE ACOUSTIC MONITORING",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "01 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the beluga (about x 145-1020, y 485-765), which as rendered outweighs the planned largest object, the mooring (x 730-985, y 0-1050)",
+        "where": "x 145-1020, y 485-765 (beluga); x 655-985, y 1030-1240 (anchor)",
+        "why": "The plan puts the beluga behind the mooring at 35 percent contrast in turbid falloff. As rendered it is the brightest, highest-contrast mass on the frame, near full contrast with a clean silhouette and no fog veil. It is a smooth toy-like body with a cartoon eye and smile line (crop r2c1), and the flukes read as a thin edge-on blade (r2c2, x 900-1020, y 580-790). The mooring is not modelled to plan either. The cage and release read as dull matte olive grey with no stainless specular, and there is barely any lit-face and lee split on the release (r2c2). The anchor's top face is a plain sanded slab, and no contact pool lies under its base (r3c2): the block looks set on top of the ripples, not bedded in them."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-640, y 900-1270",
+        "why": "4a promised lit crests grading to troughs, swallowed by fog toward y 886, plus an anchor contact pool. As rendered the floor is one uniform ripple-noise texture from the horizon (about y 720) down to the footer, at the same strength top to bottom. It has no fog falloff, and the left 640 x 370 px of the band has nothing happening in it. The contact pool at the anchor is missing (r3c2)."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 0-540, y 900-1300 (r3c1) and x 540-1080, y 900-1250 (r3c2)",
+        "why": "Read all six tiles. In r3c1 and r3c2 the near floor's marks run as vertical streaks stretched toward the camera, across the form and not with it. Sand ripples should lie as crests running across the frame, foreshortened, and these read as a caustic or water-surface noise smear, not silt. The anchor's lower edge (r3c2, x 770-985, y 1190-1215) is a wavy cutout with no occlusion or contact darkening, which reads as a reserve edge. The type, cage bars and float edge are clean, with no stair-stepping."
+      }
+    },
+    "checklist_results": [
+      {"item": "headline sets in four lines at the marked breaks, the first two reading as the count at 432 px", "pass": true},
+      {"item": "mooring parts read in order top to bottom: gold float, line, cage, shackle, release, chain, anchor", "pass": true},
+      {"item": "the beluga is clearly a beluga (melon, beak, no dorsal fin) and sits behind the mooring", "pass": true},
+      {"item": "the flukes are cut by the right edge", "pass": false},
+      {"item": "the anchor has a contact pool on the silt and the floor fades into fog", "pass": false},
+      {"item": "gold appears only on the float", "pass": false},
+      {"item": "the twine leaves right at y 1080 and touches no text", "pass": false}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "beluga, x 145-1020, y 485-765",
+        "problem": "The depth cue the frame exists for did not survive the build. The beluga renders at near full contrast, brighter than anything else on the frame, with no exp2 fog veil, so it reads as an object in front of the mooring plane and not 6.3 m behind it. The cartoon eye and the long smile line add to the toy read.",
+        "fix": "In the belugaLive() shader, apply the exp2 fog factor at the reconciled 6.3 m (exp(-(0.142*6.3)^2), about 0.45 visibility) and mix toward #3F382F so its peak value lands near #9A968C, not #EEF1EC. Shorten the mouth line to about 60 percent of its length and drop its darkness by half. Drop the eye's specular dot."
+      },
+      {
+        "severity": "major",
+        "where": "beluga flukes, x 900-1020, y 580-790",
+        "problem": "The flukes end at about x 1020, so they are not cut by the right edge as the dossier and continuity table require. They also read as a thin edge-on blade.",
+        "fix": "Increase the beluga yaw past 0.52 or shift the body centre about 90 px right so the fluke tips cross x 1080. Rotate the fluke ellipsoids about 35 degrees about the body axis so the notched planform shows."
+      },
+      {
+        "severity": "major",
+        "where": "clump anchor, x 655-985, y 1030-1240",
+        "problem": "There is no contact pool. The block sits on top of the ripples with a wavy cut lower edge, which reads as floating or pasted. The top face is plain.",
+        "fix": "Sink the anchor (y origin down about 0.08 m) so ripples overlap its base. Add a contact shadow decal (radial #2E2A24 at 0.55, about 1.4 times the footprint) under it, and enable receiveShadow on the floor from the anchor and chain. Give the top face a bevelled edge with a lit rim, a concrete noise normal and silt dusting."
+      },
+      {
+        "severity": "major",
+        "where": "floor, y 720-1270, full width",
+        "problem": "The ripple texture runs at full strength from the horizon to the footer with no exp2 falloff toward y 886. Near the camera the marks stretch vertically into streaks, so it reads as caustic noise and not as rippled silt.",
+        "fix": "Re-orient the ripple noise so crests run along world x (frequency on z), wavelength 0.18 m as specified, and add slope-based lit-crest and trough shading (#8A7D68 to #4B4237). Make sure FogExp2 applies to the floor material (fog: true) so it fades to #3F382F by y about 760."
+      },
+      {
+        "severity": "major",
+        "where": "tag, x 840-1010, y 960-1060",
+        "problem": "The twine runs from the eyelet straight across the tag's lettering, through \"ACOUSTIC\" and the T of \"MONITORING\". That breaks the never-cross-a-text-rect rule.",
+        "fix": "Route the twine from the eyelet's left side behind the tag (draw the twine before the tag, or start its path at the eyelet's lower edge going down and right below the tag's bottom edge), then out right at y 1080."
+      },
+      {
+        "severity": "major",
+        "where": "kicker, x 80-470, y 112-150",
+        "problem": "Machine QA measures the kicker's worst-point contrast at 3.9:1 (#B9AF9E on about #544A3E), under 4.5 for 22 px mono.",
+        "fix": "Darken the AKPOST.reserve fog behind the kicker rect to #3F382F, or set the kicker colour to #CFC6B5."
+      },
+      {
+        "severity": "major",
+        "where": "mooring cage and release, x 735-870, y 120-820",
+        "problem": "The stainless and anodised parts read as one matte olive grey. The bars show no specular streaks and the release has hardly any lit face and lee.",
+        "fix": "Raise the stainless to metalness 0.9 with roughness 0.22 and an environment map (PMREM from a simple gradient room) so the bars catch highlights on the upper left. Shift the release colour toward #6C7376 with a rim light from the right at 0.4."
+      },
+      {
+        "severity": "polish",
+        "where": "float, x 670-945, y 0-120",
+        "problem": "The float renders mustard and semi-translucent at its lower rim, and a brass-coloured collar under it adds a second gold-ish object.",
+        "fix": "Make sure AKPOST.holdInk repaints the float at #FFC72C after the grade. Set the collar to stainless."
+      },
+      {
+        "severity": "polish",
+        "where": "twine exit, right edge",
+        "problem": "The twine exits at about y 1120, against a planned 1080.",
+        "fix": "Move the twine's last control point to (1080, 1080), or update the continuity table and the entry on 02 to match."
+      }
+    ],
+    "strengths": [
+      "Headline set and broken exactly as authored and reads at 432 px; four lines, the count first",
+      "The mooring's part order reads cleanly top to bottom, and the mooring occludes the beluga's tail stock",
+      "Light shafts from the top right give a believable underwater register",
+      "Dark footer band keeps the fixtures clean"
+    ],
+    "score_0_10": 5.5
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "CARD SIX,",
+      "MARINE MAMMAL SCIENCE 42(3)",
+      "Card six describes",
+      "deep learning built",
+      "to hear belugas.",
+      "Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words \"AI\" or \"deep learning.\"",
+      "MARINE MAMMAL SCIENCE",
+      "42(3), e70213",
+      "MICROSOFT AI FOR GOOD",
+      "RESEARCH LAB, REDMOND",
+      "OTHER AFFILIATIONS",
+      "ILLUSTRATIVE HYDROPHONE MOORING,",
+      "NO SPECIFIC STATION",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "04 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "CARD SIX, MARINE MAMMAL SCIENCE 42(3) (one line)", "rendered": "CARD SIX, / MARINE MAMMAL SCIENCE 42(3) (two lines; not in the build reconciliation)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the stainless cage with its housing and sensor, x 630-945, y 225-1110",
+        "where": "x 630-945, y 225-1110",
+        "why": "The plan says brushed stainless with specular streaks on the lit side and a dark lee. As rendered, every bar and both hoops are one dark olive-bronze (about #4A4A3E) with only a faint top-edge highlight (r1c2, r2c2). No bar shows a streak, the left and right bars read the same, and nothing reads as stainless #9EA3A3. The housing has a crisp label band and the dome below it is the best-modelled part. The shackle is almost fully hidden behind the tag (r3c2), so the 'shackle in sharp detail' half of the plan did not survive."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-620, y 900-1170",
+        "why": "4a promises the lower bars and hoop, shackle and swivel, release cap and tag, all PBR. The right half carries the hoop, dome and tag, but the release cap is under the footer band and the shackle is behind the tag. The left 620 x 270 px is blurred floor noise with one ruler-straight twine across it and nothing else."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 0-640, y about 760-780 (r2c1 left edge, behind body lines 6-7)",
+        "why": "Read all six tiles. A faint horizontal tonal step, the floor horizon edge that machine QA flagged, crosses the fog field behind \"with Microsoft's AI for Good lab.\" and \"DNR's decision never uses the\". That is a seam where two fills meet inside the text quiet zone. The bars, tag type and float edge are clean, with no stair-stepping and no upscale blur on the akthree output."
+      }
+    },
+    "checklist_results": [
+      {"item": "the cage fills about 60 percent of the frame height with visible bars, sensor, gland and shackle", "pass": false},
+      {"item": "ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATION is legible at full size", "pass": true},
+      {"item": "the body's last sentence reads exactly as written, straight quotes intact", "pass": true},
+      {"item": "the eight ticks read 5 and 3, plain ticks, no chips", "pass": true},
+      {"item": "the headline sets in three lines and clears the cage by 28 px", "pass": true},
+      {"item": "gold only on the float cap", "pass": false},
+      {"item": "nothing on the frame says or draws DNR reviewing the paper", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "gold float, x 470-1080, y 0-195",
+        "problem": "The float renders as a flat mustard disc with almost no shading, no environment reflection and no specular rim. The dossier's risk flag came true: it reads as a sun or a cut-out shape, not a syntactic foam sphere. The brass-tinted collar under it is a second gold-ish object.",
+        "fix": "Give the float roughness 0.4, add a specular highlight upper left and a darker terminator toward the lower right (lee), and add a 6 px lit rim along its lower silhouette. Keep holdInk on the lit area only so the shading survives. Set the collar to stainless #9EA3A3."
+      },
+      {
+        "severity": "major",
+        "where": "cage bars and hoops, x 630-945, y 225-1110",
+        "problem": "The bars read as dark olive paint, not brushed stainless. They show no specular streaks on the lit side and no lee contrast.",
+        "fix": "Set the bar material colour to #9EA3A3, metalness 0.9, roughness 0.25 with the stretched-noise roughness map (seed 14904) actually bound, and add an envMap (PMREM gradient) so the upper-left bars carry vertical streaks while the right bars fall to #4E5354."
+      },
+      {
+        "severity": "major",
+        "where": "twine, x 0-700, y about 1120",
+        "problem": "The twine is a dead-straight horizontal line across about 700 px of free run, over the 420 px cap. It passes behind the cage plate and never climbs to the line below the shackle as 6 and 4a specify, so it reads as a ruler line, not tag twine under tension.",
+        "fix": "Re-path it from the left-edge entry at y 1120 as a taut diagonal rising to a tie on the line just below the shackle (about x 790, y 1095), then leaving right at y 1150. Keep the free run at 420 px or less by entering lower and steeper."
+      },
+      {
+        "severity": "major",
+        "where": "shackle and swivel, x 760-830, y 1090-1260",
+        "problem": "The tag covers the shackle almost entirely, and the release cap is lost under the footer band. The 'shackle in sharp detail' item fails.",
+        "fix": "Move the tag right and down by about 40 px (x 830 to 1080, matching the dossier's cut right corner) and hang it from its eyelet below the shackle, so the shackle body and swivel show clear above the tag."
+      },
+      {
+        "severity": "major",
+        "where": "illustration note, x 80-500, y 1175-1225",
+        "problem": "The note sits on the lighter blurred floor (about #7E7260). #B9AF9E on that is roughly 2.2:1, far under the 5.6:1 the dossier planned on #3F382F.",
+        "fix": "Extend the AKPOST.reserve fog field (#3F382F) behind the note's rect plus 28 px, or start the footer darkening at y 1150, or set the note colour to #E4DDD0."
+      },
+      {
+        "severity": "major",
+        "where": "fog field behind body, y about 760-780, x 0-640",
+        "problem": "The floor horizon shows as a faint tonal seam behind body lines 6 and 7, inside the declared quiet zone.",
+        "fix": "Lower the camera pitch, or raise the floor's fog density, so the horizon dissolves before it is visible. Alternatively, extend the AKPOST.reserve fog gradient over x 60-620, y 180-920 with a soft 80 px feather."
+      },
+      {
+        "severity": "major",
+        "where": "lower-left band, x 0-620, y 900-1170",
+        "problem": "This is an eventless blurred-floor region over 150 px tall outside the text quiet zone.",
+        "fix": "Bring defocused suspended silt particles (the specified 260 points at three depths) into this band at the near depth with visible 6 to 9 px bokeh, and run the rerouted twine diagonal through it."
+      },
+      {
+        "severity": "polish",
+        "where": "tag right edge, x 1061",
+        "problem": "The citation tag's right corner is not cut by the edge, so the planned edge-tease is missing.",
+        "fix": "Shift the tag about 30 px right so its corner crosses x 1080. This also helps uncover the shackle."
+      },
+      {
+        "severity": "polish",
+        "where": "kicker, x 80-480, y 112-150",
+        "problem": "The kicker runs two lines, which the build reconciliation does not record for 04, and it sits on the same ground as 01's 3.9:1 kicker.",
+        "fix": "Either record the two-line kicker in the BUILD RECONCILIATION, or widen the kicker box to 520 px if the float still clears it by 28 px. Lift the kicker colour to #CFC6B5."
+      }
+    ],
+    "strengths": [
+      "Headline and body are set exactly as authored with straight quotes, and both read at the 432 px thumb",
+      "The tag is crisp, with the citation and the 5 dark and 3 grey ticks plain and correct",
+      "The sensor housing's label band and the dome under it are well-modelled detail",
+      "The cage at frame height, cut by the float at the top, gives a strong macro composition, and nothing implies DNR reviewing the paper"
+    ],
+    "score_0_10": 5.0
+  }
+]

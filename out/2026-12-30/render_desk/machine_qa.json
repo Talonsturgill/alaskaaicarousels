@@ -4,23 +4,21 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 68% / mid 65% / bottom 46% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'DIVISION OF OIL AND GAS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Haley Paine' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Director, Division of Oil and Gas' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'ADF&G COMMENT' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "contact shadow: 'the four pages of the decision on the steel desk': shadow L* 14.0 vs ground L* 21.9, dL 7.9 at 432w -- under the 8.0 L* comfort band; it reads, barely",
-        "canvas mark near reserved text: line 2 of 2 at (80,231) of 'The 2027 lease sales stay on the existin' carries 156 px^2 of hard-edged canvas ink (densest 40px window 2.9%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
-        "worst-point contrast 4.0 on 'On December 30th, the Division of Oil an' (box mean 7.2) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'Decision of No Substantial New Informati' at 766,560 297x61 (margin 80px)",
-        "busy art under text (bg edge density 0.03) beneath 'Decision of No Substantial New Informati' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "text collision (49% overprint): 'Haley Paine' x 'Director, Division of Oil and Gas' near 613,961 [marked data-overlap-ok]",
+        "outside safe zone: 'Decision of No Substantial New Informati' at 766,517 292x69 (margin 80px)",
+        "busy art under text (bg edge density 0.04) beneath 'Decision of No Substantial New Informati' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "contacts": [
-        "'the ADF&G envelope on the steel desk': shadow L* 19.1 vs ground L* 29.6, dL 10.4 at 432w"
+        "'the four pages of the decision on the steel desk': shadow L* 12.5 vs ground L* 20.7, dL 8.2 at 432w",
+        "'the ADF&G envelope on the steel desk': shadow L* 20.0 vs ground L* 30.3, dL 10.3 at 432w"
       ],
       "motifs": [
-        "'the four pages of the decision, fanned': canvas 85.6 dE, page 85.9 dE, 89% of its rect is clear of opaque DOM (div.ti stands on the rest)",
-        "'the gold file flag on the ADF&G envelope': canvas 69.4 dE, page 70.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the four pages of the decision, fanned': canvas 86.6 dE, page 86.2 dE, 88% of its rect is clear of opaque DOM (p#body.t stands on the rest)",
+        "'the gold file flag on the ADF&G envelope': canvas 67.0 dE, page 69.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'The 2027 lease sales stayon the existing fin' fits 2/2 lines at 89.5px"
@@ -46,16 +44,18 @@
         "tiny-text: 'Dutro et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Sweeney et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'USFWS' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
-        "contact shadow: 'the specimen drawer on the steel desk': shadow L* 2.4 vs ground L* 7.0, dL 4.5 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "canvas mark near reserved text: line 1 of 2 at (80,138) of 'Inside the one comment, 15 publications.' carries 157 px^2 of hard-edged canvas ink (densest 40px window 2.8%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
         "worst-point contrast 4.1 on 'ADF&G asked the division to \"consider an' (box mean 9.3) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'Brewer et al.' at 893,750 130x48 (margin 80px)",
-        "outside safe zone: 'Kumar et al.' at 909,894 136x53 (margin 80px)",
-        "outside safe zone: 'USFWS' at 926,1051 144x58 (margin 80px)"
+        "outside safe zone: 'Brewer et al.' at 896,750 124x48 (margin 80px)",
+        "outside safe zone: 'Kumar et al.' at 911,894 131x53 (margin 80px)",
+        "outside safe zone: 'USFWS' at 929,1051 136x58 (margin 80px)"
+      ],
+      "contacts": [
+        "'the specimen drawer on the steel desk': shadow L* 2.2 vs ground L* 10.6, dL 8.4 at 432w"
       ],
       "motifs": [
-        "'card six, lifted on its gold pin': canvas 71.6 dE, page 80.6 dE, 55% of its rect is clear of opaque DOM (div.lbl stands on the rest)",
-        "'the gold pin head on card six': canvas 73.2 dE, page 73.2 dE, 100% of its rect is clear of opaque DOM"
+        "'card six, lifted on its gold pin': canvas 78.7 dE, page 81.5 dE, 58% of its rect is clear of opaque DOM (div.lbl stands on the rest)",
+        "'the gold pin head on card six': canvas 58.4 dE, page 68.5 dE, 86% of its rect is clear of opaque DOM (div.lbl stands on the rest)"
       ],
       "fits": [
         "hl 'Inside the one comment,15 publications.' fits 2/2 lines at 87.5px",
@@ -81,14 +81,15 @@
       "fails": [],
       "warns": [
         "tiny-text: 'THE DIRECTOR'S RESPONSE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "art touching glyphs (3% of the ring around 'This information provided will strengthe', spanning 28%) -- pixel critic verify the label is not crossed"
+        "art touching glyphs (2% of the ring around 'This information provided will strengthe', spanning 47%) -- pixel critic verify the label is not crossed",
+        "canvas mark near reserved text: line 1 of 6 at (627,355) of 'This information provided will strengthe' carries 122 px^2 of hard-edged canvas ink (densest 40px window 5.0%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "contacts": [
-        "'the clipped stack of fifteen cards on the desk': shadow L* 2.0 vs ground L* 28.0, dL 26.0 at 432w"
+        "'the clipped stack of fifteen cards on the page': shadow L* 41.6 vs ground L* 90.9, dL 49.2 at 432w"
       ],
       "motifs": [
-        "'the gold binder clip holding all fifteen cards': canvas 83.3 dE, page 89.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the stack of fifteen cards, card six in its place': canvas 92.8 dE, page 92.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold binder clip holding all fifteen cards': canvas 80.2 dE, page 82.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the stack of fifteen cards, card six in its place': canvas 84.7 dE, page 87.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'One answerfor all 15.' fits 2/2 lines at 95.5px"
@@ -98,6 +99,7 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
+        "top-loaded composition: the bottom third carries 65% of this slide's own average craft density (top 74% / mid 53% / bottom 34% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'ON THE RECORD' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'SEPTEMBER 23RD' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'CALL FOR NEW INFORMATION OPENS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
@@ -113,28 +115,27 @@
         "tiny-text: '31ST DAY' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'FINAL ORDER IF AN APPEAL GOES UNANSWERED' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'COOK INLET AREAWIDE, RETAINED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "worst-point contrast 4.4 on 'ON THE RECORD' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: 'COOK INLET AREAWIDE, RETAINED' at 883,865 182x141 (margin 80px)"
       ],
       "contacts": [
-        "'the field book on the steel desk': shadow L* 1.7 vs ground L* 25.8, dL 24.1 at 432w",
-        "'the archive document box on the steel desk': shadow L* 2.2 vs ground L* 22.3, dL 20.1 at 432w"
+        "'the field book on the steel desk': shadow L* 4.0 vs ground L* 23.0, dL 19.0 at 432w",
+        "'the archive document box on the steel desk': shadow L* 6.5 vs ground L* 17.3, dL 10.8 at 432w"
       ],
       "motifs": [
-        "'the gold tag tied to the file box lid': page 69.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the field book carrying the timeline': canvas 39.1 dE, page 84.3 dE, 77% of its rect is clear of opaque DOM (div.e stands on the rest)"
+        "'the gold tag tied to the file box lid': page 66.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the field book carrying the timeline': canvas 51.6 dE, page 84.9 dE, 83% of its rect is clear of opaque DOM (div.e stands on the rest)"
       ],
       "scales": [
         "'the 2018 segment, drawn at the clock axis days per pixel' runs -5.06 days from November 2nd, 2018 at 110 to 21.25 days from November 2nd, 2018 at 214; 3 declared mark(s), and the band's census finds no others",
         "'the call and appeal clock' runs 0 days from September 23rd at 230 to 129 days from September 23rd at 740; 5 declared mark(s), and the band's census finds no others"
       ],
       "fits": [
-        "hl 'Retained, reviewed,and on a clock.' fits 2/2 lines at 87.5px"
+        "hl 'Retained for review,and on a clock.' fits 2/2 lines at 87.5px"
       ]
     }
   ],
   "fails": 0,
-  "warns": 51,
+  "warns": 48,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

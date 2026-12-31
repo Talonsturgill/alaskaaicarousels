@@ -1,0 +1,122 @@
+{
+  "path": "out/2026-12-30/room/animatic3.mp4",
+  "seconds": 37.0,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/2026-12-30/room/animatic3_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.16,
+    11.93,
+    17.62,
+    24.65,
+    31.09
+  ],
+  "audio": true,
+  "music": "As I Figure",
+  "track_id": "as_i_figure",
+  "music_log": "off",
+  "credit": "Music \"As I Figure\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 35.55,
+  "credit_drawn_text": "Music \"As I Figure\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-30/room/narration.json",
+  "narration": [
+    "One comment put endangered Cook Inlet belugas in front of a state oil and gas lease decision.",
+    "So the decision lists fifteen publications cited in it, from journal papers to a federal review.",
+    "Yet one describes an open source deep learning framework built to hear endangered beluga whales.",
+    "Still, you can read all four pages and not find the words AI, machine learning or deep learning.",
+    "Instead the director wrote that the whole comment will strengthen future decisions, but justifies no supplement.",
+    "So it stays on file for review when the state drafts its next Cook Inlet finding."
+  ],
+  "heard": [
+    "One comment put endangered cook inlet beligas in front of a state oil and gas lease decision.",
+    "So the decision lists 15 publications cited in it, from journal papers to a federal review.",
+    "Yet one describes an open source deep learning framework built to hear endangered beluga whales.",
+    "Still, you can read all four pages and not find the words AI, machine learning, or deep learning.",
+    "Instead, the director wrote that the whole comment will strengthen future decisions, but justifies no supplement.",
+    "So it stays on file for review when the state drafts its next cook inlet finding."
+  ],
+  "voice_seconds": 33.31,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -29.9,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 173.55,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 9.0,
+  "pause_under_voice_db": 14.0,
+  "voiced": [
+    [
+      0.18,
+      5.38
+    ],
+    [
+      6.18,
+      11.48
+    ],
+    [
+      11.94,
+      17.26
+    ],
+    [
+      17.64,
+      24.3
+    ],
+    [
+      24.66,
+      30.44
+    ],
+    [
+      31.1,
+      35.64
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-30/room/animatic3.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 37.0,
+    "samples": 74,
+    "mean_frame_change": 13.94,
+    "mean_change_after_pan_zoom": 14.55,
+    "cuts": 14,
+    "compositions": 13,
+    "composition_seconds": [
+      1.5,
+      2.5,
+      2.0,
+      3.0,
+      3.0,
+      4.0,
+      2.0,
+      5.5,
+      1.5,
+      3.0,
+      1.5,
+      2.0,
+      4.0
+    ],
+    "dominant_share": 0.149,
+    "live_motion_median": 0.0518,
+    "live_motion_mean": 0.0638,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0895,
+    "opening_live_motion_median": 0.0709
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.9,
+    "first_second_lufs": -17.1,
+    "longest_silence_seconds": 0.5,
+    "bed_jump_db": -4.5,
+    "voice_over_music_db": 22.3
+  },
+  "lufs": -15.9,
+  "sha256": "87e871d609835d8c5468cc40ffa3f53474d01e4804405ed5e3b246e7898e996d"
+}

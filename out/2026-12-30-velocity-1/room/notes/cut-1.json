@@ -2,79 +2,81 @@
  "stage": "cut",
  "cut_round": 1,
  "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
- "sha256": "073d4168b20568ffa0aa946e0f4d97029afb6a15e6c067a5fc720ab8fb573888",
- "voice_only_sha256": null,
- "voice_only": null,
- "square_sha256": "af94eca8ab67feb8ffe8781957e6b5949de1486971c6b9eb5b2c67a0159fdad4",
+ "sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2",
+ "voice_only_sha256": "b841487ec7ec96e84ee4f97f0e4d2f26043cd6fd5f4553f6c4d6b2805ca3df96",
+ "voice_only": "out/velocity/2026-12-30-velocity-1/reel_voiceonly.mp4",
+ "square_sha256": "35c4c818422fbf32952d2add7af36c1abe944cbd8a5eec522188abf07c926454",
  "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
- "plan_sha": "7cca6751f760d5ef873aa3eb8b800f9eb6e1b0020160e4b2f3ad92656d700c62",
- "voice_sha": "2e589f3412237938d9709ca790c5161d0decfb36caf9e0c5e27048303f32464e",
- "total": 71,
+ "plan_sha": "a23c1c31d35f8c9054f64f840c18713f3ebde9aa18d5380800da21b68404bcd5",
+ "voice_sha": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+ "total": 78,
  "bar": 85,
  "hard_fails": [
-  "A7",
+  "T4",
   "T5"
  ],
- "transcript_match": 1.0,
+ "transcript_match": 0.989,
  "fixes": [
   {
-   "rule": "A7",
-   "problem": "judge hard fail A7: the stamp sound plays at 30.03s (sfx.json, on '30th'). But the PUBLISHED DECEMBER 30TH stamp is already landed, at full size and still, in t060.png (29.75s), and t061.png (30.25s) matches it. The visual lands at least 8 frames before the hit, past the 2 frame limit",
+   "rule": "T4",
+   "problem": "judge hard fail T4: The UNMEASURED GROUND text is wider than its plate. The U starts near x 108, left of the plate edge at x 120 and of the x 120 safe line, and the D runs past the plate's right edge",
    "route": "retime",
    "fix": "re-time the named shots, captions or effects to the word times and render again"
   },
   {
    "rule": "T5",
-   "problem": "judge hard fail T5: t046.png (23.25s): SATELLITE PIXELS is pale olive fill on a grey-blue sky with only a thin dark edge, far under 4.5:1, a full second after its 22.14 entrance. t000.png: the ILLUSTRATION tag letters are about 16 px tall in a 36 px pill (x 714 to 900, y 252 to 288), well under the 48 px text floor",
+   "problem": "judge hard fail T5: 18 is the hook's key number, but the 18 FIELD TEAMS plate sets it at about 45 px cap height (y 385 to 430), about 62 px type, under the 90 px floor for key numbers",
    "route": "retime",
    "fix": "re-time the named shots, captions or effects to the word times and render again"
   },
   {
    "rule": "hook_test",
-   "problem": "judge: no on Passes all four hook-test questions (Q2 fails. The first 3s of voice (0.15 to 3.25s, 'One new set of Alaska and northwest Canada soil readings') name no stake and nobody in Alaska who gains or loses. Q3 is weak because line 1 answers its own question ('now sits all in one place', 4.61s) in the same sentence. The one number, OVER 385,000 on screen in t000.png, is never said: the voice says 'one new set', so the picture and the words disagree on what the hook is)",
+   "problem": "judge: no on Passes all four hook-test questions (0.0 to 3.0s says only 'Eighteen field teams measured how wet the ground is in'. Q1 is barely answered, Q2 fails: nothing in the first 3s says why an Alaskan should care (no stake, no consequence), and 'Alaska' starts at 3.07s. Q3: no question is opened. Satellites, the subject of hook_question, first appear at 17.3s. Frame 0 (judge_r2/reel/t000.png) is a dark silhouette on muted green with the 18 FIELD TEAMS plate still fading in. It reads, but it won't stop a thumb)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
    "rule": "links_but_therefore",
-   "problem": "judge: no on Every link BUT or THEREFORE (b2 to b3 is labeled THEREFORE, but 'Now many of those readings line up ... with NASA radar flights' (11.71s) doesn't follow from eighteen teams taking the readings. That is 'and then'. b5 to b6 'So on December 30th, Scientific Data published it' (29.51s) is a false 'so', because publication isn't caused by the Earth system model use)",
+   "problem": "judge: no on Every link BUT or THEREFORE (plan beats b4 link_to_next 'AND THEN': line 5 opens 'And now' at 19.33s)",
    "route": "beats",
    "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
   },
   {
    "rule": "stake_line",
-   "problem": "judge: no on Stake line present (no line in narration.json says who in Alaska gains or loses. The handoff's stake 'land' is never spoken or drawn)",
+   "problem": "judge: no on Stake line present (No line says who gains or loses. plan stake.words is 'the ground'. The payoff l6 at 25.4s says maps 'can be checked against people' but never names anyone in Alaska who is better or worse off)",
    "route": "beats",
    "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
   },
   {
-   "rule": "one_fact_per_sentence",
-   "problem": "judge: no on One new fact per sentence (l2 (5.85 to 11.41s) carries eighteen teams and the 2005 to 2024 span. l6 (29.51 to 33.97s) carries the date, the journal and open access. Preflight also took this point)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "verb_objective_obstacle",
-   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s3-b verb 'looks up to the plane' peak 16.43s is not performed. In t033.png (16.75s) the technician faces right, away from the plane at the left edge, head level. The obstacle 'thousands of square miles ... short thaw season' is never shown: one figure on a gentle green hill (t013, t015))",
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, it passes only barely, on the burned captions. At 2.5 to 8.9s (t006, t009, t013, t017) the flags are small white triangles on green blobs, and ONE FLAG, ONE TEAM is up only about 0.6s (t010 5.25s, gone by t011 5.75s). No one affected is ever shown)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
-   "rule": "entrances_fit",
-   "problem": "judge: no on Entrances from E1 to E6 and fit their use (plan s2-a, s2-b and s3-b all mark E3 (cut on action into a close framing). But s2-a is a wide, s2-b's own entrance_why says 'stays on the same plot; time moves, not the person', which is E1, and s3-b has the technician already at the probe, also E1)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "length_l3",
-   "problem": "judge: no on Length within L3 (runtime 35.37s (sound check seconds) is over the 35s velocity cap and the L3 default of 20 to 35s)",
+   "rule": "j_l_cuts",
+   "problem": "judge: no on J or L cuts at scene changes (Scene changes put the picture first with nothing carried. The cut at 14.52s comes before l4 at 14.65s, 18.92s before l5 at 19.33s, and 25.32s before l6 at 25.4s, with only a 0.04s tail at 18.92s. No effect or voice leads into a scene. Only the continuous bed bridges them)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   }
  ],
  "pass": false,
- "review_round": 1,
- "at": "2026-12-31T08:12:37Z",
- "escalated_to": "beats",
- "next": "beats"
+ "review_round": 2,
+ "at": "2026-12-31T09:04:05Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
+  "sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2",
+  "voice_only": "out/velocity/2026-12-30-velocity-1/reel_voiceonly.mp4",
+  "voice_only_sha256": "b841487ec7ec96e84ee4f97f0e4d2f26043cd6fd5f4553f6c4d6b2805ca3df96",
+  "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
+  "square_sha256": "35c4c818422fbf32952d2add7af36c1abe944cbd8a5eec522188abf07c926454",
+  "total": 78,
+  "hard_fails": [
+   "T4",
+   "T5"
+  ]
+ },
+ "next": "passed"
 }

@@ -1,0 +1,13 @@
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:1072: SyntaxWarning: invalid escape sequence '\('
+  for (const m of f.matchAll(/opacity\(\s*([0-9.]+)(%?)\s*\)/g))
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:2603: SyntaxWarning: invalid escape sequence '\('
+  const m = /rgba?\(([^)]+)\)/.exec(col || "");
+[OK ] slide-01.html -> slide-01.png  45081ms  warnings=2  errors=0  mem=1.52GB avail=14.2GB
+[OK ] slide-03.html -> slide-03.png  21939ms  warnings=16  errors=0  mem=2.64GB avail=12.2GB
+[OK ] slide-05.html -> slide-05.png  63842ms  warnings=1  errors=0  mem=1.09GB avail=12.4GB
+[browser] relaunched: after 3 slide(s) (--recycle-every 3)
+[OK ] slide-07.html -> slide-07.png  21692ms  warnings=15  errors=0  mem=2.78GB avail=13.5GB
+[OK ] slide-09.html -> slide-09.png  20387ms  warnings=1  errors=0  mem=1.08GB avail=12.7GB
+report -> /home/user/alaskaaicarousels/out/2026-12-30/render/render_report.json
+STALE: these PNGs no longer match what made them -- slide-02.html (/home/user/alaskaaicarousels/out/2026-12-30/slides/slide-02.html, assets/js/akcustody.js); slide-04.html (/home/user/alaskaaicarousels/out/2026-12-30/slides/slide-04.html, assets/js/akchain.js); slide-06.html (/home/user/alaskaaicarousels/out/2026-12-30/slides/slide-06.html, assets/js/akcustody.js); slide-08.html (/home/user/alaskaaicarousels/out/2026-12-30/slides/slide-08.html, assets/js/akchain.js). Re-render (drop --only, or add the slide to it) before any review or gate reads these images.
+A exit 0

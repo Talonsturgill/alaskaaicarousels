@@ -1,32 +1,38 @@
 [
  {
-  "at_s": 1.55,
+  "at_s": 2.62,
   "what": "warning beep as the derate lamp lights",
   "kind": "beep",
   "gain_db": -26.0
  },
  {
-  "at_s": 3.06,
-  "what": "tick as the needle settles on 200",
+  "at_s": 4.6,
+  "what": "air whoosh as the letter lifts off the hood",
+  "kind": "whoosh",
+  "gain_db": -28.0
+ },
+ {
+  "at_s": 5.13,
+  "what": "paper slap as the rule page lands",
+  "kind": "paper",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 14.22,
+  "what": "tick as the first check lands on a drafted box",
   "kind": "tick",
   "gain_db": -26.0
  },
  {
-  "at_s": 11.99,
-  "what": "stamp thud as KEPT AT 200 lands",
+  "at_s": 28.56,
+  "what": "stamp thud as UPPER LIMIT 200 lands",
   "kind": "stamp",
   "gain_db": -26.0
  },
  {
-  "at_s": 21.05,
-  "what": "metal hit as the price stamps",
-  "kind": "hit",
-  "gain_db": -26.0
- },
- {
-  "at_s": 31.88,
-  "what": "stamp as the date lands",
-  "kind": "stamp",
+  "at_s": 31.98,
+  "what": "low chime as the limit lands",
+  "kind": "chime",
   "gain_db": -24.0
  }
 ]

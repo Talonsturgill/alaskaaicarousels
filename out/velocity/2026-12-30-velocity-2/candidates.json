@@ -1,27 +1,26 @@
 [
  {
-  "id": "dot-mobile-data-center",
-  "headline": "Alaska DOT runs a 20-foot mobile data center that turns drone imagery into terrain models, among a state with no hyperscale data center",
-  "summary": "Alaska Public Media reported December 30th that Alaska has no large hyperscale data centers and no official count of small ones; they range from hospital server closets to a 20-foot mobile data center at DOT&PF that processes drone imagery and builds terrain models.",
-  "editorial": 5.0,
+  "id": "snap-ag-settlement-alaska",
+  "headline": "Alaska's share of Snap's teen safety settlement is $1,690,455, and Snap must check teen ages with age prediction",
+  "summary": "Snap entered a settlement agreement December 29th with 38 attorneys general, Alaska among them: Alaska's total is $1,690,455.26 over eight installments, and Snap must adopt an Age Assurance Framework that uses age prediction; claims about My AI are not released.",
+  "editorial": 7.0,
   "verified": true,
-  "number": "20-foot",
-  "stakes": [
-   "land",
-   "power"
-  ],
-  "who": "Alaskans weighing data centers in their towns, from Cordova to Fairbanks, while the state keeps no count of the ones already running",
-  "beat": "energy_data_centers",
+  "number": "$1,690,455.26",
+  "date_ahead": "2027-02-01",
+  "stakes": ["money"],
+  "who": "Alaska teens on Snapchat and their parents get new default limits, and Alaska's treasury gets $1,690,455 over eight years from Snap's settlement.",
+  "beat": "government_policy",
   "source_date": "2026-12-30",
   "primary_event": {
-   "kind": "publication",
+   "kind": "filing",
    "date": "2026-12-30",
-   "url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
-   "what": "Alaska Public Media's original reporting (Hannah Flor), December 30th: Alaska has no hyperscale data centers and no official count; DOT&PF runs a 20-foot mobile data center for drone imagery"
+   "url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242d8k.htm",
+   "what": "Snap Inc. Form 8-K filed December 30th (period of report December 29th) with the settlement agreement as Exhibit 10.1: 38 attorneys general, Alaska's total $1,690,455.26, Age Assurance Framework with age prediction, My AI carved out of covered conduct"
   },
   "sources": [
-   "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
-   "https://alaskapublic.org/"
+   "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242d8k.htm",
+   "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex991.htm"
   ],
   "role": "lead"
  }

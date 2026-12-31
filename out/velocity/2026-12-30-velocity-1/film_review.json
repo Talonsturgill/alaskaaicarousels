@@ -1,7 +1,10 @@
-{"reviewer": "video-judge", "rounds": 1,
- "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "fail", "numbers_match": "fail", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+{"reviewer": "video-judge", "rounds": 2,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
  "notes": {
-  "true_geography": "t054.png and t057.png (27.25 to 28.75s): the s5-b globe has an invented olive landmass blob under the model grid. The handoff says 'a graticule with no coastline', but a made-up continent shape is drawn. Remove it, or draw the real polar coastline in code",
-  "numbers_match": "t000.png, t065.png, t070.png and pin.jpg show OVER 385,000 / 385,000+ SOIL READINGS, but the narration never says the number. Line 1 says 'One new set', and the plan maps the count label to the words 'One new set' (s1-a) and 'published it' (s6-b)",
-  "polish": "t051.png (25.75s): the plane seen from above is malformed, with lopsided swept wings and a tailplane on one side only. t039.png (19.75s): an empty field with a dashed arc under 'can calibrate'. t067.png (33.75s): the small page's stamp letters P, D and H run through the stamp's own border. t033.png (16.75s): the technician faces away from the plane on 'overhead'. t046.png: the SATELLITE PIXELS label is washed out"
+  "clean_lettering": "8.75s (t017.png): the UNMEASURED GROUND text spills past both edges of its plate (starts near x 108, plate at x 120). 26.75s (t053.png): SATELLITE MAP is half faded with the tile's bottom grid line through its letters, and the cut at 26.92s takes it before it can be read. 29.75s (t059.png): the probe shaft is drawn through the 'on it.' caption box. 30.25s (t060.png): the credit plate sits over the last caption and the 'on it.' letters show through behind it.",
+  "polish": "5.25s to 5.75s (t010.png to t011.png): the technician and her probe vanish across the 'continuous pull' while every flag stays in place and ponds pop in, which reads as a jump. 11.75s to 13.75s (t023.png, t025.png): the plane is a top-down plan-view icon pasted into a side-view sky. 17.75s to 18.75s (t035.png, t037.png): the satellite hovers below the cloud at treeline height. 2.5s to 8.9s: the overhead flags read as white triangles on green blobs. Next to the daily film this reads as clip art.",
+  "story_specific": "Probe in tundra moss, 18 flags, radar swath, the Scientific Data sheet stamped DECEMBER 30TH (t048.png): all are this story's own things.",
+  "true_geography": "No map, globe or coastline is drawn in round 2. The wide shots are unplaced moss and ponds.",
+  "numbers_match": "18, OVER 385,000 and DECEMBER 30TH match the narration (l1, l5) and claims S02-C01 and S02-C02. The pin's 385,000+ matches 'over'.",
+  "linkedin_frame": "square/s000.png reads as a still at feed size: the technician at her probe and 18 FIELD TEAMS."
  }}

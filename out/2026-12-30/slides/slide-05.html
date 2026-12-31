@@ -42,15 +42,15 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#3F382F}
 /* @@SHARED tokens.css END */
 html,body{background:#DAD8D1}
 #grain{opacity:.05}
-#copy{left:80px;top:150px;width:690px;height:240px;font-size:58px;line-height:1.12;color:#2A2622}
+#copy{left:80px;top:150px;width:880px;height:200px;font-size:58px;line-height:1.12;color:#2A2622}
 #sus{left:0;top:0;font-size:20px;line-height:20px;letter-spacing:.08em;color:#4E4C47;white-space:nowrap}
 #lead{position:absolute;left:0;top:0;z-index:5;overflow:visible}
 #polaris{position:absolute;left:0;top:1288px;z-index:6;overflow:visible}
 </style></head>
-<body data-breather data-ink='[{"hex":"#FFC72C","means":"the brand Polaris glyph by the counter","state":"present"}]'>
+<body data-contacts='[{"what":"the right piece of the near pan, its lee wall and cast on the silt water","shadow":[[688,1150,26,10]],"ground":[[591,1150,26,10]]}]' data-breather data-ink='[{"hex":"#FFC72C","means":"the brand Polaris glyph by the counter","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
-<div class="t disp" id="copy" data-copy="headline">The paper's title calls<br>them endangered.<br>Its title sets them<br>in complex soundscapes.</div>
+<div class="t disp" id="copy" data-copy="headline">That framework listens for endangered belugas<br>in the inlet these lease sales cover.<br>Here is how the state answered the comment.</div>
 <div class="t mon" id="sus" data-copy="label_place">MOUNT SUSITNA</div>
 <svg id="lead" width="1080" height="1350"><line id="leadl" stroke="#4E4C47" stroke-width="1"/></svg>
 <div class="fx light" data-decorative><div class="abs mon counter" id="ctr">05 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
@@ -58,6 +58,7 @@ html,body{background:#DAD8D1}
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
 <script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aksdf.js"></script>
 <script type="module">
 /* SLIDE 05, BREATHER. Cook Inlet at noon from the Anchorage shore, painted
  * as a watercolour multiplane. Camera at 10 m eye height, heading 300 true,
@@ -72,9 +73,10 @@ const SEED = 14906;
 const HZ = 760, SUM = [639, 717];
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText($('copy'), { min: 52, max: 60, maxLines: 4, authored: true });
+  AK.fitText($('copy'), { min: 50, max: 58, maxLines: 3, authored: true });
   AK.grainOn($('grain'), { size: 280, strength: 46, seed: SEED });
   const CH = await import('@@ASSETS@@/js/akchain.js');
+  const AKS = await import('@@ASSETS@@/js/aksurface.js');
   if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
   await new Promise(r => setTimeout(r, 0));
   const rnd = AK.rng(SEED);
@@ -155,7 +157,7 @@ window.renderReady = (async () => {
   /* 3. the inlet: silt water under a pale sky, lighter at the horizon where
    * it mirrors the snow light, with fine horizontal wash streaks */
   const wat = cx.createLinearGradient(0, HZ, 0, 1350);
-  wat.addColorStop(0, '#A8A69D'); wat.addColorStop(0.18, '#8E8B81'); wat.addColorStop(0.5, '#7A766C'); wat.addColorStop(1, '#6E6A60');
+  wat.addColorStop(0, '#B4B2A8'); wat.addColorStop(0.18, '#9C998E'); wat.addColorStop(0.5, '#8C887C'); wat.addColorStop(1, '#85806F');
   cx.fillStyle = wat; cx.fillRect(0, HZ + 1, 1080, 1350 - HZ);
   cx.save(); cx.filter = 'blur(10px)';
   for (let i = 0; i < 16; i++) {
@@ -164,6 +166,10 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.ellipse(rnd() * 1080, y, w / 2, 6 + (y - HZ) * 0.04, 0, 0, Math.PI * 2); cx.fill();
   }
   cx.restore();
+  // the sky's glint lying on the far water just under the shore
+  const gl = cx.createLinearGradient(0, HZ + 2, 0, HZ + 44);
+  gl.addColorStop(0, 'rgba(206,201,186,0.55)'); gl.addColorStop(1, 'rgba(206,201,186,0)');
+  cx.fillStyle = gl; cx.fillRect(0, HZ + 2, 1080, 42);
   for (let i = 0; i < 240; i++) {
     const t = rnd(), y = HZ + 4 + Math.pow(t, 1.6) * 590;
     const len = 30 + (y - HZ) * (0.4 + rnd() * 0.9), x = rnd() * 1080;
@@ -174,176 +180,155 @@ window.renderReady = (async () => {
   }
   cx.globalAlpha = 1;
 
-  /* 4. ice pans: a slab with a lit top wash, a 3 px apricot south edge on
-   * the left, a blue-gray lee face on the right, and a cast wash onto the
-   * water. Size and thickness shrink toward the horizon. */
-  const pan = (cxp, cyp, w, o = {}) => {
-    const sc = (cyp - HZ) / 600, h = w * (0.2 + sc * 0.24), th = Math.max(1.5, w * 0.05 * (0.4 + sc));
-    const n = 28, top = [], ph = rnd() * 9, rot = (rnd() - 0.5) * 0.25;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2;
-      // broken floe edges: low-frequency lobes plus a few sharp bites
-      let r = 0.88 + AK.fbm2(Math.cos(a) * 0.9 + ph, Math.sin(a) * 0.9, { octaves: 2 }) * 0.26;
-      const ex = Math.cos(a) * w / 2 * r, ey = Math.sin(a) * h / 2 * r;
-      top.push([cxp + ex * Math.cos(rot) - ey * Math.sin(rot) * 0.3, cyp + ey + ex * Math.sin(rot) * 0.12]);
+  /* 4. the floes, through aksurface's one slab physics: every face that
+   * turns toward the viewer hangs a thickness face lit by the real sun
+   * (5.6 deg up, relative bearing 120 deg left, behind the viewer), so a
+   * face turned left catches apricot and a face turned right goes blue-gray,
+   * and every slab casts up and to the right across the water. Floes nearer
+   * the horizon are flatter (h/w under 0.15) and thinner; their outlines
+   * vary, angular fresh breaks, lobed pancakes, long floes along the swell. */
+  const kinds = ['angular', 'lobed', 'long'];
+  const midFloes = [
+    [74, 778, 34], [318, 782, 46], [212, 790, 24], [585, 786, 30], [960, 784, 52], [800, 793, 28],
+    [720, 808, 72], [902, 826, 104], [150, 836, 120], [520, 814, 58], [1010, 884, 150],
+    [84, 990, 128], [858, 970, 200], [742, 1040, 112]
+  ];
+  midFloes.forEach(([x, y, w], i) => {
+    const dep = Math.max(0, (y - HZ) / 590), h = w * (0.07 + 0.22 * dep), th = Math.max(1.1, w * 0.032 * (0.35 + dep * 1.6));
+    const kind = kinds[(i * 2 + (w > 100 ? 1 : 0)) % 3];
+    const fl = AKS.outline(x, y, w, h, rnd, kind);
+    AKS.floe(cx, fl, { rnd, seed: i * 1.7 + 3, th, wob: 0.5 + dep * 1.4, step: 6, scale: 0.4 + dep * 1.2,
+      edge: Math.max(0.8, Math.min(2.4, w / 60)), drifts: w > 90 ? 3 : 0, silt: w > 60 ? 3 : 1,
+      lit: '#EDEEE9', shade: dep < 0.15 ? '#D6D9D4' : '#C8CDC9', cast: { alpha: 0.26 + dep * 0.12, dx: th * 3, dy: -th * 0.6 } });
+    // rafting on two of the bigger pans: a second plate ridden up over the first
+    if (w > 110 && i % 2 === 0) {
+      const f2 = AKS.outline(x + w * 0.16, y - h * 0.12, w * 0.5, h * 0.48, rnd, 'angular');
+      AKS.floe(cx, f2, { rnd, seed: i * 2.3, th: th * 0.9, wob: 0.6, scale: 0.6, edge: Math.max(0.8, w / 70), drifts: 1, silt: 1,
+        lit: '#F1F1EC', shade: '#CDD2CE', cast: { alpha: 0.3, dx: th * 2.2, dy: -th * 0.3 } });
     }
-    wash(top.map(([x, y]) => [x + th * 1.6, y + th * 1.9]), '#57534B', 0.3, { rim: false, amp: 1.2 });
-    // a slush rim at the waterline, grey and soft
-    cx.save(); cx.filter = 'blur(' + (0.8 + sc * 1.5).toFixed(1) + 'px)'; cx.globalAlpha = 0.5; cx.strokeStyle = '#B4B5AE'; cx.lineWidth = 1 + sc * 3;
-    path(top.map(([x, y]) => [x + th * 0.2, y + th * 1.1])); cx.stroke(); cx.restore();
-    wash(top.map(([x, y]) => [x + th * 0.35, y + th]), '#8E9590', 0.95, { amp: 0.6, rim: '#7D8480' });
-    wash(top, '#E4E6E2', 0.97, { amp: 0.7, rim: '#C9CDC9' });
-    // a cold hollow on the top, away from the sun
-    cx.save(); path(top); cx.clip();
-    const hg = cx.createLinearGradient(cxp - w / 2, 0, cxp + w / 2, 0);
-    hg.addColorStop(0, 'rgba(255,246,232,0.25)'); hg.addColorStop(1, 'rgba(160,172,174,0.28)');
-    cx.fillStyle = hg; cx.fillRect(cxp - w, cyp - h, w * 2, h * 2); cx.restore();
-    // Cook Inlet pan ice: silt frozen into the floe as tan-gray stains, and
-    // a raised rim where the pans grind each other, lit on the sun side
-    cx.save(); path(top); cx.clip();
-    for (let i = 0; i < 5; i++) {
-      const sx = cxp + (rnd() - 0.5) * w * 0.7, sy = cyp + (rnd() - 0.5) * h * 0.6;
-      cx.globalAlpha = 0.10 + rnd() * 0.12; cx.fillStyle = rnd() < 0.6 ? '#A3967F' : '#8E8471';
-      cx.filter = 'blur(' + (1 + w / 80).toFixed(1) + 'px)';
-      cx.beginPath(); cx.ellipse(sx, sy, w * (0.08 + rnd() * 0.16), h * (0.08 + rnd() * 0.14), rnd() * 3, 0, Math.PI * 2); cx.fill();
-    }
-    cx.filter = 'none';
-    const inset = top.map(([x, y]) => [cxp + (x - cxp) * 0.86, cyp + (y - cyp) * 0.8 + th * 0.2]);
-    cx.globalAlpha = 0.22; cx.strokeStyle = '#9CA4A2'; cx.lineWidth = Math.max(1, w / 45); cx.filter = 'blur(' + (0.6 + w / 120).toFixed(1) + 'px)';
-    path(inset); cx.stroke(); cx.filter = 'none';
-    cx.globalAlpha = 0.6; cx.strokeStyle = '#F7F6F1'; cx.lineWidth = Math.max(1, w / 60);
-    path(top.map(([x, y]) => [cxp + (x - cxp) * 0.93, cyp + (y - cyp) * 0.9])); cx.stroke();
-    cx.restore();
-    // the apricot edge along the sunward arc of the rim, in perimeter order
-    cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = o.edge || Math.max(1, Math.min(3, w / 55)); cx.lineCap = 'round'; cx.lineJoin = 'round';
-    cx.globalAlpha = 0.85; cx.beginPath();
-    const k0 = Math.round(n * 0.30), k1 = Math.round(n * 0.62);
-    for (let k = k0; k <= k1; k++) { const q = top[k % n]; k === k0 ? cx.moveTo(q[0], q[1]) : cx.lineTo(q[0], q[1]); }
-    cx.stroke(); cx.restore();
-    return top;
-  };
-  // the mid pans keep clear of the whale's water (x 200 to 700, y 850 to 960)
-  const mids = [[720, 806, 70], [902, 822, 96], [150, 832, 118], [520, 812, 62], [990, 880, 140], [110, 985, 116], [845, 968, 196], [725, 1036, 116]];
-  mids.forEach(([x, y, w], i) => {
-    pan(x, y, w);
-    // rafting: on the bigger pans a second plate has ridden up over the first
-    if (w > 110 && i % 2 === 1) pan(x + w * 0.2, y - w * 0.035, w * 0.52);
   });
 
-  /* 5. the beluga surfacing, head to the left, travelling left: a long low
-   * white back about 410 px long, no fin, the low dorsal ridge on its rear
-   * half, a wet highlight from the sun on the left, the waterline in foam,
-   * a bow wave at the head, a V of wake opening behind, and the breath
-   * hanging above the blowhole in the cold air. */
-  const B0 = 232, B1 = 642, BY = 922, BL = B1 - B0;
-  // the wake: two arms opening to the right behind the animal, lighter water
-  // and broken foam, fading with distance
-  for (const sg of [-1, 1]) {
-    for (let k = 0; k < 26; k++) {
-      const t = k / 25, x = B0 + BL * 0.35 + t * 360, y = BY + 3 + sg * (2 + t * (sg > 0 ? 26 : 9));
-      cx.save(); cx.globalAlpha = (0.32 - t * 0.26) * (0.6 + rnd() * 0.4); cx.fillStyle = '#E7E7E1'; cx.filter = 'blur(' + (0.6 + t * 1.4).toFixed(1) + 'px)';
-      cx.beginPath(); cx.ellipse(x + (rnd() - 0.5) * 8, y, 6 + t * 10 + rnd() * 6, 1.2 + t * 1.4, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
-    }
+  /* 5. the beluga surfacing, head to the left, travelling left. The back is
+   * the 01 animal's own SDF (akchain.belugaSDF: melon, neck crease, the low
+   * dorsal ridge, no fin), raymarched from the shore 6 degrees above it and
+   * cut at the waterline, so melon, crease and ridge read as the same whale.
+   * Lit by the same low sun as the ice, the pale sky on its crown and the
+   * silt water on its flank; wet skin mirrors the sky at grazing angles. */
+  const BX = 478, BY = 926;                       // the waterline under the chest, design px
+  const BB = AKS.belugaBack(AKSDF, CH.belugaSDF, { ppm: 236, elev: 6.5, yaw: 0.16, pitch: -0.14, water: 0.22, stroke: 0.65,
+    sky: [0.86, 0.86, 0.84], skyHi: [0.80, 0.81, 0.81], sea: [0.50, 0.48, 0.43] });
+  const bx0 = BX - BB.wx / 2, by0 = BY - BB.wy / 2;  // canvas origin in design px
+  let bl = 1e9, br = -1e9, btop = 1e9;
+  BB.line.forEach((y, x) => { if (y >= 0) { bl = Math.min(bl, x); br = Math.max(br, x); } });
+  const bd = BB.canvas.getContext('2d').getImageData(0, 0, BB.w, BB.h).data;
+  for (let y = 0; y < BB.h && btop > 1e8; y++) for (let x = 0; x < BB.w; x += 2) if (bd[(y * BB.w + x) * 4 + 3] > 128) { btop = y; break; }
+  const B0 = bx0 + bl / 2, B1 = bx0 + br / 2, BL = B1 - B0, BT = by0 + btop / 2;
+  // the slick it leaves: glassy darker water in the wake, tapering behind
+  cx.save(); cx.globalAlpha = 0.2; cx.fillStyle = '#5E5A51'; cx.filter = 'blur(4px)';
+  cx.beginPath(); cx.moveTo(B1 - BL * 0.35, BY + 1); cx.quadraticCurveTo(B1 + 120, BY + 2, B1 + 300, BY + 6); cx.quadraticCurveTo(B1 + 120, BY + 14, B1 - BL * 0.3, BY + 6); cx.closePath(); cx.fill(); cx.restore();
+  // the Kelvin wake: two arms of short feathered crests opening behind it,
+  // the near arm wider than the far one (foreshortening), each crest a
+  // tapered round-capped stroke that fades with distance
+  for (let k = 0; k < 6; k++) {
+    const t = k / 5, xs = B1 - BL * 0.1 + t * 280, a = 0.34 * (1 - t * 0.75);
+    const arm = (y0, dy, len) => { const q = []; for (let s = 0; s <= 10; s++) { const u = s / 10; q.push([xs + u * len, y0 + dy * Math.sin(Math.PI * u * 0.9)]); } return q; };
+    AKS.ripple(cx, arm(BY - 1 - t * 8, -1.4, 26 + t * 18), { w: 1.6 - t * 0.5, color: '#E2E1DA', alpha: a, blur: 1 + t * 1.2 });
+    AKS.ripple(cx, arm(BY + 5 + t * 22, 2.2, 34 + t * 26), { w: 2.2 - t * 0.7, color: '#E2E1DA', alpha: a, blur: 1 + t * 1.2 });
+    AKS.ripple(cx, arm(BY + 7.5 + t * 22, 2.2, 30 + t * 24), { w: 1.3, color: '#5A564D', alpha: a * 0.45, blur: 1.2 + t });
   }
-  // the smooth slick of water it leaves, darker and glassy, between the arms
-  cx.save(); cx.globalAlpha = 0.22; cx.fillStyle = '#5C584F'; cx.filter = 'blur(3px)';
-  cx.beginPath(); cx.moveTo(B0 + BL * 0.5, BY + 4); cx.lineTo(B1 + 330, BY + 6); cx.lineTo(B1 + 330, BY + 26); cx.closePath(); cx.fill(); cx.restore();
-  // rings pushed out ahead of the head
-  cx.save(); cx.filter = 'blur(1px)';
+  // its reflection in the slack water: the back flipped and squashed, blurred,
+  // then broken by soft horizontal swell, never stepped
+  cx.save(); cx.globalAlpha = 0.13; cx.filter = 'blur(3px)';
+  cx.translate(bx0, BY + 2); cx.scale(0.5, -0.24); cx.drawImage(BB.canvas, 0, -BB.wy); cx.restore();
+  cx.save(); cx.filter = 'blur(2px)';
+  for (let k = 0; k < 6; k++) { cx.globalAlpha = 0.18; cx.fillStyle = k % 2 ? '#7E7A6F' : '#9C998E';
+    cx.beginPath(); cx.ellipse(B0 + BL * (0.3 + rnd() * 0.4), BY + 6 + k * 4, BL * (0.3 + rnd() * 0.25), 1.2, 0, 0, Math.PI * 2); cx.fill(); }
+  cx.restore();
+  // bow wave: water heaped ahead of the melon, a lit crest and its trough
   for (let k = 0; k < 3; k++) {
-    cx.globalAlpha = 0.22 - k * 0.06; cx.strokeStyle = k % 2 ? '#5A564D' : '#CFCDC4'; cx.lineWidth = 1.8 - k * 0.4;
-    cx.beginPath(); cx.ellipse(B0 + 30 - k * 10, BY + 4 + k, 70 + k * 30, 6 + k * 2.6, 0, Math.PI * 0.5, Math.PI * 1.5); cx.stroke();
+    const r = 16 + k * 18;
+    const arc = []; for (let s = 0; s <= 12; s++) { const a = Math.PI * (0.55 + s / 12 * 0.9); arc.push([B0 + 18 + Math.cos(a) * r * 1.9, BY + 2 + Math.sin(a) * r * 0.16]); }
+    AKS.ripple(cx, arc, { w: 2 - k * 0.5, color: '#E8E7E0', alpha: 0.5 - k * 0.14, blur: 0.7 });
+    AKS.ripple(cx, arc.map(([x, y]) => [x, y + 2.4]), { w: 1.2, color: '#57534A', alpha: 0.3 - k * 0.08, blur: 0.9 });
   }
-  cx.restore();
-  // the profile: melon, the blowhole dip, the broad back, and the dorsal
-  // ridge's low serrated crest sloping away to the right
-  const hof = t => 15 * Math.exp(-Math.pow((t - 0.08) / 0.07, 2)) + 50 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, t))), 0.5) * (1 - 0.34 * t)
-    - 3.5 * Math.exp(-Math.pow((t - 0.2) / 0.03, 2));
-  const back = [];
-  for (let i = 0; i <= 90; i++) { const t = i / 90; back.push([B0 + BL * t, BY - hof(t)]); }
-  // its reflection, broken by the chop
-  cx.save(); cx.globalAlpha = 0.3; cx.filter = 'blur(2px)';
-  for (let y = 0; y < 30; y += 3) {
-    cx.fillStyle = '#E6E8E3';
-    const t0 = 0.04 + rnd() * 0.1, t1 = 0.86 - rnd() * 0.2;
-    cx.fillRect(B0 + BL * t0 + (rnd() - 0.5) * 10, BY + 5 + y, BL * (t1 - t0) * (1 - y / 38), 2);
+  // the back itself. Its rear third rolls under: the silt film closes over it
+  // (the inlet is opaque a hand's depth down), so the tail fades into the
+  // water colour instead of ending on a point
+  { const bctx = BB.canvas.getContext('2d'); bctx.save(); bctx.globalCompositeOperation = 'source-atop';
+    const fx = bctx.createLinearGradient(bl + (br - bl) * 0.6, 0, br, 0);
+    fx.addColorStop(0, 'rgba(140,136,124,0)'); fx.addColorStop(0.55, 'rgba(140,136,124,0.55)'); fx.addColorStop(1, 'rgba(140,136,124,0.97)');
+    bctx.fillStyle = fx; bctx.fillRect(0, 0, BB.w, BB.h);
+    const fy = bctx.createLinearGradient(0, BB.wy - 26, 0, BB.wy);
+    fy.addColorStop(0, 'rgba(120,118,108,0)'); fy.addColorStop(1, 'rgba(120,118,108,0.35)');
+    bctx.fillStyle = fy; bctx.fillRect(0, 0, BB.w, BB.h); bctx.restore(); }
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(BB.canvas, Math.round(bx0 * 2), Math.round(by0 * 2)); cx.restore();
+  // the swirl where the back goes under: a ring of disturbed water and foam
+  for (let k = 0; k < 4; k++) {
+    const arc = []; for (let s2 = 0; s2 <= 14; s2++) { const a = Math.PI * (0.9 + s2 / 14 * 1.3); arc.push([B1 - BL * 0.12 + Math.cos(a) * (22 + k * 10), BY - 2 + Math.sin(a) * (3 + k * 1.2)]); }
+    AKS.ripple(cx, arc, { w: 1.6 - k * 0.3, color: '#E6E5DE', alpha: 0.42 - k * 0.08, blur: 0.8 });
   }
-  cx.restore();
-  const body = [...back, [B1, BY + 3], [B0, BY + 3]];
-  cx.save(); path(body); cx.clip();
-  const bg = cx.createLinearGradient(0, BY - 56, 0, BY + 3);
-  bg.addColorStop(0, '#FAFAF6'); bg.addColorStop(0.45, '#EEF1EC'); bg.addColorStop(0.8, '#C2C7C1'); bg.addColorStop(1, '#9EA39D');
-  cx.fillStyle = bg; cx.fillRect(B0 - 4, BY - 60, BL + 8, 64);
-  const side = cx.createLinearGradient(B0, 0, B1, 0);
-  side.addColorStop(0, 'rgba(252,226,196,0.42)'); side.addColorStop(0.3, 'rgba(252,226,196,0.06)'); side.addColorStop(1, 'rgba(110,118,116,0.42)');
-  cx.fillStyle = side; cx.fillRect(B0 - 4, BY - 60, BL + 8, 64);
-  // the dorsal ridge: a low, slightly serrated crest on the rear half, lit on its sun face
-  for (let i = 0; i < 26; i++) {
-    const t = 0.5 + i * 0.012, x = B0 + BL * t, y = BY - hof(t);
-    cx.globalAlpha = 0.5; cx.fillStyle = '#9EA49F'; cx.beginPath(); cx.ellipse(x + 2, y + 3.2, 3.2, 1.3, 0.1, 0, Math.PI * 2); cx.fill();
-    cx.globalAlpha = 0.8; cx.fillStyle = '#FFFFFB'; cx.beginPath(); cx.ellipse(x - 1, y + 1.3, 2.2, 0.9, 0.1, 0, Math.PI * 2); cx.fill();
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  // the waterline: a thin dark wet foot, then foam broken along it, heaped at the bow
+  // the foot follows the raymarched waterline column by column, rising where the back rolls under
+  const foot = []; BB.line.forEach((y, x) => { if (y >= 0 && x % 4 === 0) foot.push([bx0 + x / 2, by0 + y / 2 + 0.6]); });
+  cx.save(); cx.globalAlpha = 0.5; cx.strokeStyle = '#3E3A33'; cx.lineWidth = 2.2; cx.lineCap = 'round'; cx.filter = 'blur(0.9px)';
+  cx.beginPath(); foot.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); cx.restore();
+  const footY = (x) => { const c = Math.round((x - bx0) * 2); const y = BB.line[Math.max(0, Math.min(BB.w - 1, c))]; return y >= 0 ? by0 + y / 2 : BY; };
+  for (let k = 0; k < 44; k++) {
+    const t = Math.pow(rnd(), 1.8), x = B0 - 10 + t * (BL + 16), bow = x < B0 + 34;
+    const r = (bow ? 2 + rnd() * 3.4 : 0.8 + rnd() * 1.4) * (1 - t * 0.4);
+    cx.save(); cx.globalAlpha = (bow ? 0.55 : 0.3) + rnd() * 0.3; cx.filter = 'blur(0.5px)'; cx.fillStyle = rnd() < 0.8 ? '#F4F5F0' : '#C9CBC4';
+    cx.beginPath(); cx.ellipse(x, footY(x) + 0.5 - (bow ? rnd() * 5 : rnd() * 1.5), r * 1.7, r * 0.55, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
   }
-  // skin: old scars and creases
-  cx.globalAlpha = 0.18; cx.strokeStyle = '#8A908B'; cx.lineWidth = 0.9;
-  for (let k = 0; k < 12; k++) { const x = B0 + 60 + rnd() * 280; cx.beginPath(); cx.moveTo(x, BY - hof((x - B0) / BL) + 6); cx.lineTo(x + 8 + rnd() * 14, BY - 3); cx.stroke(); }
-  // the blowhole crescent on the crown
-  cx.globalAlpha = 0.55; cx.strokeStyle = '#6E736F'; cx.lineWidth = 1.6;
-  const bhx = B0 + BL * 0.2, bhy = BY - hof(0.2) + 3;
-  cx.beginPath(); cx.ellipse(bhx, bhy, 6, 2, 0, Math.PI * 0.05, Math.PI * 0.95); cx.stroke();
-  cx.restore();
-  // the wet highlight along the crest, broad and bright on the sun side
-  cx.save(); cx.lineCap = 'round';
-  cx.strokeStyle = 'rgba(255,252,244,0.55)'; cx.lineWidth = 5; cx.filter = 'blur(2px)';
-  cx.beginPath(); back.slice(4, 46).forEach((p, i) => i ? cx.lineTo(p[0], p[1] + 5) : cx.moveTo(p[0], p[1] + 5)); cx.stroke();
-  cx.strokeStyle = 'rgba(255,255,252,0.95)'; cx.lineWidth = 1.6; cx.filter = 'blur(0.4px)';
-  cx.beginPath(); back.slice(6, 38).forEach((p, i) => i ? cx.lineTo(p[0], p[1] + 2) : cx.moveTo(p[0], p[1] + 2)); cx.stroke();
-  cx.restore();
-  // the waterline: dark wet foot, then foam broken along it, piled at the bow
-  cx.save(); cx.filter = 'blur(1.4px)'; cx.globalAlpha = 0.6; cx.fillStyle = '#3E3A33';
-  cx.beginPath(); cx.ellipse(B0 + BL / 2, BY + 3, BL / 2 + 6, 3.2, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
-  for (let k = 0; k < 46; k++) {
-    const t = Math.pow(rnd(), 2.2), x = B0 - 18 + t * (BL + 40), bow = x < B0 + 40 ? 1 : 0;
-    const r = (bow ? 2.5 + rnd() * 4 : 0.9 + rnd() * 1.8) * (1 - t * 0.5);
-    cx.save(); cx.globalAlpha = (bow ? 0.6 : 0.35) + rnd() * 0.3; cx.filter = 'blur(0.5px)'; cx.fillStyle = rnd() < 0.8 ? '#F4F5F0' : '#C9CBC4';
-    cx.beginPath(); cx.ellipse(x, BY + 2 - (bow ? rnd() * 7 : rnd() * 2), r * 1.6, r * 0.6, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
-  }
-  // the breath: vapour above the blowhole, drifting downwind to the right
-  // a beluga's blow is low and bushy, a puff that spreads and drifts, never a jet
+  // the breath: a beluga's blow is low and bushy, a puff that spreads and
+  // drifts downwind to the right, never a jet. It rises off the blowhole on
+  // the crown, a little behind the melon
+  const bhx = B0 + BL * 0.2, bhy = BT + 6;
   for (let k = 0; k < 22; k++) {
     const t = k / 21, x = bhx + 6 + t * 30 + (rnd() - 0.5) * 22 * (0.4 + t), y = bhy - 6 - t * 34 + (rnd() - 0.5) * 8;
     cx.save(); cx.globalAlpha = (0.16 - t * 0.08) * (0.6 + rnd() * 0.6); cx.fillStyle = '#F3F1EA'; cx.filter = 'blur(' + (4 + t * 8).toFixed(1) + 'px)';
     cx.beginPath(); cx.ellipse(x, y, 10 + t * 22, 7 + t * 12, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
   }
 
-  /* 6. the twine, slack, from under the near pan out to the right edge */
-  CH.twine2D(cx, [[-20, 1150], [300, 1168], [700, 1150], [880, 1094], [1100, 1060]], { w0: 2.6, w1: 1.8, color: '#8A5A3C', alpha: 0.95 });
-
-  /* 7. the near pan, a lit slab from the left edge to x 700 */
-  const near = [[-30, 1088], [140, 1078], [330, 1090], [520, 1100], [640, 1128], [700, 1170], [718, 1240], [730, 1300], [738, 1370], [-30, 1370]];
-  wash(near.map(([x, y]) => [x + 22, y + 26]), '#4F4B43', 0.4, { rim: false, amp: 3 });
-  wash(near.map(([x, y]) => [x + 8, y + 18]), '#8E9590', 1, { amp: 2, rim: '#788079' });
-  wash(near, '#E4E6E2', 1, { amp: 2.2, rim: '#C3C8C4' });
-  // the top's own modelling: wind-scoured drifts and a cold blue hollow
-  cx.save(); path(near); cx.clip();
-  for (let i = 0; i < 34; i++) {
-    const x = rnd() * 680, y = 1100 + rnd() * 250, w = 40 + rnd() * 140;
-    cx.globalAlpha = 0.08 + rnd() * 0.1; cx.fillStyle = rnd() < 0.5 ? '#C7CFD0' : '#F5F4EF';
-    cx.beginPath(); cx.ellipse(x, y, w / 2, 4 + rnd() * 6, -0.03, 0, Math.PI * 2); cx.fill();
-  }
-  cx.restore();
-  cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.globalAlpha = 0.92;
-  cx.beginPath(); cx.moveTo(-10, 1086); cx.lineTo(140, 1077); cx.lineTo(330, 1089); cx.stroke(); cx.restore();
-  /* 7b. a second near floe cut by the bottom and right edges (the frame's
+  /* 6. the near ice, two pieces of one pan split by an open crack. The left
+   * piece runs off the left edge; the right piece's left wall faces the sun
+   * and the viewer, so the crack shows a lit apricot thickness face with the
+   * left piece's cast lying in the water at its foot. The right piece's right
+   * wall turns away into lee and casts onto the silt water past the crack. */
+  const keep = [[70, 1280, 175, 42], [445, 1280, 200, 42]];
+  const nearR = [[226, 1094], [330, 1086], [430, 1092], [520, 1088], [600, 1102], [700, 1116], [686, 1170], [664, 1236], [646, 1300], [636, 1380], [334, 1380], [306, 1300], [272, 1210], [246, 1146]];
+  const nearL = [[-40, 1084], [60, 1078], [150, 1086], [212, 1092], [232, 1146], [258, 1208], [290, 1298], [316, 1380], [-40, 1380]];
+  // the crack's water: darker silt in the shadow of the left piece
+  cx.save(); cx.fillStyle = '#5B574E'; cx.globalAlpha = 0.9;
+  cx.beginPath(); cx.moveTo(206, 1094); cx.lineTo(250, 1094); cx.lineTo(340, 1390); cx.lineTo(300, 1390); cx.closePath(); cx.fill(); cx.restore();
+  const RP = AKS.floe(cx, nearR, { rnd, seed: 41, th: 17, wob: 1.6, step: 8, scale: 2.2, edge: 3,
+    lit: '#F5F4EF', shade: '#C0C6C3', litFace: '#F2C69A', leeFace: '#8A928E', drifts: 12, silt: 10, keepOut: keep,
+    ridges: [[[372, 1128], [430, 1150], [500, 1166], [560, 1190], [606, 1222]]],
+    cast: { alpha: 0.42, dx: 30, dy: -4, blur: 4 } });
+  const LP = AKS.floe(cx, nearL, { rnd, seed: 17, th: 15, wob: 1.6, step: 8, scale: 2.2, edge: 3,
+    lit: '#F6F5F0', shade: '#CDD2CE', litFace: '#F2C69A', leeFace: '#8A928E', drifts: 9, silt: 8, keepOut: keep,
+    ridges: [[[20, 1206], [70, 1216], [120, 1238], [160, 1262]]],
+    cast: { alpha: 0.46, dx: 22, dy: -2, blur: 3 } });
+  /* 6b. a second near floe cut by the bottom and right edges (the frame's
    * edge-tease), so the counter reads on ice at the frame's foot */
-  const near2 = [[790, 1262], [900, 1238], [1010, 1232], [1110, 1240], [1110, 1370], [770, 1370], [776, 1310]];
-  wash(near2.map(([x, y]) => [x + 10, y + 16]), '#4F4B43', 0.35, { rim: false, amp: 2.4 });
-  wash(near2.map(([x, y]) => [x + 4, y + 10]), '#8E9590', 1, { amp: 1.6, rim: '#788079' });
-  wash(near2, '#E4E6E2', 1, { amp: 1.8, rim: '#C3C8C4' });
-  cx.save(); path(near2); cx.clip();
-  for (let i = 0; i < 8; i++) { cx.globalAlpha = 0.08 + rnd() * 0.1; cx.fillStyle = rnd() < 0.5 ? '#A3967F' : '#C7CFD0'; cx.filter = 'blur(3px)'; cx.beginPath(); cx.ellipse(800 + rnd() * 280, 1260 + rnd() * 90, 20 + rnd() * 50, 4 + rnd() * 6, 0, 0, Math.PI * 2); cx.fill(); }
-  cx.restore();
-  cx.save(); cx.strokeStyle = '#EFA463'; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.globalAlpha = 0.9;
-  cx.beginPath(); cx.moveTo(792, 1262); cx.lineTo(900, 1238); cx.lineTo(960, 1234); cx.stroke(); cx.restore();
+  const near2 = [[778, 1250], [880, 1236], [980, 1226], [1120, 1232], [1120, 1380], [806, 1380], [792, 1318]];
+  AKS.floe(cx, near2, { rnd, seed: 63, th: 15, wob: 1.4, step: 8, scale: 1.8, edge: 2.8,
+    lit: '#EFEFEA', shade: '#CBD0CC', litFace: '#F2C69A', leeFace: '#8A928E', drifts: 6, silt: 5, keepOut: [[880, 1280, 140, 42]],
+    cast: { alpha: 0.3, dx: 20, dy: -6, blur: 3 } });
+
+  /* 7. the twine, in from the left edge at y 1150, slack across the left
+   * piece with its own shadow on the snow, down into the crack's water, up
+   * over the lit wall, across the right piece, off its lee wall into the
+   * inlet and out at the right edge at y 1060 */
+  const tw = [[-20, 1150], [90, 1160], [190, 1168], [236, 1178], [262, 1186], [300, 1176], [420, 1170], [560, 1160], [668, 1152], [700, 1158], [760, 1132], [880, 1094], [1100, 1060]];
+  cx.save(); cx.globalAlpha = 0.32; cx.strokeStyle = '#7C8486'; cx.lineWidth = 3.4; cx.filter = 'blur(1.6px)'; cx.lineCap = 'round';
+  cx.beginPath(); tw.slice(0, 9).forEach((p, i) => i ? cx.lineTo(p[0] + 4, p[1] + 3) : cx.moveTo(p[0] + 4, p[1] + 3)); cx.stroke(); cx.restore();
+  CH.twine2D(cx, tw, { w0: 2.7, w1: 2.0, color: '#8A5A3C', alpha: 0.95 });
+  // where it lies in water (the crack and past the lee wall) the silt film dulls it
+  cx.save(); cx.globalAlpha = 0.35; cx.strokeStyle = '#6E6A60'; cx.lineWidth = 3.2; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(238, 1179); cx.lineTo(258, 1186); cx.stroke();
+  cx.beginPath(); cx.moveTo(712, 1153); cx.quadraticCurveTo(760, 1132, 800, 1118); cx.stroke(); cx.restore();
+
   /* 8. granulation over every wash: fbm, 4 octaves, frequency 0.004 */
   // computed at the device pixel and laid 1:1, so the grain is pigment, not blur
   const G = document.createElement('canvas'); G.width = 2160; G.height = 2700;
@@ -357,7 +342,7 @@ window.renderReady = (async () => {
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = 0.5; cx.drawImage(G, 0, 0); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
   // paper bloom behind the copy, so the type sits on calm sky
-  AKPOST.reserve(cx, [[80, 150, 690, 240]], { color: '#DAD8D1', feather: 30, strength: 0.4 });
+  AKPOST.reserve(cx, [[80, 150, 880, 200]], { color: '#DAD8D1', feather: 30, strength: 0.4 });
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.02,
     lift: [0.004, 0.004, 0.003], gain: [1.0, 1.0, 0.99], vignette: 0.05, dither: true });
@@ -372,9 +357,9 @@ window.renderReady = (async () => {
   const r = 10, c = 12;
   $('pstar').setAttribute('d', `M${c} ${c - r}L${c + r * 0.22} ${c - r * 0.22}L${c + r} ${c}L${c + r * 0.22} ${c + r * 0.22}L${c} ${c + r}L${c - r * 0.22} ${c + r * 0.22}L${c - r} ${c}L${c - r * 0.22} ${c - r * 0.22}Z`);
   window.__akMotifs = [
-    { what: "the beluga's white back breaking the water", rect: [B0, BY - 52, B1 - B0, 58] },
+    { what: "the beluga's white back breaking the water, the 01 animal's SDF", rect: [Math.round(B0), Math.round(BT), Math.round(BL), Math.round(BY + 3 - BT)] },
     { what: 'Mount Susitna, the Sleeping Lady, at true angular height', rect: [280, SUM[1] - 4, 560, HZ - SUM[1] + 6] },
-    { what: 'the near ice pan with its apricot south edge', rect: [0, 1076, 730, 274] }
+    { what: 'the near ice pan, split by a crack whose sun wall takes the apricot', rect: [0, 1076, 720, 274] }
   ];
   return true;
 })();

@@ -1,0 +1,166 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a stated",
+    "transcription": [
+      "The paper's title calls",
+      "them endangered.",
+      "Its title sets them",
+      "in complex soundscapes.",
+      "MOUNT SUSITNA",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "05 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the near ice pan, a pale slab filling x 0 to 700, y 1075 to 1350, with a second floe at x 780 to 1080, y 1180 to 1350",
+        "where": "x 0 to 700, y 1075 to 1350",
+        "why": "It is the biggest mass on the frame and the least modelled. It's one near-uniform #E4E6E2 fill with faint blotches. The only apricot is a 3 px line along its FAR (top, north) edge at y 1075 to 1090, x 0 to 330, which contradicts a low south sun behind and to the left of the viewer. There is no blue-gray lee face beyond a thin gray rim at the crack (x 700 to 740), and no cast wash onto the silt water anywhere (BUILD RECONCILIATION already admits the cast is undeclared). The 200 px mid pans are modelled better (rim, lee, apricot left edge, shadow) than the hero slab is. The CRAFT PLAN's lit edge facing the sun, lee and cast didn't survive the build."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0 to 700, y 1100 to 1350",
+        "why": "4a promised a lit slab with an apricot south edge, a blue-gray lee and a cast, with the twine slack beneath. What renders is about 250 px of flat pale fill with no tonal turn, no event and no twine on it (the twine only appears in the water to the right, x 675 to 1080). data-breather is set, but 4a itself says the band must still carry modelled tone, and it doesn't."
+      },
+      "d": {
+        "ok": false,
+        "where": "tile r3c1 (x 0 to 540, y 900 to 1350): the wake under the beluga at x 270 to 540, y 925 to 960; tile r2c1/r3c1: the beluga back at x 245 to 640, y 880 to 925",
+        "why": "At 100 percent, the beluga's wake/reflection under the back is built from stepped rectangular gray patches with hard horizontal and vertical edges, a stair-step that reads as a pixel artifact, not water. The back itself carries thin straight diagonal lines across its form, like panel seams on a hull, where a curved wash shading along the body was meant. These are marks running across the form instead of with it. Sky, water streaks and grain are clean, with no banding seen in r1c1, r1c2 or r2c2."
+      }
+    },
+    "checklist_results": [
+      {"item": "the copy reads in four lines at 432 px on the calm sky", "pass": true},
+      {"item": "MOUNT SUSITNA's label sits on the summit computed from the gazetteer (leader on the peak at about x 630)", "pass": true},
+      {"item": "the beluga back reads as a whale, not ice", "pass": false},
+      {"item": "the near pan has an apricot lit edge on its left and a lee on its right", "pass": false},
+      {"item": "gold only on the Polaris glyph", "pass": true},
+      {"item": "the frame is the brightest in the deck (it doesn't read as clearly brighter than 09: the inlet band y 760 to 1080 is the same dark silt on both, and 09's near pan is larger)", "pass": false}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "near ice pan, x 0 to 700, y 1075 to 1350",
+        "problem": "The largest object is a flat pale fill. The apricot edge runs along its far (north) top edge, not its sun-facing near-left/south edge. It has no lee face and no cast onto the water (cause b).",
+        "fix": "In slide-05's near-pan painter, move the #EFA463 3 px edge to the pan's left and near-left facets (the left edge from y 1075 down to 1350), not the top run. Add a visible thickness face 14 to 22 px tall along the pan's front and right edges in #8E9590 graded to #A9AEA8. Paint a top wash that falls from #EDEEEA at the lit left to #CFD3CF at the right (at least 8 L* across the slab), with 2 or 3 pressure ridges or snow drifts as soft lee/lit pairs. Add a cast wash in #4B4237 at 0.35 opacity, offset +18 px right and +6 px down, onto the water along the crack and the pan's right edge. Declare it in data-contacts so dossier_check measures it."
+      },
+      {
+        "severity": "major",
+        "where": "bottom band, x 0 to 700, y 1100 to 1350",
+        "problem": "The lower-third band is about 250 px of eventless pale fill. 4a's twine running slack under the pan isn't seen there (cause c).",
+        "fix": "Bring the twine onto the near pan: enter the left edge at y 1150 as the continuity table says, lie slack across the slab surface (with a 2 px #6E5240 contact shadow under it) and drop into the water at the crack near x 690. Add the granulated surface tone and ridges from the fix above, so the band carries modelled tone with an event in it."
+      },
+      {
+        "severity": "major",
+        "where": "beluga wake and back, x 245 to 640, y 880 to 965 (tiles r2c1, r3c1)",
+        "problem": "The wake under the back is stepped rectangular gray blocks, a stair-step artifact. Straight diagonal lines across the back read as hull seams and run across the form (cause d). Together with the long flat-bottomed half-capsule profile, the back reads as a hull or pill more than a whale (the builder's wedge note stands).",
+        "fix": "Replace the rectangular wake fills with 3 to 5 tapered elliptical ripple strokes (lineCap round, 1.5 to 3 px, #8A8578 at 0.5, blurred 1.5 px) that follow the waterline. Delete the diagonal hatch lines on the back and shade it with one soft wash from #EEF1EC on the top ridge to #A9AEA8 along the lower flank, following the body's long axis. Reshape the profile: shorten the visible arc to about 340 px, lower the crest height about 25 percent, make the melon a rounder separate bulge at the left with a neck dip behind it, and let the back curve down into the water at the right instead of tapering to a wedge point."
+      },
+      {
+        "severity": "polish",
+        "where": "mid ice pans, y 820 to 1050",
+        "problem": "Each mid pan carries a doubled white inner rim and the same rounded-polygon outline. At thumb size they read as plates or clip art, the risk flag 13 named.",
+        "fix": "Drop the inner white rim stroke on the mid pans. Vary the outlines (seeded noise amplitude up 50 percent, some angular, some elongated along the horizon), and scale them so pans nearer the horizon are flatter (height/width under 0.15)."
+      },
+      {
+        "severity": "polish",
+        "where": "whole frame, tonal arc",
+        "problem": "tonal_arc warns 05 (L* 76.8) ties 09 (74.7). By eye 05 doesn't read as the deck's lit peak.",
+        "fix": "Lift the inlet water on 05 from #6E6A60 toward #85806F with a brighter sky glint band under the horizon (y 760 to 800, #BDB7A8 at 0.5). Or, on 09, lower the water to #625E55. Either way, aim for a gap of 6 L* or more."
+      }
+    ],
+    "strengths": [
+      "The copy sits on a genuinely calm noon sky with about 12:1 contrast and reads cleanly at 432 px.",
+      "The MOUNT SUSITNA label and leader sit on the computed summit at the right true angular height, so don't exaggerate the ridge.",
+      "Sky granulation and the warm-to-cool noon gradient are clean, with no banding.",
+      "The twine exits right at about y 1065, matching the continuity table.",
+      "The blow above the back is the one cue that says whale, so keep it."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a stated",
+    "transcription": [
+      "Save this.",
+      "It's the reading list for",
+      "Cook Inlet's next best interest finding.",
+      "ALASKA.AI",
+      "RETAINED FOR",
+      "REVIEW",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "09 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the near ice pan, x 0 to 950, y 900 to 1350",
+        "where": "x 0 to 950, y 900 to 1350",
+        "why": "It's better than 05's: it has a thickness face and a cast onto the water along its right edge (x 900 to 960), and soft horizontal blotches. But the top is still one flat pale value with no lit-to-shade turn. The apricot edge runs along the far top edge (x 0 to 430, y 905 to 912), which faces north, away from the south sun. The tag (x 515 to 735, y 1020 to 1110) is the better-modelled object. The CRAFT PLAN's apricot lit edge facing the sun didn't survive as planned."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0 to 900, y 1150 to 1350",
+        "why": "4a's knot, tag, twine and tag cast all render, at y 1020 to 1140. Below them, about 200 px of the slab is flat pale fill with faint blotches and no tonal event. That's outside any reserved quiet zone (the dossier's quiet zone is the sky above y 640), and it's the same tone as the slab above."
+      },
+      "d": {
+        "ok": false,
+        "where": "tiles r2c1 and r2c2 (x 0 to 1080, y 450 to 900): the ridge, horizon line and mid pans",
+        "why": "The 2 px DOF the dossier asks for renders as a heavy, low-res softness. Mid pans have smeared outlines with fuzzy orange halos on their apricot edges, and the horizon and ridge edges look upscaled, while the grain on top is pin sharp. The mismatch reads as an upscale blur, not depth of field. At the near pan's top edge (y 900 to 915), sharp slab meets soft water at a hard seam. Sky and slab grain are otherwise clean, with no banding."
+      }
+    },
+    "checklist_results": [
+      {"item": "one ask only, \"Save this.\", and no source line anywhere", "pass": true},
+      {"item": "the twine ends in a knot on the tag and does not leave the frame", "pass": true},
+      {"item": "the tag reads RETAINED FOR REVIEW at full size", "pass": true},
+      {"item": "the Polaris glyph is the only gold", "pass": true},
+      {"item": "alaskaaihq.com present as the fixture at the bottom", "pass": true},
+      {"item": "the headline sets in three lines at 432 px", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "near ice pan top and edges, x 0 to 950, y 900 to 1350",
+        "problem": "The largest object has no lit-to-shade turn across its top. The apricot edge sits on the far (north) edge, contradicting the south sun out of frame left that the mid pans obey (cause b).",
+        "fix": "In slide-09's near-pan painter, move the #EFA463 edge to the slab's left and near-left facets. Grade the top wash from #EEEFEB at the left to #CDD1CC at the right (at least 8 L*). Add one or two low pressure ridges as lit/lee stroke pairs running toward the tag, so the slab has form."
+      },
+      {
+        "severity": "major",
+        "where": "bottom band, x 0 to 900, y 1150 to 1350",
+        "problem": "About 200 px of the bottom band under the tag is eventless flat pale fill (cause c).",
+        "fix": "Carry modelled tone into the band: a meltwater pool or refrozen crack in #B8C0BE with a dark #8E9590 lee lip running diagonally from about (120, 1340) to (420, 1200), and a granulated drift shadow under the knot. Keep everything 28 px clear of the fixtures' text rects at y 1300 to 1330."
+      },
+      {
+        "severity": "major",
+        "where": "mid ground, x 0 to 1080, y 690 to 900 (tiles r2c1, r2c2)",
+        "problem": "The DOF reads as upscale blur. Mid pans and the ridge are smeared with orange halos, under sharp grain (cause d).",
+        "fix": "Paint the mid pans and ridge at full 2x resolution and apply a real 2 px (4 device px) gaussian. Don't scale a smaller canvas up. Draw the apricot edge after the blur at 2 px so it doesn't bloom, and apply the grain pass after both. Feather the near pan's top edge 1 px so the sharp/soft seam reads as focus falloff."
+      },
+      {
+        "severity": "polish",
+        "where": "headline line 2, \"It's the reading list for\"",
+        "problem": "The authored break that ends on \"for\" reads acceptably at 432 px (the line-2/line-3 split is clear). Line 1 to 2 length ratio is 10 to 25 characters, by design. No action needed for the feed read. Noted only because the machine warned.",
+        "fix": "Keep the authored break."
+      },
+      {
+        "severity": "polish",
+        "where": "whole frame, tonal arc",
+        "problem": "09 (L* 74.7) ties 05 (76.8) for the lit peak. The dossier wants 09 as a calm light close around L* 66.",
+        "fix": "Lower the inlet water on 09 to about #625E55, and/or shrink the near pan's top so it ends at y 960 not 900. That brings mean L* toward 68 to 70 without touching the sky behind the headline."
+      }
+    ],
+    "strengths": [
+      "The tag is the best object in the frame: manila with an eyelet, a soft cast onto the ice, and RETAINED FOR / REVIEW crisp in mono at full size and legible at 432 px.",
+      "The twine enters left at about y 1120 and ends in a readable overhand knot through the eyelet, closing the chain of custody.",
+      "The headline sits on a calm sky at about 12:1 and sets in three lines at the thumb. The wordmark plus Polaris is the only gold.",
+      "The near pan's right edge has a real thickness face and cast onto the water (x 900 to 960). Extend that modelling, don't remove it."
+    ],
+    "score_0_10": 6.5
+  }
+]

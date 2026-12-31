@@ -1,0 +1,89 @@
+{
+ "edition_id": "2026-12-30-velocity-3",
+ "headline": "Alaska's subzero derate warning and the 200 NOx limit, in EPA's December 29th diesel rule",
+ "angle": "EPA's December 29th final rule for MY 2027 heavy-duty engines (91 FR 87508) records Alaska commenters' safety concerns about SCR-related derates in subzero weather. Separately, other commenters asked for a NOx upper limit above 200 mg/hp-hr for extreme conditions like Alaska, and EPA kept 200 because makers already certify engines at or below it. That reason does not answer the derate warning. EPA says an EPA-approved SI chat tool helped first draft some comment summaries, responses and preamble text, that numerous humans verified it, and that none of it was used to make decisions.",
+ "stakes": [
+  "jobs",
+  "money"
+ ],
+ "who": "Alaska truckers and fleets that run heavy-duty diesel trucks and equipment in subzero weather, whose commenters told EPA that derates there are a safety concern.",
+ "source_date": "2026-12-29",
+ "map": null,
+ "entities": [
+  "EPA",
+  "Federal Register",
+  "EPA-HQ-OAR-2026-0728",
+  "Super Intelligence chat tool",
+  "Alaska"
+ ],
+ "keywords": [
+  "heavy-duty engines",
+  "NOx",
+  "SCR",
+  "derate",
+  "subzero",
+  "nonconformance penalty",
+  "AI",
+  "chat tool",
+  "rulemaking"
+ ],
+ "sources": [
+  "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26458.htm",
+  "https://www.federalregister.gov/api/v1/documents/2026-26458.json"
+ ],
+ "made_by": {
+  "art": "velocity-producer-3 (room 2026-12-30-velocity-3, script, build, rebreak and fix stages)",
+  "copy": "phase-runner P4 velocity-3 publish (captions from claims.json C01-C04, C06-C11, C13, C14 only; no prices, no vendor, 200 named as the upper limit and never the MY 2027 standard; derate warning and the 200 limit told as separate things)"
+ },
+ "track": "daniel_matzinas_street_coffee",
+ "_open": "polish (every document shot leaves y 1250 to 1920 an empty grey field). Preflight still failing in the signed voice: pace_pause 159 wpm and length_l3 35.3 s. Disclosed.",
+ "lands": {
+  "x": "2027-01-01T04:30:00Z",
+  "bluesky": "2027-01-01T01:45:00Z",
+  "youtube": "2026-12-31T20:00:00Z",
+  "pinterest": "2027-01-01T01:00:00Z",
+  "tiktok": "2027-01-01T02:45:00Z",
+  "threads": "2027-01-01T02:00:00Z",
+  "linkedin": "2027-01-01T02:15:00Z",
+  "instagram": "2027-01-01T00:45:00Z",
+  "facebook": "2027-01-01T02:30:00Z",
+  "telegram": "2027-01-01T03:15:00Z"
+ },
+ "format": "film",
+ "film_review": "out/velocity/2026-12-30-velocity-3/film_review.json",
+ "readback": {
+  "x": "ok",
+  "bluesky": "ok",
+  "youtube": "ok",
+  "pinterest": "ok",
+  "tiktok": "ok",
+  "threads": "ok",
+  "linkedin": "ok",
+  "instagram": "ok",
+  "facebook": "ok",
+  "telegram": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "voice": "Sulafat",
+ "x": "2027-01-01T04:30:00Z",
+ "room": {
+  "video_sha256": "c396f1e72e98e3098042a03bd3ff81fad7a27caf5ff8f6b59819438009f79649",
+  "square_sha256": "d81cb26e8dd37d3c630a6e89d9ff7c7053fb5e7f9fd70086211cd74b8c6cca82",
+  "voice_only_sha256": "629fc7d3dc81a150e4610933544ce2a2556c8b65065118e850e1e7de77a86e0b",
+  "total": 79,
+  "cut_round": 1,
+  "review_round": 2,
+  "note": "RELEASED AT CAP at 79 (bar 85), no hard fails. The AI tells review (film_review.json, 3 rounds) shipped with polish open: polish (every document shot leaves y 1250 to 1920 an empty grey field). Preflight still failing in the signed voice: pace_pause 159 wpm and length_l3 35.3 s. Disclosed."
+ }
+}

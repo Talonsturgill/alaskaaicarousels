@@ -19,7 +19,7 @@ const T = {
   of3: 9.59, line: 10.31, place: 11.27, nasa: 12.39, radar: 12.75, overhead: 13.53,
   check: 15.87, tune: 16.31, satellites: 17.49, see: 17.83, above: 18.41,
   over: 19.827, thousand: 21.816, readings: 22.314, one: 23.308, dataset: 24.054,
-  maps: 26.0, alaskas: 26.7, ground2: 27.46, checked: 28.24, stood2: 29.4, end: 31.75,
+  maps: 26.0, alaskas: 26.7, ground2: 27.46, checked: 28.24, stood2: 29.4, end: 32.2,
 };
 
 const E = (x: number) => EASE.standard(clamp01(x));
@@ -35,10 +35,12 @@ function rng(seed: number) {
   };
 }
 
+// pin mode (captions off in the pin's film copy): the wordless hero for the Pinterest pin
+let PIN = false;
 // ---------- text plates: 48 px or more, cream on near black ----------
 const Plate: React.FC<{x: number; y: number; text: string; k: number; size?: number; anchor?: 'start' | 'middle' | 'end'; fill?: string; color?: string}> =
   ({x, y, text, k, size = 54, anchor = 'start', fill = INKD, color = CREAM}) => {
-    if (k <= 0) return null;
+    if (k <= 0 || PIN) return null;
     const w = text.length * size * 0.64 + 52;
     const h = size + 34;
     const x0 = anchor === 'start' ? x : anchor === 'middle' ? x - w / 2 : x - w;
@@ -225,7 +227,7 @@ function OneSpot({t, payoff}: {t: number; payoff: boolean}) {
   else push = ramp(t, T.stood2 - 0.3, 0.3) - ramp(t, T.stood2 + 0.3, 0.6);
   const teamsK = payoff ? 0 : ramp(t, T.eighteen, 0.3);
   const wetK = payoff ? 0 : ramp(t, T.wet - 0.15, 0.3);
-  const fade = payoff ? 1 - ramp(t, 30.9, 0.6) : 1;
+  const fade = payoff ? 1 - ramp(t, 31.3, 0.6) : 1;
   const mapK = payoff ? ramp(t, 26.87, 0.3) * fade : 0;
   const ok = payoff ? ramp(t, T.checked, 0.35) * fade : 0;
   const pix = payoff ? ramp(t, 26.87, 0.4) * fade : 0;
@@ -550,7 +552,8 @@ function TileLand({t, from, dur}: {t: number; from: number; dur: number}) {
   );
 }
 
-const V1Field: React.FC<Props> = ({shot, frame}) => {
+const V1Field: React.FC<Props> = ({film, shot, frame}) => {
+  PIN = (film as any)?.kit?.captions === false;
   const t = frame / FPS;
   const from = shot.from / FPS, dur = shot.dur / FPS;
   const id = shot.shot_id;
@@ -592,7 +595,7 @@ const V1Field: React.FC<Props> = ({shot, frame}) => {
         return <ellipse key={'cs' + i} cx={x} cy={y} rx={420 + i * 60} ry={260 + i * 40} fill="url(#v1cloud)" />;
       })}
       <rect x={0} y={0} width={W} height={H} fill="url(#v1low)" />
-      <Tag />
+      {!PIN && <Tag />}
     </svg>
   );
 };

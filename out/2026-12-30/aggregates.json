@@ -1,0 +1,18 @@
+{"run_date": "2026-12-30", "aggregates": [
+ {"kind": "from_claim", "slide": 1, "fragment": "15 publications", "text": "1 comment. 15 publications. One describes deep learning that listens for belugas.", "member": "S01-C08"},
+ {"kind": "from_claim", "slide": 2, "fragment": "2027 lease sales", "text": "The 2027 lease sales stay on the existing findings.", "member": "S01-C01", "note": "2027 is the sales' year label, quoted from the decision's own title"},
+ {"kind": "from_claim", "slide": 3, "fragment": "15 publications", "text": "Inside the one comment, 15 publications.", "member": "S01-C08"},
+ {"kind": "count", "slide": 4, "fragment": "six describes", "text": "Card six describes deep learning built to hear belugas.", "subject": "position in DNR's list", "members": ["S01-C08"],
+  "items": ["Giefer and Evers (Southwest)", "Middleton and Russell", "Vega et al.", "Bernard et al.", "Brewer et al.", "Castellote et al."],
+  "note": "card six is an ordinal: Castellote et al. is the sixth entry in the decision's list, counted from the fact-checker's tally in S01-C08's notes (page 3 order)"},
+ {"kind": "subset", "slide": 4, "fragment": "Five of the eight", "text": "Five of the eight authors are listed with Microsoft's AI for Good lab.", "member": "S01-C11", "basis": "Crossref lists eight authors; five carry the Microsoft AI for Good Research Lab affiliation (S01-C11)"},
+ {"kind": "subset", "slide": 6, "fragment": "all 15", "text": "One answer for all 15.", "member": "S01-C08", "basis": "DNR's one response (S01-C12, S01-C13) covers all ADF&G material, the 15 listed publications in S01-C08"},
+ {"kind": "count", "slide": 6, "fragment": "six sits", "text": "Card six sits in the stack like every other card.", "subject": "position in DNR's list", "members": ["S01-C08"],
+  "items": ["Giefer and Evers (Southwest)", "Middleton and Russell", "Vega et al.", "Bernard et al.", "Brewer et al.", "Castellote et al."],
+  "note": "the same ordinal as slide 04: Castellote et al. is sixth in the decision's list"},
+ {"kind": "from_claim", "slide": 7, "fragment": "20 calendar days", "text": "An appeal must reach the commissioner within 20 calendar days after the decision is issued.", "member": "S01-C16"},
+ {"kind": "from_claim", "slide": 7, "fragment": "20 CALENDAR DAYS", "text": "20 CALENDAR DAYS", "member": "S01-C16"},
+ {"kind": "from_claim", "slide": 7, "fragment": "TEN YEARS", "text": "VALID TEN YEARS FROM ISSUANCE", "member": "S01-C15"},
+ {"kind": "from_claim", "slide": 8, "fragment": "ten years", "text": "a finding is valid for ten years", "member": "S01-C15"},
+ {"kind": "from_claim", "slide": 8, "fragment": "15 publications", "text": "the 15 publications are on file to be reviewed", "member": "S01-C08"}
+]}

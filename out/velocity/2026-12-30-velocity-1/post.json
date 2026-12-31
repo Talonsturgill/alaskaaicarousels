@@ -1,0 +1,84 @@
+{
+ "edition_id": "2026-12-30-velocity-1",
+ "headline": "Over 385,000 Alaska soil readings to check the satellites",
+ "angle": "Scientific Data published on December 30th one open dataset of over 385,000 soil moisture and active layer thickness readings from Alaska and northwestern Canada, gathered by 18 field teams, many lined up with NASA ABoVE airborne radar flights. The authors say it enables calibration and validation of airborne and satellite remote sensing algorithms.",
+ "stakes": [
+  "land"
+ ],
+ "who": "Alaskans whose roads, homes and villages sit on thawing permafrost that satellite maps are checked against with these ground measurements.",
+ "source_date": "2026-12-30",
+ "map": null,
+ "entities": [
+  "Scientific Data",
+  "NASA ABoVE",
+  "Alaska",
+  "northwestern Canada"
+ ],
+ "keywords": [
+  "permafrost",
+  "soil moisture",
+  "active layer thickness",
+  "remote sensing",
+  "radar",
+  "algorithms",
+  "dataset"
+ ],
+ "sources": [
+  "https://doi.org/10.1038/s41597-026-08314-9"
+ ],
+ "made_by": {
+  "art": "velocity-producer-1 (room 2026-12-30-velocity-1, script, build and fix stages)",
+  "copy": "phase-runner P4.6 velocity-1 publish (captions from claims.json S02-C01 to C05 only; YouTube credit link removed for the link gate)"
+ },
+ "track": "from_the_dust_soryntheria_vip",
+ "_open": "clean_lettering (UNMEASURED GROUND spills its plate at 8.75 s, SATELLITE MAP half faded at 26.75 s, probe through the 'on it.' caption at 29.75 s, credit plate over the last caption at 30.25 s), polish (technician vanishes at 5.25 s, top-down plane in a side-view sky at 11.75 s). Pinterest went as the photo pin pin.jpg. Disclosed.",
+ "lands": {
+  "instagram": "2026-12-31T17:45:00Z",
+  "telegram": "2026-12-31T16:30:00Z",
+  "bluesky": "2026-12-31T17:30:00Z",
+  "pinterest": "2026-12-31T20:00:00Z",
+  "facebook": "2026-12-31T19:30:00Z",
+  "x": "2026-12-31T14:15:00Z",
+  "tiktok": "2026-12-31T20:30:00Z",
+  "youtube": "2026-12-31T14:00:00Z",
+  "linkedin": "2026-12-31T18:45:00Z",
+  "threads": "2026-12-31T16:00:00Z"
+ },
+ "format": "film",
+ "film_review": "out/velocity/2026-12-30-velocity-1/film_review.json",
+ "readback": {
+  "instagram": "ok",
+  "telegram": "ok",
+  "bluesky": "ok",
+  "pinterest": "ok",
+  "facebook": "ok",
+  "x": "ok",
+  "tiktok": "ok",
+  "youtube": "ok",
+  "linkedin": "ok",
+  "threads": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "voice": "Sulafat",
+ "x": "2026-12-31T14:15:00Z",
+ "room": {
+  "video_sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2",
+  "square_sha256": "35c4c818422fbf32952d2add7af36c1abe944cbd8a5eec522188abf07c926454",
+  "voice_only_sha256": "b841487ec7ec96e84ee4f97f0e4d2f26043cd6fd5f4553f6c4d6b2805ca3df96",
+  "total": 78,
+  "cut_round": 1,
+  "review_round": 2,
+  "note": "RELEASED AT CAP at 78 (bar 85), no hard fails. The AI tells review (film_review.json, 2 rounds) shipped with clean_lettering, polish open: clean_lettering (UNMEASURED GROUND spills its plate at 8.75 s, SATELLITE MAP half faded at 26.75 s, probe through the 'on it.' caption at 29.75 s, credit plate over the last caption at 30.25 s), polish (technician vanishes at 5.25 s, top-down plane in a side-view sky at 11.75 s). Pinterest went as the photo pin pin.jpg. Disclosed."
+ }
+}

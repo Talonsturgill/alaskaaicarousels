@@ -230,3 +230,124 @@ TO THE FINAL BEST INTEREST FINDING (C03) | NEW BEST INTEREST FINDING, RETAINED A
 DNR judged, weighed, reviewed or rejected the beluga paper or AI, or picked it out; that the sales go ahead;
 January 19th, 2028 or the notice number; anything wider than "the decision never uses the words". The mooring,
 spectrogram and beluga calls are illustrative.
+
+## REVOICE line 1 and REPLAN after the judge's look 1, velocity-producer-1, 2026-12-31 (brief 5-4j): STOPPED before `score`
+- Paperwork: `submit notes fact-checker panel/fact-checker-2.json` accepted (1 FACT). `submit debate debate2.json` accepted
+  (f1 accepted: the lid reads RETAINED FOR REVIEW). decision_log lists every failing item and hard fail of
+  panel/plan_score_r1.json. That look counts as review round 1 of 3 (`status` still prints review_round 0).
+- Re-voice 1 (`revoice --why "stake and oil and gas are never spoken" --lines 1`): narration_v4.json copied over narration.json
+  (old locked file kept as narration_v3_locked.json). Line 1 voiced once, 1 paid take (cache d625abd9), no retry. Takes
+  l1_v4, l2, l3_v2, l4_v3, l5, l6_v3 (takes_result_v4.json). `submit voice` passed, about 165 wpm.
+- Re-voice 2, no paid take: the same takes relocked with heard word times (`--words whisper_words_v4.json`, faster-whisper
+  base, one list per line), so the plan, the captions and the judge's numbers use the words where they are spoken
+  (look 1's T1 came from syllable estimates). Voice sha a2c01e55..., method whisper, last word 35.47 s. 0 re-voices left.
+- REFUSAL TEXT for the sheet: whisper-locked line ends sit before the take's end, and prep refuses a take past
+  end_s + 0.15 ("line l1 runs ...s from ...s, past its end_s"). Line 1's take carried 0.49 s of silence and a click
+  after the last word (-51 to -72 dB, then -38 dB). I trimmed that tail from the cached take (5.79 s to 5.30 s, 30 ms fade;
+  originals kept as takes/l1_v4_untrimmed.wav and takes/l1_v4_untrimmed.cache.json). No spoken audio removed, no stretch.
+  Line starts moved inside the 0.10 tolerance (6.16, 11.93, 17.62, 24.65) so every take ends inside end_s + 0.15 and
+  still gets take + 0.30 s before the next line.
+- Plan (make_plan.py rewritten, old make_plan_r1.py, scene_plan_r1.json, kit_r1.json kept): 14 shots, 37.0 s, cuts at
+  1.5 / 3.75 / 6.0 / 9.0 / 12.0 / 13.5 / 17.25 / 19.5 / 24.75 / 26.25 / 29.25 / 30.75 / 33.0, lengths 1.5 to 5.25 s.
+  Frame 0 shows the whole beluga with WHAT WILL THE STATE DO WITH IT?, the comment folder sinks in on "comment" (one
+  signal, no ping, no mooring). Surface plate shows the stake, the beluga back arcs on "belugas". Wet folder lands on
+  the decision. The drawer plate shows 15 cards lighting up. Two cards are ticked. ONE OF FIFTEEN turns to show the
+  paper's title. The hydrophone gets its own beat (mooring plate, ILLUSTRATIVE). Overhead four pages, then one search card
+  (ARTIFICIAL INTELLIGENCE added, pages swept, dark red NOT FOUND). The director's drawn hand signs. The clip closes on
+  "whole" (hook answer, 26.34 s). The stamp lifts clear of a plain gloss. The folder is lowered on its twine into the box.
+  The lid closes with RETAINED FOR REVIEW while a beluga glides past the window behind (the loop object). The silhouette is gone.
+  Labels add rather than repeat. All labels sit between y 340 and 1110, x 120 to 900, 48 px or more, and the ILLUSTRATION tag
+  sits at y 250 to 320. Scene sound: ambience entries carry the four place changes (L at 1.5, 3.75, 17.25; J before 13.5
+  and 30.75). 6 sfx.
+- Beats in the plan: b2 to b3, b3 to b4 and b4 to b5 are BUT ("Yet", "Still", "Instead"), b1 and b5 are THEREFORE, and the
+  summaries are rewritten for the new line 1 (room beats.json unchanged).
+- Music: same logged track as_i_figure (no new log play). `video_kit.py music --no-log --voice` with hook_answered_at_s
+  26.34 gives real_ending true, fade 0.12, 13 of 13 cuts on beats.
+- validate PASS (0 hard; notes T6 x2, R7). Preflight with --animatic 95/92 PASS (lost loops_to_frame_0 pixel test 3,
+  length_l3 2: 37.0 s set by the locked voice plus the 1.3 s tail).
+- `submit plan` passed (plan_sha f23a7495...), `submit animatic` passed (round room).
+  Animatic out/2026-12-30/room/animatic3.mp4, sha256 87e871d609835d8c5468cc40ffa3f53474d01e4804405ed5e3b246e7898e996d
+  (silent animatic3_silent.mp4, stem animatic3.mp4.voice.flac). Sound pass (-15.9 LUFS, voice over music 22.3 dB, real
+  ending), motion pass (live median 0.052, 13 compositions, dominant 0.149).
+- Stills index out/2026-12-30/room/stills/index.json, 19 frames: f0000, f0012, f0030 (1 s), f0060 (2 s), f0090 (3 s),
+  one or more per shot, f1109 (last). Earlier stills are in stills_r2/ and stills_v1/.
+- Custom component out/2026-12-30/room/custom/V0Chain.tsx (plates in custom/plates, installed to the engine's
+  public/v0plates). retime_film.py now maps film words onto voice_timing (run it after every prep).
+- Next (`status`): round room, panel [fact-checker], then video-judge `submit score`. round_cap 3, revoices 2 (none left).
+- Gemini: reel_voice.spent('room') = (13, 13): 5 left for this post.
+
+### Narration as spoken (locked)
+1 One comment put endangered Cook Inlet belugas in front of a state oil and gas lease decision. 2-6 unchanged.
+
+### New on-screen strings and claim ids
+WHAT WILL THE STATE DO WITH IT? (a question, no claim) | FISH AND GAME (C07) | COOK INLET AREAWIDE (C01) |
+DIVISION OF OIL AND GAS, 2027 LEASE SALES, Decision (C01) | NEW ADF&G PUBLICATIONS (C07) | Marine Mammal Science (C09) |
+ONE OF FIFTEEN (C08) | ADAPTIVE ACOUSTIC MONITORING (C09 title) | ILLUSTRATIVE, NOT STUDY DATA; BELUGA CALL (illustrative) |
+THE DECISION (C01) | PAGES ONE TO FOUR, THE DECISION'S TEXT, AI, ARTIFICIAL INTELLIGENCE, MACHINE LEARNING, DEEP LEARNING,
+NOT FOUND (C18) | HALEY PAINE, DIRECTOR (C02) | ALL FIFTEEN, ONE ANSWER (C08, C12) | NO SUPPLEMENT (C03) |
+NO UPDATE TO THE 2018 FINAL FINDING (C03, C14) | NEW BEST INTEREST FINDING (C13) | RETAINED FOR REVIEW (C13).
+
+### Open notes
+- The fact-checker should read NO UPDATE TO THE 2018 FINAL FINDING (C03 plus C14; C03 covers both areawide findings,
+  and the label names the Cook Inlet one) and ALL FIFTEEN, ONE ANSWER (C12 covers "the information ADF&G provided").
+- The plates (deck renders) are lighter and more photoreal than the drawn shots. The surface sky is light.
+- The preflight's pixel test still says the last frame is not like frame 0. The shared object is the beluga.
+
+### A caption writer must not claim
+DNR judged, weighed, reviewed or rejected the beluga paper or AI, or picked it out. That the sales go ahead. January 19th,
+2028 or the notice number. Anything wider than "the decision never uses the words". That the comment was already reviewed
+(it is retained for review). The mooring, the sound picture and the beluga calls are illustrative.
+
+## FIX after the judge's look 2, velocity-producer-1, 2026-12-31 (brief 5-4l): STOPPED before `score`
+- Room record: `submit score panel/plan_score_r2.json` tried first and REFUSED, exact text: "REFUSED / the judge scores
+  after the debate". Then `submit notes fact-checker panel/fact-checker-3.json` accepted (2 FACT), `submit debate debate3.json`
+  accepted (f1, f2 accepted; decision_log answers every failing item and hard fail of plan_score_r2.json). This look is review
+  round 2 of 3. Voice, words and music locked: no Gemini take, no revoice (reel_voice.spent('room') still (13, 13)).
+- Fixes. FACT: s2-a band PUBLICATIONS / FISH AND GAME CITED (S01-C08); s5-c gloss NO SUPPLEMENT TO / EITHER FINAL FINDING
+  (S01-C03), 2018 and S01-C14 dropped from label and line 5 claims. P4: the plates' blank tags painted out
+  (custom/plates/v0_surface_clean.jpg floe tag replaced with ice; v0_mooring_clean.jpg foot sunk in silt murk). Whales: every
+  beluga is a render of the deck's belugaLive (read only; rendered in a scratch page, four fluke phases
+  custom/plates/v0_bel_0..3.png, 1040 x 294), head, eye, melon and ridge readable. s1-b: it surfaces head first at a waterline
+  y 1100. C1/D2: s3-b far beluga removed. C2: s6-b window and whale removed; s6-b ends on the closed box, the FISH AND GAME
+  tag on the lid and RETAINED / FOR REVIEW in frame 0's band rect (x 150 to 870, y 940 to 1100): the loop is the tag and the
+  band. Beluga fields: s1-a "flicks its flukes and veers down" / "keep swimming its own water on course" / "a strange folder
+  sinks into its path"; s1-b "surfaces to breathe" / "take a breath at the surface" / "ice floes crowd the open water".
+  hook_answered_at_s 29.9 ('supplement', the stamp). key_idea_metaphors.why_chosen written. A5: every trailing or leading
+  ambience plays alone with voice and music. Box label THE NEXT FINDING (was NEW BEST INTEREST FINDING). Tag widened, grommet
+  clear of the type. T2: retime_film.py now moves card first words at most 2 frames and holds each line's last word into the
+  silence; tools/cards.py (replica of the kit chunker) shows all 36 cards at or under 20 cps.
+- length_l3: 37.0 s is set by the locked voice (last word 35.47 s plus prep's 1.3 s tail) and stays.
+- Plan: make_plan.py (old make_plan_r2.py, scene_plan_r2.json, kit_r2.json, custom_V0Chain_r2.tsx.bak, retime_film_r2.py,
+  film_r2.json kept). validate PASS (0 hard; notes T6 s1-a question, R7). Preflight with --animatic 95/92 PASS (lost
+  loops_to_frame_0 pixel test 3, length_l3 2). `submit plan` passed, plan_sha 8101549a...; `submit animatic` passed.
+- Animatic (final quality, usable as the film): out/2026-12-30/room/animatic4.mp4, sha256
+  cd2c4602907f3dc81a53d03780baaf9499b7f9285ff487bfbc94b93e0df5406b (silent animatic4_silent.mp4, stem animatic4.mp4.voice.flac).
+  Sound pass (-15.9 LUFS, voice over music 22.3 dB, real ending), motion pass (live median 0.053, 12 compositions, dominant 0.162).
+- Stills: out/2026-12-30/room/stills/index.json, 21 frames (f0000 ... f1109, adds f0250 s2-a band, f1009 lid). Look 2's stills
+  are in stills_look2/.
+- Pipeline after any plan edit: make_plan.py, validate, install (`video_kit.py install --engine out/2026-12-30/engine/video-engine
+  --custom out/2026-12-30/room/custom`, and copy custom/plates/* to the engine's public/v0plates), prep, retime_film.py, stills.
+- Next (`status`): round room, then video-judge `submit score` (review round 3 of 3). revoices 2 used, none left.
+
+### New on-screen strings and claim ids
+PUBLICATIONS / FISH AND GAME CITED (S01-C08) | NO SUPPLEMENT TO / EITHER FINAL FINDING (S01-C03) | THE NEXT FINDING (S01-C13) |
+FISH AND GAME lid tag (S01-C07) | RETAINED / FOR REVIEW band (S01-C13). Unchanged: WHAT WILL THE STATE DO WITH IT? (question),
+COOK INLET AREAWIDE (C01), DIVISION OF OIL AND GAS, 2027 LEASE SALES, Decision (C01), Marine Mammal Science (C09), ONE OF
+FIFTEEN (C08), ADAPTIVE ACOUSTIC MONITORING (C09), ILLUSTRATIVE, NOT STUDY DATA; BELUGA CALL (illustrative), THE DECISION (C01),
+PAGES ONE TO FOUR, THE DECISION'S TEXT, AI, ARTIFICIAL INTELLIGENCE, MACHINE LEARNING, DEEP LEARNING, NOT FOUND (C18),
+HALEY PAINE, DIRECTOR (C02), ALL FIFTEEN, ONE ANSWER (C08, C12), NO SUPPLEMENT (C03). Gone: NEW ADF&G PUBLICATIONS,
+NO UPDATE TO THE 2018 FINAL FINDING, NEW BEST INTEREST FINDING, the lid's RETAINED FOR REVIEW tag (now the band).
+
+### Open notes (not fixed)
+- The kit's caption chunker still splits "endangered Cook | Inlet belugas" (the plan can't set card breaks).
+- The preflight pixel test still says the last frame is unlike frame 0 (water versus shelf); the shared object and band are
+  the loop the viewer reads.
+- s1-c: the wet folder's FISH AND GAME tag sits just above the caption rect at about y 1090 to 1125 (f0150).
+- s6-b hold reads "2.9 s"; the band lands at 33.95 s, so the hold is 3.05 s.
+- Whisper hears "beligas" in line 1 (cached take).
+
+### A caption writer must not claim
+DNR judged, weighed, reviewed or rejected the beluga paper or AI, or picked it out. That the sales go ahead. January 19th,
+2028 or the notice number. That the fifteen are Fish and Game's own papers (they are publications it cited). That the 2018
+finding was never supplemented. That the comment was already reviewed (it is retained for review). The mooring, the sound
+picture and the beluga calls are illustrative.

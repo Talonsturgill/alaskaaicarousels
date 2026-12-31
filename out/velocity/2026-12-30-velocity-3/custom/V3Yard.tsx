@@ -260,11 +260,11 @@ function Yard({T, film, variant, shot}: {T: number; film: any; variant: 'low' | 
     merc = 0;
   }
   if (sid === 's6-c') {
-    const te = wordS(film, 'l6', 'every');
-    turn = sm((T - (te - 0.3)) / 0.35) * (1 - sm((T - (end - 0.55)) / 0.45));
+    const tb = wordS(film, 'l6', 'below');
+    turn = sm((T - (tb - 0.3)) / 0.35) * (1 - sm((T - (end - 0.55)) / 0.45));
     merc = sm((T - (end - 0.55)) / 0.45);
   }
-  const mercY = lerp(840, 700, merc);
+  const mercY = lerp(800, 720, merc);
   return (
     <g>
       <defs>
@@ -298,7 +298,7 @@ function Yard({T, film, variant, shot}: {T: number; film: any; variant: 'low' | 
             <rect x={962} y={560} width={56} height={330} rx={28} fill={'#0b1116'} stroke={ICE} strokeWidth={5} />
             <rect x={982} y={mercY} width={16} height={860 - mercY} rx={8} fill={FROST} />
             <circle cx={990} cy={872} r={22} fill={FROST} />
-            <rect x={950} y={758} width={80} height={6} fill={AMBER} />
+            <rect x={950} y={652} width={80} height={6} fill={AMBER} />
           </g>
         </>
       ) : (
@@ -360,7 +360,7 @@ function Dash({T, film}: {T: number; film: any}) {
         const side = i % 4;
         const px = side === 0 ? hash(i) * 200 : side === 1 ? W - hash(i) * 200 : hash(i) * W;
         const py = side === 2 ? 380 + hash(i + 1) * 120 : side === 3 ? 1060 - hash(i + 1) * 100 : 400 + hash(i + 2) * 700;
-        return <path key={i} d={`M ${px} ${py} l ${20 - hash(i + 4) * 40} ${-30 + hash(i + 6) * 60} l ${15} ${10}`} stroke={FROST} strokeWidth={2} opacity={0.5} fill="none" />;
+        return <ellipse key={i} cx={px} cy={py} rx={10 + hash(i + 4) * 26} ry={6 + hash(i + 6) * 12} fill={FROST} opacity={0.12 + 0.1 * hash(i + 8)} />;
       })}
     </g>
   );
@@ -371,12 +371,15 @@ function Letter({T, film}: {T: number; film: any}) {
   const ts = wordS(film, 'l1', 'safety');
   const hk = sm((T - (ts - 0.1)) / 0.5);
   const hx = lerp(180, 860, hk);
+  const tl = wordS(film, 'l1', 'concern') + 0.4;
+  const lift = sm((T - (tl - 0.15)) / 0.3);
   return (
     <g>
       <BG fill={STEEL} />
       {[...Array(60)].map((_, i) => (
         <path key={i} d={`M ${hash(i) * W} ${hash(i + 2) * H} l ${30 - hash(i + 4) * 60} ${30 - hash(i + 6) * 60}`} stroke={FROST} strokeWidth={2} opacity={0.35} />
       ))}
+      <g transform={`translate(${30 * lift},${-40 * lift}) rotate(${3 * lift} 540 720)`}>
       <Paper x={140} y={360} w={800} h={720} rot={-2}>
         <text x={185} y={450} fontFamily={SANS} fontWeight={800} fontSize={56} fill={SLATE}>COMMENT TO EPA</text>
         <text x={185} y={516} fontFamily={MONO} fontWeight={800} fontSize={48} fill={STEEL}>FROM ALASKA</text>
@@ -386,8 +389,9 @@ function Letter({T, film}: {T: number; film: any}) {
         <text x={190} y={800} fontFamily={SANS} fontWeight={800} fontSize={54} fill={SLATE}>SAFETY OF SCR DERATES</text>
         <Rows x={185} y={860} w={680} n={5} gap={34} color={'#8E9DA8'} seed={19} />
       </Paper>
-      {/* gloved hand and marker following the highlight */}
-      <g transform={`translate(${hx},${830})`}>
+      </g>
+      {/* gloved hand and marker following the highlight, then lifting the letter */}
+      <g transform={`translate(${hx + 30 * lift},${830 - 40 * lift})`}>
         <path d="M 0 0 L 120 150 L 560 420" stroke={'#26313B'} strokeWidth={96} strokeLinecap="round" fill="none" />
         <rect x={-10} y={-8} width={150} height={30} rx={10} fill={AMBER} transform="rotate(48)" />
       </g>
@@ -421,9 +425,7 @@ function Desk({T, film, T0}: {T: number; film: any; T0: number}) {
               <text x={200} y={450} fontFamily={SANS} fontWeight={800} fontSize={64} fill={SLATE}>FINAL RULE</text>
               <text x={200} y={510} fontFamily={SANS} fontWeight={700} fontSize={48} fill={STEEL}>NOx UPPER LIMIT FOR NCP</text>
               <rect x={190} y={530} width={700} height={5} fill={AMBER} />
-              <g opacity={c01((T - te) / 0.25)}>
-                <text x={200} y={600} fontFamily={MONO} fontWeight={800} fontSize={50} fill={SLATE}>91 FR 87508</text>
-              </g>
+              <text x={200} y={600} fontFamily={MONO} fontWeight={800} fontSize={50} fill={SLATE}>91 FR 87508</text>
               <Rows x={200} y={640} w={680} n={7} gap={30} color={'#8E9DA8'} seed={4} />
             </Paper>
           </g>
@@ -616,6 +618,131 @@ function Sign({T, film}: {T: number; film: any}) {
   );
 }
 
+// ---------------------------------------------------------------- s3-a to s3-d ONE review-desk scene (lines 3 and 4, beat b3)
+// Every mark is a function of film time, so the edits, checks, shutter and signature persist across the four cuts.
+function Review({T, film, T0, sid}: {T: number; film: any; T0: number; sid: string}) {
+  const drafted = [1, 3];
+  const tE = wordS(film, 'l3', 'edited');
+  const tv = wordS(film, 'l3', 'verified');
+  const tn = wordS(film, 'l4', 'nothing');
+  const td = wordS(film, 'l4', 'decide');
+  const tA = wordS(film, 'l3', 'many');
+  const editK = sm((T - (tE - 0.15)) / 0.45);
+  const shut = sm((T - (tn - 0.2)) / 0.3);
+  const blink = shut < 0.5 ? (Math.floor(T * 3) % 2 === 0 ? 1 : 0) : 0;
+  const lift = sm((T - (tv - 0.55)) / 0.45);
+  const hands = [0, 1, 2].map((i) => outCubic((T - (tA + 0.3 + i * 0.14)) / 0.4) * (1 - lift));
+  const sk = sm((T - (td - 0.15)) / 0.6);
+  const sleeveIn = sid === 's3-d' ? 1 : 0;
+  const bob = sk > 0 ? 0 : Math.sin(T * 5) * 6;
+  const SY = 1046;
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = (i / 40) * sk;
+    pts.push(`${lerp(260, 700, t)},${SY + Math.sin(t * 18) * 14}`);
+  }
+  const px = lerp(260, 700, sk);
+  const py = SY + Math.sin(sk * 18) * 14 * (sk > 0 && sk < 1 ? 1 : 0);
+  const y0 = 528, bh = 64, gap = 8;
+  return (
+    <g>
+      <BG fill={STEEL} />
+      <ellipse cx={540} cy={780} rx={640} ry={560} fill={ICE} opacity={0.06} />
+      <Paper x={110} y={440} w={860} h={680} rot={-1}>
+        <text x={190} y={506} fontFamily={SANS} fontWeight={800} fontSize={50} fill={SLATE}>NEW DIESEL RULE</text>
+        {[0, 1, 2, 3, 4].map((i) => {
+          const y = y0 + i * (bh + gap);
+          const isD = drafted.includes(i);
+          const ck = isD ? outCubic((T - (tv + (i === 1 ? 0 : 0.12))) / 0.25) : 0;
+          return (
+            <g key={i}>
+              {isD && ck > 0 && <rect x={150} y={y} width={780} height={bh} rx={10} fill={'#2E7D5B'} opacity={0.16 * c01(ck)} />}
+              <rect x={150} y={y} width={780} height={bh} rx={10} fill="none" stroke={isD ? AMBER : '#8E9DA8'} strokeWidth={isD ? 5 : 3} />
+              <Rows x={176} y={y + 16} w={isD ? 560 : 600} n={2} gap={24} color={isD ? AMBER : '#8E9DA8'} seed={i * 5 + 2} h={10} />
+              {isD && [0, 1].map((r) => (
+                <line key={r} x1={176} y1={y + 22 + r * 24} x2={176 + 540 * c01(editK * 2 - r)} y2={y + 20 + r * 24} stroke={SLATE} strokeWidth={5} />
+              ))}
+              {isD && <path d={`M 730 ${y + 40} q 18 -26 36 0 t 36 0 t 36 0`} stroke={SLATE} strokeWidth={6} fill="none" opacity={editK} />}
+              {ck > 0 && (
+                <g transform={`translate(886,${y + bh / 2}) scale(${lerp(1.5, 1, ck)})`} opacity={c01(ck * 3)}>
+                  <circle cx={0} cy={0} r={27} fill={'#2E7D5B'} />
+                  <path d="M -13 0 l 9 10 l 17 -20" stroke={FROST} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              )}
+            </g>
+          );
+        })}
+        {/* the tool, docked at the page's foot */}
+        <rect x={150} y={896} width={780} height={120} rx={14} fill={NIGHT} stroke={AMBER} strokeWidth={5} />
+        <text x={TX} y={946} fontFamily={SANS} fontWeight={800} fontSize={48} fill={AMBER} textAnchor="middle">EPA-APPROVED</text>
+        <text x={TX} y={998} fontFamily={SANS} fontWeight={800} fontSize={48} fill={FROST} textAnchor="middle">SI CHAT TOOL</text>
+        <rect x={858} y={930} width={16} height={54} fill={AMBER} opacity={blink} />
+        {shut > 0 && <rect x={155} y={901} width={770} height={110 * shut} rx={10} fill={'#5E6B76'} />}
+        {shut > 0 && [0, 1, 2].map((i) => <rect key={i} x={170} y={901 + (i + 1) * 27 * shut} width={740} height={4} fill={INK} opacity={0.5} />)}
+        <rect x={240} y={1072} width={520} height={4} fill={STEEL} />
+        {sk > 0.01 && <polyline points={pts.join(' ')} stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />}
+      </Paper>
+      {/* three reviewers' hands with pencils, no faces */}
+      {[
+        {sx: 1400, sy: 1300, ex: 760, ey: 640, c: INK},
+        {sx: -320, sy: 1250, ex: 330, ey: 800, c: '#26313B'},
+        {sx: 1400, sy: 700, ex: 820, ey: 860, c: '#33414D'},
+      ].map((h, i) => {
+        const t = hands[i];
+        if (t <= 0.001) return null;
+        const wob = Math.sin(T * 9 + i) * 8 * editK * (1 - lift);
+        const hx = lerp(h.sx, h.ex, t) + wob;
+        const hy = lerp(h.sy, h.ey, t);
+        return (
+          <g key={i} opacity={c01(t * 3)}>
+            <path d={`M ${h.sx + (h.sx > 540 ? 300 : -300)} ${h.sy + 300} L ${hx} ${hy}`} stroke={h.c} strokeWidth={84} strokeLinecap="round" />
+            <circle cx={hx} cy={hy} r={46} fill={h.c} />
+            <line x1={hx} y1={hy} x2={hx + (h.sx > 540 ? -90 : 90)} y2={hy - 50} stroke={AMBER} strokeWidth={14} strokeLinecap="round" />
+          </g>
+        );
+      })}
+      {/* EPA official, silhouette sleeve and pen, no likeness, at the signature line */}
+      {sleeveIn > 0.001 && (
+        <g transform={`translate(${px - 700},${py - SY + bob})`}>
+          <path d={`M 1700 ${SY - 40} Q 1150 ${SY} 760 ${SY + 60}`} stroke={INK} strokeWidth={110} strokeLinecap="round" fill="none" />
+          <circle cx={740} cy={SY + 40} r={54} fill={INK} />
+          <line x1={720} y1={SY + 20} x2={700} y2={SY} stroke={AMBER} strokeWidth={14} strokeLinecap="round" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+// the review scene's one top bar, drawn over the camera: its words build across lines 3 and 4
+function ReviewBar({T, film, sid}: {T: number; film: any; sid: string}) {
+  const tR = wordS(film, 'l3', 'reviewed');
+  const ta = wordS(film, 'l3', 'accurate');
+  const ts = wordS(film, 'l4', 'epa') + 0.14;
+  const tp = wordS(film, 'l4', 'part');
+  const steps = [
+    {t: tR, a: 'SUBSTANTIALLY EDITED', b: '', fill: FROST, ink: NIGHT},
+    {t: ta, a: 'FACTUALLY ACCURATE,', b: 'EPA SAYS OF THE DRAFTS', fill: FROST, ink: NIGHT},
+    {t: ts, a: 'USED AS A WRITING TOOL', b: '', fill: AMBER, ink: NIGHT},
+    {t: tp, a: 'NO SI MATERIAL IN', b: 'ANY DECISION', fill: FROST, ink: NIGHT},
+  ];
+  let cur = -1;
+  steps.forEach((s, i) => { if (T >= s.t) cur = i; });
+  if (cur < 0) return null;
+  if (sid === 's3-c' && cur < 2) return null;
+  const s = steps[cur];
+  const oy = sid === 's3-c' ? 668 : 0;
+  const k = outCubic((T - s.t) / 0.25);
+  const h = s.b ? 140 : 84;
+  return (
+    <g transform={`translate(0,${oy})`}>
+      <rect x={110} y={322} width={800} height={h} rx={14} fill={s.fill} opacity={cur === 0 ? k : 1} />
+      {cur === 1 && <rect x={110} y={322} width={800} height={h} rx={14} fill="none" stroke={AMBER} strokeWidth={6} />}
+      <text x={TX} y={384} fontFamily={SANS} fontWeight={800} fontSize={52} fill={s.ink} textAnchor="middle" opacity={k}>{s.a}</text>
+      {s.b && <text x={TX} y={446} fontFamily={SANS} fontWeight={800} fontSize={52} fill={s.b === 'ANY DECISION' ? '#7A4508' : STEEL} textAnchor="middle" opacity={c01(k * 1.2 - 0.1)}>{s.b}</text>}
+    </g>
+  );
+}
+
 // ---------------------------------------------------------------- s5-a the ask, above 200
 function Cards({T, film}: {T: number; film: any}) {
   const tl = wordS(film, 'l5', 'looser');
@@ -661,8 +788,9 @@ function StampSet({T, film, T0}: {T: number; film: any; T0: number}) {
   const up = sm((T - (tset + 0.25)) / 0.4);
   const ink = c01((T - tset) / 0.05);
   // the head travels in from the right at the imprint's own height, then away to the right
-  const hx = lerp(900, 0, inK) + up * 900;
-  const hs = lerp(1.2, 1, down) + up * 0.15;
+  const hx = 0;
+  const hs = lerp(1.2, 1, down) + up * 0.25 + (1 - down) * Math.sin(T * 5) * 0.01;
+  const ho = 1 - up;
   return (
     <g>
       <BG fill={SLATE} />
@@ -676,14 +804,14 @@ function StampSet({T, film, T0}: {T: number; film: any; T0: number}) {
       </Paper>
       {ink > 0 && (
         <g opacity={ink} transform="rotate(-4 520 770)">
-          <rect x={250} y={630} width={540} height={290} rx={14} fill="none" stroke={AMBER} strokeWidth={9} />
-          <text x={520} y={690} fontFamily={SANS} fontWeight={800} fontSize={48} fill={AMBER} textAnchor="middle">UPPER LIMIT</text>
-          <text x={520} y={840} fontFamily={MONO} fontWeight={800} fontSize={150} fill={AMBER} textAnchor="middle">200</text>
-          <text x={520} y={900} fontFamily={MONO} fontWeight={800} fontSize={50} fill={AMBER} textAnchor="middle">mg/hp-hr NOx</text>
+          <rect x={250} y={630} width={540} height={290} rx={14} fill="none" stroke={'#7A4508'} strokeWidth={9} />
+          <text x={520} y={690} fontFamily={SANS} fontWeight={800} fontSize={48} fill={'#7A4508'} textAnchor="middle">UPPER LIMIT</text>
+          <text x={520} y={840} fontFamily={MONO} fontWeight={800} fontSize={150} fill={'#7A4508'} textAnchor="middle">200</text>
+          <text x={520} y={900} fontFamily={MONO} fontWeight={800} fontSize={50} fill={'#7A4508'} textAnchor="middle">mg/hp-hr NOx</text>
         </g>
       )}
       {/* stamp head and the official's sleeve, no likeness */}
-      <g transform={`translate(${hx},0) translate(520,775) scale(${hs}) translate(-520,-775)`}>
+      <g opacity={ho} transform={`translate(${hx},${-120 * up}) translate(520,775) scale(${hs}) translate(-520,-775)`}>
         <path d="M 790 775 L 1700 700" stroke={INK} strokeWidth={120} strokeLinecap="round" />
         <rect x={250} y={630} width={540} height={290} rx={14} fill={'#26313B'} stroke={STEEL} strokeWidth={6} />
         <rect x={250} y={900} width={540} height={20} fill={AMBER} opacity={0.85} />
@@ -746,9 +874,9 @@ function camOf(sid: string, k: number): {s: number; cx: number; cy: number; dy: 
     case 's2-b': return {s: lerp(1.0, 1.04, k), cx: 540, cy: 740, dy: 0};
     case 's2-c': return {s: lerp(1.0, 1.03, k), cx: 540, cy: 740, dy: 0};
     case 's3-a': return {s: 1.0, cx: 540, cy: 740, dy: lerp(12, -12, k)};
-    case 's3-b': return {s: 1.0, cx: 540, cy: 740, dy: 0};
-    case 's4-a': return {s: lerp(1.0, 1.03, k), cx: 540, cy: 760, dy: 0};
-    case 's4-b': return {s: 1.0, cx: 540, cy: 760, dy: 0};
+    case 's3-b': return {s: 1.10, cx: 540, cy: 560, dy: 30};
+    case 's3-c': return {s: lerp(1.15, 1.17, k), cx: 540, cy: 980, dy: -55};
+    case 's3-d': return {s: 0.97, cx: 540, cy: 760, dy: 30};
     case 's5-a': return {s: 1.0, cx: 540, cy: 720, dy: lerp(10, -10, k)};
     case 's5-b': return {s: 1.0, cx: 540, cy: 900, dy: lerp(-60, 0, k)};
     case 's6-a': return {s: 1.0, cx: 540, cy: 760, dy: 0};
@@ -773,10 +901,8 @@ const V3Yard: React.FC<Props> = ({film, shot, frame}) => {
     case 's2-a': body = <Desk T={T} film={film} T0={T0} />; break;
     case 's2-b': body = <Tool T={T} film={film} mode="open" />; break;
     case 's2-c': body = <Boxes T={T} film={film} mode="draft" T0={T0} />; break;
-    case 's3-a': body = <Boxes T={T} film={film} mode="edit" T0={T0} />; break;
-    case 's3-b': body = <Checks T={T} film={film} />; break;
-    case 's4-a': body = <Tool T={T} film={film} mode="close" />; break;
-    case 's4-b': body = <Sign T={T} film={film} />; break;
+    case 's3-a': case 's3-b': case 's3-c': case 's3-d':
+      body = <Review T={T} film={film} T0={T0} sid={sid} />; over = <ReviewBar T={T} film={film} sid={sid} />; break;
     case 's5-a': body = <Cards T={T} film={film} />; break;
     case 's5-b': body = <Yard T={T} film={film} variant="high" shot={shot} />; over = <ReliTag T={T} film={film} />; break;
     case 's6-a': body = <StampSet T={T} film={film} T0={T0} />; break;

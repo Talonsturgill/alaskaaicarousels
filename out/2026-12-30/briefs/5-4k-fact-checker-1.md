@@ -1,0 +1,9 @@
+# fact-checker, third look (second replan) at the deck Reel animatic, 2026-12-30
+This is a cheap animatic of a 37.0 s vertical film (1080x1920). Work alone; don't read other reviewers' files.
+Frames: read /home/user/alaskaaicarousels/out/2026-12-30/room/stills/index.json first, then open the full-size frames it lists. Contact sheet: /home/user/alaskaaicarousels/out/2026-12-30/room/animatic3.mp4.sheet.jpg.
+Plan: /home/user/alaskaaicarousels/out/2026-12-30/room/scene_plan.json. Voice timing: /home/user/alaskaaicarousels/out/2026-12-30/room/voice_timing.json. Script: /home/user/alaskaaicarousels/out/2026-12-30/room/narration.json.
+Check every on-screen string (scene_plan.json, /home/user/alaskaaicarousels/out/2026-12-30/room/film.json and the frames) and every spoken line against /home/user/alaskaaicarousels/out/2026-12-30/claims.json (S01-Cxx) and /home/user/alaskaaicarousels/out/2026-12-30/room/brief.json mandatories.
+Bindings: DNR never judged the AI paper; nothing implies DNR picked out the beluga paper; no 'sales go ahead', January 19th, 2028; the absence claim is 'never uses the words' only; the mooring and spectrogram are labelled illustrative; the AI label belongs to the paper.
+Same JSON shape as the critics: {"agent":"fact-checker","strict":false,"premortem":"...","notes":[{"id":"f1","rubric":"FACT","where":"...","evidence":"...","note":"..."}]}, notes empty if all holds. Every note is a FACT flag (a factual error or a broken binding), never a style note; premortem is always filled in.
+Only material problems with evidence. Write your JSON to /home/user/alaskaaicarousels/out/2026-12-30/room/panel/fact-checker-3.json and reply with one line.
+The new on-screen strings and their claim ids are listed in the last section of /home/user/alaskaaicarousels/out/2026-12-30/room/handoff.md. Check each one, and that no picture implies DNR weighed the AI paper.

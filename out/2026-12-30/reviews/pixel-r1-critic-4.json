@@ -1,0 +1,188 @@
+[
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a",
+    "transcription": [
+      "DIVISION OF OIL AND GAS",
+      "The 2027 lease sales stay",
+      "on the existing findings.",
+      "On December 30th, the Division of Oil and Gas found no substantial new information for the 2027 Cook Inlet and Alaska Peninsula areawide sales. No supplement. Its call for new information drew one timely comment, from ADF&G.",
+      "Decision of No Substantial",
+      "New Information",
+      "Haley Paine",
+      "Director, Division of Oil and Gas",
+      "ADF&G COMMENT",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "02 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the four-page decision fan, page 4 on top",
+        "where": "x 570-1080, y 475-1275",
+        "why": "Page 4 renders as a nearly uniform warm-white quad. Tiles r2c2 and r3c2 show no visible seeded curl on page 4, no cool lee edge and no warm lit face, so the paper has no form. Pages 2 and 3 show only as 10-15 px slivers with almost no seam cast between sheets. The desk contact is measured at dL 7.9, under the 8.0 band. The plan's 'lit faces warm and lee edges cool, each sheet casting onto the one below' did not survive the build. The kraft envelope is also a flat fill with no fold shading beyond one faint diagonal."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-560, y 690-890 (and the top-loaded warn, bottom third at 78 percent density)",
+        "why": "The band 4a names, y 900-1270, does carry the envelope, the twine and the fan's lower edge. Directly above it, from the end of the body to the tag top, is a field about 200 px tall and 560 px wide (tile r2c1, lower half) that is bare powder-coat with only grain in it. That field is outside the dossier's quiet zone, which ends at y 660, so it is an eventless region of 150 px or more. Machine QA flags the same top-loading."
+      },
+      "d": {
+        "ok": false,
+        "where": "tile r3c2 (x 540-1080, y 900-1350) and tile r2c2 (x 540-1080, y 450-900)",
+        "why": "Tile r3c2 shows a stray dark tick and a gray smear on page 4 at about x 720-765, y 1170-1185, below the lower greek block, and a soft gray blotch right of 'Haley Paine' at about x 800-870, y 1015-1030. Both read as dirt or a leaked shadow, not as paper. A dotted vertical line runs down page 4 at about x 647, y 690-1200 (tiles r2c2 and r3c2) and repeats on the sheet edges at the same x. It reads as a seam or perforation that no letter page has."
+      }
+    },
+    "checklist_results": [
+      {"item": "the headline reads in two lines at 432 px", "pass": true},
+      {"item": "page 1's heading and page 4's signature block are legible at full size, and no body text on the pages is legible", "pass": true},
+      {"item": "every page casts a visible seam shadow onto the one below", "pass": false},
+      {"item": "exactly one envelope, with the gold flag the only gold", "pass": true},
+      {"item": "the fan is cut by the right edge", "pass": true},
+      {"item": "no art inside 28 px of the body text", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "twine, x 380-610, y 890-1060",
+        "problem": "The twine runs only from the gold flag (about 385, 900) to page 4's left edge (about 610, 1035) and stops there. It does not enter from the left edge at y 1080, where slide 01 exits, and it does not leave the right edge at y 1010, where slide 03 picks it up. The edge-tease chain breaks on both sides of this frame.",
+        "fix": "In the akcustody.twine call, start the path at screen (0, 1080) and run it under the envelope to the flag eyelet. Continue from the flag below page 4's bottom edge (y about 1290 is under the footer, so keep it at y 1180-1240 on the desk) and exit at (1080, 1010) past page 1's corner, without crossing the signature block. Keep the free run outside the knot at 420 px or less by letting the pages occlude the middle section."
+      },
+      {
+        "severity": "major",
+        "where": "page fan, x 570-1080, y 475-1275",
+        "problem": "The largest object is unmodelled. Page 4 is a flat white plane, the seam casts between sheets are near invisible, and the desk contact sits at dL 7.9.",
+        "fix": "Raise the page curl lift from 4 mm to 7-8 mm, on page 4's lower right corner and page 1's top right. Give the paper material a cool lee by lowering the hemisphere fill under the pages, or use per-sheet AO along the overlapped edges. Raise the seam shadow opacity between sheets so each sheet edge shows a 6-10 px soft cast. Push the desk contact for the fan to dL 12 or more with akthree.contactShadow opacity 0.55 and radius about 14 px."
+      },
+      {
+        "severity": "major",
+        "where": "x 0-560, y 690-890",
+        "problem": "A 200 px band of empty desk between the body and the envelope, outside the quiet zone (machine QA: top-loaded, bottom third at 78 percent).",
+        "fix": "Move the envelope up and right, to x 60-440, y 760-1010 with its flag near y 760, so it fills the dead field and frees the bottom band for the twine and the fan's curled edges. Alternatively, lift the whole fan 60 px and extend page 1's corner into the field. Do not widen the quiet zone."
+      },
+      {
+        "severity": "major",
+        "where": "page 4, x 720-870, y 1015-1185, and the dotted vertical at x about 647",
+        "problem": "A stray dark tick and gray smear below the lower greek block, a gray blotch right of 'Haley Paine', and a dotted vertical rule down the page margin. All read as artifacts at 100 percent.",
+        "fix": "In akcustody.pageCanvas / greek for page 4, clip greek fragments to the text column and remove the partial glyph at the block's foot. Drop the margin dotted rule (or the debug guide that draws it). Check whether the blotch is the projected DOM label's knockout or shadow (div.ti background or text-shadow) and set it to none."
+      },
+      {
+        "severity": "polish",
+        "where": "envelope, x 0-460, y 950-1250",
+        "problem": "The kraft envelope is a flat #D8BC80 fill with one faint flap line. Next to the paper it reads as a vector rectangle.",
+        "fix": "Give the envelope the paper tooth normal at 0.2, a raised flap edge with a 2 px lit lip on the top and left, and a 1-2 px darker seam along the flap diagonal."
+      }
+    ],
+    "strengths": [
+      "Headline and body set cleanly on the calm desk falloff, with strong contrast and no art near the type",
+      "The page 1 heading is projected convincingly onto the paper in perspective, and the greek is unreadable as intended",
+      "The gold flag is the only gold and reads at 432 px",
+      "The envelope bleeding off the left edge balances the fan bleeding off the right"
+    ],
+    "score_0_10": 6.6
+  },
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a",
+    "transcription": [
+      "THE ONE COMMENT, AS THE DECISION LISTS IT",
+      "Inside the one comment,",
+      "15 publications.",
+      "ADF&G asked the division to \"consider and reassess\" publications it cited on the Cook Inlet and Alaska Peninsula sale areas. The decision lists 15 of them. Card six is unlike the rest.",
+      "Giefer and Evers (Southwest)",
+      "Middleton and Russell",
+      "Vega et al.",
+      "Bernard et al.",
+      "Brewer et al.",
+      "Castellote et al.",
+      "Castellote and Knoth",
+      "Giefer and Evers (Southcentral)",
+      "Hollowell et al.",
+      "Kumar et al.",
+      "Olnes et al.",
+      "Boveng et al.",
+      "Dutro et al.",
+      "Sweeney et al.",
+      "USFWS",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "03 / 09"
+    ],
+    "transcription_diffs": [
+      {
+        "expected": "Card labels in Bricolage 600 roman (type system: no italic)",
+        "rendered": "'Giefer and Evers (Southwest)', 'Castellote et al.' and 'Olnes et al.' (column 1) render as a slanted faux italic. The other 12 render roman",
+        "severity": "minor"
+      }
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the specimen drawer with its 15 cards",
+        "where": "x 0-1080, y 605-1240",
+        "why": "The drawer is the best-modelled thing on the frame. It has lit lacquered rails with grain running along them, a dark shadowed well along the far and left walls, a cork floor with tooth, a contact shadow on every card, and a cast onto the desk below. The plan's one narrative item did not survive: card six (x 130-290, y 865-960) shows no visible 6 mm lift and no longer cast. Its shadow matches its neighbours in tiles r2c1 and r3c1. Only the pin colour sets it apart."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1270",
+        "why": "Rows 2 and 3 sit on the cork with individual contact shadows. The near rail is lit along its top edge and casts onto the desk, and the twine runs down from card six and along the near rail's inner lip toward the right edge (tiles r3c1, r3c2). The near-black desk under the drawer, y 1240-1350, is about 110 px and carries the footer."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles",
+        "why": "Read every tile. Wood grain runs with each rail, the miter seams at the corners are deliberate joinery, the cork noise is the stated material, and there is no banding in the desk falloff. Rail and card edges are clean with no stair-stepping, and there is no upscale blur."
+      }
+    },
+    "checklist_results": [
+      {"item": "all 15 labels are legible at full size and spelled exactly as listed", "pass": true},
+      {"item": "card six is lifted with a visibly longer cast and carries the only gold", "pass": false},
+      {"item": "every card has its own contact shadow on the cork", "pass": true},
+      {"item": "the drawer's right rail is cut by the right edge", "pass": true},
+      {"item": "no category count of beluga papers appears anywhere", "pass": true},
+      {"item": "the twine runs along the drawer floor and leaves right at y 1120, under no label", "pass": false}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "card six, x 130-290, y 865-960",
+        "problem": "Card six is not visibly lifted. Its cast is the same length and softness as every other card's, so 'unlike the rest' rests on a 3 mm pin head alone.",
+        "fix": "Raise card six to y + 0.006 m in the scene, as planned, and confirm the shadow camera resolves it. Give its contactShadow an offset of about 10-12 px down and right, with a softer radius, against 3-4 px for the other cards. Add a 1 px lit lower edge so the lift shows at the card border."
+      },
+      {
+        "severity": "major",
+        "where": "thumb, card six pin at about (215, 873)",
+        "problem": "At 432 px the gold pin head is a 3-4 px dot and barely reads. Legibility law 5 requires 03's drawer with its gold pin to read at 160 px, and it can't at that size.",
+        "fix": "Raise the card six pin head radius from 3 mm to 5-6 mm. Keep it gold through AKPOST.holdInk, and give it a hard specular point and a cast onto the card, so the gold mass is at least 8 px across at 432 px."
+      },
+      {
+        "severity": "major",
+        "where": "twine, x 0-300, y 830-1165, crossing the Olnes card at x 115-150, y 1030-1130",
+        "problem": "The twine leaves card six from its lower-left corner, not from the gold pin shank. It then crosses the face of the 'Olnes et al.' card within a few px of the 'O', against 'under no label' and the legibility law's 28 px clearance. Where it runs along the near rail to the right edge, it is mostly hidden and reads as a lip highlight, not as twine on the drawer floor.",
+        "fix": "In akcustody.twine for slide 03, anchor the knot at the pin's screen position (about 215, 873). Route the run down between columns 1 and 2 (x about 300-320) to the floor gap between row 3 and the near rail (y about 1135). Run it along the floor at y about 1130-1140, clear of every card, and exit at (1080, 1120)."
+      },
+      {
+        "severity": "polish",
+        "where": "column 1 card labels: 'Giefer and Evers (Southwest)', 'Castellote et al.', 'Olnes et al.'",
+        "problem": "These labels render with a faux-italic slant, so column 1 looks italicised. That breaks 'no italic' and adds an accidental emphasis to card six's column.",
+        "fix": "In the label projection, apply only rotate and scale from the card's projected corners and drop the skewX term (or use matrix3d from the card plane). Alternatively, set transform to rotate(cardAngle) scale(fx, fy) so every label stays roman."
+      },
+      {
+        "severity": "polish",
+        "where": "drawer pull, x 560-630, y 1225-1250",
+        "problem": "The brass pull ring reads as a second gold-ish object beside card six's pin. Checklist wants the pin to carry the only gold.",
+        "fix": "Change the drawer pull material from brass to the stainless preset (#9EA3A3 lit to #4E5354), or darken it to an aged bronze under L* 35."
+      }
+    ],
+    "strengths": [
+      "The drawer is properly rendered: lacquered rails with grain along the form, a deep shadowed well, cork tooth, and a cast onto the desk",
+      "All 15 labels are spelled exactly, in the decision's order, and legible at full size",
+      "The headline and body sit on clean desk falloff with the drawer starting well below the body",
+      "The right rail bleed and the near rail's warm edge light give a crisp catalogue-photo read"
+    ],
+    "score_0_10": 7.3
+  }
+]

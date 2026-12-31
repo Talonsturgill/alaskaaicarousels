@@ -1,0 +1,32 @@
+[
+ {
+  "at_s": 2.62,
+  "what": "warning beep as the derate lamp lights",
+  "kind": "beep",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 5.13,
+  "what": "paper slap as the rule page lands",
+  "kind": "paper",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 14.22,
+  "what": "tick as the first check lands",
+  "kind": "tick",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 28.56,
+  "what": "stamp thud as UPPER LIMIT 200 lands",
+  "kind": "stamp",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 31.98,
+  "what": "low chime as the limit lands",
+  "kind": "chime",
+  "gain_db": -24.0
+ }
+]

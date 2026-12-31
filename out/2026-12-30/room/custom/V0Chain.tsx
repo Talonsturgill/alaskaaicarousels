@@ -7,7 +7,9 @@ import {MONO, SERIF} from '../props/props';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-// SILT NOON, THE CHAIN OF CUSTODY. Deck Reel No.149 (2026-12-30), replan after the judge's look 1.
+// SILT NOON, THE CHAIN OF CUSTODY. Deck Reel No.149 (2026-12-30), fix after the judge's look 2.
+// Every beluga is a render of the deck's belugaLive animal (assets/js/akchain.js), four fluke phases in public/v0plates.
+// The plates' blank tags are painted out (v0_surface_clean, v0_mooring_clean).
 // Every label is centred on x 510, inside x 120 to 900, between y 340 and 1110, at least 48 px.
 // The deck's own renders are plates (public/v0plates): the surface, the drawer of fifteen cards, the mooring.
 const CX = 510;
@@ -81,16 +83,6 @@ const Label: React.FC<{y: number; text: string; size?: number; k?: number; color
   );
 };
 
-const Plate: React.FC<{src: string; zoom: number; zc: number[]; children?: React.ReactNode}> = ({src, zoom, zc, children}) => (
-  <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${zc[0]}px ${zc[1]}px`, transform: `scale(${zoom})`}}>
-    <Img src={staticFile(`v0plates/${src}`)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} />
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
-      <Defs />
-      {children}
-    </svg>
-  </div>
-);
-
 const Silt: React.FC<{f: number; n?: number; top?: number; bottom?: number}> = ({f, n = 70, top = 0, bottom = 1900}) => (
   <g>
     {Array.from({length: n}, (_, i) => {
@@ -119,26 +111,24 @@ const Water: React.FC<{f: number}> = ({f}) => (
   </g>
 );
 
-// The beluga, facing left. Extents about -330 to 450 in x and -115 to 135 in y, times s.
-const Beluga: React.FC<{x: number; y: number; s: number; f: number; rot?: number; flick?: number}> = ({x, y, s, f, rot = 0, flick = 0}) => (
-  <g transform={`translate(${x},${y}) rotate(${rot + 2 * Math.sin(f / 10 + 1)}) scale(${s})`}>
-    <ellipse cx={0} cy={150} rx={300} ry={26} fill="#000" opacity={0.12} filter="url(#blur6)" />
-    <path d="M -300 18 C -312 -30 -290 -78 -235 -92 C -170 -110 -60 -112 60 -86 C 160 -64 240 -34 300 -14 L 300 16 C 240 34 150 70 40 80 C -80 90 -200 84 -262 58 C -282 50 -296 36 -300 18 Z" fill="url(#bel)" />
-    <path d="M -250 -86 C -240 -122 -190 -128 -168 -100" fill="#EFEBE1" />
-    <path d="M -300 18 C -320 22 -330 30 -322 40 C -310 50 -286 48 -270 42" fill="#E2DED2" />
-    <path d="M -60 66 C 40 70 160 46 280 6" fill="none" stroke="#C9C2AF" strokeWidth={8} opacity={0.7} />
-    <path d="M -120 -100 C 0 -104 120 -80 240 -40" fill="none" stroke="#FFFFFF" strokeWidth={6} opacity={0.35} />
-    <g transform={`translate(300,0) rotate(${14 * Math.sin(f / 5) + 26 * flick})`}>
-      <path d="M 0 -14 C 30 -18 50 -12 60 -4 L 60 4 C 50 12 30 18 0 14 Z" fill={WHITE} />
-      <path d="M 50 -4 C 80 -30 120 -40 150 -36 C 130 -16 118 -4 116 0 C 118 4 130 16 150 36 C 120 40 80 30 50 4 Z" fill="#E6E2D6" />
-    </g>
-    <circle cx={-232} cy={2} r={7} fill="#3A372F" />
-    <path d="M -296 30 C -280 36 -262 36 -246 30" fill="none" stroke="#BDB7A6" strokeWidth={4} />
-    <g transform={`rotate(${10 * Math.sin(f / 7)} -130 66)`}>
-      <path d="M -150 62 C -130 110 -100 132 -78 130 C -86 104 -100 80 -112 66 Z" fill="#D6CFBE" />
-    </g>
-  </g>
-);
+// The deck's beluga, rendered from belugaLive (1040 x 294 px, head left, eye at 118, 157). Four fluke phases
+// play ping-pong. Every phase is always mounted so each one is loaded on every frame.
+const BEL_W = 1040;
+const BEL_H = 294;
+const BelImg: React.FC<{cx: number; cy: number; w: number; rot: number; f: number; rate?: number; clipY?: number}> = ({cx, cy, w, rot, f, rate = 4, clipY}) => {
+  const h = (w * BEL_H) / BEL_W;
+  const seq = [0, 1, 2, 3, 2, 1];
+  const idx = seq[Math.floor(f / rate) % seq.length];
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, clipPath: clipY != null ? `inset(0px 0px ${H - clipY}px 0px)` : undefined}}>
+      <div style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `rotate(${rot}deg)`}}>
+        {[0, 1, 2, 3].map((i) => (
+          <Img key={i} src={staticFile(`v0plates/v0_bel_${i}.png`)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h, opacity: i === idx ? 1 : 0}} />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Desk: React.FC<{f: number}> = ({f}) => (
   <g>
@@ -164,10 +154,10 @@ const Rows: React.FC<{x: number; y: number; w: number; n: number; gap?: number; 
 const FTag: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (
   <g transform={`translate(${x},${y}) rotate(${-6 + 5 * Math.sin(f / 11)})`}>
     <path d="M 0 0 C 0 20 -6 36 -12 50" stroke={TWINE} strokeWidth={4} fill="none" />
-    <g transform="translate(-260,50)">
-      <path d="M 0 0 L 300 0 L 300 76 L 0 76 L -26 38 Z" fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
-      <circle cx={-4} cy={38} r={8} fill={SILT} />
-      <text x={150} y={55} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FISH AND GAME</text>
+    <g transform="translate(-380,50)">
+      <path d="M 0 0 L 420 0 L 420 76 L 0 76 L -26 38 Z" fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
+      <circle cx={2} cy={38} r={8} fill={SILT} />
+      <text x={226} y={55} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FISH AND GAME</text>
     </g>
   </g>
 );
@@ -209,29 +199,37 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
   const local = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const id = shot.shot_id;
   let body: React.ReactNode = null;
+  let whale: React.ReactNode = null;
+  let over: React.ReactNode = null;
+  let hud: React.ReactNode = null;
   let plate: string | null = null;
   let zoom = 1;
   let zc = [540, 760];
 
   if (id === 's1-a') {
     // Frame 0 underwater: a whole beluga swims over the sand; the question is up; the comment sinks in on its word.
-    const bx = 540 - (f / 45) * 60;
+    const bx = 600 - f * 1.2;
     const tc = at('l1', 'comment');
     const fall = EASE.decel(clamp01(f / Math.max(1, tc)));
-    const fy = 60 + 390 * fall + Math.max(0, f - tc) * 0.9;
+    const fy = 250 + 200 * fall + Math.max(0, f - tc) * 0.9;
     const te = at('l1', 'endangered');
     const flick = Math.sin(Math.PI * clamp01((f - te + sec(0.1)) / sec(0.45)));
     const bubbles = clamp01((f - tc) / sec(0.8));
     zoom = 1 + 0.025 * local;
+    whale = <BelImg cx={bx} cy={720 + 6 * Math.sin(f / 14) + 30 * flick} w={900} rot={-1.5 + 1.5 * Math.sin(f / 12) - 7 * flick} f={f} rate={flick > 0.05 ? 2 : 4} />;
     body = (
       <g>
         <Water f={f} />
-        <Beluga x={bx} y={720} s={1.1} f={f} rot={-3 * flick} flick={flick} />
-        <g transform={`translate(330,${fy}) rotate(${-14 + 10 * fall + 3 * Math.sin(f / 9)})`}>
+        <ellipse cx={bx} cy={940} rx={380} ry={28} fill="#000" opacity={0.14} filter="url(#blur6)" />
+      </g>
+    );
+    over = (
+      <g>
+        <g transform={`translate(400,${fy}) rotate(${-8 + 6 * fall + 2 * Math.sin(f / 9)})`}>
           <Folder x={0} y={0} s={0.5} f={f} wet={1} />
         </g>
         {bubbles > 0 && bubbles < 1 ? [0, 1, 2, 3, 4].map((i) => (
-          <circle key={i} cx={300 + i * 18 + 8 * Math.sin(f / 4 + i)} cy={fy - 60 - bubbles * (120 + i * 40)} r={5 + (i % 3) * 3} fill="none" stroke="#EDE3C6" strokeWidth={3} opacity={(1 - bubbles) * 0.8} />
+          <circle key={i} cx={370 + i * 18 + 8 * Math.sin(f / 4 + i)} cy={fy - 60 - bubbles * (120 + i * 40)} r={5 + (i % 3) * 3} fill="none" stroke="#EDE3C6" strokeWidth={3} opacity={(1 - bubbles) * 0.8} />
         )) : null}
         <rect x={150} y={940} width={720} height={160} rx={10} fill={BAND} opacity={0.86} />
         <text x={CX} y={1004} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={PAPER}>WHAT WILL THE STATE</text>
@@ -240,27 +238,20 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
     );
   } else if (id === 's1-b') {
     // The deck's surface plate: the stake band on Cook, the beluga's back arcs on belugas.
-    plate = 'v0_surface.jpg';
+    plate = 'v0_surface_clean.jpg';
     const tb = at('l1', 'belugas');
     const up = clamp01((f - tb + sec(0.55)) / sec(1.1));
     const arc = Math.sin(Math.PI * up);
     const c1 = ease(at('l1', 'Cook') - sec(0.05), 0.25);
     zoom = 1 + 0.025 * local;
     zc = [540, 1000];
-    body = (
+    const wx = 400 + 280 * up;
+    whale = up > 0 && up < 1 ? <BelImg cx={wx} cy={1330 - 230 * arc} w={760} rot={26 - 30 * up} f={f} clipY={1100} /> : null;
+    over = (
       <g>
-        <clipPath id="above">
-          <rect x={0} y={0} width={W} height={1062} />
-        </clipPath>
-        <g clipPath="url(#above)">
-          <g transform={`translate(${560 + 160 * (0.5 - up)},${1150 - 150 * arc}) scale(1.25)`}>
-            <path d="M -280 60 C -200 -30 130 -46 280 40 L 280 140 L -280 140 Z" fill="url(#bel)" />
-            <path d="M 60 -18 C 90 -40 120 -38 140 -16" fill="#E9E5DA" />
-          </g>
-        </g>
-        {[0, 1, 2].map((i) => (
-          <ellipse key={i} cx={420 + i * 150 + 160 * (0.5 - up)} cy={1062} rx={110 + 50 * arc} ry={9} fill="#DCD3BC" opacity={0.6 * arc} />
-        ))}
+        {up > 0 && up < 1 ? [0, 1, 2].map((i) => (
+          <ellipse key={i} cx={wx - 220 + i * 220} cy={1100} rx={(120 + 60 * arc) * (i === 1 ? 1.4 : 0.8)} ry={8 + 4 * arc} fill="#E6DECB" opacity={0.7 * arc} />
+        )) : null}
         <Label y={560} text="COOK INLET AREAWIDE" size={52} k={c1} band={BAND} />
       </g>
     );
@@ -316,7 +307,8 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           );
         }))}
-        <Label y={440} text="NEW ADF&G PUBLICATIONS" size={48} k={pu} band={BAND} />
+        <Label y={410} text="PUBLICATIONS" size={48} k={pu} band={BAND} />
+        <Label y={476} text="FISH AND GAME CITED" size={48} k={pu} band={BAND} />
       </g>
     );
   } else if (id === 's2-b') {
@@ -398,7 +390,7 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
     );
   } else if (id === 's3-b') {
     // The deck's mooring plate: the framework at work on the hydrophone's sound, boxing each beluga call.
-    plate = 'v0_mooring.jpg';
+    plate = 'v0_mooring_clean.jpg';
     const th = at('l3', 'hear');
     const tw = at('l3', 'whales');
     const speed = 240 / 30;
@@ -425,9 +417,6 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <g>
         <Silt f={f} n={40} />
-        <g opacity={0.8}>
-          <Beluga x={900 - ((f - shot.from) / 30) * 50} y={1040} s={0.3} f={f} rot={-3} />
-        </g>
         <path d="M 700 760 C 660 780 640 760 600 770" stroke="#2F2C27" strokeWidth={7} fill="none" />
         <rect x={x0 - 14} y={top - 14} width={x1 - x0 + 28} height={18 * 16 + 28} rx={10} fill="#1F1C17" opacity={0.92} />
         <g>{cols}</g>
@@ -598,7 +587,7 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
           <path d="M -50 0 C -56 -50 -26 -72 0 -72 C 26 -72 56 -50 50 0" fill="none" stroke="#B9B4AA" strokeWidth={7} />
         </g>
         <g transform={`translate(${CX + 160},1000) rotate(${-4 + 4 * Math.sin(f / 11)})`}>
-          <rect x={-180} y={0} width={360} height={76} rx={6} fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
+          <rect x={-215} y={0} width={430} height={76} rx={6} fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
           <text x={0} y={55} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FISH AND GAME</text>
         </g>
         <Label y={440} text="ALL FIFTEEN, ONE ANSWER" size={48} k={q} band={BAND} />
@@ -624,8 +613,8 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
           <text x={0} y={30} textAnchor="middle" fontFamily={MONO} fontSize={92} fontWeight={700} fill="#8E2A1C">NO SUPPLEMENT</text>
         </g>
         <g opacity={gl}>
-          <text x={CX} y={880} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={INK}>NO UPDATE TO THE</text>
-          <text x={CX} y={948} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={INK}>2018 FINAL FINDING</text>
+          <text x={CX} y={880} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={INK}>NO SUPPLEMENT TO</text>
+          <text x={CX} y={948} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={INK}>EITHER FINAL FINDING</text>
         </g>
         {Array.from({length: 5}, (_, i) => <rect key={i} x={CX - 400 - i * 12} y={1010 + i * 60} width={(800 + i * 24) * (0.6 + 0.35 * ((i * 53) % 11) / 11)} height={13} fill="#B3A78F" />)}
         <g transform={`translate(840,${1300 + (inked ? 6 : 0)}) rotate(8) scale(0.4)`}>
@@ -639,54 +628,31 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
       </g>
     );
   } else if (id === 's6-a' || id === 's6-b') {
-    // Eye level at the file shelf: the comment is lowered and drops into the box; then the lid closes on it.
+    // Eye level at the file shelf: the comment is lowered and drops into the box; then the lid closes on it, the Fish and
+    // Game tag hangs on the lid, and frame 0's question band returns in the same place with the answer.
     const close = id === 's6-b';
     const tf = at('l6', 'file');
     const lower = clamp01((f - shot.from) / Math.max(1, tf - shot.from));
     const d = clamp01((f - tf) / sec(0.22));
     const bounce = f > tf + sec(0.22) ? 10 * Math.exp(-(f - tf - sec(0.22)) / 4) * Math.sin((f - tf) / 2) : 0;
     const hangY = close ? 900 : 420 + 80 * EASE.inOut(lower) + 400 * EASE.accel(d) + bounce;
-    const lid = close ? EASE.inOut(clamp01((f - at('l6', 'drafts') + sec(0.3)) / sec(0.4))) : 0;
-    const tagk = close ? ease(at('l6', 'drafts') + sec(0.34), 0.25) : 0;
-    const tc = at('l6', 'Cook');
-    const swim = close ? clamp01((f - tc + sec(0.6)) / sec(2.6)) : 0;
-    const rise = close ? EASE.decel(clamp01((f - tc + sec(0.6)) / sec(0.6))) : 0;
+    const tdr = at('l6', 'drafts');
+    const lid = close ? EASE.inOut(clamp01((f - tdr + sec(0.3)) / sec(0.4))) : 0;
+    const bandk = close ? ease(tdr + sec(0.34), 0.25) : 0;
     if (close) {
-      zoom = 1.08 + 0.03 * local;
-      zc = [510, 800];
+      zoom = 1.04 + 0.02 * local;
+      zc = [510, 760];
     } else {
       zoom = 1 + 0.02 * local;
     }
     body = (
       <g>
         <rect x={0} y={0} width={W} height={H} fill={SILT} />
-        {close ? (
-          <g>
-            <rect x={120} y={330} width={780} height={330} fill="url(#win)" />
-            <clipPath id="winclip"><rect x={120} y={330} width={780} height={330} /></clipPath>
-            <g clipPath="url(#winclip)">
-              {Array.from({length: 8}, (_, i) => <rect key={i} x={((i * 173 + f * 1.5) % 900) + 80} y={480 + i * 20} width={120} height={4} rx={2} fill="#C9BB98" opacity={0.35} />)}
-              <clipPath id="surf"><rect x={120} y={330} width={780} height={142} /></clipPath>
-              <g clipPath="url(#surf)">
-                <g transform={`translate(${260 + 420 * swim},${560 - 120 * rise})`}>
-                  <path d="M -200 60 C -140 -10 100 -24 200 40 L 200 140 L -200 140 Z" fill="url(#bel)" />
-                </g>
-              </g>
-              <ellipse cx={260 + 420 * swim} cy={472} rx={150 * rise} ry={6} fill="#E3DAC3" opacity={0.5 * rise} />
-            </g>
-            <rect x={110} y={320} width={800} height={350} fill="none" stroke="#4A3A28" strokeWidth={20} />
-            <rect x={505} y={320} width={10} height={350} fill="#4A3A28" />
-          </g>
-        ) : (
-          [300].map((y, j) => (
-            <g key={j}>
-              <rect x={0} y={y} width={W} height={26} fill="#6B5A42" />
-              {[0, 1, 2, 3].map((i) => (
-                <rect key={i} x={-60 + i * 330} y={y - 210} width={250} height={210} fill={MANILA_D} opacity={0.75} />
-              ))}
-            </g>
-          ))
-        )}
+        <rect x={0} y={300} width={W} height={26} fill="#6B5A42" />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={-60 + i * 330} y={90} width={250} height={210} fill={MANILA_D} opacity={0.75} />
+        ))}
+        <g transform="translate(0,-80)">
         <rect x={0} y={1120} width={W} height={26} fill="#6B5A42" />
         {[0, 1, 2, 3].map((i) => (
           <rect key={i} x={-60 + i * 330} y={1146} width={250} height={230} fill="#7E6440" opacity={0.75} />
@@ -705,37 +671,48 @@ const Chain: React.FC<Props> = ({film, shot, frame}) => {
         <g>
           <path d="M 170 700 L 850 700 L 850 1120 L 170 1120 Z" fill={MANILA} />
           <path d="M 170 700 L 850 700 L 850 740 L 170 740 Z" fill={MANILA_D} />
-          <rect x={210} y={800} width={600} height={170} fill={PAPER} stroke={MANILA_D} strokeWidth={4} />
-          <text x={CX} y={872} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>NEW BEST INTEREST</text>
-          <text x={CX} y={936} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>FINDING</text>
+          <rect x={210} y={862} width={600} height={70} fill={PAPER} stroke={MANILA_D} strokeWidth={4} />
+          <text x={CX} y={914} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>THE NEXT FINDING</text>
         </g>
+        {close ? <FTag f={f} x={550} y={716} /> : null}
         {close ? (
           <g transform={`translate(0,${-260 * (1 - lid)})`} opacity={clamp01(lid * 3)}>
             <path d="M 150 640 L 870 640 L 870 760 L 150 760 Z" fill="#B8955A" stroke={MANILA_D} strokeWidth={3} />
           </g>
         ) : null}
-        {close ? (
-          <g opacity={tagk} transform={`translate(0,${20 * (1 - tagk)}) rotate(${1.5 * Math.sin(f / 13)} 510 700)`}>
-            <rect x={215} y={652} width={590} height={90} rx={8} fill="#E1C38A" stroke={MANILA_D} strokeWidth={2} />
-            <text x={CX} y={714} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK}>RETAINED FOR REVIEW</text>
-          </g>
-        ) : null}
+        </g>
       </g>
     );
+    if (close) {
+      hud = (
+        <g opacity={bandk}>
+          <rect x={150} y={940} width={720} height={160} rx={10} fill={BAND} opacity={0.86} />
+          <text x={CX} y={1004} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={PAPER}>RETAINED</text>
+          <text x={CX} y={1072} textAnchor="middle" fontFamily={MONO} fontSize={52} fill={GOLD}>FOR REVIEW</text>
+        </g>
+      );
+    }
   }
 
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: SILT}}>
-      {plate ? (
-        <Plate src={plate} zoom={zoom} zc={zc}>{body}</Plate>
-      ) : (
+    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: SILT, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${zc[0]}px ${zc[1]}px`, transform: `scale(${zoom})`}}>
+        {plate ? <Img src={staticFile(`v0plates/${plate}`)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} /> : null}
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
           <Defs />
-          <rect x={0} y={0} width={W} height={H} fill={SILT} />
-          <g transform={`translate(${zc[0]},${zc[1]}) scale(${zoom}) translate(${-zc[0]},${-zc[1]})`}>{body}</g>
+          {plate ? null : <rect x={0} y={0} width={W} height={H} fill={SILT} />}
+          {body}
         </svg>
-      )}
+        {whale}
+        {over ? (
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+            <Defs />
+            {over}
+          </svg>
+        ) : null}
+      </div>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+        {hud}
         <Tag />
       </svg>
     </div>

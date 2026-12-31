@@ -1,0 +1,15 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "story_specific": "Every scene is this story's own document or thing: the Fish and Game folder, DIVISION OF OIL AND GAS Decision (f0150), the paper's title ADAPTIVE ACOUSTIC MONITORING (f0380), HALEY PAINE (f0777)",
+  "no_slideshow": "Every shot has an acting subject on its word (folder sinks, cards light, card turns, detector boxes a call, rows fill, pen signs, clip, stamp, lid). Motion check live median 0.053",
+  "clean_lettering": "f1009 (33.63s): the swinging FISH AND GAME tag covers the top of the T in THE NEXT FINDING, so for a moment it reads IHE NEXT FINDING. f0222 and f0250 (7.4s, 8.3s): each drawer card carries tiny fake glyphs in its lower right, a plate artifact that looks like text but isn't. No rubric item matches",
+  "no_generic_people": "The only person is the director's drawn hand and sleeve signing (f0777), named HALEY PAINE, with a job. It is crude (a mitten with a thumb) but not stock or uncanny",
+  "true_geography": "No map and no plotted place. COOK INLET AREAWIDE is a label over an ice and water plate (f0060) and claims no position",
+  "numbers_match": "15 cards in a 5 x 3 grid (f0222) match 'fifteen'. Four pages (f0575) match 'four pages'. 2027 LEASE SALES is S01-C01. ONE OF FIFTEEN is S01-C08",
+  "voice_natural": "Pace 166 wpm. Locked whisper words read 'Cook Inlet belugas'. The handoff says whisper base still heard 'beligas' on line 1's cached take. I could not listen to the audio, only read the transcript",
+  "captions_earned": "The captions are short word cards (2 to 4 words, f0030 to f1050), not blocks. Labels add facts the voice leaves out. Most redundant spot: 30.4s (f0912), where stamp, gloss and caption all say 'supplement'",
+  "linkedin_frame": "The brief gave no square cut. I checked frame 0 of the 9:16 file (f0000) and its centre square (y 420 to 1500), which keeps the whale and the question band. It reads as a still",
+  "polish": "f0222 and f0250: the yellow highlight boxes miss their cards (row 2 and row 3 column 1 cards sit left of their boxes), and the frame edge at x 1080 cuts off the fifth column. f0060: the surfacing beluga lies on top of the water like a cutout, not breaking the surface. The photoreal plates (drawer f0222, mooring f0470) clash with the flat vector desk shots. Add the tag over the label at f1009. No rubric item matches"
+ }
+}

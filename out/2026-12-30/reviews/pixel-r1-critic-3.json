@@ -1,0 +1,96 @@
+[
+{
+  "slide": 8,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no dossier field 11a declared",
+  "transcription": [
+    "WHERE TO LOOK NEXT",
+    "Watch the next finding,",
+    "not this one.",
+    "The Cook Inlet finding dates to / November 2nd, 2018, as supplemented, / and a finding is valid for ten years. / When the division drafts new findings, / the 15 publications, the beluga paper / describing a deep learning framework / among them, are on file to be reviewed.",
+    "alaskaaihq.com",
+    "61°13'N 149°54'W",
+    "08 / 09"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the rippled silt floor, y 783 to 1350 full width",
+      "where": "x 0-1080, y 775-1350; horizon x 0-1080, y 775-830; near band y 1150-1350",
+      "why": "Lit crests and shaded lee troughs are there, but two things in the plan didn't make it into the build. (1) 'Fading to the fog by 12 m': the floor comes out of the fog in about 25 design px (r2c1 and r2c2, device y 650-700) and the ripples already have full contrast at y 800 to 830. There is no far floor dissolving into silt, so the plane reads as a sheet that stops at a ridge, not water running out to 12 m. (2) The nearest band, which should be the sharpest modelling on the frame, is smeared. r3c1 and r3c2 show soft, blurry crests at the bottom 200 px: the 540x675 raymarch upscaled 2x is visible exactly where the camera is closest."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "4a is delivered. Modelled ripples with crests near #8A7D68 and troughs near #4B4237 fill the band, and the twine is a real event: it enters left at about y 1150, loops up to the anchor and leaves right at about y 1114. No eventless field of 150 px or more outside the text quiet zone."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c2 (x 540-1080, y 0-450): reserve rectangle edges near x 955 and y 125-150; r1c1 (x 0-540, y 0-450): a darker rounded field behind the headline starting near x 60, y 130; r2c1 (x 0-540, y 450-900): halo disc around the float, x 330-402, y 470-545; r3c1/r3c2 (y 1150-1350): upscale blur",
+      "why": "I read all six tiles. (1) The text reserve shows as a visible block. In r1c2 a darker rectangle ends at a vertical edge near design x 955, the strip to its right is lighter fog, and there is a horizontal step near y 125-150. In r1c1 a darker soft-cornered field sits behind the kicker and headline. The fog is supposed to be uniform by construction. (2) The holdInk float carries a second, larger darker-gold disc around the sphere: a compositing ring, not a shading cue. (3) The near floor shows upscale softness (see b). No banding in the fog gradient, and the twine edges are clean."
+    }
+  },
+  "checklist_results": [
+    {"item": "the headline reads in two lines at 432 px", "pass": true},
+    {"item": "the mooring is visible at 432 px on the left third", "pass": true},
+    {"item": "the floor ripples read as a lit, receding plane and run off right", "pass": true},
+    {"item": "the body says \"as supplemented\" and never says 2028 or \"expires\"", "pass": true},
+    {"item": "gold only on the float", "pass": true},
+    {"item": "the frame is the darkest in the deck but holds lit crests", "pass": false}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "fog field behind the text, x 60-1080, y 120-700 (r1c1, r1c2)",
+      "problem": "The AKPOST.reserve field under the kicker, headline and body shows as a darker rectangle with hard edges. There is a vertical edge near x 955 with lighter fog to its right, a horizontal step near y 125-150, and a rounded dark field behind the headline. At 100 percent it reads as a box laid on the water.",
+      "fix": "In slide-08.html, paint the reserve in the exact fog value the raymarch produces at each pixel (sample the fog gradient, #3F382F to #2E2A24, by y) rather than as a flat-filled rect, or feather every reserve edge by at least 120 px and extend it to the canvas edges (x 0 to 1080), so no edge falls inside the frame. Check r1c2 at x 940-970 for a visible step."
+    },
+    {
+      "severity": "major",
+      "where": "floor horizon, x 0-1080, y 775-850",
+      "problem": "The floor goes from fog to full-contrast ripples in about 25 px. The 12 m exp2 fade promised by the CRAFT PLAN and depth plan isn't there, so the floor looks like a sheet ending at a ridge, and the mooring's anchor sits on a crest with no far floor behind it.",
+      "fix": "In the aksdf floor shader, apply the exp2 fog with density 0.142 per metre to the floor colour by ray distance (T = exp(-(0.142*d)^2)), with no clamp or early horizon cutoff. Ripples at 8 to 12 m should fall to 5 to 20 percent contrast, so the fade spans at least y 760 to 900. Keep full contrast only below y 1000."
+    },
+    {
+      "severity": "major",
+      "where": "near floor, x 0-1080, y 1150-1350 (r3c1, r3c2)",
+      "problem": "Upscale blur. The nearest ripples are the softest on the frame, smeared crests with no crisp lee edge, because the floor is raymarched at 540x675 and upscaled 2x. Near-field softness also contradicts the depth logic: focus and detail should be highest closest to the camera.",
+      "fix": "Raymarch the floor at the full 1080x1350 design size (or 2160x2700 device) at least for the band y 1000-1350, or render the whole floor at native device pixels with fewer steps. Drop the 0.6 px sharpen, which can't recover the detail."
+    },
+    {
+      "severity": "major",
+      "where": "float, x 330-402, y 470-545 (r2c1)",
+      "problem": "A darker gold disc of larger radius sits behind the float sphere as a ring or halo. It is a compositing artifact from the holdInk pass, not lighting. The float also reads as mustard (about #C9A92C), not the held #FFC72C.",
+      "fix": "Make the AKPOST.holdInk mask exactly the sphere's alpha (no dilation, or dilation of 1 px or less) and composite the held ink without the outer ring. Hold the lit hemisphere near #FFC72C, with only the fog transmittance at 6 m (0.48) applied as a mix toward #3F382F if the fog is meant to touch it, never as a separate halo."
+    },
+    {
+      "severity": "major",
+      "where": "ghost beluga, about (800, 752), r2c2",
+      "problem": "The far beluga ghost listed in the depth plan, and moved to (800, 752) in the build reconciliation, isn't visible at 100 percent in r2c2. The mid ground between the mooring and the far fog is empty, so the 'medium carries depth' plan has only two planes.",
+      "fix": "Either raise the ghost's contrast to about 18 to 22 percent (beluga #EEF1EC mixed toward the fog at T 0.2) so it reads at 100 percent and stays below the body's 28 px clearance (body bottom near y 700), or remove it from the reconciliation and depth plan. Don't keep an invisible layer on the books."
+    },
+    {
+      "severity": "major",
+      "where": "whole frame, darkest-frame target",
+      "problem": "Checklist item 'the frame is the darkest in the deck' is doubtful. The floor covers about 42 percent of the frame at a mid tone (L* roughly 40 to 50), so the frame mean looks well above the L* 20 target and closer to slide 04's 28. The 'deep and quiet' temperature is undercut by a bright sand plane.",
+      "fix": "Lower the floor's down-welling Lambert gain by about 30 percent and let the exp2 fade (above) take the far half. Target a frame mean L* of 20 to 24, keeping the crests near #8A7D68 only in the band y 1000-1350. Re-measure with the tonal_arc gate."
+    },
+    {
+      "severity": "polish",
+      "where": "twine, x 0-1080, y 800-1170",
+      "problem": "The twine renders as a uniform 3 to 4 px modelled cable with well over 1000 px of free run and a deep loop down to y 1168. The continuity spec says a 2.5 px tapered ribbon at 85 percent opacity with at most about 420 px of free run. Its two strands also stop short of the anchor (around x 362 and 392, y 808) instead of visibly tying to it.",
+      "fix": "Taper the twine width from 3 px near the camera to 1.5 px at the anchor at 0.85 opacity, shorten the left loop so it stays above y 1150, and end both strands on the anchor block's front face (x 345-405, y 790) with a single wrap."
+    }
+  ],
+  "strengths": [
+    "Copy is exact and the body sets in seven lines with no widow; the last line is 'among them, are on file to be reviewed.' as reconciled.",
+    "Body column clears the float by about 35 px at the new x 435 left edge.",
+    "Headline in Instrument Serif reads cleanly in two balanced lines at 432 px; type contrast on the fog is about 10:1.",
+    "The mooring silhouette (float, cage bars, release, anchor) is legible and correctly small in the left third, and reads at thumb.",
+    "Ripple modelling in the middle band (y 850-1100) has real lit crests and lee troughs with convincing perspective convergence.",
+    "Twine enters left near y 1150 and leaves right near y 1114, matching the edge-tease chain."
+  ],
+  "score_0_10": 6.4
+}
+]

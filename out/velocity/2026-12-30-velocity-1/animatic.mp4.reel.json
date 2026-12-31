@@ -1,6 +1,6 @@
 {
   "path": "out/velocity/2026-12-30-velocity-1/animatic.mp4",
-  "seconds": 31.77,
+  "seconds": 32.2,
   "width": 1080,
   "height": 1920,
   "film": "out/velocity/2026-12-30-velocity-1/animatic_silent.mp4",
@@ -42,13 +42,13 @@
   "voice_seconds": 28.33,
   "voice_lufs": -15.8,
   "music_under_voice_lufs": -38.8,
-  "music_in_pauses_lufs": -32.7,
+  "music_in_pauses_lufs": -33.2,
   "voice_over_music_db": 23.0,
-  "bed_offset_seconds": 313.25,
+  "bed_offset_seconds": 312.8,
   "real_ending": true,
   "drop_at_s": null,
-  "duck_db": 6.1,
-  "pause_under_voice_db": 16.9,
+  "duck_db": 5.6,
+  "pause_under_voice_db": 17.4,
   "voiced": [
     [
       0.16,
@@ -82,13 +82,13 @@
   "motion": {
     "seconds_sampled": 32.0,
     "samples": 64,
-    "mean_frame_change": 10.08,
-    "mean_change_after_pan_zoom": 10.34,
+    "mean_frame_change": 10.13,
+    "mean_change_after_pan_zoom": 10.4,
     "cuts": 9,
     "compositions": 10,
     "composition_seconds": [
-      2.0,
-      5.5,
+      2.5,
+      5.0,
       3.0,
       4.0,
       3.0,
@@ -98,22 +98,22 @@
       1.5,
       5.0
     ],
-    "dominant_share": 0.172,
+    "dominant_share": 0.156,
     "live_motion_median": 0.0678,
-    "live_motion_mean": 0.0863,
+    "live_motion_mean": 0.0884,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0797,
-    "opening_live_motion_median": 0.1282
+    "opening_first_second_motion": 0.0794,
+    "opening_live_motion_median": 0.0677
   },
   "sound": {
     "integrated_lufs": -15.9,
-    "true_peak_dbtp": -3.1,
-    "first_second_lufs": -15.4,
+    "true_peak_dbtp": -3.2,
+    "first_second_lufs": -15.3,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": 3.0,
-    "voice_over_music_db": 21.9
+    "bed_jump_db": 2.9,
+    "voice_over_music_db": 21.3
   },
   "lufs": -15.9,
-  "sha256": "d31dd3edb4d6cf2e56fcaffbc617abcef96249ef98384641f599f837c0558fb1"
+  "sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2"
 }

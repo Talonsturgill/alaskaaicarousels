@@ -3,7 +3,7 @@ import json
 ROOT = '/home/user/velocity-worktree'
 E = ROOT + '/out/velocity/2026-12-30-velocity-1'
 T = json.load(open(ROOT + '/out/2026-12-30-velocity-1/room/voice_timing.json'))
-LENGTH = 31.75
+LENGTH = 32.2
 
 def wt(line, word, occ=1):
     n = 0
@@ -43,7 +43,7 @@ def shot(sid, start, end, purpose, sees, adds, who, verb, pl, pw, chars, props, 
     if hold: s["hold"] = hold
     return s
 
-C = {'s1b': 1.9, 's2a': 5.67, 's3a': 8.87, 's3b': 10.62, 's4a': 14.47, 's4b': 17.27, 's5a': 18.87,
+C = {'s1b': 2.32, 's2a': 5.67, 's3a': 8.87, 's3b': 10.62, 's4a': 14.47, 's4b': 17.27, 's5a': 18.87,
      's5b': 22.47, 's6a': 25.27, 's6b': 27.0}
 shots = {}
 shots['l1'] = [
@@ -188,7 +188,7 @@ plan = {
   "hook_question": "Why would satellites need eighteen teams standing on wet ground?",
   "hook_answered_at_s": wt(5, 'checked'),
   "voice": {"sha256": T['voice_sha256'], "timing": "room/voice_timing.json", "lead_s": T['lead_s'], "gap_s": T['gap_s']},
-  "stake": {"words": "the ground", "on_screen_s": wt(0, 'ground'), "shot_id": "s1-b"},
+  "stake": {"words": "the ground", "on_screen_s": wt(0, "ground"), "shot_id": "s1-a"},
   "protagonist": {"cast_id": "teams", "named_in_line": "l1", "objective": OBJ, "obstacle": OBS},
   "cast": [{"cast_id": "teams", "role": "a field technician for the field teams (engineer cast, back lit, no likeness)",
             "named_in_line": "l1", "named_words": "field teams"}],

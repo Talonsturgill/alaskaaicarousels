@@ -1,0 +1,15 @@
+{"agent": "fact-checker",
+ "strict": false,
+ "premortem": "A viewer wrote in to say the film was wrong, because it labels all fifteen listed items NEW ADF&G PUBLICATIONS while the voice in the same breath names a federal review, and because it says the 2018 Cook Inlet finding never got an update when the decision's own history table lists a Supplemental Finding of the Director after it.",
+ "notes": [
+  {"id": "f1",
+   "rubric": "FACT",
+   "where": "s2-a, band above the drawer of fifteen cards, 7.84s to 9.0s (frame f0222 area, contact sheet cell 3)",
+   "evidence": "S01-C07 notes say several of the listed items are not ADF&G publications, for example a USFWS five-year review and journal papers, so call them 'publications ADF&G cited', not 'ADF&G papers'. The plan's own purpose line for this label says 'the fifteen are Fish and Game's own new publications, not the state's', and line 2 says 'from journal papers to a federal review' over the next shot. S01-C08 says 'The decision lists 15 publications cited in the ADF&G comment.'",
+   "note": "NEW ADF&G PUBLICATIONS over all fifteen cards says Fish and Game wrote all fifteen, which the checked claims contradict. Use a label S01-C08 supports, for example CITED IN THE FISH AND GAME COMMENT or PUBLICATIONS FISH AND GAME CITED."},
+  {"id": "f2",
+   "rubric": "FACT",
+   "where": "s5-c, gloss under the NO SUPPLEMENT stamp, 30.25s to 30.75s (frame f0912)",
+   "evidence": "S01-C14 notes say the Cook Inlet history table 'also lists a Supplemental Finding of the Director dated December 17 ... So leaves the 2018 finding unsupplemented is wrong, because a supplement already exists. Write the 2018 finding, as supplemented.' The killed list carries 'The decision leaves the 2018 Cook Inlet finding unsupplemented.' S01-C03 covers two findings: 'a supplement to the Alaska Peninsula Areawide Final Best Interest Finding or the Cook Inlet Areawide Final Best Interest Finding.' S01-C12 says 'the most recent best interest findings.'",
+   "note": "NO UPDATE TO THE 2018 FINAL FINDING suggests the 2018 finding stands unrevised and is the only finding in play. Neither is true. Use what S01-C03 says, for example NO SUPPLEMENT TO EITHER FINAL BEST INTEREST FINDING, or THE 2018 FINDING, AS SUPPLEMENTED, STANDS, and drop C14 from the label if the year goes."}
+ ]}

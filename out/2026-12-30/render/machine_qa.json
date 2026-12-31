@@ -5,14 +5,11 @@
       "fails": [],
       "warns": [
         "tiny-text: 'COOK INLET LEASE DECISION, DECEMBER 30TH' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "worst-point contrast 3.9 on 'COOK INLET LEASE DECISION, DECEMBER 30TH' (box mean 4.0) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.9 on 'PASSIVE ACOUSTIC MONITORING' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "art touching glyphs (6% of the ring around 'PASSIVE ACOUSTIC MONITORING', spanning 29%) -- pixel critic verify the label is not crossed"
+        "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the hydrophone cage, bars and potted sensor': canvas 26.9 dE, page 46.5 dE, 100% of its rect is clear of opaque DOM",
-        "'the gold subsurface float, cut by the top edge': canvas 31.6 dE, page 33.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the hydrophone cage, bars and potted sensor': canvas 42.0 dE, page 53.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold subsurface float, cut by the top edge': canvas 46.4 dE, page 47.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head '1 comment.15 publications.One describes deep' fits 4/4 lines at 61px"
@@ -22,23 +19,21 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 68% / mid 65% / bottom 46% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'DIVISION OF OIL AND GAS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Haley Paine' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Director, Division of Oil and Gas' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'ADF&G COMMENT' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "contact shadow: 'the four pages of the decision on the steel desk': shadow L* 14.0 vs ground L* 21.9, dL 7.9 at 432w -- under the 8.0 L* comfort band; it reads, barely",
-        "canvas mark near reserved text: line 2 of 2 at (80,231) of 'The 2027 lease sales stay on the existin' carries 156 px^2 of hard-edged canvas ink (densest 40px window 2.9%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
-        "worst-point contrast 4.0 on 'On December 30th, the Division of Oil an' (box mean 7.2) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'Decision of No Substantial New Informati' at 766,560 297x61 (margin 80px)",
-        "busy art under text (bg edge density 0.03) beneath 'Decision of No Substantial New Informati' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "text collision (49% overprint): 'Haley Paine' x 'Director, Division of Oil and Gas' near 613,961 [marked data-overlap-ok]",
+        "outside safe zone: 'Decision of No Substantial New Informati' at 766,517 292x69 (margin 80px)",
+        "busy art under text (bg edge density 0.04) beneath 'Decision of No Substantial New Informati' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "contacts": [
-        "'the ADF&G envelope on the steel desk': shadow L* 19.1 vs ground L* 29.6, dL 10.4 at 432w"
+        "'the four pages of the decision on the steel desk': shadow L* 12.5 vs ground L* 20.7, dL 8.2 at 432w",
+        "'the ADF&G envelope on the steel desk': shadow L* 20.0 vs ground L* 30.3, dL 10.3 at 432w"
       ],
       "motifs": [
-        "'the four pages of the decision, fanned': canvas 85.6 dE, page 85.9 dE, 89% of its rect is clear of opaque DOM (div.ti stands on the rest)",
-        "'the gold file flag on the ADF&G envelope': canvas 69.4 dE, page 70.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the four pages of the decision, fanned': canvas 86.6 dE, page 86.2 dE, 88% of its rect is clear of opaque DOM (p#body.t stands on the rest)",
+        "'the gold file flag on the ADF&G envelope': canvas 67.0 dE, page 69.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'The 2027 lease sales stayon the existing fin' fits 2/2 lines at 89.5px"
@@ -64,16 +59,18 @@
         "tiny-text: 'Dutro et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'Sweeney et al.' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'USFWS' (font-size 20.5px < 24px mobile floor (mark data-decorative if intentional))",
-        "contact shadow: 'the specimen drawer on the steel desk': shadow L* 2.4 vs ground L* 7.0, dL 4.5 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "canvas mark near reserved text: line 1 of 2 at (80,138) of 'Inside the one comment, 15 publications.' carries 157 px^2 of hard-edged canvas ink (densest 40px window 2.8%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
         "worst-point contrast 4.1 on 'ADF&G asked the division to \"consider an' (box mean 9.3) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'Brewer et al.' at 893,750 130x48 (margin 80px)",
-        "outside safe zone: 'Kumar et al.' at 909,894 136x53 (margin 80px)",
-        "outside safe zone: 'USFWS' at 926,1051 144x58 (margin 80px)"
+        "outside safe zone: 'Brewer et al.' at 896,750 124x48 (margin 80px)",
+        "outside safe zone: 'Kumar et al.' at 911,894 131x53 (margin 80px)",
+        "outside safe zone: 'USFWS' at 929,1051 136x58 (margin 80px)"
+      ],
+      "contacts": [
+        "'the specimen drawer on the steel desk': shadow L* 2.2 vs ground L* 10.6, dL 8.4 at 432w"
       ],
       "motifs": [
-        "'card six, lifted on its gold pin': canvas 71.6 dE, page 80.6 dE, 55% of its rect is clear of opaque DOM (div.lbl stands on the rest)",
-        "'the gold pin head on card six': canvas 73.2 dE, page 73.2 dE, 100% of its rect is clear of opaque DOM"
+        "'card six, lifted on its gold pin': canvas 78.7 dE, page 81.5 dE, 58% of its rect is clear of opaque DOM (div.lbl stands on the rest)",
+        "'the gold pin head on card six': canvas 58.4 dE, page 68.5 dE, 86% of its rect is clear of opaque DOM (div.lbl stands on the rest)"
       ],
       "fits": [
         "hl 'Inside the one comment,15 publications.' fits 2/2 lines at 87.5px",
@@ -98,21 +95,21 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "the ground ends inside the picture: mesh 130 (footprint [0.6, 0.3]) runs out under 61 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.98 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "the ground ends inside the picture: mesh 132 (footprint [0.4, 0.4]) runs out under 58 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.99 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
         "tiny-text: 'CARD SIX, MARINE MAMMAL SCIENCE 42(3)' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATI' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MARINE MAMMAL SCIENCE 42(3), e70213' (font-size 17px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
-        "low contrast ~2.7 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (est.)",
-        "worst-point contrast 1.9 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (box mean 2.7) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 821,1079 219x50 (margin 80px)",
-        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 866,1133 168x38 (margin 80px)"
+        "a layer of light ends in mid-air: the light an additive (screen) drawImage painted stops at y 87 (its bottom edge) within a pixel (up to 0.226 of full just inside, nothing just outside), and the final picture shows a straight 28.1-level step for 44 design px (x 776 to 820). Light has no edge of its own. Make the layer span the frame, or feather its border to zero (multiply the ramp by a smoothstep over the last 150 px or more on every side that lands inside the frame), and re-render.",
+        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 842,1090 219x50 (margin 80px)",
+        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 888,1144 168x38 (margin 80px)",
+        "outside safe zone: 'OTHER AFFILIATIONS' at 887,1190 143x22 (margin 80px)"
       ],
       "motifs": [
-        "'the stainless cage bars at macro scale': canvas 48.5 dE, page 60.0 dE, 96% of its rect is clear of opaque DOM (div.tagmono stands on the rest)",
-        "'the recorder housing inside the cage, the focal point': canvas 51.5 dE, page 67.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the hydrophone element below the recorder': canvas 63.8 dE, page 69.9 dE, 96% of its rect is clear of opaque DOM (div#ctag.t stands on the rest)"
+        "'the stainless cage bars at macro scale': canvas 63.9 dE, page 65.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the recorder housing inside the cage, the focal point': canvas 53.9 dE, page 63.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the hydrophone element below the recorder': canvas 50.0 dE, page 68.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Card six describesdeep learning builtto hear' fits 3/3 lines at 79.5px"
@@ -124,10 +121,13 @@
       "warns": [
         "tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
+      "contacts": [
+        "'the right piece of the near pan, its lee wall and cast on the silt water': shadow L* 43.7 vs ground L* 75.2, dL 31.5 at 432w"
+      ],
       "motifs": [
-        "'the beluga's white back breaking the water': canvas 36.8 dE, page 38.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the beluga's white back breaking the water, the 01 animal's SDF': canvas 29.4 dE, page 28.9 dE, 100% of its rect is clear of opaque DOM",
         "'Mount Susitna, the Sleeping Lady, at true angular height': canvas 16.1 dE, page 17.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the near ice pan with its apricot south edge': canvas 45.9 dE, page 45.9 dE, 100% of its rect is clear of opaque DOM"
+        "'the near ice pan, split by a crack whose sun wall takes the apricot': canvas 53.7 dE, page 54.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader \"Mount Susitna's summit, from the gazetteer bearing\" lands 2.0px from its target",
@@ -135,7 +135,7 @@
         "leader \"Mount Susitna's summit, from the gazetteer bearing\" is drawn 24 px at 90 degrees, inside the pointer band"
       ],
       "fits": [
-        "copy 'The paper's title callsthem endangered.Its t' fits 4/4 lines at 59.5px"
+        "copy 'That framework listens for endangered beluga' fits 3/3 lines at 56.5px"
       ]
     },
     {
@@ -143,14 +143,15 @@
       "fails": [],
       "warns": [
         "tiny-text: 'THE DIRECTOR'S RESPONSE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "art touching glyphs (3% of the ring around 'This information provided will strengthe', spanning 28%) -- pixel critic verify the label is not crossed"
+        "art touching glyphs (2% of the ring around 'This information provided will strengthe', spanning 47%) -- pixel critic verify the label is not crossed",
+        "canvas mark near reserved text: line 1 of 6 at (627,355) of 'This information provided will strengthe' carries 122 px^2 of hard-edged canvas ink (densest 40px window 5.0%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "contacts": [
-        "'the clipped stack of fifteen cards on the desk': shadow L* 2.0 vs ground L* 28.0, dL 26.0 at 432w"
+        "'the clipped stack of fifteen cards on the page': shadow L* 41.6 vs ground L* 90.9, dL 49.2 at 432w"
       ],
       "motifs": [
-        "'the gold binder clip holding all fifteen cards': canvas 83.3 dE, page 89.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the stack of fifteen cards, card six in its place': canvas 92.8 dE, page 92.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold binder clip holding all fifteen cards': canvas 80.2 dE, page 82.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the stack of fifteen cards, card six in its place': canvas 84.7 dE, page 87.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'One answerfor all 15.' fits 2/2 lines at 95.5px"
@@ -160,6 +161,7 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
+        "top-loaded composition: the bottom third carries 65% of this slide's own average craft density (top 74% / mid 53% / bottom 34% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'ON THE RECORD' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'SEPTEMBER 23RD' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'CALL FOR NEW INFORMATION OPENS' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
@@ -175,16 +177,15 @@
         "tiny-text: '31ST DAY' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'FINAL ORDER IF AN APPEAL GOES UNANSWERED' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'COOK INLET AREAWIDE, RETAINED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "worst-point contrast 4.4 on 'ON THE RECORD' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: 'COOK INLET AREAWIDE, RETAINED' at 883,865 182x141 (margin 80px)"
       ],
       "contacts": [
-        "'the field book on the steel desk': shadow L* 1.7 vs ground L* 25.8, dL 24.1 at 432w",
-        "'the archive document box on the steel desk': shadow L* 2.2 vs ground L* 22.3, dL 20.1 at 432w"
+        "'the field book on the steel desk': shadow L* 4.0 vs ground L* 23.0, dL 19.0 at 432w",
+        "'the archive document box on the steel desk': shadow L* 6.5 vs ground L* 17.3, dL 10.8 at 432w"
       ],
       "motifs": [
-        "'the gold tag tied to the file box lid': page 69.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the field book carrying the timeline': canvas 39.1 dE, page 84.3 dE, 77% of its rect is clear of opaque DOM (div.e stands on the rest)"
+        "'the gold tag tied to the file box lid': page 66.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the field book carrying the timeline': canvas 51.6 dE, page 84.9 dE, 83% of its rect is clear of opaque DOM (div.e stands on the rest)"
       ],
       "scales": [
         "'the 2018 segment, drawn at the clock axis days per pixel' runs -5.06 days from November 2nd, 2018 at 110 to 21.25 days from November 2nd, 2018 at 214; 3 declared mark(s), and the band's census finds no others",
@@ -201,7 +202,7 @@
         "tiny-text: 'WHERE TO LOOK NEXT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the whole mooring, small at 6 m, float to anchor': canvas 56.3 dE, page 59.5 dE, 96% of its rect is clear of opaque DOM (div#body.t stands on the rest)"
+        "'the whole mooring, small at 6 m, float to anchor': canvas 58.7 dE, page 61.1 dE, 96% of its rect is clear of opaque DOM (div#body.t stands on the rest)"
       ],
       "fits": [
         "head 'Watch the next finding,not this one.' fits 2/2 lines at 87.5px"
@@ -214,9 +215,12 @@
         "tiny-text: 'RETAINED FOR REVIEW' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
+      "contacts": [
+        "'the near slab, its lee wall and cast on the silt water': shadow L* 32.3 vs ground L* 74.0, dL 41.7 at 432w"
+      ],
       "motifs": [
-        "'the overhand knot at the tag eyelet, where the twine ends': canvas 62.4 dE, page 62.9 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
-        "'Mount Susitna on the far shore, unlabelled': canvas 19.4 dE, page 19.4 dE, 100% of its rect is clear of opaque DOM"
+        "'the overhand knot at the tag eyelet, where the twine ends': canvas 57.8 dE, page 58.3 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
+        "'Mount Susitna on the far shore, unlabelled': canvas 21.6 dE, page 23.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Save this.It's the reading list forCook Inle' fits 3/3 lines at 71.5px"
@@ -224,21 +228,12 @@
     }
   ],
   "fails": 0,
-  "warns": 70,
+  "warns": 64,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,
     "recorded": 9,
     "helpers": [
-      {
-        "call": "AKPOST.reserve",
-        "slides": [
-          4,
-          5,
-          8,
-          9
-        ]
-      },
       {
         "call": "akcustody.desk",
         "slides": [
@@ -323,12 +318,10 @@
       {
         "call": "akthree.contactShadow",
         "slides": [
-          1,
           2,
           3,
           6,
-          7,
-          8
+          7
         ]
       },
       {

@@ -1,5 +1,5 @@
 {
- "sha256": "959af98ef3d2e715bb8968bc3c6fbcb9b48c2063853a55ba70b50d3507b24052",
+ "sha256": "629fc7d3dc81a150e4610933544ce2a2556c8b65065118e850e1e7de77a86e0b",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -8,21 +8,21 @@
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 34.99,
-   "integrated_lufs": -16.1,
-   "lra": 2.4,
-   "true_peak_dbtp": -2.1,
+   "seconds": 35.31,
+   "integrated_lufs": -16.0,
+   "lra": 2.5,
+   "true_peak_dbtp": -2.9,
    "narrated": true,
    "lufs_target": -16.0,
-   "short_term_max_lufs": -14.3,
-   "first_second_lufs": -15.3,
-   "first_1_5_seconds_lufs": -15.4,
+   "short_term_max_lufs": -14.7,
+   "first_second_lufs": -15.7,
+   "first_1_5_seconds_lufs": -16.3,
    "longest_silence_seconds": 0.6,
    "voice_map": "reel.json",
-   "voiced_seconds": 31.34,
+   "voiced_seconds": 31.4,
    "voiced_span": [
-    0.08,
-    33.56
+    0.2,
+    33.92
    ]
   },
   "thresholds": {
@@ -50,33 +50,33 @@
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds_sampled": 35.0,
-   "samples": 70,
-   "mean_frame_change": 16.1,
-   "mean_change_after_pan_zoom": 16.61,
-   "cuts": 15,
+   "seconds_sampled": 35.5,
+   "samples": 71,
+   "mean_frame_change": 14.23,
+   "mean_change_after_pan_zoom": 14.73,
+   "cuts": 14,
    "compositions": 12,
    "composition_seconds": [
-    1.5,
-    2.5,
+    2.0,
     2.0,
     2.5,
+    4.5,
     1.5,
-    4.0,
+    3.0,
+    3.5,
     2.0,
-    4.0,
+    4.5,
     1.5,
-    4.0,
     2.5,
-    4.0
+    3.5
    ],
-   "dominant_share": 0.114,
-   "live_motion_median": 0.071,
-   "live_motion_mean": 0.0927,
+   "dominant_share": 0.127,
+   "live_motion_median": 0.062,
+   "live_motion_mean": 0.0722,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0544,
-   "opening_live_motion_median": 0.0733
+   "opening_first_second_motion": 0.0701,
+   "opening_live_motion_median": 0.0978
   },
   "thresholds": {
    "min_compositions": 3,

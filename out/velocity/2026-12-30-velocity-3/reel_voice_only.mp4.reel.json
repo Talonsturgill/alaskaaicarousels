@@ -1,17 +1,17 @@
 {
   "path": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
-  "seconds": 34.97,
+  "seconds": 35.3,
   "width": 1080,
   "height": 1920,
-  "film": "out/velocity/2026-12-30-velocity-3/final/silent.mp4",
+  "film": "out/velocity/2026-12-30-velocity-3/anim5/silent.mp4",
   "slides": 0,
   "starts": [
-    0.06,
-    6.67,
-    11.31,
-    16.85,
-    22.63,
-    28.33
+    0.15,
+    4.89,
+    10.91,
+    16.66,
+    21.32,
+    27.85
   ],
   "audio": true,
   "music": "",
@@ -19,106 +19,106 @@
   "music_log": "kept",
   "credit": "",
   "credit_drawn": false,
-  "credit_from_s": 33.47,
+  "credit_from_s": 33.82,
   "credit_drawn_text": "Music \"Street Coffee\" by Daniel Matzinas / auboutdufil.com, CC BY 4.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/velocity/2026-12-30-velocity-3/narration.json",
   "narration": [
-    "Alaska commenters fear derates, and two hundred milligrams is the upper limit in EPA's new diesel rule.",
-    "But others asked for more than two hundred, for extreme conditions like Alaska.",
-    "But EPA kept two hundred, since makers already certify every engine at or below it.",
-    "So a maker at that limit would pay seven thousand seven hundred twenty two dollars per heavy engine.",
-    "Yet EPA says a Super Intelligence chat tool helped draft some of the comment summaries.",
-    "Still, EPA says people checked it all, and the rule starts March first, twenty twenty seven."
+    "Below zero, Alaska commenters say truck derates are a safety concern.",
+    "But EPA says a Super Intelligence chat tool helped draft some of its new diesel rule.",
+    "But EPA says many people reviewed, edited and verified all of it as accurate.",
+    "And EPA says nothing the tool made was used to decide any part of the rule.",
+    "Still, some had asked for a looser limit on engine exhaust, for extreme conditions like Alaska.",
+    "But EPA set it at today's standard, since makers already certify every engine at or below it."
   ],
   "heard": [
-    "Alaska commenters fear de-rates, and 200 milligrams is the upper limit in EPA's new diesel rule.",
-    "But others asked for more than 200 for extreme conditions like Alaska.",
-    "But EPA kept 200, since makers already certify every engine at or below it.",
-    "So a maker at that limit would pay $7,722 per heavy engine.",
-    "Yet EPA says a super intelligence chat tool helped draft some of the comment summaries.",
-    "Still, EPA says people checked it all, and the rule starts March 1, 2027."
+    "Below zero, Alaska commenters say truck D rates are a safety concern.",
+    "But EPA says a superintelligence chat tool helped draft some of its new diesel rule.",
+    "But EPA says many people reviewed, edited, and verified all of it is accurate.",
+    "An EPA says nothing the tool made was used to decide any part of the rule.",
+    "Still, Summit asked for a looser limit on engine exhaust for extreme conditions like Alaska.",
+    "but EPA said it at today's standard, since makers already certify every engine at or below it."
   ],
-  "voice_seconds": 31.76,
-  "voice_lufs": -15.9,
-  "music_under_voice_lufs": -38.9,
-  "music_in_pauses_lufs": -43.0,
+  "voice_seconds": 32.01,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -42.6,
   "voice_over_music_db": 23.0,
-  "bed_offset_seconds": 217.75,
+  "bed_offset_seconds": 217.4,
   "real_ending": true,
   "drop_at_s": null,
-  "duck_db": -4.1,
-  "pause_under_voice_db": 27.1,
+  "duck_db": -3.8,
+  "pause_under_voice_db": 26.8,
   "voiced": [
     [
-      0.08,
-      6.32
+      0.2,
+      4.54
     ],
     [
-      6.68,
-      10.94
+      4.9,
+      10.52
     ],
     [
-      11.32,
-      16.5
+      10.92,
+      16.18
     ],
     [
-      16.86,
-      22.28
+      16.68,
+      20.96
     ],
     [
-      22.64,
-      27.68
+      21.34,
+      27.18
     ],
     [
-      28.36,
-      33.56
+      27.86,
+      33.92
     ]
   ],
-  "effects": 5,
+  "effects": 6,
   "sound_check": "pass",
   "motion_check": "pass",
   "contact_sheet": "out/velocity/2026-12-30-velocity-3/reel.mp4.sheet.jpg",
   "motion": {
-    "seconds_sampled": 35.0,
-    "samples": 70,
-    "mean_frame_change": 16.14,
-    "mean_change_after_pan_zoom": 16.64,
-    "cuts": 15,
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 14.28,
+    "mean_change_after_pan_zoom": 14.79,
+    "cuts": 14,
     "compositions": 12,
     "composition_seconds": [
-      1.5,
-      2.5,
+      2.0,
       2.0,
       2.5,
+      4.5,
       1.5,
-      4.0,
+      3.0,
+      3.5,
       2.0,
-      4.0,
+      4.5,
       1.5,
-      4.0,
       2.5,
-      4.0
+      3.5
     ],
-    "dominant_share": 0.114,
-    "live_motion_median": 0.0709,
-    "live_motion_mean": 0.0931,
+    "dominant_share": 0.127,
+    "live_motion_median": 0.0641,
+    "live_motion_mean": 0.0727,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0541,
-    "opening_live_motion_median": 0.0738
+    "opening_first_second_motion": 0.0703,
+    "opening_live_motion_median": 0.0982
   },
   "sound": {
-    "integrated_lufs": -16.0,
-    "true_peak_dbtp": -2.0,
-    "first_second_lufs": -15.2,
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.8,
+    "first_second_lufs": -15.5,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": -1.4,
-    "voice_over_music_db": 22.0
+    "bed_jump_db": 1.9,
+    "voice_over_music_db": 21.8
   },
-  "lufs": -16.0,
+  "lufs": -15.9,
   "square_path": "out/velocity/2026-12-30-velocity-3/reel_square.mp4",
   "voice_only_check": "pass",
   "voice_only_path": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
-  "sha256": "959af98ef3d2e715bb8968bc3c6fbcb9b48c2063853a55ba70b50d3507b24052"
+  "sha256": "629fc7d3dc81a150e4610933544ce2a2556c8b65065118e850e1e7de77a86e0b"
 }

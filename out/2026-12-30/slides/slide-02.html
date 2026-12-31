@@ -54,7 +54,7 @@ html,body{background:#47443D}
 #sig .ti{font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:92%;font-size:18px;line-height:28px}
 #envlab{width:236px;height:40px;line-height:40px;text-align:center}
 </style></head>
-<body data-contacts='[{"what": "the four pages of the decision on the steel desk", "shadow": [[637, 1224, 26, 10]], "ground": [[637, 1276, 26, 10]]}, {"what": "the ADF&amp;G envelope on the steel desk", "shadow": [[287, 1199, 26, 10]], "ground": [[287, 1229, 26, 10]]}]'
+<body data-contacts='[{"what": "the four pages of the decision on the steel desk", "shadow": [[627, 1176, 26, 10]], "ground": [[627, 1239, 26, 10]]}, {"what": "the ADF&amp;G envelope on the steel desk", "shadow": [[137, 1072, 26, 10]], "ground": [[137, 1096, 26, 10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -62,7 +62,7 @@ html,body{background:#47443D}
 <h1 class="t disp" id="hl" data-copy="headline">The 2027 lease sales stay<br>on the existing findings.</h1>
 <p class="t body" id="body" data-copy="body">On December 30th, the Division of Oil and Gas found no substantial new information for the 2027 Cook Inlet and Alaska Peninsula areawide sales. No supplement. Its call for new information drew one timely comment, from ADF&amp;G.</p>
 <div class="onart" id="p1head" data-copy="art_page1_heading">Decision of No Substantial<br>New Information</div>
-<div class="onart" id="sig"><div class="nm" data-copy="art_signature_name">Haley Paine</div><div class="ti" data-copy="art_signature_title">Director, Division of Oil and Gas</div></div>
+<div class="onart" id="sig" data-overlap-ok><div class="nm" data-copy="art_signature_name">Haley Paine</div><div class="ti" data-copy="art_signature_title">Director, Division of Oil and Gas</div></div>
 <div class="onart tagmono" id="envlab" data-copy="art_envelope_label">ADF&amp;G COMMENT</div>
 <div class="fx" data-decorative><div class="abs mon counter">02 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
 <script type="module">
@@ -79,8 +79,8 @@ window.renderReady = (async () => {
 
   /* THE CAMERA (storyboard 02.5): pitch -62, 0.95 m to the desk point
      (0.05, 0, 0.08), vertical fov 40, so f = 675 / tan 20 = 1855 px. */
-  const R = K.stage(cv, { pitch: -62, dist: 0.95, target: [0.05, 0, 0.08], fov: 40, exposure: 0.95 });
-  K.lights(R, { aim: [0.16, 0.20], key: 7.5, fill: 1.45, angle: 0.52, penumbra: 1.0, dist: 1.5, env: 0 });
+  const R = K.stage(cv, { pitch: -62, dist: 0.95, target: [0.05, 0, 0.08], fov: 40, exposure: 0.79 });
+  K.lights(R, { aim: [0.15, 0.21], key: 8.2, fill: 1.1, angle: 0.44, penumbra: 1.0, dist: 1.5, env: 0 });
   AKT.environment(R, { intensity: 0.6 });   // the room the eyelet and clip reflect
   K.desk(R, { seed: 14902 });
   const tooth = K.toothMap(14902);
@@ -93,10 +93,14 @@ window.renderReady = (async () => {
      four page decision lies after it has been read once. Fan angles
      -8, -3, 2, 7 degrees (storyboard 02.7). */
   const P = [
-    { x: 0.258, z: 0.112, rot: 8,  seed: 149021, lift: 0.0042 },
-    { x: 0.232, z: 0.190, rot: 3,  seed: 149022, lift: 0.0026 },
-    { x: 0.210, z: 0.208, rot: -2, seed: 149023, lift: 0.0030 },
-    { x: 0.188, z: 0.226, rot: -7, seed: 149024, lift: 0.0058 },
+    // Phase 8: pages 2 to 4 turned further and drawn in, so the fan leaves a strip
+    // of desk at the right edge where the twine comes out at y 1010 (storyboard
+    // continuity), page 1 alone cut by the edge; curls raised to 7 to 8 mm on the
+    // corners the window rakes (tl, tr, br, bl), so each sheet has a lit face and a lee
+    { x: 0.262, z: 0.088, rot: 10,    seed: 149021, corners: [0.0030, 0.0078, 0.0024, 0.0] },
+    { x: 0.186, z: 0.182, rot: -12,   seed: 149022, corners: [0.0022, 0.0034, 0.0036, 0.0016] },
+    { x: 0.181, z: 0.198, rot: -15,   seed: 149023, corners: [0.0026, 0.0022, 0.0046, 0.0030] },
+    { x: 0.178, z: 0.214, rot: -17.5, seed: 149024, corners: [0.0034, 0.0040, 0.0080, 0.0046] },
   ];
   const W = LETTER[0], H = LETTER[1];
   const M = 0.025;                      // one inch margins
@@ -169,12 +173,12 @@ window.renderReady = (async () => {
   const under = [];
   for (let i = 0; i < 4; i++) {
     const c = page(i + 1);
-    const m = K.sheet({ w: W, h: H, x: P[i].x, z: P[i].z, rot: P[i].rot, seed: P[i].seed, lift: P[i].lift,
-      map: c, under: under.slice(), tooth, y: 0.0 });
+    const m = K.sheet({ w: W, h: H, x: P[i].x, z: P[i].z, rot: P[i].rot, seed: P[i].seed, corners: P[i].corners,
+      curlR: 0.095, bow: 0.0009, map: c, under: under.slice(), tooth, y: 0.0 });
     sheets.push(m); under.push(m.S);
   }
   // seams: each page darkens the ones under it, baked into their paper
-  for (let i = 0; i < 3; i++) K.bakeSeams(sheets[i].S, sheets.slice(i + 1).map(s => s.S), { alpha: 0.34, tight: 0.26 });
+  for (let i = 0; i < 3; i++) K.bakeSeams(sheets[i].S, sheets.slice(i + 1).map(s => s.S), { alpha: 0.52, tight: 0.34, soft: 0.0042, push: 0.0026 });
   const fan = new THREE.Group(); sheets.forEach(s => fan.add(s)); AKT.add(R, fan);
   sheets.forEach(s => { s.material.map.needsUpdate = true; });
 
@@ -186,8 +190,16 @@ window.renderReady = (async () => {
     // kraft fibre, darker flecks and a faint laid texture
     for (let k = 0; k < 2600; k++) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '96,70,40' : '235,214,170') + ',' + (0.04 + rnd() * 0.07) + ')'; g.fillRect(rnd() * ec.width, rnd() * ec.height, 1 + rnd() * 5, 0.7); }
     // the flap is on the back: the face shows the seam of the side panels as two faint diagonals
-    g.strokeStyle = 'rgba(80,58,32,0.16)'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(0, 0.004 * s); g.lineTo(0.03 * s, EH * s); g.moveTo(EW * s, 0.004 * s); g.lineTo((EW - 0.03) * s, EH * s); g.stroke();
+    // the side panels' overlap seams, each a lee line and a lit lip beside it (the panel edge stands 0.2 mm)
+    for (const [dx, col, w] of [[0, 'rgba(70,50,26,0.34)', 3], [5, 'rgba(250,232,196,0.30)', 2.5]]) {
+      g.strokeStyle = col; g.lineWidth = w;
+      g.beginPath(); g.moveTo(dx, 0.004 * s); g.lineTo(0.03 * s + dx, EH * s); g.moveTo(EW * s - dx, 0.004 * s); g.lineTo((EW - 0.03) * s - dx, EH * s); g.stroke();
+    }
+    // the bottom fold: the envelope is folded, not cut, along its foot, a soft lee band
+    { const gb = g.createLinearGradient(0, (EH - 0.006) * s, 0, EH * s); gb.addColorStop(0, 'rgba(60,40,20,0)'); gb.addColorStop(1, 'rgba(60,40,20,0.30)'); g.fillStyle = gb; g.fillRect(0, (EH - 0.006) * s, EW * s, 0.006 * s); }
+    // the lit lip on the top edge and the left end, toward the window
+    g.fillStyle = 'rgba(255,240,206,0.34)'; g.fillRect(0, 0, EW * s, 0.0012 * s); g.fillRect(0, 0, 0.0012 * s, EH * s);
+    g.fillStyle = 'rgba(60,40,20,0.22)'; g.fillRect(EW * s - 0.0012 * s, 0, 0.0012 * s, EH * s);
     // the typed address label, white, 66 x 25 mm, a little crooked; DOM sets the line on it
     g.save(); g.translate(0.124 * s, 0.058 * s); g.rotate(-0.012);
     g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(-0.0325 * s + 3, -0.0115 * s + 4, 0.066 * s, 0.024 * s);
@@ -198,7 +210,7 @@ window.renderReady = (async () => {
     g.strokeRect(0.020 * s, 0.020 * s, 0.040 * s, 0.018 * s);
     K.greek(ec, { seed: 1490242, x: 0.024, y: 0.027, w: 0.032, lines: 2, lead: 0.0055, xh: 0.0016, ink: 'rgba(92,70,110,0.38)', ragLast: false });
   }
-  const env = K.sheet({ w: EW, h: EH, x: -0.112, z: 0.300, rot: 9, seed: 1490243, lift: 0.0012, map: ec,
+  const env = K.sheet({ w: EW, h: EH, x: -0.080, z: 0.225, rot: 9, seed: 1490243, lift: 0.0012, map: ec,
     t: 0.003, tooth, rough: 0.92, bow: 0.0009, curlR: 0.05 });
   AKT.add(R, env);
   env.material.map.needsUpdate = true;
@@ -217,22 +229,28 @@ window.renderReady = (async () => {
   const eyelet = new THREE.Mesh(new THREE.TorusGeometry(0.0022, 0.0007, 12, 32), new THREE.MeshStandardMaterial({ color: 0xA88A56, metalness: 0.85, roughness: 0.3 }));
   eyelet.rotation.x = Math.PI / 2; eyelet.position.set(eyeW[0], flag.position.y + 0.0005, eyeW[1]); AKT.add(R, eyelet);
 
-  /* ---------- the twine: enters left at y 1080, through the flag's eyelet, under the fan, out right at y 1010 ---------- */
-  const inL = K.screenToDesk(R, -30, 1080, 0.0007);
-  const outR = K.screenToDesk(R, 1110, 1010, 0.0007);
+  /* ---------- the twine (Phase 8): in at the left edge at y 1080 on the desk below the envelope,
+     under the envelope's near half, out past its right end and up to the flag's eyelet, one turn
+     through it, then down to the fan and under the four pages, out on the strip of desk at the
+     right edge at y 1010 (storyboard continuity: 01 out 1080, 03 in 1010) ---------- */
+  const D = (sx, sy, y) => K.screenToDesk(R, sx, sy, y != null ? y : 0.0007);
   const ey = flag.position.y + 0.0012;
-  const tw = [inL, K.screenToDesk(R, 120, 1120, 0.0007), K.screenToDesk(R, 300, 1150, 0.0007),
-    [eyeW[0] + 0.02, 0.0008, eyeW[1] + 0.035], [eyeW[0] + 0.004, ey, eyeW[1] + 0.004], [eyeW[0], ey + 0.0006, eyeW[1] - 0.0015],
-    [eyeW[0] + 0.006, 0.0009, eyeW[1] - 0.012], [eyeW[0] + 0.03, 0.0008, eyeW[1] - 0.004],
-    K.screenToDesk(R, 520, 1060, 0.0007), K.screenToDesk(R, 600, 1052, 0.0006),
-    K.screenToDesk(R, 660, 1046, -0.0025), K.screenToDesk(R, 900, 1020, -0.0025), K.screenToDesk(R, 1110, 1010, -0.0025)];
-  // past x 640 the twine runs on under the fan and leaves the frame beneath page 2 at y 1010
-  K.twine(R, tw);
+  const tw = [D(-40, 1080), D(40, 1092), D(140, 1100), D(230, 1092, 0.0009),
+    D(330, 1060, 0.0011), D(470, 1010, 0.0011),                                    // under the envelope, out of sight
+    D(560, 985), D(600, 930),
+    [eyeW[0] + 0.016, 0.0009, eyeW[1] + 0.030],
+    [eyeW[0] + 0.004, ey, eyeW[1] + 0.004], [eyeW[0], ey + 0.0006, eyeW[1] - 0.0015],          // through the eyelet
+    [eyeW[0] - 0.004, ey - 0.0002, eyeW[1] + 0.001], [eyeW[0] + 0.001, 0.0011, eyeW[1] + 0.012],
+    [eyeW[0] + 0.020, 0.0008, eyeW[1] + 0.022],
+    D(600, 880), D(632, 905, 0.0004), D(660, 925, -0.0016),                    // under page 2's left edge
+    D(820, 975, -0.0030), D(990, 1010, -0.0016),                                // hidden under the fan
+    D(1040, 1010, 0.0006), D(1080, 1010), D(1120, 1010)];
+  K.twine(R, tw, { segments: 320 });
 
   // contact: the fan and the envelope each meet the desk with their own soft cast (craft pass: deeper, so the fan sits)
   // the decal is laid 0.03 mm over the steel, under every sheet's 0.12 mm top, with no depth offset,
   // so it darkens only the desk round each object and never prints on the paper
-  for (const [obj, h, op, dk] of [[fan, 0.011, 0.95, 2.1], [env, 0.012, 0.9, 1.8]]) {
+  for (const [obj, h, op, dk] of [[fan, 0.012, 1.0, 2.7], [env, 0.008, 1.0, 3.2]]) {
     const dcl = AKT.contactShadow(R, obj, { y: -0.0019, height: h, blur: 2.2, darkness: dk, opacity: op, pad: 1.2 });
     dcl.position.y = 0.00003; dcl.material.polygonOffset = false;
   }
@@ -255,7 +273,8 @@ window.renderReady = (async () => {
   ];
   window.__slideDebug = { fan: AKT.screenBox(R, fan), env: AKT.screenBox(R, env), flag: fb,
     p1head: document.getElementById('p1head').getBoundingClientRect(), sig: document.getElementById('sig').getBoundingClientRect() };
-  console.log('DEBUG02 ' + JSON.stringify(window.__slideDebug));
+  { const pc = (S) => [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b]) => { const w = K.toWorld(S, a*S.w/2, b*S.h/2); const q = AKT.projectPoint(R, w[0], 0, w[1]); return [Math.round(q.x), Math.round(q.y)]; });
+    console.log('DEBUG02 ' + JSON.stringify({ pages: sheets.map(s => pc(s.S)), env: pc(env.S), flag: fb, eye: (() => { const q = AKT.projectPoint(R, eyeW[0], 0, eyeW[1]); return [q.x|0, q.y|0]; })() })); }
   return true;
 
   function fallback() {

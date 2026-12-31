@@ -82,68 +82,97 @@ window.renderReady = (async () => {
   const art = $('art'), cx = art.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const rnd = AK.rng(SEED);
+  let HZ = [0x3A, 0x34, 0x2C];               // the fogged floor's far colour, measured below
+  const rgb = (c, k) => 'rgb(' + c.map(v => Math.round(Math.max(0, Math.min(255, v * (k || 1))))).join(',') + ')';
+  /* 1. the water column, painted AFTER the floor is measured, so the ground
+   * meets the fogged floor's own far colour at its edge and no horizon seam
+   * can print (round 1: the 2D ground and the GL fog met in two tones) */
+  const paintWater = (g) => {
+    const bg = g.createLinearGradient(0, 0, 0, 1350);
+    bg.addColorStop(0.00, rgb(HZ, 1.07));
+    bg.addColorStop(0.30, rgb(HZ, 1.05));
+    bg.addColorStop(0.488, rgb(HZ));
+    bg.addColorStop(1.00, rgb(HZ, 0.86));
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+  };
+  const paintShafts = (g) => {
+    // down-welling shafts from the surface window, upper left, broken by the
+    // surface chop: soft wedges, strongest at the top, gone by mid frame
+    const rr = AK.rng(SEED + 7);
+    g.save(); g.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 9; i++) {
+      const x0 = 520 + i * 70 + rr() * 40, w = 18 + rr() * 46, lean = 0.34 + rr() * 0.06;
+      const len = 520 + rr() * 260;
+      const gr = g.createLinearGradient(x0, 0, x0 + lean * len, len);
+      const a = 0.03 + rr() * 0.04;
+      gr.addColorStop(0, 'rgba(232,214,178,' + a + ')');
+      gr.addColorStop(0.55, 'rgba(232,214,178,' + (a * 0.4) + ')');
+      gr.addColorStop(1, 'rgba(232,214,178,0)');
+      g.fillStyle = gr;
+      g.beginPath();
+      g.moveTo(x0, -10); g.lineTo(x0 + w, -10);
+      g.quadraticCurveTo(x0 + w + lean * len * 0.5, len * 0.5, x0 + w * 1.8 + lean * len, len);
+      g.lineTo(x0 + lean * len - w * 0.4, len);
+      g.quadraticCurveTo(x0 + lean * len * 0.5, len * 0.5, x0, -10);
+      g.fill();
+    }
+    g.restore();
+  };
 
-  /* 1. the water column: upper haze toward the surface, the text field at
-   * mid height, the fog colour at the far horizon (y 675) */
-  const bg = cx.createLinearGradient(0, 0, 0, 900);
-  bg.addColorStop(0.00, '#5E5446');
-  bg.addColorStop(0.30, '#52493D');
-  bg.addColorStop(0.62, '#463E34');
-  bg.addColorStop(0.75, '#3F382F');
-  bg.addColorStop(1.00, '#37312A');
-  cx.fillStyle = bg; cx.fillRect(0, 0, 1080, 1350);
-  // down-welling shafts from the surface window, upper left, broken by the
-  // surface chop: soft wedges, strongest at the top, gone by mid frame
-  cx.save();
-  cx.globalCompositeOperation = 'screen';
-  for (let i = 0; i < 9; i++) {
-    const x0 = 520 + i * 70 + rnd() * 40, w = 18 + rnd() * 46, lean = 0.34 + rnd() * 0.06;
-    const len = 520 + rnd() * 260;
-    const gr = cx.createLinearGradient(x0, 0, x0 + lean * len, len);
-    const a = 0.035 + rnd() * 0.05;
-    gr.addColorStop(0, 'rgba(232,214,178,' + a + ')');
-    gr.addColorStop(0.55, 'rgba(232,214,178,' + (a * 0.4) + ')');
-    gr.addColorStop(1, 'rgba(232,214,178,0)');
-    cx.fillStyle = gr;
-    cx.beginPath();
-    cx.moveTo(x0, -10); cx.lineTo(x0 + w, -10);
-    cx.quadraticCurveTo(x0 + w + lean * len * 0.5, len * 0.5, x0 + w * 1.8 + lean * len, len);
-    cx.lineTo(x0 + lean * len - w * 0.4, len);
-    cx.quadraticCurveTo(x0 + lean * len * 0.5, len * 0.5, x0, -10);
-    cx.fill();
-  }
-  cx.restore();
-
-  /* 2. the GL scene: mooring, floor, beluga billboard, tag and twine */
+  /* 2. the GL scene: floor, mooring, beluga billboard, tag and twine */
   let glOK = AKT.webglOK(), shot = { ok: false };
   const motifs = [];
+  let floatMask = null;
   if (glOK) {
-    const glc = (await (async () => CH.init(THREE, AKT).glCanvas(1080, 1350, 2))());
     const W = CH.init(THREE, AKT);
-    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, softShadows: 6 });
+    const glc = W.glCanvas(1080, 1350, 2);
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.0, softShadows: 6 });
     R.renderer.setClearColor(0x000000, 0);
-    R.scene.fog = new THREE.FogExp2(new THREE.Color('#3F382F'), CH.FOG_DENSITY);
+    R.scene.fog = new THREE.FogExp2(new THREE.Color('#39322A'), CH.FOG_DENSITY);
     W.waterEnv(R, { intensity: 0.95 });
     // pitched down 2.5 degrees so the anchor's foot clears the footer band
     AKT.frame(R, { from: [0, 0.9, 2.2], look: [0, 0.9 - 12.2 * Math.tan(2.5 * Math.PI / 180), -10], fov: 50 });
     R.camera.far = 80; R.camera.updateProjectionMatrix();
 
     // lights: down-welling key from the upper left and slightly toward camera
-    const key = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 2.1);
+    const key = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 1.6);
     key.position.set(-2.5, 8, 2.4); key.target.position.set(0.4, 0.6, 0);
     key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5, near: 1, far: 20 });
     key.shadow.radius = 6; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
     R.scene.add(key, key.target);
-    R.scene.add(new THREE.HemisphereLight(new THREE.Color('#B8A98C'), new THREE.Color('#2E2A24'), 0.55));
+    R.scene.add(new THREE.HemisphereLight(new THREE.Color('#B8A98C'), new THREE.Color('#2E2A24'), 0.5));
     // the lit pool on the silt where the mooring stands: a soft shaft from above
-    const pool = new THREE.SpotLight(new THREE.Color('#F3E2C2'), 26, 12, 0.34, 0.95, 1.4);
+    const pool = new THREE.SpotLight(new THREE.Color('#F3E2C2'), 20, 12, 0.36, 0.95, 1.4);
     pool.position.set(-0.5, 6.5, 1.3); pool.target.position.set(0.52, 0, 0.1);
     R.scene.add(pool, pool.target);
 
-    // the silt floor and the anchor's bedding
+    // the silt floor (crests across the view) and the anchor's bedding with
+    // its baked contact pool
     const FL = W.floor(R, { size: 34, segments: 260, cz: -9, normal: 1.8 });
-    W.bedding(R, FL, [0.40, 0, 0], { rIn: 0.16, rOut: 0.8, h: 0.06 });
+    FL.material.color.setScalar(0.64);        // the cover's silt in its own shade: the dark opening the arc asks for
+    const BED = W.bedding(R, FL, [0.40, 0, 0], { rIn: 0.16, rOut: 0.8, h: 0.06, aoR: 0.30, aoMin: 0.34 });
+    // a few half-buried stones and two shell fragments on the near-left silt:
+    // the lower band's scale and its events, set where the light pool fades
+    const ground = new THREE.Group(); ground.name = 'ground';
+    const stoneMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#6A6255'), roughness: 0.82, metalness: 0 });
+    const shellMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFC6B3'), roughness: 0.6, metalness: 0, side: THREE.DoubleSide });
+    const sr = AK.rng(149001);
+    for (let i = 0; i < 6; i++) {
+      const d = 2.0 + sr() * 2.4;
+      const z = 2.2 - d, x = -(0.12 + sr() * 0.78) * (0.37 * d);
+      const r = 0.02 + sr() * 0.04;
+      const st = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), stoneMat);
+      st.scale.set(1 + sr() * 0.6, 0.55 + sr() * 0.25, 0.7 + sr() * 0.5);
+      st.rotation.set(sr() * 0.6, sr() * 6.28, sr() * 0.6); st.position.set(x, -r * 0.12, z);
+      ground.add(st);
+    }
+    for (let i = 0; i < 2; i++) {
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 10, 0, Math.PI * 1.1, 0, Math.PI / 2), shellMat);
+      sh.scale.set(1, 0.35, 0.8); sh.rotation.set(0.25, sr() * 6.28, 0.1);
+      sh.position.set(-0.32 - i * 0.5, 0.004, 0.25 - i * 1.1); ground.add(sh);
+    }
+    R.scene.add(ground);
 
     // the mooring, axis at world x +0.40 (moved right of the dossier's 0.30 so
     // the headline breathes and the animal's head owns the open water)
@@ -151,32 +180,10 @@ window.renderReady = (async () => {
     M.group.position.set(0.40, 0, 0);
     M.group.rotation.y = -0.25;
     R.scene.add(M.group);
-    AKT.contactShadow(R, M.parts.anchor, { y: 0, height: 0.22, blur: 3.2, darkness: 1.25, opacity: 0.8, pad: 1.7 });
 
-    // the beluga, nearer than the dossier's 7.2 m so it is the living white
-    // thing on the cover: centre 6.3 m out, yawed 0.55 rad so the head comes
-    // toward the open water on the left (rostrum about 5.3 m, flukes about 7.3 m),
-    // swimming low over the silt. The mooring crosses its tail stock, never
-    // the body. Fog is applied per pixel by the shader at each pixel's own
-    // path length, so the billboard itself takes no scene fog.
-    const bel = new THREE.Vector3(0.42, 0.82, -4.1), psi = 0.52;
-    const camP = new THREE.Vector3(0, 0.9, 2.2);
-    const rel = camP.clone().sub(bel);
-    const D = rel.length();
-    const loc = [rel.x * Math.cos(psi) - rel.z * Math.sin(psi), rel.y, rel.x * Math.sin(psi) + rel.z * Math.cos(psi)];
-    const BW = 6.0, BH = 2.1;
-    const lw = [-0.3, 1, 0.25], ll = [lw[0] * Math.cos(psi) - lw[2] * Math.sin(psi), lw[1], lw[0] * Math.sin(psi) + lw[2] * Math.cos(psi)];
-    const B = CH.belugaLive(AKSDF, { width: 2000, height: 700, stroke: 0.16, roll: 0.62, light: ll, side: loc[2] > 0 ? 1 : -1,
-      fog: [0x44 / 255, 0x3C / 255, 0x32 / 255], density: CH.FOG_DENSITY, gain: 1.06,
-      cam: { pos: loc, look: [0, 0, 0], vfov: 2 * Math.atan(BH / 2 / D) * 180 / Math.PI } });
-    const btex = new THREE.CanvasTexture(B.canvas); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
-    const bb = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH),
-      new THREE.MeshBasicMaterial({ map: btex, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
-    bb.position.copy(bel); bb.lookAt(camP);
-    bb.renderOrder = -2;
-    R.scene.add(bb);
-
-    // the manila tag, tied to the chain at 0.40 m, and the twine off right
+    // the manila tag, tied to the chain at the dossier's 0.40 m, and the
+    // twine leaving from its eyelet BEHIND the tag, out under its foot and
+    // off the right edge at y 1080 (the seam with 02), never over its type
     const TW = 0.25, TH = 0.12, ch = 0.03;
     const tagShape = [[0, ch], [ch, 0], [TW, 0], [TW, TH], [ch, TH], [0, TH - ch]].map(p => [p[0], p[1] - TH / 2]);
     const tagMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#D2B57E'), roughness: 0.85, metalness: 0 });
@@ -186,24 +193,77 @@ window.renderReady = (async () => {
     patch.position.set(0.026, 0, 0.0018); tagG.add(patch);
     const eyelet = new THREE.Mesh(new THREE.TorusGeometry(0.0075, 0.0022, 10, 28), new THREE.MeshStandardMaterial({ color: new THREE.Color('#9A8F7A'), metalness: 0.5, roughness: 0.4 }));
     eyelet.position.set(0.026, 0, 0.0022); tagG.add(eyelet);
-    tagG.position.set(0.46, 0.33, 0.05);
-    tagG.rotation.set(0.05, -0.12, -0.16);
+    tagG.position.set(0.46, 0.40, 0.05);
+    tagG.rotation.set(0.05, -0.12, -0.14);
     R.scene.add(tagG);
     tagG.updateMatrixWorld(true);
     const eyeW = new THREE.Vector3(0.026, 0, 0.002).applyMatrix4(tagG.matrixWorld);
-    const exitW = W.unproject(R, 1110, 1080, 2.05);
+    const exitW = W.unproject(R, 1110, 1080, 2.05), nearW = W.unproject(R, 1010, 1076, 2.07);
     const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
-    const tie = AKT.tube([[0.41, 0.405, 0.012], [0.43, 0.39, 0.03], [eyeW.x - 0.004, eyeW.y + 0.01, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0018, twMat, { segments: 40, radial: 8 });
+    const tie = AKT.tube([[0.41, 0.475, 0.012], [0.43, 0.46, 0.03], [eyeW.x - 0.004, eyeW.y + 0.01, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0018, twMat, { segments: 40, radial: 8 });
     R.scene.add(tie);
-    const run = AKT.tube([[eyeW.x, eyeW.y, eyeW.z], [eyeW.x + 0.08, eyeW.y - 0.03, eyeW.z + 0.04],
-      [(eyeW.x + exitW.x) / 2, Math.min(eyeW.y, exitW.y) - 0.03, (eyeW.z + exitW.z) / 2], [exitW.x, exitW.y, exitW.z]], 0.0018, twMat, { segments: 80, radial: 8 });
+    const run = AKT.tube([[eyeW.x, eyeW.y, eyeW.z], [eyeW.x - 0.006, eyeW.y - 0.03, eyeW.z - 0.012],
+      [eyeW.x + 0.004, eyeW.y - 0.085, eyeW.z - 0.012], [eyeW.x + 0.10, eyeW.y - 0.13, eyeW.z - 0.004],
+      [nearW.x, nearW.y, nearW.z], [exitW.x, exitW.y, exitW.z]], 0.0018, twMat, { segments: 90, radial: 8 });
     R.scene.add(run);
-    R.scene.traverse(m => { if (m.isMesh && m !== bb && m.name !== 'contactShadow') { m.castShadow = m.castShadow || m.name !== 'silt'; m.receiveShadow = true; } });
-    bb.castShadow = false; bb.receiveShadow = false;
+    R.scene.traverse(m => { if (m.isMesh && m.name !== 'contactShadow') { m.castShadow = m.castShadow || (m.name !== 'silt' && m.name !== 'bedding'); m.receiveShadow = true; } });
 
+    // PASS 1, the whole scene: the floor carries every cast and the pool
     shot = await AKT.snapshot(R);
     if (shot.ok) {
+      // the fogged floor's far colour, measured on this pass where nothing
+      // else stands (left of the axis, just under the floor's far edge)
+      const hz = CH.sampleRGB(glc, 20, 664, 300, 672, 2);
+      if (hz) HZ = hz;
+      paintWater(cx); paintShafts(cx);
       cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore();
+      // the far floor goes into the water: past about 9 m the silt keeps no
+      // more than a trace of its ripples, and by the dossier's y 886 (6.2 m)
+      // it has its full modelled light. The medium, not a line, ends it.
+      const ff = cx.createLinearGradient(0, 650, 0, 905);
+      ff.addColorStop(0.00, 'rgba(' + HZ.join(',') + ',1)');
+      ff.addColorStop(0.20, 'rgba(' + HZ.join(',') + ',0.86)');
+      ff.addColorStop(0.45, 'rgba(' + HZ.join(',') + ',0.52)');
+      ff.addColorStop(0.75, 'rgba(' + HZ.join(',') + ',0.16)');
+      ff.addColorStop(1.00, 'rgba(' + HZ.join(',') + ',0)');
+      cx.fillStyle = ff; cx.fillRect(0, 650, 1080, 255);
+      // the beluga at the dossier's 7.2 m, centre 1.2 m right of the axis and
+      // yawed 0.38 rad so the head (6.4 m) comes toward the open water on the
+      // left and the flukes (7.8 m) are cut by the right edge. The mooring
+      // crosses its rear body. Fog is applied per pixel by the shader at each
+      // pixel's own path length, into the measured water colour, so the animal
+      // sits at about 35 percent contrast, behind the tack-sharp hardware.
+      const bel = new THREE.Vector3(1.2, 0.86, -4.9), psi = 0.38;
+      const camP = new THREE.Vector3(0, 0.9, 2.2);
+      const rel = camP.clone().sub(bel);
+      const D = rel.length();
+      const loc = [rel.x * Math.cos(psi) - rel.z * Math.sin(psi), rel.y, rel.x * Math.sin(psi) + rel.z * Math.cos(psi)];
+      // the billboard sized to the animal, so its raster is about 1:1 with
+      // the frame (round 1: a 6 m card upscaled the silhouette into steps)
+      const BW = 4.9, BH = 1.74;
+      const lw = [-0.3, 1, 0.25], ll = [lw[0] * Math.cos(psi) - lw[2] * Math.sin(psi), lw[1], lw[0] * Math.sin(psi) + lw[2] * Math.cos(psi)];
+      const B = CH.belugaLive(AKSDF, { width: 1400, height: 497, feather: 1.2, stroke: 0.16, roll: 1.0, light: ll, side: loc[2] > 0 ? 1 : -1,
+        fog: HZ.map(v => v * 1.06 / 255), density: CH.FOG_DENSITY, gain: 0.8, key: 0.72, caustic: 0.18,
+        mouthLen: 0.6, mouthDark: 0.5, catchlight: false,
+        cam: { pos: loc, look: [0, 0, 0], vfov: 2 * Math.atan(BH / 2 / D) * 180 / Math.PI } });
+      const btex = new THREE.CanvasTexture(B.canvas); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
+      const bb = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH),
+        new THREE.MeshBasicMaterial({ map: btex, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+      bb.position.copy(bel); bb.lookAt(camP);
+      bb.renderOrder = -2;
+      R.scene.add(bb);
+      bb.castShadow = false; bb.receiveShadow = false;
+
+      // PASS 2, the hardware, the animal, the tag and the twine over the
+      // faded floor, rendered and read in one synchronous block (the floor,
+      // its bed and the stones as depth only or hidden)
+      // the floor and its bed stay in as DEPTH ONLY, so the anchor's buried
+      // foot stays buried; nothing of them is painted twice
+      FL.material.colorWrite = false; BED.material.colorWrite = false; ground.visible = false;
+      R.scene.traverse(m => { if (m.name === 'contactShadow') m.visible = false; });
+      R.renderer.render(R.scene, R.camera);
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore();
+      floatMask = W.maskOf(R, [M.parts.float]);
       // the tag's type, set on the tag face through its own perspective
       const corner = (u, v) => { const p = new THREE.Vector3(0.05 + u * (TW - 0.065), (0.5 - v) * TH * 0.86, 0.002).applyMatrix4(tagG.matrixWorld); const s = AKT.projectPoint(R, p.x, p.y, p.z); return [s.x, s.y]; };
       $('tag').style.transform = CH.matrix3d(150, 72, [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]);
@@ -211,10 +271,11 @@ window.renderReady = (async () => {
       const fl = AKT.screenBox(R, M.parts.float, { pad: 0 });
       motifs.push({ what: 'the hydrophone cage, bars and potted sensor', rect: [cage.x, cage.y, cage.w, cage.h] });
       motifs.push({ what: 'the gold subsurface float, cut by the top edge', rect: [fl.x, Math.max(0, fl.y), fl.w, Math.max(4, Math.min(fl.y + fl.h, 1350) - Math.max(0, fl.y))] });
-      window.__chain = { anchor: AKT.projectPoint(R, 0.40, 0, 0), fl, cage, exit: AKT.projectPoint(R, exitW.x, exitW.y, exitW.z) };
+      window.__chain = { anchor: AKT.projectPoint(R, 0.40, 0, 0), fl, cage, exit: AKT.projectPoint(R, exitW.x, exitW.y, exitW.z), HZ };
     }
   }
   if (!shot.ok) {
+    paintWater(cx); paintShafts(cx);
     /* DESIGNED CANVAS FALLBACK: the same frame drawn flat, the beluga from the
      * SDF render placed by the same camera, the mooring as lit 2D parts. */
     const B = CH.init(THREE, AKT).belugaCanvas(AKSDF, { width: 900, height: 360, cam: { pos: [-2.2, -0.4, 6.9], look: [0, 0, 0], vfov: 16 } });
@@ -247,25 +308,30 @@ window.renderReady = (async () => {
   /* 3b. the footer band: the near silt falls out of the down-welling into its
    * own shade at the frame's foot, so the three fixtures sit on one calm dark
    * field at every x and no object reaches them (anchor foot ends near y 1215) */
-  const fb = cx.createLinearGradient(0, 1150, 0, 1350);
+  const fb = cx.createLinearGradient(0, 1000, 0, 1350);
   fb.addColorStop(0, 'rgba(38,33,27,0)');
-  fb.addColorStop(0.45, 'rgba(38,33,27,0.55)');
+  fb.addColorStop(0.35, 'rgba(38,33,27,0.30)');
+  fb.addColorStop(0.62, 'rgba(38,33,27,0.62)');
   fb.addColorStop(0.75, 'rgba(36,31,26,0.86)');
   fb.addColorStop(1, 'rgba(34,30,25,0.92)');
-  cx.fillStyle = fb; cx.fillRect(0, 1150, 1080, 200);
+  cx.fillStyle = fb; cx.fillRect(0, 1000, 1080, 350);
 
   /* 4. the grade, then the gold held on the float alone */
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.06,
     lift: [0.012, 0.010, 0.006], gain: [1.01, 1.0, 0.985], vignette: 0.12, dither: true, sharpen: 0.25 });
   const fr = window.__chain ? window.__chain.fl : { x: 600, y: -90, w: 280, h: 280 };
-  // the gold is a brush, not a filter: a colour glaze over the float's own
-  // shading, so the foam keeps its light and its lee and reads #FFC72C
-  cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
-  cx.beginPath(); cx.ellipse(fr.x + fr.w / 2, fr.y + fr.h * 0.48, fr.w * 0.47, fr.h * 0.45, 0, 0, Math.PI * 2); cx.clip();
-  cx.globalCompositeOperation = 'color'; cx.globalAlpha = 0.5; cx.fillStyle = '#FFC72C'; cx.fillRect(fr.x, fr.y, fr.w, fr.h);
-  cx.restore();
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x - 6), 0, fr.w + 12, Math.max(10, fr.y + fr.h + 6)] });
+  // the gold is a brush, not a filter: a colour glaze laid through the
+  // float's own rendered coverage, so the foam keeps its light and its lee,
+  // reads #FFC72C, and no gold reaches the water or the collar
+  if (floatMask) CH.glaze(cx, floatMask, { hex: '#FFC72C', alpha: 0.55 });
+  else {
+    cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.beginPath(); cx.arc(fr.x + fr.w / 2, fr.y + fr.h / 2, fr.w * 0.46, 0, Math.PI * 2); cx.clip();
+    cx.globalCompositeOperation = 'color'; cx.globalAlpha = 0.5; cx.fillStyle = '#FFC72C'; cx.fillRect(fr.x, fr.y, fr.w, fr.h);
+    cx.restore();
+  }
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x), 0, fr.w, Math.max(10, fr.y + fr.h)] });
 
   window.__akMotifs = motifs;
   return true;

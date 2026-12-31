@@ -50,7 +50,7 @@ html,body{background:#47443D}
 .onart{position:absolute;z-index:4;left:0;top:0;transform-origin:0 0;color:var(--ink)}
 #quote{width:560px;white-space:nowrap;height:auto;font-family:"Instrument Serif",serif;font-size:52px;line-height:1.26;letter-spacing:-.005em;color:#2A2622}
 </style></head>
-<body data-contacts='[{"what": "the clipped stack of fifteen cards on the desk", "shadow": [[787, 1030, 26, 10]], "ground": [[787, 1079, 26, 10]]}]'
+<body data-contacts='[{"what": "the clipped stack of fifteen cards on the page", "shadow": [[860, 1100, 24, 10]], "ground": [[926, 1100, 26, 10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -71,29 +71,28 @@ window.renderReady = (async () => {
   const cv = document.getElementById('art');
   if (!AKT.webglOK()) return fallback();
 
-  /* THE CAMERA (storyboard 06.5): pitch -40. The page and the 76 mm stack hit
-     the layout map at about 4.75 px per mm at the target. Craft pass: the same
-     scale from a longer lens (fov 22 at 0.73 m, not fov 40 at 0.39 m) so the
-     page converges half as hard and the quote's margin sits square on the
-     page instead of leaning; the storyboard's own distance was 0.72 m. */
-  const R = K.stage(cv, { pitch: -40, dist: 0.73, target: [0, 0, -0.012], fov: 22, exposure: 0.95, soft: 4 });
-  K.lights(R, { aim: [0.10, 0.02], key: 7.4, fill: 0.7, angle: 0.5, penumbra: 1.0, dist: 1.4, env: 0 });
-  AKT.environment(R, { intensity: 0.75 });   // the room the clip and its handles reflect
+  /* THE CAMERA (storyboard 06.5, Phase 8 rebuild). Pitch -52 (was -40) at 0.68 m, fov 22:
+     about 5.8 px per mm at the stack, so the quote sets at 26 px or more on the screen even
+     after the pitch foreshortens it, and the decision's lower sheets and the clipped stack
+     fill the bottom band the -40 frame left as bare desk. */
+  const R = K.stage(cv, { pitch: -52, dist: 0.68, target: [0, 0, 0], fov: 22, exposure: 0.63, soft: 5 });
+  K.lights(R, { aim: [0.030, 0.050], key: 9.4, fill: 0.34, angle: 0.11, penumbra: 1.0, dist: 1.4, env: 0 });
+  R.key.castShadow = false;   // the spot map striped the paper round the stack (receiver-side, VSM); every cast here is baked or a contact decal
+  AKT.environment(R, { intensity: 0.7 });   // the room the clip and its handles reflect
   K.desk(R, { seed: 14906, repeat: 96, nScale: 0.045 });
   const tooth = K.toothMap(14906);
   const W = 0.2159, H = 0.2794, M = 0.020;
 
-  /* ---------- page 4 of the decision ----------
-     Its left edge on the screen's centre line (x = 0 projects to x 540 at
-     every depth), its top 0.19 m beyond the target, its right side and top
-     right corner past the frame. The quote occupies the band 0.115 to 0.198
-     m down the page, a short measure from the left margin; everything else
-     on the page is greeked. Seed 14907 (storyboard 06.7). */
-  const PX = W / 2, PZ = -0.19 + H / 2;
-  // the quote: an indented block, 8 mm in from the text margin, ending where the
-  // frame still holds the page with room to spare (world x 0.028 to 0.097)
+  /* ---------- the decision: page 4 on top, two earlier pages under it ----------
+     Page 4 turned 2 degrees so its left edge leans (top 562, foot 512 on the
+     screen) and the page reads as a sheet in perspective, its top left corner
+     curled up 6 mm into the window light, a faint bow across it; the pages
+     under it show as stepped edges to its lower left, each with the seam cast
+     of the one above baked into its paper. Seed 14907 (storyboard 06.7). */
+  const PX = 0.108, PZ = -0.012, PROT = -2;
   const q = document.getElementById('quote');
-  const QX0 = 0.028, QX1 = 0.097, QY0 = 0.121;            // page-down metres for its top
+  // the quote: an indented block from the text margin, 74 mm wide on the page
+  const QX0 = 0.016, QX1 = 0.090, QY0 = 0.071;            // page-left and page-down metres
   const qScale = (QX1 - QX0) / q.offsetWidth;              // metres per element px
   const QH = q.offsetHeight * qScale, QY1 = QY0 + QH;
   const pc = K.pageCanvas(W, H, { seed: 14907, ppm: 9000 });
@@ -102,25 +101,41 @@ window.renderReady = (async () => {
     // running header (page 4 of 4), then the director's discussion above the quote
     gr({ x: M, y: 0.017, w: 0.060, lines: 1, xh: 0.0013, ragLast: false, bold: true });
     gr({ x: M, y: 0.0215, w: 0.048, lines: 2, lead: 0.0036, xh: 0.0012, ragLast: false });
-    let y = gr({ x: M, y: 0.036, w: W - 2 * M, lines: 6, lead: 0.0046, xh: 0.0017 });
-    y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 7, lead: 0.0046, xh: 0.0017 });
-    gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 2, lead: 0.0046, xh: 0.0017, ragLast: true });
+    let y = gr({ x: M, y: 0.036, w: W - 2 * M, lines: 3, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 1, lead: 0.0046, xh: 0.0017, ragLast: true });   // one line, so the quote's first line sits on clean paper
     // below the quote band: the rest of the response, the Decision heading and the appeal notice
-    y = gr({ x: M, y: QY1 + 0.012, w: W - 2 * M, lines: 3, lead: 0.0046, xh: 0.0017 });
+    y = gr({ x: M, y: QY1 + 0.012, w: W - 2 * M, lines: 5, lead: 0.0046, xh: 0.0017 });
     gr({ x: M, y: y + 0.006, w: 0.022, lines: 1, xh: 0.0018, bold: true, ragLast: false });
-    gr({ x: M, y: y + 0.013, w: W - 2 * M, lines: 4, lead: 0.0046, xh: 0.0017 });
-    gr({ x: M, y: 0.255, w: W - 2 * M, lines: 4, lead: 0.0034, xh: 0.0012 });
+    y = gr({ x: M, y: y + 0.013, w: W - 2 * M, lines: 6, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: 0.246, w: W - 2 * M, lines: 5, lead: 0.0034, xh: 0.0012 });
   }
-  const page = K.sheet({ w: W, h: H, x: PX, z: PZ, rot: 0, seed: 14907, map: pc, tooth,
-    corners: [0.0035, 0.0018, 0.0012, 0.0], bow: 0.0, curlR: 0.07 });
-  AKT.add(R, page); page.material.map.needsUpdate = true;
-  const pageTop = 0.00012 + 0.00022;   // rest + thickness + the ripple's top, under the stack
+  function underPage(seed) {
+    const c = K.pageCanvas(W, H, { seed, ppm: 4200 });
+    const gr = (o) => K.greek(c, Object.assign({ seed: seed + (o.y * 1000 | 0) }, o));
+    let y = gr({ x: M, y: 0.034, w: W - 2 * M, lines: 12, lead: 0.0046, xh: 0.0017 });
+    y = gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 14, lead: 0.0046, xh: 0.0017 });
+    gr({ x: M, y: y + 0.004, w: W - 2 * M, lines: 12, lead: 0.0046, xh: 0.0017 });
+    return c;
+  }
+  // pages 2 and 3 fanned out from under page 4's head, their feet swung left over the desk
+  const pA = K.sheet({ w: W, h: H, x: 0.108, z: -0.014, rot: -12, seed: 14911, map: underPage(1490911), tooth,
+    corners: [0.0, 0.0010, 0.0, 0.0040], curlR: 0.085 });
+  const pB = K.sheet({ w: W, h: H, x: 0.106, z: -0.016, rot: -7, seed: 14912, map: underPage(1490912), tooth,
+    corners: [0.0, 0.0008, 0.0, 0.0024], curlR: 0.08, under: [pA.S] });
+  const page = K.sheet({ w: W, h: H, x: PX, z: PZ, rot: PROT, seed: 14907, map: pc, tooth,
+    corners: [0.0062, 0.0020, 0.0, 0.0], bow: 0.0011, curlR: 0.085, under: [pA.S, pB.S] });
+  K.bakeSeams(pA.S, [pB.S, page.S], { alpha: 0.5, tight: 0.34, soft: 0.0042, push: 0.0026 });
+  K.bakeSeams(pB.S, [page.S], { alpha: 0.5, tight: 0.34, soft: 0.0042, push: 0.0026 });
+  for (const m of [pA, pB, page]) { AKT.add(R, m); m.material.map.needsUpdate = true; }
+  for (const m of [pA, pB]) { m.castShadow = false; m.receiveShadow = false; }   // seams baked; GL casts between 0.1 mm sheets stripe
+  const pageTop = 0.0014;              // above the three sheets' top (rest, thickness, drape, ripple) under the stack
 
   /* ---------- the stack of fifteen cards, clipped ----------
      76 x 51 x 0.3 mm each, plus or minus 0.3 mm of edge jitter and a third of a
-     degree of turn, card six exactly like the rest (storyboard 06.8, LIMIT 2). */
+     degree of turn, card six exactly like the rest (storyboard 06.8, LIMIT 2).
+     Phase 8: lying across page 4's lower left edge and the sheet under it, in the bottom band. */
   const CW = 0.076, CD = 0.051, CT = 0.0003, N = 15;
-  const SX = 0.046, SZ = 0.066, SROT = -2.0;     // the stack's centre and its turn on the page
+  const SX = 0.0181, SZ = 0.0859, SROT = 3.0;    // the stack's centre and its turn
   const sr = SROT * Math.PI / 180;
   const S2W = (u, v) => [SX + u * Math.cos(sr) + v * Math.sin(sr), SZ - u * Math.sin(sr) + v * Math.cos(sr)];
   const lowerPlate = 0.0005;                    // the clip's lower plate under the stack's left end
@@ -158,54 +173,72 @@ window.renderReady = (async () => {
     const m = new THREE.Mesh(cardGeo, mats);
     m.position.set(SX + (rnd() - 0.5) * 0.0006, base + i * CT, SZ + (rnd() - 0.5) * 0.0006);
     m.rotation.y = (SROT + (rnd() - 0.5) * 0.6) * Math.PI / 180;
-    m.castShadow = true; m.receiveShadow = true;
+    m.castShadow = false; m.receiveShadow = true;   // the stack's cast is baked into the paper below (no thin-board shadow acne)
     m.name = 'card' + (i + 1);
     stack.add(m);
   }
-  AKT.add(R, stack);
+  AKT.add(R, stack, { cast: false });   // AKT.add would turn the thin-board casts back on
   const stackTop = base + N * CT;
+  // the stack's cast on the sheets under it: its outline pushed away from the window by its
+  // 4.5 mm height over tan 38, a soft penumbra and a tighter core at the foot
+  {
+    const foot = { w: CW + 0.0006, h: CD + 0.0006, x: SX, z: SZ, rot: sr };
+    for (const sh of [page.S, pB.S, pA.S]) {
+      K.bakeSeams(sh, [foot], { push: 0.0052, soft: 0.0036, alpha: 0.62, tight: 0.50 });
+      sh.mesh.material.map.needsUpdate = true;
+    }
+  }
 
   /* ---------- the binder clip: 32 mm, gold powder coat, nickel handles ----------
-     Craft pass: on the stack's left end, square to it and centred on it, so the
-     reader sees the clip's end face, the folded triangle, and the jaw bites
-     12 mm in. Its upper handle lies forward, flat on the stack; its lower handle
-     lies back, flat on the page past the spine. */
-  const clip = K.binderClip({ width: 0.032, gripBase: lowerPlate + pageTop * 0, gripTop: stackTop - pageTop + 0.0001,
+     On the stack's left end, square to it and centred on it, so the reader sees
+     the clip's end face, the folded triangle, and the jaw bites 12 mm in. Its
+     upper handle lies forward, flat on the stack; its lower handle lies back. */
+  const clip = K.binderClip({ width: 0.032, gripBase: lowerPlate, gripTop: stackTop - pageTop + 0.0001,
     depth: 0.0165, spineH: 0.0135, handleLen: 0.029, fold: 'forwardBack' });
   clip.rotation.y = -Math.PI / 2 + sr;          // clip +z (jaw to spine) runs to the stack's -u, its width along v
   { const j = S2W(JAW, 0); clip.position.set(j[0], pageTop, j[1]); }
   clip.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   AKT.add(R, clip);
 
-  /* ---------- the twine: in at the left, y 1060; into the clip's mouth at its near end,
-     once under the jaw, out across the stack and off its near edge; out right at y 1100 ---------- */
-  const ty = stackTop + 0.00062, U = (u, v, y) => { const w = S2W(u, v); return [w[0], y, w[1]]; };
+  /* ---------- the twine (Phase 8): in at the left edge at y 1060 on the desk, into the clip's
+     mouth at its near corner, ONE wrap under the jaw (out of sight under the upper plate), out
+     again at the same corner, down the stack's near left edge to the page, then along the page
+     in the stack's lee, never over a card's face, and out right at y 1100 ---------- */
+  const U = (u, v, y) => { const w = S2W(u, v); return [w[0], y, w[1]]; };
+  const D = (sx, sy, y) => K.screenToDesk(R, sx, sy, y != null ? y : 0.0007);
+  const ty = stackTop - 0.0012;                 // inside the jaw, between the upper plate and the top card
   const tw = [
-    K.screenToDesk(R, -40, 1060, 0.0007), K.screenToDesk(R, 150, 1062, 0.0007), K.screenToDesk(R, 320, 1048, 0.0007),
-    U(-CW / 2 + 0.004, CD / 2 + 0.012, pageTop + 0.0007),
-    U(-CW / 2 + 0.005, CD / 2 + 0.0015, base + 0.0016),
-    U(-CW / 2 + 0.006, CD / 2 - 0.004, ty),
-    U(-CW / 2 + 0.007, 0.010, ty),                      // under the upper plate, out of sight
-    U(JAW - 0.003, 0.0055, ty - 0.00005),
-    U(JAW + 0.003, 0.0055, ty),                         // out from under the jaw, square to it
-    U(JAW + 0.011, 0.0065, ty), U(JAW + 0.019, 0.011, ty), U(JAW + 0.025, 0.018, ty),
-    U(JAW + 0.029, CD / 2 - 0.001, ty), U(JAW + 0.031, CD / 2 + 0.0012, base + 0.0015), U(JAW + 0.034, CD / 2 + 0.007, pageTop + 0.0007),
-    K.screenToDesk(R, 940, 1097, pageTop + 0.0007), K.screenToDesk(R, 1120, 1100, pageTop + 0.0007),
+    D(-40, 1060), D(90, 1064), D(200, 1071, pageTop * 0.5 + 0.0007), D(280, 1092, pageTop + 0.0007),
+    U(-CW / 2 - 0.010, CD / 2 + 0.006, pageTop + 0.0007),
+    U(-CW / 2 + 0.002, CD / 2 + 0.0024, base + 0.0012),
+    U(-CW / 2 + 0.006, CD / 2 - 0.003, ty),                // into the mouth under the upper plate
+    U(-CW / 2 + 0.007, 0.004, ty), U(-CW / 2 + 0.006, -0.010, ty),
+    U(-CW / 2 + 0.004, -0.004, ty - 0.0004), U(-CW / 2 + 0.006, CD / 2 - 0.006, ty),   // the wrap, hidden
+    U(-CW / 2 + 0.0075, CD / 2 + 0.0008, base + 0.0020),  // out at the near corner, over the stack's edge
+    U(-CW / 2 + 0.011, CD / 2 + 0.0035, pageTop + 0.0007),
+    U(-CW / 2 + 0.030, CD / 2 + 0.0062, pageTop + 0.0007), U(0.004, CD / 2 + 0.0078, pageTop + 0.0007),
+    U(CW / 2 - 0.010, CD / 2 + 0.0070, pageTop + 0.0007),
+    D(920, 1150, pageTop + 0.0007), D(1000, 1118, pageTop + 0.0007), D(1080, 1100, pageTop + 0.0007),
+    D(1120, 1095, pageTop + 0.0007),
   ];
-  K.twine(R, tw);
+  K.twine(R, tw, { segments: 360 }); R.scene.traverse(o => { if (o.name === 'twine') o.castShadow = false; });
 
-  // contact: the page meets the steel, the stack meets the page
+  // contact: the sheets meet the steel, the stack and the clip meet the paper
   {
-    const d1 = AKT.contactShadow(R, page, { y: -0.0019, height: 0.008, blur: 2.4, darkness: 1.3, opacity: 0.7, pad: 1.15 });
+    const d1 = AKT.contactShadow(R, page, { y: -0.0019, height: 0.008, blur: 2.4, darkness: 1.6, opacity: 0.85, pad: 1.15 });
     d1.position.y = 0.00003; d1.material.polygonOffset = false;
-    const d2 = AKT.contactShadow(R, stack, { y: pageTop, height: 0.006, blur: 2.0, darkness: 1.5, opacity: 0.8, pad: 1.25 });
-    d2.position.y = pageTop + 0.00004; d2.material.polygonOffset = false;
-    const d3 = AKT.contactShadow(R, clip, { y: pageTop, height: 0.008, blur: 1.6, darkness: 1.4, opacity: 0.7, pad: 1.3 });
-    d3.position.y = pageTop + 0.00005; d3.material.polygonOffset = false;
+    const d0 = AKT.contactShadow(R, pA, { y: -0.0019, height: 0.008, blur: 2.4, darkness: 1.6, opacity: 0.85, pad: 1.15 });
+    d0.position.y = 0.00002; d0.material.polygonOffset = false;
+    // the decal cameras start above every sheet surface, so the paper's ripple never
+    // reads as an occluder (Phase 8: it printed as hatching round the stack)
+    const d2 = AKT.contactShadow(R, stack, { y: pageTop + 0.0002, height: 0.006, blur: 2.0, darkness: 1.5, opacity: 0.75, pad: 1.25 });
+    d2.position.y = pageTop - 0.0001; d2.material.polygonOffset = false;
+    const d3 = AKT.contactShadow(R, clip, { y: pageTop + 0.0002, height: 0.012, blur: 2.2, darkness: 2.2, opacity: 0.9, pad: 1.4 });
+    d3.position.y = pageTop - 0.00009; d3.material.polygonOffset = false;
   }
 
   /* ---------- the quote, on the page plane ---------- */
-  const ql = [QX0 - PX, QY0 - H / 2, QX1 - PX, QY1 - H / 2];
+  const ql = [QX0 - W / 2, QY0 - H / 2, QX1 - W / 2, QY1 - H / 2];
   K.onSheet(R, q, page.S, ql);
 
   const goldParts = []; clip.traverse(o => { if (o.isMesh && /^clipBody/.test(o.name)) goldParts.push(o); });

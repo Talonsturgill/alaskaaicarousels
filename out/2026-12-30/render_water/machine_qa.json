@@ -5,14 +5,11 @@
       "fails": [],
       "warns": [
         "tiny-text: 'COOK INLET LEASE DECISION, DECEMBER 30TH' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "worst-point contrast 3.9 on 'COOK INLET LEASE DECISION, DECEMBER 30TH' (box mean 4.0) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.9 on 'PASSIVE ACOUSTIC MONITORING' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "art touching glyphs (6% of the ring around 'PASSIVE ACOUSTIC MONITORING', spanning 29%) -- pixel critic verify the label is not crossed"
+        "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the hydrophone cage, bars and potted sensor': canvas 26.9 dE, page 46.5 dE, 100% of its rect is clear of opaque DOM",
-        "'the gold subsurface float, cut by the top edge': canvas 31.6 dE, page 33.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the hydrophone cage, bars and potted sensor': canvas 42.0 dE, page 53.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold subsurface float, cut by the top edge': canvas 46.4 dE, page 47.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head '1 comment.15 publications.One describes deep' fits 4/4 lines at 61px"
@@ -22,21 +19,21 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "the ground ends inside the picture: mesh 130 (footprint [0.6, 0.3]) runs out under 61 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.98 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "the ground ends inside the picture: mesh 61 (footprint [0.2, 0.2]) runs out under 77 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.99 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
         "tiny-text: 'CARD SIX, MARINE MAMMAL SCIENCE 42(3)' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATI' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MARINE MAMMAL SCIENCE 42(3), e70213' (font-size 17px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
-        "low contrast ~2.7 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (est.)",
-        "worst-point contrast 1.9 on 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPEC' (box mean 2.7) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 821,1079 219x50 (margin 80px)",
-        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 866,1133 168x38 (margin 80px)"
+        "a layer of light ends in mid-air: the light an additive (screen) drawImage painted stops at y 87 (its bottom edge) within a pixel (up to 0.226 of full just inside, nothing just outside), and the final picture shows a straight 28.1-level step for 44 design px (x 776 to 820). Light has no edge of its own. Make the layer span the frame, or feather its border to zero (multiply the ramp by a smoothstep over the last 150 px or more on every side that lands inside the frame), and re-render.",
+        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 842,1090 219x50 (margin 80px)",
+        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 888,1144 168x38 (margin 80px)",
+        "outside safe zone: 'OTHER AFFILIATIONS' at 887,1190 143x22 (margin 80px)"
       ],
       "motifs": [
-        "'the stainless cage bars at macro scale': canvas 48.5 dE, page 60.0 dE, 96% of its rect is clear of opaque DOM (div.tagmono stands on the rest)",
-        "'the recorder housing inside the cage, the focal point': canvas 51.5 dE, page 67.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the hydrophone element below the recorder': canvas 63.8 dE, page 69.9 dE, 96% of its rect is clear of opaque DOM (div#ctag.t stands on the rest)"
+        "'the stainless cage bars at macro scale': canvas 63.9 dE, page 65.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the recorder housing inside the cage, the focal point': canvas 53.9 dE, page 63.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the hydrophone element below the recorder': canvas 50.0 dE, page 68.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Card six describesdeep learning builtto hear' fits 3/3 lines at 79.5px"
@@ -44,7 +41,10 @@
     },
     {
       "file": "slide-05.html",
-      "fails": [],
+      "fails": [
+        "stale render, /home/user/alaskaaicarousels/out/2026-12-30/slides/slide-05.html (this slide's HTML) has been edited since slide-05.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa",
+        "stale render, assets/js/akchain.js (the shared asset it loads) has been edited since slide-05.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
+      ],
       "warns": [
         "tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
@@ -69,7 +69,7 @@
         "tiny-text: 'WHERE TO LOOK NEXT' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the whole mooring, small at 6 m, float to anchor': canvas 56.3 dE, page 56.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the whole mooring, small at 6 m, float to anchor': canvas 58.7 dE, page 61.1 dE, 96% of its rect is clear of opaque DOM (div#body.t stands on the rest)"
       ],
       "fits": [
         "head 'Watch the next finding,not this one.' fits 2/2 lines at 87.5px"
@@ -77,7 +77,9 @@
     },
     {
       "file": "slide-09.html",
-      "fails": [],
+      "fails": [
+        "stale render, /home/user/alaskaaicarousels/out/2026-12-30/slides/slide-09.html (this slide's HTML) has been edited since slide-09.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
+      ],
       "warns": [
         "tiny-text: 'RETAINED AND REVIEWED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
@@ -91,23 +93,13 @@
       ]
     }
   ],
-  "fails": 0,
-  "warns": 19,
-  "verdict": "WARN",
+  "fails": 3,
+  "warns": 16,
+  "verdict": "FAIL",
   "reuse": {
     "limit": 3,
     "recorded": 5,
-    "helpers": [
-      {
-        "call": "AKPOST.reserve",
-        "slides": [
-          4,
-          5,
-          8,
-          9
-        ]
-      }
-    ],
+    "helpers": [],
     "functions": []
   }
 }

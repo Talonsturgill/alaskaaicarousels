@@ -21,7 +21,7 @@
  "search_description": "Alaska DNR kept the 2027 Cook Inlet and Alaska Peninsula lease sales on existing findings after one ADF&G comment citing 15 publications.",
  "instagram_caption": "One timely ADF&G comment reached DNR before the Cook Inlet comment window closed October 23rd. It cited 15 publications, one a beluga paper describing a deep learning framework. On December 30th the 2027 lease sales stayed on the existing findings with no supplement. Should the next finding weigh that paper on its own?\n\n#CookInlet #BelugaWhales #AlaskaOilAndGas",
  "voice": false,
- "media_credits": null,
+ "media_credits": "Music \"As I Figure\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
  "slide_copy_corrections": [
   {
    "slide": 1,
@@ -57,6 +57,20 @@
    "was": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the deep learning paper among them, are on file to be reviewed.",
    "now": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.",
    "why": "'The deep learning paper' labels the publication as deep learning. This uses the caption's phrasing instead. The body is 44 words, and 50 counting the headline, which is the top of the budget. S01-C08, C10, C13, C14, C15."
+  },
+  {
+   "slide": 8,
+   "field": "body",
+   "was": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.",
+   "now": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications are on file to be reviewed.",
+   "why": "Phase 8 round 1, flow critic rhythm finding: deletion only, the clause 04 already carries is cut so 08 is the deep quiet frame. 34 words. S01-C10 leaves 08's claim ids; no new claim."
+  },
+  {
+   "slide": 5,
+   "field": "headline",
+   "was": "The paper's title calls them endangered.\nIts title sets them in complex soundscapes.",
+   "now": "That framework listens for endangered belugas\nin the inlet these lease sales cover.\nHere is how the state answered the comment.",
+   "why": "Phase 8 round 1, flow critic: 05 was a non-beat (the title twice, no link) and the predicted bail point. The new line pays 04 (the framework it describes listens for belugas) and opens the loop 06 closes (how the state answered). The framework listens, never the paper. Nothing says DNR judged, rejected or picked out the paper. S01-C01, C09, C10."
   }
  ],
  "aftercare": [
@@ -163,7 +177,8 @@
    "claim_ids": [
     "S01-C06",
     "S01-C07",
-    "S01-C08"
+    "S01-C08",
+    "S01-C09"
    ]
   },
   {
@@ -192,7 +207,7 @@
    "n": 5,
    "beat": "breather",
    "kicker": "",
-   "headline": "The paper's title calls them endangered.\nIts title sets them in complex soundscapes.",
+   "headline": "That framework listens for endangered belugas\nin the inlet these lease sales cover.\nHere is how the state answered the comment.",
    "body": "",
    "labels": [
     "MOUNT SUSITNA",
@@ -201,7 +216,9 @@
     "alaskaaihq.com"
    ],
    "claim_ids": [
-    "S01-C09"
+    "S01-C01",
+    "S01-C09",
+    "S01-C10"
    ]
   },
   {
@@ -262,7 +279,7 @@
    "beat": "synthesis",
    "kicker": "WHERE TO LOOK NEXT",
    "headline": "Watch the next finding,\nnot this one.",
-   "body": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.",
+   "body": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications are on file to be reviewed.",
    "labels": [
     "08 / 09",
     "61°13'N 149°54'W",
@@ -270,7 +287,6 @@
    ],
    "claim_ids": [
     "S01-C08",
-    "S01-C10",
     "S01-C13",
     "S01-C14",
     "S01-C15"

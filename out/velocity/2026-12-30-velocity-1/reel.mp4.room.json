@@ -1,0 +1,83 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
+ "sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2",
+ "voice_only_sha256": "b841487ec7ec96e84ee4f97f0e4d2f26043cd6fd5f4553f6c4d6b2805ca3df96",
+ "voice_only": "out/velocity/2026-12-30-velocity-1/reel_voiceonly.mp4",
+ "square_sha256": "35c4c818422fbf32952d2add7af36c1abe944cbd8a5eec522188abf07c926454",
+ "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
+ "plan_sha": "a23c1c31d35f8c9054f64f840c18713f3ebde9aa18d5380800da21b68404bcd5",
+ "voice_sha": "47f7cc262f13d486f97c21675b3c78b34d1c486cb9cf6a06b16df83cab19a481",
+ "total": 78,
+ "bar": 85,
+ "hard_fails": [
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.989,
+ "fixes": [
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: The UNMEASURED GROUND text is wider than its plate. The U starts near x 108, left of the plate edge at x 120 and of the x 120 safe line, and the D runs past the plate's right edge",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: 18 is the hook's key number, but the 18 FIELD TEAMS plate sets it at about 45 px cap height (y 385 to 430), about 62 px type, under the 90 px floor for key numbers",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (0.0 to 3.0s says only 'Eighteen field teams measured how wet the ground is in'. Q1 is barely answered, Q2 fails: nothing in the first 3s says why an Alaskan should care (no stake, no consequence), and 'Alaska' starts at 3.07s. Q3: no question is opened. Satellites, the subject of hook_question, first appear at 17.3s. Frame 0 (judge_r2/reel/t000.png) is a dark silhouette on muted green with the 18 FIELD TEAMS plate still fading in. It reads, but it won't stop a thumb)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (plan beats b4 link_to_next 'AND THEN': line 5 opens 'And now' at 19.33s)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (No line says who gains or loses. plan stake.words is 'the ground'. The payoff l6 at 25.4s says maps 'can be checked against people' but never names anyone in Alaska who is better or worse off)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, it passes only barely, on the burned captions. At 2.5 to 8.9s (t006, t009, t013, t017) the flags are small white triangles on green blobs, and ONE FLAG, ONE TEAM is up only about 0.6s (t010 5.25s, gone by t011 5.75s). No one affected is ever shown)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "j_l_cuts",
+   "problem": "judge: no on J or L cuts at scene changes (Scene changes put the picture first with nothing carried. The cut at 14.52s comes before l4 at 14.65s, 18.92s before l5 at 19.33s, and 25.32s before l6 at 25.4s, with only a 0.04s tail at 18.92s. No effect or voice leads into a scene. Only the continuous bed bridges them)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-31T09:04:05Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-30-velocity-1/reel.mp4",
+  "sha256": "0baf5289b50a5060f8d1a7b53c23ccedc62244429ab7fda53b1a5ce8bd403be2",
+  "voice_only": "out/velocity/2026-12-30-velocity-1/reel_voiceonly.mp4",
+  "voice_only_sha256": "b841487ec7ec96e84ee4f97f0e4d2f26043cd6fd5f4553f6c4d6b2805ca3df96",
+  "square": "out/velocity/2026-12-30-velocity-1/reel_square.mp4",
+  "square_sha256": "35c4c818422fbf32952d2add7af36c1abe944cbd8a5eec522188abf07c926454",
+  "total": 78,
+  "hard_fails": [
+   "T4",
+   "T5"
+  ]
+ },
+ "next": "passed",
+ "state": "/home/user/velocity-worktree/out/2026-12-30-velocity-1/room/state.json"
+}

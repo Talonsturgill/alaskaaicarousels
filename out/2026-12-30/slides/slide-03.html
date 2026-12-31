@@ -129,7 +129,8 @@ window.renderReady = (async () => {
   for (const zz of [OD / 2 - 0.0012, OD / 2 - WT + 0.0012, -OD / 2 + 0.0012, -OD / 2 + WT - 0.0012]) arris(OW, 0, zz);
   for (const xx of [-OW / 2 + 0.0012, -OW / 2 + WT - 0.0012, OW / 2 - 0.0012, OW / 2 - WT + 0.0012]) arris(OD, xx, 0, Math.PI / 2);
   // the brass label holder and finger pull on the near rail's face
-  const brass = new THREE.MeshStandardMaterial({ color: 0xB8924E, metalness: 0.9, roughness: 0.32, envMapIntensity: 1.2 });
+  // Phase 8: nickel, not brass, so card six's pin head is the only warm metal in the drawer
+  const brass = new THREE.MeshStandardMaterial({ color: 0xA9ADAD, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.1 });
   const holder = new THREE.Group();
   const frameW = 0.07, frameH = 0.026;
   for (const [w, h, x, y] of [[frameW, 0.002, 0, frameH / 2], [frameW, 0.002, 0, -frameH / 2], [0.002, frameH, -frameW / 2, 0], [0.002, frameH, frameW / 2, 0]]) {
@@ -181,7 +182,7 @@ window.renderReady = (async () => {
   const steel = new THREE.MeshStandardMaterial({ color: 0xC9CDCD, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.4 });
   const gold = new THREE.MeshStandardMaterial({ map: K.inkMap('#FFC72C'), color: 0xFFFFFF, metalness: 0.35, roughness: 0.3, envMapIntensity: 1.0 });
   const cards = [];
-  const LIFT6 = 0.006;                                  // card six rides 6 mm up its pin
+  const LIFT6 = 0.010;                                  // card six rides 10 mm up its pin (Phase 8: was 6, did not read)
   for (let i = 0; i < 15; i++) {
     const r = Math.floor(i / 5), c = i % 5;
     const cx = -IW / 2 + pitchX + CW / 2 + c * (CW + pitchX);
@@ -194,7 +195,12 @@ window.renderReady = (async () => {
       g.strokeRect(0.0035 * s, 0.0035 * s, (CW - 0.007) * s, (CH - 0.007) * s);
       g.lineWidth = 1; g.strokeRect(0.0048 * s, 0.0048 * s, (CW - 0.0096) * s, (CH - 0.0096) * s);
       // a catalogue number, greeked, bottom right
-      K.greek(fc, { seed: 14930 + i, x: CW - 0.022, y: CH - 0.0075, w: 0.014, lines: 1, xh: 0.0013, ragLast: false, ink: 'rgba(42,38,34,0.5)' }); }
+      K.greek(fc, { seed: 14930 + i, x: CW - 0.022, y: CH - 0.0075, w: 0.014, lines: 1, xh: 0.0013, ragLast: false, ink: 'rgba(42,38,34,0.5)' });
+      if (six) {
+        // the gold head's own cast on card six's face, thrown down and right, away from the window
+        g.save(); g.filter = 'blur(' + (0.0016 * s) + 'px)'; g.fillStyle = 'rgba(40,26,10,0.42)';
+        g.beginPath(); g.ellipse((CW / 2 + 0.0042) * s, (0.0075 + 0.0046) * s, 0.0052 * s, 0.0040 * s, 0.5, 0, 7); g.fill(); g.restore();
+      } }
     const m = new THREE.Mesh(cardGeo, K.cardMaterials(fc, { tooth }));
     const y = CORK_Y + (six ? LIFT6 : 0.00005);
     m.position.set(cx, y, cz); m.rotation.y = rot;
@@ -203,18 +209,19 @@ window.renderReady = (async () => {
     // the pin: 0.45 mm shank through the card's top centre into the cork, a 3 mm head
     const pz = -CH / 2 + 0.0075;
     const pw = [cx + Math.sin(rot) * pz, cz + Math.cos(rot) * pz];
-    const headY = y + CT + (six ? 0.0042 : 0.0032);
+    const headY = y + CT + (six ? 0.0062 : 0.0032);
     const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.00023, 0.00023, headY - CORK_Y + 0.003, 10), steel);
     shank.position.set(pw[0], (headY + CORK_Y - 0.003) / 2, pw[1]); drawer.add(shank);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(six ? 0.0032 : 0.0022, 28, 20), six ? gold : steel);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(six ? 0.0056 : 0.0022, 40, 28), six ? gold : steel);   // Phase 8: an 11 mm gold head, 8 px at the thumb
     head.position.set(pw[0], headY, pw[1]); drawer.add(head);
     cards.push({ m, cx, cz, rot, y, six, head, pin: pw });
     // contact occlusion of each card on the cork (card six's comes from the window's own cast, it is 6 mm up)
     const ox = (cx + IW / 2) * corkPPM, oz = (cz + ID / 2) * corkPPM;
-    cg.save(); cg.translate(ox + 0.0009 * corkPPM, oz + 0.0012 * corkPPM); cg.rotate(-rot);
-    cg.filter = 'blur(' + (six ? 0.006 : 0.0014) * corkPPM + 'px)';
-    cg.fillStyle = six ? 'rgba(25,14,6,0.22)' : 'rgba(25,14,6,0.55)';
-    const gw = six ? 0.004 : 0.0012;
+    const sOff = six ? LIFT6 / Math.tan(38 * Math.PI / 180) * 0.7071 : 0;   // the lifted card's cast falls 9 mm right and 9 mm near
+    cg.save(); cg.translate(ox + (0.0009 + sOff) * corkPPM, oz + (0.0012 + sOff) * corkPPM); cg.rotate(-rot);
+    cg.filter = 'blur(' + (six ? 0.0032 : 0.0014) * corkPPM + 'px)';
+    cg.fillStyle = six ? 'rgba(25,14,6,0.50)' : 'rgba(25,14,6,0.55)';
+    const gw = six ? 0.0015 : 0.0012;
     cg.fillRect(-(CW / 2 + gw) * corkPPM, -(CH / 2 + gw) * corkPPM, (CW + 2 * gw) * corkPPM, (CH + 2 * gw) * corkPPM);
     cg.restore();
     // and the pinhole's dark ring in the cork
@@ -225,25 +232,48 @@ window.renderReady = (async () => {
   drawer.position.set(DC[0], 0, DC[2]);
   AKT.add(R, drawer);
 
-  /* ---------- the twine: over the left rail at y 1010, a turn round card six's shank, along the floor under row 3, out right at y 1120 ---------- */
+  /* ---------- the twine (Phase 8): in at the left edge at y 1010 on the desk, over the left
+     rail, down the gutter inside the left wall, onto card six's top margin and one turn round its
+     pin's shank under the gold head; off the card's right edge, down the gap between columns 1 and
+     2, along the cork floor under row 3, clear of every card, up the right rail and out at y 1120 ---------- */
   const six = cards[5];
   const wx = DC[0] + six.pin[0], wz = DC[2] + six.pin[1];
-  const lowY = CORK_Y + 0.0007;
-  const enter = K.screenToDesk(R, -30, 1010, OH + 0.0007);
-  const nearZ = DC[2] + ID / 2 - pitchZ * 0.45;          // the gap between row 3 and the near rail
-  const tw = [enter, [DC[0] - OW / 2 - 0.004, OH + 0.0009, enter[2] + (wz - enter[2]) * 0.2],
-    [DC[0] - OW / 2 + WT / 2, OH + 0.0012, wz - 0.004], [DC[0] - OW / 2 + WT + 0.004, OH - 0.012, wz - 0.002],
-    [DC[0] - OW / 2 + WT + 0.010, lowY + 0.0015, wz - 0.001],
-    [wx - 0.0018, CORK_Y + 0.0025, wz - 0.0008], [wx, CORK_Y + 0.0028, wz - 0.0019], [wx + 0.0018, CORK_Y + 0.0025, wz - 0.0004],
-    [wx + 0.0008, CORK_Y + 0.0020, wz + 0.0017], [wx - 0.0012, CORK_Y + 0.0012, wz + 0.012],
-    [wx - 0.004, lowY, wz + 0.028], [DC[0] - IW / 2 + 0.030, lowY, nearZ - 0.004],
-    [DC[0] - 0.05, lowY, nearZ + 0.0015], [DC[0] + 0.12, lowY, nearZ - 0.001],
-    [DC[0] + IW / 2 - 0.004, lowY + 0.001, nearZ + 0.002], [DC[0] + IW / 2 + 0.002, OH - 0.010, nearZ + 0.004],
-    [DC[0] + OW / 2 - WT / 2, OH + 0.0012, nearZ + 0.006], K.screenToDesk(R, 1110, 1120, OH + 0.0007)];
-  K.twine(R, tw, { segments: 360 });
+  const lowY = CORK_Y + 0.0007, cardTop = six.y + CT + 0.0007;
+  const Dk = (sx, sy, y) => K.screenToDesk(R, sx, sy, y);
+  const xL = DC[0] - OW / 2, xLi = DC[0] - IW / 2;                 // the left rail's outer and inner faces
+  const xC = DC[0] - IW / 2 + pitchX + CW + pitchX / 2;             // the gap between columns 1 and 2
+  const nearZ = DC[2] + ID / 2 - pitchZ * 0.42;                     // the floor gap between row 3 and the near rail
+  const six0 = DC[0] + six.cx - CW / 2, six1 = DC[0] + six.cx + CW / 2;
+  const colGap = (k) => DC[0] - IW / 2 + k * (CW + pitchX) + pitchX / 2;   // the gap after column k
+  const rowGap = (k) => DC[2] - ID / 2 + k * (CH + pitchZ) + pitchZ / 2;   // the gap after row k
+  const enter = Dk(-40, 1010, 0.0007), zE = enter[2];
+  // the floor run under row 3 crosses the frame's right edge at y 1136, just clear of the USFWS
+  // card's near edge (the seam asks 1120; the card's foot sits at 1128 there, so the strand holds 8 px off it)
+  const zX = Dk(1080, 1136, CORK_Y + 0.0007)[2], exitR = [DC[0] + OW / 2 + 0.03, 0.0007, zX + 0.002];
+  const xR = DC[0] + OW / 2, xRi = DC[0] + IW / 2;
+  const tw = [enter, [xL - 0.012, 0.0007, zE], [xL - 0.0014, 0.0016, zE - 0.0004],             // up the rail's outer face
+    [xL - 0.0008, OH * 0.5, zE - 0.0008], [xL - 0.0005, OH + 0.0004, zE - 0.0012],
+    [xL + WT * 0.5, OH + 0.0009, zE - 0.0016], [xLi + 0.0005, OH + 0.0003, zE - 0.002],         // over the top
+    [xLi + 0.0008, OH * 0.55, zE - 0.0024], [xLi + 0.0012, lowY + 0.0008, zE - 0.0028],         // down the inner face
+    [xLi + 0.006, lowY, zE - 0.007], [six0 - 0.010, lowY, wz + 0.012], [six0 - 0.004, lowY + 0.0008, wz + 0.002],
+    [six0 - 0.0006, cardTop - 0.002, wz - 0.0002], [six0 + 0.001, cardTop + 0.0002, wz - 0.0006],   // up onto card six's top margin
+    [wx - 0.009, cardTop, wz - 0.0004], [wx - 0.0022, cardTop + 0.0012, wz - 0.0006],
+    [wx, cardTop + 0.0024, wz - 0.0020], [wx + 0.0022, cardTop + 0.0016, wz - 0.0002],          // the turn round the shank
+    [wx + 0.0006, cardTop + 0.0006, wz + 0.0018], [wx + 0.006, cardTop, wz + 0.0012],
+    [six1 - 0.003, cardTop, wz + 0.0008], [six1 + 0.0008, cardTop - 0.0015, wz + 0.0012],
+    [colGap(1) - 0.002, lowY + 0.0015, wz + 0.004], [colGap(1), lowY, wz + 0.014],              // down the gap after column 1
+    [colGap(1) + 0.0006, lowY, rowGap(1) + 0.022], [colGap(1) + 0.004, lowY, rowGap(2) - 0.0015],
+    [colGap(1) + 0.016, lowY, rowGap(2) + 0.0008], [DC[0] - 0.02, lowY, rowGap(2) - 0.0006],    // along the gap between rows 2 and 3
+    [DC[0] + 0.07, lowY, rowGap(2) + 0.0009], [colGap(4) - 0.014, lowY, rowGap(2) - 0.0004],
+    [colGap(4) - 0.002, lowY, rowGap(2) + 0.004], [colGap(4), lowY, rowGap(2) + 0.030],          // down the gap after column 4
+    [colGap(4) + 0.002, lowY, zX - 0.004], [colGap(4) + 0.012, lowY, zX + 0.0006],
+    [xRi - 0.008, lowY, zX + 0.0004], [xRi - 0.0012, lowY + 0.001, zX],                          // to the right wall
+    [xRi - 0.0006, OH * 0.55, zX - 0.0004], [xRi - 0.0004, OH + 0.0003, zX - 0.0006],
+    [xR - WT * 0.5, OH + 0.0009, zX - 0.0006], [xR + 0.0008, OH * 0.5, zX], [xR + 0.010, 0.0007, zX + 0.001], exitR];
+  K.twine(R, tw, { segments: 480, r: 0.0010 });
 
   // the drawer meets the steel desk: a soft cast round its foot, laid under it
-  const dcl = AKT.contactShadow(R, drawer, { y: -0.0019, height: 0.03, blur: 3.0, darkness: 1.3, opacity: 0.8, pad: 1.12 });
+  const dcl = AKT.contactShadow(R, drawer, { y: -0.0019, height: 0.03, blur: 2.6, darkness: 2.0, opacity: 0.92, pad: 1.12 });
   dcl.position.y = 0.00003; dcl.material.polygonOffset = false;
 
   /* ---------- the labels on the cards ---------- */
@@ -256,7 +286,17 @@ window.renderReady = (async () => {
     const top = c.y + CT + 0.00003;
     const loc = [[-CW / 2 + 0.006, -CH / 2 + 0.014], [CW / 2 - 0.006, -CH / 2 + 0.014], [CW / 2 - 0.006, CH / 2 - 0.009], [-CW / 2 + 0.006, CH / 2 - 0.009]];
     const world = loc.map(p => [DC[0] + c.cx + p[0] * Math.cos(c.rot) + p[1] * Math.sin(c.rot), top, DC[2] + c.cz - p[0] * Math.sin(c.rot) + p[1] * Math.cos(c.rot)]);
-    K.onQuad(R, el, world);
+    // Phase 8: the projected quad gives the label its centre, its turn and its size, but never
+    // its shear, which set column 1 as a faux italic: translate, rotate and scale only
+    const q = world.map(p => { const v = AKT.projectPoint(R, p[0], p[1], p[2]); return [v.x, v.y]; });
+    const cxq = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cyq = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+    const ang = Math.atan2((q[1][1] - q[0][1]) + (q[2][1] - q[3][1]), (q[1][0] - q[0][0]) + (q[2][0] - q[3][0]));
+    const wq = (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1])) / 2;
+    const mt = [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], mb = [(q[3][0] + q[2][0]) / 2, (q[3][1] + q[2][1]) / 2];
+    const hq = Math.abs((mb[0] - mt[0]) * -Math.sin(ang) + (mb[1] - mt[1]) * Math.cos(ang));
+    const ew = el.offsetWidth, eh = el.offsetHeight;
+    el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px'; el.style.transformOrigin = '0 0';
+    el.style.transform = 'translate(' + cxq.toFixed(2) + 'px,' + cyq.toFixed(2) + 'px) rotate(' + ang.toFixed(5) + 'rad) scale(' + (wq / ew).toFixed(5) + ',' + (hq / eh).toFixed(5) + ') translate(' + (-ew / 2) + 'px,' + (-eh / 2) + 'px)';
   });
 
   const hb = AKT.screenBox(R, six.head, { pad: 5 });

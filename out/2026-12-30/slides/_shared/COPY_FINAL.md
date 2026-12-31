@@ -8,7 +8,8 @@ Changed from the storyboard's first lock (copywriter + fact-checker correction, 
 - 04 headline: `Card six describes` / `deep learning built` / `to hear belugas.` (was `Card six is` / `deep learning, built` / ...).
 - 04 body last sentence: `DNR's decision never uses the words "AI" or "deep learning."` (was `The words "AI" and "deep learning" appear nowhere in DNR's decision.`).
 - 05 line 2: `Its title sets them in complex soundscapes.` (was `Its listening is built for complex soundscapes.`).
-- 08 body: `the beluga paper describing a deep learning framework among them` (was `the deep learning paper among them`).
+- 08 body: `the beluga paper describing a deep learning framework among them` (was `the deep learning paper among them`). Phase 8 round 1: that clause is cut (flow critic), the body now ends `the 15 publications are on file to be reviewed.`
+- 05 headline, Phase 8 round 1 (flow critic, non-beat): `That framework listens for endangered belugas` / `in the inlet these lease sales cover.` / `Here is how the state answered the comment.` (S01-C01, C09, C10). The framework listens, never the paper.
 Never print that the paper, card or publication IS deep learning or listens.
 
 ## Slide 01 (cover)
@@ -78,13 +79,14 @@ Never print that the paper, card or publication IS deep learning or listens.
 - claims: S01-C09, S01-C10, S01-C11, S01-C18
 
 ## Slide 05 (breather)
-- headline line 1: `The paper's title calls them endangered.`
-- headline line 2: `Its title sets them in complex soundscapes.`
+- headline line 1: `That framework listens for endangered belugas`
+- headline line 2: `in the inlet these lease sales cover.`
+- headline line 3: `Here is how the state answered the comment.`
 - label: `MOUNT SUSITNA`
 - label: `05 / 09`
 - label: `61°13'N 149°54'W`
 - label: `alaskaaihq.com`
-- claims: S01-C09
+- claims: S01-C01, S01-C09, S01-C10
 
 ## Slide 06 (answer)
 - kicker: `THE DIRECTOR'S RESPONSE`
@@ -125,7 +127,7 @@ Never print that the paper, card or publication IS deep learning or listens.
 - kicker: `WHERE TO LOOK NEXT`
 - headline line 1: `Watch the next finding,`
 - headline line 2: `not this one.`
-- body: `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.`
+- body: `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications are on file to be reviewed.`
 - label: `08 / 09`
 - label: `61°13'N 149°54'W`
 - label: `alaskaaihq.com`

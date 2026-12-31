@@ -57,12 +57,12 @@ html,body{background:#4A4238}
 <div class="t disp" id="head" data-copy="headline">Card six describes<br>deep learning built<br>to hear belugas.</div>
 <div class="t body" id="body" data-copy="body">Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words "AI" or "deep learning."</div>
 <div class="t mon" id="note" data-copy="note">ILLUSTRATIVE HYDROPHONE MOORING,<br>NO SPECIFIC STATION</div>
-<div class="t" id="ctag">
+<div id="tagclip" style="position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:clip;z-index:5;pointer-events:none"><div class="t" id="ctag">
   <div class="tagmono cite" data-copy="tag_citation">MARINE MAMMAL SCIENCE<br>42(3), e70213</div>
   <svg id="ticks" width="40" height="80" style="top:66px"></svg>
   <div class="leg" style="top:64px;left:90px" data-copy="tag_legend_a">MICROSOFT AI FOR GOOD<br>RESEARCH LAB, REDMOND</div>
   <div class="leg" style="top:110px;left:90px" data-copy="tag_legend_b">OTHER AFFILIATIONS</div>
-</div>
+</div></div>
 <div class="fx" data-decorative><div class="abs mon counter">04 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
@@ -100,15 +100,22 @@ window.renderReady = (async () => {
   const art = $('art'), cx = art.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const rnd = AK.rng(SEED);
-  const bg = cx.createLinearGradient(0, 0, 0, 1350);
-  bg.addColorStop(0, '#5C5245'); bg.addColorStop(0.45, '#4C4439'); bg.addColorStop(0.62, '#433B32'); bg.addColorStop(1, '#3B352D');
-  cx.fillStyle = bg; cx.fillRect(0, 0, 1080, 1350);
+  let HZ = [0x3B, 0x35, 0x2D];
+  const rgb = (c, k) => 'rgb(' + c.map(v => Math.round(Math.max(0, Math.min(255, v * (k || 1))))).join(',') + ')';
+  // the water, painted once the floor's own far colour is measured, so the
+  // ground meets the fogged floor at its far edge in one tone (round 1: a
+  // horizon seam printed behind body lines 6 and 7)
+  const paintWater = (g) => {
+    const bg = g.createLinearGradient(0, 0, 0, 1350);
+    bg.addColorStop(0, rgb(HZ, 1.10)); bg.addColorStop(0.30, rgb(HZ, 1.04)); bg.addColorStop(0.555, rgb(HZ)); bg.addColorStop(1, rgb(HZ, 0.88));
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+  };
 
   // particles BEHIND the focal plane: soft, large, defocused, dim
-  const textRects = [[60, 90, 560, 840], [60, 1160, 480, 70]];
+  const textRects = [[60, 90, 560, 830], [60, 1160, 480, 70]];
   const clear = (x, y, r) => !textRects.some(k => x > k[0] - r - 28 && x < k[0] + k[2] + r + 28 && y > k[1] - r - 28 && y < k[1] + k[3] + r + 28);
 
-  let shot = { ok: false };
+  let shot = { ok: false }, floatMask = null;
   const motifs = [];
   if (AKT.webglOK()) {
     const W = CH.init(THREE, AKT);
@@ -117,7 +124,10 @@ window.renderReady = (async () => {
     R.renderer.setClearColor(0x000000, 0);
     R.scene.fog = new THREE.FogExp2(new THREE.Color('#3F382F'), CH.FOG_DENSITY);
     W.waterEnv(R, { intensity: 1.05, window: 3.6 });
-    AKT.frame(R, { from: [0, 1.35, 1.15], look: [0, 1.35, -10], fov: 40 });
+    // camera at 1.30 m (round 1: 1.35 hid the shackle behind the tag and
+    // filled the top third with the float): the float is a cap cut by the
+    // top edge, the cage centre at y 594, the shackle clear at y 1030
+    AKT.frame(R, { from: [0, 1.30, 1.15], look: [0, 1.30, -10], fov: 40 });
     R.camera.far = 60; R.camera.updateProjectionMatrix();
     const key = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 2.3);
     key.position.set(-2.4, 8, 3.0); key.target.position.set(0.155, 1.3, 0);
@@ -137,16 +147,24 @@ window.renderReady = (async () => {
     M.group.position.set(0.155, 0, 0);
     M.group.rotation.y = -0.25;
     R.scene.add(M.group);
-    [M.parts.float, M.parts.floatCap].forEach(o => o && o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#FFC72C'); m.material.emissiveIntensity = 0.32; } }));
 
-    // the twine, under tension, from off the left edge to the line just
-    // below the shackle, and on out to the right edge behind the tag
+    // the twine, under tension, in from off the left edge at y 1136 (the seam
+    // with 03's exit), nearer the lens there and receding to a knot on the line
+    // just below the shackle, then on behind the tag and out at y 1150
     const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
-    const inW = W.unproject(R, -20, 1120, 1.4), outW = W.unproject(R, 1110, 1150, 1.25);
-    const knot = new THREE.Vector3(0.155 - 0.006, 1.082, 0.03);
-    R.scene.add(AKT.tube([[inW.x, inW.y, inW.z], [(inW.x + knot.x) / 2, (inW.y + knot.y) / 2 - 0.004, (inW.z + knot.z) / 2], [knot.x, knot.y, knot.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
-    R.scene.add(AKT.tube([[knot.x, knot.y, knot.z], [knot.x + 0.02, knot.y - 0.004, knot.z + 0.01], [outW.x, outW.y, outW.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
-    // the citation tag, tied to the shackle's bow, hanging off to the right
+    const inW = W.unproject(R, -20, 1136, 0.72), outW = W.unproject(R, 1110, 1150, 1.05);
+    const knot = new THREE.Vector3(0.155 - 0.006, 1.036, 0.03);
+    const mid = inW.clone().lerp(knot, 0.5); mid.y -= 0.022;   // a little slack: twine, not a rule
+    R.scene.add(AKT.tube([[inW.x, inW.y, inW.z], [mid.x, mid.y, mid.z], [knot.x, knot.y, knot.z]], 0.0011, twMat, { segments: 80, radial: 8 }));
+    R.scene.add(AKT.tube([[knot.x, knot.y, knot.z], [knot.x + 0.03, knot.y - 0.006, knot.z + 0.02], [outW.x, outW.y, outW.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
+    // a two-turn wrap at the knot, so the tie reads
+    for (const dy of [0.003, -0.003]) {
+      const w = new THREE.Mesh(new THREE.TorusGeometry(0.0135, 0.0012, 8, 30), twMat);
+      w.rotation.x = Math.PI / 2; w.position.set(0.155, knot.y + dy, 0); R.scene.add(w);
+    }
+    // the citation tag, hung from the shackle pin to the right of the axis,
+    // its top under the shackle so the bow and pin show clear above it, its
+    // right corner cut by the frame edge (the edge-tease)
     const TW = 280 / 1874, TH = 170 / 1874, chm = 0.016;
     const shape = [[0, chm], [chm, 0], [TW, 0], [TW, TH], [chm, TH], [0, TH - chm]].map(p => [p[0], p[1] - TH / 2]);
     const tagG = new THREE.Group();
@@ -155,17 +173,27 @@ window.renderReady = (async () => {
     patch.position.set(0.0107, 0, 0.0018); tagG.add(patch);
     const eye = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0018, 10, 28), new THREE.MeshStandardMaterial({ color: new THREE.Color('#9A8F7A'), metalness: 0.5, roughness: 0.4 }));
     eye.position.set(0.0107, 0, 0.0022); tagG.add(eye);
-    tagG.position.set(0.1254, 1.097, 0.16); tagG.rotation.set(0.0, -0.06, -0.03);
+    tagG.position.set(0.137, 1.041, 0.16); tagG.rotation.set(0.0, -0.06, -0.03);
     R.scene.add(tagG); tagG.updateMatrixWorld(true);
     const eyeW = new THREE.Vector3(0.0107, 0, 0.002).applyMatrix4(tagG.matrixWorld);
-    R.scene.add(AKT.tube([[0.155, 1.075, 0.02], [0.15, 1.08, 0.09], [eyeW.x, eyeW.y + 0.004, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0011, twMat, { segments: 30, radial: 8 }));
+    R.scene.add(AKT.tube([[0.155, 1.098, 0.03], [0.17, 1.09, 0.09], [eyeW.x - 0.004, eyeW.y + 0.008, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0011, twMat, { segments: 30, radial: 8 }));
     R.scene.traverse(m => { if (m.isMesh) { m.castShadow = m.name !== 'silt'; m.receiveShadow = true; } });
 
     // pass 1: the floor alone, thrown out of focus behind the hardware
     M.group.visible = false; tagG.visible = false;
     R.scene.children.forEach(c => { if (c.isMesh && c !== FL) c.visible = false; });
     let s1 = await AKT.snapshot(R);
-    if (s1.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.filter = 'blur(9px)'; cx.drawImage(glc, 0, 0); cx.restore(); }
+    const hz = s1.ok ? CH.sampleRGB(glc, 20, 752, 400, 760, 2) : null;
+    if (hz) HZ = hz;
+    paintWater(cx);
+    if (s1.ok) {
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.filter = 'blur(9px)'; cx.globalAlpha = 0.8; cx.drawImage(glc, 0, 0); cx.restore();
+      // the far floor goes into the water before it reaches the type's band
+      const ff = cx.createLinearGradient(0, 700, 0, 1010);
+      ff.addColorStop(0, 'rgba(' + HZ.join(',') + ',1)'); ff.addColorStop(0.25, 'rgba(' + HZ.join(',') + ',0.85)');
+      ff.addColorStop(0.6, 'rgba(' + HZ.join(',') + ',0.35)'); ff.addColorStop(1, 'rgba(' + HZ.join(',') + ',0)');
+      cx.fillStyle = ff; cx.fillRect(0, 700, 1080, 310);
+    }
     for (let i = 0; i < 90; i++) {
       const x = rnd() * 1080, y = rnd() * 1300, r = 5 + rnd() * 9;
       if (!clear(x, y, r)) continue;
@@ -179,8 +207,11 @@ window.renderReady = (async () => {
     shot = await AKT.snapshot(R);
     if (shot.ok) {
       cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore();
+      floatMask = W.maskOf(R, [M.parts.float]);
       const corner = (u, v) => { const p = new THREE.Vector3(u * TW, (0.5 - v) * TH, 0.002).applyMatrix4(tagG.matrixWorld); const s = AKT.projectPoint(R, p.x, p.y, p.z); return [s.x, s.y]; };
-      $('ctag').style.transform = CH.matrix3d(280, 170, [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]);
+      const tq = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)];
+      $('ctag').style.transform = CH.matrix3d(280, 170, tq);
+      window.__tagQuad = tq;
       const cage = AKT.screenBox(R, M.parts.bars, { pad: 4 });
       const sen = AKT.screenBox(R, M.parts.sensor, { pad: 2 });
       const fl = AKT.screenBox(R, M.parts.float, { pad: 0 });
@@ -192,8 +223,9 @@ window.renderReady = (async () => {
     }
   }
   if (!shot.ok) {
+    paintWater(cx);
     // DESIGNED CANVAS FALLBACK: the cage as lit 2D bars around the sensor
-    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.arc(790, -131, 323, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.arc(790, -212, 323, 0, Math.PI * 2); cx.fill();
     for (let i = 0; i < 8; i++) {
       const x = 650 + i * 40, g = cx.createLinearGradient(x - 4, 0, x + 4, 0);
       g.addColorStop(0, '#C9CCCC'); g.addColorStop(1, '#4E5354');
@@ -209,6 +241,18 @@ window.renderReady = (async () => {
     cx.fillStyle = 'rgba(222,206,172,0.07)'; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
   }
   cx.restore();
+  // the near silt in the lower band, between the lens and the cage: a
+  // dozen motes at 6 to 9 px, thrown wide out of focus (round 1: the band
+  // under the body was an eventless blur)
+  const nr = AK.rng(SEED + 11);
+  for (let i = 0; i < 16; i++) {
+    const x = 30 + nr() * 580, y = 945 + nr() * 190, r = 6 + nr() * 4;
+    if (!clear(x, y, r + 6)) continue;
+    const g = cx.createRadialGradient(x, y, 0, x, y, r);
+    const a = 0.10 + nr() * 0.10;
+    g.addColorStop(0, 'rgba(226,210,176,' + a.toFixed(3) + ')'); g.addColorStop(0.7, 'rgba(226,210,176,' + (a * 0.8).toFixed(3) + ')'); g.addColorStop(1, 'rgba(226,210,176,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+  }
   // and the sharp ones on the focal plane, fine as dust
   for (let i = 0; i < 150; i++) {
     const x = 600 + rnd() * 480, y = rnd() * 1300, r = 0.5 + rnd() * 1.1;
@@ -218,22 +262,49 @@ window.renderReady = (async () => {
   }
   // the footer band: the release falls out of the down-welling into shade at
   // the frame's foot, so the fixtures read on one calm field at every x
-  const fb = cx.createLinearGradient(0, 1200, 0, 1350);
-  fb.addColorStop(0, 'rgba(40,35,29,0)'); fb.addColorStop(0.42, 'rgba(38,33,28,0.80)'); fb.addColorStop(0.6, 'rgba(36,31,26,0.93)'); fb.addColorStop(1, 'rgba(34,30,25,0.95)');
-  cx.fillStyle = fb; cx.fillRect(0, 1200, 1080, 150);
-  // the calm field behind the type, in the fog's own tone
-  AKPOST.reserve(cx, [[80, 106, 460, 56], [80, 196, 530, 260], [80, 496, 520, 400]], { color: '#4A4238', feather: 22, strength: 0.75 });
+  const fb = cx.createLinearGradient(0, 1090, 0, 1350);
+  fb.addColorStop(0, 'rgba(40,35,29,0)'); fb.addColorStop(0.3, 'rgba(38,33,28,0.5)'); fb.addColorStop(0.55, 'rgba(38,33,28,0.80)'); fb.addColorStop(0.7, 'rgba(36,31,26,0.93)'); fb.addColorStop(1, 'rgba(34,30,25,0.95)');
+  // laid on its own layer with the tag cut out of it: the tag hangs in
+  // front of the shade, nearer the lens, and keeps its paper light (round 1
+  // put the legends at 2:1 on a shaded tag)
+  {
+    const FB = document.createElement('canvas'); FB.width = 2160; FB.height = 2700;
+    const fg = FB.getContext('2d'); fg.setTransform(2, 0, 0, 2, 0, 0);
+    const fb2 = fg.createLinearGradient(0, 1090, 0, 1350);
+    fb2.addColorStop(0, 'rgba(40,35,29,0)'); fb2.addColorStop(0.3, 'rgba(38,33,28,0.5)'); fb2.addColorStop(0.55, 'rgba(38,33,28,0.80)'); fb2.addColorStop(0.7, 'rgba(36,31,26,0.93)'); fb2.addColorStop(1, 'rgba(34,30,25,0.95)');
+    fg.fillStyle = fb2; fg.fillRect(0, 1090, 1080, 260);
+    if (window.__tagQuad) {
+      fg.globalCompositeOperation = 'destination-out'; fg.filter = 'blur(2px)'; fg.fillStyle = '#000';
+      fg.beginPath(); window.__tagQuad.forEach(([x, y], i) => (i ? fg.lineTo(x, y) : fg.moveTo(x, y))); fg.closePath(); fg.fill();
+    }
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(FB, 0, 0); cx.restore();
+  }
+  // the calm field behind the type, made of the water's own gradient
+  CH.groundReserve(cx, paintWater, [[80, 106, 460, 56], [80, 196, 530, 260], [80, 496, 520, 400]], { feather: 26, strength: 0.8 });
+  CH.groundReserve(cx, (g) => { paintWater(g); g.fillStyle = 'rgba(34,30,25,0.6)'; g.fillRect(0, 0, 1080, 1350); }, [[80, 1170, 420, 56]], { feather: 26, strength: 0.75 });
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.07,
     lift: [0.012, 0.010, 0.006], gain: [1.01, 1.0, 0.985], vignette: 0.12, dither: true, sharpen: 0.3 });
-  const fr = window.__chain ? window.__chain.fl : { x: 467, y: -454, w: 646, h: 646 };
-  // the gold is a brush, not a filter: a colour glaze over the float's own
-  // shading, so the foam keeps its light and its lee and reads #FFC72C
-  cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
-  cx.beginPath(); cx.ellipse(fr.x + fr.w / 2, fr.y + fr.h * 0.48, fr.w * 0.47, fr.h * 0.45, 0, 0, Math.PI * 2); cx.clip();
-  cx.globalCompositeOperation = 'color'; cx.globalAlpha = 0.5; cx.fillStyle = '#FFC72C'; cx.fillRect(fr.x, fr.y, fr.w, fr.h);
-  cx.restore();
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x - 6), 0, fr.w + 12, Math.max(10, fr.y + fr.h + 8)] });
+  const fr = window.__chain ? window.__chain.fl : { x: 467, y: -535, w: 646, h: 646 };
+  // the gold is a brush, not a filter: a colour glaze laid through the
+  // float's own rendered coverage, so the foam keeps its highlight,
+  // terminator and lee, and no gold reaches the collar or the water
+  // we see the float's underside, its lee: the glaze is lifted a little
+  // by the silt's warm bounce so the cap still reads as the deck's gold
+  if (floatMask) {
+    CH.glaze(cx, floatMask, { hex: '#FFC72C', alpha: 0.8 });
+    // the bounce off the silt, warm, strongest toward the lit left of the
+    // cap and falling off to the lee on the right, laid inside the float only
+    const bl = document.createElement('canvas'); bl.width = floatMask.width; bl.height = floatMask.height;
+    const bg2 = bl.getContext('2d'); bg2.setTransform(2, 0, 0, 2, 0, 0);
+    const cxp = fr.x + fr.w * 0.36, cyp = Math.min(fr.y + fr.h, 1350) - 30;
+    const gr = bg2.createRadialGradient(cxp, cyp, 0, cxp, cyp, fr.w * 0.55);
+    gr.addColorStop(0, 'rgba(255,214,110,0.95)'); gr.addColorStop(0.5, 'rgba(255,199,44,0.55)'); gr.addColorStop(1, 'rgba(255,199,44,0.12)');
+    bg2.fillStyle = gr; bg2.fillRect(0, 0, 1080, 1350);   // the mask alone bounds it
+    bg2.setTransform(1, 0, 0, 1, 0, 0); bg2.globalCompositeOperation = 'destination-in'; bg2.drawImage(floatMask, 0, 0);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.6; cx.drawImage(bl, 0, 0); cx.restore();
+  }
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x), 0, fr.w, Math.max(10, fr.y + fr.h)] });
   window.__akMotifs = motifs;
   return true;
 })();

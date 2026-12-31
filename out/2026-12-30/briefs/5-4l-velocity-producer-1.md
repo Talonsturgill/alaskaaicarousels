@@ -1,0 +1,11 @@
+# Deck Reel, fix stage after look 2 (2026-12-30), lane deck, repo /home/user/alaskaaicarousels
+Read out/2026-12-30/room/handoff.md (last sections) and work from knowledge/PRODUCER_KIT.md. Voice, words and music are locked: no Gemini takes, no revoice.
+Fix list, every item: room/panel/plan_score_r2.json (7 hard fails, 9 items) and room/panel/fact-checker-3.json (2 FACT flags, both accepted).
+1. FACT: s2-a label becomes PUBLICATIONS FISH AND GAME CITED (S01-C08). s5-c gloss becomes NO SUPPLEMENT TO EITHER FINAL FINDING (S01-C03), 2018 dropped. Correct the claim ids and purpose text too.
+2. P4: remove both blank manila tags (s1-b floe, s3-b mooring foot), or letter one with words a claim supports. Every drawn label is in props_and_labels.
+3. Whales: the surfacing back and the window whale read as white discs. Use the deck's beluga (assets/js/akchain.js belugaLive, read only, another agent owns that file) or a render of it, with head, eye and back ridge readable at phone size. C1/C2: s3-b's far beluga is either a real character with fields that fit or gone. s6-b must end on the box and what l6 says. If the whale stays, it needs a job in l6's sentence. The loop must come from a shared object or framing with frame 0 (the FISH AND GAME folder is the natural one).
+4. Beluga obstacle fields must match what is on screen. hook_answered_at_s names the word that actually answers. Write the reason for the chosen metaphor. A5, T2 and D2 as the judge says. The tag grommet no longer reads as F.ISH.
+5. length_l3 (37 s) is set by the locked voice: leave it and say so.
+Room record: this look is review round 2 of 3. Submit fact-checker-3.json as the fact-checker's notes and your answers as the debate. Before changing the plan, try `submit score` with plan_score_r2.json so the look is on the record; if the room refuses it, write the exact refusal in handoff.md and go on. Never edit a score or reviewer file.
+Then plan, validate, preflight, render the animatic at final quality (it should be usable as the final film), `submit animatic`, rebuild room/stills with its index. STOP before the next `score`.
+Append the new on-screen strings with claim ids to handoff.md. Return at most 10 lines: status, sha, paths, preflight score, anything you could not fix.

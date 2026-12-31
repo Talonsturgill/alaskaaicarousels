@@ -1,0 +1,11 @@
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:1072: SyntaxWarning: invalid escape sequence '\('
+  for (const m of f.matchAll(/opacity\(\s*([0-9.]+)(%?)\s*\)/g))
+/home/user/alaskaaicarousels/.claude/skills/carousel-engine/render.py:2603: SyntaxWarning: invalid escape sequence '\('
+  const m = /rgba?\(([^)]+)\)/.exec(col || "");
+[OK ] slide-02.html -> slide-02.png  20701ms  warnings=4  errors=0  mem=2.36GB avail=14.2GB
+[OK ] slide-04.html -> slide-04.png  23004ms  warnings=5  errors=0  mem=2.02GB avail=12.7GB
+[OK ] slide-06.html -> slide-06.png  23319ms  warnings=1  errors=0  mem=2.79GB avail=12.3GB
+[browser] relaunched: after 3 slide(s) (--recycle-every 3)
+[OK ] slide-08.html -> slide-08.png  27483ms  warnings=1  errors=0  mem=2.17GB avail=12.3GB
+report -> /home/user/alaskaaicarousels/out/2026-12-30/render_b/render_report.json
+B exit 0

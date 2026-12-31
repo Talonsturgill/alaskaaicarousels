@@ -57,7 +57,7 @@ html,body{background:#47443D}
 .onart{position:absolute;z-index:4;left:0;top:0;transform-origin:0 0;color:var(--ink)}
 #boxlab{width:160px;height:97px;padding-top:12px;box-sizing:border-box;text-align:center;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;line-height:24px;letter-spacing:.04em;white-space:nowrap}
 </style></head>
-<body data-contacts='[{"what": "the field book on the steel desk", "shadow": [[387, 1116, 26, 10]], "ground": [[387, 1174, 26, 10]]}, {"what": "the archive document box on the steel desk", "shadow": [[947, 1214, 26, 10]], "ground": [[947, 1264, 26, 10]]}]'
+<body data-contacts='[{"what": "the field book on the steel desk", "shadow": [[774, 700, 18, 10]], "ground": [[836, 700, 26, 10]]}, {"what": "the archive document box on the steel desk", "shadow": [[842, 1106, 22, 8]], "ground": [[842, 1138, 22, 10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the evidence, always an object","state":"present"}]'
  data-scale='[{"what":"the 2018 segment, drawn at the clock axis days per pixel","axis":"x","unit":"days from November 2nd, 2018","from":[110,-5.06],"to":[214,21.25],"band":[764,776],"marks":[{"at":130,"means":"November 2nd, 2018, the Cook Inlet finding as supplemented"},{"at":203,"means":"scale break, first stroke, time omitted"},{"at":209,"means":"scale break, second stroke, time omitted"}]},{"what":"the call and appeal clock","axis":"x","unit":"days from September 23rd","from":[230,0],"to":[740,129],"band":[764,776],"marks":[{"at":230,"means":"September 23rd, the call for new information opens"},{"at":348.6,"means":"October 23rd, the call closes"},{"at":617.4,"means":"December 30th, the decision"},{"at":696.5,"means":"the end of the 20 calendar day appeal window"},{"at":740,"means":"the 31st day, final order if an appeal goes unanswered"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -68,8 +68,8 @@ html,body{background:#47443D}
 <!-- the timeline, axis at y 770: above the axis -->
 <div class="tl up" id="tSep" style="left:224px;top:752px;width:210px"><div class="d" data-copy="tl_sep_date">SEPTEMBER 23RD</div><div class="e" data-copy="tl_sep_text">CALL FOR NEW INFORMATION OPENS</div></div>
 <div class="tl up c" id="tApp" style="left:547px;top:738px;width:220px"><div class="d" data-copy="tl_app_date">20 CALENDAR DAYS</div><div class="e" data-copy="tl_app_text">TO APPEAL</div></div>
-<!-- below the axis, first tier -->
-<div class="tl" id="t18" style="left:104px;top:790px;width:232px"><div class="d" data-copy="tl_2018_date">NOVEMBER 2ND, 2018</div><div class="e" data-copy="tl_2018_text">COOK INLET FINDING, AS SUPPLEMENTED</div><div class="e" style="margin-top:6px" data-copy="tl_2018_valid">VALID TEN YEARS FROM ISSUANCE</div></div>
+<!-- below the axis, first tier (the 2018 entry drops to the second tier on its own leader, Phase 8) -->
+<div class="tl" id="t18" style="left:104px;top:880px;width:232px"><div class="d" data-copy="tl_2018_date">NOVEMBER 2ND, 2018</div><div class="e" data-copy="tl_2018_text">COOK INLET FINDING, AS SUPPLEMENTED</div><div class="e" style="margin-top:6px" data-copy="tl_2018_valid">VALID TEN YEARS FROM ISSUANCE</div></div>
 <div class="tl" id="tOct" style="left:343px;top:790px;width:160px"><div class="d" data-copy="tl_oct_date">OCTOBER 23RD</div><div class="e" data-copy="tl_oct_text">CALL CLOSES</div></div>
 <div class="tl c" id="tDec" style="left:532px;top:790px;width:170px"><div class="d" data-copy="tl_dec_date">DECEMBER 30TH</div><div class="e" data-copy="tl_dec_text">DECISION</div></div>
 <!-- below, second tier, on its own leader -->
@@ -93,8 +93,8 @@ window.renderReady = (async () => {
      footprint and its wall would land on the timeline's last 50 px. A longer
      lens from further back (fov 16 at 1.15 m) keeps the same 4.2 px per mm on
      the book and cuts the lean to 1.3, so the box sits beside the clock. */
-  const R = K.stage(cv, { pitch: -72, dist: 1.15, target: [0, 0, 0], fov: 16, exposure: 0.95, soft: 4 });
-  K.lights(R, { aim: [0.02, 0.0], key: 7.6, fill: 1.0, angle: 0.5, penumbra: 1.0, dist: 1.5, env: 0 });
+  const R = K.stage(cv, { pitch: -72, dist: 1.15, target: [0, 0, 0], fov: 16, exposure: 0.80, soft: 4 });
+  K.lights(R, { aim: [0.02, 0.0], key: 7.6, fill: 2.1, angle: 0.5, penumbra: 1.0, dist: 1.5, env: 0 });
   AKT.environment(R, { intensity: 0.5 });
   K.desk(R, { seed: 14908, repeat: 64, nScale: 0.05 });
   const tooth = K.toothMap(14908);
@@ -103,13 +103,23 @@ window.renderReady = (async () => {
      The right page lies from x 60 to 772 and y 640 to 1100; the gutter is at
      x 60 and the left page runs off the frame. Yellow cover #E4C64A, pages
      #F2EEE6 ruled #9DB2BF at 7 mm, a stitched spine and the gutter's dip. */
-  const COVER = 0.0012, BLOCK = 0.0060, PT = COVER + BLOCK + 0.0003;   // page top height
-  const a = K.screenToDesk(R, 60, 640, PT), b = K.screenToDesk(R, 772, 1100, PT);
+  const COVER = 0.0022, BLOCK = 0.0060, PT = COVER + BLOCK + 0.0003;   // page top height
+  // Phase 8: the book runs down into the bottom band, its foot at y 1215, clear of the footer
+  const a = K.screenToDesk(R, 60, 640, PT), b = K.screenToDesk(R, 772, 1215, PT);
   const PW = b[0] - a[0], PH = b[2] - a[2];
   const gx = a[0], z0 = a[2];
   const ppm = 8400;
-  // design px on the right page -> canvas px on its texture
-  const toC = (sx, sy) => { const w = K.screenToDesk(R, sx, sy, PT); return [(w[0] - gx) * ppm, (w[2] - z0) * ppm]; };
+  // the leaf's height: it dips into the gutter, rises to a 3.2 mm crest about 14 mm out and
+  // settles; the fore edge droops 0.6 mm (u from the gutter, e from the fore edge, metres)
+  const leafH = (u, e) => PT - 0.0040 * Math.exp(-u / 0.0045) + 0.0032 * (u / 0.014) * Math.exp(1 - u / 0.014) - 0.0006 * Math.exp(-e / 0.004);
+  // a screen point onto the curved leaf (right page for x past the gutter, left page before it)
+  const onLeaf = (sx, sy, lift) => {
+    let y = PT, w;
+    for (let k = 0; k < 4; k++) { w = K.screenToDesk(R, sx, sy, y); const u = Math.abs(w[0] - gx); y = leafH(u, PW - u); }
+    w = K.screenToDesk(R, sx, sy, y + (lift || 0)); return w;
+  };
+  // design px on the right page -> canvas px on its texture (through the leaf's real height, so the ink lands under its DOM label)
+  const toC = (sx, sy) => { const w = onLeaf(sx, sy); return [(w[0] - gx) * ppm, (w[2] - z0) * ppm]; };
   const pxC = toC(541, 700)[0] - toC(540, 700)[0];   // canvas px per design px
   // ruled lines: 7 mm, one of them on the axis at y 770
   const axisZ = K.screenToDesk(R, 400, 770, PT)[2] - z0;
@@ -130,6 +140,12 @@ window.renderReady = (async () => {
     const gd = g.createLinearGradient(x0, 0, x1, 0);
     gd.addColorStop(0, 'rgba(40,30,18,0.38)'); gd.addColorStop(0.35, 'rgba(40,30,18,0.12)'); gd.addColorStop(1, 'rgba(40,30,18,0)');
     g.fillStyle = gd; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), c.height);
+    // Phase 8: the leaf's rise out of the fold catches the window, the far side of its crest falls off
+    const at = (m) => side > 0 ? m * ppm : w - m * ppm;
+    const gl = g.createLinearGradient(at(0.003), 0, at(0.050), 0);
+    gl.addColorStop(0, 'rgba(255,250,238,0)'); gl.addColorStop(0.12, 'rgba(255,250,238,0.30)'); gl.addColorStop(0.24, 'rgba(255,250,238,0.10)');
+    gl.addColorStop(0.42, 'rgba(70,56,36,0.07)'); gl.addColorStop(1, 'rgba(70,56,36,0)');
+    g.fillStyle = gl; g.fillRect(Math.min(at(0.003), at(0.050)), 0, 0.047 * ppm, c.height);
     // the stitching: waxed thread showing in the fold every 11 mm
     g.strokeStyle = 'rgba(232,226,210,0.9)'; g.lineWidth = 0.55 * ppm / 1000 * 2;
     const sx = side > 0 ? 0.0009 * ppm : w - 0.0009 * ppm;
@@ -150,24 +166,25 @@ window.renderReady = (async () => {
     for (const x of [130, 230, 348.6, 617.4, 696.5, 740]) L(x, 764, x, 776, x === 617.4 ? 3 : 2);
     // the appeal bracket, above the band: December 30th to day 20
     L(617.4, 745, 696.5, 745, 1); L(617.4, 745, 617.4, 752, 1); L(696.5, 745, 696.5, 752, 1);
-    // the 31st day's leader to its label below
+    // the 31st day's leader to its label below, and the 2018 entry's leader to its own
     L(740, 780, 740, 876, 1);
+    L(130, 780, 130, 876, 1);
   }
   const lc = K.pageCanvas(PW, PH, { seed: 1490711, ppm });
   rule(lc, 0.004, PW - 0.004); gutter(lc, -1);
   // a few lines of field notes on the left page, greeked
   K.greek(lc, { seed: 1490712, x: PW - 0.070, y: 0.026, w: 0.060, lines: 6, lead: 0.007, xh: 0.0016, ink: 'rgba(42,38,34,0.55)' });
 
-  // the page surface: flat, dipping 4.5 mm into the gutter over its last 12 mm
+  // the page surface: dipping into the gutter, cresting 14 mm out, the fore edge drooping
   function pageMesh(canvas, side) {
-    const geo = new THREE.PlaneGeometry(PW, PH, 160, 8);
+    const geo = new THREE.PlaneGeometry(PW, PH, 220, 8);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const lx = pos.getX(i) + PW / 2;                  // 0 at the left edge of this mesh
       const u = side > 0 ? lx : PW - lx;                // distance from the gutter
       const edge = side > 0 ? PW - lx : lx;             // distance from the fore edge
-      pos.setY(i, PT - 0.0045 * Math.exp(-u / 0.0055) - 0.0006 * Math.exp(-edge / 0.004));
+      pos.setY(i, leafH(u, edge));
     }
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: K.tex(canvas), roughness: 0.88, normalMap: tooth, normalScale: new THREE.Vector2(0.1, 0.1) }));
@@ -178,9 +195,11 @@ window.renderReady = (async () => {
   book.add(pageMesh(rc, 1)); book.add(pageMesh(lc, -1));
   // the page blocks under the top leaves, with page-edge striping on their sides
   const ec = K.canvas(64, 256), eg = ec.getContext('2d');
-  eg.fillStyle = '#E9E3D6'; eg.fillRect(0, 0, 64, 256);
-  for (let y = 0; y < 256; y += 3) { eg.fillStyle = 'rgba(120,108,90,' + (0.10 + (y % 7) * 0.02) + ')'; eg.fillRect(0, y, 64, 1); }
-  const edgeMat = new THREE.MeshStandardMaterial({ map: K.tex(ec, { repeat: [8, 1] }), roughness: 0.95 });
+  eg.fillStyle = '#F1ECE2'; eg.fillRect(0, 0, 64, 256);
+  { const r = AK.rng(1490714); for (let y = 0; y < 256; y += 2) { eg.fillStyle = 'rgba(150,136,112,' + (0.05 + r() * 0.10) + ')'; eg.fillRect(0, y, 64, 1); } }
+  const gtop = eg.createLinearGradient(0, 0, 0, 40); gtop.addColorStop(0, 'rgba(255,252,244,0.55)'); gtop.addColorStop(1, 'rgba(255,252,244,0)');
+  eg.fillStyle = gtop; eg.fillRect(0, 0, 64, 40);   // the top leaves catch the light
+  const edgeMat = new THREE.MeshStandardMaterial({ map: K.tex(ec, { repeat: [8, 1] }), roughness: 0.9, emissive: 0x2A2722 });   // the leaves' edges take the room's bounce
   for (const side of [1, -1]) {
     const blk = new THREE.Mesh(new THREE.BoxGeometry(PW - 0.022, BLOCK - 0.0004, PH - 0.0005), edgeMat);
     blk.position.set(gx + side * (0.022 + (PW - 0.022) / 2) - side * 0.0, COVER + 0.0001 + (BLOCK - 0.0004) / 2, z0 + PH / 2);
@@ -188,11 +207,22 @@ window.renderReady = (async () => {
     book.add(blk);
   }
   // the cover: yellow, 2.5 mm proud of the pages all round, one slab under both blocks
-  const cvc = K.canvas(512, 256), cg = cvc.getContext('2d');
-  cg.fillStyle = '#E4C64A'; cg.fillRect(0, 0, 512, 256);
-  { const r = AK.rng(1490713); for (let k = 0; k < 900; k++) { cg.fillStyle = 'rgba(' + (r() < 0.5 ? '150,120,30' : '240,226,170') + ',' + (0.015 + r() * 0.02) + ')'; cg.fillRect(r() * 512, r() * 256, 1 + r() * 2, 1); } }
-  const coverMat = new THREE.MeshStandardMaterial({ map: K.tex(cvc), roughness: 0.82, normalMap: tooth, normalScale: new THREE.Vector2(0.025, 0.025) });   // craft pass: a clean satin board, no mottle on the rim
-  const cover = new THREE.Mesh(new THREE.BoxGeometry(2 * PW + 0.005, COVER, PH + 0.005), coverMat);
+  const CVW = 2 * PW + 0.005, CVD = PH + 0.005;
+  const cvc = K.canvas(4096, 1600), cg = cvc.getContext('2d');
+  cg.fillStyle = '#E4C64A'; cg.fillRect(0, 0, 4096, 1600);
+  { const r = AK.rng(1490713); for (let k = 0; k < 9000; k++) { cg.fillStyle = 'rgba(' + (r() < 0.5 ? '150,120,30' : '240,226,170') + ',' + (0.015 + r() * 0.02) + ')'; cg.fillRect(r() * 4096, r() * 1600, 1 + r() * 2, 1); } }
+  // Phase 8: the rim shades. The page block's foot darkens the board where it stands, and the
+  // board's outer 0.6 mm rounds over, lit on the window side and falling away on the near edge
+  { const kx = 4096 / CVW, kz = 1600 / CVD, rx = 0.0025 * kx, rz = 0.0025 * kz;
+    cg.save(); cg.filter = 'blur(' + (0.0012 * kx).toFixed(1) + 'px)';
+    cg.strokeStyle = 'rgba(70,50,8,0.55)'; cg.lineWidth = 0.0016 * kx; cg.strokeRect(rx, rz, 4096 - 2 * rx, 1600 - 2 * rz); cg.restore();
+    const gn = cg.createLinearGradient(0, 1600 - 0.0009 * kz, 0, 1600); gn.addColorStop(0, 'rgba(90,66,10,0)'); gn.addColorStop(1, 'rgba(90,66,10,0.35)');
+    cg.fillStyle = gn; cg.fillRect(0, 1600 - 0.0009 * kz, 4096, 0.0009 * kz);
+    const gf = cg.createLinearGradient(0, 0, 0, 0.0009 * kz); gf.addColorStop(0, 'rgba(255,240,190,0.40)'); gf.addColorStop(1, 'rgba(255,240,190,0)');
+    cg.fillStyle = gf; cg.fillRect(0, 0, 4096, 0.0009 * kz); }
+  const coverMat = new THREE.MeshStandardMaterial({ map: K.tex(cvc), roughness: 0.6, normalMap: tooth, normalScale: new THREE.Vector2(0.025, 0.025) });
+  const coverEdge = new THREE.MeshStandardMaterial({ color: 0xB8952E, roughness: 0.62 });   // the board's cut edge, a shade down
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(CVW, COVER, CVD), [coverEdge, coverEdge, coverMat, coverEdge, coverEdge, coverEdge]);
   cover.position.set(gx, COVER / 2, z0 + PH / 2);
   book.add(cover);
   AKT.add(R, book);
@@ -218,16 +248,18 @@ window.renderReady = (async () => {
   function kraft(w, h, seed, ppmK) {
     const c = K.pageCanvas(w, h, { seed, ppm: ppmK, color: '#B89F78' });
     const g = c.getContext('2d'), r = AK.rng(seed + 1);
-    for (let k = 0; k < 2400; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '90,66,38' : '226,206,170') + ',' + (0.03 + r() * 0.05) + ')'; g.fillRect(r() * c.width, r() * c.height, 1 + r() * 4, 0.8); }
+    for (let k = 0; k < 5200; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '90,66,38' : '226,206,170') + ',' + (0.03 + r() * 0.05) + ')'; g.fillRect(r() * c.width, r() * c.height, 0.8 + r() * 1.2, 0.8 + r() * 1.0); }
     return c;
   }
   const flute = (vert, rep) => {
     const t = K.normalMap(128, (x, y) => Math.sin((vert ? x : y) / 128 * Math.PI * 2 * 8) * 0.5, 0.6);
     t.repeat.set(rep[0], rep[1]); return t;
   };
-  const wallMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.13, 1490720, 1600)), roughness: 0.9, normalMap: flute(true, [14, 4]), normalScale: new THREE.Vector2(0.25, 0.25) });
-  const lidTopMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.27, 1490730, 1600)), roughness: 0.88, normalMap: flute(false, [6, 10]), normalScale: new THREE.Vector2(0.05, 0.05) });
-  const lidSideMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.04, 1490732, 1600)), roughness: 0.86, normalMap: flute(true, [14, 1]), normalScale: new THREE.Vector2(0.22, 0.22), color: 0xF2EADC });
+  // Phase 8: a box's outer faces are smooth liner; the flutes never show there, so the walls and
+  // lid take a paper tooth only (the flute map read as stripes)
+  const wallMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.13, 1490720, 1600)), roughness: 0.9, normalMap: tooth, normalScale: new THREE.Vector2(0.08, 0.08) });
+  const lidTopMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.27, 1490730, 1600)), roughness: 0.88, normalMap: tooth, normalScale: new THREE.Vector2(0.06, 0.06) });
+  const lidSideMat = new THREE.MeshStandardMaterial({ map: K.tex(kraft(0.4, 0.04, 1490732, 1600)), roughness: 0.86, normalMap: tooth, normalScale: new THREE.Vector2(0.08, 0.08), color: 0xF2EADC });
   const box = new THREE.Group();
   const bodyH = BH - LH + 0.006;
   const bodyM = new THREE.Mesh(new THREE.BoxGeometry(BW, bodyH, BD), wallMat);
@@ -240,10 +272,8 @@ window.renderReady = (async () => {
     const e = new THREE.Mesh(new THREE.BoxGeometry(w + 0.0004, 0.0016, d + 0.0004), creaseMat);
     e.position.set(x, lidTop - 0.0007, z); box.add(e);
   }
-  // the hand hole on the end, just under the lid's skirt, in deep shade
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), new THREE.MeshStandardMaterial({ color: 0x17120D, roughness: 1 }));
-  hole.scale.set(0.080, 0.022, 1); hole.rotation.y = -Math.PI / 2;
-  hole.position.set(-BW / 2 - 0.0004, BH - LH - 0.022, 0); box.add(hole);
+  // the hand holes sit on the box's ends, out of this frame (the front face shows 60 mm before the edge)
+  const holeX = -BW / 2 + 0.085, holeY = BH - LH - 0.024;
   // the white label on the lid, 33 x 20 mm, square to the box, in its front-left corner
   const LBX = -BW / 2 + 0.0215, LBZ = BD / 2 - 0.012, LBW = 0.033, LBD = 0.020;
   const labelM = new THREE.Mesh(new THREE.BoxGeometry(LBW, 0.0003, LBD), new THREE.MeshStandardMaterial({ color: 0xF4F1EA, roughness: 0.85 }));
@@ -280,14 +310,33 @@ window.renderReady = (async () => {
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.0016, 0.0032, 32), new THREE.MeshStandardMaterial({ color: 0xD8C9A4, roughness: 0.8, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.set(ringW[0], ringW[1], ringW[2]); AKT.add(R, ring);
 
-  /* ---------- the twine: in at the left, y 1100, under the book; up the box's end, tied to the tab; out right at y 1140 ---------- */
+  /* ---------- the twine (Phase 8): ONE strand. In at the left edge at y 1100 lying on the left
+     page, down into the gutter and along the fold to the book's foot, over the cover's rim onto the
+     desk, along the book's lower edge in its lee to the box's front-left corner, up the corner and
+     over the lid to the tag's ring; the tail back over the lid's front edge, down the front face
+     and out at the right edge at y 1140 ---------- */
+  const onFront = (sx, sy, out) => {           // a screen point on the box's front face plane
+    const n = new THREE.Vector3(sT, 0, cT), p0 = new THREE.Vector3(...BL(0, 0, BD / 2 + out));
+    R.camera.updateMatrixWorld(true);
+    const ndc = new THREE.Vector3(sx / R.w * 2 - 1, -(sy / R.h * 2 - 1), 0.5).unproject(R.camera);
+    const o = R.camera.position.clone(), d = ndc.sub(o).normalize();
+    const t = p0.clone().sub(o).dot(n) / d.dot(n); const q = o.add(d.multiplyScalar(t)); return [q.x, q.y, q.z];
+  };
+  const PHz = z0 + PH;
   const tw = [
-    K.screenToDesk(R, -40, 1100, 0.0007), K.screenToDesk(R, 30, 1101, 0.0007),
-    K.screenToDesk(R, 120, 1104, 0.0006), K.screenToDesk(R, 420, 1112, -0.003), K.screenToDesk(R, 700, 1118, -0.003),   // under the book's foot
-    K.screenToDesk(R, 782, 1121, 0.0007), BL(-BW / 2 + 0.004, 0.0007, BD / 2 + 0.006),
-    BL(-BW / 2 + 0.003, 0.003, BD / 2 + 0.0012),                          // up the box's front face at the corner
-    BL(-BW / 2 + 0.003, BH - LH - 0.003, BD / 2 + 0.0010),
-    BL(-BW / 2 + 0.0025, BH - 0.004, BD / 2 + LO + 0.0010),
+    onLeaf(-40, 1100, 0.0007), onLeaf(-4, 1101, 0.0007), onLeaf(26, 1104, 0.0007), onLeaf(46, 1110, 0.0007),
+    [gx - 0.0012, PT - 0.0031, PHz - 0.022], [gx - 0.0002, PT - 0.0033, PHz - 0.012],   // into the fold
+    [gx + 0.0004, PT - 0.0030, PHz - 0.004], [gx + 0.0010, PT - 0.0022, PHz + 0.0004],  // out at the book's foot
+    [gx + 0.0018, COVER + 0.0008, PHz + 0.0030],                                          // over the cover's rim
+    [gx + 0.0040, 0.0007, PHz + 0.0062], [gx + 0.030, 0.0007, PHz + 0.0068],
+    [gx + PW * 0.45, 0.0007, PHz + 0.0064], [gx + PW * 0.85, 0.0007, PHz + 0.0060],     // along the book's lee
+    [gx + PW + 0.006, 0.0007, PHz + 0.0040],
+    BL(-BW / 2 + 0.004, 0.0007, BD / 2 + 0.010), BL(-BW / 2 + 0.004, 0.0008, BD / 2 + 0.0050),
+    BL(-BW / 2 + 0.0035, 0.0018, BD / 2 + 0.0026),
+    BL(-BW / 2 + 0.003, 0.004, BD / 2 + 0.0016),                          // up the box's front face at the corner
+    BL(-BW / 2 + 0.003, BH - LH - 0.004, BD / 2 + 0.0015),
+    BL(-BW / 2 + 0.003, BH - LH - 0.0012, BD / 2 + LO + 0.0014),          // out round the skirt's foot
+    BL(-BW / 2 + 0.0025, BH - 0.004, BD / 2 + LO + 0.0011),
     BL(-BW / 2 + 0.002, lidTop + 0.0006, BD / 2 + LO - 0.0015),           // over the lid's corner
     BL(-BW / 2 + 0.0018, lidTop + 0.0007, BD / 2 - 0.016),                // up the lid's left margin, clear of the label
     BL(-BW / 2 + 0.003, lidTop + 0.0007, BD / 2 - 0.034),
@@ -295,22 +344,24 @@ window.renderReady = (async () => {
     [ringW[0], lidTop + 0.0012, ringW[2]], [ringW[0] + 0.0012, lidTop + 0.0008, ringW[2] - 0.0008],
     [ringW[0] + 0.0016, lidTop + 0.0009, ringW[2] + 0.002],               // the tail, behind the label
     BL(-BW / 2 + 0.026, lidTop + 0.0007, BD / 2 - 0.030),
-    BL(-BW / 2 + 0.044, lidTop + 0.0007, BD / 2 - 0.022),
-    BL(-BW / 2 + 0.052, lidTop + 0.0007, BD / 2 - 0.004),
-    BL(-BW / 2 + 0.055, lidTop - 0.0010, BD / 2 + LO + 0.0009),           // over the lid's front edge
-    BL(-BW / 2 + 0.060, BH - LH + 0.004, BD / 2 + LO + 0.0009),
-    BL(-BW / 2 + 0.066, BH - LH - 0.002, BD / 2 + 0.0009),
-    BL(-BW / 2 + 0.090, 0.066, BD / 2 + 0.0009), BL(-BW / 2 + 0.140, 0.052, BD / 2 + 0.0009),
+    BL(-BW / 2 + 0.044, lidTop + 0.0007, BD / 2 - 0.022),                 // right of the label
+    BL(-BW / 2 + 0.046, lidTop + 0.0007, BD / 2 - 0.004),
+    BL(-BW / 2 + 0.047, lidTop - 0.0010, BD / 2 + LO + 0.0010),           // over the lid's front edge
+    BL(-BW / 2 + 0.048, BH - LH + 0.004, BD / 2 + LO + 0.0012),
+    BL(-BW / 2 + 0.049, BH - LH - 0.0012, BD / 2 + LO + 0.0014),          // round the skirt's foot
+    BL(-BW / 2 + 0.050, BH - LH - 0.005, BD / 2 + 0.0016),                // onto the body
+    onFront(1080, 1140, 0.0014), onFront(1130, 1152, 0.0014),
   ];
-  K.twine(R, tw);
+  K.twine(R, tw, { segments: 420 });
 
   // contact: the book and the box each meet the desk
-  for (const [obj, h, op] of [[book, 0.010, 0.75], [box, 0.02, 0.85]]) {
-    const dcl = AKT.contactShadow(R, obj, { y: -0.0019, height: h, blur: 2.4, darkness: 1.4, opacity: op, pad: 1.15 });
+  // the box's is tight and dark at its foot so the lit end wall stands on the steel (Phase 8)
+  for (const [obj, h, op, bl, dk] of [[book, 0.010, 0.75, 2.4, 1.4], [box, 0.012, 0.95, 1.5, 2.4]]) {
+    const dcl = AKT.contactShadow(R, obj, { y: -0.0019, height: h, blur: bl, darkness: dk, opacity: op, pad: 1.15 });
     dcl.position.y = 0.00003; dcl.material.polygonOffset = false;
   }
   { const pr = (p) => { const q = AKT.projectPoint(R, p[0], p[1], p[2]); return [Math.round(q.x), Math.round(q.y)]; };
-    console.log('DEBUG07BOX ' + JSON.stringify({ foot: pr(BL(-BW / 2, 0, BD / 2)), lidC: pr(BL(-LW / 2, lidTop, LD / 2)), label: pr(BL(LBX, lidTop, LBZ)), tag: pr(tp), frontR: pr(BL(BW / 2, 0, BD / 2)), backL: pr(BL(-BW / 2, 0, -BD / 2)) })); }
+    console.log('DEBUG07BOX ' + JSON.stringify({ foot: pr(BL(-BW / 2, 0, BD / 2)), lidC: pr(BL(-LW / 2, lidTop, LD / 2)), label: pr(BL(LBX, lidTop, LBZ)), tag: pr(tp), frontR: pr(BL(BW / 2, 0, BD / 2)), backL: pr(BL(-BW / 2, 0, -BD / 2)), hole: pr(BL(holeX, holeY, BD / 2)), bookFoot: pr([gx + PW / 2, COVER, PHz + 0.0025]), tw: tw.map(pr) })); }
 
   const tb = AKT.screenBox(R, tag, { pad: 5 });
   const shot = await K.finish(R, { holds: [{ rect: [tb.x, tb.y, tb.w, tb.h], minChroma: 40 }], grain: 0, seed: 1490701 });

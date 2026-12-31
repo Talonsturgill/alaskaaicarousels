@@ -1,0 +1,121 @@
+{
+  "path": "out/velocity/2026-12-30-velocity-3/anim3/animatic.mp4",
+  "seconds": 35.3,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-30-velocity-3/anim3/silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    4.89,
+    10.91,
+    16.66,
+    21.32,
+    27.85
+  ],
+  "audio": true,
+  "music": "Street Coffee",
+  "track_id": "daniel_matzinas_street_coffee",
+  "music_log": "off",
+  "credit": "Music \"Street Coffee\" by Daniel Matzinas (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.82,
+  "credit_drawn_text": "Music \"Street Coffee\" by Daniel Matzinas / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-30-velocity-3/narration.json",
+  "narration": [
+    "Below zero, Alaska commenters say truck derates are a safety concern.",
+    "But EPA says a Super Intelligence chat tool helped draft some of its new diesel rule.",
+    "But EPA says many people reviewed, edited and verified all of it as accurate.",
+    "And EPA says nothing the tool made was used to decide any part of the rule.",
+    "Still, some had asked for a looser limit on engine exhaust, for extreme conditions like Alaska.",
+    "But EPA set it at today's standard, since makers already certify every engine at or below it."
+  ],
+  "heard": [
+    "Below zero, Alaska commenters say truck D rates are a safety concern.",
+    "But EPA says a superintelligence chat tool helped draft some of its new diesel rule.",
+    "But EPA says many people reviewed, edited, and verified all of it is accurate.",
+    "An EPA says nothing the tool made was used to decide any part of the rule.",
+    "Still, Summit asked for a looser limit on engine exhaust for extreme conditions like Alaska.",
+    "but EPA said it at today's standard, since makers already certify every engine at or below it."
+  ],
+  "voice_seconds": 32.01,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -42.6,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 217.4,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -3.8,
+  "pause_under_voice_db": 26.8,
+  "voiced": [
+    [
+      0.2,
+      4.54
+    ],
+    [
+      4.9,
+      10.52
+    ],
+    [
+      10.92,
+      16.18
+    ],
+    [
+      16.68,
+      20.96
+    ],
+    [
+      21.34,
+      27.18
+    ],
+    [
+      27.86,
+      33.92
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-30-velocity-3/anim3/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 15.59,
+    "mean_change_after_pan_zoom": 16.17,
+    "cuts": 14,
+    "compositions": 12,
+    "composition_seconds": [
+      2.0,
+      2.0,
+      2.5,
+      4.5,
+      1.5,
+      3.0,
+      3.5,
+      2.0,
+      4.5,
+      1.5,
+      2.5,
+      3.5
+    ],
+    "dominant_share": 0.127,
+    "live_motion_median": 0.0583,
+    "live_motion_mean": 0.0697,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0698,
+    "opening_live_motion_median": 0.0932
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.9,
+    "first_second_lufs": -15.5,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 1.9,
+    "voice_over_music_db": 21.9
+  },
+  "lufs": -15.9,
+  "sha256": "3aea43e8e23e1be3aaf902847bafc8a13e456fa42c6f6943a808b1b29806578e"
+}

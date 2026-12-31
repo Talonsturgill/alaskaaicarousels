@@ -27,8 +27,8 @@
 |---|---|---|---|---|---|
 | 01 | water, close 2.2 m | tied to the mooring tag at the anchor chain | 1080 | none | beluga flukes cut by the right edge |
 | 02 | desk, pitch -62 | enters left, tied to the gold file flag on the ADF&G envelope | 1010 | 1080 | the fan of page 1 cut by the right edge |
-| 03 | desk, drawer at -58 | enters left, tied round card six's gold pin shank | 1120 | 1010 | the drawer's right rail cut by the edge |
-| 04 | water, macro 1.15 m | enters left, back on the mooring line under tension below the shackle | 1150 | 1120 | the citation tag's right corner cut |
+| 03 | desk, drawer at -58 | enters left, tied round card six's gold pin shank | 1136 | 1010 | the drawer's right rail cut by the edge |
+| 04 | water, macro 1.15 m | enters left, back on the mooring line under tension below the shackle | 1150 | 1136 | the citation tag's right corner cut |
 | 05 | surface, shore | enters left, slack, running under the near ice pan | 1060 | 1150 | the near ice pan cut by the right edge |
 | 06 | desk, -40 onto page 4 | enters left, one wrap under the binder clip's jaw | 1100 | 1060 | page 4's corner cut by the right edge |
 | 07 | desk, -72 onto book and box | enters left, tied to the file box's gold lid tab | 1140 | 1100 | the box lid cut by the right edge |
@@ -85,16 +85,16 @@
 
 | claim | slides |
 |---|---|
-| S01-C01 decision of no substantial new information, December 30th | 01, 02, 07 |
+| S01-C01 decision of no substantial new information, December 30th | 01, 02, 05, 07 |
 | S01-C02 signed by Haley Paine, Director | 02 |
-| S01-C03 no supplement to either finding | 02, 06 |
+| S01-C03 no supplement to either finding | 02 |
 | S01-C04 call opened September 23rd | 07 |
 | S01-C05 call closed October 23rd | 07 |
-| S01-C06 one timely comment | 01, 02 |
+| S01-C06 one timely comment | 01, 02, 03 |
 | S01-C07 ADF&G, "consider and reassess" | 02, 03 |
 | S01-C08 the decision lists 15 publications (tally, softened) | 01, 03, 06, 08 |
 | S01-C09 Castellote et al., Marine Mammal Science 42(3), e70213, the title | 03, 04, 05 |
-| S01-C10 open-source deep learning framework for passive acoustic monitoring | 01, 04, 08 |
+| S01-C10 open-source deep learning framework for passive acoustic monitoring | 01, 04, 05 |
 | S01-C11 five of eight authors listed with Microsoft AI for Good | 04 |
 | S01-C12 "will strengthen future decisions", covers all material | 06 |
 | S01-C13 "retained and reviewed" when new findings are drafted | 07, 08, 09 |
@@ -102,6 +102,7 @@
 | S01-C15 a finding is valid ten years | 07, 08 |
 | S01-C16 appeal within 20 calendar days | 07 |
 | S01-C17 final order on the 31st day | 07 |
+| S01-C18 DNR's decision never uses the words AI, artificial intelligence, machine learning or deep learning | 04 |
 | gazetteer Mount Susitna, Anchorage | 05, footers |
 
 ## CRAFT PLAN
@@ -208,9 +209,9 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 - site fixture `alaskaaihq.com`
 3. **Reader takeaway.** The one comment held fifteen publications, and here they all are, with one pinned in gold.
 4. **Layout map.** Kicker x 80 to 760, cap-top y 112. Headline x 80 to 820, y 150 to 330, two lines at about 84 px. Body x 80 to 760, y 355 to 520, 34 px. Drawer: outer frame from x 70 to the right edge (its right rail cut), y 560 to 1215 on screen; inside, 5 columns by 3 rows of cards, each card about 166 by 112 px on screen at the near row and 150 by 96 at the far row, columns at x about 110, 285, 460, 635, 810. Card six (row 2, column 1) at about (190, 780), lifted, its gold pin head the brightest point. Focal point: card six. Eye path: headline, body's last line, card six's gold pin, along row 2, down to row 3, the twine leaving right. Quiet zone: the desk top behind the type, y 100 to 540. Grid violation: the drawer rail cut by the right edge.
-4a. **Lower-third treatment.** The bottom band carries the drawer's near rows of cards on the cork floor with their individual contact shadows, the lacquered near rail lit along its top edge and casting onto the desk, and the twine leaving from card six's pin shank along the drawer floor to the right edge at y 1120.
+4a. **Lower-third treatment.** The bottom band carries the drawer's near rows of cards on the cork floor with their individual contact shadows, the lacquered near rail lit along its top edge and casting onto the desk, and the twine leaving from card six's pin shank along the drawer floor to the right edge at y 1136.
 5. **Depth plan.** Layers: desk; drawer outer box and its cast; cork floor with a shadowed well along the near rail; 15 cards each with a pool and cast (card six lifted 6 mm with a longer, softer cast); pins; DOM card labels projected; DOM type; grain. Cues: occlusion (rails over the floor), shadow (well, pools, casts), perspective (pitch -58), scale (near row larger than far), DOF (far rail softened 1 px). Camera: pitch -58 degrees, distance 0.78 m to the drawer centre, vertical fov 38, f = 675 / tan 19 = 1960 px. Drawer 0.46 by 0.31 m by 0.06 m deep; at 0.78 m its 0.46 m width spans about 1960 x 0.46 / 0.78 = 1156 px, so it is cut by the right edge.
-6. **Continuity device state.** Camera: desk world, the drawer. Twine: enters left at y 1010 over the drawer's left rail, tied round card six's pin shank, runs along the drawer floor under row 3, leaves right at y 1120. Tease: the drawer's right rail cut.
+6. **Continuity device state.** Camera: desk world, the drawer. Twine: enters left at y 1010 over the drawer's left rail, tied round card six's pin shank, runs along the drawer floor under row 3, leaves right at y 1136. Tease: the drawer's right rail cut.
 7. **Technique stack.** `akthree.js` scene sharing 02's desk, key and fill. Drawer: lacquered wood box (roughness 0.35, #6A4A32), cork floor (roughness 0.95, #A8916E with a noise normal 0.3, seed 14903), cards 0.076 by 0.051 m boxes 0.3 mm thick, stock #ECE6D8 roughness 0.9, each with seeded rotation within plus or minus 0.8 degrees, pins steel heads 3 mm, card six's head gold. Labels: DOM, projected to each card's centre through the camera matrix, two lines max, `AK.fitText` within 150 by 60 px. `AKPOST.grade`, `AKPOST.holdInk` on the pin head, grain 0.06.
 8. **Data-in-art mapping and sourced details.** 15 cards, one per listed publication, in the decision's order (S01-C08). Card six = Castellote et al., the beluga paper describing a deep learning framework (S01-C08, C09, C10). Row 3 ends with USFWS, a federal review, which shows the list is not only ADF&G's own work (S01-C07 note), with no sub-count printed. Sourced details: the 15 author labels, card six's position, the "consider and reassess" quote.
 9. **Palette.** Desk #5B5850 to #47443D; drawer #6A4A32; cork #A8916E; cards #ECE6D8 with label ink #2A2622; gold pin head #FFC72C only; twine #8A5A3C. Labels #2A2622 on #ECE6D8 about 13:1.
@@ -224,7 +225,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 - [ ] every card has its own contact shadow on the cork
 - [ ] the drawer's right rail is cut by the right edge
 - [ ] no category count of beluga papers appears anywhere
-- [ ] the twine runs along the drawer floor and leaves right at y 1120, under no label
+- [ ] the twine runs along the drawer floor and leaves right at y 1136, under no label
 
 ## SLIDE 04 TURN
 
@@ -245,7 +246,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 4. **Layout map.** Kicker x 80 to 600, cap-top y 112. Headline x 80 to 610, y 200 to 470, three lines at about 76 px (box 530 wide so it clears the cage at x 645). Body x 80 to 600, y 500 to 900, 34 px, about 9 lines. Cage: centre (790, 675), 290 px wide (x 645 to 935), 810 px tall (y 270 to 1080). Float: the gold lower cap cut by the top edge, centre (790, -131), r 323, visible y 0 to 192, x about 470 to 1080, the kicker clear of it by construction (at y 120 the float spans x 557 to 1023 and the kicker ends at x 520 with 28 px asserted; kicker box shortened to 440 px if needed). Shackle and the release cap below the cage to y 1320. Citation tag hanging from the shackle at x 820 to 1080 (its right corner cut), y 1090 to 1230. Illustration note x 80 to 700, y 1200 to 1222. Focal point: the potted sensor inside the cage at (790, 640). Eye path: headline, body, the cage, the tag's citation, the note. Quiet zone: the fog field behind the type, x 60 to 620, y 180 to 920. Grid violation: the float crossing the top edge.
 4a. **Lower-third treatment.** The bottom band carries the cage's lower bars and hoop, the lit stainless shackle and swivel, the anodised release's top cap with its specular rim, and the manila citation tag with its author ticks hanging in the fog, all PBR at full detail, with the twine under tension on the line below the shackle.
 5. **Depth plan.** Layers: fog gradient (#5A5043 top to #3F382F); suspended silt particles (sparse, defocused, 3 depths); the line; the cage, sensor and gland (akthree, focal plane); shackle, swivel, release cap; tag; DOM type; grain. Cues: DOF (particles and the far line out of focus, the cage sharp), atmosphere (fog), occlusion (bars over the sensor), light (down-welling, specular streaks on the bars), scale (macro). Camera: position (0.30, 1.35, 1.15) m relative to the mooring axis at x +0.30 offset so the cage sits at x 790, pitch 0, vertical fov 40, f = 1855 px. Cage 0.50 m at 1.15 m: 1855 x 0.5 / 1.15 = 806 px tall; 0.18 m wide: 290 px. Float centre 1.85 m: y = 675 - 1855 x 0.5 / 1.15 = -131; r = 1855 x 0.2 / 1.15 = 323. Release top 0.95 m: y = 675 + 1855 x 0.40 / 1.15 = 1320.
-6. **Continuity device state.** Camera: water world, macro. Twine: enters left at y 1120 and climbs to the line below the shackle under tension, then leaves right at y 1150. Tease: the citation tag's right corner cut by the edge.
+6. **Continuity device state.** Camera: water world, macro. Twine: enters left at y 1136 and climbs to the line below the shackle under tension, then leaves right at y 1150. Tease: the citation tag's right corner cut by the edge.
 7. **Technique stack.** `akthree.js` scene, the shared mooring builder at macro detail: cage bars TubeGeometry r 4 mm with brushed anisotropy faked by a stretched noise roughness map (roughness 0.25 to 0.45, seed 14904), hoops TorusGeometry, sensor a dark polyurethane cylinder (#2B2A28, roughness 0.7) with a moulded seam, cable gland a hex nut and boot, shackle and swivel stainless 0.9 / 0.3, release anodised #6C7376 0.6 / 0.45 with engraved ring grooves. Particles: 260 points at three depths, size 2 to 9 px, alpha 0.12 to 0.3, defocus by depth, seed 14905. FogExp2 #3F382F 0.142. Key down-welling (0.2, 1, 0.3) 1.8, hemisphere 0.5. `AKPOST.grade`, `AKPOST.holdInk` on the float cap, grain 0.07. Author ticks: 8 SVG ticks 2 px by 18 px on the tag, five in #2A2622 under the Microsoft label and three in #8C8577 under OTHER AFFILIATIONS, plain ticks, never chips.
 8. **Data-in-art mapping and sourced details.** 8 author ticks, 5 dark and 3 gray (S01-C11). Sourced details: the citation 42(3), e70213 (S01-C09); the Microsoft AI for Good Research Lab in Redmond (S01-C11 verbatim); "open-source deep learning framework" and "passive acoustic monitoring" (S01-C10). Cage, sensor and release dimensions are [design], illustrative, as the note on the frame says.
 9. **Palette.** Fog #5A5043 to #3F382F; stainless #9EA3A3 lit to #4E5354 lee; sensor #2B2A28; release #6C7376; tag #D2B57E with ink #2A2622; twine #8A5A3C; gold #FFC72C on the float cap only. Headline and body #F2EEE6 on #4A4238 about 8:1; the note #B9AF9E on #3F382F about 5.6:1.
@@ -266,8 +267,9 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 1. **Beat.** Breather. Inherits: the machine is built for belugas. Gives the reader the animal and the place, the inlet at noon, with the paper's own title. Plants: so what did the state answer? Link out THEREFORE.
 2. **COPY**
-- line 1 `The paper's title calls them endangered.` (S01-C09), 40 chars
-- line 2 `Its title sets them in complex soundscapes.` (S01-C09), 43 chars
+- line 1 `That framework listens for endangered belugas` (S01-C10, C09), 45 chars
+- line 2 `in the inlet these lease sales cover.` (S01-C01), 37 chars
+- line 3 `Here is how the state answered the comment.` (opens 06), 43 chars
 - place label `MOUNT SUSITNA` (gazetteer)
 - counter `05 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
@@ -279,7 +281,7 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 5. **Depth plan.** Layers: sky gradient (#E9E4DA near the horizon to #C9CDCB up); Mount Susitna in aerial perspective (contrast 0.35, value lifted toward the sky); far water #6E6A60 with fine horizontal wash streaks; mid ice pans; the beluga back; the near pan; repoussoir pan blurred 6 px; twine; DOM type; grain. Cues: atmosphere (the ridge lifted toward the sky), scale (pans shrink toward the horizon), occlusion (near pan over water and mid pans), DOF (repoussoir blur), light (low south sun on pan edges). Camera: the Anchorage shore at about 10 m eye height, heading 300 degrees true, horizontal fov 30, so f = 540 / tan 15 = 2015 px. Mount Susitna (gazetteer 61.4729 N, 150.7365 W) is on bearing 302.8 degrees at 52.8 km from Anchorage: x = 540 + 2015 x tan 2.8 degrees = 639 for the summit, the massif about 566 px wide. Summit 1,340 m less the curvature drop 52.8 squared / (2 x 6371) = 0.22 km gives 1.12 km: 2015 x 1.12 / 52.8 = 43 px above the horizon, so y about 717 with the horizon at 760 (the camera pitched up 2.4 degrees). Sun at about 5.6 degrees altitude, azimuth about 180, out of frame left.
 6. **Continuity device state.** Camera: the surface world, first look. Twine: enters left at y 1150, slack, running under the near pan, leaves right at y 1060. Tease: the near ice pan's run cut by the right edge.
 7. **Technique stack.** 2D canvas at 2x, a watercolour wash multiplane: each plane painted as layered washes with `noise.js` granulation (fbm, 4 octaves, frequency 0.004, seed 14906) and edge darkening (pigment pooling 1.5 px at wash edges), wet-in-wet sky bleeding (two passes, blur 18 px), the ridge from a profile built from the real bearing span (silhouette hand-specified to the Sleeping Lady's long low profile, [design] at 43 px peak height), ice pans as polygon slabs with a lit top wash, an apricot #EFA463 south edge 3 px, a lee face #8E9590 and a cast wash. Beluga back: a filled modelled profile (white with a #A9AEA8 lower lee and a thin water line). `AKPOST.grade` gentle (contrast 1.02). Polaris glyph SVG #FFC72C. Grain 0.05.
-8. **Data-in-art mapping and sourced details.** Mount Susitna's position and height from the gazetteer and arithmetic above [design for the profile]. Sourced details: Mount Susitna (gazetteer), the title's "endangered" and "complex soundscapes" (S01-C09), the Cook Inlet beluga. No mooring and no gold in the water.
+8. **Data-in-art mapping and sourced details.** Mount Susitna's position and height from the gazetteer and arithmetic above [design for the profile]. Sourced details: Mount Susitna (gazetteer), the title's "endangered" (S01-C09), the framework's Cook Inlet belugas (S01-C10), the Cook Inlet beluga. No mooring and no gold in the water.
 9. **Palette.** Sky #C9CDCB to #E9E4DA; ridge #A7A69F; water #6E6A60; ice #E4E6E2 with lee #8E9590; apricot edges #EFA463; beluga #EEF1EC; twine #8A5A3C; gold #FFC72C on the Polaris glyph only. Copy ink #2A2622 on the sky #DAD8D1 about 12:1.
 10. **Type spec.** Copy Instrument Serif 58 px, leading 1.12, #2A2622, left, box 680 by 220, maxLines 4 (two lines per sentence). Place label Mono 20 px caps +8 percent #4E4C47, with a 1 px leader 24 px long down to the summit point. Fixtures in #4E4C47 at 0.75 on this light frame.
 11. **Iconography/anchor spec.** Anchor: the inlet scene, the ridge and the white back. Label: MOUNT SUSITNA placed through `AKGeo`-style bearing projection and checked by `scripts/geo_check.py` against the gazetteer point.
@@ -366,12 +368,12 @@ Per-frame craft checks: three sourced visual details per frame are named in fiel
 
 ## SLIDE 08
 
-1. **Beat.** Synthesis. Inherits: where to look? Answers: the next finding, not this one; the Cook Inlet finding dates to November 2nd, 2018, as supplemented, valid ten years; the 15 publications, the beluga paper describing a deep learning framework among them, are on file for the next draft. Plants: the ask. Link out THEREFORE.
+1. **Beat.** Synthesis. Inherits: where to look? Answers: the next finding, not this one; the Cook Inlet finding dates to November 2nd, 2018, as supplemented, valid ten years; the 15 publications are on file for the next draft. Plants: the ask. Link out THEREFORE.
 2. **COPY**
 - kicker `WHERE TO LOOK NEXT`, 18 chars
 - headline line 1 `Watch the next finding,` (S01-C13), 23 chars
 - headline line 2 `not this one.`, 13 chars
-- body `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.` (S01-C08, C10, C13, C14, C15), 44 words
+- body `The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications are on file to be reviewed.` (S01-C08, C13, C14, C15), 34 words (Phase 8 round 1: the beluga paper clause cut, deletion only)
 - counter `08 / 09`
 - coordinates footer `61°13'N 149°54'W` (Anchorage)
 - site fixture `alaskaaihq.com`
@@ -434,15 +436,15 @@ Every dossier number the build changed, from the art runners' notes and the Phas
 
 - Shared worlds: the "no new world module" line above did not hold. The water frames (01, 04, 05, 08, 09) load the committed module `assets/js/akchain.js` (mooring, beluga, recorder, chain materials; anchor raised to y 0.075, chainBot 0.21, concrete #B2B0A8). The desk frames (02, 03, 06, 07) load `assets/js/akcustody.js` (desk, paper, sheets, cards, binder clip, twine, finish, K.inkMap). Tokens in `slides/_shared/tokens.css`.
 - Copy: slide 07 headline is "Retained for review, / and on a clock." and slide 09's tag reads "RETAINED FOR REVIEW" (fact-checker, S01-C13 is future and conditional). Slide 07 body keeps "will be "retained and reviewed" when".
-- 01: beluga centre 6.3 m (dossier 7.2), yaw 0.52, head and eye in open water, the mooring crossing the tail stock only; mooring axis x +0.40 (was 0.30); camera pitched down 2.5 degrees so the anchor clears y 1215; dark footer band. Headline and kicker run two lines each.
-- 04: tag 280x170 at x 790 to 1070, y 1080 to 1250 (legend 13 px); note breaks after "MOORING," with a <br>; label moved clear of the tag; footer band hides the release foot.
-- 05: repoussoir pan dropped; surfacing back 410 px wide with ridge, wet highlight, foam, wake and blow; second floe off the bottom right carries the counter; headline rebroken "Its title sets them / in complex soundscapes." No data-contacts declared (the cast onto the silt water is unmeasured).
-- 08: body box x 435 to 1000 (width 565, was 450 to 1000 at 550) so the last line is "among them, are on file to be reviewed." with no widow; ghost beluga low at (800, 752), not declared as a motif; seamless floor horizon; twine one slack asymmetric run.
-- 09: summit built at x 463 (storyboard said about 440; the 305 heading puts it at 463); headline box 920 wide, fitText 56 to 72, line 3 is 40 chars and the "for" line end is the copywriter's authored break; silty floes and slab, counter in light ink over water. No data-contacts declared (the tag's cast onto the ice is unmeasured).
-- 02: envelope lowered (x -0.112, z 0.300, rotation 9) into the bottom left; contacts declared and measured, fan dL 7.9, envelope dL 10.4.
-- 03: unchanged from the dossier; specimen drawer contact dL 4.5.
-- 06: camera fov 22 at 0.73 m (dossier dist 0.72 at the planned fov); binder clip is the new K.binderClip at the stack's LEFT end, about x 560 to 640, y 820 to 970 (dossier said top edge, centre 715, 875); quote an indented block, Instrument Serif 52 px on a 560 px box with authored breaks, verbatim from evidence line 131; body width 415. Stack contact dL 26.0.
-- 07: camera fov 16 at 1.15 m; the banker's box is a 394x267x127 mm archive document box turned 21 degrees, front-left corner to the reader, lid label "COOK INLET / AREAWIDE, / RETAINED", gold shipping tag along the lid's left edge; the clipped bundle was dropped (its clip would be gold); timeline 2018 segment x 110 to 200, break x 203 to 209, clock x 230 to 740 at 3.95 px/day, declared in data-scale; the 2018 entry's labels balance-wrap ("COOK INLET FINDING, / AS SUPPLEMENTED"). Book dL 24.1, box dL 20.1.
+- 01: (phase 8 r1) beluga 7.2 m at x 1.2 z -4.9, yaw 0.38, roll 1.0, flukes cut by the right edge, mooring crossing the tail stock; mooring axis x +0.40; fog #39322A, floor shaded 0.64 with a far fade into the measured fog colour, eight stones and shells, anchor bedded with an AO pool and a silted cap; tag at 0.40 m on the chain with the twine behind it, exiting right at y 1080. Mean L* 26.7.
+- 04: (phase 8 r1) camera y 1.30, float glazed gold with a warm bounce on the collar; tag about x 798 to 1080, y 1075 to 1245, hung right of the axis inside a clip box; twine in at y 1136 (Phase 8 round 2, to meet 03's exit) with a sag to the knot, two-turn wrap, out at y 1150; note breaks after "MOORING,"; footer band with the tag cut out. Mean L* 29.2.
+- 05 (Phase 8 round 1): headline now three lines, `That framework listens for endangered belugas / in the inlet these lease sales cover. / Here is how the state answered the comment.` (S01-C01, C09, C10), box 880 x 200, fitText 50 to 58, maxLines 3. Repoussoir pan dropped. Floes, near ice and the beluga back now come from the new shared module `assets/js/aksurface.js` (one slab physics: viewer-facing thickness faces lit by the real sun direction, apricot on sun-turned faces, blue-gray lee, cast up-right, ridges, drifts, silt). The beluga back is the 01 animal's own `akchain.belugaSDF` raymarched from 6.5 degrees above and cut at the waterline (melon, neck crease, low ridge), its rear third fading under the silt film, about 330 px visible, waterline at (478, 926). Near pan split by an open crack: the right piece's left wall is the lit apricot face, its right wall the lee with a cast on the water. Twine enters left at y 1150 across the left piece, dips into the crack, crosses the right piece and exits right at y 1060. Water lifted (#B4B2A8 to #85806F) with a glint band under the shore. Contact declared: the right piece's lee wall and cast, dL 31.5.
+- 08: (phase 8 r1) body trimmed to 34 words (the "among them" clause cut, flow critic), text-wrap pretty, last line "be reviewed."; ghost beluga at (830, 712), 10.5 m out; type reserve painted from the ground; twine in at y 1140, out at y 1120. Mean L* 24.1.
+- 09: summit built at x 463 (storyboard said about 440; the 305 heading puts it at 463); headline box 920 wide, fitText 56 to 72, line 3 is 40 chars and the "for" line end is the copywriter's authored break; silty floes and slab, counter in light ink over water. Phase 8 round 1: the 2 px DOF layer is dropped (it read as an upscale); the ridge and mid floes are painted straight at full resolution and held back by aerial perspective instead. Floes and the near slab use `assets/js/aksurface.js` like 05; the slab's far edge moved down to y 960, a rafted plate with an irregular sawtooth fracture rides its far-left corner (sun-turned teeth apricot, the rest lee), a refrozen melt pool sits at about (336, 1228) and a pressure ridge runs below the tag. Sky and water lowered (sky #B6BAB8 to #D9D3C7, water to #56524A, reserve #C4C4BD), vignette 0.14: mean L* 67 (target about 66). Contact declared: the slab's lee wall and cast, dL 41.7.
+- 02: envelope lowered (x -0.112, z 0.300, rotation 9) into the bottom left. Phase 8 round 1: fan relaid so the desk shows at right, envelope moved left, twine through the eyelet and out right at y 1010; K.sheet drape raised 3.5 mm before a lower sheet's edge, mesh 96x124 (seam killed); #sig marked data-overlap-ok. Contacts re-measured, fan dL 8.2, envelope dL 10.3.
+- 03: Phase 8 round 1: brass to nickel, card six lifted 10 mm (dossier 6 mm) with a gold head, labels affine; twine runs the row 2/3 gap and crosses the right edge at y 1136 (dossier 1120; the USFWS card's foot sits at 1128 there). Drawer contact dL 8.4.
+- 06: Phase 8 round 1: camera pitch -52 at 0.68 m fov 22 (dossier -40); pages 2 and 3 fanned under page 4; quote at QX 0.016 to 0.090, QY0 0.071; stack in the bottom band; key light casts no shadow map (casts baked or contact decals); twine in at y 1059, out at y 1098. Earlier build: binder clip is the new K.binderClip at the stack's LEFT end, about x 560 to 640, y 820 to 970 (dossier said top edge, centre 715, 875); quote an indented block, Instrument Serif 52 px on a 560 px box with authored breaks, verbatim from evidence line 131; body width 415. Stack contact dL 26.0.
+- 07: camera fov 16 at 1.15 m; the banker's box is a 394x267x127 mm archive document box turned 21 degrees, front-left corner to the reader, lid label "COOK INLET / AREAWIDE, / RETAINED", gold shipping tag along the lid's left edge; the clipped bundle was dropped (its clip would be gold); timeline 2018 segment x 110 to 200, break x 203 to 209, clock x 230 to 740 at 3.95 px/day, declared in data-scale; the 2018 entry's labels balance-wrap ("COOK INLET FINDING, / AS SUPPLEMENTED"). Phase 8 round 1: book foot to y 1215 with a gutter crest, cover #E4C64A with rim shading, the 2018 entry on its own leader in tier 2, box flute normals off, one continuous twine (in at y 1100 left, out about 1137 right); hand hole left off (box ends out of frame). Book dL 19.0, box dL 10.8.
 - Gold: a colour glaze plus AKPOST.holdInk on the float (01, 04, 08), SVG Polaris (05, 09), K.inkMap-painted edges on the 02 flag and the 07 tag.
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
@@ -450,16 +452,16 @@ Every dossier number the build changed, from the art runners' notes and the Phas
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-30. Do not hand-write these lines.
 [WARN] render         9/9 slides OK, 0 page errors, 46 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 70 warns
-[WARN] dossier_check  WARN, 9 dossiers, 0 fails, 2 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 13 line(s), 3356 chars
+[WARN] qa.py          WARN, 0 fails, 64 warns
+[PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
+[PASS] reconciled     BUILD RECONCILIATION present, 13 line(s), 6037 chars
 [PASS] caption_check  PASS, 891 chars, hook 126, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-30 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 82 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
-[FAIL] aggregate      FAIL: DECLARATION: 12 aggregate assertion(s) are printed on the slides but out/2026-12-30/aggregates.json does not exist. Every number a sli
-[FAIL] plan_drift     plan_drift_check: FAIL -- 17 claims indexed, 0 declared counts checked, 6 body q (FAIL: C03: the index assigns it to slide 06 where copy.json does not carry it (slide 06 do)
-[WARN] tonal_arc      the peak ties: 09 (L* 74.7) within 3 L* of the declared peak 05 (L* 76.8), so no one frame reads as the lit one. Lift 05 or lower 09
-[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.056 (fail at 0.60), max pair 0.339, drawn share 76% (174 drawn vs 56 block
+[PASS] aggregate      aggregate_check: PASS -- 12 aggregate assertion(s) detected, 12 declared -> out/2026-12-30/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 18 claims indexed, 0 declared counts checked, 6 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[PASS] tonal_arc      brightest 05, darkest 08, span 53.6 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.046 (fail at 0.60), max pair 0.329, drawn share 74% (178 drawn vs 64 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead S01-dnr-cook-inlet-2027-lease-nsni, primary event 0 day(s) old; 0 rejected
@@ -468,10 +470,10 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [WARN] gas_watch_live UNRESOLVED upstream: CINGSA's public dashboard (https://cingsa.com/operations/PublicDashBoard.html, read directly at about 2026-12-31T06:15Z) is still last updated 12/27/2026 16:00 and still prints the injection Available Capacity cell as "0]", with Compressor B down for maintenance. The collector is healthy (every scheduled gaswatch.yml run on December 30th and 31st succeeded) and keeps injection_available_mcfd and injection_in_progress_mcfd unavailable and the days since December 27th unverified, never an inferred value. The live page discloses the source gap.
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-31T06:10:51.211317Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-30 (550 generated files)
-[PASS] assemble       9 slides, pdf vector 15.27 MB, 9 thumbs, sources verified
+[PASS] assemble       9 slides, pdf vector 10.52 MB, 9 thumbs, sources verified
 [n/a ] score          score_report.json missing
 [FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
 [PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
->> 3 FAIL row(s). Fix the artifact, not the sentence.
+>> 1 FAIL row(s). Fix the artifact, not the sentence.
 ```
 

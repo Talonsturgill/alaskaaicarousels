@@ -1,0 +1,54 @@
+{
+  "slides": [
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "contacts": [
+        "'the right piece of the near pan, its lee wall and cast on the silt water': shadow L* 43.7 vs ground L* 75.2, dL 31.5 at 432w"
+      ],
+      "motifs": [
+        "'the beluga's white back breaking the water, the 01 animal's SDF': canvas 29.4 dE, page 28.9 dE, 100% of its rect is clear of opaque DOM",
+        "'Mount Susitna, the Sleeping Lady, at true angular height': canvas 16.1 dE, page 17.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the near ice pan, split by a crack whose sun wall takes the apricot': canvas 53.7 dE, page 54.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" lands 2.0px from its target",
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" meets its label 4.0px away",
+        "leader \"Mount Susitna's summit, from the gazetteer bearing\" is drawn 24 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "copy 'That framework listens for endangered beluga' fits 3/3 lines at 56.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'RETAINED FOR REVIEW' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "contacts": [
+        "'the near slab, its lee wall and cast on the silt water': shadow L* 32.3 vs ground L* 74.0, dL 41.7 at 432w"
+      ],
+      "motifs": [
+        "'the overhand knot at the tag eyelet, where the twine ends': canvas 57.8 dE, page 58.3 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
+        "'Mount Susitna on the far shore, unlabelled': canvas 21.6 dE, page 23.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'Save this.It's the reading list forCook Inle' fits 3/3 lines at 71.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 2,
+    "helpers": [],
+    "functions": []
+  }
+}

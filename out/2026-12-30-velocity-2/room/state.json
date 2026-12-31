@@ -1,0 +1,69 @@
+{
+ "kind": "director_room",
+ "version": 1,
+ "edition": "2026-12-30-velocity-2",
+ "lane": "velocity",
+ "round": "render",
+ "attempt": 1,
+ "debate_round": 0,
+ "cut_round": 0,
+ "suspicious": false,
+ "plan_sha": "0407b5eb59c998864608568882eae2888a5d2fb6123598e53a8d8535194e5ff6",
+ "voice_sha": "8d1a6e446d35c319d170a6bc82065743fed6d0568932f0445423505b7e8c44e8",
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "0407b5eb59c998864608568882eae2888a5d2fb6123598e53a8d8535194e5ff6",
+  "voice_sha": "8d1a6e446d35c319d170a6bc82065743fed6d0568932f0445423505b7e8c44e8",
+  "at": "2026-12-31T09:50:19Z"
+ },
+ "final": {},
+ "history": [
+  {
+   "at": "2026-12-31T09:22:35Z",
+   "round": "brief",
+   "event": "init",
+   "lane": "velocity"
+  },
+  {
+   "at": "2026-12-31T09:28:47Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 17
+  },
+  {
+   "at": "2026-12-31T09:28:50Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
+  },
+  {
+   "at": "2026-12-31T09:29:43Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "8d1a6e446d35c319d170a6bc82065743fed6d0568932f0445423505b7e8c44e8",
+   "seconds": 29.91,
+   "notes": []
+  },
+  {
+   "at": "2026-12-31T09:50:04Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "0407b5eb59c998864608568882eae2888a5d2fb6123598e53a8d8535194e5ff6",
+   "scored_notes": 4
+  },
+  {
+   "at": "2026-12-31T09:50:19Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  }
+ ],
+ "review_round": 0,
+ "cuts": [],
+ "panel": "judge",
+ "deadline_utc": "2026-12-31T12:22:35Z",
+ "voice_lines": 5,
+ "animatic_plan_sha": "0407b5eb59c998864608568882eae2888a5d2fb6123598e53a8d8535194e5ff6"
+}

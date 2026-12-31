@@ -1,0 +1,150 @@
+{
+ "scenes": {
+  "room": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " ",
+      "fill": "#000000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 0.935
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 3.29
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 7.459
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 9.713
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 12.828
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 15.792
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 17.991
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 21.197
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 25.399
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 27.417
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "s": 28.486
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s1-b": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s2-a": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s2-b": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s3-a": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s3-b": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s4-a": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s4-b": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s5-a": {
+   "scene": "room",
+   "component": "V2Phone"
+  },
+  "s5-b": {
+   "scene": "room",
+   "component": "V2Phone"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.0,
+  "vignette": 0.3,
+  "grain": 0.05,
+  "bloom": 0.25
+ }
+}

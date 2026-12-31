@@ -1,0 +1,109 @@
+[
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "THE DIRECTOR'S RESPONSE",
+      "One answer",
+      "for all 15.",
+      "The director's response covers all of ADF&G's material together. It never singles out the beluga paper. Card six sits in the stack like every other card.",
+      "This information provided will / strengthen future decisions / but does not provide substantial / information that justifies / a supplement to the most recent / best interest findings.",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "06 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "the verbatim quote shown in straight quotes (acceptance checklist item 1)", "rendered": "an indented block with no quote marks; the census finds no U+0022 on S6. The reconciliation allows an indented block, but the checklist item was never updated to match", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "page 4 of the decision, a cream sheet from x 540 to the right edge, y 205 to 1023", "where": "x 540-1080, y 205-1023", "why": "This is the largest object, and it renders as a front-on flat cream rectangle. Its left edge is dead vertical, so the pitch -40 perspective doesn't read. Only the top edge curls. The face has no lit-to-lee falloff. The only shade along the page sits to its LEFT (a soft dark band at x 500-540 in tiles r1c1 and r2c1), which is the wrong side for a key light from the upper left. Its bottom edge at y 1023 meets the desk with no cast of its own, only the stack's. The CRAFT PLAN modelling (lit face, cast from the stack, page casting onto the desk) didn't survive the build. The clip and stack are better modelled than the page beneath them."},
+      "c": {"ok": false, "where": "x 0-540, y 640-1270 and x 0-1080, y 1040-1270", "why": "4a promised the clipped stack in the bottom band. The stack actually sits at y 820-1030, and the page ends at y 1023. Below that is about 230 px of bare pebble-grain desk across the full width. The whole lower-left quadrant (x 0-540, y 640-1270), about 540 x 630 px and outside the declared quiet zone (x 60-540, y 100-600), holds nothing but one 2.5 px twine run (tile r3c1). That's an eventless field, and the builders named it."},
+      "d": {"ok": false, "where": "tiles r3c2 (x 540-1080, y 900-1350), r2c2 (x 540-1080, y 450-900), r1c1/r1c2 (y 0-150)", "why": "r3c2: two small grey peg-like bumps under the stack's bottom edge, at about (695, 1030) and (940, 1030) design, read as a geometry artifact. The twine stub under the clip jaw (about x 605-615, y 960-1000) ends abruptly with a break at the stack edge, so the 'one wrap' looks like a cut segment. r2c2: the quote's left margin steps right about 1 px design per line over six lines (a skewed matrix3d against a page whose edge is vertical), which reads as a stair-stepped margin, and the greeked bars drift the same way from y 430 to 1135. r1c1/r1c2: horizontal streak lay in the desk across the top 150 px, where a powder-coat surface was meant."}
+    },
+    "checklist_results": [
+      {"item": "the verbatim quote is legible in straight quotes nowhere broken, exactly as S01-C12", "pass": false},
+      {"item": "the clip holds all fifteen cards squarely and card six is not offset or marked", "pass": true},
+      {"item": "the clip is the only gold and carries a contact shadow onto the cards", "pass": true},
+      {"item": "the headline reads in two lines at 432 px", "pass": true},
+      {"item": "nothing says DNR judged, weighed or rejected the paper", "pass": true},
+      {"item": "the twine wraps under the clip once and leaves right at y 1100", "pass": false}
+    ],
+    "issues": [
+      {"severity": "major", "where": "page 4, x 540-1080, y 205-1023 (cause b)", "problem": "The largest object is an unmodelled flat rectangle. It has no perspective, no lit-to-lee gradient across the face, and no cast onto the desk at its bottom edge. Its only shade falls to the left, against the upper-left key.", "fix": "In slide-06's akcustody scene, really pitch the page plane: rotate the page mesh about X so its near edge widens, and check the left edge reads as a trapezoid side, not x = 540 vertical. Enable castShadow on the page and receiveShadow on the desk. Move the key to azimuth 135 / elevation 38 as declared so the page throws its cast down-right. Raise the paper curl max lift from 4 mm to about 8 mm on the near-left corner so the face carries a lit-to-lee falloff. Remove or flip the left-side shade band (likely an AO or contact sprite offset to -x)."},
+      {"severity": "major", "where": "lower band x 0-1080, y 1040-1270 and lower-left quadrant x 0-540, y 640-1270 (cause c)", "problem": "Bare desk with one twine run. 4a's stack-in-the-bottom-band didn't happen, because the stack sits at y 820-1030.", "fix": "Lower the stack and page so the stack's bottom edge lands about y 1180 and the page runs to the frame's bottom edge (page y 260-1350, page translate z toward camera about 0.04 m), as the dossier layout map (page y 120-1240) required. Or extend the stack leftward to x 300 so the clip and cards occupy x 300-960, y 940-1200, and let the stack's cast fall across the desk to y 1240."},
+      {"severity": "major", "where": "r3c2 and r2c2 tiles (cause d)", "problem": "Peg bumps under the stack at about (695,1030) and (940,1030). The twine stub under the jaw is broken at the stack edge. The quote margin stair-steps about 1 px per line against a vertical page edge. There are horizontal streaks in the desk across the top 150 px.", "fix": "Hide or delete the stray card-corner or jitter boxes protruding below the stack (clamp the stack edge jitter to y >= 0, or check for a second clip-handle mesh poking through). Route the twine as one continuous tube passing under the jaw (a single CatmullRom path through the jaw point, no separate stub mesh). Compute the quote's matrix3d from the SAME camera and page transform as the mesh, so the margin parallels the page edge. Lower the desk grain's horizontal stretch so the noise is isotropic in the top band."},
+      {"severity": "major", "where": "projected quote, x 655-985, y 510-645", "problem": "On screen the verbatim quote renders at about 12 px cap height and about 23 px line pitch, equivalent to about 18-19 px type, below the legibility law's 22 px floor for anything but drawer labels. The vertical foreshortening also squashes Instrument Serif into wide glyphs that no longer read as the house display face.", "fix": "Raise the quote's page-plane size from 52 px to about 64 px (or reduce the projected pitch on the quote block), so the on-screen cap height is at least 16 px and the x-height at least 12 px. Re-check at full size that the six authored breaks hold."},
+      {"severity": "major", "where": "twine across the top card, x 640-820, y 940-1100", "problem": "After the jaw the twine runs diagonally across the top card's face and greeked lines. That crosses the focal object's face, which the continuity rule forbids, and it makes the clip read busy at the thumb.", "fix": "Bring the twine out from under the jaw and down the stack's left edge, under the stack, then along the desk to exit right at y 1100, so it never overlays the top card face."},
+      {"severity": "polish", "where": "stack contact shadow, x 560-985, y 1025-1045", "problem": "Machine QA measures the stack shadow at L* 2.0. That's crushed black on a mid-key desk, so the grade isn't lifting the blacks.", "fix": "Raise the hemisphere fill from 0.45 to about 0.6, or apply AKPOST.grade's black lift so the cast core sits around L* 10-12."},
+      {"severity": "polish", "where": "quote block", "problem": "The quote carries no attribution marks, and the checklist asks for straight quotes.", "fix": "Either add U+0022 straight quotes around the block, or update the checklist to the reconciled indented-block form."}
+    ],
+    "strengths": [
+      "The headline 'One answer / for all 15.' at 95.5 px reads cleanly at the 432 px thumb, on a calm desk field",
+      "The gold clip is the only gold, reads at the thumb, and holds the stack evenly with card six not singled out (LIMIT 2 honoured)",
+      "The verbatim quote is exact against S01-C12, with authored breaks",
+      "The twine enters left at about y 1056 and exits right at about y 1100, matching the continuity table",
+      "Body copy line breaks are clean with no widow"
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ON THE RECORD",
+      "Retained for review,",
+      "and on a clock.",
+      "DNR says the material will be \"retained and reviewed\" when it begins drafting new Cook Inlet and Alaska Peninsula findings. An appeal must reach the commissioner within 20 calendar days after the decision is issued.",
+      "SEPTEMBER 23RD",
+      "CALL FOR NEW / INFORMATION OPENS",
+      "20 CALENDAR DAYS",
+      "TO APPEAL",
+      "NOVEMBER 2ND, 2018",
+      "COOK INLET FINDING, / AS SUPPLEMENTED",
+      "VALID TEN YEARS / FROM ISSUANCE",
+      "OCTOBER 23RD",
+      "CALL CLOSES",
+      "DECEMBER 30TH",
+      "DECISION",
+      "31ST DAY",
+      "FINAL ORDER IF AN APPEAL / GOES UNANSWERED",
+      "COOK INLET / AREAWIDE, / RETAINED",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "07 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the open field book, x 0-773, y 638-1117 (larger than the file box, which the CRAFT PLAN names as the largest)", "where": "x 0-773, y 638-1117", "why": "The book is the largest object, and it's a flat cream rectangle with ruled lines. The pages lie dead flat with no gutter rise or lit page edges. The yellow cover shows only as a uniform pale-lemon strip (paler than the declared #E4C64A) with no shading. The page-block bottom edge is a flat dark grey bar (y 1100-1105). A brown sliver artifact sits at the bottom-left gutter. Its cast below is a thin dark line. The box, the planned hero, has a lit lid, but its handle hole is missing and its front carries stripe lay (see d)."},
+      "c": {"ok": false, "where": "x 0-760, y 1125-1270", "why": "4a promised the lower half of the book's cover and pages in the bottom band. The book ends at y 1117, and below it is about 150-230 px of bare pebble desk with only the footer (tile r3c1). The right side of the band is the box's near-black cast wedge (L* 2.2), and the box front shows no handle hole in deep shade. There's no event across two-thirds of the band."},
+      "d": {"ok": false, "where": "tiles r3c2 (x 540-1080, y 900-1350) and r3c1 (x 0-540, y 900-1350)", "why": "r3c2: the flute normal map renders as hard vertical stripes across the outside front faces of the lid skirt and box body (about x 830-1080, y 960-1180). Corrugation flutes aren't visible on a box's outer face, so these are stripes where a surface was meant. The twine coming down the box front ends at about (832, 1104) and the stub under the book ends at about (832, 1118), a visible 15 px break. r3c1: a dark brown tapered sliver at the page-block bottom by the gutter (about x 50-125, y 1100-1106) reads as a geometry or z-fight artifact. The lid veneer streaks read as plywood grain, not kraft board."}
+    },
+    "checklist_results": [
+      {"item": "all seven timeline strings are legible at full size with no collision", "pass": false},
+      {"item": "the appeal bracket spans 20 days on the axis and is labelled 20 CALENDAR DAYS", "pass": true},
+      {"item": "no \"January 19th\", no \"2028\" and no word \"expires\" anywhere on the frame", "pass": true},
+      {"item": "the scale break is visible before the 2018 entry", "pass": true},
+      {"item": "the box tab is the only gold and the box lid is cut by the right edge", "pass": true},
+      {"item": "the book and box each cast onto the desk", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "timeline labels below the axis, x 105-490, y 790-815", "problem": "'NOVEMBER 2ND, 2018' runs from x 105 to 326 and stops 17 px short of 'OCTOBER 23RD' (x 343). The 2018 label also sits under the scale break and the SEPTEMBER 23RD tick (x 230), not under its own tick (x 130). At the 432 px thumb the line reads as one run, 'NOVEMBER 2ND, 2018 OCTOBER 23RD', and a reader can tie 2018 to the September tick.", "fix": "Move the 2018 entry above the axis (the space under the 'SEPTEMBER 23RD' block's left is free from x 105 to 215), or set its date in two lines 'NOVEMBER 2ND,' / '2018' left-aligned at its tick x 130, max-width 95 px. Keep at least 40 px between any two below-axis labels."},
+      {"severity": "major", "where": "field book, x 0-773, y 638-1117 (cause b)", "problem": "The largest object is drawn flat: flat pages, an unshaded lemon cover strip, and a flat grey page-block bar.", "fix": "In slide-07's book build, give the page mesh a gutter curl (raise the inner 20 mm by 3-4 mm with a falloff), let the key light rake the page edges (bevel the page block 1.5 mm with a lit top edge), set the cover colour to the declared #E4C64A at roughness 0.6 so it shades, and replace the flat grey page-block bar with stacked-page edge lines."},
+      {"severity": "major", "where": "bottom band x 0-760, y 1125-1270 (cause c)", "problem": "The band is bare desk, the book stops at y 1117, and there's no handle hole.", "fix": "Lower the book about 90 px (book y 730-1210) or enlarge it so its lower cover edge and pages cross y 1150-1240 as 4a promised. Rotate the box so its front face shows the handle-hole cutout (a 90 x 30 mm slot, darkened to the lee #6E5E46 with an inner occlusion)."},
+      {"severity": "major", "where": "box front faces x 830-1080, y 960-1180; twine break at (832, 1104-1118); gutter sliver x 50-125, y 1100 (cause d)", "problem": "Corrugation stripes across the outer face, a broken twine, and a brown sliver artifact.", "fix": "Drop the flute normal map from the box's outer faces (keep it only on cut edges, at strength 0.1 or less, or use a kraft paper tooth normal instead). Route the twine as one continuous tube from the tag hole down the box front, under the book's corner and off left, joined at (832, 1110). Find the mesh behind the gutter (likely the twine passing under the book clipping through the page block) and push it below the cover or hide it there."},
+      {"severity": "major", "where": "twine exit on the right edge, about x 1080, y 900-930", "problem": "The free strand from the tag leaves the right edge at about y 930. The continuity table (and slide 08's entry) say y 1140, so the edge-tease will mismatch across the 07 to 08 swipe.", "fix": "Re-path the right strand from the tag hole down the box lid and front, exiting the right edge at y 1140 (inside the box's cast wedge, with the twine lit at its top)."},
+      {"severity": "polish", "where": "box cast wedge, x 870-1080, y 1110-1350", "problem": "Machine QA measures the cast at L* 2.2 (the book's at 1.7), so the wedge reads as a crushed black void. The builders named it.", "fix": "Lift the fill hemisphere to about 0.6 or the grade's black point so the cast core sits around L* 10-12, and soften the shadow radius (PCFSoft radius up) so its far end fades."},
+      {"severity": "polish", "where": "box lid, x 830-1080, y 290-1000", "problem": "The lid veneer streaks read as wood or plywood, not corrugated kraft board, and the lid is a very long diagonal slab that dominates the right edge.", "fix": "Swap the lid texture to a kraft tooth with faint print, and reduce the box scale about 10 percent so the lid's left edge starts nearer x 830 at y 600."}
+    ],
+    "strengths": [
+      "Timeline arithmetic is exact at 3.95 px/day: Sep 23 x 230, Oct 23 x 348, Dec 30 x 617, the appeal bracket 79 px (20 days) to x 696, the 31st day x 740, all matching data-scale and claims C01, C04, C05, C16, C17",
+      "The new headline 'Retained for review, / and on a clock.' is the fact-fixed form and reads at the thumb. The body keeps the quoted 'retained and reviewed' with straight U+0022 marks",
+      "No 2028, no January 19th, no 'expires'. The 2018 entry is honestly separated by a visible scale break",
+      "The gold tag is the only gold object, and the box lid is cut by the right edge as the grid violation asks",
+      "The 2018 labels balance-wrap cleanly into two lines each"
+    ],
+    "score_0_10": 6.0
+  }
+]

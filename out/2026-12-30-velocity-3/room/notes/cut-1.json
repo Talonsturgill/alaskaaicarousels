@@ -1,0 +1,70 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-30-velocity-3/reel.mp4",
+ "sha256": "c396f1e72e98e3098042a03bd3ff81fad7a27caf5ff8f6b59819438009f79649",
+ "voice_only_sha256": "629fc7d3dc81a150e4610933544ce2a2556c8b65065118e850e1e7de77a86e0b",
+ "voice_only": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
+ "square_sha256": "d81cb26e8dd37d3c630a6e89d9ff7c7053fb5e7f9fd70086211cd74b8c6cca82",
+ "square": "out/velocity/2026-12-30-velocity-3/reel_square.mp4",
+ "plan_sha": "65050492c035c25c715801f619fc43ff53dccb152bf41e0bfee69f87adb839fa",
+ "voice_sha": "8c262d1cf5169cb19c426a507c286a321047a60ed110ad8ec548c68857f63be8",
+ "total": 79,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.911,
+ "fixes": [
+  {
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (plan hook_question asks what EPA did with the commenters' derate safety warning (C10, 0.2 to 4.5s), but the answer at hook_answered_at_s 28.56 ('EPA set it at today's standard') is EPA's decision on a different request, the looser NOx limit for reliability (C11 to C13, line 5 at 21.35s). The film never says what EPA did about derates, so the opened question stays open. The s6-c payoff panel over the truck (t064.png 32.25s) suggests the 200 limit was the answer to the cold warning, which no claim says.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b1 to b2 at 4.89s: 'But EPA says a Super Intelligence chat tool helped draft...' does not oppose the commenters' derate concern; it changes the subject, so the BUT is glue, not a turn. Line 4 at 16.66s opens 'And EPA says nothing the tool made...', an and-then step that the plan hides by merging l3 and l4 into one beat b3 (plan notes, room/beats.json still shows b3 THEREFORE b4). The film is two stories, the AI disclosure and the NOx limit, joined by 'But' and 'Still'.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the viewer gets the labels but not who the decision affects: nothing on screen ties the 200 mg/hp-hr limit to the driver's derate (t064.png 32.25s puts the panel over the truck with no link). NOx UPPER LIMIT FOR NCP at 5.25s (t010.png) is an unexplained acronym. It passes barely, not with ease.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s6-c lists the commenter 'looks up from the cab to the limit' on 'below' (33.44s), but in t066.png (33.25s) and t067.png (33.75s) he stands beside the truck, not in the cab, with his hood level and facing the lens; he does not look up at the panel at upper left. s1-c gives the gloved hand at 3.6s the obstacle 'EPA keeps the NOx upper limit at 200', which hasn't happened in the story yet.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (The room locked the voice at 159 wpm (handoff, submit voice over-budget note 'A11: the takes read at 159 words a minute'); word times 0.22 to 33.92s give about 160 for 90 words, at or under the 160 floor. The 0.66s pause before line 6 (27.19 to 27.85s) is fine.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (Runtime 35.31s (sound check seconds), over the 35s cap for a velocity film and over L3's 20 to 35s.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-31T09:28:52Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-30-velocity-3/reel.mp4",
+  "sha256": "c396f1e72e98e3098042a03bd3ff81fad7a27caf5ff8f6b59819438009f79649",
+  "voice_only": "out/velocity/2026-12-30-velocity-3/reel_voice_only.mp4",
+  "voice_only_sha256": "629fc7d3dc81a150e4610933544ce2a2556c8b65065118e850e1e7de77a86e0b",
+  "square": "out/velocity/2026-12-30-velocity-3/reel_square.mp4",
+  "square_sha256": "d81cb26e8dd37d3c630a6e89d9ff7c7053fb5e7f9fd70086211cd74b8c6cca82",
+  "total": 79,
+  "hard_fails": []
+ },
+ "next": "passed"
+}
