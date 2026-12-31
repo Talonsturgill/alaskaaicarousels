@@ -6385,11 +6385,11 @@
       "id": "doe-bulk-power-rfi-2026",
       "title": "Which grid equipment gets restricted, and the reason given is AI",
       "kind": "regulatory-docket",
-      "status": "pending-decision",
+      "status": "open-for-comment",
       "decider": "U.S. Department of Energy",
-      "public_access": "closed",
-      "access_note": "The written response period under docket DOE-HQ-2026-1123 closed on October 9th. The department has not said when it will act on the responses.",
-      "summary": "A request for information implementing the August 26th emergency declaration on securing the United States bulk-power system. It asks which equipment and transactions should count as covered, naming grid-connected inverters, battery energy storage, universal power systems, generators and industrial control systems. The notice grounds the emergency in a finding that rapid growth of advanced manufacturing, data centers, artificial intelligence and defense production has increased the nation's dependence on abundant, reliable electricity. Alaska's Railbelt and rural utilities are mid-buildout on the inverter and storage categories listed, so a restriction reprices projects already in planning.",
+      "public_access": "open",
+      "access_note": "Written comments on the proposed rule under docket DOE-HQ-2026-1123 are due March 1st, 2027, and the department holds a public webinar at 2 p.m. Eastern on January 27th, 2027.",
+      "summary": "A request for information implementing the August 26th emergency declaration on securing the United States bulk-power system. It asks which equipment and transactions should count as covered, naming grid-connected inverters, battery energy storage, universal power systems, generators and industrial control systems. The notice grounds the emergency in a finding that rapid growth of advanced manufacturing, data centers, artificial intelligence and defense production has increased the nation's dependence on abundant, reliable electricity. Alaska's Railbelt and rural utilities are mid-buildout on the inverter and storage categories listed, so a restriction reprices projects already in planning. On December 29th the department followed with a proposed rule under the same docket. It would set procedures to review transactions in foreign-produced grid equipment begun after August 26th and, where warranted, prohibit them or license them with mitigation, and its definition of the bulk-power system covers transmission lines of 69 kilovolts or more in Alaska.",
       "key_dates": [
         {
           "date": "2026-08-26",
@@ -6410,6 +6410,21 @@
           "date": "2026-10-09",
           "label": "Written responses accepted on or before this date",
           "kind": "deadline"
+        },
+        {
+          "date": "2026-12-29",
+          "label": "Proposed rule published, written comments open",
+          "kind": "milestone"
+        },
+        {
+          "date": "2027-01-27",
+          "label": "Public webinar on the proposed rule, 2 p.m. Eastern",
+          "kind": "milestone"
+        },
+        {
+          "date": "2027-03-01",
+          "label": "Written comments on the proposed rule due",
+          "kind": "deadline"
         }
       ],
       "sources": [
@@ -6427,10 +6442,20 @@
           "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/html/2026-18370.htm",
           "outlet": "Federal Register via GPO govinfo, U.S. Department of Energy",
           "date": "2026-09-09"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26453/securing-the-united-states-bulk-power-system",
+          "outlet": "Federal Register, document 2026-26453",
+          "date": "2026-12-29"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26453.htm",
+          "outlet": "GovInfo, 91 FR 86881",
+          "date": "2026-12-29"
         }
       ],
       "first_seen": "2026-09-13",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-30",
       "history": [
         {
           "date": "2026-09-13",
@@ -6563,6 +6588,10 @@
         {
           "date": "2026-12-28",
           "note": "A Federal Register search today for Energy Department documents on the bulk power system published since December 24th found none. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-30",
+          "note": "Updated. The Energy Department published a proposed rule under docket DOE-HQ-2026-1123 in the Federal Register on December 29th, document 2026-26453. It would set procedures to review transactions in foreign-produced grid equipment and, where warranted, prohibit them or license them with mitigation. Written comments are due March 1st, 2027, and a public webinar is set for 2 p.m. Eastern on January 27th, 2027."
         }
       ],
       "url": "https://alaskaaihq.com/docket/doe-bulk-power-rfi-2026/"
