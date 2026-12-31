@@ -1,0 +1,124 @@
+{
+  "run_dir": "out/2026-12-30",
+  "render_report": "out/2026-12-30/render/render_report.json",
+  "aggregates_file": "out/2026-12-30/aggregates.json",
+  "detected": 12,
+  "declared": 0,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "count",
+      "fragment": "15 publications",
+      "at": 11,
+      "text": "1 comment. 15 publications. One describes deep learning that listens for belugas.",
+      "n": 15,
+      "subject": "publications"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "2027 lease sales",
+      "at": 4,
+      "text": "The 2027 lease sales stay on the existing findings.",
+      "n": 2027,
+      "subject": "lease sales"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "15 publications",
+      "at": 24,
+      "text": "Inside the one comment, 15 publications.",
+      "n": 15,
+      "subject": "publications"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "six describes",
+      "at": 5,
+      "text": "Card six describes deep learning built to hear belugas.",
+      "n": 6,
+      "subject": "describes"
+    },
+    {
+      "slide": 4,
+      "kind": "subset",
+      "fragment": "Five of the eight",
+      "at": 129,
+      "text": "Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words \"AI\" or \"deep learning.\"",
+      "n": 5,
+      "of": 8
+    },
+    {
+      "slide": 6,
+      "kind": "subset",
+      "fragment": "all 15",
+      "at": 15,
+      "text": "One answer for all 15.",
+      "n": 15,
+      "of": 15
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "six sits",
+      "at": 109,
+      "text": "The director's response covers all of ADF&G's material together. It never singles out the beluga paper. Card six sits in the stack like every other card.",
+      "n": 6,
+      "subject": "sits"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "20 calendar days",
+      "at": 169,
+      "text": "DNR says the material will be \"retained and reviewed\" when it begins drafting new Cook Inlet and Alaska Peninsula findings. An appeal must reach the commissioner within 20 calendar days after the decision is issued.",
+      "n": 20,
+      "subject": "calendar days"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "20 CALENDAR DAYS",
+      "at": 0,
+      "text": "20 CALENDAR DAYS",
+      "n": 20,
+      "subject": "calendar days"
+    },
+    {
+      "slide": 7,
+      "kind": "duration",
+      "fragment": "TEN YEARS",
+      "at": 6,
+      "text": "VALID TEN YEARS FROM ISSUANCE",
+      "n": 10,
+      "unit": "years"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "ten years",
+      "at": 96,
+      "text": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.",
+      "n": 10,
+      "unit": "years"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "15 publications",
+      "at": 150,
+      "text": "The Cook Inlet finding dates to November 2nd, 2018, as supplemented, and a finding is valid for ten years. When the division drafts new findings, the 15 publications, the beluga paper describing a deep learning framework among them, are on file to be reviewed.",
+      "n": 15,
+      "subject": "publications"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [
+    "DECLARATION: 12 aggregate assertion(s) are printed on the slides but out/2026-12-30/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  ],
+  "warns": [],
+  "verdict": "FAIL"
+}
