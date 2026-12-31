@@ -1,110 +1,117 @@
 {
-  "run_date": "2026-12-30",
-  "carousel_no": 149,
-  "effort": "medium",
-  "branch": "tsturg/amazing-newton-p23q2t",
-  "date_note": "Firing woke 2026-12-31 about 06:05 UTC = 2026-12-30 21:05 AKST (Wednesday). run_guard reported CLEAR for the Anchorage date 2026-12-30; runs/2026-12-30/ does not exist.",
-  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
-  "model_note": "model_guard.py passed clean (main session): nothing put back.",
-  "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
-  "bootstrap_note": "First bootstrap failed on a pip hash mismatch for playwright==1.63.0 (transient download); a --no-cache-dir reinstall cleared it and the second bootstrap completed.",
-  "phases": {
-    "wake": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-30/plan.md",
-        "out/2026-12-30/run_state.json"
-      ]
-    },
-    "craft_refresh": {
-      "status": "done",
-      "artifacts": [
-        "knowledge/FIELD_NOTES.md"
-      ],
-      "note": "2 searches, 1 fetch. One entry: the story's own object drawn in its researched form (Pharmaceutical Journal art desk, December 16th) for the artwork craft weakness; LinkedIn nothing new."
-    },
-    "research": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-30/scouts/",
-        "out/2026-12-30/findings_merged.json"
-      ],
-      "scout_gate": "PASS (power FULL, science FULL, four EMPTY_DECLARED); lead-eligible 3: S01 DNR Cook Inlet NSNI 12-30, S02 SMALTv2 12-30, S03 IARC dyndown code 12-30"
-    },
-    "claims": "done",
-    "docket": {
-      "status": "done",
-      "artifacts": [
-        "ledger/docket.json",
-        "docs/docket/"
-      ],
-      "note": "1 added (cordova-telecom-fish-in-seak-fiber-easement), doe-bulk-power-rfi-2026 now open-for-comment (NPRM 2026-26453, comments to 2027-03-01), 6 worklist items refreshed, watch.json bills unchanged, hearings 0, failed []; agency_watch 0 candidates, failed []; ask payload headroom 11,772 bytes"
-    },
-    "gas_watch": {
-      "status": "done (3.6 sign-off; rebuild after 3.5 docket edits)",
-      "artifacts": [
-        "out/2026-12-30/cron_health.json",
-        "out/2026-12-30/gaswatch_health.json",
-        "out/2026-12-30/gaswatch_incident.json"
-      ],
-      "lines": {
-        "SITE SIGN-OFF": "WARN, 375 pages, 18 checks, UNFIXED gaswatch.jsonl is current (upstream CINGSA stale since December 27th, incident filed)",
-        "GAS WATCH": "WARN, read 2026-12-27, 148 days on record, chart present",
-        "GAS WATCH LIVE": "FAIL, checked 2026-12-31T06:12:22Z, upstream blocker: CINGSA dashboard last updated 12/27/2026 16:00, Compressor B maintenance, injection capacity field unreadable; collector healthy",
-        "CRON HEALTH": "PASS, every scheduled workflow checked, no repairs needed",
-        "SITE FIXES": "governor-ai promise board wrapped 9 then 1 on phone; now a 5 by 2 grid under 560px (scripts/governor_build.py CSS)"
-      }
-    },
-    "selection": "done",
-    "directors_room": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-30/treatments/",
-        "out/2026-12-30/selection.md",
-        "out/2026-12-30/storyboard.md",
-        "out/2026-12-30/room/state.json"
-      ],
-      "note": "winner treatment 3 (chain of custody, water plus desk) + treatment 1's 'AI and deep learning appear nowhere' line (on 04, pending S01-C18) and its LIMIT 2 picture; light deck refused by ledger (No.142 inside 8), mid-key silt instead; dossier_check PASS 9/9; deck Reel room opened (lane deck, brief round); feedback experiment none ([])"
-    },
-    "copy": {
-      "status": "in_progress",
-      "note": "caption briefs out/2026-12-30/briefs/6-2-caption-director-{1,2}.md (SCENE + INVERTED PYRAMID; CONTRADICTION + PUNCH THEN PROOF); voice false; step 3: A (director-1) caption_check PASS, B (director-2) FAIL variety (CONTRADICTION 12-23) and rests on pending S01-C18; critic brief briefs/6-3-caption-critic-1.md"
-    },
-    "art_build": {
-      "status": "pending",
-      "setup": "engine render+GL check OK (scratch), modules aksdf/akthree/akpost.grade+holdInk/AK.grainTile/AK.fitText present, gazetteer view check out/2026-12-30/geo/view_check.json (05 summit x 639 match; 09 summit x 463 not 440)"
-    },
-    "pixel_review": "pending",
-    "flow_review": "pending",
-    "assemble": "pending",
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending",
-    "view_scorecard": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-30/view_scorecard.txt",
-        "out/2026-12-30/view_choices.json",
-        "ledger/views/scorecard.json",
-        "ledger/views/posts.json",
-        "docs/views.json"
-      ],
-      "note": "collect hit live rate limit after 63 reads and FB follows 429; scored from stored history; EXPLORE day"
-    }
+ "run_date": "2026-12-30",
+ "carousel_no": 149,
+ "effort": "medium",
+ "branch": "tsturg/amazing-newton-p23q2t",
+ "date_note": "Firing woke 2026-12-31 about 06:05 UTC = 2026-12-30 21:05 AKST (Wednesday). run_guard reported CLEAR for the Anchorage date 2026-12-30; runs/2026-12-30/ does not exist.",
+ "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+ "model_note": "model_guard.py passed clean (main session): nothing put back.",
+ "checkpoint_note": "restore: fresh run. prune failed (git push 403 through the proxy); exits 0, run carries on.",
+ "bootstrap_note": "First bootstrap failed on a pip hash mismatch for playwright==1.63.0 (transient download); a --no-cache-dir reinstall cleared it and the second bootstrap completed.",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/plan.md",
+    "out/2026-12-30/run_state.json"
+   ]
   },
-  "artifacts": {
-    "claims": [
-      "out/2026-12-30/claims.json"
-    ],
-    "selection": [
-      "out/2026-12-30/selection.md",
-      "out/2026-12-30/candidates.json",
-      "out/2026-12-30/freshness.json",
-      "out/2026-12-30/story_guard.json",
-      "out/2026-12-30/beat_rank.json",
-      "out/2026-12-30/view_choices.json"
-    ]
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [
+    "knowledge/FIELD_NOTES.md"
+   ],
+   "note": "2 searches, 1 fetch. One entry: the story's own object drawn in its researched form (Pharmaceutical Journal art desk, December 16th) for the artwork craft weakness; LinkedIn nothing new."
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/scouts/",
+    "out/2026-12-30/findings_merged.json"
+   ],
+   "scout_gate": "PASS (power FULL, science FULL, four EMPTY_DECLARED); lead-eligible 3: S01 DNR Cook Inlet NSNI 12-30, S02 SMALTv2 12-30, S03 IARC dyndown code 12-30"
+  },
+  "claims": "done",
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "docs/docket/"
+   ],
+   "note": "1 added (cordova-telecom-fish-in-seak-fiber-easement), doe-bulk-power-rfi-2026 now open-for-comment (NPRM 2026-26453, comments to 2027-03-01), 6 worklist items refreshed, watch.json bills unchanged, hearings 0, failed []; agency_watch 0 candidates, failed []; ask payload headroom 11,772 bytes"
+  },
+  "gas_watch": {
+   "status": "done (3.6 sign-off; rebuild after 3.5 docket edits)",
+   "artifacts": [
+    "out/2026-12-30/cron_health.json",
+    "out/2026-12-30/gaswatch_health.json",
+    "out/2026-12-30/gaswatch_incident.json"
+   ],
+   "lines": {
+    "SITE SIGN-OFF": "WARN, 375 pages, 18 checks, UNFIXED gaswatch.jsonl is current (upstream CINGSA stale since December 27th, incident filed)",
+    "GAS WATCH": "WARN, read 2026-12-27, 148 days on record, chart present",
+    "GAS WATCH LIVE": "FAIL, checked 2026-12-31T06:12:22Z, upstream blocker: CINGSA dashboard last updated 12/27/2026 16:00, Compressor B maintenance, injection capacity field unreadable; collector healthy",
+    "CRON HEALTH": "PASS, every scheduled workflow checked, no repairs needed",
+    "SITE FIXES": "governor-ai promise board wrapped 9 then 1 on phone; now a 5 by 2 grid under 560px (scripts/governor_build.py CSS)"
+   }
+  },
+  "selection": "done",
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/treatments/",
+    "out/2026-12-30/selection.md",
+    "out/2026-12-30/storyboard.md",
+    "out/2026-12-30/room/state.json"
+   ],
+   "note": "winner treatment 3 (chain of custody, water plus desk) + treatment 1's 'AI and deep learning appear nowhere' line (on 04, pending S01-C18) and its LIMIT 2 picture; light deck refused by ledger (No.142 inside 8), mid-key silt instead; dossier_check PASS 9/9; deck Reel room opened (lane deck, brief round); feedback experiment none ([])"
+  },
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/caption.txt",
+    "out/2026-12-30/instagram_caption.txt",
+    "out/2026-12-30/copy.json",
+    "out/2026-12-30/caption_report.json",
+    "out/2026-12-30/slides/_shared/COPY_FINAL.md"
+   ],
+   "note": "winner director-1 (SCENE/INVERTED PYRAMID/FORK) + critic fix + copywriter flags (timely; Cook Inlet cut from close; IG paper describing a deep learning framework); caption_check --copy PASS 891 chars hook 126; S01-C18 signed, 04 line kept"
+  },
+  "art_build": {
+   "status": "pending",
+   "setup": "engine render+GL check OK (scratch), modules aksdf/akthree/akpost.grade+holdInk/AK.grainTile/AK.fitText present, gazetteer view check out/2026-12-30/geo/view_check.json (05 summit x 639 match; 09 summit x 463 not 440)"
+  },
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending",
+  "view_scorecard": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-30/view_scorecard.txt",
+    "out/2026-12-30/view_choices.json",
+    "ledger/views/scorecard.json",
+    "ledger/views/posts.json",
+    "docs/views.json"
+   ],
+   "note": "collect hit live rate limit after 63 reads and FB follows 429; scored from stored history; EXPLORE day"
   }
+ },
+ "artifacts": {
+  "claims": [
+   "out/2026-12-30/claims.json"
+  ],
+  "selection": [
+   "out/2026-12-30/selection.md",
+   "out/2026-12-30/candidates.json",
+   "out/2026-12-30/freshness.json",
+   "out/2026-12-30/story_guard.json",
+   "out/2026-12-30/beat_rank.json",
+   "out/2026-12-30/view_choices.json"
+  ]
+ }
 }
