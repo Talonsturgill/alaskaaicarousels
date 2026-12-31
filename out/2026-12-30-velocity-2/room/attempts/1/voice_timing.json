@@ -1,0 +1,760 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "8d1a6e446d35c319d170a6bc82065743fed6d0568932f0445423505b7e8c44e8",
+ "locked_utc": "2026-12-31T09:29:43Z",
+ "voice": "Sulafat",
+ "narration_sha256": "aee9f2c21b7a9ba9e4e1bc1e27217ad89b665f78747e013ee1e746ce70ccd5f2",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "8b9f21d01ec088d9dc629ce5d438bfcaca6ce07c3096be05daf8da00234aa5f8",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Alaska's treasury is due one point six nine million dollars from Snap, paid over eight years.",
+   "start_s": 0.15,
+   "end_s": 6.3,
+   "take": ".tmp/reel-voice/2cc9813c614264b382d8.wav",
+   "seconds": 6.15
+  },
+  {
+   "index": 1,
+   "text": "But there's a catch for teens, as a predicted age can beat the birth date they typed in.",
+   "start_s": 6.6,
+   "end_s": 11.43,
+   "take": ".tmp/reel-voice/273a2d62eb1271ee2dbb.wav",
+   "seconds": 4.83
+  },
+  {
+   "index": 2,
+   "text": "But parents get a check too, as Snap's age prediction models test if they're eighteen or older.",
+   "start_s": 11.73,
+   "end_s": 16.89,
+   "take": ".tmp/reel-voice/2ce8cba997619d661f5f.wav",
+   "seconds": 5.16
+  },
+  {
+   "index": 3,
+   "text": "Yet the deal says its new nudity check on teen phones may flag a lot by mistake.",
+   "start_s": 17.19,
+   "end_s": 22.8,
+   "take": ".tmp/reel-voice/a3c3b9ec7dd5c4b42e60.wav",
+   "seconds": 5.61
+  },
+  {
+   "index": 4,
+   "text": "But courts in each signing state must approve, and the start is set for February first, twenty twenty seven.",
+   "start_s": 23.5,
+   "end_s": 29.91,
+   "take": ".tmp/reel-voice/0afc7eb4bb6b6c43528c.wav",
+   "seconds": 6.41
+  }
+ ],
+ "words": [
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 0.15,
+   "end_s": 0.935,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "treasury",
+   "norm": "treasury",
+   "start_s": 0.935,
+   "end_s": 1.72,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 1.72,
+   "end_s": 1.982,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "due",
+   "norm": "due",
+   "start_s": 1.982,
+   "end_s": 2.244,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 2.244,
+   "end_s": 2.505,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 2.505,
+   "end_s": 2.767,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 2.767,
+   "end_s": 3.029,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "nine",
+   "norm": "nine",
+   "start_s": 3.029,
+   "end_s": 3.29,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 3.29,
+   "end_s": 3.814,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 3.814,
+   "end_s": 4.337,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 4.337,
+   "end_s": 4.599,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "Snap",
+   "norm": "snap",
+   "start_s": 4.599,
+   "end_s": 4.861,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "paid",
+   "norm": "paid",
+   "start_s": 4.991,
+   "end_s": 5.253,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "over",
+   "norm": "over",
+   "start_s": 5.253,
+   "end_s": 5.777,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 5.777,
+   "end_s": 6.038,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "years",
+   "norm": "years",
+   "start_s": 6.038,
+   "end_s": 6.3,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.6,
+   "end_s": 6.815,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "there's",
+   "norm": "theres",
+   "start_s": 6.815,
+   "end_s": 7.244,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 7.244,
+   "end_s": 7.459,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "catch",
+   "norm": "catch",
+   "start_s": 7.459,
+   "end_s": 7.673,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 7.673,
+   "end_s": 7.888,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "teens",
+   "norm": "teens",
+   "start_s": 7.888,
+   "end_s": 8.103,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 8.21,
+   "end_s": 8.425,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 8.425,
+   "end_s": 8.639,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "predicted",
+   "norm": "predicted",
+   "start_s": 8.639,
+   "end_s": 9.283,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "age",
+   "norm": "age",
+   "start_s": 9.283,
+   "end_s": 9.498,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 9.498,
+   "end_s": 9.713,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "beat",
+   "norm": "beat",
+   "start_s": 9.713,
+   "end_s": 9.927,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.927,
+   "end_s": 10.142,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "birth",
+   "norm": "birth",
+   "start_s": 10.142,
+   "end_s": 10.357,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "date",
+   "norm": "date",
+   "start_s": 10.357,
+   "end_s": 10.571,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 10.571,
+   "end_s": 10.786,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "typed",
+   "norm": "typed",
+   "start_s": 10.786,
+   "end_s": 11.215,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 11.215,
+   "end_s": 11.43,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 11.73,
+   "end_s": 11.95,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "parents",
+   "norm": "parents",
+   "start_s": 11.95,
+   "end_s": 12.389,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "get",
+   "norm": "get",
+   "start_s": 12.389,
+   "end_s": 12.608,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 12.608,
+   "end_s": 12.828,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "check",
+   "norm": "check",
+   "start_s": 12.828,
+   "end_s": 13.047,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "too",
+   "norm": "too",
+   "start_s": 13.047,
+   "end_s": 13.267,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 13.377,
+   "end_s": 13.596,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "Snap's",
+   "norm": "snaps",
+   "start_s": 13.596,
+   "end_s": 13.816,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "age",
+   "norm": "age",
+   "start_s": 13.816,
+   "end_s": 14.036,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "prediction",
+   "norm": "prediction",
+   "start_s": 14.036,
+   "end_s": 14.694,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 14.694,
+   "end_s": 15.133,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "test",
+   "norm": "test",
+   "start_s": 15.133,
+   "end_s": 15.353,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "if",
+   "norm": "if",
+   "start_s": 15.353,
+   "end_s": 15.573,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "they're",
+   "norm": "theyre",
+   "start_s": 15.573,
+   "end_s": 15.792,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "eighteen",
+   "norm": "eighteen",
+   "start_s": 15.792,
+   "end_s": 16.231,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 16.231,
+   "end_s": 16.451,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "older",
+   "norm": "older",
+   "start_s": 16.451,
+   "end_s": 16.89,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 17.19,
+   "end_s": 17.457,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 17.457,
+   "end_s": 17.724,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "deal",
+   "norm": "deal",
+   "start_s": 17.724,
+   "end_s": 17.991,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 17.991,
+   "end_s": 18.259,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 18.259,
+   "end_s": 18.526,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 18.526,
+   "end_s": 18.793,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "nudity",
+   "norm": "nudity",
+   "start_s": 18.793,
+   "end_s": 19.594,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "check",
+   "norm": "check",
+   "start_s": 19.594,
+   "end_s": 19.861,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 19.861,
+   "end_s": 20.129,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "teen",
+   "norm": "teen",
+   "start_s": 20.129,
+   "end_s": 20.396,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "phones",
+   "norm": "phones",
+   "start_s": 20.396,
+   "end_s": 20.93,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "may",
+   "norm": "may",
+   "start_s": 20.93,
+   "end_s": 21.197,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "flag",
+   "norm": "flag",
+   "start_s": 21.197,
+   "end_s": 21.464,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 21.464,
+   "end_s": 21.731,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "lot",
+   "norm": "lot",
+   "start_s": 21.731,
+   "end_s": 21.999,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 21.999,
+   "end_s": 22.266,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "mistake",
+   "norm": "mistake",
+   "start_s": 22.266,
+   "end_s": 22.8,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 23.5,
+   "end_s": 23.737,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "courts",
+   "norm": "courts",
+   "start_s": 23.737,
+   "end_s": 23.975,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 23.975,
+   "end_s": 24.212,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 24.212,
+   "end_s": 24.45,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "signing",
+   "norm": "signing",
+   "start_s": 24.45,
+   "end_s": 24.924,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 24.924,
+   "end_s": 25.162,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 25.162,
+   "end_s": 25.399,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "approve",
+   "norm": "approve",
+   "start_s": 25.399,
+   "end_s": 25.874,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 25.993,
+   "end_s": 26.23,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.23,
+   "end_s": 26.468,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "start",
+   "norm": "start",
+   "start_s": 26.468,
+   "end_s": 26.705,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 26.705,
+   "end_s": 26.942,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "set",
+   "norm": "set",
+   "start_s": 26.942,
+   "end_s": 27.18,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 27.18,
+   "end_s": 27.417,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "February",
+   "norm": "february",
+   "start_s": 27.417,
+   "end_s": 28.129,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 28.129,
+   "end_s": 28.367,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 28.486,
+   "end_s": 28.96,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 28.96,
+   "end_s": 29.435,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 29.435,
+   "end_s": 29.91,
+   "line": 4,
+   "i": 86
+  }
+ ],
+ "length_s": 29.91
+}

@@ -235,10 +235,12 @@ window.renderReady = (async () => {
      right edge at y 1010 (storyboard continuity: 01 out 1080, 03 in 1010) ---------- */
   const D = (sx, sy, y) => K.screenToDesk(R, sx, sy, y != null ? y : 0.0007);
   const ey = flag.position.y + 0.0012;
-  const tw = [D(-40, 1080), D(40, 1092), D(140, 1100), D(230, 1092, 0.0009),
-    D(330, 1060, 0.0011), D(470, 1010, 0.0011),                                    // under the envelope, out of sight
-    D(560, 985), D(600, 930),
-    [eyeW[0] + 0.016, 0.0009, eyeW[1] + 0.030],
+  const tw = [D(-40, 1074), D(40, 1086),     // seam: meets 01's measured exit at y 1079
+    D(140, 1100), D(230, 1092, 0.0009),
+    D(330, 1000, 0.0011), D(420, 900, 0.0011), D(462, 850, 0.0011),                 // under the envelope, out of sight
+    // Phase 8 craft: ONE path. It comes out from under the envelope's top edge at the flag's foot
+    // and goes straight up into the eyelet; no second strand leaves the envelope
+    [eyeW[0] + 0.0015, ey - 0.0006, eyeW[1] + 0.008],
     [eyeW[0] + 0.004, ey, eyeW[1] + 0.004], [eyeW[0], ey + 0.0006, eyeW[1] - 0.0015],          // through the eyelet
     [eyeW[0] - 0.004, ey - 0.0002, eyeW[1] + 0.001], [eyeW[0] + 0.001, 0.0011, eyeW[1] + 0.012],
     [eyeW[0] + 0.020, 0.0008, eyeW[1] + 0.022],

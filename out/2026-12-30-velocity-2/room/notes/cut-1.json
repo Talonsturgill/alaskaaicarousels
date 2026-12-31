@@ -1,0 +1,94 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-30-velocity-2/reel.mp4",
+ "sha256": "88b31febe9505c694b50a4b3b089752acf41e7e07bfacedd1e80f56d04aeae7e",
+ "voice_only_sha256": "5227ddb8eb94684f6f2ee53e6acc833afd3b0eb47a54f5bc1864332067081892",
+ "voice_only": "out/velocity/2026-12-30-velocity-2/reel_voiceonly.mp4",
+ "square_sha256": "585a3d42814b988bbd1be1871826865cf2987f067af2c3bb203fcbb80cd0c712",
+ "square": "out/velocity/2026-12-30-velocity-2/reel_square.mp4",
+ "plan_sha": "0407b5eb59c998864608568882eae2888a5d2fb6123598e53a8d8535194e5ff6",
+ "voice_sha": "8d1a6e446d35c319d170a6bc82065743fed6d0568932f0445423505b7e8c44e8",
+ "total": 71,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "C2",
+  "D2",
+  "T5"
+ ],
+ "transcript_match": 0.943,
+ "fixes": [
+  {
+   "rule": "C2",
+   "problem": "judge hard fail C2: The teen is on screen under 'Alaska's treasury is due' before the voice names teens (l2, 6.6s). She isn't the subject of the line and doesn't react to it. Plan s1-a lists characters [] while she is drawn, and her pose is the same in t000.png, t001.png, t002.png and t003.png.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: Plan music real_ending false, fade_s 1.76. The bed is faded at the end because the track is too short for its real ending. A9 forbids fading a sustained section in the last 2s.",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: The key number on the 'eighteen' accent, 18 OR OLDER, has a cap height of about 40 px (y 978 to 1018 in t032.png), roughly 55 px type against the 90 px rule for key numbers. After 'beat', the greyed BIRTH DATE TYPED label (t021.png, grey about #6e6e73 on about #23262e) reads at roughly 3:1 contrast, under 4.5:1.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "D2",
+   "problem": "judge hard fail D2: Slideshow detector 2: a character whose only action is idling. t000 to t003 show the teen motionless on the bed while the voice talks about the state treasury.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q4 fails. Frame 0 (t000.png) is a dark wide bedroom with a small figure whose face is a blank oval. It has no number and no readable face, and the only motion is snow. The planned stake plate ALASKA'S TREASURY GAINS / FROM SNAP'S SETTLEMENT (plan s1-a, at_s 1.982) never renders: t000, t001, t002 and t003 (0 to 1.75s) carry only the caption, and t004 (2.25s) has already cut to the ledger. Q3 is weak too: line 1 states a payment and opens no question until 'But there's a catch' at 6.6s.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "first_change_1_5s",
+   "problem": "judge: no on First visual change by 1.5s (No sampled frame shows a change before the first cut at about 2.0s (motion_check composition_seconds[0] = 2.0). The phone is already lit at t000.png and looks the same in t001.png (0.75s) and t002.png (1.25s), so the 'wakes on treasury' at 0.935s (plan s1-a action) does not read. Before 1.5s only the camera creep and the snow move.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "nothing_off_hook",
+   "problem": "judge: no on Nothing off-hook in the first 3s (From 0 to 2.2s the picture under 'Alaska's treasury is due' is a teen idling on a bed (t000 to t003). The plate that was meant to tie the bedroom to the treasury and the settlement never renders, so the first two seconds show nothing about the treasury or the money.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (Every link is labelled BUT, but b2 to b3 is additive in meaning: l3 at 11.73s 'But parents get a check too' adds a second rule ('too') and doesn't turn or cause anything. That is an AND THEN in BUT clothing. b3 to b4 ('Yet ... may flag a lot by mistake') is a real turn, so this is one additive link and not two in a row.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l5 (23.5 to 29.52s) carries two facts, court approval in each state (C18) and the February 1st, 2027 start (C08), in 19 words. The handoff notes the gate lost this item. l1 also packs the total and the eight-year schedule.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "half_cuts_carry",
+   "problem": "judge: no on At least half of cuts carry something (Only 3 of 9 cuts visibly carry something: 8.53s (her eyeline into her screen), 13.63s (the parent's phone into the insert) and 27.27s (courthouse snow into window snow). The claimed 'glow' carries don't read on frames: 2.2s (blue bedroom t003 to olive ledger t004), 6.83s, 11.87s and 17.6s. 19.37s and 23.77s are resets.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (Plan music real_ending false and fade_s 1.76: 'The bed plays to the last frame (the track is too short for its real ending).' The last 2s (29.5 to 31.5s) fade a sustained section instead of playing a real ending.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-31T09:58:25Z",
+ "escalated_to": "beats",
+ "next": "beats"
+}

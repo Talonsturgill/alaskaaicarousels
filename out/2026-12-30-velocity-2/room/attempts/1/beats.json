@@ -1,0 +1,49 @@
+{
+ "payoff_frame": "A courthouse door in winter light with a calendar page reading FEBRUARY 1, 2027 pinned beside it, the same phone from frame 0 resting on the step",
+ "beats": [
+  {
+   "id": "b1",
+   "summary": "Alaska's treasury is due about one point seven million dollars from Snap, paid in eight annual installments.",
+   "traces_to": [
+    "C03",
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b2",
+   "summary": "But for teens a predicted age controls when it differs from the birth date they gave.",
+   "traces_to": [
+    "C10",
+    "C09"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b3",
+   "summary": "But parents are checked too, with Snap's age prediction models used to check that a supervising parent is eighteen or older.",
+   "traces_to": [
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b4",
+   "summary": "But Snap must build on-device features that detect potential nudity in photos teens send or get, and the agreement says they may have a significant false positive rate.",
+   "traces_to": [
+    "C14",
+    "C15"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "id": "b5",
+   "summary": "But a court in each settling state must still approve it, and it is set to take effect February 1st, 2027.",
+   "traces_to": [
+    "C18",
+    "C08"
+   ]
+  }
+ ]
+}

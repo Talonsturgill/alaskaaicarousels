@@ -261,13 +261,18 @@ window.renderReady = (async () => {
     [wx, cardTop + 0.0024, wz - 0.0020], [wx + 0.0022, cardTop + 0.0016, wz - 0.0002],          // the turn round the shank
     [wx + 0.0006, cardTop + 0.0006, wz + 0.0018], [wx + 0.006, cardTop, wz + 0.0012],
     [six1 - 0.003, cardTop, wz + 0.0008], [six1 + 0.0008, cardTop - 0.0015, wz + 0.0012],
-    [colGap(1) - 0.002, lowY + 0.0015, wz + 0.004], [colGap(1), lowY, wz + 0.014],              // down the gap after column 1
-    [colGap(1) + 0.0006, lowY, rowGap(1) + 0.022], [colGap(1) + 0.004, lowY, rowGap(2) - 0.0015],
-    [colGap(1) + 0.016, lowY, rowGap(2) + 0.0008], [DC[0] - 0.02, lowY, rowGap(2) - 0.0006],    // along the gap between rows 2 and 3
-    [DC[0] + 0.07, lowY, rowGap(2) + 0.0009], [colGap(4) - 0.014, lowY, rowGap(2) - 0.0004],
-    [colGap(4) - 0.002, lowY, rowGap(2) + 0.004], [colGap(4), lowY, rowGap(2) + 0.030],          // down the gap after column 4
-    [colGap(4) + 0.002, lowY, zX - 0.004], [colGap(4) + 0.012, lowY, zX + 0.0006],
-    [xRi - 0.008, lowY, zX + 0.0004], [xRi - 0.0012, lowY + 0.001, zX],                          // to the right wall
+    // Phase 8 craft: past the card, ONE slack strand: it drops off the card's edge, sags across the
+    // cork in the gap between rows 2 and 3, eases down past column 4 and lies along the floor to the wall
+    [colGap(1) + 0.0004, lowY + 0.0006, wz + 0.016],
+    [colGap(1) + 0.006, lowY, rowGap(2) - 0.006],
+    [colGap(1) + 0.045, lowY, rowGap(2) + 0.0004],
+    [DC[0] + 0.02, lowY, rowGap(2) + 0.0030],
+    [colGap(4) - 0.040, lowY, rowGap(2) + 0.0016],
+    [colGap(4) - 0.006, lowY, rowGap(2) + 0.010],
+    [colGap(4) + 0.0004, lowY, rowGap(2) + 0.040],
+    [colGap(4) + 0.006, lowY, zX - 0.006],
+    [colGap(4) + 0.035, lowY, zX + 0.0008],
+    [xRi - 0.0012, lowY + 0.001, zX],
     [xRi - 0.0006, OH * 0.55, zX - 0.0004], [xRi - 0.0004, OH + 0.0003, zX - 0.0006],
     [xR - WT * 0.5, OH + 0.0009, zX - 0.0006], [xR + 0.0008, OH * 0.5, zX], [xR + 0.010, 0.0007, zX + 0.001], exitR];
   K.twine(R, tw, { segments: 480, r: 0.0010 });

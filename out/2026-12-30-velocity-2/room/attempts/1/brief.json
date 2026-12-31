@@ -1,0 +1,142 @@
+{
+ "producer": "velocity-producer-2 (script stage)",
+ "proposition": "Alaska's treasury gets $1,690,455.26 from Snap over eight years, and the same settlement makes a teen's predicted age control on Snapchat, checks parents with Snap's age prediction models and orders on-device nudity flags that the agreement says may misfire, all waiting on court approval in each state.",
+ "viewer": "Alaska parents and teens on Snapchat, and Alaskans who follow what lands in the state treasury",
+ "payoff_frame": "A courthouse door in winter light with a calendar page reading FEBRUARY 1, 2027 pinned beside it, the same phone from frame 0 resting on the step",
+ "mandatories": [
+  "Alaska total $1,690,455.26 said as one point six nine million dollars (C03)",
+  "eight annual installments (C05)",
+  "state treasury (C06)",
+  "age prediction models in the agreement own words (C11)",
+  "court approval in each state (C18) and February 1st, 2027 (C08)",
+  "never the $337M or $350M totals, never a use of Alaska funds, never call My AI a chatbot, never say Snap will scan Alaskan teen faces"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C02",
+   "text": "On December 29th Snap entered a settlement agreement with a group of 38 attorneys general across U.S. states, territories and the District of Columbia.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242d8k.htm",
+   "quote": "On December 29, 2026, we entered into a settlement agreement and release (the \u201cSettlement Agreement\u201d) with a group of 38 Attorneys General across U.S. states and territories and the District of Columbia to resolve specified claims relating to U.S. child and teen use of Snapchat."
+  },
+  {
+   "id": "C03",
+   "text": "Alaska's total under the settlement is $1,690,455.26.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Alaska $ 208,622.25 $ 211,690.43 $ 1,690,455.26"
+  },
+  {
+   "id": "C04",
+   "text": "Alaska's initial payment is $208,622.25 and each later payment is $211,690.43.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Exhibit 3 State Initial Payment All Other Payments State Total Alabama $ 804,725.99 $ 816,560.99 $ 6,520,652.92 Alaska $ 208,622.25 $ 211,690.43 $ 1,690,455.26"
+  },
+  {
+   "id": "C05",
+   "text": "Snap pays each settling state in eight annual installments over eight years.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Snap will make annual payments to each Settling State in eight (8) installments, over eight (8) years"
+  },
+  {
+   "id": "C06",
+   "text": "Alaska's payments go to the Alaska Department of Law and are deposited in the state treasury at the direction of Alaska's attorney general.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "For the State of Alaska, Snap shall make payments pursuant to the Settlement Agreement to the Alaska Department of Law pursuant to AS 45.50.551(b). The payment shall be deposited in the state treasury at the direction of the Attorney General of Alaska."
+  },
+  {
+   "id": "C07",
+   "text": "Alaska signed the settlement for the state through Acting Attorney General Angie Kemp, dated December 30th, 2026.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "FOR THE STATE OF ALASKA: ANGIE KEMP Acting Attorney General /s/ Mark Cucci Mark Cucci Senior Assistant Attorney General Department of Law 1031 West Fourth Avenue, Suite 200 Anchorage, AK 99501"
+  },
+  {
+   "id": "C08",
+   "text": "The settlement becomes effective on February 1st, 2027.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242d8k.htm",
+   "quote": "The Settlement Agreement will become effective on February 1, 2027 (the \u201cEffective Date\u201d)."
+  },
+  {
+   "id": "C09",
+   "text": "Within one year of the effective date Snap must adopt an Age Assurance Framework applied to each Snapchat user in the settling states.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Within one (1) year of the Effective Date, Snap will adopt an Age Assurance framework"
+  },
+  {
+   "id": "C10",
+   "text": "Under the settlement a teen user's predicted age from the Age Assurance Framework controls when it differs from the birth date the user gave.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "This age will be judged by the birth date the User provided when registering their account unless the account holder\u2019s predicted age differs under the Age Assurance Framework using the methods set forth in Section II.A. In that case, the predicted age will control."
+  },
+  {
+   "id": "C11",
+   "text": "The settlement says Snap's methods to check that a supervising parent is an adult will include Snap's age prediction models.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Those methods will include without limitation using Snap\u2019s age prediction models to ensure that the ostensible parent or guardian is 18 or older"
+  },
+  {
+   "id": "C12",
+   "text": "The settlement names facial age estimation technology among commercially available age assurance methods.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "(2) facial age estimation technology or similarly accessible age verification technology"
+  },
+  {
+   "id": "C13",
+   "text": "The claims the settlement releases do not include conduct relating to My AI.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "arising out of or relating to: 1. My AI; or 2. Snap hardware, including but not limited to Snap SPECS."
+  },
+  {
+   "id": "C14",
+   "text": "Within 18 months of the effective date Snap must develop on-device features to detect potential nudity in photos teen users send or receive.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Within eighteen (18) months of the Effective Date, Snap will develop and enable privacy-safe, on-device features"
+  },
+  {
+   "id": "C15",
+   "text": "The settlement says the nudity detection features currently may have a significant false positive rate.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "The Parties recognize that these features currently may have a significant false positive rate."
+  },
+  {
+   "id": "C16",
+   "text": "By default Snapchat must impose a night access mode on teen users from 12 a.m. to 6 a.m. in the device's local time zone.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "quote": "Snapchat SMPs will, by default, at minimum, impose on Teen Users a night access mode from 12 a.m. to 6 a.m. based on the device\u2019s local time zone"
+  },
+  {
+   "id": "C18",
+   "text": "The settlement requires court approval in each settling state.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242d8k.htm",
+   "quote": "The Settlement Agreement requires court approval in each settling state."
+  },
+  {
+   "id": "C19",
+   "text": "Snap says states may use the funds for initiatives such as the 988 Suicide and Crisis Lifeline, youth mental health programs and grants to school districts.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex991.htm",
+   "quote": "The states may use the funds to support initiatives such as the 988 Suicide & Crisis Lifeline, youth mental health programs, after-school and summer programs, digital literacy education, and grants to school districts."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C18",
+   "C19"
+  ],
+  "open_flags": []
+ }
+}

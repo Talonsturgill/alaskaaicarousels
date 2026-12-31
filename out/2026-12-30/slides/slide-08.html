@@ -133,7 +133,7 @@ window.renderReady = (async () => {
     // (the seam with 09), lying in the ripples, thin as tag twine is
     const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
     const onSilt = (sx, sy) => { const d = 0.49 * 964 / Math.max(40, sy - 725); const p = W.unproject(R, sx, sy, d); return [p.x, 0.008, p.z]; };
-    const inPts = [[-30, 1140], [150, 1146], [330, 1112], [430, 1020], [420, 925], [392, 862]].map(([x, y]) => onSilt(x, y));
+    const inPts = [[-30, 1128], [150, 1134], /* seam: onSilt lands 10 px low; meets 07's exit at y 1138 */ [330, 1112], [430, 1020], [420, 925], [392, 862]].map(([x, y]) => onSilt(x, y));
     const outPts = [[470, 846], [600, 858], [760, 884], [880, 940], [940, 1030], [1010, 1100], [1110, 1120]].map(([x, y]) => onSilt(x, y));
     const pad = [-1.10 + 0.02, 0.2, 0.05];
     const jit = (pts, k) => pts.map((p, i) => [p[0] + Math.sin(i * 2.3 + k) * 0.03, p[1], p[2] + Math.cos(i * 1.7 + k) * 0.03]);
@@ -175,7 +175,9 @@ window.renderReady = (async () => {
       const B = CH.belugaLive(AKSDF, { width: 1000, height: 400, stroke: 0.4, roll: 0.9, light: ll, side: loc[2] > 0 ? 1 : -1,
         fog: HZ.map(v => v / 255), density: 0.124, gain: 0.9, key: 0.8, caustic: 0.1, mouthLen: 0.5, mouthDark: 0.3, catchlight: false,
         cam: { pos: loc, look: [0.05, 0, 0], vfov: 2 * Math.atan(BH / 2 / D) * 180 / Math.PI } });
-      const btex = new THREE.CanvasTexture(B.canvas); btex.colorSpace = THREE.SRGBColorSpace;
+      const btex = new THREE.DataTexture(B.data, B.width, B.height, THREE.RGBAFormat);
+      btex.colorSpace = THREE.SRGBColorSpace; btex.generateMipmaps = false;
+      btex.minFilter = THREE.LinearFilter; btex.magFilter = THREE.LinearFilter; btex.needsUpdate = true;
       const bb = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH),
         new THREE.MeshBasicMaterial({ map: btex, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
       bb.position.copy(bel); bb.lookAt(camP); bb.renderOrder = -2;

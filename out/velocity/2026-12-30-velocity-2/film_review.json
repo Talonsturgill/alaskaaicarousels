@@ -1,0 +1,9 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "fail", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "no_generic_people": "Parent at 12.25s and 13.25s (t024.png, t026.png, square s006.png): the face is a blank tan oval with no features, the robe and raised arm are see-through, so the lamp glow and wall show through, and the grey bun floats off the head. As she raises the phone her translucent arm crosses her blank face. The teen's face is one dash on a blank oval at 0s, 7.25s and 31.25s (t000, t014, t062). Both read as uncanny stand-ins, not people drawn with a job.",
+  "polish": "Beyond the faceless see-through parent (12 to 13.6s), the opening stake plate ALASKA'S TREASURY GAINS / FROM SNAP'S SETTLEMENT never renders (t000 to t003), so frame 0 and the pin open on a dark room with no number. At 6.25s (t012.png) the EIGHT YEARLY PAYMENTS plate sits on the EIGHTH row's baseline and is crowded against the caption under it. A LinkedIn stranger stops on the ledger but would call the people AI.",
+  "voice_natural": "Judged from the word times in voice_timing.json and the sound check (87 words, 175 wpm, voice 22.3 dB over music). The only names are Alaska and Snap, and the words run in order with no gaps over 0.7s. No audio was available to this look.",
+  "true_geography": "No map and no labelled place in either cut. The courthouse at 23.77s is unlabelled.",
+  "numbers_match": "$1,690,455.26 (C03), $208,622.25 and $211,690.43 x7 (C04, C05), WITHIN A YEAR (C09), 18 OR OLDER (C11), WITHIN 18 MONTHS (C14), FEBRUARY 1, 2027 (C08) all match the claims and the narration. The nudity tile at 21.25s (t042.png) is a plain grey blurred square under a warning mark, with nothing suggestive."
+ }}

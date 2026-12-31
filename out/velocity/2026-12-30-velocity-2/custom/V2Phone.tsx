@@ -1,8 +1,9 @@
-// 2026-12-30-velocity-2: PHONE GLOW AT HOME. Every shot is drawn here, keyed by shot_id.
+// 2026-12-30-velocity-2: THE TREASURY LEDGER AND THE PHONE AT HOME. Every shot is drawn here, keyed by shot_id.
 // Times are the room's locked word times (room/voice_timing.json), in seconds of the film.
 // No map. The phone interface is invented and plain (no app logo, ghost, copy or brand yellow).
 // No skin, no nudity, no suggestive image: the detection is a plain gray blurred tile with a warning mark.
-// Every text is 48 px or more, inside x 120 to 900, light on dark or dark on paper.
+// Every text is 48 px or more (key numbers 90 px or more), inside x 120 to 900 and y 240 to 1248, at 4.5 to 1 or better.
+// People are solid: every body part is an opaque fill with a dark outline, and no light layer is drawn over a body.
 import React from 'react';
 import {EASE, FPS, H, W, clamp01, lerp} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
@@ -10,15 +11,16 @@ import type {RScene} from '../World';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-const NAVY = '#141C2B', WALL = '#1D2738', WALL2 = '#253247', SNOW = '#C9D8EC', GLASS = '#5F7FA8';
+const NAVY = '#141C2B', WALL = '#1D2738', SNOW = '#C9D8EC', GLASS = '#5F7FA8';
 const SPRUCE = '#0E1A1F', WARM = '#F2B35E', WARM2 = '#C9803A', CREAM = '#F4EFE2', INKD = '#10141C';
 const PAPER = '#ECE5D3', INK = '#1E1A14', GLOW = '#D8E8FF', TEAL = '#4FC1A8', ALERT = '#F0A23A';
+const LINE = '#1A120E';
 const SANS = "Inter, 'DejaVu Sans', sans-serif";
 
 // locked word times (s)
 const T = {
-  treasury: 0.94, due: 1.98, million: 3.29, paid: 4.99, eight: 5.78, years: 6.04,
-  catch: 7.46, teens: 7.89, predicted: 8.64, beat: 9.71, birth: 10.14, typed: 10.79,
+  treasury: 0.94, is: 1.72, due: 1.98, million: 3.29, paid: 4.99, eight: 5.78, years: 6.04,
+  catch: 7.46, teens: 7.89, as: 8.21, predicted: 8.64, age: 9.28, beat: 9.71, birth: 10.14, typed: 10.79,
   parents: 11.95, check: 12.83, too: 13.05, models: 14.69, eighteen: 15.79,
   says: 17.99, nw: 18.53, check4: 19.59, phones: 20.40, flag: 21.20, lot: 21.73, mistake: 22.27,
   courts: 23.74, state: 24.92, approve: 25.40, february: 27.42, first: 28.13, twenty: 28.49, seven: 29.43,
@@ -26,6 +28,7 @@ const T = {
 };
 
 const E = (x: number) => EASE.standard(clamp01(x));
+const OUT = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 const ramp = (t: number, a: number, d: number) => E((t - a) / d);
 // lands ON the word: starts d before it and is complete at the word
 const land = (t: number, w: number, d = 0.25) => E((t - (w - d)) / d);
@@ -72,6 +75,8 @@ const Tag: React.FC = () => (
 );
 
 const zoomAt = (cx: number, cy: number, s: number) => `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`;
+// a camera that frames (cx, cy) at the frame centre at scale s
+const frameOn = (cx: number, cy: number, s: number) => `translate(540 960) scale(${s}) translate(${-cx} ${-cy})`;
 
 // ---------- snow ----------
 const FLAKES = (() => {
@@ -88,132 +93,100 @@ const Snow: React.FC<{t: number; o?: number; scale?: number}> = ({t, o = 0.9, sc
   </g>
 );
 
-// ---------- the teen, rim-lit by the window and lit from below by her phone ----------
-const Teen: React.FC<{x: number; y: number; lift?: number; look?: number; glow: number; flash?: number}> =
-  ({x, y, lift = 0, look = 0, glow, flash = 0}) => {
-    const py = -150 - lift * 46, px = 96 - lift * 6;
-    const headRot = 16 - look * 30 - lift * 4;
-    return (
-      <g transform={`translate(${x} ${y})`}>
-        {/* hoodie torso */}
-        <path d="M -96 30 C -110 -60 -100 -190 -60 -250 C -30 -280 40 -282 70 -250 C 104 -200 112 -80 100 30 Z" fill="#3B2C3E" />
-        <path d="M -96 30 C -110 -60 -100 -190 -60 -250 C -48 -262 -36 -268 -24 -272 C -70 -200 -80 -80 -70 30 Z" fill={SNOW} opacity={0.22} />
-        <path d="M -40 -262 C -20 -240 30 -240 50 -262" stroke="#2A1F2C" strokeWidth={14} fill="none" strokeLinecap="round" />
-        {/* hood behind the neck */}
-        <path d="M -62 -250 C -70 -300 -20 -318 10 -312 C 50 -306 74 -280 64 -248 Z" fill="#33253A" />
-        {/* head */}
-        <g transform={`rotate(${headRot} 4 -300)`}>
-          <ellipse cx={8} cy={-352} rx={50} ry={58} fill="#2A1E1C" />
-          <path d="M 30 -380 C 58 -366 62 -330 50 -306 C 38 -296 20 -298 14 -310 C 26 -330 28 -356 30 -380 Z" fill="#B88A74" />
-          <path d="M 30 -380 C 58 -366 62 -330 50 -306 C 44 -301 36 -299 30 -300 C 40 -320 40 -350 30 -380 Z" fill={GLOW} opacity={0.35 + glow * 0.25} />
-          <path d="M -44 -360 C -50 -410 0 -428 34 -406 C 52 -394 58 -378 56 -364 C 40 -386 10 -392 -20 -380 Z" fill="#1F1614" />
-          <path d="M -44 -350 C -60 -330 -58 -300 -40 -290" stroke="#1F1614" strokeWidth={16} fill="none" strokeLinecap="round" />
-          <path d="M 40 -344 L 48 -342" stroke="#5A3E36" strokeWidth={4} strokeLinecap="round" />
-        </g>
-        {/* arms to the phone */}
-        <path d={`M -50 -220 C -40 -150 10 ${py + 40} ${px - 20} ${py + 16}`} stroke="#3B2C3E" strokeWidth={42} fill="none" strokeLinecap="round" />
-        <path d={`M 64 -224 C 90 -180 ${px + 34} ${py + 50} ${px + 14} ${py + 20}`} stroke="#33263A" strokeWidth={40} fill="none" strokeLinecap="round" />
-        {/* phone and its glow */}
-        <circle cx={px} cy={py} r={170 + glow * 40 + flash * 90} fill="url(#v2glow)" opacity={0.55 + glow * 0.3 + flash * 0.25} />
-        <g transform={`rotate(-18 ${px} ${py})`}>
-          <rect x={px - 26} y={py - 46} width={52} height={92} rx={9} fill="#0B0E14" />
-          <rect x={px - 21} y={py - 40} width={42} height={80} rx={6} fill={GLOW} opacity={0.75 + glow * 0.2 + flash * 0.05} />
-        </g>
-        <ellipse cx={px - 18} cy={py + 22} rx={18} ry={14} fill="#A27965" />
-        <ellipse cx={px + 18} cy={py + 18} rx={16} ry={13} fill="#A27965" />
-      </g>
-    );
-  };
 
-// ---------- the bedroom ----------
-function Room({t, flip, look, flash, lift = 0, cal = true}: {t: number; flip: number; look: number; flash: number; lift?: number; cal?: boolean}) {
-  const glow = 0.85 + 0.08 * Math.sin(t * 2.3) + 0.05 * Math.sin(t * 5.1);
+// ---------- a night window with spruce and falling snow ----------
+const Win: React.FC<{id: string; x: number; y: number; w: number; h: number; t: number}> = ({id, x, y, w, h, t}) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} fill="url(#v2glass)" />
+    <clipPath id={id}><rect x={x} y={y} width={w} height={h} /></clipPath>
+    <g clipPath={`url(#${id})`}>
+      <path d={`M ${x} ${y + h - 70} C ${x + w * 0.3} ${y + h - 90} ${x + w * 0.7} ${y + h - 80} ${x + w} ${y + h - 95} L ${x + w} ${y + h} L ${x} ${y + h} Z`} fill="#AFC3DD" />
+      {[0.15, 0.38, 0.66, 0.88].map((f, i) => {
+        const sx = x + w * f, sy = y + h - 70 - (i % 2) * 14, s = [1.0, 1.3, 0.9, 1.2][i] * (h / 500);
+        return <path key={i} d={`M ${sx} ${sy - 260 * s} L ${sx + 60 * s} ${sy - 120 * s} L ${sx + 34 * s} ${sy - 124 * s} L ${sx + 80 * s} ${sy} L ${sx - 80 * s} ${sy} L ${sx - 34 * s} ${sy - 124 * s} L ${sx - 60 * s} ${sy - 120 * s} Z`} fill={SPRUCE} />;
+      })}
+      <Snow t={t} o={0.95} />
+    </g>
+    <rect x={x} y={y} width={w} height={h} fill="none" stroke="#2E3A4E" strokeWidth={22} />
+    <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#2E3A4E" strokeWidth={14} />
+    <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="#2E3A4E" strokeWidth={14} />
+  </g>
+);
+
+// ---------- the treasury desk: frame 0 and the payoff ----------
+// u: 0 = the Snap payment slip at its start, 1 = taken onto the ledger. flip: the wall calendar, 0 DEC, 1 FEB 1.
+function Desk({t, u, flip, z}: {t: number; u: number; flip: number; z: number}) {
+  const dx = lerp(-50, 0, u), dy = lerp(60, 0, u), r = lerp(-4, -1.5, u);
   return (
-    <g>
-      <rect x={0} y={0} width={W} height={H} fill={WALL} />
-      <rect x={0} y={0} width={W} height={H} fill="url(#v2wall)" />
-      {/* window with spruce and falling snow */}
-      <g>
-        <rect x={110} y={350} width={420} height={500} fill="url(#v2glass)" />
-        <clipPath id="v2win"><rect x={110} y={350} width={420} height={500} /></clipPath>
-        <g clipPath="url(#v2win)">
-          <path d="M 110 780 C 220 760 380 770 530 755 L 530 850 L 110 850 Z" fill="#AFC3DD" />
-          {[[170, 780, 1.0], [260, 760, 1.3], [380, 790, 0.9], [470, 770, 1.2]].map(([sx, sy, s], i) => (
-            <path key={i} d={`M ${sx} ${sy - 260 * s} L ${sx + 60 * s} ${sy - 120 * s} L ${sx + 34 * s} ${sy - 124 * s} L ${sx + 80 * s} ${sy} L ${sx - 80 * s} ${sy} L ${sx - 34 * s} ${sy - 124 * s} L ${sx - 60 * s} ${sy - 120 * s} Z`} fill={SPRUCE} />
-          ))}
-          <Snow t={t} o={0.95} />
-        </g>
-        <rect x={110} y={350} width={420} height={500} fill="none" stroke="#2E3A4E" strokeWidth={22} />
-        <line x1={320} y1={350} x2={320} y2={850} stroke="#2E3A4E" strokeWidth={14} />
-        <line x1={110} y1={600} x2={530} y2={600} stroke="#2E3A4E" strokeWidth={14} />
-        <rect x={90} y={850} width={460} height={26} fill="#2E3A4E" />
-      </g>
-      {/* snowlight falling across the wall and bed */}
-      <path d="M 110 850 L 530 850 L 820 1300 L 0 1300 L 0 1000 Z" fill={SNOW} opacity={0.07} />
+    <g transform={zoomAt(540, 800, z)}>
+      <rect x={-60} y={-60} width={W + 120} height={700} fill="#1F2B36" />
+      <rect x={-60} y={-60} width={W + 120} height={700} fill="url(#v2wall)" />
+      <Win id="v2deskwin" x={90} y={110} w={380} h={430} t={t} />
       {/* wall calendar */}
-      {cal && <g transform="translate(600 470)">
-        <rect x={0} y={0} width={200} height={230} rx={6} fill={PAPER} opacity={0.82} />
-        <rect x={0} y={0} width={200} height={62} rx={6} fill="#7A2E2E" />
+      <g transform="translate(700 330)">
+        <rect x={0} y={0} width={180} height={240} rx={6} fill={PAPER} />
+        <rect x={0} y={0} width={180} height={64} rx={6} fill="#7A2E2E" />
         {flip < 0.5 ? (
           <g opacity={1 - flip * 2}>
-            <text x={100} y={50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>DEC</text>
+            {!PIN && <text x={90} y={50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>DEC</text>}
             {Array.from({length: 20}, (_, i) => (
-              <rect key={i} x={18 + (i % 5) * 34} y={80 + Math.floor(i / 5) * 34} width={26} height={24} fill="#8C8577" opacity={0.5} />
+              <rect key={i} x={14 + (i % 5) * 32} y={86 + Math.floor(i / 5) * 36} width={24} height={24} fill="#8C8577" opacity={0.5} />
             ))}
           </g>
         ) : (
           <g opacity={(flip - 0.5) * 2}>
-            <text x={100} y={50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>FEB</text>
-            <text x={100} y={200} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={140} fill={INK}>1</text>
+            {!PIN && <text x={90} y={50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>FEB</text>}
+            {!PIN && <text x={90} y={212} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={140} fill={INK}>1</text>}
           </g>
         )}
         {flip > 0 && flip < 1 && (
-          <path d={`M 0 62 L 200 62 L 200 ${62 + 168 * (1 - Math.abs(flip * 2 - 1))} L 0 ${62 + 120 * (1 - Math.abs(flip * 2 - 1))} Z`} fill="#D8D0BC" />
+          <path d={`M 0 64 L 180 64 L 180 ${64 + 176 * (1 - Math.abs(flip * 2 - 1))} L 0 ${64 + 126 * (1 - Math.abs(flip * 2 - 1))} Z`} fill="#D8D0BC" />
         )}
-      </g>}
-      {/* the open door to the warm hall */}
-      <g>
-        <rect x={840} y={330} width={240} height={760} fill="#4A3320" />
-        <rect x={840} y={330} width={240} height={760} fill="url(#v2hall)" />
-        <path d="M 930 520 L 1010 520 L 1030 600 L 910 600 Z" fill={WARM} />
-        <circle cx={970} cy={580} r={140} fill="url(#v2lamp)" />
-        <path d="M 840 330 L 800 300 L 800 1120 L 840 1090 Z" fill="#141A26" />
-        <path d="M 840 1090 L 1080 1090 L 1080 1300 L 640 1300 Z" fill={WARM} opacity={0.12} />
       </g>
-      {/* floor */}
-      <rect x={0} y={1090} width={W} height={H - 1090} fill="#171310" />
-      <ellipse cx={600} cy={1500} rx={520} ry={150} fill="#2A2230" opacity={0.8} />
-      {/* bed */}
-      <path d="M 0 900 L 0 1400 L 760 1400 L 760 1040 C 700 1000 600 980 520 990 L 300 990 C 200 960 80 920 0 900 Z" fill="#26324A" />
-      <path d="M 0 1180 L 760 1180 L 760 1400 L 0 1400 Z" fill="#1B2438" />
-      <rect x={-20} y={700} width={60} height={500} fill="#2B2230" />
-      <ellipse cx={120} cy={900} rx={110} ry={56} fill="#C5CEDF" opacity={0.55} />
-      <Teen x={360} y={990} glow={glow} look={look} flash={flash} lift={lift} />
-      {/* blanket over her knees */}
-      <path d="M 220 1000 C 320 930 430 900 520 860 C 600 840 690 900 720 1000 C 740 1080 740 1160 700 1190 L 160 1190 C 170 1100 180 1040 220 1000 Z" fill="#33456A" />
-      <path d="M 420 900 C 480 870 560 850 610 860" stroke={SNOW} strokeOpacity={0.18} strokeWidth={10} fill="none" />
-      {/* the phone glow spilling onto the blanket */}
-      <ellipse cx={470} cy={930} rx={240} ry={90} fill={GLOW} opacity={0.08 + flash * 0.08} />
+      {/* the desk */}
+      <rect x={-60} y={560} width={W + 120} height={H} fill="#3A2A1E" />
+      <rect x={-60} y={560} width={W + 120} height={H} fill="url(#v2desk)" />
+      <rect x={-60} y={556} width={W + 120} height={10} fill="#22180F" />
+      <circle cx={960} cy={600} r={420} fill="url(#v2lamp)" />
+      {/* the ledger */}
+      <g transform="rotate(-1 540 950)">
+        <rect x={90} y={580} width={900} height={760} rx={8} fill="#000" opacity={0.35} transform="translate(14 16)" />
+        <rect x={90} y={580} width={900} height={760} rx={8} fill={PAPER} />
+        {!PIN && <text x={540} y={650} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={INK}>STATE OF ALASKA</text>}
+        {!PIN && <text x={540} y={706} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={INK}>TREASURY</text>}
+        <line x1={150} y1={728} x2={930} y2={728} stroke="#7A2E2E" strokeWidth={4} />
+        {Array.from({length: 11}, (_, i) => (
+          <line key={i} x1={150} y1={790 + i * 50} x2={930} y2={790 + i * 50} stroke="#CFC5AE" strokeWidth={2} />
+        ))}
+      </g>
+      {/* the Snap settlement payment slip, taken onto the ledger */}
+      <g transform={`translate(${dx} ${dy}) rotate(${r} 540 920)`}>
+        <rect x={150} y={770} width={780} height={300} rx={8} fill="#000" opacity={0.35} transform="translate(12 14)" />
+        <rect x={150} y={770} width={780} height={300} rx={8} fill="#E4EAD8" stroke="#9DB08F" strokeWidth={3} />
+        <rect x={150} y={770} width={780} height={72} rx={8} fill="#3F6B57" />
+        {!PIN && <text x={540} y={823} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={48} letterSpacing={2} fill={CREAM}>SNAP SETTLEMENT</text>}
+        {!PIN && <text x={540} y={978} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={90} fill="#1E3A2C">$1,690,455.26</text>}
+        <line x1={200} y1={1010} x2={880} y2={1010} stroke="#9DB08F" strokeWidth={3} />
+        <path d="M 640 1046 C 670 1020 690 1050 720 1030 C 750 1012 770 1050 800 1034 C 820 1024 840 1040 860 1032" stroke="#2C4A3A" strokeWidth={4} fill="none" />
+      </g>
     </g>
   );
 }
 
-// ---------- the treasury ledger ----------
+// ---------- the treasury ledger, close ----------
 const ROWS = ['FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH'];
 function Ledger({t, from, dur}: {t: number; from: number; dur: number}) {
   const z = lerp(1.0, 1.02, E((t - from) / dur));
   const tot = land(t, T.million, 0.18);
-  const yr = land(t, T.years, 0.22);
+  const yr = land(t, T.years, 0.3);
   const rowAt = (i: number) => T.paid + (i * (T.eight - T.paid)) / 7;
   return (
-    <g>
     <g transform={zoomAt(540, 700, z)}>
-      <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#1E2A24" />
+      <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#3A2A1E" />
       <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="url(#v2desk)" />
       <g transform="rotate(-1.2 540 760)">
         <rect x={80} y={330} width={920} height={1080} rx={8} fill="#000" opacity={0.35} transform="translate(14 16)" />
         <rect x={80} y={330} width={920} height={1080} rx={8} fill={PAPER} />
-        <line x1={540} y1={330} x2={540} y2={360} stroke="#B9AE95" strokeWidth={2} />
         <text x={540} y={392} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={INK}>STATE OF ALASKA</text>
         <text x={540} y={448} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={INK}>TREASURY</text>
         <line x1={140} y1={472} x2={940} y2={472} stroke="#7A2E2E" strokeWidth={4} />
@@ -223,17 +196,17 @@ function Ledger({t, from, dur}: {t: number; from: number; dur: number}) {
           </g>
         )}
         <line x1={140} y1={598} x2={940} y2={598} stroke="#B9AE95" strokeWidth={3} />
-        {ROWS.map((r, i) => {
+        {ROWS.map((rw, i) => {
           const k = ramp(t, rowAt(i) - 0.18, 0.18);
-          const y = 650 + i * 52;
+          const y = 654 + i * 47;
           return (
-            <g key={r}>
-              <line x1={140} y1={y + 12} x2={940} y2={y + 12} stroke="#CFC5AE" strokeWidth={2} />
+            <g key={rw}>
+              <line x1={140} y1={y + 10} x2={940} y2={y + 10} stroke="#CFC5AE" strokeWidth={2} />
               {k > 0 && (
                 <g>
-                  <clipPath id={`v2row${i}`}><rect x={140} y={y - 50} width={800 * k} height={66} /></clipPath>
+                  <clipPath id={`v2row${i}`}><rect x={140} y={y - 46} width={800 * k} height={58} /></clipPath>
                   <g clipPath={`url(#v2row${i})`}>
-                    <text x={150} y={y} fontFamily={SANS} fontWeight={800} fontSize={48} fill={INK}>{r}</text>
+                    <text x={150} y={y} fontFamily={SANS} fontWeight={800} fontSize={48} fill={INK}>{rw}</text>
                     <text x={880} y={y} textAnchor="end" fontFamily={SANS} fontWeight={800} fontSize={48} fill={INK}>{i === 0 ? '$208,622.25' : '$211,690.43'}</text>
                   </g>
                 </g>
@@ -241,9 +214,126 @@ function Ledger({t, from, dur}: {t: number; from: number; dur: number}) {
             </g>
           );
         })}
+        {/* the ledger's own summing line, written in on "years" */}
+        <line x1={140} y1={1000} x2={940} y2={1000} stroke="#7A2E2E" strokeWidth={3} opacity={yr} />
+        <line x1={140} y1={1008} x2={940} y2={1008} stroke="#7A2E2E" strokeWidth={3} opacity={yr} />
+        {yr > 0 && (
+          <g>
+            <clipPath id="v2yr"><rect x={140} y={1010} width={800 * yr} height={70} /></clipPath>
+            <text clipPath="url(#v2yr)" x={540} y={1064} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill="#7A2E2E">EIGHT YEARLY PAYMENTS</text>
+          </g>
+        )}
       </g>
     </g>
-      <Plate y={1030} lines={['EIGHT YEARLY PAYMENTS']} k={yr} size={48} />
+  );
+}
+
+// ---------- people: solid fills, dark outlines, a real face ----------
+const Eye: React.FC<{x: number; y: number; gx?: number; gy?: number; lid?: number}> = ({x, y, gx = 0, gy = 4, lid = 0}) => (
+  <g>
+    <ellipse cx={x} cy={y} rx={23} ry={14} fill="#F4EEE8" stroke={LINE} strokeWidth={3} />
+    <circle cx={x + gx} cy={y + gy * 0.6} r={11} fill="#4A2E1C" />
+    <circle cx={x + gx} cy={y + gy * 0.6} r={5.5} fill="#120A06" />
+    <circle cx={x + gx + 4} cy={y + gy * 0.6 - 4} r={3} fill="#FFFFFF" />
+    <path d={`M ${x - 25} ${y - 2 + lid} Q ${x} ${y - 20 + lid} ${x + 25} ${y - 2 + lid}`} stroke={LINE} strokeWidth={6} fill="none" strokeLinecap="round" />
+  </g>
+);
+
+// the teen, medium close on her bed: dark hair, berry hoodie, phone in both hands
+function Teen({lift, brow, px, py, screen, ping, buzz}: {lift: number; brow: number; px: number; py: number; screen: number; ping: number; buzz: number}) {
+  const SK = '#B98468', SK2 = '#9C6A52', HAIR = '#2B1A14', HOOD = '#7A3150', HOOD2 = '#5C2239';
+  const tilt = lerp(0, 2, lift);
+  return (
+    <g>
+      {/* hair behind */}
+      <path transform="translate(0 45)" d="M 410 700 C 390 500 690 500 670 700 L 690 930 L 600 920 L 610 760 L 470 760 L 480 920 L 390 930 Z" fill={HAIR} stroke={LINE} strokeWidth={5} />
+      {/* hoodie */}
+      <path d="M 260 1560 C 250 1220 290 1010 430 940 L 650 940 C 790 1010 830 1220 820 1560 Z" fill={HOOD} stroke={LINE} strokeWidth={6} />
+      <path d="M 430 940 C 470 1000 610 1000 650 940 C 640 905 440 905 430 940 Z" fill={HOOD2} stroke={LINE} strokeWidth={5} />
+      <line x1={500} y1={990} x2={492} y2={1090} stroke={CREAM} strokeWidth={6} strokeLinecap="round" />
+      <line x1={580} y1={990} x2={588} y2={1090} stroke={CREAM} strokeWidth={6} strokeLinecap="round" />
+      {/* neck and head */}
+      <rect x={502} y={850} width={76} height={80} fill={SK2} stroke={LINE} strokeWidth={4} />
+      <g transform={`translate(0 45) rotate(${tilt} 540 860)`}>
+        <ellipse cx={428} cy={700} rx={16} ry={26} fill={SK} stroke={LINE} strokeWidth={4} />
+        <ellipse cx={652} cy={700} rx={16} ry={26} fill={SK} stroke={LINE} strokeWidth={4} />
+        <ellipse cx={540} cy={690} rx={110} ry={134} fill={SK} stroke={LINE} strokeWidth={5} />
+        <path d={`M 478 ${646 - brow} Q 500 ${634 - brow} 522 ${644 - brow}`} stroke={HAIR} strokeWidth={10} fill="none" strokeLinecap="round" />
+        <path d={`M 558 ${644 - brow} Q 580 ${634 - brow} 602 ${646 - brow}`} stroke={HAIR} strokeWidth={10} fill="none" strokeLinecap="round" />
+        <Eye x={500} y={682} gy={lerp(2, 8, lift)} lid={lerp(0, 3, lift)} />
+        <Eye x={580} y={682} gy={lerp(2, 8, lift)} lid={lerp(0, 3, lift)} />
+        <path d="M 540 700 Q 530 738 524 748 Q 540 758 556 748" stroke={SK2} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d="M 514 786 Q 540 794 566 786" stroke="#7E3A36" strokeWidth={7} fill="none" strokeLinecap="round" />
+        {/* hair in front: a side part and a fall over one shoulder */}
+        <path d="M 428 690 C 418 560 500 532 560 540 C 630 548 668 600 654 690 C 636 628 596 600 560 598 C 520 600 470 620 428 690 Z" fill={HAIR} stroke={LINE} strokeWidth={4} />
+        <path d="M 430 680 C 410 760 420 830 450 890 L 410 890 C 384 830 390 760 430 680 Z" fill={HAIR} stroke={LINE} strokeWidth={4} />
+      </g>
+      {/* arms: sleeves to her hands on the phone */}
+      <path d={`M 360 1040 C 330 1180 ${px - 150} ${py + 90} ${px - 60} ${py + 40}`} stroke={LINE} strokeWidth={84} fill="none" strokeLinecap="round" />
+      <path d={`M 360 1040 C 330 1180 ${px - 150} ${py + 90} ${px - 60} ${py + 40}`} stroke={HOOD} strokeWidth={74} fill="none" strokeLinecap="round" />
+      <path d={`M 720 1040 C 750 1180 ${px + 150} ${py + 90} ${px + 60} ${py + 40}`} stroke={LINE} strokeWidth={84} fill="none" strokeLinecap="round" />
+      <path d={`M 720 1040 C 750 1180 ${px + 150} ${py + 90} ${px + 60} ${py + 40}`} stroke={HOOD} strokeWidth={74} fill="none" strokeLinecap="round" />
+      <Phone px={px} py={py} screen={screen} ping={ping} buzz={buzz} rot={lerp(-8, 0, lift)} />
+      <ellipse cx={px - 62} cy={py + 34} rx={30} ry={24} fill={SK} stroke={LINE} strokeWidth={4} />
+      <ellipse cx={px + 62} cy={py + 34} rx={30} ry={24} fill={SK} stroke={LINE} strokeWidth={4} />
+    </g>
+  );
+}
+
+// a phone held in a hand, seen from the front (screen) or turned to its owner (back)
+const Phone: React.FC<{px: number; py: number; screen: number; ping: number; buzz: number; rot: number; warm?: boolean}> =
+  ({px, py, screen, ping, buzz, rot, warm = false}) => (
+    <g transform={`translate(${px} ${py}) rotate(${rot + Math.sin(buzz * 40) * 4 * buzz})`}>
+      <rect x={-72} y={-128} width={144} height={256} rx={20} fill="#0B0E14" stroke={LINE} strokeWidth={4} />
+      {screen > 0 && (
+        <g opacity={screen}>
+          <rect x={-62} y={-116} width={124} height={232} rx={12} fill={warm ? '#F3E2C8' : '#CFE0F7'} />
+          {ping > 0 && (
+            <g transform={`scale(${lerp(0.6, 1, ping)})`} opacity={ping}>
+              <rect x={-52} y={-36} width={104} height={72} rx={14} fill={TEAL} stroke={INKD} strokeWidth={3} />
+              <rect x={-6} y={-24} width={12} height={30} rx={5} fill={INKD} />
+              <circle cx={0} cy={18} r={7} fill={INKD} />
+            </g>
+          )}
+        </g>
+      )}
+      {screen < 1 && <circle cx={-40} cy={-96} r={12} fill="#2A3140" opacity={1 - screen} />}
+    </g>
+  );
+
+function BedTeen({t, from}: {t: number; from: number}) {
+  const cam = ramp(t, T.teens - 0.12, 0.36);
+  const lift = ramp(t, T.teens - 0.05, 0.36);
+  const ping = land(t, T.catch, 0.12);
+  const buzz = t > T.catch && t < T.catch + 0.45 ? 1 - (t - T.catch) / 0.45 : 0;
+  const s = lerp(2.4 + 0.05 * clamp01((t - from) / 1.0), 1.0, cam);
+  const px = 560, py = lerp(1230, 1060, lift);
+  const cx = lerp(560, 540, cam), cy = lerp(1250, 960, cam);
+  const rules = land(t, T.as, 0.22);
+  return (
+    <g>
+      <g transform={frameOn(cx, cy, s)}>
+        <rect x={-200} y={-200} width={W + 400} height={H + 400} fill={WALL} />
+        <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="url(#v2wall)" />
+        <Win id="v2bedwin" x={40} y={300} w={300} h={520} t={t} />
+        <rect x={880} y={300} width={260} height={900} fill="#4A3320" />
+        <rect x={880} y={300} width={260} height={900} fill="url(#v2hall)" />
+        <rect x={250} y={760} width={620} height={560} rx={18} fill="#3A2A22" stroke={LINE} strokeWidth={5} />
+        <rect x={276} y={786} width={568} height={60} rx={10} fill="#4A362B" />
+        <Teen lift={lift} brow={6 * ramp(t, T.catch, 0.3)} px={px} py={py} screen={1 - lift} ping={ping} buzz={buzz} />
+        {/* the blanket over her lap, under her hands */}
+        <path d="M -200 1290 C 100 1250 300 1300 560 1290 C 800 1280 1000 1250 1280 1290 L 1280 2200 L -200 2200 Z" fill="#33456A" stroke={LINE} strokeWidth={5} />
+        <path d="M 120 1400 C 300 1370 460 1420 640 1400" stroke="#26375A" strokeWidth={14} fill="none" />
+        {lift < 1 && <ellipse cx={px} cy={py + 40} rx={230} ry={70} fill={GLOW} opacity={0.12 * (1 - lift)} />}
+        {lift < 0.5 && <Phone px={px} py={py} screen={1 - lift} ping={ping} buzz={buzz} rot={lerp(-8, 0, lift)} />}
+        {lift < 0.5 && (
+          <g>
+            <ellipse cx={px - 62} cy={py + 34} rx={30} ry={24} fill="#B98468" stroke={LINE} strokeWidth={4} />
+            <ellipse cx={px + 62} cy={py + 34} rx={30} ry={24} fill="#B98468" stroke={LINE} strokeWidth={4} />
+          </g>
+        )}
+      </g>
+      <Plate y={330} lines={['AGE RULES', 'WITHIN A YEAR']} k={rules} size={56} />
     </g>
   );
 }
@@ -254,16 +344,16 @@ const PhoneBody: React.FC<{children: React.ReactNode; warm?: boolean}> = ({child
     <rect x={170} y={300} width={740} height={1000} rx={64} fill="#07090D" />
     <rect x={196} y={326} width={688} height={948} rx={48} fill={warm ? '#221C18' : '#161D29'} />
     {children}
-    <path d="M 120 1320 C 130 1180 170 1100 220 1060 C 250 1040 270 1060 262 1100 L 236 1240 L 300 1400 L 60 1500 Z" fill={warm ? '#8E6650' : '#7C6A78'} />
-    <path d="M 960 1320 C 950 1180 910 1100 860 1060 C 830 1040 810 1060 818 1100 L 844 1240 L 780 1400 L 1020 1500 Z" fill={warm ? '#8E6650' : '#7C6A78'} />
-    <path d="M -40 1500 L 300 1380 L 380 1920 L -40 1920 Z" fill={warm ? '#5C4A3C' : '#3B2C3E'} />
-    <path d="M 1120 1500 L 780 1380 L 700 1920 L 1120 1920 Z" fill={warm ? '#5C4A3C' : '#3B2C3E'} />
+    <path d="M 120 1320 C 130 1180 170 1100 220 1060 C 250 1040 270 1060 262 1100 L 236 1240 L 300 1400 L 60 1500 Z" fill={warm ? '#D9AE92' : '#B98468'} stroke={LINE} strokeWidth={4} />
+    <path d="M 960 1320 C 950 1180 910 1100 860 1060 C 830 1040 810 1060 818 1100 L 844 1240 L 780 1400 L 1020 1500 Z" fill={warm ? '#D9AE92' : '#B98468'} stroke={LINE} strokeWidth={4} />
+    <path d="M -40 1500 L 300 1380 L 380 1920 L -40 1920 Z" fill={warm ? '#8A2F2F' : '#7A3150'} stroke={LINE} strokeWidth={4} />
+    <path d="M 1120 1500 L 780 1380 L 700 1920 L 1120 1920 Z" fill={warm ? '#8A2F2F' : '#7A3150'} stroke={LINE} strokeWidth={4} />
   </g>
 );
 
 function AgeCard({t, from, dur}: {t: number; from: number; dur: number}) {
   const z = lerp(1.0, 1.03, E((t - from) / dur));
-  const pred = land(t, T.predicted, 0.3);
+  const pred = land(t, T.age, 0.45);
   const mv = land(t, T.beat, 0.22);
   const diff = land(t, T.birth, 0.22);
   const chipY = lerp(0, 270, mv);
@@ -274,13 +364,11 @@ function AgeCard({t, from, dur}: {t: number; from: number; dur: number}) {
       <PhoneBody>
         <rect x={196} y={326} width={688} height={70} rx={30} fill="#1E2738" />
         <rect x={460} y={352} width={160} height={14} rx={7} fill="#3A4660" />
-        {/* birth date field */}
-        <g opacity={lerp(1, 0.42, mv)}>
-          <rect x={226} y={420} width={628} height={230} rx={24} fill="#222C3E" />
-          <text x={254} y={490} fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>BIRTH DATE TYPED</text>
-          <text x={254} y={610} fontFamily={SANS} fontWeight={800} fontSize={60} letterSpacing={8} fill="#9FB0C8">•• / •• / ••••</text>
-          {mv > 0 && <line x1={248} y1={590} x2={248 + 560 * mv} y2={590} stroke="#9FB0C8" strokeWidth={6} />}
-        </g>
+        {/* birth date field: its text keeps full contrast; the field itself is struck and its border dims */}
+        <rect x={226} y={420} width={628} height={230} rx={24} fill="#222C3E" stroke={lerp(1, 0, mv) > 0.5 ? '#5A6B86' : '#2C3648'} strokeWidth={4} />
+        <text x={254} y={490} fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>BIRTH DATE TYPED</text>
+        <text x={254} y={610} fontFamily={SANS} fontWeight={800} fontSize={60} letterSpacing={8} fill="#B4C2D6">•• / •• / ••••</text>
+        {mv > 0 && <line x1={248} y1={590} x2={248 + 560 * mv} y2={590} stroke={ALERT} strokeWidth={8} strokeLinecap="round" />}
         {/* predicted age card */}
         <rect x={226} y={690} width={628} height={240} rx={24} fill="#222C3E" stroke={TEAL} strokeWidth={lerp(0, 6, mv)} />
         <text x={254} y={760} fontFamily={SANS} fontWeight={800} fontSize={48} fill={CREAM}>PREDICTED AGE</text>
@@ -301,56 +389,79 @@ function AgeCard({t, from, dur}: {t: number; from: number; dur: number}) {
 }
 
 // ---------- the warm hall and the parent ----------
-const Parent: React.FC<{x: number; y: number; raise: number}> = ({x, y, raise}) => {
-  const py = lerp(-300, -470, raise), px = lerp(70, 64, raise);
+// the parent: dark bob with a gray streak, reading glasses, a red flannel shirt over a gray tee
+function Parent({raise, px, py, screen}: {raise: number; px: number; py: number; screen: number}) {
+  const SK = '#D4A88C', SK2 = '#B8876A', HAIR = '#3A2A20', FL = '#8A2F2F', FL2 = '#5E1F1F';
+  const gy = lerp(4, 9, raise);
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M -130 400 L -120 -200 C -110 -300 -60 -340 0 -344 C 60 -340 110 -300 120 -200 L 130 400 Z" fill="#5A4636" />
-      <path d="M -130 400 L -120 -200 C -112 -280 -80 -320 -40 -336 C -80 -260 -96 -100 -90 400 Z" fill={WARM} opacity={0.25} />
-      <path d="M -20 -330 L 0 -200 L 20 -330" stroke="#3C2E24" strokeWidth={10} fill="none" />
-      <ellipse cx={0} cy={-420} rx={62} ry={72} fill="#3A2A22" />
-      <path d="M -40 -440 C -50 -380 -10 -350 30 -356 C 56 -370 62 -410 50 -450 C 20 -420 -10 -440 -40 -440 Z" fill="#B78A6E" />
-      <path d="M -50 -444 C -44 -470 0 -500 50 -450" stroke={WARM} strokeOpacity={0.45} strokeWidth={8} fill="none" />
-      <circle cx={-46} cy={-490} r={34} fill="#6E655E" />
-      <path d="M -60 -460 C -60 -510 40 -520 62 -450 C 30 -480 -20 -486 -60 -460 Z" fill="#6E655E" />
-      <path d={`M 90 -250 C 120 -170 ${px + 40} ${py + 120} ${px + 8} ${py + 30}`} stroke="#5A4636" strokeWidth={46} fill="none" strokeLinecap="round" />
-      <path d={`M -90 -250 C -60 -150 ${px - 60} ${py + 140} ${px - 24} ${py + 40}`} stroke="#4E3C2F" strokeWidth={44} fill="none" strokeLinecap="round" />
-      <circle cx={px - 10} cy={py} r={150 + raise * 60} fill="url(#v2glow)" opacity={0.35 + raise * 0.4} />
-      <rect x={px - 30} y={py - 52} width={60} height={104} rx={10} fill="#0B0E14" />
-      <rect x={px - 24} y={py - 46} width={48} height={92} rx={6} fill={GLOW} opacity={0.6 + raise * 0.35} />
-      <ellipse cx={px - 10} cy={py + 40} rx={22} ry={16} fill="#A57E66" />
+    <g>
+      <path d="M 410 640 C 390 440 690 440 670 640 L 680 800 C 650 820 620 812 606 790 L 474 790 C 460 812 430 820 400 800 Z" fill={HAIR} stroke={LINE} strokeWidth={5} />
+      <clipPath id="v2flannel"><path d="M 250 1600 C 240 1150 280 930 420 860 L 660 860 C 800 930 840 1150 830 1600 Z" /></clipPath>
+      <path d="M 250 1600 C 240 1150 280 930 420 860 L 660 860 C 800 930 840 1150 830 1600 Z" fill={FL} stroke={LINE} strokeWidth={6} />
+      <g clipPath="url(#v2flannel)">
+        {[300, 390, 480, 570, 660, 750].map((x) => <rect key={x} x={x} y={830} width={22} height={760} fill={FL2} />)}
+        {[940, 1040, 1140, 1240, 1340, 1440].map((y) => <rect key={y} x={200} y={y} width={700} height={20} fill={FL2} />)}
+      </g>
+      <path d="M 470 860 L 540 990 L 610 860 Z" fill="#9AA0A8" stroke={LINE} strokeWidth={4} />
+      <rect x={504} y={760} width={72} height={104} fill={SK2} stroke={LINE} strokeWidth={4} />
+      <ellipse cx={540} cy={650} rx={108} ry={130} fill={SK} stroke={LINE} strokeWidth={5} />
+      <path d="M 476 606 Q 500 596 522 604" stroke={HAIR} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M 558 604 Q 580 596 604 606" stroke={HAIR} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <Eye x={500} y={646} gy={gy} lid={2} />
+      <Eye x={580} y={646} gy={gy} lid={2} />
+      {/* reading glasses */}
+      <rect x={466} y={622} width={68} height={50} rx={14} fill="none" stroke="#2A1E16" strokeWidth={6} />
+      <rect x={546} y={622} width={68} height={50} rx={14} fill="none" stroke="#2A1E16" strokeWidth={6} />
+      <line x1={534} y1={640} x2={546} y2={640} stroke="#2A1E16" strokeWidth={6} />
+      <path d="M 540 664 Q 532 698 526 708 Q 540 716 554 708" stroke={SK2} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M 514 744 Q 540 738 566 744" stroke="#8A4A44" strokeWidth={7} fill="none" strokeLinecap="round" />
+      {/* hair in front, a side part with one gray streak */}
+      <path d="M 430 660 C 420 520 500 500 560 506 C 630 514 664 566 652 650 C 630 590 590 566 540 566 C 500 568 460 600 430 660 Z" fill={HAIR} stroke={LINE} strokeWidth={4} />
+      <path d="M 560 510 C 600 520 630 546 640 590 C 618 566 590 552 556 548 Z" fill="#9A9894" />
+      {/* arms to the phone */}
+      <path d={`M 350 980 C 320 1160 ${px - 170} ${py + 120} ${px - 60} ${py + 50}`} stroke={LINE} strokeWidth={84} fill="none" strokeLinecap="round" />
+      <path d={`M 350 980 C 320 1160 ${px - 170} ${py + 120} ${px - 60} ${py + 50}`} stroke={FL} strokeWidth={74} fill="none" strokeLinecap="round" />
+      <path d={`M 730 980 C 760 1160 ${px + 170} ${py + 120} ${px + 60} ${py + 50}`} stroke={LINE} strokeWidth={84} fill="none" strokeLinecap="round" />
+      <path d={`M 730 980 C 760 1160 ${px + 170} ${py + 120} ${px + 60} ${py + 50}`} stroke={FL} strokeWidth={74} fill="none" strokeLinecap="round" />
+      <Phone px={px} py={py} screen={screen} ping={0} buzz={0} rot={lerp(-6, 0, raise)} warm />
+      <ellipse cx={px - 62} cy={py + 40} rx={30} ry={24} fill={SK} stroke={LINE} strokeWidth={4} />
+      <ellipse cx={px + 62} cy={py + 40} rx={30} ry={24} fill={SK} stroke={LINE} strokeWidth={4} />
     </g>
   );
-};
-function Hall({t, from, dur}: {t: number; from: number; dur: number}) {
-  const z = lerp(1.0, 1.04, E((t - from) / dur));
+}
+function Hall({t}: {t: number}) {
+  const cam = ramp(t, T.parents - 0.05, 0.5);
   const raise = land(t, T.check, 0.35);
   const gk = land(t, T.too, 0.2);
+  const s = lerp(2.2, 1.0, cam);
+  const px = 560, py = lerp(1200, 960, raise);
+  const cx = lerp(560, 540, cam), cy = lerp(1200, 960, cam);
   return (
-    <g transform={zoomAt(540, 800, z)}>
-      <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#4A3424" />
-      <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="url(#v2hallwall)" />
-      {/* the teen's door at the right, blue glow inside */}
-      <rect x={820} y={360} width={300} height={840} fill="#2A3550" />
-      <rect x={820} y={360} width={300} height={840} fill={GLOW} opacity={0.12} />
-      <rect x={800} y={340} width={30} height={880} fill="#2B1E15" />
-      {/* lamp on a hall table */}
-      <rect x={60} y={980} width={300} height={24} fill="#2B1E15" />
-      <rect x={90} y={1004} width={16} height={260} fill="#2B1E15" />
-      <rect x={314} y={1004} width={16} height={260} fill="#2B1E15" />
-      <rect x={196} y={820} width={22} height={160} fill="#6B4A2A" />
-      <path d="M 130 700 L 290 700 L 330 830 L 90 830 Z" fill={WARM} />
-      <circle cx={210} cy={770} r={260} fill="url(#v2lamp)" />
-      <rect x={-60} y={1260} width={W + 120} height={700} fill="#24170F" />
-      <Parent x={560} y={1000} raise={raise} />
-      <Plate y={350} lines={['PARENT OR GUARDIAN']} k={gk} size={54} />
+    <g>
+      <g transform={frameOn(cx, cy, s)}>
+        <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#5A4030" />
+        <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="url(#v2hallwall)" />
+        {/* the teen's door at the right, blue light inside */}
+        <rect x={850} y={330} width={300} height={900} fill="#2A3550" />
+        <rect x={830} y={310} width={30} height={940} fill="#2B1E15" />
+        {/* lamp on a hall table at the left */}
+        <circle cx={170} cy={760} r={300} fill="url(#v2lamp)" />
+        <rect x={20} y={990} width={300} height={24} fill="#2B1E15" />
+        <rect x={50} y={1014} width={16} height={260} fill="#2B1E15" />
+        <rect x={274} y={1014} width={16} height={260} fill="#2B1E15" />
+        <rect x={160} y={830} width={22} height={160} fill="#6B4A2A" />
+        <path d="M 90 700 L 250 700 L 290 830 L 50 830 Z" fill={WARM} />
+        <rect x={-200} y={1280} width={W + 400} height={900} fill="#24170F" />
+        <Parent raise={raise} px={px} py={py} screen={0} />
+      </g>
+      <Plate y={340} lines={['PARENT OR GUARDIAN']} k={gk} size={54} />
     </g>
   );
 }
 
 // ---------- the age prediction model at work on the parent's phone ----------
 function Model({t, from, dur}: {t: number; from: number; dur: number}) {
-  const z = lerp(1.0, 1.035, E((t - from) / dur));
+  const z = lerp(1.0, 1.03, E((t - from) / dur));
   const run = ramp(t, T.models - 0.1, 0.3);
   const settle = land(t, T.eighteen, 0.3);
   const sweep = 0.5 + 0.45 * Math.sin((t - T.models) * 5.2);
@@ -364,28 +475,28 @@ function Model({t, from, dur}: {t: number; from: number; dur: number}) {
       <PhoneBody warm>
         <text x={540} y={430} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={CREAM}>AGE PREDICTION</text>
         <text x={540} y={492} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={CREAM}>MODEL</text>
-        {/* three reading bars: the model reading its signals */}
         {[0, 1, 2].map((i) => {
           const v = run * (0.35 + 0.6 * Math.abs(Math.sin(t * (3.1 + i * 1.3) + i))) * (1 - settle * 0.5) + settle * 0.5;
           return (
             <g key={i}>
-              <rect x={260} y={560 + i * 60} width={560} height={30} rx={15} fill="#3A3029" />
-              <rect x={260} y={560 + i * 60} width={560 * v} height={30} rx={15} fill={lerp(0, 1, settle) > 0.5 ? TEAL : '#C9A27A'} />
+              <rect x={260} y={550 + i * 56} width={560} height={30} rx={15} fill="#3A3029" />
+              <rect x={260} y={550 + i * 56} width={560 * v} height={30} rx={15} fill={settle > 0.5 ? TEAL : '#C9A27A'} />
             </g>
           );
         })}
         {/* the age scale */}
-        <rect x={x0} y={860} width={x1 - x0} height={40} rx={20} fill="#3A3029" />
-        <rect x={zone} y={860} width={x1 - zone} height={40} rx={20} fill={TEAL} opacity={0.25 + settle * 0.75} />
+        <rect x={x0} y={790} width={x1 - x0} height={40} rx={20} fill="#3A3029" />
+        <rect x={zone} y={790} width={x1 - zone} height={40} rx={20} fill={TEAL} opacity={0.25 + settle * 0.75} />
         {Array.from({length: 11}, (_, i) => (
-          <line key={i} x1={x0 + i * 58} y1={912} x2={x0 + i * 58} y2={936} stroke="#9C8D7E" strokeWidth={4} />
+          <line key={i} x1={x0 + i * 58} y1={842} x2={x0 + i * 58} y2={866} stroke="#9C8D7E" strokeWidth={4} />
         ))}
-        <line x1={zone} y1={840} x2={zone} y2={960} stroke={CREAM} strokeWidth={6} />
-        <text x={(zone + x1) / 2} y={1010} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={settle > 0.5 ? TEAL : '#B9AA98'}>18 OR OLDER</text>
+        <line x1={zone} y1={770} x2={zone} y2={890} stroke={CREAM} strokeWidth={6} />
+        <path d={`M ${zone} 900 L ${zone} 920 L ${x1} 920 L ${x1} 900`} stroke={settle > 0.5 ? TEAL : '#B9AA98'} strokeWidth={6} fill="none" />
+        <text x={540} y={1040} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={96} fill={settle > 0.5 ? TEAL : '#CBBBA8'}>18 OR OLDER</text>
         {/* the needle */}
-        <path d={`M ${nx} 846 L ${nx - 18} 816 L ${nx + 18} 816 Z`} fill={CREAM} />
-        <line x1={nx} y1={846} x2={nx} y2={912} stroke={CREAM} strokeWidth={8} />
-        {settle > 0 && <circle cx={nx} cy={880} r={30 + 50 * settle} fill="none" stroke={TEAL} strokeWidth={8 * (1 - settle) + 1} opacity={1 - settle * 0.7} />}
+        <path d={`M ${nx} 776 L ${nx - 18} 746 L ${nx + 18} 746 Z`} fill={CREAM} />
+        <line x1={nx} y1={776} x2={nx} y2={842} stroke={CREAM} strokeWidth={8} />
+        {settle > 0 && <circle cx={nx} cy={810} r={30 + 50 * settle} fill="none" stroke={TEAL} strokeWidth={8 * (1 - settle) + 1} opacity={1 - settle * 0.7} />}
       </PhoneBody>
     </g>
   );
@@ -598,45 +709,37 @@ const V2Phone: React.FC<Props> = ({film, shot, frame}) => {
   const id = shot.shot_id;
   let body: React.ReactNode = null;
   if (id === 's1-a') {
-    const z = lerp(1.0, 1.03, E(t / 2.2));
-    const stake = land(t, T.due, 0.22);
+    // frame 0: the Snap payment slip is already moving onto the treasury ledger, taken on "treasury"
+    const u = OUT(t / T.treasury);
+    const z = lerp(1.0, 1.03, E(t / 2.6));
+    const stake = land(t, T.is, 0.25);
     body = (
       <g>
-        <g transform={zoomAt(440, 800, z)}><Room t={t} flip={0} look={0} flash={bump(t, T.treasury, 0.15, 0.8)} /></g>
-        <Plate y={340} lines={["ALASKA'S TREASURY", 'GAINS'] } k={stake} size={60} />
-        <Plate y={508} lines={["FROM SNAP'S SETTLEMENT"]} k={stake} size={48} />
-      </g>
-    );
-  } else if (id === 's2-a') {
-    const z = lerp(1.75, 1.82, E((t - from) / dur));
-    const lift = land(t, T.catch, 0.35);
-    const rules = land(t, T.teens, 0.2);
-    body = (
-      <g>
-        <g transform={`translate(540 800) scale(${z}) translate(-420 -760)`}><Room t={t} flip={0} look={0} flash={0} lift={lift} cal={false} /></g>
-        <Plate y={340} lines={['AGE RULES', 'WITHIN A YEAR']} k={rules} size={56} />
+        <Desk t={t} u={u} flip={0} z={z} />
+        <Plate x={480} y={330} lines={["ALASKA'S TREASURY", 'GAINS']} k={stake} size={54} />
       </g>
     );
   } else if (id === 's5-b') {
-    const z = t < 30.4 ? lerp(1.05, 1.0, E((t - from) / (30.4 - from))) : 1.0;
+    // the payoff returns to frame 0's desk: the calendar flips to the start date; the slip waits at its start
+    const z = t < 30.4 ? lerp(1.04, 1.0, E((t - from) / (30.4 - from))) : 1.0;
     const flip = land(t, T.february, 0.4);
-    const look = t < T.twenty ? land(t, T.twenty, 0.3) : 1 - ramp(t, 29.4, 0.45);
-    const dk = land(t, T.first, 0.22) * (1 - ramp(t, 30.5, 0.5));
+    const dk = land(t, T.first, 0.22) * (1 - ramp(t, 30.4, 0.45));
     body = (
       <g>
-        <g transform={zoomAt(440, 800, z)}><Room t={t} flip={flip} look={look} flash={0} /></g>
-        <Plate y={340} lines={['FEBRUARY 1, 2027']} k={dk} size={60} />
+        <Desk t={t} u={0} flip={flip} z={z} />
+        <Plate x={400} y={330} lines={['FEBRUARY 1ST,', '2027']} k={dk} size={64} />
       </g>
     );
   } else if (id === 's1-b') body = <Ledger t={t} from={from} dur={dur} />;
+  else if (id === 's2-a') body = <BedTeen t={t} from={from} />;
   else if (id === 's2-b') body = <AgeCard t={t} from={from} dur={dur} />;
-  else if (id === 's3-a') body = <Hall t={t} from={from} dur={dur} />;
+  else if (id === 's3-a') body = <Hall t={t} />;
   else if (id === 's3-b') body = <Model t={t} from={from} dur={dur} />;
   else if (id === 's4-a') body = <Doc t={t} from={from} dur={dur} />;
   else if (id === 's4-b') body = <Tiles t={t} from={from} dur={dur} />;
   else if (id === 's5-a') body = <Court t={t} from={from} dur={dur} />;
-  // drifting snowlight across every interior: the light from the window moving with the snow outside
-  const drift = id !== 's5-a';
+  // drifting snowlight across the object inserts only (never over a person, never on the looping desk)
+  const drift = ['s1-b', 's2-b', 's3-b', 's4-a', 's4-b'].includes(id);
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>

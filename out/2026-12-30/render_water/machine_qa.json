@@ -8,8 +8,8 @@
         "tiny-text: 'PASSIVE ACOUSTIC MONITORING' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the hydrophone cage, bars and potted sensor': canvas 42.0 dE, page 53.6 dE, 100% of its rect is clear of opaque DOM",
-        "'the gold subsurface float, cut by the top edge': canvas 46.4 dE, page 47.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the hydrophone cage, bars and potted sensor': canvas 42.6 dE, page 54.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold subsurface float, cut by the top edge': canvas 84.7 dE, page 84.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head '1 comment.15 publications.One describes deep' fits 4/4 lines at 61px"
@@ -19,16 +19,12 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "the ground ends inside the picture: mesh 61 (footprint [0.2, 0.2]) runs out under 77 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.99 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "the ground ends inside the picture: mesh 132 (footprint [0.4, 0.4]) runs out under 58 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.99 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
         "tiny-text: 'CARD SIX, MARINE MAMMAL SCIENCE 42(3)' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATI' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MARINE MAMMAL SCIENCE 42(3), e70213' (font-size 17px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDMOND' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))",
-        "a layer of light ends in mid-air: the light an additive (screen) drawImage painted stops at y 87 (its bottom edge) within a pixel (up to 0.226 of full just inside, nothing just outside), and the final picture shows a straight 28.1-level step for 44 design px (x 776 to 820). Light has no edge of its own. Make the layer span the frame, or feather its border to zero (multiply the ramp by a smoothstep over the last 150 px or more on every side that lands inside the frame), and re-render.",
-        "outside safe zone: 'MARINE MAMMAL SCIENCE 42(3), e70213' at 842,1090 219x50 (margin 80px)",
-        "outside safe zone: 'MICROSOFT AI FOR GOOD RESEARCH LAB, REDM' at 888,1144 168x38 (margin 80px)",
-        "outside safe zone: 'OTHER AFFILIATIONS' at 887,1190 143x22 (margin 80px)"
+        "tiny-text: 'OTHER AFFILIATIONS' (font-size 13px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
         "'the stainless cage bars at macro scale': canvas 63.9 dE, page 65.1 dE, 100% of its rect is clear of opaque DOM",
@@ -41,17 +37,17 @@
     },
     {
       "file": "slide-05.html",
-      "fails": [
-        "stale render, /home/user/alaskaaicarousels/out/2026-12-30/slides/slide-05.html (this slide's HTML) has been edited since slide-05.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa",
-        "stale render, assets/js/akchain.js (the shared asset it loads) has been edited since slide-05.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
-      ],
+      "fails": [],
       "warns": [
         "tiny-text: 'MOUNT SUSITNA' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
+      "contacts": [
+        "'the right piece of the near pan, its lee wall and cast on the silt water': shadow L* 42.6 vs ground L* 74.9, dL 32.4 at 432w"
+      ],
       "motifs": [
-        "'the beluga's white back breaking the water': canvas 36.8 dE, page 38.4 dE, 100% of its rect is clear of opaque DOM",
-        "'Mount Susitna, the Sleeping Lady, at true angular height': canvas 16.1 dE, page 17.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the near ice pan with its apricot south edge': canvas 45.9 dE, page 45.9 dE, 100% of its rect is clear of opaque DOM"
+        "'the beluga's white back breaking the water, the 01 animal's SDF': canvas 28.7 dE, page 28.3 dE, 100% of its rect is clear of opaque DOM",
+        "'Mount Susitna, the Sleeping Lady, at true angular height': canvas 20.6 dE, page 22.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the near ice pan, split by a crack whose sun wall takes the apricot': canvas 52.0 dE, page 52.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader \"Mount Susitna's summit, from the gazetteer bearing\" lands 2.0px from its target",
@@ -59,7 +55,7 @@
         "leader \"Mount Susitna's summit, from the gazetteer bearing\" is drawn 24 px at 90 degrees, inside the pointer band"
       ],
       "fits": [
-        "copy 'The paper's title callsthem endangered.Its t' fits 4/4 lines at 59.5px"
+        "copy 'That framework listens for endangered beluga' fits 3/3 lines at 56.5px"
       ]
     },
     {
@@ -77,25 +73,26 @@
     },
     {
       "file": "slide-09.html",
-      "fails": [
-        "stale render, /home/user/alaskaaicarousels/out/2026-12-30/slides/slide-09.html (this slide's HTML) has been edited since slide-09.html's PNG was made, so every judgement on this slide is about a picture that no longer exists. Re-render it (drop --only, or add this slide to it) and re-run qa"
-      ],
+      "fails": [],
       "warns": [
-        "tiny-text: 'RETAINED AND REVIEWED' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'RETAINED FOR REVIEW' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "ragged display line: line 2 of 3 in 'Save this. It's the reading list for Cook In' ends 'for' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Cook' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
       ],
+      "contacts": [
+        "'the near slab, its lee wall and cast on the silt water': shadow L* 33.0 vs ground L* 72.5, dL 39.5 at 432w"
+      ],
       "motifs": [
-        "'the overhand knot at the tag eyelet, where the twine ends': canvas 62.4 dE, page 62.9 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
-        "'Mount Susitna on the far shore, unlabelled': canvas 19.4 dE, page 19.4 dE, 100% of its rect is clear of opaque DOM"
+        "'the overhand knot at the tag eyelet, where the twine ends': canvas 55.7 dE, page 56.0 dE, 88% of its rect is clear of opaque DOM (div#ttag.t stands on the rest)",
+        "'Mount Susitna on the far shore, unlabelled': canvas 20.9 dE, page 23.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Save this.It's the reading list forCook Inle' fits 3/3 lines at 71.5px"
       ]
     }
   ],
-  "fails": 3,
-  "warns": 16,
-  "verdict": "FAIL",
+  "fails": 0,
+  "warns": 12,
+  "verdict": "WARN",
   "reuse": {
     "limit": 3,
     "recorded": 5,

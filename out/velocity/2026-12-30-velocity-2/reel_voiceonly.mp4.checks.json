@@ -1,5 +1,5 @@
 {
- "sha256": "5227ddb8eb94684f6f2ee53e6acc833afd3b0eb47a54f5bc1864332067081892",
+ "sha256": "5ee7eff0f0c78c6dd9b776121902bb6154ac18f00f2e3d3ac13945c24485733a",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -18,15 +18,7 @@
    "first_second_lufs": -15.7,
    "first_1_5_seconds_lufs": -15.5,
    "longest_silence_seconds": 0.8,
-   "voice_map": "reel.json",
-   "voiced_seconds": 27.68,
-   "voiced_span": [
-    0.16,
-    29.82
-   ],
-   "narration_lines": 5,
-   "narration_words": 87,
-   "words_per_second": 3.14
+   "voice_map": "none"
   },
   "thresholds": {
    "lufs": [
@@ -55,29 +47,28 @@
   "measurements": {
    "seconds_sampled": 31.5,
    "samples": 63,
-   "mean_frame_change": 12.42,
-   "mean_change_after_pan_zoom": 13.35,
-   "cuts": 9,
-   "compositions": 10,
+   "mean_frame_change": 12.16,
+   "mean_change_after_pan_zoom": 13.04,
+   "cuts": 10,
+   "compositions": 9,
    "composition_seconds": [
-    2.0,
-    5.0,
-    1.5,
+    3.0,
+    4.0,
     3.5,
     1.5,
     4.0,
     2.0,
-    4.5,
-    3.5,
-    4.0
+    4.0,
+    3.0,
+    5.0
    ],
    "dominant_share": 0.159,
-   "live_motion_median": 0.0534,
-   "live_motion_mean": 0.0631,
+   "live_motion_median": 0.0561,
+   "live_motion_mean": 0.0733,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0549,
-   "opening_live_motion_median": 0.0461
+   "opening_first_second_motion": 0.2366,
+   "opening_live_motion_median": 0.0612
   },
   "thresholds": {
    "min_compositions": 3,

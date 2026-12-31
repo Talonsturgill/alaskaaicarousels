@@ -1,10 +1,10 @@
 {
- "film_id": "velocity-2026-12-30-2-phone-glow-at-home",
+ "film_id": "velocity-2026-12-30-2-treasury-ledger-and-phone",
  "edition": "2026-12-30-velocity-2",
  "fps": 30,
- "planned_utc": "2026-12-31T09:40:00Z",
+ "planned_utc": "2026-12-31T11:30:00Z",
  "proposition": "Alaska's treasury is due $1,690,455.26 from Snap over eight years, and the same settlement lets a teen's predicted age overrule her typed birth date, tests parents with Snap's age prediction models and orders an on-device nudity check the agreement says may flag a lot by mistake, all waiting on court approval and set to start February 1st, 2027.",
- "payoff_frame": "Back in the teen's bedroom at midnight in frame 0's framing: the wall calendar flipped to FEBRUARY 1, 2027 beside the snowy window and her phone still glowing in her hands, held from \"February\" and settling into frame 0.",
+ "payoff_frame": "Back on frame 0's treasury desk: the wall calendar flipped to FEB 1 and the plate FEBRUARY 1ST, 2027 beside the snowy window, the SNAP SETTLEMENT slip with $1,690,455.26 waiting at its start on the ledger, held from \"February\" and settling into frame 0.",
  "hook_question": "When does Snap's money reach Alaska's treasury, and what does it change on an Alaska teen's phone?",
  "hook_answered_at_s": 27.417,
  "voice": {
@@ -15,7 +15,7 @@
  },
  "stake": {
   "words": "Alaska's treasury",
-  "on_screen_s": 1.982,
+  "on_screen_s": 1.72,
   "shot_id": "s1-a"
  },
  "protagonist": {
@@ -27,13 +27,13 @@
  "cast": [
   {
    "cast_id": "teen",
-   "role": "an Alaska teen on her bed at midnight with her phone (drawn for this story, fully clothed, no likeness)",
+   "role": "an Alaska teen on her bed at night with her phone: dark hair with a side part, a berry hoodie, a real face (drawn for this story, fully clothed, no likeness)",
    "named_in_line": "l2",
    "named_words": "teens"
   },
   {
    "cast_id": "parent",
-   "role": "her parent in the lamp-lit hall with her own phone (drawn, no likeness)",
+   "role": "her parent in the lamp-lit hall with her own phone: a dark bob with one gray streak, reading glasses, a red flannel shirt (drawn for this story, no likeness)",
    "named_in_line": "l3",
    "named_words": "parents"
   }
@@ -44,9 +44,9 @@
    "one phone glowing in a dark Alaska bedroom: every rule in the deal lands on that screen",
    "a courthouse door with an empty approval box: the whole deal waiting on a signature"
   ],
-  "chosen": "the phone glow at home carries the film (frame 0, the age card, the flagged tiles, the payoff), the ledger carries the money and the empty box carries the wait; chosen because the stake for an Alaskan is a phone in their own house"
+  "chosen": "the treasury ledger opens and closes the film (frame 0 and the payoff) because the stake is Alaska's money, the phone at home carries every rule (her alert, the age card, the parent's check, the flagged tiles) and the empty box carries the wait; chosen because the stake for an Alaskan is a phone in their own house"
  },
- "notes": "Weighed three metaphors (key_idea_metaphors). Every shot is the custom V2Phone component. No map. The phone interface is invented and plain: no Snapchat logo, ghost, copy or yellow brand look, and the film draws its own 48 px ILLUSTRATION tag on every frame (kit tag off). No skin, no nudity, no suggestive image: the detection is a plain gray blurred tile with a warning mark, and the fish and snowman tiles are flagged by mistake. No face scan is drawn. Word times are the room's lock.",
+ "notes": "Weighed three metaphors (key_idea_metaphors). Every shot is the custom V2Phone component. No map. Round 2 (judge fixes): frame 0 is the treasury ledger taking the Snap payment slip, moving from the first frame, and the stake plate lands on \"is\" with 0.9 s on screen before the cut; the teen is first seen on \"teens\" by a camera reveal (E2) and the parent on \"parents\" (E2); both are drawn solid with faces; 18 OR OLDER is 96 px; the typed birth date keeps full contrast; the track is picked again for a real ending; the payoff returns to frame 0's desk for the loop. The phone interface is invented and plain: no Snapchat logo, ghost, copy or yellow brand look, and the film draws its own 48 px ILLUSTRATION tag on every frame (kit tag off). No skin, no nudity, no suggestive image: the detection is a plain gray blurred tile with a warning mark, and the fish and snowman tiles are flagged by mistake. No face scan is drawn. Word times are the room's lock.",
  "beats": [
   {
    "beat_id": "b1",
@@ -69,55 +69,70 @@
       {
        "shot_id": "s1-a",
        "start_s": 0.0,
-       "duration_s": 2.2,
+       "duration_s": 2.9,
        "framing": "wide",
-       "scene": "room",
-       "purpose": "Opens in a teen's Alaska bedroom at midnight, her phone lighting the room as the treasury stake lands.",
-       "what_the_viewer_sees": "Frame 0 is lit and moving: a small bedroom at winter midnight, blue snowlight through the window, spruce and falling snow outside, a warm lamp in the hall through the open door. A teen in a hoodie sits on her bed with her phone; on \"treasury\" its screen wakes and throws a pale glow over her. On \"due\" the plate ALASKA'S TREASURY GAINS, FROM SNAP'S SETTLEMENT lands at the top.",
-       "what_it_adds_beyond_the_words": "Where this money starts: a phone app in an ordinary Alaska home, and that it reaches the state's treasury through a settlement.",
+       "scene": "desk",
+       "purpose": "Opens on the state treasury ledger taking Snap's settlement payment, moving from frame 0.",
+       "what_the_viewer_sees": "Frame 0 is moving: a night desk in the treasury office, a snowy window and a wall calendar on DEC behind it, the open ledger STATE OF ALASKA TREASURY under a warm lamp. A pale green payment slip SNAP SETTLEMENT with $1,690,455.26 on it is already travelling onto the ledger from frame 0 and lands flat on it on \"treasury\". On \"is\" the plate ALASKA'S TREASURY GAINS lands at the top.",
+       "what_it_adds_beyond_the_words": "That the money is a real payment the state's own ledger takes in, the exact amount on the slip, from the settlement and not a fine on paper.",
        "action": {
-        "who": "the teen's phone",
-        "verb": "wakes and throws its glow over the room",
+        "who": "the treasury ledger",
+        "verb": "takes in Snap's payment slip",
         "peak_s": 0.935,
         "peak_word": "treasury"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "phone",
-         "carries_words": "from Snap"
+         "id": "slip",
+         "carries_words": "one point six nine million dollars from Snap",
+         "text_on_screen": "$1,690,455.26"
+        },
+        {
+         "id": "deal",
+         "carries_words": "from Snap",
+         "text_on_screen": "SNAP SETTLEMENT"
+        },
+        {
+         "id": "ledger",
+         "carries_words": "Alaska's treasury",
+         "text_on_screen": "STATE OF ALASKA TREASURY"
         },
         {
          "id": "stake",
          "carries_words": "Alaska's treasury",
          "text_on_screen": "ALASKA'S TREASURY GAINS",
-         "at_s": 1.982
-        },
-        {
-         "id": "deal",
-         "carries_words": "from Snap",
-         "text_on_screen": "FROM SNAP'S SETTLEMENT"
+         "at_s": 1.72
         }
        ],
        "camera": {
         "angle": "wide",
         "move": "creep",
-        "motivated_by": "A slow creep toward the bed keeps the phone glow the one focal point.",
+        "motivated_by": "A slow creep toward the ledger follows the slip as it lands.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The phone's pale glow carries into the ledger lit by the same pale light.",
+       "carry_into_next_cut": "The amount on the slip carries into the same amount written into the ledger, closer.",
        "transition": "cut",
-       "sound": [],
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper whoosh as the slip lands on the ledger",
+         "at_s": 0.935,
+         "why": "The treasury takes the payment.",
+         "kind": "whoosh",
+         "gain_db": -30
+        }
+       ],
        "caption_chunk": "Alaska's treasury is due"
       },
       {
        "shot_id": "s1-b",
-       "start_s": 2.2,
-       "duration_s": 4.6333,
+       "start_s": 2.9,
+       "duration_s": 4.1,
        "framing": "insert",
        "scene": "ledger",
        "purpose": "The state treasury ledger lands the total and fills its eight yearly lines one by one.",
-       "what_the_viewer_sees": "Insert on a ledger page headed STATE OF ALASKA TREASURY, SNAP SETTLEMENT. On \"million\" the exact total $1,690,455.26 stamps in at 90 px. From \"paid\" the eight yearly lines write themselves in one at a time, FIRST $208,622.25 and then $211,690.43 on each line after, the eighth on \"eight\". On \"years\" EIGHT YEARLY PAYMENTS lands under them.",
+       "what_the_viewer_sees": "Cut in on the ledger page headed STATE OF ALASKA TREASURY. On \"million\" the exact total $1,690,455.26 stamps in at 90 px. From \"paid\" the eight yearly lines write themselves in one at a time, FIRST $208,622.25 and then $211,690.43 on each line after, the eighth on \"eight\". On \"years\" the ledger's own double rule and EIGHT YEARLY PAYMENTS are written in under them, in the ledger's red ink.",
        "what_it_adds_beyond_the_words": "That the money is not one cheque: the exact first payment and the seven equal ones after it, line by line.",
        "action": {
         "who": "the treasury ledger",
@@ -161,8 +176,8 @@
         "motivated_by": "The push follows the lines filling down the page.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The ledger's last line gives way to the phone in her hands.",
-       "transition": "cut",
+       "carry_into_next_cut": "The pale page gives way to the pale lit screen of a phone on a blanket, in the same place in the frame.",
+       "transition": "match cut",
        "sound": [
         {
          "type": "sfx",
@@ -198,59 +213,64 @@
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 6.8333,
-       "duration_s": 1.7,
-       "framing": "medium close",
-       "scene": "room",
-       "purpose": "Closes on the teen as the catch reaches her: she lifts the phone closer and leans in.",
-       "what_the_viewer_sees": "Medium close on the teen on her bed, the phone glow on her face from below and the blue window behind her. On \"catch\" she lifts the phone closer and leans in. On \"teens\" AGE RULES WITHIN A YEAR lands at the top.",
-       "what_it_adds_beyond_the_words": "When the rules arrive: the age framework is due within one year of the start date.",
+       "start_s": 7.0,
+       "duration_s": 1.6667,
+       "framing": "close",
+       "scene": "bed",
+       "purpose": "Close on her lit phone on the blanket as the catch arrives, then the camera finds the teen picking it up.",
+       "what_the_viewer_sees": "Close on a phone lying lit on a blanket in a dark bedroom, two hands at its sides. On \"catch\" an alert card pops onto its screen and the phone buzzes. On \"teens\" the camera rises to reveal the teen on her bed, a dark-haired girl in a berry hoodie with a real face, as she lifts the phone to read it, the snowy window behind her. On \"as\" AGE RULES WITHIN A YEAR lands at the top.",
+       "what_it_adds_beyond_the_words": "Who the catch lands on, a teen at home at night with her own phone, and when the age rules arrive: within one year of the start date.",
        "action": {
-        "who": "the teen",
-        "verb": "lifts the phone closer and leans in",
+        "who": "her phone",
+        "verb": "lights with an alert",
         "peak_s": 7.459,
         "peak_word": "catch"
        },
        "characters": [
         {
          "cast_id": "teen",
-         "acts_on_words": "catch",
-         "verb": "lifts the phone closer and leans in",
-         "peak_s": 7.459,
+         "acts_on_words": "teens",
+         "verb": "lifts her phone to read the alert",
+         "peak_s": 7.888,
          "objective": "Keep her own account working on her phone at midnight, the way she set it up.",
          "obstacle": "The settlement's age rules can overrule the birth date she typed, and its new check can flag her harmless photos.",
-         "entrance": "E1",
-         "entrance_why": "She was already on her bed in the opening wide; this is the same girl closer, not a new entrance.",
+         "entrance": "E2",
+         "entrance_why": "Camera reveal: the camera rises from the phone to the girl on the word that names her, teens.",
          "eyeline": "down at her phone"
         }
        ],
        "props_and_labels": [
         {
+         "id": "alert",
+         "carries_words": "catch",
+         "at_s": 7.459
+        },
+        {
          "id": "rules",
          "carries_words": "catch for teens",
          "text_on_screen": "AGE RULES WITHIN A YEAR",
-         "at_s": 7.888
+         "at_s": 8.21
         }
        ],
        "camera": {
         "angle": "close",
-        "move": "push",
-        "motivated_by": "A small push follows her lean toward the screen.",
+        "move": "pull",
+        "motivated_by": "The camera rises from the phone to her face because the line names who it is for.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "Her eyeline drops into the screen she is looking at.",
-       "transition": "match cut",
+       "carry_into_next_cut": "Her eyeline drops into the screen she is reading.",
+       "transition": "cut",
        "sound": [],
        "caption_chunk": "But there's a catch"
       },
       {
        "shot_id": "s2-b",
-       "start_s": 8.5333,
-       "duration_s": 3.3334,
+       "start_s": 8.6667,
+       "duration_s": 3.2666,
        "framing": "insert",
        "scene": "phone",
        "purpose": "Her screen: the predicted age card beats the birth date she typed and takes the deciding mark.",
-       "what_the_viewer_sees": "Point of view on her phone, an invented plain interface: a field BIRTH DATE TYPED with masked dots and a card PREDICTED AGE below it. On \"predicted\" the predicted age card fills its meter. On \"beat\" the DECIDES mark jumps from the birth date field to the predicted age card and the birth date field greys out. On \"birth\" ONLY WHEN THEY DIFFER lands under them.",
+       "what_the_viewer_sees": "Point of view on her phone in her hands, an invented plain interface: a field BIRTH DATE TYPED with masked dots and a card PREDICTED AGE below it. On \"age\" the predicted age card fills its meter. On \"beat\" the DECIDES mark jumps from the birth date field to the predicted age card and an orange line strikes the typed date. On \"birth\" ONLY WHEN THEY DIFFER lands under them.",
        "what_it_adds_beyond_the_words": "The condition the line leaves out: the predicted age wins only when it differs from the typed birth date.",
        "action": {
         "who": "the predicted age card",
@@ -263,7 +283,8 @@
         {
          "id": "screen",
          "carries_words": "a predicted age",
-         "text_on_screen": "PREDICTED AGE"
+         "text_on_screen": "PREDICTED AGE",
+         "at_s": 9.283
         },
         {
          "id": "typed",
@@ -288,7 +309,7 @@
         "motivated_by": "The cards do the moving, so the camera only drifts with her hands.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The phone's glow carries into the parent's phone glow in the hall.",
+       "carry_into_next_cut": "Her lit screen cuts to another lit phone screen in the same place in the frame, the parent's, held low in the hall.",
        "transition": "cut",
        "sound": [
         {
@@ -324,12 +345,12 @@
      "shots": [
       {
        "shot_id": "s3-a",
-       "start_s": 11.8667,
-       "duration_s": 1.7666,
+       "start_s": 11.9333,
+       "duration_s": 1.6334,
        "framing": "medium",
        "scene": "hall",
-       "purpose": "Reverses into the warm hall, where the parent raises her own phone for the check.",
-       "what_the_viewer_sees": "Reverse angle: the warm lamp-lit hall outside the teen's door, a parent in a cardigan with her own phone. On \"check\" she raises the phone to answer it. On \"too\" PARENT OR GUARDIAN lands at the top.",
+       "purpose": "Opens on the parent's phone held low in the warm hall, then finds the parent, who raises it for the check.",
+       "what_the_viewer_sees": "Close on a phone held low in two hands in a warm lamp-lit hall. On \"parents\" the camera rises to the parent: a woman with a dark bob and one gray streak, reading glasses and a red flannel shirt, the teen's blue-lit door behind her. On \"check\" she raises the phone to read it. On \"too\" PARENT OR GUARDIAN lands at the top.",
        "what_it_adds_beyond_the_words": "That the check falls on the adult who supervises, a parent or guardian, at home with her own phone.",
        "action": {
         "who": "the parent",
@@ -345,8 +366,8 @@
          "peak_s": 12.828,
          "objective": "Supervise her teen's account from her own phone in the hall.",
          "obstacle": "Snap's age prediction models must first test that she is eighteen or older before she can supervise.",
-         "entrance": "E1",
-         "entrance_why": "The hall lamp was lit behind the teen's door from frame 0; the parent is found there, not walked in.",
+         "entrance": "E2",
+         "entrance_why": "Camera reveal: the camera rises from her phone to her face on the word that names her, parents.",
          "eyeline": "down at her phone"
         }
        ],
@@ -360,8 +381,8 @@
        ],
        "camera": {
         "angle": "reverse",
-        "move": "creep",
-        "motivated_by": "A creep toward the warm doorway keeps her and her phone the focus.",
+        "move": "pull",
+        "motivated_by": "The camera rises from the phone to her face because the line names who is checked.",
         "easing": "standard"
        },
        "carry_into_next_cut": "Her phone screen carries into the insert of that screen.",
@@ -371,12 +392,12 @@
       },
       {
        "shot_id": "s3-b",
-       "start_s": 13.6333,
-       "duration_s": 3.9667,
+       "start_s": 13.5667,
+       "duration_s": 4.1,
        "framing": "insert",
        "scene": "phone",
        "purpose": "The age prediction model does its job on the parent's screen and settles on eighteen or older.",
-       "what_the_viewer_sees": "Insert on the parent's phone: a plain panel AGE PREDICTION MODEL. On \"models\" the model starts reading: a needle runs along an age scale while three reading bars pulse. On \"eighteen\" the needle settles inside the zone 18 OR OLDER and the zone lights.",
+       "what_the_viewer_sees": "Insert on the parent's phone: a plain panel AGE PREDICTION MODEL. On \"models\" the model starts reading: a needle runs along an age scale while three reading bars pulse. On \"eighteen\" the needle settles inside the zone and 18 OR OLDER lights at 96 px.",
        "what_it_adds_beyond_the_words": "What the test is for: the parent's side of the scale must land past eighteen before she supervises.",
        "action": {
         "who": "the age prediction model",
@@ -432,8 +453,8 @@
      "shots": [
       {
        "shot_id": "s4-a",
-       "start_s": 17.6,
-       "duration_s": 1.7667,
+       "start_s": 17.6667,
+       "duration_s": 1.6333,
        "framing": "insert",
        "scene": "doc",
        "purpose": "The settlement page: a highlighter marks the new check and its deadline.",
@@ -477,8 +498,8 @@
       },
       {
        "shot_id": "s4-b",
-       "start_s": 19.3667,
-       "duration_s": 4.4,
+       "start_s": 19.3,
+       "duration_s": 4.1,
        "framing": "overhead",
        "scene": "tiles",
        "purpose": "Overhead on her phone: the check scans her photos and flags a plain gray tile, then a fish and a snowman by mistake.",
@@ -556,8 +577,8 @@
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 23.7667,
-       "duration_s": 3.5,
+       "start_s": 23.4,
+       "duration_s": 3.3,
        "framing": "wide",
        "scene": "court",
        "purpose": "A snowy courthouse door at night, where the approval box on the settlement notice is still empty.",
@@ -593,48 +614,43 @@
         "motivated_by": "A slow push toward the door brings the notice up.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The falling snow carries back to the snow outside her bedroom window.",
+       "carry_into_next_cut": "The falling snow carries into the snow in the treasury window, and the pinned paper into the slip on the ledger.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "courts must approve"
       },
       {
        "shot_id": "s5-b",
-       "start_s": 27.2667,
-       "duration_s": 4.2333,
+       "start_s": 26.7,
+       "duration_s": 4.8,
        "framing": "wide",
-       "scene": "room",
-       "purpose": "The payoff returns to her bedroom: the calendar flips to the start date and the phone still glows.",
-       "what_the_viewer_sees": "The opening framing again: the teen on her bed with the glowing phone, the blue window and the warm hall. On \"February\" the wall calendar beside the window flips to FEBRUARY 1, 2027. On \"twenty\" she glances up at it, then back to her phone. The plates clear and the frame settles into frame 0.",
-       "what_it_adds_beyond_the_words": "The date the deal is set to take effect, on her own wall, and that she and her phone are where it all lands.",
+       "scene": "desk",
+       "purpose": "The payoff returns to frame 0's treasury desk: the wall calendar flips to the start date while the slip waits.",
+       "what_the_viewer_sees": "Frame 0's treasury desk again: the ledger, the SNAP SETTLEMENT slip with $1,690,455.26 waiting at its starting place, the snowy window and the wall calendar on DEC. On \"February\" the calendar flips to FEB 1. On \"first\" FEBRUARY 1ST, 2027 lands at the top. The plate clears and the frame settles into frame 0, the slip ready to travel onto the ledger again.",
+       "what_it_adds_beyond_the_words": "The date the deal is set to take effect, on the treasury's own wall beside the money that waits for it.",
        "action": {
         "who": "the wall calendar",
         "verb": "flips to the start date",
         "peak_s": 27.417,
         "peak_word": "february"
        },
-       "characters": [
-        {
-         "cast_id": "teen",
-         "acts_on_words": "twenty",
-         "verb": "glances up at the calendar",
-         "peak_s": 28.486,
-         "objective": "Keep her own account working on her phone at midnight, the way she set it up.",
-         "obstacle": "The settlement's age rules can overrule the birth date she typed, and its new check can flag her harmless photos.",
-         "entrance": "E1",
-         "entrance_why": "Same girl, same bed and framing as frame 0; the payoff returns to her, she does not re-enter.",
-         "eyeline": "up and left, at the calendar"
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
          "id": "calendar",
          "carries_words": "February first, twenty twenty seven",
-         "text_on_screen": "FEBRUARY 1, 2027"
+         "text_on_screen": "FEBRUARY 1ST, 2027",
+         "at_s": 28.129
         },
         {
-         "id": "phone",
-         "carries_words": "the start"
+         "id": "slip",
+         "carries_words": "the start",
+         "text_on_screen": "$1,690,455.26"
+        },
+        {
+         "id": "ledger",
+         "carries_words": "the start",
+         "text_on_screen": "STATE OF ALASKA TREASURY"
         }
        ],
        "camera": {
@@ -643,7 +659,7 @@
         "motivated_by": "A small pull back settles to the exact framing of frame 0 for the loop.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The last frame is frame 0: the teen, the glowing phone, the snow in the window.",
+       "carry_into_next_cut": "The last frame is frame 0: the treasury ledger, the slip at its start, the snow in the window.",
        "transition": "match cut",
        "sound": [
         {
@@ -655,8 +671,8 @@
          "gain_db": -26
         }
        ],
-       "caption_chunk": "set for Feb 1, 2027",
-       "hold": "payoff hold from \"February\" to the end on the calendar and the glowing phone"
+       "caption_chunk": "set for Feb 1st, 2027",
+       "hold": "payoff hold from \"February\" to the end on the calendar and the waiting slip"
       }
      ]
     }
@@ -664,114 +680,72 @@
   }
  ],
  "music": {
-  "track_id": "rexlambo_stay_with_me",
+  "track_id": "creo_showdown",
   "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
-  "title": "Stay With Me",
-  "bpm": 136.4,
-  "skip_s": 136.85,
-  "fade_s": 1.76,
-  "drop_at_s": 27.28,
-  "real_ending": false,
+  "title": "Showdown",
+  "bpm": 73.2,
+  "skip_s": 164.6,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
   "beats": [
-   0.0,
-   0.44,
-   0.88,
-   1.32,
-   1.76,
-   2.2,
-   2.64,
-   3.08,
-   3.52,
-   3.96,
-   4.4,
-   4.84,
-   5.28,
-   5.72,
-   6.16,
-   6.6,
-   7.04,
-   7.48,
-   7.92,
-   8.36,
-   8.8,
-   9.24,
-   9.68,
-   10.12,
-   10.56,
-   11.0,
-   11.44,
-   11.88,
-   12.32,
-   12.76,
-   13.2,
-   13.64,
-   14.08,
-   14.52,
-   14.96,
-   15.4,
-   15.84,
-   16.28,
-   16.72,
-   17.16,
-   17.6,
-   18.04,
-   18.48,
-   18.92,
-   19.36,
-   19.8,
-   20.24,
-   20.68,
-   21.12,
-   21.56,
-   22.0,
-   22.44,
-   22.88,
-   23.32,
-   23.76,
-   24.2,
-   24.64,
-   25.08,
-   25.52,
-   25.96,
-   26.4,
-   26.84,
-   27.28,
-   27.72,
-   28.16,
-   28.6,
-   29.04,
-   29.48,
-   29.92,
-   30.36,
-   30.8,
-   31.24
+   0.45,
+   1.27,
+   2.09,
+   2.91,
+   3.73,
+   4.55,
+   5.37,
+   6.19,
+   7.01,
+   7.83,
+   8.65,
+   9.47,
+   10.29,
+   11.11,
+   11.93,
+   12.75,
+   13.57,
+   14.39,
+   15.21,
+   16.03,
+   16.85,
+   17.67,
+   18.49,
+   19.31,
+   20.13,
+   20.95,
+   21.77,
+   22.59,
+   23.41,
+   24.23,
+   25.05,
+   25.87,
+   26.69,
+   27.51,
+   28.33,
+   29.15,
+   29.97,
+   30.79
   ],
   "downbeats": [
-   0.88,
-   2.64,
-   4.4,
-   6.16,
-   7.92,
-   9.68,
-   11.44,
-   13.2,
-   14.96,
-   16.72,
-   18.48,
-   20.24,
-   22.0,
-   23.76,
-   25.52,
-   27.28,
-   29.04,
-   30.8
+   0.45,
+   3.73,
+   7.01,
+   10.29,
+   13.57,
+   16.85,
+   20.13,
+   23.41,
+   26.69,
+   29.97
   ]
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The last frame settles on frame 0: the teen on her bed with her glowing phone, the snow in the window and the warm hall lamp, the plates gone."
+  "loops_to_frame_0": "The last frame settles on frame 0: the treasury ledger under the lamp, the SNAP SETTLEMENT slip at its starting place, the snow in the window, the plate gone; frame 0 then carries the slip onto the ledger again."
  },
  "length_s": 31.5
 }

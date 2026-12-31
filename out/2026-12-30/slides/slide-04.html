@@ -44,9 +44,9 @@ html,body{background:#4A4238}
 #kicker{line-height:28px;white-space:normal;width:470px}
 #head{left:80px;top:196px;width:530px;height:270px;font-size:76px}
 #body{left:80px;top:496px;width:520px}
-#note{left:80px;top:1170px;font-size:20px;line-height:28px;letter-spacing:.06em;color:var(--type2);white-space:nowrap}
+#note{left:80px;top:1182px;font-size:20px;line-height:28px;letter-spacing:.06em;color:var(--type2);white-space:nowrap}
 #ctag{left:0;top:0;width:280px;height:170px;transform-origin:0 0}
-#ctag .cite{position:absolute;left:44px;top:12px;font-size:17px;line-height:20px;letter-spacing:0}
+#ctag .cite{position:absolute;left:28px;top:12px;font-size:17px;line-height:20px;letter-spacing:0}
 #ctag .leg{position:absolute;left:22px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:13px;line-height:15px;letter-spacing:0;color:var(--ink);white-space:nowrap}
 #ctag svg{position:absolute;left:44px;overflow:visible}
 </style></head>
@@ -60,8 +60,8 @@ html,body{background:#4A4238}
 <div id="tagclip" style="position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:clip;z-index:5;pointer-events:none"><div class="t" id="ctag">
   <div class="tagmono cite" data-copy="tag_citation">MARINE MAMMAL SCIENCE<br>42(3), e70213</div>
   <svg id="ticks" width="40" height="80" style="top:66px"></svg>
-  <div class="leg" style="top:64px;left:90px" data-copy="tag_legend_a">MICROSOFT AI FOR GOOD<br>RESEARCH LAB, REDMOND</div>
-  <div class="leg" style="top:110px;left:90px" data-copy="tag_legend_b">OTHER AFFILIATIONS</div>
+  <div class="leg" style="top:64px;left:84px" data-copy="tag_legend_a">MICROSOFT AI FOR GOOD<br>RESEARCH LAB, REDMOND</div>
+  <div class="leg" style="top:110px;left:84px" data-copy="tag_legend_b">OTHER AFFILIATIONS</div>
 </div></div>
 <div class="fx" data-decorative><div class="abs mon counter">04 / 09</div><div class="abs mon foot" id="coord">61°13'N 149°54'W</div><div class="abs mon foot" id="site">alaskaaihq.com</div></div>
 <script src="@@ASSETS@@/js/noise.js"></script>
@@ -150,11 +150,12 @@ window.renderReady = (async () => {
 
     // the twine, under tension, in from off the left edge at y 1136 (the seam
     // with 03's exit), nearer the lens there and receding to a knot on the line
-    // just below the shackle, then on behind the tag and out at y 1150
+    // just below the shackle, then on behind the tag, out past its right end
+    // and off the right edge at y 1150 (the seam with 05's entry)
     const twMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8A5A3C'), roughness: 0.9 });
     const inW = W.unproject(R, -20, 1136, 0.72), outW = W.unproject(R, 1110, 1150, 1.05);
     const knot = new THREE.Vector3(0.155 - 0.006, 1.036, 0.03);
-    const mid = inW.clone().lerp(knot, 0.5); mid.y -= 0.022;   // a little slack: twine, not a rule
+    const mid = inW.clone().lerp(knot, 0.5); mid.y -= 0.007;   // a little slack, held 28 px clear of the note (round 2 sagged onto it)
     R.scene.add(AKT.tube([[inW.x, inW.y, inW.z], [mid.x, mid.y, mid.z], [knot.x, knot.y, knot.z]], 0.0011, twMat, { segments: 80, radial: 8 }));
     R.scene.add(AKT.tube([[knot.x, knot.y, knot.z], [knot.x + 0.03, knot.y - 0.006, knot.z + 0.02], [outW.x, outW.y, outW.z]], 0.0011, twMat, { segments: 60, radial: 8 }));
     // a two-turn wrap at the knot, so the tie reads
@@ -173,7 +174,7 @@ window.renderReady = (async () => {
     patch.position.set(0.0107, 0, 0.0018); tagG.add(patch);
     const eye = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0018, 10, 28), new THREE.MeshStandardMaterial({ color: new THREE.Color('#9A8F7A'), metalness: 0.5, roughness: 0.4 }));
     eye.position.set(0.0107, 0, 0.0022); tagG.add(eye);
-    tagG.position.set(0.137, 1.041, 0.16); tagG.rotation.set(0.0, -0.06, -0.03);
+    tagG.position.set(0.097, 1.041, 0.16);   // 75 px left of round 2, so the twine shows leaving past its right end tagG.rotation.set(0.0, -0.06, -0.03);
     R.scene.add(tagG); tagG.updateMatrixWorld(true);
     const eyeW = new THREE.Vector3(0.0107, 0, 0.002).applyMatrix4(tagG.matrixWorld);
     R.scene.add(AKT.tube([[0.155, 1.098, 0.03], [0.17, 1.09, 0.09], [eyeW.x - 0.004, eyeW.y + 0.008, eyeW.z], [eyeW.x, eyeW.y, eyeW.z]], 0.0011, twMat, { segments: 30, radial: 8 }));
@@ -281,7 +282,7 @@ window.renderReady = (async () => {
   }
   // the calm field behind the type, made of the water's own gradient
   CH.groundReserve(cx, paintWater, [[80, 106, 460, 56], [80, 196, 530, 260], [80, 496, 520, 400]], { feather: 26, strength: 0.8 });
-  CH.groundReserve(cx, (g) => { paintWater(g); g.fillStyle = 'rgba(34,30,25,0.6)'; g.fillRect(0, 0, 1080, 1350); }, [[80, 1170, 420, 56]], { feather: 26, strength: 0.75 });
+  CH.groundReserve(cx, (g) => { paintWater(g); g.fillStyle = 'rgba(34,30,25,0.6)'; g.fillRect(0, 0, 1080, 1350); }, [[80, 1182, 420, 56]], { feather: 26, strength: 0.75 });
   cx.setTransform(2, 0, 0, 2, 0, 0);
   AKPOST.grade(cx, { w: 1080, h: 1350, filmic: false, exposure: 0, saturation: 1.0, contrast: 1.07,
     lift: [0.012, 0.010, 0.006], gain: [1.01, 1.0, 0.985], vignette: 0.12, dither: true, sharpen: 0.3 });
@@ -291,18 +292,14 @@ window.renderReady = (async () => {
   // terminator and lee, and no gold reaches the collar or the water
   // we see the float's underside, its lee: the glaze is lifted a little
   // by the silt's warm bounce so the cap still reads as the deck's gold
+  // the float's form (round 2: a mustard gradient with no specular): shaded
+  // per pixel as the sphere it is, inside its own rendered coverage, the lit
+  // face in the declared gold, a warm terminator, the lee falling to the
+  // lower right and one hot specular at the upper left of the cap
   if (floatMask) {
-    CH.glaze(cx, floatMask, { hex: '#FFC72C', alpha: 0.8 });
-    // the bounce off the silt, warm, strongest toward the lit left of the
-    // cap and falling off to the lee on the right, laid inside the float only
-    const bl = document.createElement('canvas'); bl.width = floatMask.width; bl.height = floatMask.height;
-    const bg2 = bl.getContext('2d'); bg2.setTransform(2, 0, 0, 2, 0, 0);
-    const cxp = fr.x + fr.w * 0.36, cyp = Math.min(fr.y + fr.h, 1350) - 30;
-    const gr = bg2.createRadialGradient(cxp, cyp, 0, cxp, cyp, fr.w * 0.55);
-    gr.addColorStop(0, 'rgba(255,214,110,0.95)'); gr.addColorStop(0.5, 'rgba(255,199,44,0.55)'); gr.addColorStop(1, 'rgba(255,199,44,0.12)');
-    bg2.fillStyle = gr; bg2.fillRect(0, 0, 1080, 1350);   // the mask alone bounds it
-    bg2.setTransform(1, 0, 0, 1, 0, 0); bg2.globalCompositeOperation = 'destination-in'; bg2.drawImage(floatMask, 0, 0);
-    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.6; cx.drawImage(bl, 0, 0); cx.restore();
+    const r0 = fr.w / 2, c0 = [fr.x + r0, fr.y + fr.h / 2];
+    CH.floatShade(cx, floatMask, { cx: c0[0], cy: c0[1], r: r0, light: [-0.78, 0.22, 0.58],
+      specRel: [-0.47, -1], specMinY: 16, hex: '#FFC72C', lee: '#4B3506', term: '#B0700C', alpha: 0.94, shin: 70, spec: 0.9 });
   }
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Math.max(0, fr.x), 0, fr.w, Math.max(10, fr.y + fr.h)] });
   window.__akMotifs = motifs;

@@ -96,12 +96,13 @@ window.renderReady = (async () => {
     g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
   };
   const paintShafts = (g) => {
-    // down-welling shafts from the surface window, upper left, broken by the
+    // down-welling shafts from the surface window at the upper left (round 2:
+    // they stood at the upper right, against the key), broken by the
     // surface chop: soft wedges, strongest at the top, gone by mid frame
     const rr = AK.rng(SEED + 7);
     g.save(); g.globalCompositeOperation = 'screen';
     for (let i = 0; i < 9; i++) {
-      const x0 = 520 + i * 70 + rr() * 40, w = 18 + rr() * 46, lean = 0.34 + rr() * 0.06;
+      const x0 = -240 + i * 72 + rr() * 40, w = 18 + rr() * 46, lean = 0.36 + rr() * 0.08;
       const len = 520 + rr() * 260;
       const gr = g.createLinearGradient(x0, 0, x0 + lean * len, len);
       const a = 0.03 + rr() * 0.04;
@@ -155,22 +156,31 @@ window.renderReady = (async () => {
     // a few half-buried stones and two shell fragments on the near-left silt:
     // the lower band's scale and its events, set where the light pool fades
     const ground = new THREE.Group(); ground.name = 'ground';
-    const stoneMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#6A6255'), roughness: 0.82, metalness: 0 });
+    const stoneMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#6A6255').lerp(new THREE.Color('#8A7F6C'), 0.4), roughness: 0.86, metalness: 0, flatShading: false });
     const shellMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#CFC6B3'), roughness: 0.6, metalness: 0, side: THREE.DoubleSide });
     const sr = AK.rng(149001);
     for (let i = 0; i < 6; i++) {
       const d = 2.0 + sr() * 2.4;
       const z = 2.2 - d, x = -(0.12 + sr() * 0.78) * (0.37 * d);
       const r = 0.02 + sr() * 0.04;
-      const st = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), stoneMat);
+      // glacial cobbles, not primitives: a subdivided sphere with a seeded
+      // jitter, smooth shaded, sunk about 30 percent into the silt
+      const geo = new THREE.SphereGeometry(r, 18, 12), pa = geo.attributes.position, vv = new THREE.Vector3();
+      for (let k = 0; k < pa.count; k++) {
+        vv.fromBufferAttribute(pa, k);
+        const j = 1 + 0.15 * Math.sin(vv.x * 97 + i * 3.1) * Math.cos(vv.y * 83 - i) + 0.08 * Math.sin(vv.z * 151 + i * 7);
+        vv.multiplyScalar(j); pa.setXYZ(k, vv.x, vv.y, vv.z);
+      }
+      geo.computeVertexNormals();
+      const st = new THREE.Mesh(geo, stoneMat);
       st.scale.set(1 + sr() * 0.6, 0.55 + sr() * 0.25, 0.7 + sr() * 0.5);
-      st.rotation.set(sr() * 0.6, sr() * 6.28, sr() * 0.6); st.position.set(x, -r * 0.12, z);
+      st.rotation.set(sr() * 0.3, sr() * 6.28, sr() * 0.3); st.position.set(x, r * (0.55 + 0.25 * 0.5) * 0.4 - r * 0.3, z);
       ground.add(st);
     }
     for (let i = 0; i < 2; i++) {
       const sh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 10, 0, Math.PI * 1.1, 0, Math.PI / 2), shellMat);
       sh.scale.set(1, 0.35, 0.8); sh.rotation.set(0.25, sr() * 6.28, 0.1);
-      sh.position.set(-0.32 - i * 0.5, 0.004, 0.25 - i * 1.1); ground.add(sh);
+      sh.position.set(-0.50 - i * 0.32, 0.004, -0.45 - i * 0.5); ground.add(sh);   // both above y 1150 (round 2: a near shell sat dark on the footer)
     }
     R.scene.add(ground);
 
@@ -242,11 +252,15 @@ window.renderReady = (async () => {
       // the frame (round 1: a 6 m card upscaled the silhouette into steps)
       const BW = 4.9, BH = 1.74;
       const lw = [-0.3, 1, 0.25], ll = [lw[0] * Math.cos(psi) - lw[2] * Math.sin(psi), lw[1], lw[0] * Math.sin(psi) + lw[2] * Math.cos(psi)];
-      const B = CH.belugaLive(AKSDF, { width: 1400, height: 497, feather: 1.2, stroke: 0.16, roll: 1.0, light: ll, side: loc[2] > 0 ? 1 : -1,
+      const B = CH.belugaLive(AKSDF, { width: 1960, height: 696, ss: 4, stroke: 0.16, roll: 1.0, light: ll, side: loc[2] > 0 ? 1 : -1,
         fog: HZ.map(v => v * 1.06 / 255), density: CH.FOG_DENSITY, gain: 0.8, key: 0.72, caustic: 0.18,
         mouthLen: 0.6, mouthDark: 0.5, catchlight: false,
         cam: { pos: loc, look: [0, 0, 0], vfov: 2 * Math.atan(BH / 2 / D) * 180 / Math.PI } });
-      const btex = new THREE.CanvasTexture(B.canvas); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
+      // a DataTexture from the straight texels: the water colour under alpha
+      // 0 survives, so the filtered edge blends into the water, not a fringe
+      const btex = new THREE.DataTexture(B.data, B.width, B.height, THREE.RGBAFormat);
+      btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8; btex.generateMipmaps = false;
+      btex.minFilter = THREE.LinearFilter; btex.magFilter = THREE.LinearFilter; btex.needsUpdate = true;
       const bb = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH),
         new THREE.MeshBasicMaterial({ map: btex, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
       bb.position.copy(bel); bb.lookAt(camP);
@@ -324,7 +338,14 @@ window.renderReady = (async () => {
   // the gold is a brush, not a filter: a colour glaze laid through the
   // float's own rendered coverage, so the foam keeps its light and its lee,
   // reads #FFC72C, and no gold reaches the water or the collar
-  if (floatMask) CH.glaze(cx, floatMask, { hex: '#FFC72C', alpha: 0.55 });
+  // round 2: a dull, nearly matte ochre. The float shaded per pixel as the
+  // sphere it is: the lit upper left in the declared gold, a warm terminator,
+  // the lee to the lower right and one hot specular
+  if (floatMask) {
+    const r0 = fr.w / 2, c0 = [fr.x + r0, fr.y + fr.h / 2];
+    CH.floatShade(cx, floatMask, { cx: c0[0], cy: c0[1], r: r0, light: [-0.62, -0.42, 0.66],
+      specRel: [-0.36, -0.3], specMinY: 14, hex: '#FFC72C', lee: '#3E2D08', term: '#9C6410', alpha: 0.86, shin: 60, spec: 0.85 });
+  }
   else {
     cx.save(); cx.setTransform(2, 0, 0, 2, 0, 0);
     cx.beginPath(); cx.arc(fr.x + fr.w / 2, fr.y + fr.h / 2, fr.w * 0.46, 0, Math.PI * 2); cx.clip();

@@ -1,0 +1,104 @@
+[
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "THE DIRECTOR'S RESPONSE",
+      "One answer",
+      "for all 15.",
+      "The director's response covers all of ADF&G's material together. It never singles out the beluga paper. Card six sits in the stack like every other card.",
+      "This information provided will / strengthen future decisions / but does not provide substantial / information that justifies / a supplement to the most recent / best interest findings.",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "06 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "the verbatim quote in straight quotes (checklist item 1)", "rendered": "the verbatim quote as an indented block with no quote marks, which is the reconciled form (BUILD RECONCILIATION 06). The text is exact against S01-C12", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "page 4 of the decision with pages 2 and 3 fanned under it, x 480-1080, y 70-1250", "where": "x 480-1080, y 70-1250 (tiles r1c2, r2c2, r3c2)", "why": "Round 1's flat rectangle is fixed. The page now reads in real perspective, with a trapezoid left edge and the top edge curling. Its face carries a lit falloff from the upper left with paper tooth, the fanned sheets step behind it, and the stack throws a soft cast down and to the right across it (r3c2, x 830-880, y 950-1180). The gold clip has its specular ridge on the left bevel (r3c1)."},
+      "c": {"ok": false, "where": "x 0-440, y 660-1040 (tiles r2c1, r3c1)", "why": "The 4a band now carries the stack, its stepped card edges, the cast on page 4 and the twine, so the bottom band itself passes. But the lower-left quadrant between the body's last line (y about 640) and the twine (y about 1060) is about 440 x 380 px of bare pebble desk with a vignette and nothing else. That sits outside the declared quiet zone (x 60-540, y 100-600). Round 1's lower-left finding is only half fixed."},
+      "d": {"ok": true, "where": "all six tiles checked, x 0-1080, y 0-1350", "why": "At 100 percent the peg bumps under the stack are gone. The twine is one continuous tube under the stack edge (r3c1/r3c2, x 460-480, y 1165-1180). The desk streaks in the top 150 px are gone (r1c1, r1c2), and the quote margin now runs parallel to the page edge (r1c2, r2c2). I found no banding in the dark top gradient, no hatch or fill seam, no stair-stepping and no upscale blur."}
+    },
+    "checklist_results": [
+      {"item": "the verbatim quote is legible in straight quotes nowhere broken, exactly as S01-C12", "pass": true},
+      {"item": "the clip holds all fifteen cards squarely and card six is not offset or marked", "pass": true},
+      {"item": "the clip is the only gold and carries a contact shadow onto the cards", "pass": false},
+      {"item": "the headline reads in two lines at 432 px", "pass": true},
+      {"item": "nothing says DNR judged, weighed or rejected the paper", "pass": true},
+      {"item": "the twine wraps under the clip once and leaves right at y 1100", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "lower-left desk, x 0-440, y 660-1040 (cause c)", "problem": "About 440 x 380 px of eventless desk sits outside the quiet zone, between the body and the twine. With the paper mass on the right, the frame reads top-right heavy and the left half drops out below the body.", "fix": "In slide-06's akcustody scene, swing pages 2 and 3 wider so their near-left corners land at about x 380-460, y 760-1040, each casting onto the desk (rotate page 3 by about +9 degrees and page 2 by about +5 degrees about their top-right corners). Alternatively, translate the whole stack-and-clip group about 0.02 m toward -x so the clip's left handle reaches x about 300, y 1000. Keep the twine entry at y 1060."},
+      {"severity": "major", "where": "binder clip, gold plate and wire handles, x 400-660, y 930-1135 (tiles r3c1, r3c2)", "problem": "The clip is the focal point, but it throws no visible contact shadow onto the top card. The right wire handle lies across the card face (r3c2, x 540-660, y 970-1095) with no cast under it, so it looks pasted on. The gold plate also casts nothing onto the card to its right. Checklist item 3 fails.", "fix": "Add a baked contact decal under the clip, the same way the stack cast is baked: a 6-10 px soft multiply shadow (opacity about 0.35, offset down-right about 4 px) under the gold plate's right edge, and a 2-3 px offset shadow line under each wire handle where it rests on the card. Declare it in data-contacts."},
+      {"severity": "polish", "where": "twine across page 4's lower text, x 720-1080, y 1080-1110 (r3c2)", "problem": "After leaving the stack, the twine climbs across the greeked lines of page 4 to exit right. It doesn't touch the focal clip, but it does lay over printed text.", "fix": "Keep the twine on the page's blank margin below the last greeked line: drop the path's control points to y about 1120-1135 before it rises to exit at y 1098."},
+      {"severity": "polish", "where": "clip gold plate, x 400-500, y 940-1130", "problem": "The lit gold face renders a dark mustard (about #C49E0A to #D4AA10) and not #FFC72C. It reads slightly olive next to the cream cards.", "fix": "Confirm AKPOST.holdInk is the last op over the clip body and raise the plate's lit-face albedo, or lower roughness from 0.35 to about 0.28, so the lit face reaches #F2BE2A to #FFC72C."}
+    ],
+    "strengths": [
+      "Round 1 majors now fixed: (a) page 4 is modelled in perspective with a fan, curl, lit falloff and the stack's cast; (c) the peg bumps, broken twine stub, stepped quote margin and desk streaks are gone; (d) the quote reads at about 19-20 px design cap height in Instrument Serif and holds at the 432 px thumb; (e) the twine no longer crosses the top card. (b) is half fixed: the stack is in the bottom band, but the lower-left quadrant is still bare.",
+      "The headline 'One answer / for all 15.' and the clip both read instantly at the feed thumb",
+      "The verbatim S01-C12 quote is exact, with its six authored breaks, and LIMIT 2 holds: the stack is even and card six is not marked",
+      "The stack cast on page 4 is now a soft lifted grey, not crushed black",
+      "Twine continuity holds: in at about y 1060 and out at about y 1098"
+    ],
+    "score_0_10": 7.4
+  },
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ON THE RECORD",
+      "Retained for review,",
+      "and on a clock.",
+      "DNR says the material will be \"retained and reviewed\" when it begins drafting new Cook Inlet and Alaska Peninsula findings. An appeal must reach the commissioner within 20 calendar days after the decision is issued.",
+      "SEPTEMBER 23RD",
+      "CALL FOR NEW / INFORMATION OPENS",
+      "20 CALENDAR DAYS",
+      "TO APPEAL",
+      "OCTOBER 23RD",
+      "CALL CLOSES",
+      "DECEMBER 30TH",
+      "DECISION",
+      "NOVEMBER 2ND, 2018",
+      "COOK INLET FINDING, / AS SUPPLEMENTED",
+      "VALID TEN YEARS / FROM ISSUANCE",
+      "31ST DAY",
+      "FINAL ORDER IF AN APPEAL / GOES UNANSWERED",
+      "COOK INLET / AREAWIDE, / RETAINED",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "07 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the open field book, x 0-780, y 630-1250 (larger than the file box, which the CRAFT PLAN names as the largest)", "where": "x 0-780, y 630-1250 (tiles r2c1, r3c1, r3c2)", "why": "The book is still the largest object, and its recto page is a dead-flat cream rectangle. The claimed gutter crest hardly registers, apart from a faint shade band at x 50-70. The page block's bottom edge is a flat grey bar (y about 1213-1218). The yellow cover shows only as a uniform pale lemon rim with no lee. The book's cast is a thin crushed-black slab along its foot (y 1232-1250), with no soft falloff. The box, by contrast, is now well modelled: lit lid, shaded skirt and front, a soft cast, no flute stripes."},
+      "c": {"ok": false, "where": "x 100-770, y 1000-1215 (tiles r3c1, r3c2)", "why": "The book does now reach the bottom band, but the lower half of the recto page is about 670 x 215 px of empty ruled lines: texture with nothing happening in it. All the timeline content stops at y about 1000, so the frame stays top-loaded (machine QA's 65 percent warn). 4a's page edges lit along the foot also didn't render (see b)."},
+      "d": {"ok": false, "where": "x 50-140, y 1210-1220 (tile r3c1); x 0-12, y 730-805 (tile r2c1)", "why": "r3c1 has a seam at the book's foot. Left of x about 137 the yellow cover strip steps up taller and there is no grey page-edge bar; at x 137 the grey bar starts abruptly. Two fills meet in a hard step. In r2c1, a column of stray grey tick-and-bar fragments sits at the verso's cut left edge (x 0-12, y 730-805). They read as broken timeline ticks leaking onto the verso, not as writing. The box flute stripes, the twine break and the gutter sliver from round 1 are gone."}
+    },
+    "checklist_results": [
+      {"item": "all seven timeline strings are legible at full size with no collision", "pass": true},
+      {"item": "the appeal bracket spans 20 days on the axis and is labelled 20 CALENDAR DAYS", "pass": true},
+      {"item": "no \"January 19th\", no \"2028\" and no word \"expires\" anywhere on the frame", "pass": true},
+      {"item": "the scale break is visible before the 2018 entry", "pass": true},
+      {"item": "the box tab is the only gold and the box lid is cut by the right edge", "pass": true},
+      {"item": "the book and box each cast onto the desk", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "field book, x 0-780, y 630-1250 (cause b)", "problem": "The largest object still renders flat: a planar recto page, a flat grey page-block bar, a uniform lemon rim and a crushed-black thin cast.", "fix": "In slide-07's book build: (1) Lift the recto's inner 25 mm by 6 mm with a cosine falloff, so the key light rakes a lit crest and a darker trough at x 55-80. (2) Replace the flat grey foot bar with a 3 mm page-block bevel carrying 4-5 one-pixel lighter page lines, lit on top. (3) Show 6-8 px of the #E4C64A cover on the right and bottom, with a darker lee (#B89A30) on the bottom edge. (4) Soften the book's cast with a larger PCF radius or a baked decal offset 10-14 px down-right, core about L* 12, not black."},
+      {"severity": "major", "where": "lower half of the recto page, x 100-770, y 1000-1215 (cause c)", "problem": "About 670 x 215 px of empty ruled paper. The timeline crowds into y 680-1000, and the bottom band carries no event.", "fix": "Re-space the timeline tiers vertically on the same x scale (data-scale unchanged): move the axis from y about 770 down to about 860, keep tier 1 above at y 700-830, and drop the tier 2 labels to y 900-1010 and the 2018 / 31ST DAY leaders' labels to y 1040-1160. Every label then still sits on a ruled line and the page is used to its foot."},
+      {"severity": "major", "where": "book foot x 50-140, y 1210-1220; verso edge x 0-12, y 730-805 (cause d)", "problem": "There is a stepped seam where the cover strip and the grey page-edge bar meet at x about 137, and stray tick fragments sit on the verso at the left edge.", "fix": "Run the page-block edge mesh the full width from the gutter (x 50) to the fore-edge, so the cover rim height is constant. Clip the timeline/ink layer to the recto's quad (or set the verso's inkMap to blank), so no tick geometry renders left of the gutter at x about 50."},
+      {"severity": "polish", "where": "twine under the book, x 50-810, y 1240-1250, and the loop round the tag, x 830-1080, y 680-1140", "problem": "The free run along the book's foot is about 760 px, against the continuity cap of about 420 px. The strand also loops round the tag and box edge more than once, against 'no loops'. I can't place the exit precisely: it reads at about y 1105-1145, against the reconciled 'about 1137' and 08's entry at 1140.", "fix": "Route the twine from the left entry (y 1100) diagonally under the book corner to the box's front-left corner, so the run under the book is under 420 px. Tie one strand to the tag hole and take the other straight down the box's right face to exit at y 1140 exactly, then re-measure against 08."},
+      {"severity": "polish", "where": "'20 CALENDAR DAYS' label, x 558-755, y 690-705", "problem": "The label's right end sits about 8 px from the page's fore-edge, which reads cramped.", "fix": "Right-align the label to the bracket's right tick (x 696) instead of centring it, or set the 20 CALENDAR DAYS date at 19 px tracking +4 percent."}
+    ],
+    "strengths": [
+      "Round 1 majors now fixed: (a) the 2018 entry is on its own leader, with no label collisions anywhere; (d) the box flute stripes, the twine break and the gutter sliver are gone, and the twine is continuous; (e) the twine now exits low on the right, not at y 900-930. Still open: (b) the book is still flat, and (c) its foot reaches y 1215, but the band it carries is empty ruled paper.",
+      "The timeline arithmetic is exact as rendered: break at x 199-213, Sep 23 at 230, Oct 23 at 348, Dec 30 at 618, the 20-day bracket 79 px to 696 and the 31st day at 739",
+      "The file box is now convincingly modelled: lit kraft lid, a shaded skirt and front, a soft lifted cast, the white lid label and the single gold tag",
+      "The headline and body read cleanly at the 432 px thumb, and the body keeps the straight U+0022 quotes round 'retained and reviewed'",
+      "No 2028, no January 19th and no 'expires'"
+    ],
+    "score_0_10": 6.9
+  }
+]

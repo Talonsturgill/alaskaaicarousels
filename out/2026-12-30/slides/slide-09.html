@@ -189,17 +189,22 @@ window.renderReady = (async () => {
   const sh = [[-10, HORIZON + 2]];
   for (let x = -10; x <= 1090; x += 10) sh.push([x, HORIZON - 2 - 2 * (1 + AK.fbm2(x * 0.012, 5, { octaves: 3 }))]);
   sh.push([1090, HORIZON + 2]);
+  // aerial haze at the massif's base (round 3: a flat triangle with a hard
+  // edge): the lower slopes dissolve into the warm shore light
+  { const hzG = fg.createLinearGradient(0, HORIZON - 34, 0, HORIZON + 1);
+    hzG.addColorStop(0, 'rgba(220,213,200,0)'); hzG.addColorStop(0.55, 'rgba(220,213,200,0.45)'); hzG.addColorStop(1, 'rgba(222,215,203,0.8)');
+    fg.save(); fg.filter = 'blur(1.5px)'; fg.fillStyle = hzG; fg.fillRect(90, HORIZON - 34, 690, 36); fg.restore();
+    fg.save(); fg.globalAlpha = 0.3; fg.strokeStyle = '#CFCBC1'; fg.lineWidth = 1.2; fg.filter = 'blur(1px)';
+    fg.beginPath(); crest.forEach((p, i) => i ? fg.lineTo(p[0], p[1] + 0.8) : fg.moveTo(p[0], p[1] + 0.8)); fg.stroke(); fg.restore(); }
   FP.glaze(sh, '#9C9A91', 0.85, '#8C8A82', 0.3);
   // the water band and its mid floes, also behind the focal plane
-  const wg = fg.createLinearGradient(0, HORIZON, 0, 1350);
-  [[0, '#949087'], [0.15, '#77736A'], [0.5, '#605C54'], [1, '#56524A']].forEach(([o, c]) => wg.addColorStop(o, c));
-  fg.fillStyle = wg; fg.fillRect(0, HORIZON + 1, 1080, 650);
-  for (let i = 0; i < 160; i++) {
-    const y = HORIZON + 3 + Math.pow(FP.r(), 1.5) * 640, x = FP.r() * 1080;
-    fg.globalAlpha = 0.07 + FP.r() * 0.1; fg.strokeStyle = FP.r() < 0.5 ? '#C7C4BA' : '#5C584F'; fg.lineWidth = 0.6 + (y - HORIZON) / 280;
-    fg.beginPath(); fg.moveTo(x, y); fg.lineTo(x + 20 + (y - HORIZON) * (0.5 + FP.r()), y); fg.stroke();
-  }
-  fg.globalAlpha = 1;
+  // round 3: the water as a ground plane (aksurface.water), a value
+  // gradient darkening toward the near slab, wavelets sized by distance and
+  // broken glints in clusters, never a field of ruled hairlines; a different
+  // seed and a sparser glint run than 05, the afternoon a shade lower
+  AKS.water(fg, { hz: HORIZON, f: 2015, h: 10, rnd: FP.r, seed: 11.9,
+    stops: [[0, '#969289'], [0.12, '#7B776E'], [0.42, '#645F57'], [0.75, '#59554D'], [1, '#504C45']],
+    crest: '#A9A69C', trough: '#45423B', glint: '#E2E0D8', waves: 2200, glints: 520, cluster: 0.1, slicks: 12 });
   // the mid floes through aksurface's slab physics (the same sun as 05),
   // held down in contrast with distance; flatter and thinner toward the shore
   const fr = AK.rng(SEED + 7), kinds = ['long', 'angular', 'lobed'];
@@ -214,11 +219,20 @@ window.renderReady = (async () => {
   // slab whose right wall turns away into lee and casts onto the inlet, its
   // top graded from the sun end to the lee end
   const keep = [[70, 1280, 175, 42], [445, 1280, 200, 42], [490, 1000, 270, 130]];
-  const slab = [[-40, 968], [120, 960], [300, 966], [480, 976], [660, 990], [790, 1012], [860, 1050], [850, 1130], [822, 1220], [836, 1300], [800, 1380], [-40, 1380]];
-  AKS.floe(g, slab, { rnd: P.r, seed: 29, th: 18, wob: 1.8, step: 8, scale: 2.2, edge: 3,
-    lit: '#E4E5E0', shade: '#B2B8B5', litFace: '#EEC398', leeFace: '#838B88', drifts: 14, silt: 12, keepOut: keep,
-    ridges: [[[470, 1166], [560, 1180], [640, 1200], [720, 1228], [780, 1262]]],
+  // round 3: the slab's near edge turns in across the lower right, so its
+  // front thickness face shows in the frame above the open water, the wet
+  // foot and the face's dark reflection lying under it
+  const slab = [[-40, 968], [120, 960], [300, 966], [480, 976], [660, 990], [790, 1012], [860, 1050], [850, 1130], [838, 1196], [806, 1244], [742, 1272], [692, 1298], [666, 1338], [652, 1380], [-40, 1380]];
+  const SL = AKS.floe(g, slab, { rnd: P.r, seed: 29, th: 24, wob: 1.8, step: 8, scale: 2.2, edge: 3,
+    lit: '#E4E5E0', shade: '#B2B8B5', litFace: '#EEC398', midFace: '#B9BEB9', leeFace: '#838B88', drifts: 10, silt: 12, keepOut: keep,
     cast: { alpha: 0.44, dx: 32, dy: -4, blur: 4 } });
+  { g.save(); g.globalAlpha = 0.3; g.strokeStyle = '#3F3C36'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; g.filter = 'blur(5px)';
+    g.beginPath(); [[852, 1140], [840, 1206], [808, 1256], [744, 1284], [694, 1310], [668, 1350]].forEach((p, i) => i ? g.lineTo(p[0] + 4, p[1] + 26) : g.moveTo(p[0] + 4, p[1] + 26)); g.stroke(); g.restore(); }
+  // the top as wind-scoured snow under the low sun raking from the left
+  AKS.snowRelief(g, SL.top, { hz: HORIZON, f: 2015, h: 10, seed: 2.6, wind: 0.42, gain: 46, alpha: 0.62, keepOut: keep });
+  // the pressure ridge as eight shingled plates and their rubble, more of
+  // them than on 05's pans, each tilted, lit on its sun face and casting to the right
+  AKS.raft(g, [[440, 1160], [520, 1172], [600, 1190], [680, 1214], [730, 1236]], { seed: 9093, blocks: 8, rubble: 14, sc: 11, fy: 0.25, keepOut: keep });
   // a refrozen melt pool sunk in the slab: glassy gray-blue, its far wall
   // a low step lit by the sun, its right lip in lee
   const pool = [[226, 1214], [300, 1200], [392, 1198], [446, 1212], [430, 1240], [356, 1258], [262, 1254]];
@@ -244,6 +258,7 @@ window.renderReady = (async () => {
   AKS.floe(g, plate, { rnd: P.r, seed: 37, th: 10, wob: 2.4, step: 6, scale: 1.6, edge: 2.6,
     lit: '#F1F1EC', shade: '#CDD2CE', litFace: '#F2C69A', leeFace: '#8E9692', drifts: 5, silt: 4,
     cast: { alpha: 0.32, dx: 22, dy: -1, blur: 2.5, color: '#7D878A' } });
+  AKS.snowRelief(g, plate, { hz: HORIZON, f: 2015, h: 10, seed: 7.4, wind: 0.42, gain: 38, alpha: 0.5 });
   // the manila tag lying on the ice at (600, 1060): a cast wash first, then
   // the paper slab with a chamfered head and a reinforced eyelet
   const TAG = { x: 512, y: 1022, w: 220, h: 84, rot: -0.07 };

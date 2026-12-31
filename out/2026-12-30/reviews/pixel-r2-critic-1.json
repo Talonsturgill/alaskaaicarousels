@@ -1,0 +1,174 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "COOK INLET LEASE DECISION,",
+      "DECEMBER 30TH",
+      "1 comment.",
+      "15 publications.",
+      "One describes deep learning",
+      "that listens for belugas.",
+      "PASSIVE",
+      "ACOUSTIC",
+      "MONITORING",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "01 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the hydrophone mooring, float to anchor, about x 670-1010, y 0-1240 (the beluga behind it, x 360-1080, y 490-740, is close in area)",
+        "where": "x 670-1010, y 0-1240",
+        "why": "Round 1's no is answered. The cage and release now carry metal speculars with a lit left face and a lee on the right (r1c2, r2c2). The chain links are lit, and the anchor is bedded, with ripples washing over its front foot and a silted cap (r3c2). The beluga now sits behind the release and reads as fogged, so the mooring's occlusion of the tail stock earns the depth."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1260, full width",
+        "why": "4a renders as promised. Ripple crests now run across the frame, lit crests over shaded troughs, foreshortened, and fade into fog at the horizon (about y 740). The band holds events: the bedded anchor and chain, the tag with the twine leaving right at about y 1073, and stones and a shell on the left half (r3c1). The left half is no longer eventless."
+      },
+      "d": {
+        "ok": false,
+        "where": "beluga silhouette edge: x 540-1080, y 495-520 back line and y 640-790 tail and flukes (r2c2); x 360-395, y 520-665 melon and beak edge (r2c1)",
+        "why": "Read all six tiles. The beluga's composite edge carries a light 2 to 3 device px halo all round the silhouette. It runs along the top of the back and around the fluke notch, and also along the underside of the tail stock, where down-welling light can't reach, so it is an alpha fringe and not a rim light. On the melon's left edge (r2c1) the same fringe breaks into small stepped dots, which reads as stair-stepping on the upscaled aksdf canvas. Everything else is clean: the type, cage bars, chain, tag and floor ripples, with no banding or seams."
+      }
+    },
+    "checklist_results": [
+      {"item": "the headline sets in four lines at the marked breaks, the first two reading as the count at 432 px", "pass": true},
+      {"item": "the mooring's parts read in order top to bottom: gold float, line, cage, shackle, release, chain, anchor", "pass": true},
+      {"item": "the beluga is clearly a beluga (melon, beak, no dorsal fin) and sits behind the mooring", "pass": true},
+      {"item": "the flukes are cut by the right edge", "pass": true},
+      {"item": "the anchor has a contact pool on the silt and the floor fades into fog", "pass": true},
+      {"item": "gold appears only on the float", "pass": true},
+      {"item": "the twine leaves right at y 1080 and touches no text", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "beluga silhouette, x 360-1080, y 490-790 (r2c1, r2c2)",
+        "problem": "The aksdf beluga is composited with a light fringe round its whole silhouette, including the underside of the tail stock and the fluke notch. On the melon edge the fringe steps. At 100 percent it reads as a cut-out pasted over the fog, which undercuts the medium-depth read this frame exists for.",
+        "fix": "In akchain.js belugaLive(), output premultiplied colour: multiply rgb by alpha before the exp2 fog mix, and composite with globalCompositeOperation 'source-over' on a premultiplied canvas. Or erode the alpha by 1 px (a 3x3 min pass on the mask) before the 2x upscale. Upscale with imageSmoothingQuality 'high', or raymarch at 720 x 1080 rather than 480 x 720, so the melon edge stops stepping."
+      },
+      {
+        "severity": "polish",
+        "where": "stones on the floor, r3c1 x 190-250, y 1120-1215 and x 415-450, y 955-975",
+        "problem": "The stones are hard-faceted low-poly dodecahedra with flat-shaded facets and crisp edges. Next to the smooth silt they read as default primitives, not glacial cobbles.",
+        "fix": "Use IcosahedronGeometry detail 2 with a seeded vertex jitter of 0.15 r and flatShading false. Sink each stone 30 percent into the floor and give it the floor's silt tint at 0.4."
+      },
+      {
+        "severity": "polish",
+        "where": "dark crescent shell, x 287-317, y 1250-1278",
+        "problem": "The shell renders as a dark flat crescent just above the footer. It reads as a clipped shape or an artifact, not a shell.",
+        "fix": "Remove it, or move it above y 1150 with the pale shell material the left shell (x 140-170, y 1030) uses."
+      },
+      {
+        "severity": "polish",
+        "where": "gold float, x 670-945, y 0-120",
+        "problem": "The float reads as a dull ochre (about #B8900F) and is nearly matte. The #FFC72C hold is not visible on its lit face.",
+        "fix": "Run AKPOST.holdInk on the float's lit upper-left half at #FFC72C after the grade, and add one specular highlight at its upper left (clearcoat 0.6, clearcoatRoughness 0.2)."
+      }
+    ],
+    "strengths": [
+      "Round 1 majors fixed: the flukes are cut by the right edge with the release crossing the tail stock; the anchor is bedded with a silted cap; the floor's crests run across the frame and fade to fog; stones break the left band; the twine runs behind the tag and exits at about y 1073; the kicker contrast warning is gone; the cage and release now carry metal speculars",
+      "The headline sets exactly as authored in four lines, and the count reads at the 432 px thumb",
+      "The light shafts at the upper right and the fogged beluga behind the sharp mooring give real depth",
+      "The footer band is calm and the fixtures read clean"
+    ],
+    "score_0_10": 7.4
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "CARD SIX,",
+      "MARINE MAMMAL SCIENCE 42(3)",
+      "Card six describes",
+      "deep learning built",
+      "to hear belugas.",
+      "Castellote and colleagues describe an open-source deep learning framework for passive acoustic monitoring of Cook Inlet belugas. Five of the eight authors are listed with Microsoft's AI for Good lab. DNR's decision never uses the words \"AI\" or \"deep learning.\"",
+      "MARINE MAMMAL SCIENCE",
+      "42(3), e70213",
+      "MICROSOFT AI FOR GOOD",
+      "RESEARCH LAB, REDMOND",
+      "OTHER AFFILIATIONS",
+      "ILLUSTRATIVE HYDROPHONE MOORING,",
+      "NO SPECIFIC STATION",
+      "alaskaaihq.com",
+      "61°13'N 149°54'W",
+      "04 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "CARD SIX, MARINE MAMMAL SCIENCE 42(3) (one line)", "rendered": "CARD SIX, / MARINE MAMMAL SCIENCE 42(3) (two lines, still not recorded in the BUILD RECONCILIATION)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the stainless cage with its housing and sensor, x 630-955, y 100-1120",
+        "where": "x 630-955, y 100-1120",
+        "why": "Round 1's no is answered. The bars, hoops and end plates now carry crisp specular streaks on the lit side and fall off to the lee (r1c2, r2c2). The housing, label band, dome and gland are sharp, and the shackle ring now shows clear above the tag (r3c2). The bars still sit darker than #9EA3A3, but they read as metal and not as paint."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1260, full width",
+        "why": "The right half carries the lower hoop and end plate, the shackle, the hook swivel with the two-turn twine wrap, the release cap and the citation tag, all modelled (r3c2). The left half now holds defocused silt bokeh and the sagging twine (r3c1), so it is no longer an eventless blur. The release cap's specular rim is weak (see polish)."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles",
+        "why": "Read all six tiles. The bars, hoops and tag type are clean, with no stair-stepping, banding or upscale blur. Round 1's horizon seam behind body lines 6 and 7 is gone (r2c1). Machine QA's screen-light step at y 87, x 776-820 falls behind the float collar's edge in r1c2 and shows no visible step at 100 percent. Its ground-edge warn at about x 43, y 1310 lies inside the dark footer band and does not show in r3c1."
+      }
+    },
+    "checklist_results": [
+      {"item": "the cage fills about 60 percent of the frame height with visible bars, sensor, gland and shackle", "pass": true},
+      {"item": "ILLUSTRATIVE HYDROPHONE MOORING, NO SPECIFIC STATION is legible at full size", "pass": true},
+      {"item": "the body's last sentence reads exactly as written, straight quotes intact", "pass": true},
+      {"item": "the eight ticks read 5 and 3, plain ticks, no chips", "pass": true},
+      {"item": "the headline sets in three lines and clears the cage by 28 px", "pass": true},
+      {"item": "gold only on the float cap", "pass": true},
+      {"item": "nothing on the frame says or draws DNR reviewing the paper", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "twine over the illustration note, x 0-560, y 1135-1165, against the note's cap-top at about y 1175 (r3c1)",
+        "problem": "The rerouted twine sags to about y 1163 right over 'ILLUSTRATIVE HYDROPHONE MOORING,', about 12 px above its caps and parallel to it. That breaks legibility law 2 (no twine inside 28 px of any text rect), and the twine reads as a rule drawn over the note.",
+        "fix": "Keep the twine's y 1136 entry and move the note block down 24 px, so its cap-top sits at about y 1199 and its second line ends near y 1248, still above y 1270. Or lift the sag's midpoint control point by 20 px so the lowest point at x 500 is y 1143 or higher. Either way, hold 28 px clear."
+      },
+      {
+        "severity": "polish",
+        "where": "anodised release cap, x 630-955, y 1185-1350 (r3c2)",
+        "problem": "4a promises the release's top cap with a specular rim. It renders as a large near-black ellipse with only a faint edge highlight, and it reads more like a shadow blob merging into the footer than an anodised part.",
+        "fix": "Lift the release colour toward #6C7376 and add a rim light from the upper right at 0.4, so the cap's near edge carries a 2 to 3 px specular line and the cylinder shows its engraved ring grooves above y 1270."
+      },
+      {
+        "severity": "polish",
+        "where": "tag legends, x 842-1062, y 1090-1212",
+        "problem": "The tick legends rendered at 13 px against the dossier's 15 px. The citation's 'SCIENCE' runs to about x 1062, 18 px from the edge, which crowds the cut corner.",
+        "fix": "Set the tick legends to 15 px. Shift the tag's text block 16 px left inside the tag, or shorten its measure, so no glyph passes x 1045."
+      },
+      {
+        "severity": "polish",
+        "where": "gold float, x 470-1080, y 0-195",
+        "problem": "The float now has a terminator and reads as a sphere, but the promised clearcoat highlight is not visible and the lit face sits below #FFC72C.",
+        "fix": "Add one small clearcoat specular at its upper left (clearcoat 0.6, clearcoatRoughness 0.2), and holdInk the lit third at #FFC72C."
+      },
+      {
+        "severity": "polish",
+        "where": "kicker, x 80-480, y 112-150",
+        "problem": "The two-line kicker is still not recorded in the BUILD RECONCILIATION.",
+        "fix": "Add the line \"04: kicker breaks after 'CARD SIX,'\" to the reconciliation."
+      }
+    ],
+    "strengths": [
+      "Round 1 majors fixed: the bars and plates now read as specular steel; the float has a terminator and no longer reads as a sun; the twine enters at about y 1135, meeting 03's 1136, and sags into a two-turn wrap; the tag hangs right of the axis with the shackle visible and its corner cut by the edge; the note now sits on dark fog; the horizon seam is gone; the lower-left band carries bokeh",
+      "The headline and body are set exactly as authored with straight quotes, and they read at the 432 px thumb",
+      "The macro cage at full frame height, cut by the float, is a strong, quiet composition",
+      "The citation tag is crisp, with plain ticks reading 5 dark and 3 grey"
+    ],
+    "score_0_10": 7.8
+  }
+]

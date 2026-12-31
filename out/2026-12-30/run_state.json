@@ -88,9 +88,32 @@
       ],
       "note": "Whole deck in render/: qa.py exit 0 (WARN), bespoke_check PASS 0.056, contact_probe 6 decls clear floor, copy_sync PASS, caption_check PASS, dossier_check 0 fail. S07/S09 wording 'Retained for review'; S08 body widow fixed by width 565."
     },
-    "pixel_review": "in_progress: round 2 re-review briefs written (briefs/8-5-*), round 1 fixes applied, fresh render out/2026-12-30/render",
-    "flow_review": "pending",
-    "assemble": "pending",
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/reviews/",
+        "out/2026-12-30/render/"
+      ],
+      "note": "pixel r1 (5 critics, 9 slides) -> round 1 fixes; pixel r2 on file for 01, 04, 06, 07 only (critics 1 and 5); owed craft cycle (round 2) re-rendered all nine; review-room AT CAP 10.7 percent, no further rounds. Final seam pass moved twine entries on 02, 05, 06, 08 to meet measured exits (all seams within 2 px)."
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/flow_review.json",
+        "out/2026-12-30/reviews/flow_r1.json"
+      ],
+      "note": "flow r2 7.5, predicted art 7.0, verdict revise; it predates the craft cycle renders"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-30/final/carousel.pdf",
+        "out/2026-12-30/final/contact_sheet.png",
+        "out/2026-12-30/final/thumbs/",
+        "out/2026-12-30/final/assemble_report.json"
+      ],
+      "note": "9 slides, vector PDF 10.71 MB; every deck gate PASS (qa WARN 0 fail), gate_status FAIL rows only site_fresh (Phase 11 rebuild) and ship_gate (no score yet)"
+    },
     "scoring": "pending",
     "ship": "pending",
     "upgrade": "pending",
@@ -121,5 +144,6 @@
       "out/2026-12-30/view_choices.json"
     ]
   },
-  "revision_rounds": 1
+  "revision_rounds": 2,
+  "revision_rounds_note": "round 1 = fixes after pixel/flow r1; round 2 = the owed craft cycle after r2 (plus the seam alignment, same round). Review room AT CAP."
 }

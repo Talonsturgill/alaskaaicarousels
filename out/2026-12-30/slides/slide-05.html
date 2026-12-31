@@ -148,6 +148,14 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.moveTo(x, top); cx.quadraticCurveTo(x + 6 + rnd() * 10, HZ - 14, x + 14 + rnd() * 16, HZ + 2); cx.stroke();
   }
   cx.restore();
+  // aerial haze at the massif's base (round 3: a hard flat triangle): the
+  // forty kilometres of air between thicken toward the horizon, so the lower
+  // slopes dissolve into the snow light and only the crest keeps its edge
+  { const hzG = cx.createLinearGradient(0, HZ - 34, 0, HZ + 1);
+    hzG.addColorStop(0, 'rgba(233,226,213,0)'); hzG.addColorStop(0.55, 'rgba(233,226,213,0.42)'); hzG.addColorStop(1, 'rgba(236,230,218,0.78)');
+    cx.save(); cx.filter = 'blur(1.5px)'; cx.fillStyle = hzG; cx.fillRect(180, HZ - 34, 760, 36); cx.restore(); }
+  cx.save(); cx.globalAlpha = 0.35; cx.strokeStyle = '#D6D3CB'; cx.lineWidth = 1.2; cx.filter = 'blur(1px)';
+  cx.beginPath(); ridge.forEach((p, i) => i ? cx.lineTo(p[0], p[1] + 0.8) : cx.moveTo(p[0], p[1] + 0.8)); cx.stroke(); cx.restore();
   // the far shore: a thin low line of land and forest under the whole range
   const shore = [[-10, HZ + 1]];
   for (let x = -10; x <= 1090; x += 12) shore.push([x, HZ - 2.5 - (AK.fbm2(x * 0.01, 1, { octaves: 3 }) + 1) * 2.2]);
@@ -156,29 +164,17 @@ window.renderReady = (async () => {
 
   /* 3. the inlet: silt water under a pale sky, lighter at the horizon where
    * it mirrors the snow light, with fine horizontal wash streaks */
-  const wat = cx.createLinearGradient(0, HZ, 0, 1350);
-  wat.addColorStop(0, '#B4B2A8'); wat.addColorStop(0.18, '#9C998E'); wat.addColorStop(0.5, '#8C887C'); wat.addColorStop(1, '#85806F');
-  cx.fillStyle = wat; cx.fillRect(0, HZ + 1, 1080, 1350 - HZ);
-  cx.save(); cx.filter = 'blur(10px)';
-  for (let i = 0; i < 16; i++) {
-    const y = HZ + 20 + Math.pow(rnd(), 1.3) * 560, w = 300 + rnd() * 700;
-    cx.globalAlpha = 0.07 + rnd() * 0.07; cx.fillStyle = rnd() < 0.5 ? '#B4B1A7' : '#5F5B52';
-    cx.beginPath(); cx.ellipse(rnd() * 1080, y, w / 2, 6 + (y - HZ) * 0.04, 0, 0, Math.PI * 2); cx.fill();
-  }
-  cx.restore();
+  // round 3: the water as a ground plane, not a field ruled with hairlines.
+  // A value gradient from the snow light at the horizon to darker silt water
+  // toward the near pan, wind slicks, wavelets sized by their distance and
+  // broken glints running in clusters along the swell (aksurface.water)
+  AKS.water(cx, { hz: HZ, f: 2015, h: 10, rnd, seed: 5.3,
+    stops: [[0, '#B6B4AA'], [0.14, '#A29F94'], [0.45, '#8F8B7F'], [0.8, '#7F7A6C'], [1, '#77725F']],
+    crest: '#C9C6BC', trough: '#5C584F', glint: '#EEECE4', waves: 2400, glints: 700, cluster: 0.06, slicks: 14 });
   // the sky's glint lying on the far water just under the shore
   const gl = cx.createLinearGradient(0, HZ + 2, 0, HZ + 44);
   gl.addColorStop(0, 'rgba(206,201,186,0.55)'); gl.addColorStop(1, 'rgba(206,201,186,0)');
   cx.fillStyle = gl; cx.fillRect(0, HZ + 2, 1080, 42);
-  for (let i = 0; i < 240; i++) {
-    const t = rnd(), y = HZ + 4 + Math.pow(t, 1.6) * 590;
-    const len = 30 + (y - HZ) * (0.4 + rnd() * 0.9), x = rnd() * 1080;
-    cx.globalAlpha = 0.08 + rnd() * 0.12;
-    cx.strokeStyle = rnd() < 0.55 ? '#C9C7BE' : '#5E5A51';
-    cx.lineWidth = 0.6 + (y - HZ) / 260;
-    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + len, y + (rnd() - 0.5) * 1.2); cx.stroke();
-  }
-  cx.globalAlpha = 1;
 
   /* 4. the floes, through aksurface's one slab physics: every face that
    * turns toward the viewer hangs a thickness face lit by the real sun
@@ -303,12 +299,18 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.moveTo(206, 1094); cx.lineTo(250, 1094); cx.lineTo(340, 1390); cx.lineTo(300, 1390); cx.closePath(); cx.fill(); cx.restore();
   const RP = AKS.floe(cx, nearR, { rnd, seed: 41, th: 17, wob: 1.6, step: 8, scale: 2.2, edge: 3,
     lit: '#F5F4EF', shade: '#C0C6C3', litFace: '#F2C69A', leeFace: '#8A928E', drifts: 12, silt: 10, keepOut: keep,
-    ridges: [[[372, 1128], [430, 1150], [500, 1166], [560, 1190], [606, 1222]]],
     cast: { alpha: 0.42, dx: 30, dy: -4, blur: 4 } });
   const LP = AKS.floe(cx, nearL, { rnd, seed: 17, th: 15, wob: 1.6, step: 8, scale: 2.2, edge: 3,
     lit: '#F6F5F0', shade: '#CDD2CE', litFace: '#F2C69A', leeFace: '#8A928E', drifts: 9, silt: 8, keepOut: keep,
-    ridges: [[[20, 1206], [70, 1216], [120, 1238], [160, 1262]]],
     cast: { alpha: 0.46, dx: 22, dy: -2, blur: 3 } });
+  // the pans' tops as wind-scoured snow, lit by the low sun from the left
+  AKS.snowRelief(cx, RP.top, { hz: HZ, f: 2015, h: 10, seed: 4.1, wind: 0.3, gain: 38, alpha: 0.5, keepOut: keep });
+  AKS.snowRelief(cx, LP.top, { hz: HZ, f: 2015, h: 10, seed: 9.7, wind: 0.3, gain: 38, alpha: 0.5, keepOut: keep });
+  // pressure ridges as modelled rafted blocks (round 3: a stamped dash run
+  // shared with 09): six shingled plates and their rubble along the right
+  // piece, four on the left, each tilted, lit on its sun face, blue-gray in lee, casting right
+  AKS.raft(cx, [[372, 1128], [430, 1150], [500, 1166], [560, 1190], [606, 1222]], { seed: 5051, blocks: 6, rubble: 9, sc: 12, fy: 0.24, keepOut: keep });
+  AKS.raft(cx, [[24, 1204], [70, 1216], [120, 1238], [160, 1260]], { seed: 5017, blocks: 4, rubble: 5, sc: 13, fy: 0.26, keepOut: keep });
   /* 6b. a second near floe cut by the bottom and right edges (the frame's
    * edge-tease), so the counter reads on ice at the frame's foot */
   const near2 = [[778, 1250], [880, 1236], [980, 1226], [1120, 1232], [1120, 1380], [806, 1380], [792, 1318]];
@@ -320,7 +322,7 @@ window.renderReady = (async () => {
    * piece with its own shadow on the snow, down into the crack's water, up
    * over the lit wall, across the right piece, off its lee wall into the
    * inlet and out at the right edge at y 1060 */
-  const tw = [[-20, 1150], [90, 1160], [190, 1168], [236, 1178], [262, 1186], [300, 1176], [420, 1170], [560, 1160], [668, 1152], [700, 1158], [760, 1132], [880, 1094], [1100, 1060]];
+  const tw = [[-20, 1145], [90, 1155],  /* seam: meets 04's measured exit at y 1147 */ [190, 1168], [236, 1178], [262, 1186], [300, 1176], [420, 1170], [560, 1160], [668, 1152], [700, 1158], [760, 1132], [880, 1094], [1100, 1060]];
   cx.save(); cx.globalAlpha = 0.32; cx.strokeStyle = '#7C8486'; cx.lineWidth = 3.4; cx.filter = 'blur(1.6px)'; cx.lineCap = 'round';
   cx.beginPath(); tw.slice(0, 9).forEach((p, i) => i ? cx.lineTo(p[0] + 4, p[1] + 3) : cx.moveTo(p[0] + 4, p[1] + 3)); cx.stroke(); cx.restore();
   CH.twine2D(cx, tw, { w0: 2.7, w1: 2.0, color: '#8A5A3C', alpha: 0.95 });
