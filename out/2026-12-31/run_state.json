@@ -18,7 +18,13 @@
    ],
    "searches": 2
   },
-  "research": "pending",
+  "research": {
+   "status": "in_progress",
+   "artifacts": [
+    "out/2026-12-31/briefs/2-1-scout-1.md ... 2-1-scout-6.md"
+   ],
+   "note": "scouts briefed; results go to out/2026-12-31/scouts/<beat>.json"
+  },
   "claims": "pending",
   "docket": "pending",
   "gas_watch": "pending",
