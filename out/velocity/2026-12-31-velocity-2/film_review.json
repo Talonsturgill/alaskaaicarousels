@@ -1,0 +1,13 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "pass"},
+ "notes": {
+  "clean_lettering": "The frames are clean. The title page at t_0.0.png is spelled as in C02, and the labels at about 4s and 16s are spelled right. But pin.jpg isn't in the edition folder, so the pin's lettering can't be checked, and the ILLUSTRATION tag at t_0.0.png is about 16 px (T5).",
+  "story_specific": "The paper's own title page (t_0.0.png), MPM particles (16s), flood and warming dials (24s) and the reachability markers (32s) are this story's. The city is generic and tagged ILLUSTRATION, as C10 requires.",
+  "no_generic_people": "The player in s5-a and s6-a (sheet cell 7, 24s) is seen from behind in a parka with a job, the dials. No face or crowd.",
+  "true_geography": "There is no map and no named or labeled town. The river city is a generic drawing under ILLUSTRATION, consistent with C10's 'a city on the Kuskokwim River'.",
+  "numbers_match": "The only on-screen number is 10 PAGES (C05), planned at 0.32s. It isn't visible in t_0.0.png or in the sheet cells. The framework tiles use dots. Nothing contradicts the claims.",
+  "voice_natural": "No audio file was in my brief. Whisper's 'Cusco Quim' at 2.33 to 2.91s maps onto KUS-ko-kwim, and the transcript matched 0.978. Judged from the transcript only.",
+  "captions_earned": "The captions track the voice in short chunks ('becomes a game built', 'Method physics.'). The labels add facts the voice doesn't say (PERMAFROST THAW AND FLOODING, MPM PARTICLES).",
+  "linkedin_frame": "The first cell of reel_square.mp4.sheet.jpg (the title page over the river city) reads as a still at feed size.",
+  "polish": "The film is clean and on-model throughout. The weak spot is 12s, where the splat houses read as flowers (see sound_off_ease in cut_score.json)."
+ }}

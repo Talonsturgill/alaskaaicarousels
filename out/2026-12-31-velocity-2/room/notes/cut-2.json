@@ -1,0 +1,80 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-31-velocity-2/reel.mp4",
+ "sha256": "e3959c608c940857937233d7669c5083883cba11857428a4cfb74e85f2f9a6ff",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "77ebc1264c10fe10a98c42380070d133c48cac8d6e628323740d6b9f219fef5a",
+ "square": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+ "plan_sha": "928d6b4d27824530b5c94061b0c35c080c225528e1bd01eefa58a6b5de20874d",
+ "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+ "total": 73,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "T5"
+ ],
+ "transcript_match": 0.978,
+ "fixes": [
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: music.real_ending false with fade_s 2.52. The bed fades a running section instead of reaching the track's real ending. Pick a track whose ending fits, or edit to its real ending",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: in t_0.0.png the tag's box spans y 252 to 287 and its letters are about 16 px tall, far under the 48 px minimum. The same tag sits in every shot on the sheet. No stills index was given, and t_0.0.png was the only full-size frame I could open, so caption sizes weren't measured",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q4 fails. Frame 0 (cut_stills/t_0.0.png) is a serif title page of five lines of text over a dimmed city. No face, no number, no motion yet: the planned 10 PAGES label (scene_plan s1-a at_s 0.32) isn't on frame 0, so the one number arrives after the thumb decides. Q1 to Q3 pass: a Kuskokwim city that floods, how it becomes a game.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b3 to b4 is marked BUT, but l4 at 17.11s ('Still, their four part framework starts by capturing the place') doesn't turn against l3. It steps back to a capture step l2 already showed with the drone at 8.05s. That is an 'and also' link, and b4 to b5 (governance THEREFORE a player sets dials) has no cause either)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l1 (0.15 to 5.19s) carries four claims (C05 ten pages, C10 Kuskokwim city, C08 browser play, C02 the paper) in one sentence. l4 (17.11s) repeats capture, which l2's drone imagery already stated)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (at 12.0s (sheet cell 4) the splat houses read as red and white flower clusters on brown ground, and the water band sits below them, not through them. Muted, 'a picture can't flood' (the key metaphor, s3-a) doesn't read. It passes only barely, with the voice)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (music.real_ending false and fade_s 2.52: 'the track is too short for its real ending', so the last 2s fade a running section (A9))",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "loops_to_frame_0",
+   "problem": "judge: no on Loops to frame 0 (ending.loops_to_frame_0 promises the pages settling back over the city, but s6-b's what_the_viewer_sees has no pages, and the last sheet cell (32s) shows the overhead city with no paper. I was given no still past 32s to show the match to t_0.0.png)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (length_s 35.7, over the 35s L3 ceiling)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2027-01-01T07:42:38Z",
+ "escalated_to": "beats",
+ "next": "beats"
+}

@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+#head{left:90px;top:168px;width:900px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:740;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
+#sub{left:96px;top:486px;width:880px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:440;font-size:38px;line-height:50px;color:#C9D4DA}
+#ask{left:96px;top:626px;font-size:28px;line-height:30px;color:#F4F8FF}
+#close{left:96px;top:1196px;z-index:9;display:flex;align-items:center;gap:14px}
+#close span{font-size:22px;line-height:22px;color:#F4F8FF}
+</style></head>
+<body data-contacts='[{"what": "the block on the bench, front left foot", "shadow": [[441, 1050, 26, 10]], "ground": [[441, 1066, 26, 10]]}]' data-ink='[{"hex":"#FFC72C","means":"the Polaris close mark and the wordmark Polaris only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 08). Change strings here only; breaks are authored. -->
+<div class="t" id="head">One date<br>on this calendar<br>is for the public.</div>
+<div class="t" id="sub">The public hearing on Ordinance 2026-42<br>is January 14th.</div>
+<div class="t mono" id="ask">SAVE THIS FOR JANUARY 14TH</div>
+<div class="t mono" id="close" data-decorative="true"><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0,-19 L3.2,-3.2 L19,0 L3.2,3.2 L0,19 L-3.2,3.2 L-19,0 L-3.2,-3.2 Z" fill="#FFC72C"/></svg><span>ALASKA.AI</span></div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script type="module">
+/* SLIDE 08, the close. The same bench from the other side (yaw -45), wider than the cover
+ * (frustum 18 u, 75 px per u), with one piece set down: the 25th cube LANDS in snow on the
+ * JANUARY 14TH tile, its contact shadow on the tile's top. From this side the strip runs off
+ * toward the lower right (the yaw forces it), so the close mark sits lower left, in the quiet. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 8;
+const FRUST = 18, PX = 1350 / FRUST, AT = [560, 940], TGT = [2, 1, 1.5], YAW = -45;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 88, max: 100, maxLines: 3, authored: true });
+  W.fixtures(8);
+  W.grain(0.08, W.SEEDS.grain);
+  const art = document.getElementById('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+
+  const P = W.dimetric(PX, AT[0], AT[1], YAW);
+  const Pw = (x, y, z) => P(x - TGT[0], y - TGT[1], z - TGT[2]);
+  Pw.depth = P.depth; Pw.s = PX;
+  const T0 = W.tiles()[0];
+  const C25 = [T0.c[0], T0.h + W.EDGE / 2 + 0.001, T0.c[2]];
+
+  let gl = false;
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, bg: 0x0B1722, softShadows: 6 });
+    const half = FRUST / 2, aspect = 1080 / 1350;
+    const dx = (AT[0] - 540) / PX, dy = (AT[1] - 675) / PX;
+    const cam = new THREE.OrthographicCamera(-half * aspect - dx, half * aspect - dx, half + dy, -half + dy, 0.1, 100);
+    const p = Math.atan(0.5), y = YAW * Math.PI / 180, D = 16;
+    cam.position.set(TGT[0] + Math.sin(y) * Math.cos(p) * D, TGT[1] + Math.sin(p) * D, TGT[2] + Math.cos(y) * Math.cos(p) * D);
+    cam.lookAt(TGT[0], TGT[1], TGT[2]); cam.updateProjectionMatrix(); R.camera = cam;
+    R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.014);
+    const world = W.buildGL(THREE, AKT, R, { pool: [1.6, 2.8], poolR: 8 });
+    /* the landed cube: the house bevelled cube in snow, roughness 0.8 */
+    const snow = new THREE.MeshStandardMaterial({ color: new THREE.Color(PAL.snow), roughness: 0.8, metalness: 0 });
+    const c25 = new THREE.Mesh(world.cubeGeo(W.EDGE, W.BEVEL), snow);
+    c25.position.set(C25[0], C25[1], C25[2]);
+    AKT.add(R, c25);
+    W.keyLight(THREE, R, [2, 0, 4], { intensity: 2.4, fill: 0.85, span: 12 });
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
+    AKT.contactShadow(R, c25, { y: T0.h + 0.002, height: 0.35, blur: 1.6, darkness: 1.4, opacity: 0.85, pad: 1.15, res: 512 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore(); gl = true; }
+  }
+  if (!gl) {
+    cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350); W.paint2D(cx, Pw, { yaw: YAW });
+    /* the landed cube, three faces in snow */
+    const e = W.EDGE / 2, v = (a, b, c) => Pw(C25[0] + a * e, C25[1] + b * e, C25[2] + c * e);
+    const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
+    poly([v(-1, -1, 1), v(1, -1, 1), v(1, 1, 1), v(-1, 1, 1)], '#DCE4EB');
+    poly([v(-1, -1, -1), v(-1, -1, 1), v(-1, 1, 1), v(-1, 1, -1)], '#9FAEBB');
+    poly([v(-1, 1, -1), v(1, 1, -1), v(1, 1, 1), v(-1, 1, 1)], PAL.snow);
+  }
+
+  /* a soft lamp falloff across the headline zone, so the type sits on graphite, not on fog */
+  const hg = cx.createLinearGradient(0, 0, 0, 760);
+  hg.addColorStop(0, 'rgba(11,23,34,0.55)'); hg.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = hg; cx.fillRect(0, 0, 1080, 760);
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.12, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.2 });
+
+  /* the count the camera can see: the block is 4 by 3 by 2, so its top layer shows 12 whole cubes */
+  const topY = Math.max(...W.cubes().map(k => k.c[1]));
+  const pts = W.cubes().filter(k => k.c[1] === topY).map(k => Pw(k.c[0] - 0.44, k.c[1] + 0.48, k.c[2] + 0.44)).map(p => [Math.round(p[0]), Math.round(p[1])]);
+  const lc = Pw(C25[0], C25[1], C25[2]), lb = Pw(C25[0], T0.h, C25[2]);
+  window.__akAssert = [{ what: "the top layer of the 4 by 3 by 2 block, 12 cubes seen whole", expect: 12, points: pts, unit: "marks" }];
+  window.__akMotifs = [
+    { what: "the 25th cube, landed on the JANUARY 14TH tile", rect: [Math.round(lc[0] - 50), Math.round(lc[1] - 50), 100, 100] }
+  ];
+  window.__ordDebug = { lc, lb, gl };
+  return true;
+})();
+</script>
+</body></html>

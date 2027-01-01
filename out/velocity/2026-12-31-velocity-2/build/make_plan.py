@@ -119,7 +119,7 @@ shot('s3-c', 3, 14.49, 'Shows the physics working, the water now pushes the bank
      sound=[snd('low rumble as the bank slumps', round(wt(3, 'physics') + 0.05, 3), 'The ground giving way is the stake made physical.', 'rumble')])
 shot('s4-a', 4, 17.64, 'Lays out the framework as four parts and lights the first.',
      'Four tiles dropping into a row, each marked with one to four dots, the first tile lighting up.',
-     'Only the first two tiles carry names, the other two stay blank.',
+     'The first of four tiles lights while the other three wait their turn.',
      'four tiles', 'drop into a row', 'four', 'wide', 'drift', 'Holding the whole row in frame.',
      'The first tile opens out into a viewfinder.', 'cut', 'their four part framework',
      'wide', props=[lbl('lbl-capture', 'capturing the place', 'CAPTURE', round(wt(4, 'starts') + 0.05, 3))])

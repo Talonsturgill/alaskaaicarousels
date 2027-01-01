@@ -43,3 +43,5 @@
 - LOCKED: caption.txt (candidate 2 with the critic's deck summary), deck_summary.txt, copy.json. Gates run with --copy. One slide string changed: slide 04 quote breaks as "creating a need / for physical infrastructure".
 - Deck Reel script signed (sha 3c79a82a...), brief and beats submitted, BUILD producer running from briefs/6-5-velocity-producer-2.md. Voice budget truth is voice_budget.json in the velocity worktree (21 of 60 spent at 07:13Z), not 39.
 - velocity-3 lines changed again on fact-checker rulings; build brief briefs/4.6-3-build-velocity-3b.md starts once signed.
+## Kit fix (main session, 07:45Z)
+- video-kit/src/PlanFilm.tsx Tag raised from 20 px to 48 px in BOTH checkouts (T5 hard fail on velocity-2's first cut, 73). It ships with the run's PR from this checkout. PHASE 12: add a kit self-test for the tag's size and put the 48 px tag box (x 500 to 900, y 252 to 318) in PRODUCER_KIT.md lines 267 and 426.

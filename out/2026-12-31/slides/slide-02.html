@@ -10,8 +10,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #head{left:93px;top:168px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
 #body{left:96px;top:390px;width:820px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:34px;line-height:47px;color:#C9D4DA}
 #tag{left:96px;top:654px}
-#s17{left:96px;top:722px}
-#s31{left:516px;top:722px}
+#s17{left:96px;top:1010px}
+#s31{right:552px;top:722px;text-align:right}
 #s14{right:120px;top:722px;text-align:right}
 #s14 .d{color:#F4F8FF}
 #s07{left:700px;top:1010px}
@@ -66,8 +66,7 @@ window.renderReady = (async () => {
 
   /* ---- the slats and their casts ----------------------------------------------------------- */
   const tiles = W.tiles();
-  const cast = h => Math.round(h / W.TILE.h * 18 * (h === 0.3 ? 44 / 45 : h === 0.6 ? 88 / 90 : 1));
-  const slats = tiles.map(t => ({ t, day: 28 - t.i, x: X0 + (28 - t.i) * DAY, L: t.kind === 'hearing' ? 88 : t.kind === 'station' ? 44 : 18 }));
+    const slats = tiles.map(t => ({ t, day: 28 - t.i, x: X0 + (28 - t.i) * DAY, L: t.kind === 'hearing' ? 88 : t.kind === 'station' ? 44 : 18 }));
   /* casts first: the slat's footprint swept south east by L, clipped off the slat itself */
   function castPoly(s) {
     const x0 = s.x - SW / 2, x1 = s.x + SW / 2, k = s.L / Math.SQRT2;
@@ -138,8 +137,7 @@ window.renderReady = (async () => {
   /* ---- leaders, drawn in SVG-free DOM-free canvas ink after the grade, declared ---------------- */
   cx.strokeStyle = 'rgba(159,176,187,0.6)'; cx.lineWidth = 1;
   const Ls = [
-    { s: slats.find(s => s.t.i === 28), from: [X0, 782], lab: 'DECEMBER 17TH' },
-    { s: slats.find(s => s.t.i === 14), from: [516, 782], lab: 'DECEMBER 31ST' },
+        { s: slats.find(s => s.t.i === 14), from: [516, 782], lab: 'DECEMBER 31ST' },
     { s: s14, from: [s14.x, 782], lab: 'JANUARY 14TH' },
   ];
   window.__akLeaders = [];
@@ -148,6 +146,8 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.moveTo(l.s.x, l.from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
     window.__akLeaders.push({ target: l.lab + ' slat top edge', at: [l.s.x, SY0], to, from: [l.s.x, l.from[1]], label: l.lab });
   });
+  cx.beginPath(); cx.moveTo(X0, 1006); cx.lineTo(X0, SY1); cx.stroke();
+  window.__akLeaders.push({ target: 'DECEMBER 17TH slat bottom edge', at: [X0, SY1], to: [X0, SY1], from: [X0, 1006], label: 'DECEMBER 17TH' });
   cx.beginPath(); cx.moveTo(s07.x, 1006); cx.lineTo(s07.x, SY1); cx.stroke();
   window.__akLeaders.push({ target: 'JANUARY 7TH slat bottom edge', at: [s07.x, SY1], to: [s07.x, SY1], from: [s07.x, 1006], label: 'JANUARY 7TH' });
 

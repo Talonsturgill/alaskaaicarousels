@@ -74,9 +74,9 @@ const DashDraw: React.FC<{id: string; d: string; k: number; w?: number; dash?: s
 const Defs: React.FC = () => (
   <defs>
     <radialGradient id="v1glow" cx="50%" cy="42%" r="70%">
-      <stop offset="0%" stopColor="#2a2a26" />
-      <stop offset="55%" stopColor="#161f24" />
-      <stop offset="100%" stopColor="#0c1215" />
+      <stop offset="0%" stopColor="#fff3e0" stopOpacity={0.07} />
+      <stop offset="60%" stopColor="#000" stopOpacity={0.1} />
+      <stop offset="100%" stopColor="#000" stopOpacity={0.5} />
     </radialGradient>
     <filter id="v1soft" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="38" />
@@ -102,8 +102,8 @@ const Smoke: React.FC<{f: number; warm?: number}> = ({f, warm = 0.5}) => {
     const x = ((rnd(i + 11) * 1400 + t * sp * (i % 2 ? 1 : -1)) % 1500 + 1500) % 1500 - 210;
     const y = 250 + rnd(i + 21) * 1000 + Math.sin(t * 0.6 + i) * 70;
     const r = 170 + rnd(i + 31) * 160;
-    const col = rnd(i + 41) < warm ? '#4a3427' : '#27363a';
-    blobs.push(<ellipse key={i} cx={x} cy={y} rx={r * 1.3} ry={r} fill={col} opacity={0.55} filter="url(#v1soft)" />);
+    const w = rnd(i + 41) < warm;
+    blobs.push(<ellipse key={i} cx={x} cy={y} rx={r * 1.3} ry={r} fill={w ? '#ff9a5a' : '#000'} opacity={w ? 0.1 : 0.28} filter="url(#v1soft)" />);
   }
   return <g>{blobs}</g>;
 };
@@ -122,9 +122,9 @@ const Embers: React.FC<{f: number; n?: number}> = ({f, n = 34}) => {
   return <g>{out}</g>;
 };
 
-const Back: React.FC<{f: number; warm?: number}> = ({f, warm}) => (
+const Back: React.FC<{f: number; warm?: number; bg?: string}> = ({f, warm, bg = BG}) => (
   <>
-    <rect x={0} y={0} width={W} height={H} fill={BG} />
+    <rect x={0} y={0} width={W} height={H} fill={bg} />
     <rect x={0} y={0} width={W} height={H} fill="url(#v1glow)" />
     <Smoke f={f} warm={warm} />
   </>
@@ -234,6 +234,7 @@ const S2: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const rr = 30 + 46 * ring;
   const ang = ringDraw * Math.PI * 2 - Math.PI / 2;
   return (
+    <>
     <g transform={`translate(${fx} ${fy}) scale(${z}) translate(${-fx} ${-fy})`}>
       <path d={AK_GEO_PATH} transform={`translate(${mx} ${my}) scale(${sc})`} fill="#26322c" fillOpacity={0.15 + 0.75 * fill}
         stroke="#9fb8ad" strokeWidth={2.4 / sc} pathLength={1000} strokeDasharray="1000" strokeDashoffset={1000 * (1 - draw)} />
@@ -246,11 +247,12 @@ const S2: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
         )}
         {pen && <circle cx={fx - 16 * ring + Math.cos(ang) * rr * 1.25} cy={fy + 8 * ring + Math.sin(ang) * rr * 0.95} r={9} fill={TEAL} filter="url(#v1bloom)" />}
       </g>
-      <g opacity={lab}>
-        <line x1={fx - 30} y1={fy + 70} x2={420} y2={940} stroke={TEAL} strokeWidth={3} />
-        <text x={150} y={990} fontFamily={MONO} fontSize={54} fontWeight={700} fill={TEAL}>NEXT DAY EDGE</text>
-      </g>
     </g>
+    <g opacity={lab}>
+      <line x1={fx - 30} y1={fy + 75} x2={300} y2={938} stroke={TEAL} strokeWidth={3} />
+      <text x={150} y={990} fontFamily={MONO} fontSize={54} fontWeight={700} fill={TEAL}>NEXT DAY EDGE</text>
+    </g>
+    </>
   );
 };
 
@@ -359,7 +361,7 @@ const S5: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   return (
     <g transform={`translate(540 700) scale(${z}) translate(-540 -700)`}>
       <g>{dots}</g>
-      <g opacity={op} transform={`translate(540 700) scale(${lerp(1.5, 1, k)}) translate(-540 -700)`}>
+      <g opacity={op} transform={`translate(540 700) scale(${lerp(1.12, 1, k)}) translate(-540 -700)`}>
         <rect x={190} y={570} width={700} height={250} rx={24} fill={INKD} opacity={0.88} />
         <text x={540} y={780} textAnchor="middle" fontFamily={SERIF} fontSize={230} fontWeight={700} fill="#f4efe6">1,115</text>
       </g>
@@ -374,7 +376,7 @@ const S6: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const xs = [200, 355, 510, 665, 820];
   const cur = lerp(xs[0], xs[4], EASE.inOut(clamp01((f - a) / (b - a))));
   const show = clamp01((f - from) / 6);
-  const dx = lerp(24, -24, E((f - from) / 85));
+  const dx = lerp(10, -10, E((f - from) / 85));
   const seasons = xs.map((x, i) => {
     const lit = clamp01((cur - x + 30) / 40);
     const flames = [];
@@ -402,8 +404,8 @@ const S6: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
       <line x1={cur} y1={420} x2={cur} y2={800} stroke={TEAL} strokeWidth={5} />
       <circle cx={cur} cy={765} r={14} fill={TEAL} filter="url(#v1bloom)" />
       <circle cx={cur} cy={765} r={9} fill={TEAL} />
-      <text x={200} y={870} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * la}>2015</text>
-      <text x={820} y={870} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * lb}>2019</text>
+      <text x={200} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * la}>2015</text>
+      <text x={820} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * lb}>2019</text>
     </g>
   );
 };
@@ -478,6 +480,7 @@ const S7: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const z = 1 + 0.05 * E((f - from) / 50);
   const shake = tip > 0 && tip < 1.6 ? Math.sin(f * 2.3) * 5 * (1.6 - tip) : 0;
   return (
+    <>
     <g transform={`translate(0 ${shake}) translate(540 720) scale(${z}) translate(-540 -720)`}>
       <path d={`M ${px - 90} 1060 L ${px + 90} 1060 L ${px + 20} ${py + 10} L ${px - 20} ${py + 10} Z`} fill="#2c3632" />
       <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="#c9c0ae" strokeWidth={14} strokeLinecap="round" />
@@ -489,10 +492,11 @@ const S7: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
       <Stack x={lx - 100} y={ly + hang - 150} s={200} f={f} land={[from - 30, from - 30, from - 30]} />
       <Blocks cx={rx} cy={ry + hang - 90} s={62} layout={0} f={f} />
       {tip > 0 && tip < 2 && <ellipse cx={lx} cy={ly + hang + 30} rx={170 * clamp01(tip)} ry={22} fill={FLAME} opacity={0.5 * (1 - tip / 2)} filter="url(#v1bloom)" />}
-      <g opacity={lab}>
-        <text x={130} y={372} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
-      </g>
     </g>
+    <g opacity={lab}>
+      <text x={130} y={372} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
+    </g>
+    </>
   );
 };
 
@@ -750,13 +754,19 @@ const S13: React.FC<{f: number; film: FilmData; from: number; end: number}> = ({
           <text x={215} y={735} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>64 TRAINED MODELS</text>
           <text x={215} y={800} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>FIVE NOTEBOOKS</text>
         </g>
-        <g opacity={sto} transform={`translate(590 900) rotate(-7) scale(${lerp(1.6, 1, st)})`}>
+        <g opacity={sto} transform={`translate(590 900) rotate(-7) scale(${lerp(1.25, 1, st)})`}>
           <rect x={-230} y={-56} width={460} height={112} rx={14} fill="none" stroke={RED} strokeWidth={9} />
           <text x={0} y={24} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={800} fill={RED}>MIT LICENSE</text>
         </g>
       </g>
     </g>
   );
+};
+
+// each shot its own ground, so every cut reads as a new place
+const BGS: Record<string, string> = {
+  s1: '#10202a', s2: '#34495a', s3: '#0c1013', s4: '#4a3222', s5: '#08090b', s6: '#22364e', s7a: '#121010',
+  s7: '#44544c', s8: '#0d1316', s9: '#6a3426', s10: '#0e1216', s11: '#1f4d4f', s12: '#55503f', s13: '#10202a',
 };
 
 const V1Fire: React.FC<Props> = ({film, shot, frame}) => {
@@ -784,7 +794,7 @@ const V1Fire: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
       <Defs />
-      <Back f={f} warm={warm} />
+      <Back f={f} warm={warm} bg={BGS[id] || BG} />
       {body}
       <Embers f={f} n={id === 's13' || id === 's1' ? 22 : 30} />
     </svg>

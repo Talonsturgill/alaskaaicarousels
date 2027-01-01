@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#rules{position:absolute;left:0;top:0;z-index:5}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
+#kicker{left:96px;top:124px}
+#head{left:93px;top:168px;width:880px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:80px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
+#sheet .row{position:absolute;left:0;width:0}
+#sheet .lab{position:absolute;left:96px;font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
+#sheet .val{position:absolute;left:440px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:440;font-size:32px;line-height:42px;color:#E8EEF1;white-space:nowrap}
+#sheet .last .val,#sheet .last .lab{color:#F4F8FF}
+</style></head>
+<body data-contacts='[{"what": "the sheet, a lifted card, casting onto the bench", "shadow": [[687, 1025, 26, 10]], "ground": [[687, 1081, 26, 10]]}]' data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line: the two threshold rows, as the walls on 03","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="rules" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+<!-- COPY (slide 07). Change strings here only; a <br> in a value is an authored second line. -->
+<div class="t mono" id="kicker">FAIRBANKS NORTH STAR BOROUGH</div>
+<div class="t" id="head">Ordinance 2026-42,<br>on one sheet.</div>
+<div class="t" id="sheet">
+  <div class="row" data-rule="red"><div class="lab">THRESHOLD</div><div class="val">5 MW or more of peak electrical demand</div></div>
+  <div class="row" data-rule="red"><div class="lab">FLOOR AREA</div><div class="val">more than 40,000 square feet, gross</div></div>
+  <div class="row"><div class="lab">RUNS THROUGH</div><div class="val">June 30th, 2028</div></div>
+  <div class="row"><div class="lab">STUDY</div><div class="val">due within ten months of taking effect</div></div>
+  <div class="row"><div class="lab">ZONING TODAY</div><div class="val">allowed only in GU-1 and GU-5</div></div>
+  <div class="row"><div class="lab">SPONSORS</div><div class="val">Mayor Hopkins,<br>Assemblymember Armstrong</div></div>
+  <div class="row"><div class="lab">PLANNING COMMISSION</div><div class="val">11 to 0 to recommend approval</div></div>
+  <div class="row"><div class="lab">WRITTEN COMMENTS</div><div class="val">23 of 24 supported the moratorium<br>or opposed data centers</div></div>
+  <div class="row"><div class="lab">COMMITTEE</div><div class="val">January 7th, item 4c</div></div>
+  <div class="row last" data-rule="snow"><div class="lab">PUBLIC HEARING</div><div class="val">January 14th</div></div>
+</div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script>
+/* SLIDE 07, the keepable. The title block of an engineer's sheet: a lifted card on the bench,
+ * ten rows, no colons, the public's row last and brightest. Under it the calendar strip at
+ * model size in dimetric (yaw 75, so the days run off to the lower left), the JANUARY 14TH tile
+ * raised and snow under the PUBLIC HEARING row, the 25th cube a hair above it. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 7;
+const SX0 = 72, SX1 = 1008, SY0 = 372, ROW = 55, ROW2 = 98, RY0 = 380;
+let SY1 = 1010;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 76, max: 84, maxLines: 2, authored: true });
+  W.fixtures(7);
+  W.grain(0.06, W.SEEDS.grain);
+
+  /* ---- rows: fixed pitch, one value line each except WRITTEN COMMENTS; measured, never wrapped */
+  const rows = [...document.querySelectorAll('#sheet .row')];
+  let y = RY0; const rowBox = [];
+  rows.forEach(r => {
+    const two = r.querySelector('.val').innerHTML.includes('<br>');
+    const h = two ? ROW2 : ROW;
+    r.style.top = y + 'px'; r.style.height = h + 'px';
+    const v = r.querySelector('.val'), l = r.querySelector('.lab');
+    /* a value over the 544 px column steps down 1 px at a time, to 28 px at the least */
+    let fs = 32; while (v.getBoundingClientRect().width > 544 && fs > 28) { fs -= 1; v.style.fontSize = fs + 'px'; }
+    const vh = two ? 84 : 42;
+    v.style.top = Math.round((h - vh) / 2) + 'px';
+    l.style.top = two ? Math.round((h - vh) / 2 + 9) + 'px' : Math.round((h - 28) / 2 + 1) + 'px';
+    rowBox.push({ y, h, rule: r.dataset.rule || null });
+    y += h;
+  });
+  SY1 = y + 8;
+
+  const cx = document.getElementById('art').getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const rnd = AK.rng(SEED);
+  const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
+
+  /* ---- ground and the lit bench pool under the strip ------------------------------------- */
+  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+  cx.save(); cx.translate(540, 1120); cx.scale(1.8, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 330);
+  g.addColorStop(0, '#2A4258'); g.addColorStop(0.45, '#22364A'); g.addColorStop(0.8, '#15283A'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 330, 0, Math.PI * 2); cx.fill(); cx.restore();
+  AK.reseed(SEED);
+  const img = cx.getImageData(0, 1900, 2160, 700), d = img.data;
+  for (let yy = 0; yy < 700; yy++) for (let x = 0; x < 2160; x++) {
+    const n = AK.fbm2(x * 0.006, yy * 0.006, 3) * 4 + (rnd() - 0.5) * 3, o = (yy * 2160 + x) * 4;
+    d[o] += n; d[o + 1] += n; d[o + 2] += n;
+  }
+  cx.putImageData(img, 0, 1900);
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the strip, dimetric at 60 px per u, yaw 75: i = 0 (January 14th) far right ---------- */
+  const S = 60, HX = 596, HY = 1168;
+  const P = W.dimetric(S, HX, HY, 75);
+  const T = W.tiles().slice(0, 12);
+  const tw = W.TILE.w / 2;
+  const face = (t) => {
+    const x0 = -tw, x1 = tw, z0 = t.i - tw, z1 = t.i + tw, h = t.h;
+    return {
+      top: [P(x0, h, z0), P(x1, h, z0), P(x1, h, z1), P(x0, h, z1)],
+      fx: [P(x1, 0, z0), P(x1, 0, z1), P(x1, h, z1), P(x1, h, z0)],
+      fz: [P(x0, 0, z1), P(x1, 0, z1), P(x1, h, z1), P(x0, h, z1)],
+      foot: [P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)]
+    };
+  };
+  T.forEach(t => {
+    const f = face(t);
+    cx.save(); cx.filter = 'blur(7px)'; cx.globalAlpha = 0.6; poly(f.foot.map(q => [q[0] + 6, q[1] + 5]), '#06101A'); cx.restore();
+    cx.save(); cx.filter = 'blur(2px)'; cx.globalAlpha = 0.8; poly(f.foot.map(q => [q[0] + 1.5, q[1] + 1.5]), '#06101A'); cx.restore();
+    const c = t.kind === 'hearing' ? [PAL.snow, '#DCE4EB', '#9FAEBB'] : t.kind === 'station' ? ['#46806F', PAL.spruce, '#1C3A33'] : ['#35506A', PAL.tile, '#132433'];
+    poly(f.fz, c[2]); poly(f.fx, c[1]); poly(f.top, c[0]);
+    cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 0.8;
+    cx.beginPath(); cx.moveTo(f.top[0][0], f.top[0][1]); cx.lineTo(f.top[3][0], f.top[3][1]); cx.stroke();
+    if (t.i > 5) { cx.globalAlpha = 0.07 * (t.i - 5) / 6; [f.top, f.fx, f.fz].forEach(p => poly(p, PAL.haze)); cx.globalAlpha = 1; }
+  });
+
+  /* ---- the 25th cube, solid snow at 0.9, 6 px above the raised tile, shadow not yet touching */
+  const E = 0.96, lift = 6 / (S * Math.cos(Math.atan(0.5))), yb = W.TILE.hearing + lift, e = E / 2;
+  const Q = {
+    top: [P(-e, yb + E, -e), P(e, yb + E, -e), P(e, yb + E, e), P(-e, yb + E, e)],
+    fx: [P(e, yb, -e), P(e, yb, e), P(e, yb + E, e), P(e, yb + E, -e)],
+    fz: [P(-e, yb, e), P(e, yb, e), P(e, yb + E, e), P(-e, yb + E, e)]
+  };
+  const ht = face(T[0]).top;
+  cx.save(); cx.beginPath(); ht.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.clip();
+  const sc = P(0.06, W.TILE.hearing, 0.08);
+  const sg = cx.createRadialGradient(sc[0], sc[1], 0, sc[0], sc[1], 30);
+  sg.addColorStop(0, 'rgba(60,80,100,0.55)'); sg.addColorStop(1, 'rgba(60,80,100,0)');
+  cx.fillStyle = sg; cx.fillRect(sc[0] - 40, sc[1] - 30, 80, 60); cx.restore();
+  poly(Q.fz, '#98A9B7'); poly(Q.fx, '#D3DDE6'); poly(Q.top, PAL.snow);
+  cx.strokeStyle = 'rgba(255,255,255,0.9)'; cx.lineWidth = 1.2; cx.lineJoin = 'round';
+  [Q.top, Q.fx, Q.fz].forEach(p => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.stroke(); });
+
+  /* ---- the sheet: a lifted card, its soft drop shadow on the bench ------------------------- */
+  cx.save(); cx.filter = 'blur(20px)'; cx.globalAlpha = 0.5; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 10, SY0 + 18, SX1 - SX0, SY1 - SY0); cx.restore();
+  cx.save(); cx.filter = 'blur(4px)'; cx.globalAlpha = 0.6; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 2, SY0 + 4, SX1 - SX0, SY1 - SY0); cx.restore();
+  const cg = cx.createLinearGradient(0, SY0, 0, SY1);
+  cg.addColorStop(0, '#16293A'); cg.addColorStop(1, '#122232');
+  cx.fillStyle = cg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
+  /* the public's row a shade brighter, as if the lamp sits over it */
+  const lr = rowBox[rowBox.length - 1];
+  const lg = cx.createLinearGradient(SX0, 0, SX1, 0);
+  lg.addColorStop(0, 'rgba(142,216,232,0.10)'); lg.addColorStop(0.6, 'rgba(142,216,232,0.04)'); lg.addColorStop(1, 'rgba(142,216,232,0)');
+  cx.fillStyle = lg; cx.fillRect(SX0, lr.y, SX1 - SX0, lr.h);
+  /* paper tooth on the card, faint */
+  AK.reseed(SEED + 1);
+  const im2 = cx.getImageData(SX0 * 2, SY0 * 2, (SX1 - SX0) * 2, (SY1 - SY0) * 2), d2 = im2.data, w2 = (SX1 - SX0) * 2;
+  for (let k = 0; k < d2.length; k += 4) { const p = k / 4, n = AK.fbm2((p % w2) * 0.01, Math.floor(p / w2) * 0.01, 2) * 3; d2[k] += n; d2[k + 1] += n; d2[k + 2] += n; }
+  cx.putImageData(im2, SX0 * 2, SY0 * 2);
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
+
+  /* ---- border, lit top edge, hairlines and leading rules in SVG, so they stay vector -------- */
+  const svg = document.getElementById('rules'), NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, a) => { const el = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v)); svg.appendChild(el); return el; };
+  add('rect', { x: SX0 + 1.25, y: SY0 + 1.25, width: SX1 - SX0 - 2.5, height: SY1 - SY0 - 2.5, fill: 'none', stroke: '#9FB0BB', 'stroke-width': 2.5 });
+  add('line', { x1: SX0 + 3, y1: SY0 + 3.5, x2: SX1 - 3, y2: SY0 + 3.5, stroke: '#2A4258', 'stroke-width': 1.5 });
+  add('line', { x1: 428, y1: SY0 + 8, x2: 428, y2: SY1 - 8, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
+  rowBox.forEach((r, i) => {
+    if (i > 0) add('line', { x1: SX0 + 8, y1: r.y + 0.5, x2: SX1 - 8, y2: r.y + 0.5, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
+    if (r.rule === 'red') add('line', { x1: 82, y1: r.y + 12, x2: 82, y2: r.y + r.h - 12, stroke: '#F0563A', 'stroke-width': 3.5 });
+    if (r.rule === 'snow') add('line', { x1: 82, y1: r.y + 10, x2: 82, y2: r.y + r.h - 10, stroke: '#F4F8FF', 'stroke-width': 2 });
+  });
+
+  const cq = [(Q.top[0][0] + Q.top[2][0]) / 2, (Q.top[0][1] + Q.top[2][1]) / 2];
+  window.__akAssert = [{ what: "ten rows on the sheet, one per claim line", expect: 10, points: rowBox.map(r => [440, Math.round(r.y + r.h / 2)]), unit: "rows" }];
+  window.__akMotifs = [
+    { what: "the snow rule that marks the PUBLIC HEARING row, the last and brightest", rect: [76, lr.y + 8, 14, lr.h - 16] },
+    { what: "the 25th cube a hair above the JANUARY 14TH tile", rect: [Math.round(cq[0] - 40), Math.round(cq[1] - 20), 80, 90] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

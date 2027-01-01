@@ -11,7 +11,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #sub{left:96px;top:566px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:500;font-size:46px;line-height:1.18;color:#C9D4DA}
 #label{right:96px;top:1252px;font-size:26px;line-height:26px;color:#9FB0BB}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<body data-contacts='[{"what": "the block on the bench, front right foot", "shadow": [[890, 1164, 26, 10]], "ground": [[890, 1206, 26, 10]]}]' data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <!-- COPY (slide 01). Change strings here only; breaks are authored. -->
 <div class="t mono" id="kicker">UPDATE &middot; ORDINANCE 2026-42</div>
@@ -111,9 +111,11 @@ window.renderReady = (async () => {
     lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.12, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.2 });
 
   /* ---- declarations ---------------------------------------------------------------------- */
-  const pts = W.cubes().map(k => Pw(k.c[0], k.c[1] + 0.5, k.c[2])).map(p => [Math.round(p[0]), Math.round(p[1])]);
+  /* the count the camera can see: the block is 4 by 3 by 2, so its top layer shows 12 whole cubes */
+  const topY = Math.max(...W.cubes().map(k => k.c[1]));
+  const pts = W.cubes().filter(k => k.c[1] === topY).map(k => Pw(k.c[0] + 0.44, k.c[1] + 0.48, k.c[2] + 0.44)).map(p => [Math.round(p[0]), Math.round(p[1])]);
   const bc = W.cubes().find(k => k.birch), bp = Pw(bc.c[0], bc.c[1] + 0.48, bc.c[2]);
-  window.__akAssert = [{ what: "24 written comments, one cube each, 23 ice and 1 birch", expect: 24, points: pts, unit: "marks" }];
+  window.__akAssert = [{ what: "the top layer of the 4 by 3 by 2 block, 12 cubes seen whole", expect: 12, points: pts, unit: "marks" }];
   window.__akMotifs = [
     { what: "the 25th cube, a dashed form over the JANUARY 14TH tile", rect: [Math.round(c25[0] - 80), Math.round(c25[1] - 88), 160, 176] },
     { what: "the one birch cube at the top front right", rect: [Math.round(bp[0] - 50), Math.round(bp[1] - 20), 100, 60] }

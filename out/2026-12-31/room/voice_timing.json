@@ -1,0 +1,817 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+ "locked_utc": "2027-01-01T07:20:32Z",
+ "voice": "Sulafat",
+ "narration_sha256": "1b29742cd86ba18f00019429cce18cd42f1c0566e152187b8d24f0a8b157cd5e",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "061b61bad9cbb1a8fee2268e94062d2fe739cc02f2aacfffe704ed69f113f1fa",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Twenty-three of twenty-four written Fairbanks data center comments backed the pause or opposed data centers.",
+   "start_s": 0.15,
+   "end_s": 6.66,
+   "take": null,
+   "seconds": 6.51
+  },
+  {
+   "index": 1,
+   "text": "But so far the borough has only introduced it, in revised form on December seventeenth.",
+   "start_s": 6.96,
+   "end_s": 12.02,
+   "take": null,
+   "seconds": 5.06
+  },
+  {
+   "index": 2,
+   "text": "Still, the borough says its plan was last updated in two thousand five, before AI demand grew.",
+   "start_s": 12.32,
+   "end_s": 18.14,
+   "take": null,
+   "seconds": 5.82
+  },
+  {
+   "index": 3,
+   "text": "So the pause on permits for large data centers would run through June thirtieth, twenty twenty-eight.",
+   "start_s": 18.44,
+   "end_s": 23.89,
+   "take": null,
+   "seconds": 5.45
+  },
+  {
+   "index": 4,
+   "text": "Yet Raven Radio says Sitka approved a one year ban on its first reading on December twenty-ninth.",
+   "start_s": 24.19,
+   "end_s": 30.05,
+   "take": null,
+   "seconds": 5.86
+  },
+  {
+   "index": 5,
+   "text": "Then the Fairbanks pause is set for a public hearing on January fourteenth.",
+   "start_s": 30.65,
+   "end_s": 34.98,
+   "take": null,
+   "seconds": 4.33
+  }
+ ],
+ "words": [
+  {
+   "w": "Twenty-three",
+   "norm": "twenty-three",
+   "start_s": 0.15,
+   "end_s": 0.615,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 0.615,
+   "end_s": 0.847,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "twenty-four",
+   "norm": "twenty-four",
+   "start_s": 0.847,
+   "end_s": 1.545,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "written",
+   "norm": "written",
+   "start_s": 1.545,
+   "end_s": 2.01,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "Fairbanks",
+   "norm": "fairbanks",
+   "start_s": 2.01,
+   "end_s": 2.475,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 2.475,
+   "end_s": 2.94,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "center",
+   "norm": "center",
+   "start_s": 2.94,
+   "end_s": 3.405,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "comments",
+   "norm": "comments",
+   "start_s": 3.405,
+   "end_s": 3.87,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "backed",
+   "norm": "backed",
+   "start_s": 3.87,
+   "end_s": 4.335,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.335,
+   "end_s": 4.567,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "pause",
+   "norm": "pause",
+   "start_s": 4.567,
+   "end_s": 4.8,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 4.8,
+   "end_s": 5.032,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "opposed",
+   "norm": "opposed",
+   "start_s": 5.032,
+   "end_s": 5.73,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 5.73,
+   "end_s": 6.195,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "centers",
+   "norm": "centers",
+   "start_s": 6.195,
+   "end_s": 6.66,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.96,
+   "end_s": 7.151,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "so",
+   "norm": "so",
+   "start_s": 7.151,
+   "end_s": 7.342,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "far",
+   "norm": "far",
+   "start_s": 7.342,
+   "end_s": 7.533,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.533,
+   "end_s": 7.724,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "borough",
+   "norm": "borough",
+   "start_s": 7.724,
+   "end_s": 8.106,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "has",
+   "norm": "has",
+   "start_s": 8.106,
+   "end_s": 8.297,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 8.297,
+   "end_s": 8.678,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "introduced",
+   "norm": "introduced",
+   "start_s": 8.678,
+   "end_s": 9.442,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 9.442,
+   "end_s": 9.633,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 9.729,
+   "end_s": 9.92,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "revised",
+   "norm": "revised",
+   "start_s": 9.92,
+   "end_s": 10.492,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "form",
+   "norm": "form",
+   "start_s": 10.492,
+   "end_s": 10.683,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 10.683,
+   "end_s": 10.874,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 10.874,
+   "end_s": 11.447,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "seventeenth",
+   "norm": "seventeenth",
+   "start_s": 11.447,
+   "end_s": 12.02,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 12.32,
+   "end_s": 12.562,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 12.684,
+   "end_s": 12.926,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "borough",
+   "norm": "borough",
+   "start_s": 12.926,
+   "end_s": 13.411,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 13.411,
+   "end_s": 13.654,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 13.654,
+   "end_s": 13.896,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "plan",
+   "norm": "plan",
+   "start_s": 13.896,
+   "end_s": 14.139,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "was",
+   "norm": "was",
+   "start_s": 14.139,
+   "end_s": 14.381,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "last",
+   "norm": "last",
+   "start_s": 14.381,
+   "end_s": 14.624,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "updated",
+   "norm": "updated",
+   "start_s": 14.624,
+   "end_s": 15.351,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 15.351,
+   "end_s": 15.594,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 15.594,
+   "end_s": 15.836,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 15.836,
+   "end_s": 16.321,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 16.321,
+   "end_s": 16.564,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "before",
+   "norm": "before",
+   "start_s": 16.685,
+   "end_s": 17.17,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 17.17,
+   "end_s": 17.412,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "demand",
+   "norm": "demand",
+   "start_s": 17.412,
+   "end_s": 17.897,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "grew",
+   "norm": "grew",
+   "start_s": 17.897,
+   "end_s": 18.14,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 18.44,
+   "end_s": 18.672,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.672,
+   "end_s": 18.904,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "pause",
+   "norm": "pause",
+   "start_s": 18.904,
+   "end_s": 19.136,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 19.136,
+   "end_s": 19.368,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "permits",
+   "norm": "permits",
+   "start_s": 19.368,
+   "end_s": 19.831,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 19.831,
+   "end_s": 20.063,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "large",
+   "norm": "large",
+   "start_s": 20.063,
+   "end_s": 20.295,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 20.295,
+   "end_s": 20.759,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "centers",
+   "norm": "centers",
+   "start_s": 20.759,
+   "end_s": 21.223,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 21.223,
+   "end_s": 21.455,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 21.455,
+   "end_s": 21.687,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "through",
+   "norm": "through",
+   "start_s": 21.687,
+   "end_s": 21.919,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "June",
+   "norm": "june",
+   "start_s": 21.919,
+   "end_s": 22.151,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "thirtieth",
+   "norm": "thirtieth",
+   "start_s": 22.151,
+   "end_s": 22.614,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 22.73,
+   "end_s": 23.194,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "twenty-eight",
+   "norm": "twenty-eight",
+   "start_s": 23.194,
+   "end_s": 23.89,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 24.19,
+   "end_s": 24.407,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "Raven",
+   "norm": "raven",
+   "start_s": 24.407,
+   "end_s": 24.841,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "Radio",
+   "norm": "radio",
+   "start_s": 24.841,
+   "end_s": 25.275,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 25.275,
+   "end_s": 25.492,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "Sitka",
+   "norm": "sitka",
+   "start_s": 25.492,
+   "end_s": 25.926,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "approved",
+   "norm": "approved",
+   "start_s": 25.926,
+   "end_s": 26.577,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 26.577,
+   "end_s": 26.794,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 26.794,
+   "end_s": 27.011,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "year",
+   "norm": "year",
+   "start_s": 27.011,
+   "end_s": 27.229,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "ban",
+   "norm": "ban",
+   "start_s": 27.229,
+   "end_s": 27.446,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 27.446,
+   "end_s": 27.663,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 27.663,
+   "end_s": 27.88,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 27.88,
+   "end_s": 28.097,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "reading",
+   "norm": "reading",
+   "start_s": 28.097,
+   "end_s": 28.531,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 28.531,
+   "end_s": 28.748,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 28.748,
+   "end_s": 29.399,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "twenty-ninth",
+   "norm": "twenty-ninth",
+   "start_s": 29.399,
+   "end_s": 30.05,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "Then",
+   "norm": "then",
+   "start_s": 30.65,
+   "end_s": 30.878,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 30.878,
+   "end_s": 31.106,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "Fairbanks",
+   "norm": "fairbanks",
+   "start_s": 31.106,
+   "end_s": 31.562,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "pause",
+   "norm": "pause",
+   "start_s": 31.562,
+   "end_s": 31.789,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 31.789,
+   "end_s": 32.017,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "set",
+   "norm": "set",
+   "start_s": 32.017,
+   "end_s": 32.245,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 32.245,
+   "end_s": 32.473,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 32.473,
+   "end_s": 32.701,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "public",
+   "norm": "public",
+   "start_s": 32.701,
+   "end_s": 33.157,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "hearing",
+   "norm": "hearing",
+   "start_s": 33.157,
+   "end_s": 33.613,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 33.613,
+   "end_s": 33.841,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 33.841,
+   "end_s": 34.524,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "fourteenth",
+   "norm": "fourteenth",
+   "start_s": 34.524,
+   "end_s": 34.98,
+   "line": 5,
+   "i": 92
+  }
+ ],
+ "length_s": 34.98
+}

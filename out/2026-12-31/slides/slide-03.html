@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
+.hi{color:#F4F8FF}
+.r{text-align:right}
+#kicker{left:96px;top:124px}
+#head{left:93px;top:168px;width:760px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
+#body{left:96px;top:388px;width:820px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:34px;line-height:47px;color:#C9D4DA}
+#mw{left:356px;top:656px}
+#sq{left:652px;top:816px}
+#sq80{left:652px;top:690px}
+#zero{left:142px;top:972px}
+#mw10{right:450px;top:972px}
+#covered{left:430px;top:742px;padding:6px 10px;background:#132433}
+#starts{left:222px;top:1000px}
+#june{right:200px;top:1028px}
+#draft{right:444px;top:1140px}
+#study{left:96px;top:1238px}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the two threshold walls","state":"present"}]' data-scale='[{"what":"peak electrical demand, the x axis","axis":"x","unit":"MW","from":[150,0],"to":[630,10],"band":[962,967],"marks":[{"at":150,"means":"0 MW"},{"at":198,"means":"1 MW"},{"at":246,"means":"2 MW"},{"at":294,"means":"3 MW"},{"at":342,"means":"4 MW"},{"at":390,"means":"5 MW, the threshold"},{"at":438,"means":"6 MW"},{"at":486,"means":"7 MW"},{"at":534,"means":"8 MW"},{"at":582,"means":"9 MW"},{"at":630,"means":"10 MW"}]},{"what":"gross floor area, the y axis","axis":"y","unit":"square feet","from":[960,0],"to":[700,80000],"band":[143,148],"marks":[{"at":960.0,"means":"0"},{"at":927.5,"means":"10,000"},{"at":895.0,"means":"20,000"},{"at":862.5,"means":"30,000"},{"at":830.0,"means":"40,000, the threshold"},{"at":797.5,"means":"50,000"},{"at":765.0,"means":"60,000"},{"at":732.5,"means":"70,000"},{"at":700.0,"means":"80,000"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 03). Change strings here only; breaks are authored. -->
+<div class="t mono" id="kicker">RECAP &middot; IN THE REVISED TEXT</div>
+<div class="t" id="head">The line,<br>and the clock.</div>
+<div class="t" id="body">Large scale means 5 MW or more of peak electrical demand, or more than 40,000 square feet of gross floor area. The revision runs the moratorium through June 30th, 2028, not December 31st, 2027. The study gets ten months, not six.</div>
+<div class="t mono hi" id="mw">5 MW</div>
+<div class="t mono hi" id="sq">40,000 SQ FT GROSS</div>
+<div class="t mono" id="sq80">80,000 SQ FT</div>
+<div class="t mono" id="zero">0</div>
+<div class="t mono" id="mw10">10 MW</div>
+<div class="t mono hi" id="covered">COVERED</div>
+<div class="t mono" id="starts">STARTS WHEN<br>IT TAKES EFFECT</div>
+<div class="t mono hi r" id="june">JUNE 30TH, 2028</div>
+<div class="t mono r" id="draft">DECEMBER 31ST, 2027,<br>FIRST DRAFT</div>
+<div class="t mono" id="study">STUDY DUE WITHIN TEN MONTHS, FIRST DRAFT SIX</div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script>
+/* SLIDE 03, RECAP. The covered region in front elevation: x is peak demand (48 px per MW),
+ * y is gross floor area (3.75 px per 1,000 sq ft), the two thresholds are the two permit-red
+ * walls that meet at the L's inner corner, and the covered L is seeded hachure that thickens
+ * toward the walls. Under it the clock: one time ruler (38 px per month, x 150 = December 1st,
+ * 2026) with the moratorium as an extruded ice bar in cabinet oblique, open at the hearing. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 3;
+const X0 = 150, X1 = 630, MWPX = 48, Y0 = 960, Y1 = 700, SQPX = 260 / 80000;
+const WX = X0 + 5 * MWPX, WY = Y0 - 40000 * SQPX;
+const MO = 38, TX = m => 150 + m * MO;
+const OPEN = TX(43 / 30), END = TX(18.97), PHANTOM = TX(12.97);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 88, max: 100, maxLines: 2, authored: true });
+  W.fixtures(3);
+  W.grain(0.08, W.SEEDS.grain);
+  const cx = document.getElementById('art').getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- ground and the lit pool under the clock ---------------------------------------- */
+  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+  cx.save(); cx.translate(540, 1150); cx.scale(1.6, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 420);
+  g.addColorStop(0, '#22364A'); g.addColorStop(0.5, '#172A3B'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 420, 0, Math.PI * 2); cx.fill(); cx.restore();
+
+  /* ---- the board the elevation is drawn on: lifted, a lit top edge, a soft drop shadow -- */
+  const B = [110, 640, 880, 372];
+  cx.save(); cx.shadowColor = 'rgba(3,8,14,0.7)'; cx.shadowBlur = 36; cx.shadowOffsetX = 10; cx.shadowOffsetY = 14;
+  cx.fillStyle = PAL.elev1; cx.beginPath(); cx.roundRect(B[0], B[1], B[2], B[3], 3); cx.fill(); cx.restore();
+  const bg = cx.createLinearGradient(0, B[1], 0, B[1] + B[3]);
+  bg.addColorStop(0, 'rgba(255,255,255,0.025)'); bg.addColorStop(1, 'rgba(0,0,0,0.05)');
+  cx.fillStyle = bg; cx.beginPath(); cx.roundRect(B[0], B[1], B[2], B[3], 3); cx.fill();
+  cx.strokeStyle = '#2A4258'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(B[0] + 3, B[1] + 1); cx.lineTo(B[0] + B[2] - 3, B[1] + 1); cx.stroke();
+
+  /* ---- the covered L, hachure ramped denser at the walls (seed 14903) --------------------- */
+  const L = [[X0, Y1], [X1, Y1], [X1, Y0], [WX, Y0], [WX, WY], [X0, WY]];
+  const near = (x, y) => Math.min(Math.abs(x - WX), Math.abs(y - WY));
+  W.hachure(cx, L, { deg: -41, color: PAL.ice, width: 1.4, alpha: 0.55, jitter: 0.4, breakMin: 60, breakMax: 140, gap: 3, seed: W.SEEDS.hachure,
+    pitch: (x, y) => { const d = near(x, y); return d < 40 ? 5 : d > 160 ? 9 : 5 + 4 * (d - 40) / 120; } });
+  /* a faint ice wash so the region holds as a plane at thumb size */
+  cx.save(); cx.globalAlpha = 0.07; cx.fillStyle = PAL.ice; cx.beginPath(); L.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
+  /* knockout under COVERED is the DOM plate */
+
+  /* ---- axes and ticks ------------------------------------------------------------------- */
+  cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25; cx.lineCap = 'butt';
+  cx.beginPath(); cx.moveTo(X0, Y1); cx.lineTo(X0, Y0); cx.lineTo(X1, Y0); cx.stroke();
+  cx.beginPath();
+  for (let m = 0; m <= 10; m++) { const x = X0 + m * MWPX; cx.moveTo(x, Y0 + 1); cx.lineTo(x, Y0 + 7); }
+  for (let k = 0; k <= 8; k++) { const y = Y0 - k * 10000 * SQPX; cx.moveTo(X0 - 1, y); cx.lineTo(X0 - 7, y); }
+  cx.stroke();
+  /* extension lines of the two thresholds through the covered region, phantom */
+  cx.save(); cx.setLineDash([8, 6]); cx.lineWidth = 1.25; cx.strokeStyle = 'rgba(159,176,187,0.7)';
+  cx.beginPath(); cx.moveTo(WX, WY); cx.lineTo(WX, Y1 - 4); cx.moveTo(WX, WY); cx.lineTo(X1 + 10, WY); cx.stroke(); cx.restore();
+  /* the 5 MW call: ticks at the wall top */
+  cx.beginPath(); cx.moveTo(WX - 8, Y1 - 4); cx.lineTo(WX + 8, Y1 - 4); cx.moveTo(X1 + 10, WY - 8); cx.lineTo(X1 + 10, WY + 8); cx.stroke();
+
+  /* ---- the permit-red walls: the L's inner edges, meeting at the corner ---------------- */
+  cx.strokeStyle = PAL.red; cx.lineWidth = 3.5; cx.lineCap = 'butt'; cx.lineJoin = 'miter';
+  cx.beginPath(); cx.moveTo(X0, WY); cx.lineTo(WX, WY); cx.lineTo(WX, Y0); cx.stroke();
+
+  /* ---- the clock: the moratorium as an extruded ice bar in cabinet oblique ------------- */
+  const BT = 1084, BB = 1124, D = 24 / Math.SQRT2;   // front face y, depth 24 px at 45 degrees
+  /* the strip in front elevation entering from the lower left, the hearing tile tallest */
+  const tilesE = [];
+  for (let i = 0; i < 7; i++) {
+    const x1 = OPEN - 8 - i * 31, x0 = x1 - 27, h = i === 0 ? 22 : (i === 7 ? 10 : 5);
+    tilesE.push([x0, x1, h]);
+  }
+  /* cast of the bar onto the bench, south east, soft */
+  cx.save(); cx.filter = 'blur(12px)'; cx.fillStyle = 'rgba(3,9,16,0.75)';
+  cx.beginPath(); cx.moveTo(OPEN + 6, BB); cx.lineTo(END + 8, BB); cx.lineTo(END + 30, BB + 16); cx.lineTo(OPEN + 26, BB + 16); cx.closePath(); cx.fill(); cx.restore();
+  tilesE.forEach(t => {
+    cx.save(); cx.filter = 'blur(4px)'; cx.fillStyle = 'rgba(3,9,16,0.6)'; cx.fillRect(t[0] + 4, BB, t[1] - t[0] + 4, 7); cx.restore();
+    const top = BB - t[2];
+    cx.fillStyle = t[2] > 20 ? PAL.snow : '#2A4258'; cx.beginPath(); cx.moveTo(t[0], BB); cx.lineTo(t[0], top); cx.lineTo(t[1], top); cx.lineTo(t[1], BB); cx.fill();
+    cx.strokeStyle = t[2] > 20 ? '#FFFFFF' : 'rgba(191,234,242,0.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(t[0], top + 0.5); cx.lineTo(t[1], top + 0.5); cx.stroke();
+  });
+  /* lee end, top face, front face */
+  cx.fillStyle = PAL.iceLee; cx.beginPath(); cx.moveTo(END, BT); cx.lineTo(END + D, BT - D); cx.lineTo(END + D, BB - D); cx.lineTo(END, BB); cx.closePath(); cx.fill();
+  const tg = cx.createLinearGradient(OPEN, 0, END, 0); tg.addColorStop(0, '#CFF1F7'); tg.addColorStop(1, PAL.iceLit);
+  cx.fillStyle = tg; cx.beginPath(); cx.moveTo(OPEN, BT); cx.lineTo(OPEN + D, BT - D); cx.lineTo(END + D, BT - D); cx.lineTo(END, BT); cx.closePath(); cx.fill();
+  const fg = cx.createLinearGradient(0, BT, 0, BB); fg.addColorStop(0, '#9CE0EE'); fg.addColorStop(1, '#79C3D3');
+  cx.fillStyle = fg; cx.beginPath(); cx.rect(OPEN, BT, END - OPEN, BB - BT); cx.fill();
+  cx.strokeStyle = 'rgba(244,248,255,0.6)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(OPEN, BT + 0.5); cx.lineTo(END, BT + 0.5); cx.stroke();
+  /* the open face at the hearing: hatched, no cap drawn */
+  const op = [[OPEN, BT], [OPEN + D, BT - D], [OPEN + D, BB - D], [OPEN, BB]];
+  cx.fillStyle = '#123040'; cx.beginPath(); op.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill();
+  W.hachure(cx, op, { deg: -41, color: PAL.ice, width: 1, alpha: 0.8, jitter: 0.2, breakMin: 200, breakMax: 300, gap: 0, pitch: () => 4, seed: W.SEEDS.hachure + 7 });
+  /* the first draft's end, six months short: a phantom across the bar */
+  cx.save(); cx.setLineDash([8, 6]); cx.strokeStyle = '#2C5866'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.moveTo(PHANTOM, BB); cx.lineTo(PHANTOM, BT); cx.lineTo(PHANTOM + D, BT - D); cx.stroke(); cx.restore();
+  
+  /* ---- the 25th cube: a dashed square in elevation over the hearing tile, one face hachured */
+  const t0 = tilesE[0], cs = 40, cxq = (t0[0] + t0[1]) / 2, cTop = BB - t0[2] - 14 - cs;
+  const face = [[cxq - cs / 2, cTop], [cxq + cs / 2, cTop], [cxq + cs / 2, cTop + cs], [cxq - cs / 2, cTop + cs]];
+  W.hachure(cx, face, { deg: -41, color: PAL.snow, width: 1, alpha: 0.5, jitter: 0.2, breakMin: 200, breakMax: 300, gap: 0, pitch: () => 6, seed: W.SEEDS.hachure + 9 });
+  cx.save(); cx.setLineDash([6, 5]); cx.strokeStyle = 'rgba(244,248,255,0.9)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.rect(face[0][0], face[0][1], cs, cs); cx.stroke(); cx.restore();
+
+  /* ---- the study brackets: ten months solid, six months dashed ghost ------------------ */
+  const BY = 1216;
+  cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
+  cx.beginPath(); cx.moveTo(OPEN, BY - 8); cx.lineTo(OPEN, BY); cx.lineTo(OPEN + 10 * MO, BY); cx.lineTo(OPEN + 10 * MO, BY - 8); cx.stroke();
+  cx.save(); cx.setLineDash([8, 6]); cx.strokeStyle = 'rgba(159,176,187,0.75)';
+  cx.beginPath(); cx.moveTo(OPEN, BY + 8); cx.lineTo(OPEN + 6 * MO, BY + 8); cx.lineTo(OPEN + 6 * MO, BY); cx.stroke(); cx.restore();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
+
+  window.__akAssert = [
+    { what: "the 5 MW wall at half the 0 to 10 MW axis", expect: (X0 + X1) / 2, actual: WX, tol: 0.5, unit: "px" },
+    { what: "the 40,000 wall at half the 0 to 80,000 axis", expect: (Y0 + Y1) / 2, actual: WY, tol: 0.5, unit: "px" },
+    { what: "the first draft end six months short of June 30th, 2028", expect: 6 * MO, actual: END - PHANTOM, tol: 1, unit: "px" },
+    { what: "the study bracket, ten months from the open face", expect: 380, actual: 10 * MO, tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the covered L region in hachure", rect: [WX + 20, Y1 + 120, 200, 160] },
+    { what: "the 25th cube over the hearing tile", rect: [Math.round(cxq - 24), Math.round(cTop - 4), 48, 48] },
+    { what: "the moratorium bar, lit top and front", rect: [Math.round(OPEN + 40), BT - 14, 500, 50] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

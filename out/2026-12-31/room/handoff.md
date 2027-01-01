@@ -1,31 +1,43 @@
-# Handoff, 2026-12-31 deck Reel, SCRIPT stage (velocity-producer-1)
+# Handoff, 2026-12-31 deck Reel, BUILD stage (velocity-producer-2), STOPPED at the voice lock
 
-## Done and locked (unsigned, awaiting the fact-checker)
-- `out/2026-12-31/room/brief.json`: proposition, viewer, payoff_frame, mandatories, target_runtime_s 32,
-  claims C35 C37 C41 C44 C48 C50 C23 C27 with source_url and verbatim quote. `fact_check` NOT written
-  (the producer can't sign). NOT submitted: `submit brief` needs `fact_check {by, signed, open_flags: []}`.
-- `out/2026-12-31/room/beats.json`: six beats, BUT, BUT, THEREFORE, BUT, THEREFORE. Submit after the brief.
-- `out/2026-12-31/narration.json`: six lines, 92 words, lint `--film` clean. claims_by_line
-  [C48],[C35],[C50],[C41,C44],[C23,C27],[C37]. hook_who "Fairbanks", hook_stake "data center" (both
-  inside the first 13 syllables). pause_before_s 0.7 on the last line. No pronunciations added.
-- lines_sha256 (scene_plan.sha_of): 80f34785669d7fb80694231c835c791d7855315280caee903fd5a734eaebcfcc
-- Estimated read (5.2 syl/s, 0.4 s a comma, 0.3 s gaps, 0.7 s payoff pause): about 33.3 s, about 167 wpm.
-  Under the 35 s cap by about 1.7 s; if the measure runs long, cut "so far" (line 2) first.
+## Done
+- Measured the signed six lines ONCE: `deck_reel.py --film --measure` (6 paid takes, booked under tag 2026-12-31).
+  Output `out/2026-12-31/film/measure.json`; takes result `out/2026-12-31/film/takes_result.json`.
+  Seconds 6.66, 5.06, 6.27, 5.24, 6.07, 5.23 (34.53 s of takes, length_s 36.58, 89 timing words).
+- `submit 2026-12-31 voice out/2026-12-31/narration.json out/2026-12-31/film/takes_result.json` REFUSED:
+  "A11: the takes read at 147 words a minute; the voice locks only at 160 to 185. Voice the lines again
+  (reel_voice asks for about 170), never time-stretch". Per the brief, no re-voice was run.
+- Room still at round `voice` (status `next` unchanged). Nothing else was written; slides/ and art untouched.
+- Sheet correction: PRODUCER_KIT says L3 95 words applies to velocity, but `reel_voice.py --lint --film`
+  enforces it on any lane (a 98-word draft failed it here).
 
-## Next step (`director_room.py status` prints)
-producer writes brief.json ... fact-checker signs every claim, `submit 2026-12-31 brief brief.json`.
-Order: fact-checker adds `fact_check` to brief.json and submits it; `submit 2026-12-31 beats beats.json`;
-fact-checker adds `fact_check {by, lines_sha256, open_flags: []}` to narration.json; build producer starts at step 3.
+## Why it read slow
+Sulafat read 4.3 to 4.8 syllables a second; the lines carry 1.79 syllables a word (L1 135 wpm, L3 153,
+L5 148). Cutting words doesn't help; the fix is fewer syllables per word and more short words.
 
-## Notes for the fact-checker
-- Line 1 follows C48's verbatim ("23 is support of the moratorium or against data centers"), OR kept whole.
-  "Fairbanks data center comments" = the written public comments in the borough's staff presentation.
-- Line 2 "only introduced it, in revised form on December seventeenth" = C35. No vote claimed.
-- Line 3 follows C50 ("last updated in 2005, prior to growing demand from artificial intelligence"); "its plan" = the comprehensive plan.
-- Line 4 = C44 end date with C41's title ("Moratorium On Land Use Permits For Large Scale Data Centers"); "would" because it is not adopted.
-- Line 5 attributed to Raven Radio (C27 outlet "KCAW Raven Radio", "approved a year-long ban on first reading"); date from C27/C23. Never final, no tally.
-- Line 6 = C37 ("Advance to January 14, 2027 for Public Hearing"), Assembly record.
-- Not used: C38, C42/C43 thresholds, 50,000, five amendments, Hall, Petersburg, the governor.
+## Proposed lines (need a new fact-checker signature; lint --film clean, 95 words)
+File: `out/2026-12-31/film/narration_proposed.json` (pause_before_s last line 0.6, fact_check removed).
+Lines 1, 2 unchanged (cached, free). Lines 3 to 6 new (4 paid takes).
+1. Twenty-three of twenty-four written Fairbanks data center comments backed the moratorium or opposed data centers.
+2. But so far the borough has only introduced it, in revised form on December seventeenth.
+3. Still, the borough says its plan was last updated in two thousand five, before AI demand grew.  [C50]
+4. So its pause on land use permits for large data centers would run through June thirtieth, twenty twenty-eight.  [C41, C44]
+5. Yet Raven Radio says Sitka approved a year-long ban on first reading, on December twenty-ninth.  [C23, C27]
+6. Then it is set for a public hearing at the Fairbanks assembly on January fourteenth.  [C37]
+lines_sha256 of these: 9bbdba723e6681ccdd4d64a0f1c1afa27117c88b5d18678ec64721de8e5bdffe
+Estimate: 163.7 wpm, length 34.97 s at 4.6 syl/s; 159.3 wpm at 4.4 syl/s (margin is thin; if the
+orchestrator wants more margin, cut "land use" from line 4 or "written" is NOT cuttable per the brief).
+Fact notes: line 3 "before AI demand grew" paraphrases C50 "prior to growing demand from artificial
+intelligence" and adds C50's "2005"; line 4 "pause on land use permits" = C41's title; line 5 adds only a comma.
 
-## Gemini takes left
-0 spent in this stage; 18 left for this post (carried takes in out/paid/carried/ untouched).
+## Next
+1. Fact-checker signs the proposed lines (brief `out/2026-12-31/briefs/6-6-fact-checker-pace-resign.md`),
+   writing `fact_check {by, lines_sha256, open_flags: []}` into out/2026-12-31/narration.json.
+2. A build producer re-measures once (same command, `--copy out/2026-12-31/copy.json --out out/2026-12-31/film/x`),
+   rebuilds takes_result.json from the output ({ok, voice, takes[{line,file:null,seconds,model}]}), and
+   `submit voice`; then the plan, preflight, stills, animatic, per `director_room.py status 2026-12-31`.
+   No stills exist yet (no stills index).
+
+## Gemini takes
+This checkout: 6 spent for 2026-12-31 (12 left for the post). Velocity worktree: 21 spent
+(velocity-1 7, -2 9, -3 5). Night total 27 of 60; the proposal costs 4 more (31).

@@ -1,0 +1,192 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the block on the bench, front right foot': shadow L* 3.8 vs ground L* 21.9, dL 18.1 at 432w"
+      ],
+      "motifs": [
+        "'the 25th cube, a dashed form over the JANUARY 14TH tile': canvas 72.4 dE, page 73.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the one birch cube at the top front right': canvas 64.0 dE, page 64.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'January14th.' fits 2/2 lines at 182.5px"
+      ],
+      "asserts": [
+        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole' holds: 12 vs 12 marks, counted over 12 declared marks (within 0)",
+        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole': 12 mark centres probed at r=14px, cohort median 60.7 dE, all present (weakest 56.1 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the 25th cube, a dashed square over the hearing slat': canvas 48.2 dE, page 50.2 dE, 100% of its rect is clear of opaque DOM",
+        "'six attachment pips on the January 7th slat': canvas 9.9 dE, page 50.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the block roof with the birch square at its front right': canvas 71.8 dE, page 72.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'DECEMBER 31ST slat top edge' lands 0.0px from its target",
+        "leader 'JANUARY 14TH slat top edge' lands 0.0px from its target",
+        "leader 'DECEMBER 17TH slat bottom edge' lands 0.0px from its target",
+        "leader 'JANUARY 7TH slat bottom edge' lands 0.0px from its target",
+        "leader 'DECEMBER 31ST slat top edge' meets its label 32.0px away",
+        "leader 'JANUARY 14TH slat top edge' meets its label 32.0px away",
+        "leader 'DECEMBER 17TH slat bottom edge' meets its label 4.0px away",
+        "leader 'JANUARY 7TH slat bottom edge' meets its label 4.0px away",
+        "leader 'DECEMBER 31ST slat top edge' is drawn 18 px at 90 degrees, inside the pointer band",
+        "leader 'JANUARY 14TH slat top edge' is drawn 18 px at 90 degrees, inside the pointer band",
+        "leader 'DECEMBER 17TH slat bottom edge' is drawn 56 px at 90 degrees, inside the pointer band",
+        "leader 'JANUARY 7TH slat bottom edge' is drawn 56 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'The hearingis set.' fits 2/2 lines at 99.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the covered L region in hachure': canvas 38.5 dE, page 52.3 dE, 98% of its rect is clear of opaque DOM (div#mw10.t stands on the rest)",
+        "'the 25th cube over the hearing tile': canvas 45.5 dE, page 78.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the moratorium bar, lit top and front': canvas 15.3 dE, page 22.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'peak electrical demand, the x axis' runs 0 MW at 150 to 10 MW at 630; 11 declared mark(s), and the band's census finds no others",
+        "'gross floor area, the y axis' runs 0 square feet at 960 to 80,000 square feet at 700; 9 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "head 'The line,and the clock.' fits 2/2 lines at 99.5px"
+      ],
+      "asserts": [
+        "'the 5 MW wall at half the 0 to 10 MW axis' holds: 390 vs 390 px (within 0.5)",
+        "'the 40,000 wall at half the 0 to 80,000 axis' holds: 830 vs 830 px (within 0.5)",
+        "'the first draft end six months short of June 30th, 2028' holds: 228 vs 228 px (within 1)",
+        "'the study bracket, ten months from the open face' holds: 380 vs 380 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the block on the bench, front foot': shadow L* 21.3 vs ground L* 33.4, dL 12.2 at 432w"
+      ],
+      "motifs": [
+        "'the block model at rest on the bench, sharp': canvas 51.0 dE, page 51.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube, faint in the haze': canvas 69.1 dE, page 70.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "quote '\"was last updated in 2005,prior to growing d' fits 5/5 lines at 57.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the front row of cubes on the bench': shadow L* 18.2 vs ground L* 22.7, dL 4.5 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
+      "motifs": [
+        "'the one birch cube at the end of the front row': canvas 49.6 dE, page 50.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube, dashed and unlabelled': canvas 80.1 dE, page 80.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the first cube of the 23, top face' lands 2.0px from its target",
+        "leader 'the birch cube, front face' lands 0.0px from its target",
+        "leader 'the first cube of the 23, top face' meets its label 4.0px away",
+        "leader 'the birch cube, front face' meets its label 4.0px away",
+        "leader 'the first cube of the 23, top face' is drawn 58 px at 90 degrees, inside the pointer band",
+        "leader 'the birch cube, front face' is drawn 68 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "num '23 of 24.' fits 1/1 lines at 165.5px"
+      ],
+      "asserts": [
+        "'24 written comments, one cube each, 23 ice and 1 birch' holds: 24 vs 24 marks, counted over 24 declared marks (within 0)",
+        "'24 written comments, one cube each, 23 ice and 1 birch': 24 mark centres probed at r=14px, cohort median 25.6 dE, all present (weakest 25.3 dE)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 22% / mid 25% / bottom 15% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
+      "motifs": [
+        "'the Fairbanks volume, lit top and front': canvas 13.1 dE, page 46.6 dE, 100% of its rect is clear of opaque DOM",
+        "'Sitka's loose ruler on the bench': canvas 17.3 dE, page 47.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube above the hearing ring': canvas 88.6 dE, page 88.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the calendar, one ruler at 38 px per month' runs 0 months from December 1st, 2026 at 150 to 18.97 months from December 1st, 2026 at 871; 19 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'Fairbanks from the gazetteer' lands 0.0px from its target",
+        "leader 'Sitka from the gazetteer' lands 0.0px from its target",
+        "leader 'Petersburg from the gazetteer' lands 0.0px from its target",
+        "leader 'Fairbanks from the gazetteer' meets its label 1.9px away",
+        "leader 'Sitka from the gazetteer' meets its label 2.1px away",
+        "leader 'Petersburg from the gazetteer' meets its label 1.9px away",
+        "leader 'Fairbanks from the gazetteer' is drawn 42 px at 55 degrees, inside the pointer band",
+        "leader 'Sitka from the gazetteer' is drawn 34 px at 45 degrees, inside the pointer band",
+        "leader 'Petersburg from the gazetteer' is drawn 41 px at 47 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'Two more towns,the same question.' fits 2/2 lines at 87.5px"
+      ],
+      "asserts": [
+        "\"Petersburg's end left of Fairbanks' end by nine months\" holds: 342 vs 342 px (within 1)",
+        "\"Sitka's ruler, twelve months solid\" holds: 456 vs 456 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the sheet, a lifted card, casting onto the bench': shadow L* 13.2 vs ground L* 23.7, dL 10.4 at 432w"
+      ],
+      "motifs": [
+        "'the snow rule that marks the PUBLIC HEARING row, the last and brightest': canvas 1.0 dE, page 77.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube a hair above the JANUARY 14TH tile': canvas 66.4 dE, page 66.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'Ordinance 2026-42,on one sheet.' fits 2/2 lines at 83.5px"
+      ],
+      "asserts": [
+        "'ten rows on the sheet, one per claim line' holds: 10 vs 10 rows, counted over 10 declared marks (within 0)",
+        "'ten rows on the sheet, one per claim line': 10 mark centres probed at r=14px, cohort median 79.7 dE, all present (weakest 79.2 dE)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the block on the bench, front left foot': shadow L* 16.6 vs ground L* 22.7, dL 6.1 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
+      "motifs": [
+        "'the 25th cube, landed on the JANUARY 14TH tile': canvas 59.0 dE, page 58.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'One dateon this calendaris for the public.' fits 3/3 lines at 99.5px"
+      ],
+      "asserts": [
+        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole' holds: 12 vs 12 marks, counted over 12 declared marks (within 0)",
+        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole': 12 mark centres probed at r=14px, cohort median 27.1 dE, all present (weakest 21.4 dE)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 8,
+    "helpers": [],
+    "functions": []
+  }
+}

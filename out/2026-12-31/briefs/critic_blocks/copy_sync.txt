@@ -1,0 +1,14 @@
+copy_sync_check: FAIL -- 3 authored slide string(s) not found in the render:
+  S2  labels[1]  -> 'DECEMBER 17TH\nINTRODUCED'
+  S2  labels[2]  -> 'DECEMBER 31ST\nPACKET POSTED'
+  S2  labels[3]  -> 'JANUARY 14TH\nPUBLIC HEARING'
+quote marks as rendered (codepoints, not glyph shapes; every one is the neutral mark the house requires):
+  S1  U+0027 x1 in archivo; U+0027 x2 in jetbrains mono
+  S2  U+0027 x2 in jetbrains mono
+  S3  U+0027 x2 in jetbrains mono
+  S4  U+0022 x2 in fraunces; U+0027 x1 in archivo; U+0027 x2 in jetbrains mono
+  S5  U+0027 x2 in jetbrains mono
+  S6  U+0027 x1 in fraunces; U+0027 x2 in jetbrains mono
+  S7  U+0027 x2 in jetbrains mono
+  S8  U+0027 x2 in jetbrains mono
+Reconcile copy.json to the shipped render (or fix the render) before ship.

@@ -1,0 +1,801 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+ "locked_utc": "2027-01-01T07:00:06Z",
+ "voice": "Sulafat",
+ "narration_sha256": "4f7b27ae53b62e78c5542ff49aa7371e25a8414fc25ea297c006a599896b4ca3",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "85848a6997a608e8c7b8b9e965aa1877d89b2f263c86a0406d5af59cb9604513",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "In ten pages a flood-threatened Kuskokwim city becomes a game built for browser play.",
+   "start_s": 0.15,
+   "end_s": 5.19,
+   "take": ".tmp/reel-voice/5e9441534244c72bed12.wav",
+   "seconds": 5.2
+  },
+  {
+   "index": 1,
+   "text": "So a world model rebuilds the city from drone imagery, as a cloud of Gaussian splats.",
+   "start_s": 5.65,
+   "end_s": 10.83,
+   "take": ".tmp/reel-voice/0410f7ea3e3e3a3566be.wav",
+   "seconds": 5.38
+  },
+  {
+   "index": 2,
+   "text": "But a picture can't flood, so the authors coupled it to Material Point Method physics.",
+   "start_s": 11.33,
+   "end_s": 16.47,
+   "take": ".tmp/reel-voice/17388b8eadcff37af9e6.wav",
+   "seconds": 5.48
+  },
+  {
+   "index": 3,
+   "text": "Still, their four part framework starts by capturing the place, then encoding knowledge under governance.",
+   "start_s": 17.11,
+   "end_s": 22.91,
+   "take": ".tmp/reel-voice/48daa051ea1b9075ed80.wav",
+   "seconds": 6.08
+  },
+  {
+   "index": 4,
+   "text": "Now a player sets flood and warming dials on the rebuilt city, right in a web browser.",
+   "start_s": 23.49,
+   "end_s": 28.57,
+   "take": ".tmp/reel-voice/9439c677b717569a2ed0.wav",
+   "seconds": 5.31
+  },
+  {
+   "index": 5,
+   "text": "So the player learns whether key destinations still remain reachable as the dials move.",
+   "start_s": 29.4,
+   "end_s": 34.08,
+   "take": ".tmp/reel-voice/01e1c9f7c36886ef1cfe.wav",
+   "seconds": 4.97
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "norm": "in",
+   "start_s": 0.15,
+   "end_s": 0.27,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "ten",
+   "norm": "ten",
+   "start_s": 0.27,
+   "end_s": 0.57,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "pages",
+   "norm": "pages",
+   "start_s": 0.57,
+   "end_s": 1.11,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 1.11,
+   "end_s": 1.47,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "flood-threatened",
+   "norm": "flood-threatened",
+   "start_s": 1.47,
+   "end_s": 2.33,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "Kuskokwim",
+   "norm": "kuskokwim",
+   "start_s": 2.33,
+   "end_s": 2.91,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "city",
+   "norm": "city",
+   "start_s": 2.91,
+   "end_s": 3.19,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "becomes",
+   "norm": "becomes",
+   "start_s": 3.19,
+   "end_s": 3.57,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 3.57,
+   "end_s": 3.77,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "game",
+   "norm": "game",
+   "start_s": 3.77,
+   "end_s": 4.07,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "built",
+   "norm": "built",
+   "start_s": 4.07,
+   "end_s": 4.41,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 4.41,
+   "end_s": 4.61,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "browser",
+   "norm": "browser",
+   "start_s": 4.61,
+   "end_s": 4.93,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "play",
+   "norm": "play",
+   "start_s": 4.93,
+   "end_s": 5.19,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 5.65,
+   "end_s": 5.85,
+   "line": 1,
+   "i": 14
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 5.85,
+   "end_s": 6.05,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "world",
+   "norm": "world",
+   "start_s": 6.05,
+   "end_s": 6.39,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "model",
+   "norm": "model",
+   "start_s": 6.39,
+   "end_s": 6.77,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "rebuilds",
+   "norm": "rebuilds",
+   "start_s": 6.77,
+   "end_s": 7.51,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.51,
+   "end_s": 7.63,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "city",
+   "norm": "city",
+   "start_s": 7.63,
+   "end_s": 7.85,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 7.85,
+   "end_s": 8.05,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 8.05,
+   "end_s": 8.37,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "imagery",
+   "norm": "imagery",
+   "start_s": 8.37,
+   "end_s": 8.79,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 9.01,
+   "end_s": 9.13,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 9.13,
+   "end_s": 9.23,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "cloud",
+   "norm": "cloud",
+   "start_s": 9.23,
+   "end_s": 9.53,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 9.53,
+   "end_s": 9.75,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "Gaussian",
+   "norm": "gaussian",
+   "start_s": 9.75,
+   "end_s": 10.17,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "splats",
+   "norm": "splats",
+   "start_s": 10.17,
+   "end_s": 10.83,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 11.33,
+   "end_s": 11.57,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 11.57,
+   "end_s": 11.75,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "picture",
+   "norm": "picture",
+   "start_s": 11.75,
+   "end_s": 12.09,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "can't",
+   "norm": "cant",
+   "start_s": 12.09,
+   "end_s": 12.57,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "flood",
+   "norm": "flood",
+   "start_s": 12.57,
+   "end_s": 12.91,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "so",
+   "norm": "so",
+   "start_s": 13.37,
+   "end_s": 13.57,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.57,
+   "end_s": 13.73,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "authors",
+   "norm": "authors",
+   "start_s": 13.73,
+   "end_s": 14.03,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "coupled",
+   "norm": "coupled",
+   "start_s": 14.03,
+   "end_s": 14.43,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 14.43,
+   "end_s": 14.61,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 14.61,
+   "end_s": 14.75,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "Material",
+   "norm": "material",
+   "start_s": 14.75,
+   "end_s": 15.27,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "Point",
+   "norm": "point",
+   "start_s": 15.27,
+   "end_s": 15.65,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "Method",
+   "norm": "method",
+   "start_s": 15.65,
+   "end_s": 16.09,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "physics",
+   "norm": "physics",
+   "start_s": 16.09,
+   "end_s": 16.47,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 17.11,
+   "end_s": 17.43,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 17.75,
+   "end_s": 17.91,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 17.91,
+   "end_s": 18.09,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "part",
+   "norm": "part",
+   "start_s": 18.09,
+   "end_s": 18.31,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "framework",
+   "norm": "framework",
+   "start_s": 18.31,
+   "end_s": 18.77,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "starts",
+   "norm": "starts",
+   "start_s": 18.77,
+   "end_s": 19.23,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 19.23,
+   "end_s": 19.53,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "capturing",
+   "norm": "capturing",
+   "start_s": 19.53,
+   "end_s": 20.01,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.01,
+   "end_s": 20.27,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "place",
+   "norm": "place",
+   "start_s": 20.27,
+   "end_s": 20.69,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "then",
+   "norm": "then",
+   "start_s": 20.85,
+   "end_s": 21.25,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "encoding",
+   "norm": "encoding",
+   "start_s": 21.25,
+   "end_s": 21.69,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "knowledge",
+   "norm": "knowledge",
+   "start_s": 21.69,
+   "end_s": 22.15,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 22.15,
+   "end_s": 22.47,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "governance",
+   "norm": "governance",
+   "start_s": 22.47,
+   "end_s": 22.91,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 23.49,
+   "end_s": 23.81,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 23.81,
+   "end_s": 24.11,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "player",
+   "norm": "player",
+   "start_s": 24.11,
+   "end_s": 24.43,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "sets",
+   "norm": "sets",
+   "start_s": 24.43,
+   "end_s": 24.81,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "flood",
+   "norm": "flood",
+   "start_s": 24.81,
+   "end_s": 25.19,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 25.19,
+   "end_s": 25.45,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "warming",
+   "norm": "warming",
+   "start_s": 25.45,
+   "end_s": 25.87,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "dials",
+   "norm": "dials",
+   "start_s": 25.87,
+   "end_s": 26.37,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 26.37,
+   "end_s": 26.43,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.43,
+   "end_s": 26.55,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "rebuilt",
+   "norm": "rebuilt",
+   "start_s": 26.55,
+   "end_s": 26.87,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "city",
+   "norm": "city",
+   "start_s": 26.87,
+   "end_s": 27.31,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "right",
+   "norm": "right",
+   "start_s": 27.59,
+   "end_s": 27.75,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 27.75,
+   "end_s": 27.93,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 27.93,
+   "end_s": 28.03,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "web",
+   "norm": "web",
+   "start_s": 28.03,
+   "end_s": 28.21,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "browser",
+   "norm": "browser",
+   "start_s": 28.21,
+   "end_s": 28.57,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 29.4,
+   "end_s": 29.64,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.64,
+   "end_s": 29.88,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "player",
+   "norm": "player",
+   "start_s": 29.88,
+   "end_s": 30.18,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "learns",
+   "norm": "learns",
+   "start_s": 30.18,
+   "end_s": 30.6,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "whether",
+   "norm": "whether",
+   "start_s": 30.6,
+   "end_s": 30.9,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "key",
+   "norm": "key",
+   "start_s": 30.9,
+   "end_s": 31.22,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "destinations",
+   "norm": "destinations",
+   "start_s": 31.22,
+   "end_s": 31.86,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "still",
+   "norm": "still",
+   "start_s": 31.86,
+   "end_s": 32.28,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "remain",
+   "norm": "remain",
+   "start_s": 32.28,
+   "end_s": 32.6,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "reachable",
+   "norm": "reachable",
+   "start_s": 32.6,
+   "end_s": 33.16,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 33.16,
+   "end_s": 33.4,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 33.4,
+   "end_s": 33.54,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "dials",
+   "norm": "dials",
+   "start_s": 33.54,
+   "end_s": 33.92,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "move",
+   "norm": "move",
+   "start_s": 33.92,
+   "end_s": 34.08,
+   "line": 5,
+   "i": 90
+  }
+ ],
+ "length_s": 34.08
+}

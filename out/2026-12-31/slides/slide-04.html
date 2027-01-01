@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+#lead{left:96px;top:204px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:500;font-size:34px;line-height:40px;color:#9FB0BB;white-space:nowrap}
+#quote{left:96px;top:258px;width:860px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 72,"SOFT" 60,"WONK" 0;font-weight:380;font-size:56px;line-height:63px;color:#F4F8FF}
+#attr{left:96px;top:608px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;line-height:28px;letter-spacing:0.08em;text-transform:uppercase;color:#9FB0BB;white-space:nowrap}
+</style></head>
+<body data-contacts='[{"what": "the block on the bench, front foot", "shadow": [[787, 968, 26, 10]], "ground": [[787, 974, 26, 10]]}]' data-breather data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 04). Change strings here only; breaks are authored. -->
+<div class="t" id="lead">The borough's comprehensive plan</div>
+<div class="t" id="quote">"was last updated in 2005,<br>prior to growing demand<br>from artificial intelligence<br>creating a need<br>for physical infrastructure"</div>
+<div class="t" id="attr">FROM THE TEXT OF ORDINANCE 2026-42</div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script type="module">
+/* SLIDE 04, BREATHER, the masterful depth frame and the only perspective camera in the deck.
+ * A reader stands at the bench: eye 0.9 u up, 24 u from the block, fov 28, pitched up 4
+ * degrees so the horizon lands at y 864 and the upper 55 percent is the quiet graphite wall.
+ * The strip comes out of a defocused foreground at the lower left (the near bench blurred by
+ * its own depth, a ramp over the bottom band), the block sits sharp and small at the lower
+ * right, exp2 haze takes the far bench toward ice fog. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 4;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('quote'), { min: 52, max: 58, maxLines: 5, authored: true });
+  W.fixtures(4);
+  W.grain(0.08, W.SEEDS.grain);
+  const art = document.getElementById('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let gl = false, R = null;
+  const CAM = [2.2, 0.9, 25.5];
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.0, bg: 0x0B1722, softShadows: 7 });
+    const cam = new THREE.PerspectiveCamera(28, 1080 / 1350, 0.1, 200);
+    cam.position.set(CAM[0], CAM[1], CAM[2]);
+    /* aim: the block centre, then yaw 4 degrees left and pitch up 4 degrees */
+    const yaw = Math.atan2(2 - CAM[0], CAM[2] - 1.5) - 4 * Math.PI / 180, pit = 4 * Math.PI / 180;
+    cam.lookAt(CAM[0] + Math.sin(yaw) * Math.cos(pit), CAM[1] + Math.sin(pit), CAM[2] - Math.cos(yaw) * Math.cos(pit));
+    cam.updateProjectionMatrix(); R.camera = cam;
+    R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.024);
+    /* the studio wall far behind the bench: graphite lifting to #132433 toward the horizon */
+    const wc = document.createElement('canvas'); wc.width = 16; wc.height = 512;
+    const wg = wc.getContext('2d'), gg = wg.createLinearGradient(0, 0, 0, 512);
+    gg.addColorStop(0, '#0B1722'); gg.addColorStop(0.62, '#0E1C29'); gg.addColorStop(1, '#162838');
+    wg.fillStyle = gg; wg.fillRect(0, 0, 16, 512);
+    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(160, 40), new THREE.MeshBasicMaterial({ map: wt, fog: false }));
+    wall.position.set(2, 19.9, -32); R.scene.add(wall);
+    const world = W.buildGL(THREE, AKT, R, { pool: [2.4, 4.5], poolR: 9 });
+    W.keyLight(THREE, R, [2, 0, 6], { intensity: 2.4, fill: 0.85, span: 14 });
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) {
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0);
+      /* the focus pull: the near bench and tiles blurred by depth, a ramp over the bottom band */
+      const bl = document.createElement('canvas'); bl.width = 2160; bl.height = 2700;
+      const bx = bl.getContext('2d'); bx.filter = 'blur(18px)'; bx.drawImage(glc, 0, 0); bx.filter = 'none';
+      bx.globalCompositeOperation = 'destination-in';
+      const mg = bx.createLinearGradient(0, 2100, 0, 2500);
+      mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(1, 'rgba(0,0,0,1)');
+      bx.fillStyle = mg; bx.fillRect(0, 0, 2160, 2700);
+      cx.drawImage(bl, 0, 0); cx.restore();
+      gl = true;
+    }
+  }
+  if (!gl) {
+    cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+    const P = W.dimetric(58, 780, 880, 45), Pw = (x, y, z) => P(x - 2, y - 1, z - 1.5); Pw.depth = P.depth; Pw.s = 58;
+    W.paint2D(cx, Pw, { yaw: 45 });
+  }
+
+  /* ---- the 25th cube: a faint whole form in the haze over the JANUARY 14TH tile ---------- */
+  const T0 = W.tiles()[0], C25 = [T0.c[0], T0.h + 0.95 + W.EDGE / 2, T0.c[2]];
+  const proj = (x, y, z) => { if (R) { const p = AKT.projectPoint(R, x, y, z); return [p.x, p.y]; } return [0, 0]; };
+  let c25 = [0, 0];
+  if (gl) {
+    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 1.2; cx.lineCap = 'round';
+    W.cubeEdges(C25, W.EDGE).forEach(e => { const a = proj(...e[0]), b = proj(...e[1]); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); });
+    cx.restore(); c25 = proj(...C25);
+  }
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.03, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.14, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
+
+  const bb = gl ? AKT.screenBox(R, R.scene.children.find(o => o.isGroup)) : { x: 0, y: 0, w: 0, h: 0 };
+  window.__akMotifs = [
+    { what: "the block model at rest on the bench, sharp", rect: [Math.round(bb.x + bb.w * 0.2), Math.round(bb.y + bb.h * 0.15), Math.round(bb.w * 0.6), Math.round(bb.h * 0.6)] },
+    { what: "the 25th cube, faint in the haze", rect: [Math.round(c25[0] - 30), Math.round(c25[1] - 30), 60, 60] }
+  ];
+  window.__ordDebug = { bb, c25, gl };
+  return true;
+})();
+</script>
+</body></html>

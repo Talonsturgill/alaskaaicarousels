@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
+.hi{color:#F4F8FF}
+.plate{padding:4px 8px;background:#132433}
+.map{color:#F4F8FF;text-shadow:0 0 3px #132433,0 0 3px #132433,0 0 6px #132433}
+#kicker{left:96px;top:124px}
+#head{left:93px;top:168px;width:880px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:84px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
+#body{left:96px;top:362px;width:890px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:33px;line-height:46px;color:#C9D4DA}
+#tHear{left:254px;top:652px}
+#tThru{right:96px;top:754px}
+#lFbx{left:272px;top:702px}
+#lPbg{left:256px;top:806px}
+#tPbg{left:548px;top:800px}
+#now{left:159px;top:862px}
+#y27{left:151px;top:916px}
+#y28{left:607px;top:916px}
+#lSit{left:96px;top:974px}
+#tSit1{left:96px;top:1016px}
+#tSit2{left:96px;top:1048px}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]' data-scale='[{"what":"the calendar, one ruler at 38 px per month","axis":"x","unit":"months from December 1st, 2026","from":[150,0],"to":[871,18.97],"band":[903,908],"marks":[{"at":150,"means":"December 1st, 2026"},{"at":188,"means":"January 1st, 2027"},{"at":226,"means":"February 1st, 2027"},{"at":264,"means":"March 1st, 2027"},{"at":302,"means":"April 1st, 2027"},{"at":340,"means":"May 1st, 2027"},{"at":378,"means":"June 1st, 2027"},{"at":416,"means":"July 1st, 2027"},{"at":454,"means":"August 1st, 2027"},{"at":492,"means":"September 1st, 2027"},{"at":530,"means":"October 1st, 2027"},{"at":568,"means":"November 1st, 2027"},{"at":606,"means":"December 1st, 2027"},{"at":644,"means":"January 1st, 2028"},{"at":682,"means":"February 1st, 2028"},{"at":720,"means":"March 1st, 2028"},{"at":758,"means":"April 1st, 2028"},{"at":796,"means":"May 1st, 2028"},{"at":834,"means":"June 1st, 2028"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 06). Change strings here only; breaks are authored. -->
+<div class="t mono" id="kicker">SITKA AND PETERSBURG</div>
+<div class="t" id="head">Two more towns,<br>the same question.</div>
+<div class="t" id="body">Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.</div>
+<div class="t mono hi" id="tHear">HEARING JANUARY 14TH</div>
+<div class="t mono" id="tThru">THROUGH JUNE 30TH, 2028</div>
+<div class="t mono hi plate" id="lFbx">FAIRBANKS</div>
+<div class="t mono hi plate" id="lPbg">PETERSBURG</div>
+<div class="t mono" id="tPbg">EXPIRES<br>SEPTEMBER 30TH, 2027</div>
+<div class="t mono" id="now">NOW</div>
+<div class="t mono" id="y27">2027</div>
+<div class="t mono" id="y28">2028</div>
+<div class="t mono hi" id="lSit">SITKA</div>
+<div class="t mono" id="tSit1">ONE YEAR, PLUS AN OPTIONAL SIX MONTHS, PER KCAW</div>
+<div class="t mono" id="tSit2">START NOT SET, FINAL APPROVAL OWED</div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script>
+/* SLIDE 06, the neighbours. The deck's one side view of the covered volume: cabinet oblique,
+ * square on to time, one ruler at 38 px per month. Fairbanks and Petersburg are volumes on the
+ * calendar whose starts are drawn open (hatched, fading), Fairbanks' end at June 30th, 2028 and
+ * Petersburg's at September 30th, 2027, 342 px apart. Sitka is a LENGTH, not a date: a loose
+ * boxwood scale lying on the bench below the axis, 456 px solid for a year and 228 px dashed
+ * for the optional six months, its left end cut square with no date. A 300 px locator. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 6;
+const MO = 38, TX = m => 150 + m * MO, AXY = 900;
+const FBX_END = TX(18.97), PBG_END = TX(9.97), HEAR = TX(43 / 30), NOW = TX(30 / 31);
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 80, max: 88, maxLines: 2, authored: true });
+  W.fixtures(6, { coords: "57\u00b003'N 135\u00b020'W" });
+  W.grain(0.08, W.SEEDS.grain);
+  const cx = document.getElementById('art').getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const ak = await (await fetch('@@ASSETS@@/geo/alaska-state.geo.json')).json();
+  const gaz = await (await fetch('@@ASSETS@@/geo/ak-gazetteer.json')).json();
+
+  /* ---- ground, and the bench pool to the lower right --------------------------------------- */
+  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+  cx.save(); cx.translate(640, 1060); cx.scale(1.55, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 360);
+  g.addColorStop(0, '#22364A'); g.addColorStop(0.5, '#182B3C'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 360, 0, Math.PI * 2); cx.fill(); cx.restore();
+
+  const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
+  const DP = 20 / Math.SQRT2;   // depth 20 px at 45 degrees
+
+  /* ---- a time volume: cast on the bench, lee end, lit top, front; the start open, hatched --- */
+  function volume(x0, x1, y0, y1, col, seed) {
+    cx.save(); cx.filter = 'blur(10px)'; cx.globalAlpha = 0.7;
+    poly([[x0 + 30, y1], [x1 + 4, y1], [x1 + 22, y1 + 14], [x0 + 48, y1 + 14]], '#050C14'); cx.restore();
+    poly([[x1, y0], [x1 + DP, y0 - DP], [x1 + DP, y1 - DP], [x1, y1]], col[2]);
+    const tg = cx.createLinearGradient(x0, 0, x1, 0); tg.addColorStop(0, 'rgba(0,0,0,0)'); tg.addColorStop(0.12, col[0]); tg.addColorStop(1, col[0]);
+    poly([[x0, y0], [x0 + DP, y0 - DP], [x1 + DP, y0 - DP], [x1, y0]], tg);
+    const fg = cx.createLinearGradient(x0, 0, x1, 0); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.085, col[1]); fg.addColorStop(1, col[1]);
+    poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], fg);
+    /* the open start: hatched, fading out over 56 px (seed 14903) */
+    const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+    const ox = off.getContext('2d'); ox.setTransform(2, 0, 0, 2, 0, 0);
+    W.hachure(ox, [[x0, y0 - DP], [x0 + 56 + DP, y0 - DP], [x0 + 56 + DP, y1], [x0, y1]], { deg: -41, color: col[3], width: 1.2, alpha: 0.9, jitter: 0.3, breakMin: 300, breakMax: 400, gap: 0, pitch: () => 5, seed });
+    ox.globalCompositeOperation = 'destination-in';
+    const fade = ox.createLinearGradient(x0, 0, x0 + 56, 0); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    ox.fillStyle = fade; ox.fillRect(x0 - 2, y0 - 40, 100, y1 - y0 + 60);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
+    cx.strokeStyle = 'rgba(244,248,255,0.45)'; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(x0 + 56, y0 + 0.5); cx.lineTo(x1, y0 + 0.5); cx.stroke();
+  }
+  volume(HEAR, FBX_END, 700, 740, [PAL.iceLit, PAL.ice, PAL.iceLee, PAL.ice], W.SEEDS.hachure + 1);
+  volume(NOW, PBG_END, 804, 844, ['#46806F', PAL.spruce, '#1C3A33', '#5E9A88'], W.SEEDS.hachure + 2);
+
+  /* ---- the hearing ring and the 25th cube above it, solid snow edges, open faces ------------ */
+  cx.strokeStyle = PAL.snow; cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(HEAR, 720, 10, 0, Math.PI * 2); cx.stroke();
+  const Q = 40, qx = HEAR - Q / 2, qy = 620 + DP;
+  cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.95)'; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+  cx.beginPath(); cx.rect(qx, qy, Q, Q); cx.stroke();
+  const d2 = Q * 0.5 / Math.SQRT2;
+  cx.beginPath(); cx.moveTo(qx, qy); cx.lineTo(qx + d2, qy - d2); cx.lineTo(qx + Q + d2, qy - d2); cx.lineTo(qx + Q, qy);
+  cx.moveTo(qx + Q + d2, qy - d2); cx.lineTo(qx + Q + d2, qy + Q - d2); cx.lineTo(qx + Q, qy + Q); cx.stroke();
+  cx.lineWidth = 1; cx.beginPath(); cx.moveTo(HEAR, qy + Q + 4); cx.lineTo(HEAR, 708); cx.stroke(); cx.restore();
+
+  /* ---- the axis, month ticks below it, NOW above it --------------------------------------- */
+  cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
+  cx.beginPath(); cx.moveTo(150, AXY); cx.lineTo(FBX_END + 20, AXY); cx.stroke();
+  cx.beginPath();
+  for (let m = 0; m <= 18; m++) { const x = TX(m); cx.moveTo(x, AXY + 2); cx.lineTo(x, AXY + (m === 1 || m === 13 ? 12 : 8)); }
+  cx.stroke();
+  cx.beginPath(); cx.moveTo(NOW, AXY - 2); cx.lineTo(NOW, AXY - 10); cx.stroke();
+
+  /* ---- Sitka's loose ruler on the bench, below the axis and not on it ---------------------- */
+  const RX0 = 300, RY0 = 972, RH = 24, RL = 12 * MO, RX1 = RX0 + RL, RX2 = RX1 + 6 * MO;
+  cx.save(); cx.filter = 'blur(6px)'; cx.globalAlpha = 0.8; poly([[RX0 + 6, RY0 + RH], [RX1 + 4, RY0 + RH], [RX1 + 14, RY0 + RH + 10], [RX0 + 16, RY0 + RH + 10]], '#050C14'); cx.restore();
+  poly([[RX0, RY0], [RX1, RY0], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.elev2);
+  cx.save(); cx.globalAlpha = 0.5; poly([[RX0, RY0], [RX1, RY0], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.birch); cx.restore();
+  /* boxwood grain, faint */
+  const rr = AK.rng(W.SEEDS.birch + 6);
+  cx.save(); cx.beginPath(); cx.rect(RX0, RY0, RL, RH); cx.clip();
+  for (let k = 0; k < 14; k++) { const y = RY0 + 2 + rr() * (RH - 4); cx.strokeStyle = 'rgba(58,47,38,' + (0.12 + rr() * 0.12) + ')'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(RX0, y); cx.bezierCurveTo(RX0 + RL * 0.3, y + (rr() - 0.5) * 3, RX0 + RL * 0.7, y + (rr() - 0.5) * 3, RX1, y + (rr() - 0.5) * 2); cx.stroke(); }
+  cx.restore();
+  /* the lit top lip and the lee bottom edge */
+  cx.strokeStyle = 'rgba(244,248,255,0.55)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(RX0, RY0 + 0.5); cx.lineTo(RX1, RY0 + 0.5); cx.stroke();
+  cx.strokeStyle = '#0B1722'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(RX0, RY0 + RH); cx.lineTo(RX1, RY0 + RH); cx.stroke();
+  /* engraved month ticks, a dark line with a lit lip */
+  for (let m = 1; m < 12; m++) {
+    const x = RX0 + m * MO, h = m === 6 ? 12 : 8;
+    cx.strokeStyle = 'rgba(20,16,12,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, RY0 + 1); cx.lineTo(x, RY0 + h); cx.stroke();
+    cx.strokeStyle = 'rgba(255,248,235,0.35)'; cx.beginPath(); cx.moveTo(x + 1, RY0 + 1); cx.lineTo(x + 1, RY0 + h); cx.stroke();
+  }
+  /* the optional six months: dashed, no body */
+  cx.save(); cx.setLineDash([8, 6]); cx.strokeStyle = 'rgba(227,207,174,0.75)'; cx.lineWidth = 1.25;
+  cx.beginPath(); cx.moveTo(RX1, RY0); cx.lineTo(RX2, RY0); cx.lineTo(RX2, RY0 + RH); cx.lineTo(RX1, RY0 + RH); cx.stroke(); cx.restore();
+  /* dimension ticks at the ends: the left end cut square, no date */
+  cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
+  cx.beginPath(); [RX0, RX2].forEach(x => { cx.moveTo(x, RY0 - 8); cx.lineTo(x, RY0 - 2); }); cx.stroke();
+
+  /* ---- the locator: a small relief plate, the state in the house conic -------------------- */
+  const proj = AKGeo.alaskaProjection(ak, [[96, 1096], [396, 1276]]);
+  const path = d3.geoPath(proj, cx);
+  cx.save(); cx.shadowColor = 'rgba(3,8,14,0.8)'; cx.shadowBlur = 16; cx.shadowOffsetX = 6; cx.shadowOffsetY = 8;
+  cx.beginPath(); path(ak); cx.fillStyle = PAL.elev2; cx.fill(); cx.restore();
+  cx.save(); cx.beginPath(); path(ak); cx.clip();
+  cx.translate(-1.2, -1.2); cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(191,234,242,0.6)'; cx.lineWidth = 1.6; cx.stroke(); cx.restore();
+  cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(159,176,187,0.35)'; cx.lineWidth = 0.6; cx.stroke();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
+
+  /* ---- the three places, from the gazetteer, with leaders to their labels ------------------ */
+  const places = [
+    { n: 'Fairbanks', lab: 'FAIRBANKS', dx: 26, dy: -34, anchor: 'left' },
+    { n: 'Sitka', lab: 'SITKA', dx: -26, dy: 24, anchor: 'right' },
+    { n: 'Petersburg', lab: 'PETERSBURG', dx: 30, dy: -30, anchor: 'left' }
+  ];
+  window.__akLeaders = [];
+  places.forEach(p => {
+    const xy = AKGeo.place(proj, gaz, p.n, p.lab);
+    const lx = xy[0] + p.dx, ly = xy[1] + p.dy;
+    const el = document.createElement('div');
+    el.className = 't mono map'; el.textContent = p.lab;
+    document.body.appendChild(el);
+    const w = el.getBoundingClientRect().width;
+    const left = p.anchor === 'left' ? lx : lx - w;
+    el.style.left = left + 'px'; el.style.top = (ly - 14) + 'px';
+    const from = [p.anchor === 'left' ? lx - 2 : lx + 2, ly];
+    cx.strokeStyle = 'rgba(244,248,255,0.6)'; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(xy[0], xy[1]); cx.stroke();
+    cx.fillStyle = PAL.snow; cx.beginPath(); cx.arc(xy[0], xy[1], 3, 0, Math.PI * 2); cx.fill();
+    window.__akLeaders.push({ target: p.n + ' from the gazetteer', at: [xy[0], xy[1]], to: [xy[0], xy[1]], from, label: p.lab });
+  });
+
+  window.__akAssert = [
+    { what: "Petersburg's end left of Fairbanks' end by nine months", expect: 9 * MO, actual: FBX_END - PBG_END, tol: 1, unit: "px" },
+    { what: "Sitka's ruler, twelve months solid", expect: 456, actual: RX1 - RX0, tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the Fairbanks volume, lit top and front", rect: [Math.round(HEAR + 240), 686, 360, 54] },
+    { what: "Sitka's loose ruler on the bench", rect: [RX0 + 20, RY0, 400, RH] },
+    { what: "the 25th cube above the hearing ring", rect: [Math.round(qx - 4), Math.round(qy - d2 - 4), Q + 24, Q + 24] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

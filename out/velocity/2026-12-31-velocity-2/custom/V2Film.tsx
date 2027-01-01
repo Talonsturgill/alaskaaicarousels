@@ -59,10 +59,10 @@ const HOUSES = (() => {
 })();
 const HUB: [number, number] = [430, 590];
 const DEST = [
-  {p: [610, 455] as [number, number], route: [[430, 590], [520, 560], [610, 455]] as [number, number][], cut: true, icon: 'cross'},
+  {p: [640, 430] as [number, number], route: [[430, 590], [560, 520], [640, 430]] as [number, number][], cut: true, icon: 'cross'},
   {p: [170, 700] as [number, number], route: [[430, 590], [300, 640], [170, 700]] as [number, number][], cut: false, icon: 'book'},
   {p: [700, 705] as [number, number], route: [[430, 590], [560, 665], [700, 705]] as [number, number][], cut: false, icon: 'store'},
-  {p: [845, 610] as [number, number], route: [[430, 590], [640, 600], [845, 610]] as [number, number][], cut: false, icon: 'plane'},
+  {p: [800, 700] as [number, number], route: [[430, 590], [640, 640], [800, 700]] as [number, number][], cut: false, icon: 'plane'},
 ];
 const routeLen = (r: [number, number][]) => r.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - r[i][0], p[1] - r[i][1]), 0);
 
@@ -103,7 +103,7 @@ const City: React.FC<CityProps> = ({flood, markers = 0, routes = 0, cutShow = 0,
       ))}
       <path d={riverPath} stroke={C.bank} strokeWidth={ww + 26} fill="none" strokeLinecap="round" opacity={0.9} />
       <path d={riverPath} stroke={C.water} strokeWidth={ww} fill="none" strokeLinecap="round" />
-      <path d={riverPath} stroke={C.flood} strokeWidth={Math.max(0, ww - 118)} fill="none" strokeLinecap="round" opacity={0.55} />
+      <path d={riverPath} stroke={C.flood} strokeWidth={Math.max(0, ww - 118)} fill="none" strokeLinecap="round" opacity={0.8} />
       {[0, 1, 2, 3, 4].map((i) => (
         <path key={i} d={riverPath} stroke="#a9c3d1" strokeWidth={2} fill="none" opacity={0.35}
               strokeDasharray="40 160" strokeDashoffset={-((t * 60 + i * 41) % 200)} transform={`translate(0 ${(i - 2) * 16})`} />
@@ -118,9 +118,9 @@ const City: React.FC<CityProps> = ({flood, markers = 0, routes = 0, cutShow = 0,
             {routes > 0 && <polyline points={pts} fill="none" stroke={C.ink} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round"
                                      strokeDasharray={`${L * k} ${L}`} opacity={0.7} />}
             {routes > 0 && <polyline points={pts} fill="none" stroke={col} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round"
-                                     strokeDasharray={d.cut ? `${L * k * 0.62} ${L}` : `${L * k} ${L}`} />}
+                                     strokeDasharray={d.cut ? `${L * k * 0.71} ${L}` : `${L * k} ${L}`} />}
             {d.cut && cutShow > 0 && (
-              <g transform={`translate(548 512) scale(${0.6 + 0.4 * cutShow})`} opacity={cutShow}>
+              <g transform={`translate(595 481) scale(${0.6 + 0.4 * cutShow})`} opacity={cutShow}>
                 <circle r={22} fill={C.red} stroke={C.ink} strokeWidth={3} />
                 <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" stroke={C.white} strokeWidth={5} strokeLinecap="round" />
               </g>
@@ -129,6 +129,7 @@ const City: React.FC<CityProps> = ({flood, markers = 0, routes = 0, cutShow = 0,
           </g>
         );
       })}
+      {markers > 0 && DEST.map((d, i) => <circle key={`r${i}`} cx={d.p[0]} cy={d.p[1]} r={30 + ((t * 30 + i * 11) % 24)} fill="none" stroke={C.white} strokeWidth={3} opacity={0.5 * markers * (1 - ((t * 30 + i * 11) % 24) / 24)} />)}
       {markers > 0 && <circle cx={HUB[0]} cy={HUB[1]} r={14 * clamp01(markers * 2)} fill={C.amber} stroke={C.ink} strokeWidth={3} />}
     </g>
   );
@@ -140,10 +141,10 @@ const Paper: React.FC<{fan: number; lift: number}> = ({fan, lift}) => (
   <g>
     {Array.from({length: 10}, (_, i) => {
       const j = 9 - i; // j = 0 is the top page
-      const rot = fan * (4.5 - j) * 5.2;
+      const rot = fan * (4.5 - j) * 3.6;
       const up = j < 3 ? lift * (1 - j * 0.18) : 0;
       return (
-        <g key={i} transform={`translate(0 ${-up * 900}) rotate(${rot + up * (j + 1) * 14} 540 990)`} opacity={j < 3 ? 1 - clamp01(up * 2.2) : 1}>
+        <g key={i} transform={`translate(0 ${-up * 900}) rotate(${rot + up * (j + 1) * 14} 540 990)`} opacity={j < 3 ? 1 - clamp01(up * 5) : 1}>
           <rect x={290} y={340} width={500} height={650} rx={6} fill={C.paper} stroke="#b9b09c" strokeWidth={2} />
           {j === 0 ? (
             <g>
@@ -240,7 +241,7 @@ const houseSplats = (n: number, seed: number) =>
     return {x, y, c, rx: 0.05 + rnd(i, seed + 5) * 0.09, ry: 0.025 + rnd(i, seed + 6) * 0.045, a: rnd(i, seed + 7) * 180, d: rnd(i, seed + 8)};
   });
 const SPL = houseSplats(260, 11);
-const Splats: React.FC<{cx: number; cy: number; s: number; k: number; op?: number}> = ({cx, cy, s, k, op = 0.75}) => (
+const Splats: React.FC<{cx: number; cy: number; s: number; k: number; op?: number; t?: number}> = ({cx, cy, s, k, op = 0.75, t = 0}) => (
   <g>
     {SPL.map((p, i) => {
       const kk = EASE.decel(clamp01(k * 1.6 - p.d * 0.6));
@@ -248,7 +249,7 @@ const Splats: React.FC<{cx: number; cy: number; s: number; k: number; op?: numbe
       const px = cx + p.x * s;
       const py = cy + p.y * s;
       return (
-        <ellipse key={i} cx={px} cy={py} rx={p.rx * s * kk} ry={p.ry * s * kk} transform={`rotate(${p.a} ${px} ${py})`}
+        <ellipse key={i} cx={px} cy={py} rx={p.rx * s * kk} ry={p.ry * s * kk} transform={`rotate(${p.a + Math.sin(t * 2.2 + i) * 9} ${px} ${py})`}
                  fill={SPLAT_COL[p.c]} opacity={op} />
       );
     })}
@@ -257,22 +258,26 @@ const Splats: React.FC<{cx: number; cy: number; s: number; k: number; op?: numbe
 
 // ---------------------------------------------------------------- the player (over the shoulder)
 const Player: React.FC<{hx: number; hy: number; s: number; reach: number; handTo: [number, number]}> = ({hx, hy, s, reach, handTo}) => {
-  const sh: [number, number] = [hx - 150 * s, hy + 150 * s];
-  const rest: [number, number] = [hx - 260 * s, hy + 330 * s];
+  const sh: [number, number] = [hx - 175 * s, hy + 150 * s];
+  const rest: [number, number] = [hx - 230 * s, hy + 330 * s];
   const hand: [number, number] = [lerp(rest[0], handTo[0], reach), lerp(rest[1], handTo[1], reach)];
-  const elb: [number, number] = [lerp(sh[0], hand[0], 0.5) + 60 * s, lerp(sh[1], hand[1], 0.5) + 70 * s];
+  const elb: [number, number] = [lerp(sh[0], hand[0], 0.5) + 70 * s, lerp(sh[1], hand[1], 0.5) + 60 * s];
   return (
     <g>
-      <path d={`M ${hx - 330 * s} ${H} C ${hx - 300 * s} ${hy + 150 * s}, ${hx + 300 * s} ${hy + 150 * s}, ${hx + 360 * s} ${H} Z`} fill="#8e3b2e" />
-      <path d={`M ${hx - 250 * s} ${hy + 190 * s} Q ${hx} ${hy + 120 * s} ${hx + 260 * s} ${hy + 190 * s}`} stroke="#d8c7a4" strokeWidth={46 * s} fill="none" strokeLinecap="round" />
-      <path d={`M ${hx - 250 * s} ${hy + 190 * s} Q ${hx} ${hy + 120 * s} ${hx + 260 * s} ${hy + 190 * s}`} stroke="#b8a580" strokeWidth={46 * s} fill="none" strokeLinecap="round" strokeDasharray="6 10" opacity={0.6} />
-      <ellipse cx={hx} cy={hy} rx={98 * s} ry={112 * s} fill="#2b2119" />
-      <path d={`M ${hx - 92 * s} ${hy - 10 * s} Q ${hx - 40 * s} ${hy - 120 * s} ${hx + 60 * s} ${hy - 100 * s}`} stroke="#4a3626" strokeWidth={10 * s} fill="none" opacity={0.8} />
-      <ellipse cx={hx - 96 * s} cy={hy + 14 * s} rx={16 * s} ry={26 * s} fill="#b07a52" />
-      <path d={`M ${sh[0]} ${sh[1]} Q ${elb[0]} ${elb[1]} ${hand[0]} ${hand[1]}`} stroke="#7e3327" strokeWidth={74 * s} fill="none" strokeLinecap="round" />
-      <path d={`M ${sh[0]} ${sh[1]} Q ${elb[0]} ${elb[1]} ${hand[0]} ${hand[1]}`} stroke="#8e3b2e" strokeWidth={58 * s} fill="none" strokeLinecap="round" />
-      <circle cx={hand[0]} cy={hand[1]} r={30 * s} fill="#b07a52" stroke="#5b3b26" strokeWidth={3} />
-      <path d={`M ${hand[0] - 6 * s} ${hand[1] - 22 * s} L ${hand[0] - 14 * s} ${hand[1] - 58 * s}`} stroke="#b07a52" strokeWidth={18 * s} strokeLinecap="round" />
+      <path d={`M ${hx - 310 * s} ${H} L ${hx - 305 * s} ${hy + 290 * s} Q ${hx - 290 * s} ${hy + 110 * s} ${hx} ${hy + 95 * s} Q ${hx + 290 * s} ${hy + 110 * s} ${hx + 305 * s} ${hy + 290 * s} L ${hx + 310 * s} ${H} Z`} fill="#8e3b2e" />
+      <path d={`M ${hx + 40 * s} ${hy + 140 * s} Q ${hx + 60 * s} ${hy + 300 * s} ${hx + 50 * s} ${H}`} stroke="#6f2c22" strokeWidth={6 * s} fill="none" />
+      <ellipse cx={hx} cy={hy + 100 * s} rx={150 * s} ry={48 * s} fill="none" stroke="#d8c7a4" strokeWidth={44 * s} />
+      <ellipse cx={hx} cy={hy + 100 * s} rx={150 * s} ry={48 * s} fill="none" stroke="#a8946e" strokeWidth={44 * s} strokeDasharray={`${5 * s} ${9 * s}`} opacity={0.7} />
+      <ellipse cx={hx} cy={hy} rx={92 * s} ry={106 * s} fill="#2b2119" />
+      <ellipse cx={hx + 8 * s} cy={hy - 96 * s} rx={38 * s} ry={30 * s} fill="#2b2119" />
+      <path d={`M ${hx - 80 * s} ${hy - 20 * s} Q ${hx - 40 * s} ${hy - 100 * s} ${hx + 50 * s} ${hy - 96 * s}`} stroke="#4a3626" strokeWidth={8 * s} fill="none" opacity={0.9} />
+      <path d={`M ${hx - 60 * s} ${hy + 30 * s} Q ${hx} ${hy - 40 * s} ${hx + 70 * s} ${hy + 20 * s}`} stroke="#3c2c20" strokeWidth={6 * s} fill="none" opacity={0.8} />
+      <ellipse cx={hx - 90 * s} cy={hy + 8 * s} rx={15 * s} ry={24 * s} fill="#b07a52" />
+      <path d={`M ${sh[0]} ${sh[1]} Q ${elb[0]} ${elb[1]} ${hand[0]} ${hand[1]}`} stroke="#6f2c22" strokeWidth={80 * s} fill="none" strokeLinecap="round" />
+      <path d={`M ${sh[0]} ${sh[1]} Q ${elb[0]} ${elb[1]} ${hand[0]} ${hand[1]}`} stroke="#8e3b2e" strokeWidth={64 * s} fill="none" strokeLinecap="round" />
+      <circle cx={hand[0] + 10 * s} cy={hand[1] + 18 * s} r={30 * s} fill="#d8c7a4" />
+      <ellipse cx={hand[0]} cy={hand[1]} rx={26 * s} ry={30 * s} fill="#b07a52" stroke="#5b3b26" strokeWidth={3} />
+      <path d={`M ${hand[0] - 8 * s} ${hand[1] - 20 * s} L ${hand[0] - 12 * s} ${hand[1] - 50 * s}`} stroke="#b07a52" strokeWidth={17 * s} strokeLinecap="round" />
     </g>
   );
 };
@@ -309,7 +314,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     const end = from + dur;
     const settle = last ? io(t, end - 0.62, 0.55) : 1; // the loop back to frame 0
     const fan = last ? 0 : ez(t, wt('l1', 'pages') - 0.15, 0.45);
-    const flood = last ? lerp(0.62, 0, settle) : 0;
+    const flood = last ? lerp(0.95, 0, settle) : 0;
     const markers = last ? ez(t, wt('l6', 'destinations') - 0.1, 0.5) * (1 - settle) : 0;
     const routes = last ? io(t, wt('l6', 'reachable') - 0.35, 0.8) * (1 - settle) : 0;
     const cutShow = last ? ez(t, wt('l6', 'reachable') + 0.35, 0.3) * (1 - settle) : 0;
@@ -320,14 +325,14 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
       <>
         <Bg />
         <CityAt flood={flood} markers={markers} routes={routes} cutShow={cutShow} t={t} />
+        <Label x={650} y={650} lines={['CUT OFF']} k={tag} size={50} color={C.red} />
         <rect x={0} y={0} width={W} height={H} fill={C.night} opacity={dim} />
         {settle > 0 && (
-          <g transform={`translate(0 ${(1 - settle) * -1300})`}>
+          <g transform={`translate(${540 - 540 * (1.25 - 0.25 * settle)} ${665 - 665 * (1.25 - 0.25 * settle)}) scale(${1.25 - 0.25 * settle})`} opacity={last ? clamp01(settle * 1.6) : 1}>
             <Paper fan={fan} lift={0} />
           </g>
         )}
         <Label x={540} y={1060} lines={['10 PAGES']} k={tenK} size={60} color={C.amber} anchor="middle" />
-        <Label x={660} y={380} lines={['CUT OFF']} k={tag} size={50} color={C.red} />
       </>
     );
   } else if (id === 's1-b') {
@@ -461,7 +466,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <>
         <Bg a="#1a2436" b="#0b111c" />
-        <Splats cx={540} cy={660} s={s} k={k} />
+        <Splats cx={540} cy={660} s={s} k={k} t={t} />
       </>
     );
   } else if (id === 's3-a') {
@@ -473,8 +478,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={0} y={900} width={W} height={400} fill={C.soil} />
         <rect x={0} y={1000} width={W} height={300} fill={C.perma} opacity={0.5} />
         <rect x={0} y={880} width={W} height={24} fill={C.tundra} />
-        {[250, 540, 830].map((x, i) => (
-          <Splats key={i} cx={x} cy={800} s={120} k={1} op={0.8} />
+        {[200, 540, 880].map((x, i) => (
+          <Splats key={i} cx={x} cy={745} s={150} k={1} op={0.85} t={t + i} />
         ))}
         <rect x={0} y={lvl} width={W} height={1300 - lvl} fill={C.flood} opacity={0.55} />
         <line x1={0} y1={lvl} x2={W} y2={lvl} stroke="#d7ecf7" strokeWidth={4} />
@@ -489,7 +494,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         <Bg a="#121c2e" b="#070b13" />
         <g transform={`translate(${-gap} 0)`}>
           <rect x={90} y={420} width={440} height={520} rx={16} fill="#1d2a40" stroke="#c9d1dc" strokeWidth={4} />
-          <Splats cx={310} cy={690} s={150} k={1} />
+          <Splats cx={310} cy={690} s={150} k={1} t={t} />
         </g>
         <g transform={`translate(${gap} 0)`}>
           <rect x={550} y={420} width={440} height={520} rx={16} fill="#1d2a40" stroke="#c9d1dc" strokeWidth={4} />
@@ -551,7 +556,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
           const x = 135 + i * 210;
           const on = i === 0 ? lit : 0;
           return (
-            <g key={i} transform={`translate(0 ${(1 - k) * -700})`}>
+            <g key={i} transform={`translate(0 ${(1 - k) * -700 + Math.sin(t * 3 + i * 1.3) * 5})`}>
               <rect x={x} y={560} width={180} height={240} rx={18} fill={C.amber} stroke="#c9d1dc" strokeWidth={4} />
               <rect x={x} y={560} width={180} height={240} rx={18} fill="#24324a" opacity={1 - on} />
               {Array.from({length: i + 1}, (_, d) => (
@@ -662,7 +667,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     } else {
       const close = id === 's6-a';
       const reach = close ? 0 : io(t, wt('l5', 'sets') - 0.3, 0.45);
-      const handTo: [number, number] = t < tw - 0.05 ? [300, 810] : [530, 810];
+      const handTo: [number, number] = t < tw - 0.05 ? [300, 790] : [530, 790];
       const lean = close ? io(t, wt('l6', 'learns') - 0.25, 0.5) : 0;
       const sc = close ? 1.22 + 0.06 * lean : 1.0;
       const lflood = ez(t, tfl + 0.05, 0.3);
@@ -671,19 +676,20 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         <>
           <Bg a="#24384a" b="#101a26" />
           <g transform={`translate(${540 - 540 * sc} ${620 - 620 * sc}) scale(${sc})`}>
-            <rect x={70} y={300} width={940} height={640} rx={26} fill="#0b0f16" />
-            <Browser x={100} y={330} w={880} h={580} k={1}>
-              <rect x={100} y={330} width={880} height={580} fill="#2c3b2f" />
+            <rect x={70} y={300} width={940} height={660} rx={26} fill="#0b0f16" />
+            <Browser x={100} y={330} w={880} h={600} k={1}>
+              <rect x={100} y={330} width={880} height={600} fill="#2c3b2f" />
               <g transform="translate(140 388) scale(0.88 0.5)"><City flood={flood} t={t} /></g>
-              <rect x={100} y={720} width={880} height={190} fill="#0d1626" opacity={0.92} />
-              <Dial x={300} y={800} v={vf} col={C.flood} />
-              <Dial x={530} y={800} v={vw} col={C.amber} />
+              <rect x={100} y={710} width={880} height={220} fill="#0d1626" opacity={0.94} />
+              <Dial x={300} y={775} v={vf} col={C.flood} />
+              <Dial x={530} y={775} v={vw} col={C.amber} />
             </Browser>
-            <rect x={0} y={960} width={W} height={360} fill="#3a2c22" />
-            <Player hx={close ? 770 : 820} hy={close ? 1040 - 60 * lean : 1090} s={close ? 0.95 : 0.85} reach={reach} handTo={handTo} />
+            <rect x={0} y={975} width={W} height={400} fill="#3a2c22" />
+            <rect x={0} y={975} width={W} height={10} fill="#4d3b2d" />
+            <Player hx={close ? 760 : 800} hy={close ? 1010 - 50 * lean : 1040} s={close ? 0.9 : 0.8} reach={reach} handTo={handTo} />
           </g>
-          {!close && <Label x={230} y={1000} lines={['FLOOD']} k={lflood} size={48} color={C.flood} />}
-          {!close && <Label x={470} y={1000} lines={['WARMING']} k={lwarm} size={48} color={C.amber} />}
+          {!close && <Label x={300} y={895} anchor="middle" lines={['FLOOD']} k={lflood} size={48} color={C.flood} />}
+          {!close && <Label x={530} y={895} anchor="middle" lines={['WARMING']} k={lwarm} size={48} color={C.amber} />}
         </>
       );
     }

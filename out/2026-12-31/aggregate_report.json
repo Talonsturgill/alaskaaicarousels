@@ -1,0 +1,151 @@
+{
+  "run_dir": "out/2026-12-31",
+  "render_report": "out/2026-12-31/render/render_report.json",
+  "aggregates_file": "out/2026-12-31/aggregates.json",
+  "detected": 15,
+  "declared": 0,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "count",
+      "fragment": "24 WRITTEN COMMENTS",
+      "at": 0,
+      "text": "24 WRITTEN COMMENTS",
+      "n": 24,
+      "subject": "written comments"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "six attachments",
+      "at": 187,
+      "text": "The Assembly introduced Ordinance 2026-42 in revised form December 17th. The borough posted the January 7th Committee of the Whole packet December 31st, with the ordinance as item 4c and six attachments. The public hearing is January 14th.",
+      "n": 6,
+      "subject": "attachments"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "ten months",
+      "at": 209,
+      "text": "Large scale means 5 MW or more of peak electrical demand, or more than 40,000 square feet of gross floor area. The revision runs the moratorium through June 30th, 2028, not December 31st, 2027. The study gets ten months, not six.",
+      "n": 10,
+      "unit": "months"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "40,000 SQ FT GROSS",
+      "at": 0,
+      "text": "40,000 SQ FT GROSS",
+      "n": 40000,
+      "subject": "sq ft gross"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "TEN MONTHS",
+      "at": 17,
+      "text": "STUDY DUE WITHIN TEN MONTHS, FIRST DRAFT SIX",
+      "n": 10,
+      "unit": "months"
+    },
+    {
+      "slide": 5,
+      "kind": "ratio",
+      "fragment": "23 of 24",
+      "at": 0,
+      "text": "23 of 24.",
+      "n": 23,
+      "of": 24
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "24 written public comments",
+      "at": 14,
+      "text": "Staff counted 24 written public comments. 23 supported the moratorium or opposed data centers. One opposed the moratorium. That count is from the staff presentation, before the January 14th hearing.",
+      "n": 24,
+      "subject": "written public comments"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "Two more towns",
+      "at": 0,
+      "text": "Two more towns, the same question.",
+      "n": 2,
+      "subject": "more towns"
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "six month",
+      "at": 213,
+      "text": "Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.",
+      "n": 6,
+      "unit": "month"
+    },
+    {
+      "slide": 6,
+      "kind": "span",
+      "fragment": "5 to 2",
+      "at": 34,
+      "text": "Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.",
+      "from_n": 5,
+      "to_n": 2
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "ONE YEAR",
+      "at": 0,
+      "text": "ONE YEAR, PLUS AN OPTIONAL SIX MONTHS, PER KCAW",
+      "n": 1,
+      "unit": "year"
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "SIX MONTHS",
+      "at": 27,
+      "text": "ONE YEAR, PLUS AN OPTIONAL SIX MONTHS, PER KCAW",
+      "n": 6,
+      "unit": "months"
+    },
+    {
+      "slide": 7,
+      "kind": "duration",
+      "fragment": "ten months",
+      "at": 11,
+      "text": "due within ten months of taking effect",
+      "n": 10,
+      "unit": "months"
+    },
+    {
+      "slide": 7,
+      "kind": "span",
+      "fragment": "11 to 0",
+      "at": 0,
+      "text": "11 to 0 to recommend approval",
+      "from_n": 11,
+      "to_n": 0
+    },
+    {
+      "slide": 7,
+      "kind": "ratio",
+      "fragment": "23 of 24",
+      "at": 0,
+      "text": "23 of 24 supported the moratorium or opposed data centers",
+      "n": 23,
+      "of": 24
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [
+    "DECLARATION: 15 aggregate assertion(s) are printed on the slides but out/2026-12-31/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  ],
+  "warns": [],
+  "verdict": "FAIL"
+}

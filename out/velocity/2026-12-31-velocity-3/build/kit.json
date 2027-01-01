@@ -1,0 +1,317 @@
+{
+ "scenes": {
+  "air": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "es1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es11b",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es12",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es13",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "es1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "half"
+     }
+    },
+    {
+     "prop": "es2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "resolved"
+     }
+    },
+    {
+     "prop": "es3",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "says"
+     }
+    },
+    {
+     "prop": "es4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "moved"
+     }
+    },
+    {
+     "prop": "es5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "pounds"
+     }
+    },
+    {
+     "prop": "es6",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "within"
+     }
+    },
+    {
+     "prop": "es7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "pilots"
+     }
+    },
+    {
+     "prop": "es8",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "fly"
+     }
+    },
+    {
+     "prop": "es9",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "route"
+     }
+    },
+    {
+     "prop": "es10",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "maintain"
+     }
+    },
+    {
+     "prop": "es11",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "repeat"
+     }
+    },
+    {
+     "prop": "es11b",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "sooner"
+     }
+    },
+    {
+     "prop": "es12",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "review"
+     }
+    },
+    {
+     "prop": "es13",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "final"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s2": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s3": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s4": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s5": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s6": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s7": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s8": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s9": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s10": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s11": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s11b": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s12": {
+   "scene": "air",
+   "component": "V3Air"
+  },
+  "s13": {
+   "scene": "air",
+   "component": "V3Air"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.35
+ }
+}

@@ -3,17 +3,17 @@
  "beats": [
   {
    "id": "b1",
-   "summary": "A ten page paper turns a Kuskokwim River city facing flooding into a game anyone can play.",
+   "summary": "In ten pages a flood-threatened Kuskokwim city becomes a game built for browser play.",
    "traces_to": [
     "C05",
     "C10",
-    "C01"
+    "C08"
    ],
    "link_to_next": "THEREFORE"
   },
   {
    "id": "b2",
-   "summary": "So an AI world model rebuilds the city from drone imagery as Gaussian splats.",
+   "summary": "So a world model rebuilds the city from drone imagery as Gaussian splats.",
    "traces_to": [
     "C06"
    ],
@@ -29,7 +29,7 @@
   },
   {
    "id": "b4",
-   "summary": "Still, the four part framework first encodes knowledge of the place under governance.",
+   "summary": "Still, the four part framework starts by capturing the place, then encoding knowledge under governance.",
    "traces_to": [
     "C09"
    ],
@@ -46,7 +46,7 @@
   },
   {
    "id": "b6",
-   "summary": "So the player learns whether key destinations across the city still remain reachable.",
+   "summary": "So the player learns whether key destinations still remain reachable as the dials move.",
    "traces_to": [
     "C11"
    ]
