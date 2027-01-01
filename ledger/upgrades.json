@@ -4525,6 +4525,57 @@
    "trigger": "No.148 handoffs: out/2026-12-29/room/handoff.md, handoff_plan3.md, handoff_plan4.md and the velocity-1 and -3 handoff_build.md and handoff_fix.md (refusal texts quoted in each); the sheet named `voice --film V.mp4 --silent` and a bare `--sheet`, and said round cap 3.",
    "verification": "Each line read against its source: video_kit.py voice() and argparse, reel_voice.py and motion_check.py argparse, director_room round_cap and ROUND_FLOORS, submit_notes NOTE_RULE and the FACT check, submit_animatic, cut and _best_cut, deck_reel film mode (take + 0.3 against the next start, last scene ends at length - 1.0) and square_filter (fw 1080 at h 1080), video_kit prep align and line_end_problems (LINE_END_TOL 0.15), film_preflight label FACT (digits only), voice_takes.run (voice_all into job/takes). agent-guard workflow sheet check, agent_guard --self-test 44/44, sound_check --self-test passed; machine_due reads 176 open, 0 repeat offenders.",
    "rollback": "git revert the upgrade(2026-12-29) commit"
+  },
+  {
+   "run_date": "2026-12-31",
+   "kind": "fix",
+   "commit": "30da77685",
+   "area": "engine",
+   "files": [
+    "video-kit/src/PlanFilm.tsx"
+   ],
+   "change": "The shared film kit's ILLUSTRATION tag renders at 48 px (box x 504 to 900, y 252 to 318) instead of 20 px, so every kit film meets the T5 on-screen type floor.",
+   "trigger": "No.149 velocity-2: the judge hard-failed the first cut (73) on T5 because the kit tag was drawn at 20 px.",
+   "verification": "The tag change was applied in the run checkout and the velocity worktree before the next renders; tests/kit_tag_verify.py (added in 505bb8316) holds the tag at 48 px inside the safe zone and matches PRODUCER_KIT.md, re-run in Phase 13.5 and passed.",
+   "rollback": "git revert 30da77685 (the commit also carries the AKORD slide module's pixel fixes, so revert only the PlanFilm.tsx hunk to keep those)"
+  },
+  {
+   "run_date": "2026-12-31",
+   "kind": "fix",
+   "commit": "505bb8316",
+   "area": "scripts",
+   "files": [
+    "tests/kit_tag_verify.py",
+    "scripts/frame_flicker.py",
+    "scripts/velocity.py",
+    "prompts/velocity_routine.md",
+    "knowledge/PRODUCER_KIT.md",
+    ".claude/agents/fact-checker.md",
+    ".github/workflows/upload-post-contract.yml",
+    "knowledge/MACHINE_QUEUE.md",
+    "ledger/instincts.json"
+   ],
+   "change": "A kit tag size test, a stale frame finder for multi-worker renders (scripts/frame_flicker.py, self-test in CI) and a velocity pick check that refuses a pick telling a list instead of one chain (D9), with PRODUCER_KIT corrected (tag box, notes file shape, one-worker renders, the music --key-at route) and the fact-checker told that agent and premortem are notes file keys.",
+   "trigger": "No.149 films: velocity-1's two-worker cut showed 90 stale every-other-frame hits, velocity-2 hard-failed T5 on the 20 px tag, a velocity pick read as a list (D9), and producers met note file and render refusals the sheet did not describe.",
+   "verification": "tests/kit_tag_verify.py passed; frame_flicker.py --self-test 0 failing (90 hits on the two-worker cut, 1 on the clean one); velocity.py --self-test 0 failing; CI on the run branch all green (12 workflows, Upload-Post contract included); re-run in Phase 13.5 and passed.",
+   "rollback": "git revert 505bb8316"
+  },
+  {
+   "run_date": "2026-12-31",
+   "kind": "fix",
+   "commit": "067d67816",
+   "area": "scripts",
+   "files": [
+    "scripts/motion_check.py",
+    "scripts/video_kit.py",
+    "scripts/director_room.py",
+    "scripts/reel_voice.py",
+    "knowledge/PRODUCER_KIT.md"
+   ],
+   "change": "motion_check fails a film that frame_flicker finds stale frames in, video_kit renders with one worker by default, director_room lifts a uniform per-note premortem and agent to the notes file and prints the file shape on a refusal, video_kit music takes a real ending that fits instead of the keyed drop, and reel_voice lint --film runs the preflight's one fact per sentence test before a take is paid.",
+   "trigger": "No.149 films: stale frames from a four-worker render reached a cut, producers' notes files were refused without the expected shape, a keyed music drop faded early (A9), and the preflight docked a plan for long sentences only after the voice was locked.",
+   "verification": "Each change has its own self-test: motion_check --self-test passed (a stale caption film fails), video_kit --self-test 34/34, director_room --self-test passed, reel_voice --selftest clean, tests/test_owner_rules.py OK; the full local test set (53 commands) was green in Phase 12 and CI was green on the run PR before the merge. No gate loosened.",
+   "rollback": "git revert 067d67816"
   }
  ],
  "scan_log": [
