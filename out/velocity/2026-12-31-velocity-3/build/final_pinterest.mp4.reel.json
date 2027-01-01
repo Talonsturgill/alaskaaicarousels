@@ -3,7 +3,7 @@
   "seconds": 27.6,
   "width": 1080,
   "height": 1920,
-  "film": "out/velocity/2026-12-31-velocity-3/build2/silent_f1.mp4",
+  "film": "out/velocity/2026-12-31-velocity-3/build2/silent_f2.mp4",
   "slides": 0,
   "starts": [
     0.15,
@@ -75,8 +75,8 @@
   "motion": {
     "seconds_sampled": 27.5,
     "samples": 55,
-    "mean_frame_change": 12.75,
-    "mean_change_after_pan_zoom": 13.23,
+    "mean_frame_change": 12.83,
+    "mean_change_after_pan_zoom": 13.3,
     "cuts": 11,
     "compositions": 11,
     "composition_seconds": [
@@ -94,7 +94,7 @@
     ],
     "dominant_share": 0.127,
     "live_motion_median": 0.0539,
-    "live_motion_mean": 0.0764,
+    "live_motion_mean": 0.0765,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
     "opening_first_second_motion": 0.1132,
@@ -112,5 +112,5 @@
   "square_path": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
   "voice_only_check": "pass",
   "voice_only_path": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
-  "sha256": "0b3efbdec92669ff6a027f78dc3403272dc3ddcb30958e7039884da909050448"
+  "sha256": "ab5bbd573359b133da6c51c45fe73fefd75585adf3d9bb1e233cdf1c8125231f"
 }

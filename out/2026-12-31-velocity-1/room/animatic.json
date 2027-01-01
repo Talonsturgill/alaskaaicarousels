@@ -1,10 +1,10 @@
 {
- "video": "out/velocity/2026-12-31-velocity-1/build/animatic_a2.mp4",
- "sha256": "bd330dd97d66f942ae3333b86affed1dc00f1d9768aa81cf95fa43d28a5f4209",
+ "video": "out/velocity/2026-12-31-velocity-1/build/animatic_c2.mp4",
+ "sha256": "80ecddf3c0d364b20b41f65344645428d5a9edb014f64d5ef39ef6a0044960c9",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/velocity/2026-12-31-velocity-1/build/animatic_a2.mp4",
+  "file": "out/velocity/2026-12-31-velocity-1/build/animatic_c2.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -56,17 +56,17 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/velocity/2026-12-31-velocity-1/build/animatic_a2.mp4",
+  "file": "out/velocity/2026-12-31-velocity-1/build/animatic_c2.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
    "seconds_sampled": 35.0,
    "samples": 70,
-   "mean_frame_change": 9.9,
-   "mean_change_after_pan_zoom": 10.39,
-   "cuts": 13,
-   "compositions": 13,
+   "mean_frame_change": 9.87,
+   "mean_change_after_pan_zoom": 10.38,
+   "cuts": 12,
+   "compositions": 12,
    "composition_seconds": [
     1.5,
     2.5,
@@ -78,17 +78,16 @@
     2.0,
     3.5,
     3.0,
-    2.5,
-    4.0,
+    6.5,
     4.0
    ],
-   "dominant_share": 0.114,
-   "live_motion_median": 0.0475,
-   "live_motion_mean": 0.0592,
+   "dominant_share": 0.186,
+   "live_motion_median": 0.0569,
+   "live_motion_mean": 0.0674,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.2272,
-   "opening_live_motion_median": 0.0953
+   "opening_first_second_motion": 0.0781,
+   "opening_live_motion_median": 0.0459
   },
   "thresholds": {
    "min_compositions": 3,
@@ -99,7 +98,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/velocity/2026-12-31-velocity-1/build/animatic_a2.mp4.sheet.jpg"
+  "contact_sheet": "out/velocity/2026-12-31-velocity-1/build/animatic_c2.mp4.sheet.jpg"
  },
  "duration_s": 34.9,
  "preflight": {
