@@ -150,8 +150,21 @@
       ],
       "note": "machine_due exit 1 (weekly pass January 3rd); in-run fixes 505bb8316 plus the five film-tool patches after the films were released; review 14 percent, over the 10 percent cap, named in the retro"
     },
-    "gmail": "pending",
-    "retro": "pending",
+    "gmail": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-31/gmail_draft_id.txt",
+        "out/2026-12-31/gmail_payload.json"
+      ],
+      "note": "draft r7619255183703221264, payload remote mode, to docket@alaskaaihq.com; id on main 3342cdacd"
+    },
+    "retro": {
+      "status": "done",
+      "artifacts": [
+        "ledger/upgrades.json",
+        "out/cost_final.json"
+      ]
+    },
     "view_scorecard": {
       "status": "done",
       "artifacts": [
@@ -161,9 +174,15 @@
       ]
     },
     "velocity": {
-      "status": "in_progress",
-      "worktree": "/home/user/velocity-worktree",
-      "note": "Phase 0 and 1 done, three editions picked (wildfire, Kuskokwim, Glacial Lake-Bench); script producers 1-2 and fact-checker 3 briefed"
+      "status": "done",
+      "note": "three editions published and recorded (PR #758)"
+    },
+    "weekly_roundup": {
+      "status": "done",
+      "artifacts": [
+        "roundups/2026-12-31-weekly/"
+      ],
+      "note": "film released at the review cap: 51, hard fails S2 D9 A9 T5; X not sent (slots held for the daily posts)"
     }
   },
   "deck_reel": {
@@ -184,5 +203,14 @@
     "art_before": 7,
     "note": "round 3 of 5; scorer 2 art 8 (from 7), total 8.39; craft version ships",
     "art_after": 8
-  }
+  },
+  "phase_3_6": {
+    "site_signoff": "PASS, 376 pages, 18 checks",
+    "gaswatch_live": "PASS, checked 2027-01-01T06:22:56Z, first audit WARN (late_post, CINGSA posted 05:42Z after the 00:48Z collection); dispatched gaswatch.yml on main (run 53099535363, success), Pages redeployed (run 53099728330), re-audit PASS",
+    "gaswatch_pagecheck": "PASS, read 2026-12-31, 149 days on record, chart present",
+    "cron_health": "PASS, 9 scheduled workflows checked, no repairs needed",
+    "site_fixes": "none needed; desktop and phone look at home, docket, gas-watch and the two docket pages updated tonight found no overflow, overlap or script errors"
+  },
+  "gmail_draft_id": "r7619255183703221264",
+  "status": "complete"
 }
