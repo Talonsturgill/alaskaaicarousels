@@ -1,32 +1,26 @@
 [
  {
-  "at_s": 0.581,
-  "what": "meter settles pop",
-  "kind": "pop",
-  "gain_db": -26.0
- },
- {
-  "at_s": 3.814,
-  "what": "resolved check tick",
-  "kind": "tick",
-  "gain_db": -26.0
- },
- {
-  "at_s": 8.841,
+  "at_s": 4.525,
   "what": "total stamp",
-  "kind": "stamp",
+  "kind": "hit",
   "gain_db": -26.0
  },
  {
-  "at_s": 23.203,
-  "what": "match beep",
+  "at_s": 11.55,
+  "what": "flag pin beep",
   "kind": "beep",
   "gain_db": -26.0
  },
  {
-  "at_s": 28.03,
+  "at_s": 15.205,
+  "what": "flag docks tick",
+  "kind": "tick",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 23.665,
   "what": "decision stamp",
   "kind": "stamp",
-  "gain_db": -24.0
+  "gain_db": -26.0
  }
 ]

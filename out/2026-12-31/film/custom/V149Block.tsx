@@ -28,7 +28,7 @@ const BIRCH_T = '#F1E4CC';
 const SPRUCE = '#2F5E55';
 const SPRUCE_T = '#3F7A6E';
 const RED = '#F0563A';
-const STAMP = '#9E1F16'; // stamp ink dark enough for 4.5 to 1 on the paper
+const STAMP = '#8A1A12'; // stamp ink dark enough for 4.5 to 1 on the paper
 const FIX = '#46545F';
 const SANS = "Inter, 'Helvetica Neue', Arial, sans-serif";
 
@@ -511,7 +511,7 @@ const S4: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from,
             <text transform="translate(54 30) rotate(90)" fontFamily={MONO} fontWeight={700} fontSize={48} fill={G0}>REVISED</text>
           </g>
           <g transform={`rotate(-9 460 940) translate(460 940) scale(${stampS}) translate(-460 -940)`} opacity={ks}>
-            <rect x={230} y={880} width={460} height={116} rx={10} fill="none" stroke={STAMP} strokeWidth={9} />
+            <rect x={230} y={880} width={460} height={116} rx={10} fill="#EEF3F8" fillOpacity={0.92} stroke={STAMP} strokeWidth={9} />
             <text x={460} y={962} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={STAMP}>INTRODUCED</text>
           </g>
         </g>
@@ -876,7 +876,7 @@ const S11b: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, fro
         {page(560, 600, 3, 'sk')}
         {/* the Fairbanks page carries the stamp it got on December 17th */}
         <g transform="rotate(-12 290 900)">
-          <rect x={136} y={860} width={308} height={84} rx={8} fill="none" stroke={STAMP} strokeWidth={6} />
+          <rect x={136} y={860} width={308} height={84} rx={8} fill="#EEF3F8" fillOpacity={0.92} stroke={STAMP} strokeWidth={6} />
           <text x={290} y={918} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill={STAMP}>INTRODUCED</text>
         </g>
         {/* Sitka's stamp strikes on "reading", its border dashed: a first vote, not the last */}

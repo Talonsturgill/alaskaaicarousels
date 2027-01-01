@@ -530,7 +530,6 @@ const Mechanic: React.FC<{x: number; y: number; light: [number, number]; sheet: 
   return (
     <g>
       {/* far arm holds the sheet low */}
-      <Arm sx={shL[0]} sy={shL[1]} hx={sheet[0]} hy={sheet[1]} l1={120 * s} l2={115 * s} bend={-1} w={34 * s} gs={s} />
       <g transform={`translate(${sheet[0]} ${sheet[1]}) rotate(-8)`}>
         <rect x={-20} y={-10} width={130} height={170} rx={8} fill="#5a4330" />
         <rect x={-12} y={0} width={114} height={150} rx={4} fill={PAPER} />
@@ -538,6 +537,7 @@ const Mechanic: React.FC<{x: number; y: number; light: [number, number]; sheet: 
         <rect x={0} y={50} width={80} height={8} fill="#9aa3ac" />
         <rect x={0} y={80} width={70} height={8} fill="#9aa3ac" />
       </g>
+      <Arm sx={shL[0]} sy={shL[1]} hx={sheet[0]} hy={sheet[1]} l1={120 * s} l2={115 * s} bend={1} w={34 * s} gs={s} />
       {/* legs: crouched, one knee down */}
       <path d={`M ${x - 40 * s} ${y - 40 * s} L ${x + 80 * s} ${y + 30 * s} L ${x + 70 * s} ${y + 150 * s}`} fill="none" stroke="#263240" strokeWidth={46 * s} strokeLinecap="round" strokeLinejoin="round" />
       <path d={`M ${x - 30 * s} ${y - 30 * s} L ${x - 60 * s} ${y + 120 * s} L ${x - 160 * s} ${y + 140 * s}`} fill="none" stroke="#1f2935" strokeWidth={46 * s} strokeLinecap="round" strokeLinejoin="round" />
@@ -582,7 +582,7 @@ const S8: React.FC<Ctx> = ({f, film, from, end}) => {
         <path d={`M ${hand[0] + Math.cos(ang) * 40} ${hand[1] + Math.sin(ang) * 40} L ${tgt[0] + 60} ${tgt[1] - 70} L ${tgt[0] + 60} ${tgt[1] + 70} Z`} fill="#fff6c8" opacity={0.28} />
         <circle cx={tgt[0]} cy={tgt[1]} r={70} fill="#fff6c8" opacity={0.35} filter="url(#c3glow)" />
       </g>
-      <Mechanic x={mx} y={my} s={s} light={hand} sheet={[mx - 10 * s, my - 90 * s]} />
+      <Mechanic x={mx} y={my} s={s} light={hand} sheet={[mx - 165 * s, my - 120 * s]} />
       {/* the flashlight in her glove */}
       <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${(ang * 180) / Math.PI})`}>
         <rect x={-6} y={-13} width={70} height={26} rx={8} fill="#2a2f35" />

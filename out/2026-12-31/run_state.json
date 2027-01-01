@@ -122,14 +122,25 @@
       "note": "vector PDF 5.78 MB, 8 slides"
     },
     "scoring": {
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "out/2026-12-31/score_report.json",
         "out/2026-12-31/reviews/score_r1.json"
       ],
-      "note": "round 1 8.23 (art 7), craft cycle applied, rescore owed"
+      "note": "round 1 8.23 (art 7); craft cycle; scorer 2 8.39 (art 8), threshold 8.0 at 3 rounds, no hard fails"
     },
-    "ship": "pending",
+    "ship": {
+      "status": "in_progress",
+      "artifacts": [
+        "runs/2026-12-31/",
+        "docs/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/captions.json"
+      ],
+      "note": "archived, webp + og, pdf shrunk 14 percent, site_build 2026-12-31 fresh, gate_status --require 0; PR open; deck Reel and social delivery owed; docket_alerts and prune_runs deferred (publish nothing until the Reel)"
+    },
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending",
@@ -163,6 +174,7 @@
       1
     ],
     "art_before": 7,
-    "note": "round 3 of 5; scorer 2 owed (briefs/10-3-scorer-2.md); pre-cycle renders kept in the scratchpad 'before' copy and in git (commit 0c3e6474b)"
+    "note": "round 3 of 5; scorer 2 art 8 (from 7), total 8.39; craft version ships",
+    "art_after": 8
   }
 }
