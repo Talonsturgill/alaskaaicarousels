@@ -1,4 +1,4 @@
-Generated from source on 2026-12-17, with the refusals producers met since added by each run's Phase 12 (last 2026-12-29, each checked against the script it names). If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
+Generated from source on 2026-12-17, with the refusals producers met since added by each run's Phase 12 (last 2026-12-31, each checked against the script it names). If a gate refuses something this sheet allows, the gate is right: report the refusal text in handoff.md.
 
 # PRODUCER_KIT
 
@@ -92,9 +92,9 @@ FPS 30. | Subcommand | Args | Does |
 | `install` | `--engine <clone>/video-engine [--custom DIR]` | Copies `video-kit/src` to `<engine>/src/kit`, keeps every file already in `src/kit/custom` that the kit itself does not ship, copies `DIR/*.tsx` and `DIR/*.ts` (not index.ts), rewrites `custom/index.ts`, writes `src/kit-index.ts`. Refuses an engine without `src/lib/lighting.tsx`. Never touches Root.tsx. |
 | `prep` | `--plan P --kit K --copy C --out film.json` | Voices (exit 5 budget, 3 no voice), checks, writes film.json `{plan, kit, timing{lines[{line_id,start_s,end_s,words[{w,s,e}]}]}, visemes, loudness, starts}`. Kit comes from `--kit`, else `plan.kit`. |
 | `timing` | `--film film.json` | Prints the line and word times. |
-| `still` | `--engine E --film F --frames 0,90 --out DIR` | Writes `fNNNN.png` and `index.json`. |
+| `still` | `--engine E --film F --frames 0,90 --out DIR` | Writes `fNNNN.png` and `index.json`. Put the engine path in a shell variable (`E=<clone>/video-engine`, then `--engine "$E"`): the literal path inside a longer command tripped the source-read hook (December 31st). When a custom file breaks, this and render only say the plan can't render: run `npx remotion still ... --log=verbose` in the engine to see why. |
 | `index` | `--dir DIR [--film F]` | Indexes stills. |
-| `render` | `--engine E --film F --out V.mp4 [--concurrency 4]` | Muted h264, crf 18. |
+| `render` | `--engine E --film F --out V.mp4 [--concurrency 1]` | Muted h264, crf 18. One worker is the default (since December 31st): never raise it for a cut that ships. On December 31st two workers on the shared engine left every other frame from 995 on holding the last caption card (velocity-1), and `python3 scripts/frame_flicker.py V.mp4` found 90 stale frames where the one-worker render had 0. motion_check now runs frame_flicker on every video and fails a film with more than 5 stale frames. |
 | `voice` | `--film film.json --silent silent.mp4 --copy C --out OUT --lane L --edition E [--no-log] [--square-out SQ.mp4] [--square-window Y:H] [--voice-only-out VO.mp4]` | `--film` is prep's film.json (it reads `starts` and the plan), `--silent` is the silent render. Runs deck_reel `--film` with the plan's line starts and sfx (`sfx_kit.events_from_plan`). `--no-log` only for animatics. |
 | `music` | `--plan P --edition E [--lane velocity] [--voice voice_timing.json] [--no-log]` | Picks and logs a track, rewrites plan.music, snaps cuts with `--voice`. |
 
@@ -191,7 +191,7 @@ Writes animatic.json, moves to room.
 
 ### notes (reviewers write them, for reference)
 
-Each note has `premortem`, `agent`, rubric ids, `where` and `evidence`. A note's `rubric` must be one id the room knows, or the whole file is refused: a playbook id (a letter H, S, P, C, M, R, A, T, L or D and its number, such as H2, P4, T4, D2), FACT, LAW<n>, HOUSE, or a rubric key from the table below (hook_test, pace_pause...). "detector 2" is read as D2 and "P2 (clarity)" as P2; a word such as "clarity" or a critic's own numbering (c2, c14) is refused. The fact-checker's notes must each carry `rubric: "FACT"`, or the file is refused ("the fact checker's notes are FACT flags only"). On the first look, if every reviewer returns zero notes, the critics rerun with `strict: true` (suspicious agreement).
+The file is `{"agent": "<role>", "premortem": "...", "notes": [...]}`: `agent` and `premortem` sit at the top of the file beside `notes`, never inside a note (December 31st: briefs that put them in each note got the fact-checker's file refused twice, "each reviewer writes a premortem first"). Since then, when every note carries the same `premortem` and `agent` and the file has none, the room lifts them to the file, and notes that disagree are refused with the file shape printed. Each note has `id`, `rubric`, `where`, `evidence` and `note`. A note's `rubric` must be one id the room knows, or the whole file is refused: a playbook id (a letter H, S, P, C, M, R, A, T, L or D and its number, such as H2, P4, T4, D2), FACT, LAW<n>, HOUSE, or a rubric key from the table below (hook_test, pace_pause...). "detector 2" is read as D2 and "P2 (clarity)" as P2; a word such as "clarity" or a critic's own numbering (c2, c14) is refused. The fact-checker's notes must each carry `rubric: "FACT"`, or the file is refused ("the fact checker's notes are FACT flags only"). On the first look, if every reviewer returns zero notes, the critics rerun with `strict: true` (suspicious agreement).
 
 ### submit debate (you write it as director)
 
@@ -264,7 +264,7 @@ T1, T4, T5, A1, A3, M1 and D4 are n/a at the plan and are scored for the first t
 
 - T1 captions. kit.json `captions` must be `true` on every lane's film (it is the default, and the example in section 6 sets it). With `captions: false` no `caption_chunk` reaches the cut, the caption rect y 1130 to 1234 is empty on every frame, and the judge fails T1 for the whole narration. Look at a still in each line: the card is there, it matches the voice, the first card shows within 2 frames of the first word and the last runs to the last word, and no map label or prop sits under the rect.
 - T4 text inside x 120 to 900, y 240 to 1248 on EVERY frame, moves included. A hold that is in bounds can still carry text out of them: the loop back to frame 0, an exit off the top, a card lifted to its next spot, a camera push. On December 27th the grant card's '2027, 5 P.M. EASTERN' line crossed above y 240 during the 34.8 to 35.4 s loop move (f1050). Any text that leaves the frame fades out before it crosses the safe line, or moves out sideways under a cut. Take stills inside every move (at least its middle frame and the last frame of the film), not only on the holds, and read each text box's top and side edges off them.
-- The tag chip's plate starts at about y 222 even though the chip's letters sit at y 252; the judge noted it on December 27th without counting it. Keep other text clear of it.
+- The tag chip (`kit.tag`, default ILLUSTRATION) has 48 px letters on a plate at x 504 to 900, y 252 to 318, on every frame (it was 20 px letters until December 31st, when the judge hard-failed velocity-2's first cut on T5; tests/kit_tag_verify.py holds it). Keep other text out of that box. A component that draws its own tag sets `kit.tag` to `""` and draws its letters at 48 px or more.
 
 ---
 
@@ -283,7 +283,9 @@ T1, T4, T5, A1, A3, M1 and D4 are n/a at the plan and are scored for the first t
 - `hook_options` has at least 3 entries, and `lines[0]` is one of them.
 - `hook_who`, `hook_stake` are required by `--film`.
 - `pause_before_s` is a list by line index or `{"<i>": seconds}`. Clamped 0 to 1.2. It only lengthens the 0.30 s gap. pace_pause needs at least 0.53 s before the last line.
-- `voice` defaults to Sulafat. `pronunciations` add to the house pronunciation table.
+- `voice` defaults to Sulafat. `pronunciations` add to the house pronunciation table. They sit outside `sha_of(lines)`, so a respelling can re-take one slow line without a new signature (December 31st, velocity-2: "framework": "FRAYM-wurk" took line 4 from 6.36 s to 6.08 s and cleared A11's 160 words a minute).
+- Keep each signed line at 18 words or fewer with at most 2 number runs. `lint --film` fails a sentence over 18 words or with more than 2 number runs (the preflight's one_fact_per_sentence test, since December 31st). Run it before signing: after the signature the only fix is a new signature and a paid take (December 31st, velocity-3).
+- A script that lists separate items (a year in review: chat, pilots, maintenance, cargo) fails D9 whatever the join words, and the fact-checker refuses a But or So that joins items the source lists separately. Tell one chain; the pick says it in its `Chain:` line (`velocity.py pick-check`).
 - `fact_check` is required for velocity (section 2).
 
 ### lint (every lane)
@@ -415,6 +417,9 @@ Notes only. H4 generic hook (big news, breaking, here's what, you won't believe,
 
 `music` (with `--lane`, required) sets `track_id`, `title` (rewritten on every pick; a `credit` written for an older track is dropped), `in_at_frame: 0`, `bpm`, `skip_s`, `real_ending`, `beats`, `downbeats`, and `ending` to "The track's real ending lands on the last frame." or a bed-to-last-frame text. It sets `edits_on_downbeats` false only if absent. With `--voice` it snaps. Snap moves each cut to a downbeat within 0.25 s, else a beat within 0.15 s, keeps every shot at least 0.5 s with its peaks inside, never adds a hard fail, and sets `edits_on_downbeats` true when on-beat cuts are at least half the cuts. Validate again after it.
 
+- When the plan has `hook_answered_at_s`, `music` keys the track's drop on the answer with `--key-at`, and when that cut fades (`real_ending` false, an A9 hard fail) it picks again without `--key-at` and takes the real ending whenever it fits the length (since December 31st; velocity-2 that night: skip 136.0, real_ending true). Check `real_ending` in plan.music after `music`. Round snapped starts to whole frames; a `scene_plan.py snap` in place afterwards puts cuts back on unrounded beats and prep refuses "-1 frames".
+- Shot starts that are not on a whole frame fail with "shots A and B leave 1 frames between them". A name declared twice in one custom file breaks the bundle for every edition on the shared engine, not only yours.
+
 ### TEST_TAKES
 
 `scene_plan.py` carries a self-test voice. TEST_NARRATION is "Ninety thousand tons of salmon came aboard." and "A crew once counted it by hand." TEST_TAKES are 2.6 s and 2.0 s (a.wav, b.wav). `example(timing)` builds a valid 2-line, 4-shot plan from them. Use it as the reference for field shapes. `video-kit/sample/scene_plan.json` does not pass validate (angle "front", missing voice, stake, cast, edition, fps), so read it only for kit bindings.
@@ -423,7 +428,7 @@ Notes only. H4 generic hook (big news, breaking, here's what, you won't believe,
 
 ## 6. The kit for custom shots
 
-Frame 1080 x 1920 at 30 fps. Keep action and captions inside y 90 to 1270. Captions draw 64 px in the rect y 1130, height 104, cards at most 20 characters. The tag chip sits at y 252 (`kit.tag`, default ILLUSTRATION, `""` hides it). The square cut takes the window y 70 to 1290.
+Frame 1080 x 1920 at 30 fps. Keep action and captions inside y 90 to 1270. Captions draw 64 px in the rect y 1130, height 104, cards at most 20 characters. The tag chip (`kit.tag`, default ILLUSTRATION, `""` hides it) has 48 px letters, x 504 to 900, y 252 to 318. The square cut takes the window y 70 to 1290.
 
 ### kit.json
 
@@ -535,7 +540,7 @@ Samples 2 fps at 96 px. Fails when any holds.
 - Median live motion (after pan and zoom removal) under 4 percent.
 - First frame black (mean under 14 and std under 6).
 - Under 2 percent of the frame moving in the first second.
-- Median live motion over the first 3 s under 3 percent. A cut counts as change.
+- Median live motion over the first 3 s under 3 percent. A cut counts as change. A static band of text over a gentle push reads about 2.7 percent and fails (December 31st, deck Reel animatic a2); a stronger push and moving particles cleared it.
 
 Writes `<video>.sheet.jpg` and records into `<video>.checks.json`.
 

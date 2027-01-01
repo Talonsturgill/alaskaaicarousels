@@ -1,0 +1,276 @@
+[
+ {
+  "id": "fnsb-2026-42-revised-hearing",
+  "headline": "40,000 square feet and 5 MW: Fairbanks' revised data center pause heads to a January 14th hearing, as Sitka votes its own",
+  "summary": "FNSB Ordinance 2026-42, introduced December 17th in revised form (40,000 sq ft gross, 5 MW, through June 30th, 2028), is item 4c on the January 7th Committee of the Whole packet posted December 31st, then a January 14th public hearing. 23 of 24 written comments supported it. Sitka's Assembly passed its own one-year moratorium on first reading December 29th (KCAW).",
+  "editorial": 7.5,
+  "verified": true,
+  "number": "40,000 square feet",
+  "date_ahead": "2027-01-14",
+  "stakes": [
+   "power bills",
+   "land",
+   "local fight"
+  ],
+  "who": "Fairbanks North Star Borough residents who can testify January 14th, and Sitka residents ahead of the final reading",
+  "beat": "energy_data_centers",
+  "source_date": "2026-12-31",
+  "claims": [
+   "C35",
+   "C36",
+   "C37",
+   "C38",
+   "C39",
+   "C40",
+   "C41",
+   "C42",
+   "C43",
+   "C44",
+   "C45",
+   "C46",
+   "C47",
+   "C48",
+   "C49",
+   "C50",
+   "C23",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34"
+  ],
+  "entities": [
+   "Fairbanks North Star Borough",
+   "Ordinance 2026-42",
+   "Grier Hopkins",
+   "Garrett Armstrong",
+   "City and Borough of Sitka",
+   "ORD 26-32",
+   "Katie Riley",
+   "Scott Saline"
+  ],
+  "keywords": [
+   "data center moratorium",
+   "Fairbanks",
+   "Sitka",
+   "Committee of the Whole",
+   "public hearing",
+   "40,000 square feet",
+   "5 MW",
+   "June 30th 2028",
+   "first reading"
+  ],
+  "primary_event": {
+   "kind": "filing",
+   "date": "2026-12-31",
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/5569",
+   "what": "FNSB posts the January 7th Committee of the Whole agenda and packet with Ordinance 2026-42 as item 4c, six attachments, ahead of the January 14th hearing"
+  },
+  "new_development": {
+   "kind": "filing",
+   "date": "2026-12-31",
+   "url": "https://fnsb.api.civicclerk.com/v1/Events/6201",
+   "what": "January 7th Committee of the Whole packet posted with the revised Ordinance 2026-42"
+  },
+  "update_of": [
+   125
+  ],
+  "role": "lead"
+ },
+ {
+  "id": "sitka-ord-26-32-first-reading",
+  "headline": "1 year: Sitka's Assembly passes a data center moratorium on first reading",
+  "summary": "ORD 26-32 was on the December 29th agenda for first reading (primary). KCAW reports it passed unanimously, one year with an optional six month extension, final approval still owed.",
+  "editorial": 6.5,
+  "verified": false,
+  "number": "1 year",
+  "date_ahead": "",
+  "stakes": [
+   "power bills",
+   "local fight"
+  ],
+  "beat": "energy_data_centers",
+  "source_date": "2026-12-29",
+  "claims": [
+   "C23",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34"
+  ],
+  "entities": [
+   "City and Borough of Sitka",
+   "ORD 26-32",
+   "Katie Riley",
+   "Scott Saline",
+   "Kevin Mosher",
+   "KCAW"
+  ],
+  "keywords": [
+   "Sitka",
+   "data center moratorium",
+   "first reading",
+   "diesel",
+   "power capacity"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-29",
+   "url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf",
+   "what": "Sitka Assembly takes up ORD 26-32 on first reading at its December 29th regular meeting"
+  },
+  "role": "secondary"
+ },
+ {
+  "id": "canada-alaska-wildfire-64-models",
+  "headline": "64 wildfire models over Canada and Alaska: recent fire history beats architecture",
+  "summary": "A December 30th Zenodo release holds 64 trained wildfire spread models on 8,131 daily tiles from 1,115 fires across Canada and Alaska, 2015 to 2019. Its title says short-term fire history outweighs model architecture.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "64 models",
+  "date_ahead": "",
+  "stakes": [
+   "land"
+  ],
+  "beat": "science_climate",
+  "source_date": "2026-12-30",
+  "claims": [
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22"
+  ],
+  "entities": [
+   "Zenodo",
+   "wildfire spread prediction",
+   "Canada-Alaska benchmark"
+  ],
+  "keywords": [
+   "wildfire",
+   "next-day spread",
+   "fire history",
+   "checkpoints",
+   "benchmark",
+   "Alaska"
+  ],
+  "primary_event": {
+   "kind": "release",
+   "date": "2026-12-30",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "what": "Zenodo publishes version 1 code and 64 model checkpoints for the Canada-Alaska wildfire spread benchmark"
+  }
+ },
+ {
+  "id": "kuskokwim-splat-climate-game",
+  "headline": "A drone-built 3D copy of a Kuskokwim River town, with flood and warming dials",
+  "summary": "A HICSS-60 paper deposited December 27th builds a physics-aware Gaussian splat world model of a Kuskokwim River city facing permafrost thaw and flooding, playable in a browser. A player sets flood and warming dials and sees which destinations stay reachable.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "4 components",
+  "date_ahead": "",
+  "stakes": [
+   "land"
+  ],
+  "beat": "science_climate",
+  "source_date": "2026-12-27",
+  "claims": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12"
+  ],
+  "entities": [
+   "HICSS-60",
+   "University of Hawaii ScholarSpace",
+   "Krishna Kumar",
+   "Kasey Faust",
+   "Kuskokwim River"
+  ],
+  "keywords": [
+   "Gaussian splat",
+   "digital twin",
+   "climate game",
+   "permafrost",
+   "flooding",
+   "Kuskokwim"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-27",
+   "url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc",
+   "what": "HICSS-60 paper deposited in ScholarSpace"
+  }
+ },
+ {
+  "id": "arctic-coastal-plain-sound-cnn",
+  "headline": "36,000 hours of Arctic Coastal Plain sound sorted by a neural network",
+  "summary": "A UAF-led Ecological Indicators paper registered December 17th classifies 36,000 hours of audio. Mean loudness was 32.3 dBA at Prudhoe Bay and 29.3 dBA in the refuge.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "36,000 hours",
+  "date_ahead": "",
+  "stakes": [
+   "land"
+  ],
+  "beat": "science_climate",
+  "source_date": "2026-12-17",
+  "claims": [
+   "C51",
+   "C52",
+   "C53",
+   "C54",
+   "C55",
+   "C56",
+   "C57",
+   "C58",
+   "C59",
+   "C60",
+   "C61"
+  ],
+  "entities": [
+   "UAF",
+   "Ecological Indicators",
+   "Prudhoe Bay",
+   "Arctic National Wildlife Refuge"
+  ],
+  "keywords": [
+   "soundscape",
+   "neural network",
+   "Arctic Coastal Plain",
+   "noise"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-17",
+   "url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011",
+   "what": "Ecological Indicators article 116011 registered"
+  }
+ }
+]

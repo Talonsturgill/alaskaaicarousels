@@ -10,6 +10,10 @@ on:
       - 'scripts/deck_reel.py'
       - 'scripts/sound_check.py'
       - 'scripts/motion_check.py'
+      - 'scripts/frame_flicker.py'
+      - 'tests/kit_tag_verify.py'
+      - 'video-kit/src/PlanFilm.tsx'
+      - 'knowledge/PRODUCER_KIT.md'
       - 'scripts/fb_music.py'
       - 'config/facebook_music.json'
       - 'scripts/reel_voice.py'
@@ -77,6 +81,10 @@ on:
       - 'scripts/deck_reel.py'
       - 'scripts/sound_check.py'
       - 'scripts/motion_check.py'
+      - 'scripts/frame_flicker.py'
+      - 'tests/kit_tag_verify.py'
+      - 'video-kit/src/PlanFilm.tsx'
+      - 'knowledge/PRODUCER_KIT.md'
       - 'scripts/fb_music.py'
       - 'config/facebook_music.json'
       - 'scripts/reel_voice.py'
@@ -148,9 +156,9 @@ jobs:
       - name: Outbound media and native first-comment contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
       - name: Sound check and motion check, every Alaska video listened to and watched (local only)
-        run: python3 scripts/sound_check.py --self-test && python3 scripts/motion_check.py --self-test
+        run: python3 scripts/sound_check.py --self-test && python3 scripts/motion_check.py --self-test && python3 scripts/frame_flicker.py --self-test
       - name: Director's room, voice-first scene plans and the edit loop (local only)
-        run: python3 scripts/scene_plan.py --self-test && python3 scripts/director_room.py --self-test
+        run: python3 scripts/scene_plan.py --self-test && python3 scripts/director_room.py --self-test && python3 tests/kit_tag_verify.py
       - name: Every owner rule replayed against the check that enforces it (local only)
         run: python3 tests/test_owner_rules.py
       - name: No exit without a film, Gemini budget, effects and preflight (simulation, local only)

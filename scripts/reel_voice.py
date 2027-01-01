@@ -182,6 +182,22 @@ def _content(text: str) -> list[str]:
     return [t for t in _tokens(text) if t not in STOPWORDS]
 
 
+def sentence_problems(lines: list[str]) -> list[str]:
+    """film_preflight's one_fact_per_sentence, before a take is paid (December 31st, 2026: PRODUCER_KIT
+    told producers to keep lines to 18 words, the lint said nothing, and the preflight docked the plan
+    after the voice was locked). The same test, from film_preflight itself: a sentence over
+    FACT_WORDS_MAX words or with more than two number runs fails."""
+    import film_preflight as fp
+    errs = []
+    for i, line in enumerate(lines, 1):
+        for sent in fp.sentences(str(line or "")):
+            n, w = len(fp.number_runs(sent)), len(sent.split())
+            if n > 2 or w > fp.FACT_WORDS_MAX:
+                errs.append(f"one_fact_per_sentence: line {i} {sent!r} has {n} numbers and {w} words; split it, at most "
+                            f"two numbers (a count and its window) and {fp.FACT_WORDS_MAX} words a sentence")
+    return errs
+
+
 def film_problems(narration: dict, timed_words: list[dict] | None = None, lead_s: float = 0.0) -> list[str]:
     """A velocity film's script (December 10th, 2026: the first three plans scored 37, 51 and 55,
     and the voice script was the main gap). narration.json names the hook's who and its stake in
@@ -656,6 +672,12 @@ def selftest() -> int:
     results.append((any("hook_who" in e for e in film_problems(late)), "a who said after 3 seconds is refused (H3)"))
     results.append((any("hook_stake" in e for e in film_problems(dict(film, hook_stake=""))),
                     "a film with no named stake is refused"))
+    results.append((sentence_problems(film["lines"]) == [], "a film script of short one-fact sentences passes the sentence test"))
+    wordy = ["Ninety thousand tons of salmon came aboard in Dillingham this summer and every one of them was counted by a crew by hand."]
+    numbers = ["In 2025 Dillingham landed 90 thousand tons, up 12 percent on 2024."]
+    results.append((any("23 words" in e for e in sentence_problems(wordy)) and any("numbers" in e and "line 1" in e for e in sentence_problems(numbers))
+                    and sentence_problems(numbers)[0].split(" has ")[1].startswith(("3", "4")),
+                    "a sentence over 18 words, and one with more than two numbers, fail the same test the preflight runs"))
     long_ = dict(film, lines=film["lines"] + ["word " * 30] * 3)
     results.append((any("L3" in e for e in film_problems(long_)), "a film script over 95 words is refused"))
     tw = [{"w": w, "norm": w.lower(), "start_s": 0.15 + 0.4 * i} for i, w in enumerate(
@@ -809,7 +831,7 @@ def main() -> int:
         lines = nar.get("lines") or []
         problems = lint([str(x or "") for x in lines]) + opener_problems([str(x or "") for x in lines])
         if a.film:
-            problems += film_problems(nar)
+            problems += film_problems(nar) + sentence_problems([str(x or "") for x in lines])
         print("\n".join(problems) if problems else f"clean, {sum(words(l) for l in lines)} words")
         return 1 if problems else 0
     if a.derive:

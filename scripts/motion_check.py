@@ -66,6 +66,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sound_check  # noqa: E402  (shared sidecar writer)
+import frame_flicker  # noqa: E402  (stale frames from a multi-worker render, December 31st, 2026)
 
 VERSION = 3              # 3: the first 3 seconds are judged on their own (December 9th, 2026)
 FPS = 2.0
@@ -254,6 +255,19 @@ def check(path: Path, kind: str = "auto", sheet: Path | None = None, record: boo
     asked = kind
     kind = "film"                      # every Reel is a film (December 9th, 2026)
     report = analyse(path, kind)
+    # A render that leaves every other frame holding an old picture still moves and still sounds
+    # right, so the film rules above pass it (velocity-1, December 31st, 2026). frame_flicker finds it.
+    try:
+        flick = frame_flicker.check(path)
+    except (subprocess.CalledProcessError, OSError, ValueError) as exc:
+        flick = {"pass": False, "error": str(exc)}
+    report["flicker"] = flick
+    if not flick.get("pass"):
+        report["failures"].append(
+            "flicker: " + (f"the flicker check could not read the film ({flick['error']})" if "error" in flick else
+                           f"{flick['hits']} frames hold an old picture on every other frame (most allowed "
+                           f"{flick['max_hits']}), ranges {flick['ranges'][:4]}; render again with one worker"))
+        report["verdict"] = "fail"
     if asked == "slides":
         report["note"] = "asked to judge as slides; every Reel is held to the film rules since December 9th, 2026"
     if sheet is not False:
@@ -390,6 +404,18 @@ def self_test() -> int:
                         f"{rt['measurements']['opening_live_motion_median']:.1%}), a fade from black fails it, "
                         f"and a film moving from frame 0 passes it "
                         f"({rg['measurements']['opening_live_motion_median']:.1%})"))
+        # 5b. A stale caption on every other frame (the December 31st two-worker render) fails on
+        #     flicker, and the same film with the caption ending cleanly carries no flicker failure.
+        fw, fh = frame_flicker.W, frame_flicker.H
+        _write(iter(frame_flicker._film(stale_from=31).astype(float)), t / "stale.mp4", fw, fh, 30)
+        _write(iter(frame_flicker._film().astype(float)), t / "clean.mp4", fw, fh, 30)
+        rs = check(t / "stale.mp4", "film", sheet=False, record=False)
+        rc = check(t / "clean.mp4", "film", sheet=False, record=False)
+        results.append((rs["verdict"] == "fail" and any(x.startswith("flicker:") for x in rs["failures"])
+                        and not any(x.startswith("flicker:") for x in rc["failures"])
+                        and not any(x.startswith("flicker:") for x in rg["failures"]),
+                        f"a stale caption on every other frame fails on flicker ({rs['flicker'].get('hits')} hits), "
+                        f"the clean film and the coded film carry no flicker failure"))
         results.append((sound_check.MOTION_VERSION == VERSION,
                         f"the upload gate asks for this version of the verdict ({VERSION})"))
         # 6. The verdict lands in <video>.checks.json with the video's hash.

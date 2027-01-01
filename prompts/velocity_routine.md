@@ -391,7 +391,12 @@ verified one feels small.
 
 Write `out/velocity/<edition>/pick.md`: the story in two lines, its stakes and the one sentence
 on who in Alaska is affected and how, why it wins, primary source and its date, format choice and
-why. Then write `out/velocity/<edition>/candidates.json` in the daily routine's
+why, and a `Chain:` line that tells the story as one chain of causes, its clauses joined by BUT,
+THEREFORE or AND THEN (the room's own links). Run `python3 scripts/velocity.py pick-check
+out/velocity/<edition>/pick.md` and pick again or re-angle on exit 1: a story told as a list of
+five parallel things fails the judge's D9 whatever the join words, and the fact-checker refuses
+every But or So put in to join items the source lists separately (December 31st, velocity-3).
+Then write `out/velocity/<edition>/candidates.json` in the daily routine's
 Phase 4 shape with that story as the one `lead` (its `primary_event` kind, date, url and what) and
 run `python3 scripts/freshness_gate.py candidates --date <Alaska date> --file
 out/velocity/<edition>/candidates.json --write out/velocity/<edition>/freshness.json`. Exit 0 is the

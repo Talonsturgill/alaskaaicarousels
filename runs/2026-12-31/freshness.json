@@ -1,0 +1,54 @@
+{
+ "run_date": "2026-12-31",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "fnsb-2026-42-revised-hearing",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0,
+   "new_development_age": 0
+  },
+  {
+   "id": "sitka-ord-26-32-first-reading",
+   "role": "secondary",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "canada-alaska-wildfire-64-models",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  },
+  {
+   "id": "kuskokwim-splat-climate-game",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 4
+  },
+  {
+   "id": "arctic-coastal-plain-sound-cnn",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "fnsb-2026-42-revised-hearing",
+  "sitka-ord-26-32-first-reading",
+  "canada-alaska-wildfire-64-models",
+  "kuskokwim-splat-climate-game",
+  "arctic-coastal-plain-sound-cnn"
+ ],
+ "lead": "fnsb-2026-42-revised-hearing"
+}

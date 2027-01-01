@@ -1,0 +1,247 @@
+{
+ "kind": "director_room",
+ "version": 1,
+ "edition": "2026-12-31",
+ "lane": "deck",
+ "round": "passed",
+ "attempt": 1,
+ "debate_round": 0,
+ "cut_round": 1,
+ "suspicious": false,
+ "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+ "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 74,
+  "bar": 85,
+  "hard_fails": [
+   "FACT",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+  "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2027-01-01T08:46:00Z",
+  "released_at_cap": true,
+  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)"
+ },
+ "final": {
+  "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260": {
+   "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+   "total": 68,
+   "hard_fails": [
+    "T1",
+    "T4",
+    "T5"
+   ],
+   "cut_round": 1,
+   "at": "2027-01-01T09:26:30Z",
+   "released_at_cap": true,
+   "review_round": 2
+  },
+  "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a": {
+   "sha256": "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+   "total": 68,
+   "hard_fails": [
+    "T1",
+    "T4",
+    "T5"
+   ],
+   "cut_round": 1,
+   "at": "2027-01-01T09:26:30Z",
+   "released_at_cap": true,
+   "review_round": 2,
+   "variant": "voice_only",
+   "film_sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+  },
+  "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177": {
+   "sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+   "total": 68,
+   "hard_fails": [
+    "T1",
+    "T4",
+    "T5"
+   ],
+   "cut_round": 1,
+   "at": "2027-01-01T09:26:30Z",
+   "released_at_cap": true,
+   "review_round": 2,
+   "variant": "square",
+   "film_sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+  }
+ },
+ "history": [
+  {
+   "at": "2027-01-01T07:04:37Z",
+   "round": "brief",
+   "event": "init",
+   "lane": "deck"
+  },
+  {
+   "at": "2027-01-01T07:13:24Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 8
+  },
+  {
+   "at": "2027-01-01T07:13:25Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 6
+  },
+  {
+   "at": "2027-01-01T07:20:32Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+   "seconds": 34.98,
+   "notes": []
+  },
+  {
+   "at": "2027-01-01T07:50:44Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
+   "scored_notes": 3
+  },
+  {
+   "at": "2027-01-01T07:50:52Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2027-01-01T07:55:55Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 12
+  },
+  {
+   "at": "2027-01-01T07:55:56Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 18
+  },
+  {
+   "at": "2027-01-01T07:56:13Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 11
+  },
+  {
+   "at": "2027-01-01T07:56:13Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 5
+  },
+  {
+   "at": "2027-01-01T08:25:05Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 46
+  },
+  {
+   "at": "2027-01-01T08:25:09Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
+   "scored_notes": 0
+  },
+  {
+   "at": "2027-01-01T08:25:15Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2027-01-01T08:29:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 3
+  },
+  {
+   "at": "2027-01-01T08:40:50Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "scored_notes": 0
+  },
+  {
+   "at": "2027-01-01T08:40:59Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2027-01-01T08:46:00Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 74,
+   "hard": [
+    "FACT",
+    "T4",
+    "T5"
+   ],
+   "review_round": 1
+  },
+  {
+   "at": "2027-01-01T09:26:30Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+   "total": 68,
+   "hard": [
+    "T1",
+    "T4",
+    "T5"
+   ],
+   "review_round": 2
+  }
+ ],
+ "review_round": 2,
+ "cuts": [
+  {
+   "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+   "video": "out/2026-12-31/film/reel_final.mp4",
+   "voice_only_sha256": "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a",
+   "voice_only": "out/2026-12-31/film/reel_final_voiceonly.mp4",
+   "square_sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177",
+   "square": "out/2026-12-31/film/reel_final_square.mp4",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+   "total": 68,
+   "hard_fails": [
+    "T1",
+    "T4",
+    "T5"
+   ],
+   "cut_round": 1,
+   "review_round": 2,
+   "at": "2027-01-01T09:26:29Z",
+   "fixes": 11,
+   "scored": true
+  }
+ ],
+ "panel": "full",
+ "voice_lines": 6,
+ "notes_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
+ "animatic_plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+ "needs_replan": true,
+ "panel_done": true,
+ "director": "velocity-producer",
+ "debate_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
+ "best_plan_total": 74
+}

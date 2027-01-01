@@ -3433,9 +3433,41 @@
       "id": "third-dem-map-deck-costs-variety",
       "learned": "2026-12-29",
       "instinct": "AFTER TWO NAVY DEM-MAP DECKS WITH A GOLD LINE, THE THIRD SCORES VARIETY 6 HOWEVER NEW ITS HERO: break palette family and medium, not only the hero name.",
-      "evidence": "No.148 passed every artwork.json divergence rule and still scored variety 6 as the third straight navy DEM map with a gold line after No.146 and No.147.",
-      "confidence": 0.45,
-      "last_confirmed": "2026-12-29"
+      "evidence": "No.148 passed every artwork.json divergence rule and still scored variety 6 as the third straight navy DEM map with a gold line after No.146 and No.147. Confirmed 2026-12-31: No.149 broke palette family and medium (graphite block model, no map) and variety rose to 7.",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "one-world-across-projections",
+      "learned": "2026-12-31",
+      "instinct": "ONE WORLD MODULE, MANY PROJECTIONS: build the deck's object once in a shared module and draw every Canvas frame through the same projector as the GPU frames, so the sequence reads as one place.",
+      "evidence": "No.149's flow critic flagged separate painted rooms in round 1; round 2 drew the cover's GPU scene over 02, 05 and 07 via W.orthoCam and W.cabinetCam, and the scorer credited the contact sheet reading as one sequence.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "update-date-cover-needs-stake-in-headline",
+      "learned": "2026-12-31",
+      "instinct": "A BARE DATE ON AN UPDATE COVER HOLDS THUMB-STOP AT 7: put the stake or the place in the big type, not only in the subline.",
+      "evidence": "No.149's 'January 14th.' read at 160 px but scored thumb-stop 7 because the stake lived in a 46 px subline and the art had nothing visibly Alaskan.",
+      "confidence": 0.4,
+      "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "velocity-pick-one-chain",
+      "learned": "2026-12-31",
+      "instinct": "PICK A CHAIN, NOT A LIST: a velocity story that reads as several parallel facts fails D9 whatever the joins, so re-angle it to one cause at the pick.",
+      "evidence": "No.149 velocity-3 (Alaska Airlines year in review: chat, pilots, maintenance, cargo, a jet) hard-failed D9 at 68 and three fact-checkers refused every But and So put in to join items the source lists separately; the rebuilt one-chain script (the AI finds, the crew decides) carried no D9 on its next cut.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "film-cuts-one-worker",
+      "learned": "2026-12-31",
+      "instinct": "RENDER EVERY SHIPPING CUT WITH ONE WORKER and run frame_flicker.py on it, because a two-worker render on the shared engine can keep stale caption frames that sound and motion checks pass.",
+      "evidence": "No.149 velocity-1's --concurrency 2 render kept 'License.' on every other frame from 935 on (90 hits); the one-worker render of the same film had 1.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-31"
     }
   ]
 }

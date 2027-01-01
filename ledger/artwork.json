@@ -5570,6 +5570,43 @@
         "weighted_total": 8.525,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-31",
+      "carousel_no": 149,
+      "slide_count": 8,
+      "hero_structure": "NEW: THE ORDINANCE BLOCK MODEL, an architect's solid data model of an ordinance on a model-maker's bench in parallel projection: 24 unit comment cubes (23 Chena ice, 1 birch), the covered L volume with walls at 5 MW and 40,000 sq ft and length in time, and a calendar strip of day tiles at a constant pitch",
+      "atmosphere": "NEW: NORTH-WINDOW SOFTBOX ON A MODEL BENCH, one diffuse key upper left (azimuth 315, elevation 58), 4:1, lit matte graphite pools under every object, exp2 ice-fog haze for depth",
+      "depth_technique": "GPU PBR ortho dimetric block with bevelled cubes and soft casts (01, 08); the one perspective frame with haze and defocused foreground (04); Canvas plan, elevation, dimetric and cabinet-oblique projections of the same world (02, 03, 05, 06); lifted drafting card with cast (07)",
+      "line_voice": "drafting",
+      "continuity_device": "camera",
+      "continuity_devices": [
+        "camera: one model, one light, a new parallel-projection station every frame",
+        "motif:the 25th cube over the JAN 14TH tile, changing shape every frame, landing on 08"
+      ],
+      "hook_archetype": "NEW: THE DATE WITH A COUNT UNDER IT (a date ahead a reader can act on over the object that carries the count)",
+      "palette_family": "NEW: FAIRBANKS GRAPHITE, CHENA ICE DATA, ONE PERMIT-RED LINE",
+      "type_pairing": "Archivo variable + Fraunces variable + JetBrains Mono",
+      "narrative_structure": "update: the date, the calendar set, the recap line and clock, the borough's AI sentence breather, the 23 of 24 record, the neighbours, the keepable sheet, the public's date",
+      "variance_dials": {
+        "design_variance": 4,
+        "visual_density": 3,
+        "type_temperature": 5
+      },
+      "techniques": [
+        "akordmodel.js world module (W.orthoCam, W.cabinetCam, W.roomBackground, W.tiles, buildGL bench shadow, tileDims, tileHearing)",
+        "Canvas 2D dimetric and cabinet-oblique projectors sharing the GPU world",
+        "seeded birch grain and lit bevelled tiles",
+        "seeded cross-hatch casts",
+        "exp2 haze perspective breather with near-tile blur"
+      ],
+      "new_techniques_logged": [
+        "akordmodel.js THE ORDINANCE BLOCK MODEL world module (TECHNIQUE_LIBRARY, NEW 2026-12-31)"
+      ],
+      "scores": {
+        "weighted_total": 8.39,
+        "artwork": 8
+      }
     }
   ]
 }

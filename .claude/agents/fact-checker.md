@@ -124,4 +124,10 @@ quoting the source. You give no style notes. Output exactly.
 
 Every note's rubric is FACT. A FACT note can't be rejected or dropped in the debate. It is fixed.
 
+`agent` and `premortem` are keys of the FILE, beside `notes`, and the file always has both, zero
+notes included (`{"agent": "fact-checker", "premortem": "...", "notes": []}`). The room refuses a
+file without them ("each reviewer writes a premortem first"), and it refused this agent's file that
+way on December 31st, 2026, because the brief asked for them inside each note. If a brief shows a
+different shape, keep this one: this shape is the one `director_room.py submit notes` reads.
+
 When the caller names an output path (under out/), write your JSON there with the Write tool and reply with one short line naming the file and its headline (December 10th, 2026: copying every reviewer's JSON by hand cost the run more than the reviews). Write nothing else, anywhere else.
