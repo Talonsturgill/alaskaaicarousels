@@ -4,11 +4,11 @@ import scene_plan as sp
 from faster_whisper import WhisperModel
 E=sys.argv[1]; S=sys.argv[2]
 nar=json.load(open(f'out/velocity/{E}/narration.json'))
+import hashlib, reel_voice as rv
 idx={}
-for f in glob.glob('.tmp/reel-voice/*.json'):
-    try: d=json.load(open(f))
-    except: continue
-    if d.get('line') in nar['lines']: idx[d['line']]=(f[:-5]+'.wav',d)
+for line in nar['lines']:
+    dg=hashlib.sha256(f"{nar.get('voice','Sulafat')}\n{rv.prompt_for(line, nar.get('pronunciations') or {})}".encode()).hexdigest()[:20]
+    idx[line]=(f'.tmp/reel-voice/{dg}.wav',json.load(open(f'.tmp/reel-voice/{dg}.json')))
 m=WhisperModel('base',device='cpu',compute_type='int8',cpu_threads=2)
 allw=[];takes=[]
 for line in nar['lines']:

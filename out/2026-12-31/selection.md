@@ -63,3 +63,21 @@ canada-alaska-wildfire-64-models (S2, Zenodo December 30th, C13 to C22, CLEAR on
 - S7 VOISS-Net volcano quake classifier, C71 to C75 (overlap flag with the December 29th and 30th quake post).
 - S8 NSF TITAN-3D award to UAF, C76 to C80 (no AI element, weak fit).
 - S9 NOAA uncrewed maritime awards, C81 to C86 (no verified Alaska tie, never claim one).
+
+## Phase 5 synthesis (treatments judged, runner 5)
+WINNER: treatment 3, THE ORDINANCE BLOCK MODEL (data-journalist), strengthened by organs of 2 and 1. The showrunner's
+lean was treatment 2 (the essayist's date stamp) because its object was new. Overturned, with this reason: No.125
+(2026-11-26), the deck this one updates on the same ordinance, was THE BAND DATER, a clerk's rotary band dater as a
+GPU PBR desk still life with date-chip impressions in registry red, plus an ordinance page of edits by line with red
+pencil ticks (ledger/artwork.json). Treatment 2's CLERK'S BAND STAMP is that object again for the same returning
+readers, and its redline frame repeats No.125's "Five edits" frame. No.125 did not print the 23 of 24 count (its
+copy.json has none; its claims carried only the November 13th comment deadline), so 23 of 24 is new tonight.
+Treatment 1 would be the third map deck in four runs. Treatment 3's object is new, not a map, and honest by
+parallel projection.
+Kept from 2: the thesis that January 14th is the public's date (close), the longer verbatim WHEREAS with "was last
+updated in 2005" (breather), C48's OR wording kept whole, and Sitka taken OFF the shared start line (a length-only
+ruler on 06). Kept from 1: gazetteer coordinates readout and a code-drawn locator on 06, and the warning against
+same-placement text frames (held by the camera table). Changed from 3: its line and clock frames merged into ONE
+recap frame (03, kicker RECAP), the 11 to 0 row dropped from the record frame (kept on the keepable sheet only), the
+50,000 first-draft ghost and "onsite generation" tag dropped (not verified as printed claims), the governor kept off
+the slides (caption or first comment only). 8 slides. storyboard.md written; dossier_check PASS 8 of 8.

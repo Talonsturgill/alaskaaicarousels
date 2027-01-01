@@ -1,0 +1,206 @@
+{
+ "run_date": "2026-12-31",
+ "edition": "2026-12-31-velocity-3",
+ "story": "Nearly half of guest chats resolved by AI, Alaska Airlines' 2026 review says",
+ "source_fetch_summary": {
+  "webfetch_calls": 2,
+  "distinct_urls_fetched": 1,
+  "repeat_reasons": [
+   {
+    "url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+    "reason": "Incomplete response. The first response paraphrased the maintenance clause ('flag') outside quotation marks and cut the 69.7 million pounds sentence, so one targeted repeat retrieved the exact wording of the AI sentence and the cargo sentence."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "Alaska Airlines published its 2026 year in review on its own newsroom on December 29th.",
+   "value": "December 29th",
+   "verbatim": "Dec 29, 2026",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "Byline date on the page. Inside the window, 2 days before the run date. The review covers Alaska Airlines and Hawaiian Airlines together."
+  },
+  {
+   "id": "C02",
+   "claim": "The review says the Alaska and Hawaiian web chat assistant resolved nearly half of guest inquiries.",
+   "value": "nearly half of guest inquiries",
+   "verbatim": "Alaska and Hawaiian's web chat assistant resolved nearly half of guest inquiries.",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "needs_softening": true,
+   "notes": "Page uses a curly apostrophe in Hawaiian's; straightened here. Network wide, Alaska and Hawaiian, not Alaska-only. Company self-report with no denominator or method; write 'the airline says' and keep 'nearly half', never a percent. The page does not name the assistant and does not call it AI in this sentence; it sits in the technology and innovation section beside the AI list, so 'chat assistant' is safe, 'AI chatbot' is the pick's and APEX's framing and should be attributed."
+  },
+  {
+   "id": "C03",
+   "claim": "Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.",
+   "value": "since July",
+   "verbatim": "Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Stated as AI in its own words. 'Alaska pilots' means the airline's pilots network wide, not pilots in the state. No fuel savings figure is given here; never attach a savings number."
+  },
+  {
+   "id": "C04",
+   "claim": "The review says Alaska invested in AI to support people across operations.",
+   "value": "AI across operations",
+   "verbatim": "Alaska invested in AI to support people across operations:",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Opening of one long sentence; the maintenance, hub and airfield items follow as semicolon-separated clauses after the colon, not bullets. 'Alaska' here is the airline, network wide."
+  },
+  {
+   "id": "C05",
+   "claim": "The review says maintenance teams use AI to identify recurring aircraft issues sooner, with employees reviewing results and making final decisions.",
+   "value": "recurring aircraft issues sooner",
+   "verbatim": "maintenance teams use it to identify recurring aircraft issues sooner ... with employees reviewing results and making final decisions",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Stated as AI: 'use it' refers back to AI in the same sentence (C04). The two fragments were returned separately; the ellipsis marks the join, whose exact intervening words were not captured. Network wide."
+  },
+  {
+   "id": "C06",
+   "claim": "In the same AI sentence, the review says a hub decision-support platform helps guests and bags make connections.",
+   "value": "guests and bags",
+   "verbatim": "a hub decision-support platform helps guests and bags make connections",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.85,
+   "needs_softening": true,
+   "notes": "Not itself stated as AI: the clause does not say AI, it only sits in the list introduced by 'invested in AI to support people across operations:'. Write 'among the AI uses the airline lists', never 'an AI platform'. No hub is named; do not place it in Anchorage."
+  },
+  {
+   "id": "C07",
+   "claim": "In the same AI sentence, the review says airfield modeling has helped identify bottlenecks.",
+   "value": "bottlenecks",
+   "verbatim": "airfield modeling has helped identify bottlenecks",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.85,
+   "needs_softening": true,
+   "notes": "Not itself stated as AI, same as C06: listed under the AI introduction only. No airfield is named."
+  },
+  {
+   "id": "C08",
+   "claim": "Alaska and Hawaiian moved 69.7 million pounds of cargo to, from and within Alaska in 2026.",
+   "value": "69.7 million pounds",
+   "verbatim": "69.7 million pounds to, from and within Alaska.",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "The Alaska number. The sentence's subject is 'Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawai'i' (page uses an okina) and then the Alaska figure, so credit both carriers together, not Alaska Airlines alone. 'More than' may carry over to 69.7; safest to write '69.7 million pounds' as the figure, not 'exactly'. Cargo is not AI. Hawaii comparison 88.7 million pounds, use only if a line needs it. Sanity, 158.4 million pounds combined for the two named regions."
+  },
+  {
+   "id": "C09",
+   "claim": "Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawaii.",
+   "value": "88.7 million pounds",
+   "verbatim": "Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawai'i",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Comparison only. The page writes Hawai'i with an okina; straightened here."
+  },
+  {
+   "id": "C10",
+   "claim": "Club 49, the airline's community for the state of Alaska, celebrated 15 years of travel benefits for residents.",
+   "value": "15 years",
+   "verbatim": "Club 49, the Community for the state of Alaska, celebrated 15 years of providing tailored travel benefits to residents.",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Context only, not AI. The review links a separate Club 49 release (news.alaskaair.com/loyalty/alaska-airlines-celebrates-15-years-of-club-49-...), not fetched and not needed."
+  },
+  {
+   "id": "C11",
+   "claim": "More than 56 million guests traveled on Alaska Airlines and Hawaiian Airlines in 2026.",
+   "value": "56 million guests",
+   "verbatim": "More than 56 million guests traveled on over 500,000 Alaska Airlines and Hawaiian Airlines flights in 2026,",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The primary carries APEX's figure, so it survives. Global combined network, not Alaska. Consistent with a second line on the page, 'Alaska Airlines carried more than 56 million people on over 500,000 flights across its combined global network.'"
+  },
+  {
+   "id": "C12",
+   "claim": "Those guests flew on more than 500,000 Alaska Airlines and Hawaiian Airlines flights in 2026.",
+   "value": "500,000 flights",
+   "verbatim": "More than 56 million guests traveled on over 500,000 Alaska Airlines and Hawaiian Airlines flights in 2026,",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Global combined network. Sanity, about 112 guests per flight, plausible."
+  },
+  {
+   "id": "C13",
+   "claim": "In October, flight shopping launched inside ChatGPT, letting travelers compare fares on Alaska, Hawaiian and more than 30 partner airlines.",
+   "value": "more than 30 partner airlines",
+   "verbatim": "In October, flight shopping launched inside ChatGPT, allowing travelers to compare fares on Alaska, Hawaiian",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "source_outlet": "Alaska Airlines Newsroom",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-29",
+   "fetched": true,
+   "confidence": 0.88,
+   "notes": "Dated by the review itself (October of the review year, 2026); the review links no separate release for it, so none was fetched. The partner count comes from the continuation fragment 'and more than 30 partner airlines in dollars or Atmos Rewards points.' returned in the same response. Network wide."
+  }
+ ],
+ "who_rewrite": {
+  "pick_sentence": "Alaskans who fly and ship on Alaska Airlines, which moved 69.7 million pounds of cargo to, from and within Alaska this year, now meet AI when they ask for help.",
+  "supported_rewrite": "Alaskans who fly and ship with Alaska and Hawaiian, which together moved 69.7 million pounds of cargo to, from and within Alaska in 2026, can reach a network-wide web chat assistant that the airline says resolved nearly half of guest inquiries.",
+  "why": "The source credits the cargo to Alaska and Hawaiian together, not Alaska Airlines alone, and nothing supports 'now meet AI when they ask for help': the chat sentence does not say AI or say when it began, and it is network wide."
+ },
+ "stories_surviving": ["Nearly half of guest chats resolved by AI, Alaska Airlines' 2026 review says"],
+ "killed": [
+  {"claim": "Any claim that the chat assistant, route intelligence or maintenance AI is Alaska-only or serves Alaskans specifically.", "why": "The primary presents every AI line network wide (Alaska and Hawaiian, or the airline's operations as a whole). No Alaska-only AI use is stated."},
+  {"claim": "Any percent for the chat assistant's resolution rate, for example 'about 50 percent' or '48 percent'.", "why": "The primary says only 'nearly half', with no percent and no denominator."},
+  {"claim": "A name for the web chat assistant.", "why": "The primary does not name it and links no release that does."},
+  {"claim": "Tailsight (April 2026).", "why": "Not mentioned on the primary and no linked release names it; not verified tonight."},
+  {"claim": "Alaska Airlines alone moved 69.7 million pounds of cargo in Alaska.", "why": "The primary credits 'Together, Alaska and Hawaiian'."},
+  {"claim": "Alaskans now meet AI when they ask for help.", "why": "The chat sentence does not call the assistant AI or say when it launched; unsupported 'now'."},
+  {"claim": "The hub decision-support platform and airfield modeling are AI systems.", "why": "Those clauses do not say AI; they sit only under the AI introduction. Kept in C06 and C07 as listed items with softening, killed as a flat 'AI platform' claim."},
+  {"claim": "Any fuel or cost savings figure from route intelligence.", "why": "The primary says only 'to support operations and fuel efficiency'."},
+  {"claim": "APEX's own reporting beyond naming the review.", "why": "Secondary, attribution only per the brief; not fetched tonight, so no claim rests on it. Every surviving figure is verified at the primary."}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "payoff_frame": "A mechanic's hand holds the flagged part beside the AI's highlighted result, and the mechanic, not the screen, stamps the final decision, held still on the year in review dated December 29th.",
+ "beats": [
+  {
+   "summary": "The airline says nearly half of guest questions in Alaska and Hawaiian's web chat got resolved.",
+   "traces_to": [
+    "C01",
+    "C02"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But together the two airlines moved 69.7 million pounds of Alaska cargo.",
+   "traces_to": [
+    "C08"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the review turns to AI, and pilots have had route intelligence on their iPads since July.",
+   "traces_to": [
+    "C03",
+    "C04"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now maintenance teams use AI to find recurring aircraft issues sooner.",
+   "traces_to": [
+    "C04",
+    "C05"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But employees still review the results and make the final decisions, the airline says.",
+   "traces_to": [
+    "C05"
+   ]
+  }
+ ]
+}
