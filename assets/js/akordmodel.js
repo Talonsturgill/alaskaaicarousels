@@ -88,9 +88,10 @@
    * Yaw 45 puts +z toward the lower left. It agrees with the storyboard's bbox arithmetic
    * ((4 + 3) cos 45 = 4.95 u wide). Returns fn(x, y, z) -> [sx, sy] with .depth(x, y, z). */
   var PITCH = Math.atan(0.5);   // 26.565 degrees
-  W.dimetric = function (s, ox, oy, yawDeg) {
+  W.dimetric = function (s, ox, oy, yawDeg, pitchDeg) {
     var yw = (yawDeg == null ? 45 : yawDeg) * Math.PI / 180;
-    var cy = Math.cos(yw), sy = Math.sin(yw), sp = Math.sin(PITCH), cp = Math.cos(PITCH);
+    var pt = pitchDeg == null ? PITCH : pitchDeg * Math.PI / 180;
+    var cy = Math.cos(yw), sy = Math.sin(yw), sp = Math.sin(pt), cp = Math.cos(pt);
     var f = function (x, y, z) {
       return [ox + (x * cy - z * sy) * s, oy + ((x * sy + z * cy) * sp - y * cp) * s];
     };
@@ -104,6 +105,40 @@
     var f = function (x, y, z) { return [ox + (x + z * k) * s, oy - (y + z * k) * s]; };
     f.s = s;
     return f;
+  };
+
+  /* ---- the same projectors as GPU cameras (round 2, ONE WORLD) ----------------------------
+   * orthoCam: an OrthographicCamera that draws world point `tgt` at screen `at` with `px` design
+   * px per u, at the yaw and pitch W.dimetric uses, so a Canvas overlay drawn through
+   * W.dimetric(px, at[0], at[1], yaw, pitch) about tgt lands on the GPU pixels. */
+  W.orthoCam = function (THREE, o) {
+    var px = o.px, at = o.at, tgt = o.tgt || [0, 0, 0];
+    var yw = (o.yaw == null ? 45 : o.yaw) * Math.PI / 180, pt = o.pitch == null ? PITCH : o.pitch * Math.PI / 180;
+    var hw = 540 / px, hh = 675 / px, dx = (at[0] - 540) / px, dy = (at[1] - 675) / px, D = o.dist || 40;
+    var cam = new THREE.OrthographicCamera(-hw - dx, hw - dx, hh + dy, -hh + dy, 0.1, D * 2 + 40);
+    cam.position.set(tgt[0] + Math.sin(yw) * Math.cos(pt) * D, tgt[1] + Math.sin(pt) * D, tgt[2] + Math.cos(yw) * Math.cos(pt) * D);
+    cam.lookAt(tgt[0], tgt[1], tgt[2]); cam.updateProjectionMatrix();
+    return cam;
+  };
+  /* cabinetCam: W.cabinet(s, ox, oy) as a GPU camera. THREE world z points toward the viewer,
+   * so a cabinet depth c (back) is z = -c; x right, y up. A shear projection, no perspective. */
+  W.cabinetCam = function (THREE, s, ox, oy) {
+    var k = 0.5 * Math.SQRT1_2, Dd = 240, cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -240, 240);
+    cam.position.set(0, 0, 0); cam.updateMatrixWorld(true);
+    var m = new THREE.Matrix4();
+    m.set(2 * s / 1080, 0, -2 * s * k / 1080, 2 * ox / 1080 - 1,
+          0, 2 * s / 1350, -2 * s * k / 1350, 1 - 2 * oy / 1350,
+          -k / Dd, -k / Dd, -1 / Dd, 0,
+          0, 0, 0, 1);
+    cam.projectionMatrix.copy(m); cam.projectionMatrixInverse.copy(m).invert();
+    cam.updateProjectionMatrix = function () {};   /* the shear is the projection: never rebuilt */
+    return cam;
+  };
+  /* a painted Canvas room as the GPU frame's background, so the art behind the model stays the
+   * slide's own drawing and the model lands on it with real shadows */
+  W.roomBackground = function (THREE, R, canvas) {
+    var t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace;
+    R.scene.background = t; return t;
   };
 
   /* ---- birch bark (seed 14901) ------------------------------------------ */
@@ -156,7 +191,14 @@
     o = o || {};
     var C = function (h) { return new THREE.Color(h); };
     /* bench, 60 x 60 u, map 2048 px: graphite with the pool baked in */
-    var N = 2048, S = 60, bc = document.createElement("canvas"); bc.width = bc.height = N;
+    var N = 2048, S = 60, bench;
+    if (o.bench === "shadow") {
+      /* a shadow catcher over the slide's painted room: only the casts print */
+      bench = new THREE.Mesh(new THREE.PlaneGeometry(S * 2, S * 2),
+        new THREE.ShadowMaterial({ color: 0x030A12, opacity: o.shadowOpacity != null ? o.shadowOpacity : 0.6 }));
+      bench.rotation.x = -Math.PI / 2; bench.receiveShadow = true; R.scene.add(bench);
+    } else {
+    var bc = document.createElement("canvas"); bc.width = bc.height = N;
     var g = bc.getContext("2d");
     g.fillStyle = o.benchEdge || "#101D29"; g.fillRect(0, 0, N, N);
     var pu = o.pool || [2, 1.5], pr = o.poolR || 7;
@@ -171,9 +213,10 @@
     for (var q = 0; q < d.length; q += 4) { var t = (rnd() - 0.5) * 7; d[q] += t; d[q + 1] += t; d[q + 2] += t; }
     g.putImageData(img, 0, 0);
     var tex = new THREE.CanvasTexture(bc); tex.colorSpace = THREE.SRGBColorSpace;
-    var bench = new THREE.Mesh(new THREE.PlaneGeometry(S, S),
+    bench = new THREE.Mesh(new THREE.PlaneGeometry(S, S),
       new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0 }));
     bench.rotation.x = -Math.PI / 2; bench.receiveShadow = true; R.scene.add(bench);
+    }
 
     /* the rounded cube: a rounded square extruded with a bevel, edge 0.96, radius 0.05 */
     function cubeGeo(edge, r) {
@@ -194,7 +237,7 @@
     bt.anisotropy = R.renderer && R.renderer.capabilities ? R.renderer.capabilities.getMaxAnisotropy() : 8;
     /* warm multiplier so tone mapping keeps #E3CFAE warm instead of greying it to concrete */
     var birch = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.2, 1.06, 0.86), map: bt, roughness: 0.7, metalness: 0,
-      emissive: new THREE.Color(0.16, 0.12, 0.08), emissiveMap: bt });   /* the lee face stays wood, not a hole */
+      emissive: new THREE.Color(0.05, 0.037, 0.024), emissiveMap: bt });   /* round 2: low enough that the lee face reads as lee, still wood */
     var bgeo = W.boxUV(THREE, cubeGeo(W.EDGE, W.BEVEL), W.EDGE);
     var block = new THREE.Group(), cubes = [], birchMesh = null;
     W.cubes().forEach(function (k) {
@@ -210,11 +253,11 @@
     var tileM = {
       day: new THREE.MeshStandardMaterial({ color: C(o.tileDay || "#4C6884"), roughness: 0.7, metalness: 0 }),
       station: new THREE.MeshStandardMaterial({ color: C(o.tileStation || "#3F7A6C"), roughness: 0.7, metalness: 0 }),
-      hearing: new THREE.MeshStandardMaterial({ color: C(W.PAL.snow), roughness: 0.7, metalness: 0 })
+      hearing: new THREE.MeshStandardMaterial({ color: C(o.tileHearing || W.PAL.snow), roughness: 0.7, metalness: 0 })
     };
-    function tileGeo(w, h) {
-      var r = Math.min(0.035, h * 0.3), a = w / 2 - r, sh = new THREE.Shape();
-      sh.moveTo(-a, -a); sh.lineTo(a, -a); sh.lineTo(a, a); sh.lineTo(-a, a); sh.lineTo(-a, -a);
+    function tileGeo(w, d, h) {
+      var r = Math.min(0.035, h * 0.3), a = w / 2 - r, b = d / 2 - r, sh = new THREE.Shape();
+      sh.moveTo(-a, -b); sh.lineTo(a, -b); sh.lineTo(a, b); sh.lineTo(-a, b); sh.lineTo(-a, -b);
       var gg = new THREE.ExtrudeGeometry(sh, { depth: Math.max(0.001, h - 2 * r), bevelEnabled: true, bevelThickness: r,
         bevelSize: r, bevelSegments: 3, curveSegments: 1 });
       gg.translate(0, 0, -(h - 2 * r) / 2); gg.rotateX(-Math.PI / 2); gg.computeVertexNormals();
@@ -224,9 +267,12 @@
     var tgeo = {};
     var strip = new THREE.Group(), tiles = [], hearing = null;
     W.tiles(o.stripZ0).forEach(function (t) {
-      var gk = t.h.toFixed(3); tgeo[gk] = tgeo[gk] || tileGeo(W.TILE.w, t.h);
+      /* o.tileDims(t) -> [x width, z depth, height] lets a frame stretch the tile to its layout */
+      var dm = o.tileDims ? o.tileDims(t) : [W.TILE.w, W.TILE.w, t.h];
+      var gk = dm.map(function (v) { return v.toFixed(3); }).join("x");
+      tgeo[gk] = tgeo[gk] || tileGeo(dm[0], dm[1], dm[2]);
       var m = new THREE.Mesh(tgeo[gk], tileM[t.kind]);
-      m.position.set(t.c[0], t.c[1], t.c[2]); m.userData.tile = t; strip.add(m); tiles.push(m);
+      m.position.set(t.c[0], dm[2] / 2, t.c[2]); m.userData.tile = t; m.userData.h = dm[2]; strip.add(m); tiles.push(m);
       if (t.kind === "hearing") hearing = m;
     });
     AKT.add(R, strip);
@@ -239,7 +285,8 @@
     o = o || {};
     var L = new THREE.DirectionalLight(0xEEF3F7, o.intensity != null ? o.intensity : 2.4);
     var d = o.dist || 30;
-    L.position.set(at[0] + W.KEY[0] * d, at[1] + W.KEY[1] * d, at[2] + W.KEY[2] * d);
+    var K = o.dir || W.KEY;   /* a frame whose north is not +z passes the key in its own axes */
+    L.position.set(at[0] + K[0] * d, at[1] + K[1] * d, at[2] + K[2] * d);
     L.target.position.set(at[0], at[1], at[2]);
     L.castShadow = true; L.shadow.mapSize.set(2048, 2048);
     var sp = o.span || 12, sc = L.shadow.camera;
