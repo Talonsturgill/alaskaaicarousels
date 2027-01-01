@@ -1,0 +1,7 @@
+64 trained wildfire spread models from a Canada and Alaska benchmark went public on December 30th.
+
+The experiments use 8,131 daily image tiles that represent 1,115 wildfire events in Canada and Alaska from 2015 to 2019. The job is next-day spread prediction. The models predict where a fire spreads the next day.
+
+The study's title gives the answer it found. Short-term fire history outweighs model architecture. The fire's own recent days count for more than how the model is built.
+
+The code and checkpoints are under the MIT License and free to reuse.

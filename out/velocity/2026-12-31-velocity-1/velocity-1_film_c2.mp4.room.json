@@ -1,0 +1,45 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4",
+ "sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+ "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+ "voice_only": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+ "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+ "square": "out/velocity/2026-12-31-velocity-1/velocity-1_square_c2.mp4",
+ "plan_sha": "66658987ecb9d864ebab84799e2caecff7d798f8d85dd6320f64bc077bf65240",
+ "voice_sha": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
+ "total": 85,
+ "bar": 85,
+ "hard_fails": [
+  "T1"
+ ],
+ "transcript_match": 0.955,
+ "fixes": [
+  {
+   "rule": "T1",
+   "problem": "judge hard fail T1: The caption cards split numbers across cards within the line, which PRODUCER_KIT section 4 names as T1. 1,115 reads 'on one thousand' (f0250, 8.33 s) and then 'one hundred fifteen' (f0287, f0306). 2015 is split into 'fires, from twenty' (f0325, f0338) and 'fifteen to twenty' (f0368, f0370), and 2019 is split into 'fifteen to twenty' and the next card 'nineteen'. Three numbers in one line are broken across cards. The brief calls the first split known. It is still on screen in this cut. Fix: chunk l2 so each number sits whole on one card (for example '1,115 fires' and 'from 2015 to 2019', as plan s5 and s6 caption_chunk already say).",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2027-01-01T09:15:17Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4",
+  "sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+  "voice_only": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+  "square": "out/velocity/2026-12-31-velocity-1/velocity-1_square_c2.mp4",
+  "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+  "total": 85,
+  "hard_fails": [
+   "T1"
+  ]
+ },
+ "next": "passed",
+ "state": "/home/user/velocity-worktree/out/2026-12-31-velocity-1/room/state.json"
+}

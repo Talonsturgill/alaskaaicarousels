@@ -1,0 +1,108 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/2026-12-31/film/reel_final.mp4",
+ "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+ "voice_only_sha256": "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a",
+ "voice_only": "out/2026-12-31/film/reel_final_voiceonly.mp4",
+ "square_sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177",
+ "square": "out/2026-12-31/film/reel_final_square.mp4",
+ "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+ "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+ "total": 68,
+ "bar": 85,
+ "hard_fails": [
+  "T1",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.948,
+ "fixes": [
+  {
+   "rule": "T1",
+   "problem": "judge hard fail T1: the last word 'fourteenth' runs from 34.524s to 34.98s, but f1036 (34.533s) still shows the card 'on January', and from f1045 (34.833s) the MacLeod credit plate is drawn over the caption rect, so 'fourteenth' shows only as a ghost under the plate. The last caption does not run visibly to the last word; it is readable for under 0.3s. Start the credit after 34.98s or move it off the caption rect",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: in f0735 the JUNE 30TH, 2028 header runs from about x 124 to about x 905, past the x 900 safe line. IF ADOPTED has also tracked left to about x 120 on the same frame, on the line. Set the date smaller or hold the track so both stay inside x 120 to 900",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: the REVISED tab letters sit off center and run past the tab's right edge onto the dark navy ground (f0300: tab edge about x 848, letters to about x 858; f0332: edge about x 855 at the top, letters to about x 875), so the overhanging strokes are dark ink on dark ground, far under 4.5 to 1. On the Sitka stamp, FIRST READING is mid tan on light paper with the page's grey rules running through the letters (f0870), by eye under 4.5 to 1, and the key date DEC 29TH is set at about 60 px, under the 90 px key number size. The INTRODUCED stamps now read clean (f0300, f0870)",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (plan beats b5 to b6 are labelled THEREFORE while the b6 summary itself says 'a step in sequence, not caused by Sitka', so that link is AND THEN. b4 to b5 is labelled BUT, yet 'Sitka approved' at 24.19s adds a second town and does not turn against b4. The beats are unchanged since the plan look)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "three_metaphors",
+   "problem": "judge: no on Key idea chose among three metaphors (plan key_idea_metaphors lists five images for five different beats (block, calendar, permit bar, binder, page). It never weighs three candidates for the one key idea, and notes give no reason for a pick)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s8, f0635 (21.167s): a large white permit card stands on the far side of the counter at x 1030 to 1080, past the red bar, so the picture says a large permit got through while the shot's own addition is that only large cards stop. No small card is ever seen passing under the bar (f0564, f0581, f0635), so the size line does not read)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "one_signal_per_word",
+   "problem": "judge: no on One signal per key word (s4 at 8.678s 'introduced': the camera push lands, the stamp strikes and the stamp sfx plays on one frame (f0218 to f0260 shows the page pushed in as the stamp hits). s13 at 34.524s 'fourteenth': the push arrives, the page lands on the tile and the chime plays together (f0987 to f1036), the F7 everything-at-once case)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (plan s2 fairbanks: obstacle 'Fairbanks is one borough on a very large map' does not block 'Show the viewer where the rule would apply', a narrator's goal. s3 commenters: obstacle 'so the wording stays whole' is a copy note. s10 sitka: verb 'mark its place on the coast' does not meet 'needs more than one reading'. Unchanged since the plan look)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "entrances_fit",
+   "problem": "judge: no on Entrances from E1 to E6 and fit their use (plan s1 is E3 with entrance_why 'on the bench from frame 0', which is E1. s3, s5, s6, s8, s11, s11b, s12 and s13 are E3 with 'Already at work in the frame when the cut lands', also E1. s2 and s10 are E1 while their pins fall in from above the frame (f0045, f0736), which is an entrance)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (C11 still stands in s4 (push peak and stamp strike both at 8.678s, f0260) and s13 (push arrival and page landing both at 34.524s, f1036). The s11 push is now visible (f0780 to f0817), which fixes only the third case)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (the film runs 36.3s, over the 35s L3 ceiling (the locked last take plus the voice tool's 1.3s tail))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2027-01-01T09:26:29Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/2026-12-31/film/reel_final.mp4",
+  "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+  "voice_only": "out/2026-12-31/film/reel_final_voiceonly.mp4",
+  "voice_only_sha256": "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a",
+  "square": "out/2026-12-31/film/reel_final_square.mp4",
+  "square_sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177",
+  "total": 68,
+  "hard_fails": [
+   "T1",
+   "T4",
+   "T5"
+  ]
+ },
+ "next": "passed"
+}

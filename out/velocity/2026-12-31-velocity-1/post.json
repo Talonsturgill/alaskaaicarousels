@@ -1,0 +1,84 @@
+{
+ "edition_id": "2026-12-31-velocity-1",
+ "headline": "64 wildfire spread models from a Canada and Alaska benchmark say fire history beats model design",
+ "angle": "A December 30th Zenodo release (version 1) holds code and trained checkpoints for 64 next-day wildfire spread models from a Canada and Alaska benchmark of 8,131 daily image tiles representing 1,115 wildfire events, 2015 to 2019, MIT License. The study's title states short-term fire history outweighs model architecture. No accuracy figure, agency use, author origin, Alaska share or reproducibility is claimed.",
+ "stakes": [
+  "land"
+ ],
+ "who": "Interior Alaska communities and the fire crews who decide each summer day where a wildfire is likely to run next.",
+ "source_date": "2026-12-30",
+ "lands": {
+  "youtube": "2027-01-01T14:00:00Z",
+  "linkedin": "2027-01-01T18:45:00Z",
+  "telegram": "2027-01-01T16:30:00Z",
+  "pinterest": "2027-01-01T20:00:00Z",
+  "threads": "2027-01-01T16:00:00Z",
+  "tiktok": "2027-01-01T20:30:00Z",
+  "facebook": "2027-01-01T19:30:00Z",
+  "x": "2027-01-01T14:15:00Z",
+  "instagram": "2027-01-01T17:45:00Z",
+  "bluesky": "2027-01-01T17:30:00Z"
+ },
+ "map": null,
+ "entities": [
+  "Zenodo",
+  "Kaggle",
+  "Canada",
+  "Alaska"
+ ],
+ "keywords": [
+  "wildfire",
+  "fire spread",
+  "next-day prediction",
+  "benchmark",
+  "model checkpoints",
+  "fire history",
+  "MIT License",
+  "AI"
+ ],
+ "sources": [
+  "https://zenodo.org/doi/10.5281/zenodo.25780605"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-31-velocity-1, script, build and fix stages)",
+  "copy": "phase-runner 4.6-13 publish (captions from claims.json; pin recomposed to 'Canada and Alaska fire benchmark says fire history beats model design')"
+ },
+ "film_review": "out/velocity/2026-12-31-velocity-1/film_review.json",
+ "readback": {
+  "youtube": "ok",
+  "linkedin": "ok",
+  "telegram": "ok",
+  "pinterest": "ok",
+  "threads": "ok",
+  "tiktok": "ok",
+  "facebook": "ok",
+  "x": "ok",
+  "instagram": "ok",
+  "bluesky": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "shaggy_haggard_edn",
+ "voice": "Sulafat",
+ "x": "2027-01-01T14:15:00Z",
+ "room": {
+  "video_sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+  "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+  "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+  "total": 85,
+  "cut_round": 1,
+  "review_round": 2,
+  "note": "RELEASED AT CAP, cut 2 at 85 of 85 bar with hard fail T1 (caption cards split 1,115, 2015 and 2019 across cards); review reached ten percent of run spend. film_review.json (cut 2) shipped as is; cut 1 review kept as film_review_c1.json. Disclosed."
+ }
+}

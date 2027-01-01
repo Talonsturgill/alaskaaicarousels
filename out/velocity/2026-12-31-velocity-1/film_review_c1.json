@@ -1,0 +1,14 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "story_specific": "Alaska outline with the 141st meridian border (f0096), the 64-cell model grid (f0019), the Zenodo release record with VERSION 1 and MIT LICENSE (f1017). The code window (f0709) and network nodes (f0740) are generic, but they carry this release's archive and CHECKPOINTS, 1.1 GB.",
+  "no_slideshow": "Every shot acts: the ring runs out on 'spread' (f0096), tiles cascade (f0256), dots burst from 1,115 (f0323), the scale tips (f0509), the lock springs (f0769), the stamp hits (f1017). No still is held under a pan.",
+  "clean_lettering": "Both contact sheets (film and square, cell 9, about 31.1 s, between f0926 and f0954): the 'to reuse' caption card draws over 'and testing, free', so the band reads 'and to reuse free'. There is no full-size still at that second: render one to confirm and fix the caption crossfade. Also f0327 (10.9 s) and f0356 (11.87 s): ghosted '2015'/'2019' at low contrast, not readable at phone size (T5). pin.jpg lettering is clean.",
+  "no_generic_people": "No people on screen. The authors act only through the tile stack.",
+  "true_geography": "The map names no place. The outline and the Canada border line match Alaska (f0068, f0124). The burn sits in the Interior near the border, tagged ILLUSTRATION.",
+  "numbers_match": "64 (C14), 8,131 (C16), 1,115 (C17), 2015 and 2019 (C18), 1.1 GB (C20), 30TH and VERSION 1 (C13), FIVE NOTEBOOKS (C21) all match the narration and claims.json. pin.jpg's 1,115 and 64 match too.",
+  "voice_natural": "Judged from the brief's whisper read, which hears 'Alaska' at 2.09 s and 'spread' at 2.95 s, plus the sound check (voice 22.3 dB over the music, 2.83 words a second). Kaggle has a pronunciation set.",
+  "captions_earned": "Captions are short chunks of the voice (T1), and the labels add facts the voice leaves out: 8,131 DAILY IMAGE TILES, VERSION 1, CHECKPOINTS, 1.1 GB, the ACTUAL BURN / FORECAST legend.",
+  "linkedin_frame": "The square sheet's first cell is the lit 64-cell grid under the tag and reads as a still at feed size. The caption and credit band sit inside the square window.",
+  "polish": "Several shots open on an empty stage before their art builds: f0215 (7.17 s), f0288 (9.6 s), f0513 (17.1 s), f0653 (21.77 s). Add the caption overlap near 31.1 s and the ghosted years at 10.9 to 12.4 s. It doesn't yet stand beside the daily film."
+ }}

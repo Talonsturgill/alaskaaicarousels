@@ -151,25 +151,50 @@ const Mountains: React.FC = () => (
   </g>
 );
 
-// Sign-off sheet on a stand. stamp 0..1 is the stamp's press.
-const RampSheet: React.FC<{f: number; stamped: boolean; blink: number}> = ({stamped, blink}) => (
-  <g filter="url(#c3shadow)">
-    <rect x={288} y={1100} width={14} height={170} fill="#39434e" />
-    <rect x={240} y={1250} width={110} height={14} rx={6} fill="#39434e" />
-    <rect x={120} y={850} width={350} height={262} rx={14} fill="#5a4330" />
-    <rect x={134} y={868} width={322} height={232} rx={6} fill={PAPER} />
-    <rect x={250} y={842} width={90} height={30} rx={8} fill="#8a939c" />
-    <text x={150} y={924} fontFamily={SANS} fontWeight={800} fontSize={48} fill={INK}>SIGN-OFF</text>
-    <text x={150} y={990} fontFamily={SANS} fontWeight={700} fontSize={48} fill="#3a4654">FINAL SAY</text>
-    <rect x={150} y={1010} width={290} height={76} rx={8} fill={stamped ? PAPER : '#fffdf7'} stroke={stamped ? RED : '#7d8894'} strokeWidth={4} strokeDasharray={stamped ? '0' : '14 10'} opacity={stamped ? 1 : 0.6 + 0.4 * blink} />
-    {stamped && (
-      <g transform="rotate(-4 295 1048)">
-        <rect x={156} y={1014} width={278} height={68} rx={6} fill={PAPER} stroke={RED} strokeWidth={6} />
-        <text x={295} y={1066} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={RED}>DECIDED</text>
-      </g>
-    )}
-  </g>
-);
+// The same sign-off sheet as the hangar close, on a stand on the ramp: SIGN-OFF, then FOUND BY AI, REVIEWED
+// and FINAL SAY. Empty at the open; at the payoff it carries the REPEAT flag, the tick and DECIDED BY CREW,
+// the stamp drawn with its one red outline (no box outline under it). Every word 48 px, inside x 120 to 900
+// under the s1 push, and the board ends at y 1124, above the caption rect.
+const RampSheet: React.FC<{f: number; stamped: boolean; blink: number}> = ({stamped, blink}) => {
+  const BX = 470, BW = 230;
+  const rows = [{y: 862, h: 72}, {y: 946, h: 72}, {y: 1048, h: 112}];
+  return (
+    <g filter="url(#c3shadow)">
+      <rect x={394} y={1120} width={14} height={150} fill="#39434e" />
+      <rect x={346} y={1256} width={110} height={14} rx={6} fill="#39434e" />
+      <rect x={118} y={748} width={600} height={376} rx={14} fill="#5a4330" />
+      <rect x={130} y={760} width={576} height={352} rx={6} fill={PAPER} />
+      <rect x={368} y={738} width={100} height={30} rx={8} fill="#8a939c" />
+      <text x={144} y={808} fontFamily={SANS} fontWeight={800} fontSize={48} fill={INK}>SIGN-OFF</text>
+      <rect x={144} y={820} width={548} height={3} fill="#c9c0ad" />
+      {['FOUND BY AI', 'REVIEWED', 'FINAL SAY'].map((t, i) => {
+        const r = rows[i];
+        const empty = i === 2 && !stamped;
+        return (
+          <g key={t}>
+            <text x={144} y={r.y + 17} fontFamily={SANS} fontWeight={700} fontSize={48} fill="#2c3642">{t}</text>
+            {!(i === 2 && stamped) && (
+              <rect x={BX} y={r.y - r.h / 2} width={BW} height={r.h} rx={8} fill="#fffdf7" stroke="#7d8894" strokeWidth={4}
+                strokeDasharray={empty ? '14 10' : '0'} opacity={empty ? 0.6 + 0.4 * blink : 1} />
+            )}
+          </g>
+        );
+      })}
+      {stamped && (
+        <g>
+          <path d={`M ${BX + 8} ${rows[0].y - 28} L ${BX + 214} ${rows[0].y - 28} L ${BX + 192} ${rows[0].y} L ${BX + 214} ${rows[0].y + 28} L ${BX + 8} ${rows[0].y + 28} Z`} fill={TEAL} stroke="#0b3b36" strokeWidth={3} />
+          <text x={BX + 18} y={rows[0].y + 17} fontFamily={MONO} fontWeight={800} fontSize={48} fill="#06201d">REPEAT</text>
+          <path d={`M ${BX + 70} ${rows[1].y} L ${BX + 108} ${rows[1].y + 26} L ${BX + 170} ${rows[1].y - 28}`} fill="none" stroke="#1f5fbf" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+          <g transform={`rotate(-2 ${BX + BW / 2} ${rows[2].y})`}>
+            <rect x={BX + 4} y={rows[2].y - 52} width={BW - 8} height={104} rx={8} fill={PAPER} stroke={RED} strokeWidth={6} />
+            <text x={BX + BW / 2} y={rows[2].y - 7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={RED}>DECIDED</text>
+            <text x={BX + BW / 2} y={rows[2].y + 38} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={RED}>BY CREW</text>
+          </g>
+        </g>
+      )}
+    </g>
+  );
+};
 
 const Ramp: React.FC<{f: number; film: FilmData; stamped: boolean; beacon?: number; sheet?: boolean}> = ({f, film, stamped, beacon = 0, sheet = true}) => {
   const t = f / FPS;
@@ -259,19 +284,27 @@ const S1: React.FC<Ctx> = ({f, film, from, end}) => {
   );
 };
 
-// s2: close on the door, the total stamps over the hold
+// s2: close on the door. Three separate frames on "million": the push lands first (0.2 s before the word),
+// the total stamps on the heard word, and the BOTH AIRLINES line drops on the plan's hit at 4.525 s.
 const S2: React.FC<Ctx> = ({f, film, from, end}) => {
-  const z = lerp(2.0, 2.12, E((f - from) / (end - from)));
   const m = at(film, 'l1', 'million');
+  const pushEnd = m - sec(0.2);
+  const z = lerp(2.0, 2.12, E((f - from) / Math.max(1, pushEnd - from)));
   const k = f >= m ? D((f - m) / sec(0.14)) : 0;
+  const hit = Math.round(4.525 * FPS);
+  const k2 = f >= hit ? D((f - hit) / sec(0.12)) : 0;
   return (
     <g>
-      <g transform={camT(735, 740, z)}><Ramp f={f} film={film} stamped={false} /></g>
+      <g transform={camT(735, 740, z)}><Ramp f={f} film={film} stamped={false} sheet={false} /></g>
       {f >= m && (
         <g transform={`translate(540 560) scale(${lerp(1.3, 1, k)}) translate(-540 -560)`} opacity={k}>
           <rect x={150} y={380} width={780} height={330} rx={22} fill="#0a0f15" opacity={0.93} />
           <text x={540} y={560} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={190} fill="#ffffff">69.7</text>
           <text x={540} y={650} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={74} fill="#ffd27a">MILLION POUNDS</text>
+        </g>
+      )}
+      {k2 > 0 && (
+        <g opacity={k2} transform={`translate(0 ${(1 - k2) * -40})`}>
           <rect x={200} y={730} width={680} height={70} rx={12} fill="#0a0f15" opacity={0.93} />
           <text x={540} y={782} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#ffffff">BOTH AIRLINES, TOGETHER</text>
         </g>
@@ -386,9 +419,10 @@ const S5: React.FC<Ctx> = ({f, film, from, end}) => {
   );
 };
 
-// the old write-up tags on the same spot, lit one after another before the flag
+// the earlier write-up on the same spot lights before the flag
 const Tags: React.FC<{f: number; t0: number}> = ({f, t0}) => {
-  const P: [number, number][] = [[SPOT[0] - 150, SPOT[1] + 150], [SPOT[0] - 190, SPOT[1] + 20], [SPOT[0] - 120, SPOT[1] - 110]];
+  // one earlier write-up on the same spot: it came back, with no count drawn (no claim gives one)
+  const P: [number, number][] = [[SPOT[0] - 180, SPOT[1] + 40]];
   return (
     <g>
       {P.map((p, i) => {
@@ -397,7 +431,7 @@ const Tags: React.FC<{f: number; t0: number}> = ({f, t0}) => {
         return (
           <g key={i} opacity={a}>
             <line x1={p[0]} y1={p[1]} x2={SPOT[0]} y2={SPOT[1]} stroke={TEAL} strokeWidth={4} strokeDasharray="10 8" opacity={0.8} />
-            <g transform={`translate(${p[0]} ${p[1]}) rotate(${-10 + i * 8})`}>
+            <g transform={`translate(${p[0]} ${p[1]}) rotate(${-6 + i * 8})`}>
               <rect x={-44} y={-28} width={88} height={56} rx={6} fill="#e8dcc0" stroke="#8d7a55" strokeWidth={3} opacity={0.88} />
               <circle cx={-30} cy={0} r={6} fill="#8d7a55" />
               <rect x={-16} y={-12} width={48} height={7} fill="#8d7a55" />
@@ -410,7 +444,7 @@ const Tags: React.FC<{f: number; t0: number}> = ({f, t0}) => {
   );
 };
 
-// s6: the AI at work: scan, three old tags light, the REPEAT flag pins on "repeat"
+// s6: the AI at work: scan, the earlier write-up lights, the REPEAT flag pins on "repeat"
 const S6: React.FC<Ctx> = ({f, film, from, end}) => {
   const rp = at(film, 'l2', 'repeat');
   const so = at(film, 'l2', 'sooner');
@@ -449,25 +483,27 @@ const S6: React.FC<Ctx> = ({f, film, from, end}) => {
           <text x={465} y={882} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={TEAL}>AI</text>
         </g>
       )}
-      <Label x={540} y={400} text="SAME SPOT, THIRD TIME" a={E(pr(f, so, 0.3))} />
+      <Label x={540} y={400} text="REPEAT ISSUE" a={E(pr(f, so, 0.3))} />
     </g>
   );
 };
 
 // The sign-off sheet, close. Rows: FOUND BY AI, REVIEWED, FINAL SAY.
 const SX0 = 150, SY0 = 470, SW0 = 720;
-const Sheet: React.FC<{flag: number; tick: number; stamp: number; blink: number}> = ({flag, tick, stamp, blink}) => {
+const Sheet: React.FC<{flag: number; tick: number; stamp: number; blink: number; oy?: number}> = ({flag, tick, stamp, blink, oy = 0}) => {
   const row = (i: number) => SY0 + 170 + i * 190;
+  // oy is the sheet's screen offset during a move: a word fades in only once its top is below the tag chip, y 340 (T4 line 240)
+  const ta = (top: number) => clamp01((top + oy - 340) / 40);
   return (
     <g filter="url(#c3shadow)">
       <rect x={SX0 - 26} y={SY0 - 30} width={SW0 + 52} height={700} rx={22} fill="#5a4330" />
       <rect x={SX0} y={SY0} width={SW0} height={650} rx={8} fill={PAPER} />
       <rect x={SX0 + 250} y={SY0 - 46} width={220} height={52} rx={12} fill="#8a939c" />
-      <text x={SX0 + 36} y={SY0 + 82} fontFamily={SANS} fontWeight={800} fontSize={56} fill={INK}>SIGN-OFF</text>
+      <text x={SX0 + 36} y={SY0 + 82} fontFamily={SANS} fontWeight={800} fontSize={56} fill={INK} opacity={ta(SY0 + 40)}>SIGN-OFF</text>
       <rect x={SX0 + 36} y={SY0 + 106} width={SW0 - 72} height={4} fill="#c9c0ad" />
       {['FOUND BY AI', 'REVIEWED', 'FINAL SAY'].map((t, i) => (
         <g key={t}>
-          <text x={SX0 + 36} y={row(i) + 20} fontFamily={SANS} fontWeight={700} fontSize={50} fill="#2c3642">{t}</text>
+          <text x={SX0 + 36} y={row(i) + 20} fontFamily={SANS} fontWeight={700} fontSize={50} fill="#2c3642" opacity={ta(row(i) - 20)}>{t}</text>
           <rect x={SX0 + 400} y={row(i) - 52} width={284} height={104} rx={10} fill="#fffdf7" stroke="#7d8894" strokeWidth={4}
             strokeDasharray={i === 2 && stamp < 1 ? '14 10' : '0'} opacity={i === 2 && stamp < 1 ? 0.55 + 0.45 * blink : 1} />
         </g>
@@ -494,25 +530,29 @@ const Sheet: React.FC<{flag: number; tick: number; stamp: number; blink: number}
 };
 const ROW = (i: number) => SY0 + 170 + i * 190;
 
-// s7: the flag lifts off the brake and docks in FOUND BY AI on "final"; FINAL SAY stays empty
+// s7: the camera tilts UP off the brake (the wheel drops out of frame) onto the sign-off sheet, which settles in
+// the first 0.6 s; the flag rises with the tilt and docks in FOUND BY AI on "final"; FINAL SAY stays empty.
+// The sheet comes down from above, so no row ever passes under the caption rect or below y 1248, and each
+// word fades in only as its top crosses y 250.
 const S7: React.FC<Ctx> = ({f, film, from, end}) => {
   const fi = at(film, 'l3', 'final');
   const fd = at(film, 'l3', 'finds');
   const t = f / FPS;
-  const u = E((f - from) / Math.max(1, fi - from));
-  // the wheel recedes up and left as the camera tilts onto the sheet
-  const wy = lerp(0, -520, u);
-  const fx = lerp(560, SX0 + 420, u), fy = lerp(900, ROW(0) + 36, u);
+  const u = D((f - from) / sec(0.6));
+  const uf = E((f - from) / Math.max(1, fi - from));
+  const oy = lerp(-700, 0, u);
+  const wy = lerp(0, 820, u);
+  const fx = lerp(560, SX0 + 420, uf), fy = lerp(900, ROW(0) + 36, uf);
   const docked = f >= fi;
   return (
     <g>
-      <Hangar f={f} lights={[1, 1, 1]} />
+      <g transform={`translate(0 ${oy * 0.35})`}><rect x={0} y={1240} width={W} height={1000} fill="#343f4a" /><Hangar f={f} lights={[1, 1, 1]} /></g>
       <g transform={`translate(0 ${wy}) translate(540 860) scale(1.2) translate(-540 -860)`}><Wheel f={f} lit={1} /></g>
-      <g transform={`translate(0 ${lerp(700, 0, u)})`}>
-        <Sheet flag={docked ? 1 : 0} tick={0} stamp={0} blink={0.5 + 0.5 * Math.sin(t * 6)} />
+      <g transform={`translate(0 ${oy})`}>
+        <Sheet flag={docked ? 1 : 0} tick={0} stamp={0} blink={0.5 + 0.5 * Math.sin(t * 6)} oy={oy} />
       </g>
       {!docked && (
-        <g transform={`translate(${fx} ${fy}) scale(${lerp(1.15, 1.0, u)})`}>
+        <g transform={`translate(${fx} ${fy}) scale(${lerp(1.15, 1.0, uf)})`}>
           <path d="M 0 -72 L 220 -72 L 192 -36 L 220 0 L 0 0 Z" fill={TEAL} stroke="#0b3b36" strokeWidth={3} />
           <text x={16} y={-19} fontFamily={MONO} fontWeight={800} fontSize={48} fill="#06201d">REPEAT</text>
         </g>
@@ -608,15 +648,16 @@ const S9: React.FC<Ctx> = ({f, film, from, end}) => {
       <Hangar f={f} lights={[1, 1, 1]} />
       <g style={{filter: 'blur(5px)'}} transform="translate(560 90) scale(0.9)"><Wheel f={f} lit={1} /></g>
       <g transform="translate(0 50)"><Sheet flag={1} tick={tick} stamp={0} blink={0.5 + 0.5 * Math.sin(t * 6)} /></g>
-      {/* her shoulder and head at the lower left, the arm runs from that shoulder to the pen */}
-      <g transform={`translate(0 ${sway})`}>
-        <path d="M -60 1400 L -40 1120 Q 40 1040 170 1050 Q 250 1060 280 1140 L 330 1400 Z" fill={HIVIS} />
+      {/* her shoulder and head at the lower left, BELOW the sheet, so her head never covers FINAL SAY;
+          the arm runs from her right shoulder to the pen and passes right of the FINAL SAY words */}
+      <g transform={`translate(30 ${270 + sway})`}>
+        <path d="M -60 1700 L -40 1120 Q 40 1040 170 1050 Q 250 1060 280 1140 L 330 1700 Z" fill={HIVIS} />
         <rect x={-40} y={1180} width={330} height={20} fill={STRIPE} />
         <ellipse cx={90} cy={990} rx={84} ry={96} fill={SKIN} />
         <path d="M 4 980 Q 10 880 100 880 Q 180 884 180 970 Z" fill="#22344a" />
         <path d="M 4 990 Q -8 1050 30 1080" fill="#3a2a20" />
       </g>
-      <Arm sx={200} sy={1090 + sway} hx={tipX - 30} hy={tipY + 60} l1={250} l2={230} bend={1} w={60} gs={1.7} />
+      <Arm sx={340} sy={1350 + sway} hx={tipX - 30} hy={tipY + 60} l1={340} l2={320} bend={1} w={60} gs={1.7} />
       {/* pen in the glove, tip at (tipX, tipY) */}
       <line x1={tipX} y1={tipY} x2={tipX - 44} y2={tipY + 86} stroke="#1f5fbf" strokeWidth={14} strokeLinecap="round" />
       <Label x={540} y={372} text="THE AIRLINE'S REVIEW" a={E(pr(f, src, 0.3))} />
@@ -630,11 +671,12 @@ const S10: React.FC<Ctx> = ({f, film, from, end}) => {
   const fi = at(film, 'l5', 'final');
   const t = f / FPS;
   const down = f < fi ? E(pr(f, fi - sec(0.35), 0.35)) : 0;
-  const lift = f >= fi ? E(pr(f, fi + sec(0.2), 0.5)) : 0;
+  const lift = f >= fi ? E(pr(f, fi + sec(0.2), 0.8)) : 0; // slower than round 2, so the lift never skips a whole stamp width in a frame
   const stamp = f >= fi ? 1 : 0;
-  const z = 1.2;
+  // framed lower and a little wider than round 2, so the sheet's top edge sits below the ILLUSTRATION chip
+  const z = 1.15;
   const mx = 530 + 162, my = ROW(2); // the stamp mark's centre on the sheet
-  const cx = 540 + (mx - 530) * z, cy = 930;
+  const cx = 540 + (mx - 530) * z, cy = 1030;
   // the stamp waits low at the right, comes down on "final", then lifts away to the right
   const bx = f < fi ? lerp(930, cx, down) : lerp(cx, 1250, lift);
   const by = f < fi ? lerp(700, cy + 20, down) : lerp(cy + 20, 560, lift);

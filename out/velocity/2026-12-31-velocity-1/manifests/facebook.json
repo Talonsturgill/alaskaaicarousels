@@ -1,0 +1,20 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-31-velocity-1",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_1",
+ "platform": "facebook",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4",
+   "sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21"
+  }
+ ],
+ "title": "64 trained wildfire spread models from a Canada and Alaska benchmark went public on December 30th.\n\nThe experiments use 8,131 daily image tiles that represent 1,115 wildfire events in Canada and Alaska from 2015 to 2019. The job is next-day spread prediction. The models predict where a fire spreads the next day.\n\nThe study's title gives the answer it found. Short-term fire history outweighs model architecture. The fire's own recent days count for more than how the model is built.\n\nThe code and checkpoints are under the MIT License and free to reuse.",
+ "options": {
+  "facebook_page_id": "2003130316607965"
+ }
+}

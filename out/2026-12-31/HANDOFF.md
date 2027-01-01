@@ -94,4 +94,19 @@
   3. director_room.submit_notes: when every note carries the same premortem/agent and the file has none, lift them to the file; otherwise print the file shape in the refusal.
   4. video_kit.py music: do not pass --key-at when a real ending fits the length (queue item 2026-12-17).
   5. reel_voice lint --film: fail a line over 18 words or with more than 2 number runs (same test as the preflight).
-- Open: the PR's CI reruns on 505bb8316. Nothing was merged, published, or passed to docket_alerts.
+- CI on 505bb8316 is all green (12 workflows, Upload-Post contract included). Nothing was merged, published, or passed to docket_alerts. Next is Phase 12 step 4b, the cost record, then step 5, the merge: ledger_guard first.
+## Phase 4.6 step 13 publish velocity-1 (runner)
+- Released cut 2 published (film 295e29d0..., square 4cec684c..., voice-only c101a241...). film_review.json = cut 2 review (unchanged bytes), cut 1 review kept as film_review_c1.json.
+- velocity_publish only finds the square as <tall>_square.mp4, so velocity-1_film_c2_square.mp4 (+ sidecars) are HARDLINKS to velocity-1_square_c2.mp4 (same bytes). PHASE 12 queue: make manifests() use the room's released.square.
+- pin.jpg recomposed: "Canada and Alaska fire benchmark says fire history beats model design", 64, "trained fire spread models, free to reuse"; looked at, clean.
+- 13 captions in $VW/out/velocity/2026-12-31-velocity-1/captions/ (voice_mode false, Canada and Alaska throughout, none of the never-claims). copy-check, style_lint, caption_gate clean; dry run 10/10 ok.
+- publish --reserve carousel exit 0: sent 10, read back ok 10, X slot velocity_1. Lands Jan 1st UTC: youtube 14:00, x 14:15, threads 16:00, telegram 16:30, bluesky 17:30, instagram 17:45, linkedin 18:45, facebook 19:30, pinterest 20:00, tiktok 20:30.
+- Film shipped RELEASED AT CAP, 85 with hard fail T1 (numbers split across caption cards). Disclose in the summary.
+- post.json written, velocity.py record OK, platform_coverage 10/10. owed: 2 of 3 recorded, velocity-3 still missing. ledger/velocity.json uncommitted in the worktree, for the Wrap.
+## Phase 11 step 3 on: deck social delivery, alert, prune (runner, 09:40Z)
+- Reel released at cap (68, hard T1 T4 T5, no fact flags), sha 0d90785d... = film/reel_final.mp4; square on LinkedIn; pin runs/2026-12-31/pinterest/pin-01.jpg. Drawn MacLeod credit checked on tall and square end frames.
+- Captions fixed: facebook/tiktok/youtube dropped the Sitka/Petersburg item (Sitka LinkedIn only); x3 now "borough Planning Commission's vote to recommend approval of Fairbanks' proposed data center moratorium". LinkedIn = released caption.txt.
+- 12 of 13 sent: telegram PUBLISHED at once (alert first, https://t.me/alaskaaihq/177); linkedin 20:30Z, youtube 12:00Z, x 21:00Z, x-1 16:45Z, x-2 19:30Z, threads 17:00Z, instagram 02:00Z, pinterest 03:00Z, facebook 04:00Z, tiktok 04:00Z, bluesky 05:00Z (Jan 2nd UTC for the last five) all SCHEDULED, jobs found queued. platform_coverage 10/10.
+- X 3 BLOCKED, unclaimed: format_mix "still number 2 in the last 5 Alaska x posts"; as text the helper refuses "X series segment 3 takes photos". PHASE 12 queue: x_series segment 3 vs format_mix conflict (dry run cannot see it before x-1 is claimed).
+- runs/2026-12-31/reel/ (reel, checks, room_verdict, judge_cut1, room_state, scene_plan), runs/2026-12-31/narration.json, runs/2026-12-31/social_delivery.json written. docket_alerts dry run and real run: "no alerts due". prune_runs freed 0.49M (2026-12-01 scratch).
+- Commit 979c4c7f2 pushed to tsturg/amazing-newton-ufosnd (PR #757 open, not merged). Next run: reconcile scheduled jobs and LinkedIn/FB/IG/YT/Threads/Bluesky first comments.

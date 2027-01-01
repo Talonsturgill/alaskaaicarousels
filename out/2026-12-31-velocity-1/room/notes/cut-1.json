@@ -1,85 +1,44 @@
 {
  "stage": "cut",
  "cut_round": 1,
- "video": "out/velocity/2026-12-31-velocity-1/velocity-1_film.mp4",
- "sha256": "8a9d25bbeea74d8be91d4806b5a7655fb59a96178410f0906475560dbf74650a",
- "voice_only_sha256": "38cccc4b041f92fffb14baaeed5d8bcf6b227a385d2c1592b07b08443df7a390",
- "voice_only": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly.mp4",
- "square_sha256": "f53778cb2cac665dd5d67876d6a183352aa39721a41015a50ee0872974aeef01",
- "square": "out/velocity/2026-12-31-velocity-1/velocity-1_square.mp4",
- "plan_sha": "ce8a5bd85926f0d42c276440b5343c0639565ad8dc9542c4bbb6b5357e8e7f94",
+ "video": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4",
+ "sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+ "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+ "voice_only": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+ "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+ "square": "out/velocity/2026-12-31-velocity-1/velocity-1_square_c2.mp4",
+ "plan_sha": "66658987ecb9d864ebab84799e2caecff7d798f8d85dd6320f64bc077bf65240",
  "voice_sha": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
- "total": 67,
+ "total": 85,
  "bar": 85,
  "hard_fails": [
-  "T5"
+  "T1"
  ],
  "transcript_match": 0.955,
  "fixes": [
   {
-   "rule": "T5",
-   "problem": "judge hard fail T5: The year labels draw as dimmed ghosts before the cursor reaches them. In f0327 both '2015' and '2019' are faint grey on the blue-grey backdrop, and in f0356 '2019' is still mid-grey (about 1.5 to 2 to 1 against the ground, read off the full-size frame). T5 wants at least 4.5 to 1 on all text. Hide each year until it lights, or draw it at full contrast.",
+   "rule": "T1",
+   "problem": "judge hard fail T1: The caption cards split numbers across cards within the line, which PRODUCER_KIT section 4 names as T1. 1,115 reads 'on one thousand' (f0250, 8.33 s) and then 'one hundred fifteen' (f0287, f0306). 2015 is split into 'fires, from twenty' (f0325, f0338) and 'fifteen to twenty' (f0368, f0370), and 2019 is split into 'fifteen to twenty' and the next card 'nineteen'. Three numbers in one line are broken across cards. The brief calls the first split known. It is still on screen in this cut. Fix: chunk l2 so each number sits whole on one card (for example '1,115 fires' and 'from 2015 to 2019', as plan s5 and s6 caption_chunk already say).",
    "route": "retime",
    "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "hook_answered",
-   "problem": "judge: no on Question answered at the named second (plan.hook_question 'Can a machine call where an Alaska fire runs tomorrow?' is marked answered at 32.07 s by the MIT LICENSE stamp (f1017), which answers 'can I reuse them', not whether they call the fire. No line or frame from 0 to 34.9 s says how well the models forecast. Either change the hook question to the release or give the answer a shot.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "links_but_therefore",
-   "problem": "judge: no on Every link BUT or THEREFORE (Labels are THEREFORE, BUT, THEREFORE, THEREFORE, but b3 to b4 at 19.97 s ('the authors report history outweighs architecture. So on December thirtieth the team released its code') does not follow from the finding, and b4 to b5 at 26.75 s ('Now five Kaggle notebooks cover...') adds a second item of the same release. Both read as AND THEN.)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "stake_line",
-   "problem": "judge: no on Stake line present (No line says who in Alaska gains or loses. hook_who is 'Alaska' (a place); lines 4 and 5 (19.97 to 33.06 s) say 'free to reuse' without naming who reuses it (fire managers, crews, communities). S3 wants the gainer or loser named.)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "one_fact_per_sentence",
-   "problem": "judge: no on One new fact per sentence (Line 2 (6.94 to 12.9 s) carries three number runs: 1,115 fires, 2015, 2019 (known nit, signed text).)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "three_metaphors",
-   "problem": "judge: no on Key idea chose among three metaphors (plan.key_idea_metaphors lists a scale, a calendar stamp and a padlock: one metaphor each for three different ideas, not three candidates for the key idea, and no written reason for a pick (S8). plan.notes is absent.)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "sound_off_ease",
-   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, s8 (17.05 to 20.25 s, f0542, f0578) shows teal blocks rearranging under 'ILLUSTRATIVE LAYOUTS', which tells a silent viewer nothing about architecture, and no frame shows who the release affects. The film reads muted only through the captions, barely, not with ease.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "verb_objective_obstacle",
-   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s10 (21.71 s) gives 'models' the verb 'pack into the archive' with the objective 'Call where the fire edge runs tomorrow' and obstacle 'Only the past days of burn to go on', copied from s1. Packing into an archive does not serve that objective. s7a gives 'authors' (never drawn) the verb 'stack the burn days'.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "entrances_fit",
-   "problem": "judge: no on Entrances from E1 to E6 and fit their use (Every character entrance is E3 with entrance_why 'already on screen at work when the cut lands', which describes E1. s7a (13.68 s) gives E3 to authors who never appear. On screen, several shots open on an empty stage and build after the cut: f0215 (7.17 s), f0288 (9.6 s), f0513 (17.1 s), f0653 (21.77 s, empty code window). That is neither E1 nor E3.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "half_cuts_carry",
-   "problem": "judge: no on At least half of cuts carry something (Most planned carries are not on screen. s3 to s4 at 7.11 s ('tiles shrink into the mosaic'): f0215 is an empty brown backdrop. s4 to s5 at 9.55 s ('mosaic collapses into the count'): f0288 is empty. s7 to s8 at 17.05 s: f0513 has no blocks. s9 to s10 at 21.71 s: f0653 is an empty code window. s11 to s12 at 26.82 s ('lid spills five notebooks'): f0835 has no box. Only s7a to s7 and s10 to s11 visibly carry something.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   }
  ],
  "pass": false,
- "review_round": 1,
- "at": "2027-01-01T08:24:46Z",
- "escalated_to": "beats",
- "next": "beats"
+ "review_round": 2,
+ "at": "2027-01-01T09:15:17Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4",
+  "sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+  "voice_only": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+  "square": "out/velocity/2026-12-31-velocity-1/velocity-1_square_c2.mp4",
+  "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+  "total": 85,
+  "hard_fails": [
+   "T1"
+  ]
+ },
+ "next": "passed"
 }

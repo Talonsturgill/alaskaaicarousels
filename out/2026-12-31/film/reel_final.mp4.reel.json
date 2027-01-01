@@ -1,0 +1,121 @@
+{
+  "path": "out/2026-12-31/film/reel_final.mp4",
+  "seconds": 36.3,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/2026-12-31/film/silent_final3.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.96,
+    12.32,
+    18.44,
+    24.19,
+    30.65
+  ],
+  "audio": true,
+  "music": "Autumn Day",
+  "track_id": "autumn_day",
+  "music_log": "kept",
+  "credit": "Music \"Autumn Day\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 34.83,
+  "credit_drawn_text": "Music \"Autumn Day\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-31/narration.json",
+  "narration": [
+    "Twenty-three of twenty-four written Fairbanks data center comments backed the pause or opposed data centers.",
+    "But so far the borough has only introduced it, in revised form on December seventeenth.",
+    "Still, the borough says its plan was last updated in two thousand five, before AI demand grew.",
+    "So the pause on permits for large data centers would run through June thirtieth, twenty twenty-eight.",
+    "Yet Raven Radio says Sitka approved a one year ban on its first reading on December twenty-ninth.",
+    "Then the Fairbanks pause is set for a public hearing on January fourteenth."
+  ],
+  "heard": [
+    "23 of 24 written Fairbanks data center comments backed the pause or opposed data centers.",
+    "But so far, the burrow has only introduced it in revised form on December 17th.",
+    "Still, the borough says its plan was last updated in 2005, before AI demand grew.",
+    "So the pause on permits for large data centers would run through June 30, 2028.",
+    "Yet Raven Radio says Sitka approved a one-year ban on its first reading on December 29th.",
+    "Then, the Fairbanks Pause is set for a public hearing on January 14th."
+  ],
+  "voice_seconds": 33.03,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -50.2,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 147.1,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -11.4,
+  "pause_under_voice_db": 34.4,
+  "voiced": [
+    [
+      0.16,
+      6.62
+    ],
+    [
+      6.98,
+      11.96
+    ],
+    [
+      12.34,
+      18.04
+    ],
+    [
+      18.46,
+      23.82
+    ],
+    [
+      24.2,
+      29.98
+    ],
+    [
+      30.66,
+      34.92
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-31/film/reel_final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.5,
+    "samples": 73,
+    "mean_frame_change": 9.59,
+    "mean_change_after_pan_zoom": 10.29,
+    "cuts": 12,
+    "compositions": 12,
+    "composition_seconds": [
+      1.5,
+      6.0,
+      3.5,
+      1.5,
+      3.5,
+      4.0,
+      3.5,
+      1.5,
+      1.5,
+      3.5,
+      2.0,
+      3.5
+    ],
+    "dominant_share": 0.164,
+    "live_motion_median": 0.0475,
+    "live_motion_mean": 0.0602,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0614,
+    "opening_live_motion_median": 0.0408
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.9,
+    "first_second_lufs": -16.3,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -5.4,
+    "voice_over_music_db": 22.4
+  },
+  "lufs": -16.0,
+  "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+}

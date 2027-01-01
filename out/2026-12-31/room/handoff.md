@@ -1,3 +1,44 @@
+# Handoff, 2026-12-31 deck Reel No.149, RENDER stage (brief 7-6), STOPPED for the judge's cut score (last round)
+
+## Done and locked (2027-01-01)
+- `approved 2026-12-31` exited 0. The plan is untouched (room/scene_plan.json sha 5d032506...7b00). Words, voice and track are unchanged, with no Gemini take spent (still 11 on this post).
+- The judge's picture fixes, all in film/custom/V149Block.tsx (sha 254801b2...d821). The copy before this stage is film/round3/V149Block_pre_render.tsx.
+  - T4: the s7b 2005 and NOW labels are drawn outside the pull back and held inside x 124 to 896. Measured left edge x 128 to 136.
+  - T5: the INTRODUCED stamps in s4 and s11b use ink #8A1A12 on a clean paper label. Measured 6.1:1 in s4 and 8.1:1 in s11b.
+  - s2 and s10: the pins show from the shot's first frame and fall onto their words. The s2 fall is 180 px so it misses the header.
+  - s11: the push now runs 1.0 to 1.15 with a decel.
+  - s6: COMPREHENSIVE PLAN is two columns on the spine.
+  - s13: the hearing tile is 330 px tall, as in s12, and the page lands on top.
+  - A caption-band repaint layer: the first two 1-worker renders (silent_final, silent_final2) had a stale caption border alternating at f0404 to f0407. It came from the browser, the stills were clean, and flicker.py caught it. The third render fixed it.
+- Render: film/silent_final3.mp4 (1 worker, sha b641c60c...). flicker.py gives 1 hit, frame 108, the known s3 unpack.
+- Voiced with `video_kit.py voice --lane deck --edition 2026-12-31 --square-out --voice-only-out` (logged, no --no-log):
+  - film/reel_final.mp4, sha 0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260
+  - film/reel_final_square.mp4, sha 0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177
+  - film/reel_final_voiceonly.mp4, sha 9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a
+  - Sound and motion pass on all three, and each checks.json matches its sha.
+- Pin: film/pin/pin-01.jpg, with the wordless hero film/pin/pin_art.png taken from the last frame. Title "Alaska's Fairbanks data center pause heads to a January 14th hearing", number 23 of 24.
+- Cut stills: film/stills_cut/index.json has 59 frames from reel_final.mp4 (every shot's first, peak and last frame, the first and last second, and the fix frames). The sheet is film/stills_cut_sheet.png.
+- The judge's brief is briefs/7-7-judge-cut.md. It gives the score file room/cut_score.json and the film review file out/2026-12-31/film_review.json, and it marks this as the last round.
+
+## Next
+1. The orchestrator runs briefs/7-7-judge-cut.md (video-judge).
+2. Then it runs once: `python3 scripts/director_room.py cut 2026-12-31 /home/user/alaskaaicarousels/out/2026-12-31/film/reel_final.mp4 --score /home/user/alaskaaicarousels/out/2026-12-31/room/cut_score.json --square /home/user/alaskaaicarousels/out/2026-12-31/film/reel_final_square.mp4 --voice-only /home/user/alaskaaicarousels/out/2026-12-31/film/reel_final_voiceonly.mp4 --stem /home/user/alaskaaicarousels/out/2026-12-31/film/reel_final.mp4.voice.flac`
+
+## Open notes
+- WRONG plan phrases that no caption may use:
+  - b2 summary "so no vote has happened despite that record". C35 gives introduction only, and C38's 7 to 0 vote is unverified for this item either way.
+  - s9 action.verb "extrudes from the hearing to its end date". No claim ties the pause's start to the January 14th hearing.
+  - Both are left in place because changing them would change the approved plan hash. The screen never shows either.
+- Captions must not claim:
+  - That Fairbanks passed, adopted or voted on the ordinance.
+  - Anything that splits the 23 of 24.
+  - Any Sitka date other than the December 29th first reading (KCAW), or that it is final.
+  - That Sitka caused the Fairbanks hearing.
+  - That the pause starts at the hearing.
+- Sheet correction: remotion's sequential render can reuse a stale buffer under the caption card when nothing beneath it changes. `video_kit.py still` does not show it, and flicker.py on the render does.
+- Picture faults still open: none from the 7-6 list. Plan-text items (links, metaphors, entrances, one signal per word) need a plan change and are left.
+
+---
 # Handoff, 2026-12-31 deck Reel No.149, ROUND 2b (fix producer answering the fact-checker's second look), STOPPED for the judge's plan score
 
 ## Done and locked (2027-01-01)

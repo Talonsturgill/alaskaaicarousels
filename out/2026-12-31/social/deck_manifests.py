@@ -47,6 +47,8 @@ if not pre:
       options={"bluesky_tags": "Alaska,AlaskaNews,Fairbanks,DataCenters,AIPolicy"})
 w("x-1", platform="x", segment_index=1, media_type="photos", media=med(slide(3)), title=cap("x1"), options={})
 w("x-2", platform="x", segment_index=2, media_type="text", media=[], title=cap("x2"), options={})
+# x-3 BLOCKED January 1st, 2027: format_mix refused a second still on X (after x-1), and the
+# helper refuses segment 3 as text ("X series segment 3 takes photos"). Not posted.
 w("x-3", platform="x", segment_index=3, media_type="photos", media=med(slide(7)), title=cap("x3"), options={})
 w("pinterest", platform="pinterest", media_type="photos", media=med(pin), title=cap("pinterest_title"),
   options={"pinterest_description": cap("pinterest"), "pinterest_alt_text": cap("pinterest_alt"),

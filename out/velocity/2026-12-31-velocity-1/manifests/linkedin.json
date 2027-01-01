@@ -1,0 +1,21 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-31-velocity-1",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_1",
+ "platform": "linkedin",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2_square.mp4",
+   "sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c"
+  }
+ ],
+ "title": "64 trained wildfire spread models are now public in one release. Version 1 of the code and model checkpoints for a Canada and Alaska wildfire spread benchmark went up on Zenodo on December 30th.\n\nThe AI element is next-day wildfire spread prediction. The experiments use 8,131 daily image tiles that represent 1,115 wildfire events across Canada and Alaska from 2015 to 2019. The 64 models include six additional strict-split experiments. The checkpoint archive is 1.1 GB and the release includes five Kaggle notebooks for preprocessing, training and evaluation.\n\nThe finding sits in the study's title. Short-term fire history outweighs model architecture in next-day wildfire spread prediction. In plain terms the fire's own recent behavior counts for more than the design of the network.\n\nFor Alaska the stakes are land. Every summer the question on an Interior fire is where it runs next. This benchmark studies that question on Alaska and Canadian fires together. The release carries the MIT License so the code and the trained models are free to reuse.",
+ "options": {
+  "target_linkedin_page_id": "117084989",
+  "first_comment": "Source is the Zenodo record for the code and model checkpoints of the Canada and Alaska wildfire spread benchmark, version 1, December 30th, 2026. https://zenodo.org/doi/10.5281/zenodo.25780605 Get the Alaska AI alerts https://alaskaaihq.com/subscribe/?c=li"
+ }
+}

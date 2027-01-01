@@ -1,0 +1,113 @@
+{
+  "path": "out/velocity/2026-12-31-velocity-3/build/final_r3.mp4",
+  "seconds": 27.6,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-31-velocity-3/build2/silent_f4.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    7.97,
+    13.64,
+    17.33,
+    22.59
+  ],
+  "audio": true,
+  "music": "Stay With Me",
+  "track_id": "rexlambo_stay_with_me",
+  "music_log": "kept",
+  "credit": "Music \"Stay With Me\" by Rexlambo (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 25.88,
+  "credit_drawn_text": "Music \"Stay With Me\" by Rexlambo / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-31-velocity-3/narration.json",
+  "narration": [
+    "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
+    "Now maintenance teams at Alaska Airlines use AI to find repeat aircraft issues sooner.",
+    "But the AI doesn't get the final say on what it finds.",
+    "Instead, employees review the results, the airline says in its year in review.",
+    "People still make the final decisions on those aircraft issues."
+  ],
+  "heard": [
+    "Alaska and Hawaiian's cargo reached 69.7 million pounds, two from and within Alaska.",
+    "Now maintenance teams at Alaska Airlines use AI to find repeat aircraft issues sooner.",
+    "But the AI doesn't get the final say on what it finds.",
+    "Instead, employees review the results. The airline says in its year-in-review.",
+    "People still make the final decisions on those aircraft issues."
+  ],
+  "voice_seconds": 24.28,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -38.1,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 201.4,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 0.7,
+  "pause_under_voice_db": 22.3,
+  "voiced": [
+    [
+      0.24,
+      7.62
+    ],
+    [
+      7.98,
+      13.16
+    ],
+    [
+      13.66,
+      16.98
+    ],
+    [
+      17.38,
+      21.76
+    ],
+    [
+      22.6,
+      25.98
+    ]
+  ],
+  "effects": 4,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-31-velocity-3/build/final_r3.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 27.5,
+    "samples": 55,
+    "mean_frame_change": 12.67,
+    "mean_change_after_pan_zoom": 12.89,
+    "cuts": 11,
+    "compositions": 11,
+    "composition_seconds": [
+      3.0,
+      2.0,
+      1.5,
+      1.5,
+      2.5,
+      3.5,
+      3.0,
+      2.0,
+      3.5,
+      2.0,
+      2.5
+    ],
+    "dominant_share": 0.127,
+    "live_motion_median": 0.0521,
+    "live_motion_mean": 0.0702,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1326,
+    "opening_live_motion_median": 0.0682
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.3,
+    "first_second_lufs": -14.4,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -11.5,
+    "voice_over_music_db": 22.1
+  },
+  "lufs": -15.9,
+  "sha256": "c0d298435086236772e88c0d5ac9a2cbef23909445f7443d5103079815626ae0"
+}

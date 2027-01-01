@@ -1,3 +1,38 @@
+# handoff: 2026-12-31-velocity-3, FIX cut 3 done (brief 4.6-11), STOPPED for the judge
+
+Cut 2 (about 71, T4) was released at the cap but can't post: SAME SPOT, THIRD TIME was a count no claim gives. This stage
+changed the picture code only (custom/V3Crew.tsx, sha 5128b816...; the round 2 copy is build/V3Crew_r2.tsx). Words, voice,
+track, sfx and scene_plan.json (sha 4a3df360..., unchanged) stay the same. No Gemini takes spent: 15 for the post (3 left),
+31 for the run. Cut 2 files are kept untouched (build/final.mp4, final_square.mp4, final_pinterest.mp4, cut_stills/).
+
+## Done
+- FACT: s6 label REPEAT ISSUE, with one earlier write-up tag on the spot (was three). Nothing on screen counts the times.
+- T4 s7: a real tilt up. The sheet comes down from above and settles by about 14.6 s, words fade in below y 340, and no row
+  sits under the caption rect or below y 1248.
+- s1/s11: the ramp sign is the hangar sheet (SIGN-OFF, FOUND BY AI, REVIEWED, FINAL SAY). It is empty at the open, and the
+  payoff has REPEAT, the tick and DECIDED BY CREW with one outline. s2 no longer draws the sign (it was off frame anyway).
+- s9: her head and shoulder are below the sheet and her arm runs right of FINAL SAY. s10: framed at z 1.15, cy 1030,
+  clear of the tag chip. The stamp lifts over 0.8 s.
+- s2: the push ends 0.2 s before "million" (heard at 3.89 s), the total stamps on the word, and BOTH AIRLINES, TOGETHER
+  lands on the plan's hit at 4.525 s.
+- Render with 1 worker: build2/silent_f4.mp4, flicker 0. Cuts: build/final_r3.mp4 (c0d29843...), final_square_r3.mp4
+  (f5c4b7e4...), final_pinterest_r3.mp4 (6d390530...), voice stem final_r3.mp4.voice.flac. Sound and motion pass on all
+  three. The square's flicker flags frames 700 and 719 (stamp down and lift). The tall cut has 0 there.
+- Pin unchanged (build/pin.jpg, wordless s8 art, never had the label).
+- Stills: build/cut_stills_r3/index.json (59 tall frames and 2 square frames under square_frames).
+- Judge brief: /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-12-judge-velocity-3.md (score file cut_score_r3.json).
+
+## Next
+The judge scores cut 3, and then the orchestrator runs (the producer didn't):
+python3 scripts/director_room.py cut 2026-12-31-velocity-3 out/velocity/2026-12-31-velocity-3/build/final_r3.mp4 --score out/velocity/2026-12-31-velocity-3/cut_score_r3.json --stem out/velocity/2026-12-31-velocity-3/build/final_r3.mp4.voice.flac --square out/velocity/2026-12-31-velocity-3/build/final_square_r3.mp4 --voice-only out/velocity/2026-12-31-velocity-3/build/final_pinterest_r3.mp4
+
+## Open notes
+- Plan text now differs from the screen in two places: lbl-third (SAME SPOT, THIRD TIME, with three tags in the plan prose) and
+  s2's camera.motivated_by ("The push lands with the stamp"). Both are kept so the plan hash doesn't move.
+- Caption writers must not claim a count of recurrences ("third time"), plus everything in the earlier list below.
+
+---- previous handoff (cut 2 build) ----
+
 # handoff: 2026-12-31-velocity-3, BUILD stage done (brief 4.6-9, new story), STOPPED for the judge
 
 Room: out/2026-12-31-velocity-3/room/. Round `render` (review_round 1, round_cap 2, revoices 1 used). `approved` exits 0.
