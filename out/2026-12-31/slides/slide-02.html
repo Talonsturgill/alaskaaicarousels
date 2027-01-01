@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
+#kicker{left:96px;top:124px}
+#head{left:93px;top:168px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
+#body{left:96px;top:390px;width:820px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:34px;line-height:47px;color:#C9D4DA}
+#tag{left:96px;top:654px}
+#s17{left:96px;top:722px}
+#s31{left:516px;top:722px}
+#s14{right:120px;top:722px;text-align:right}
+#s14 .d{color:#F4F8FF}
+#s07{left:700px;top:1010px}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 02). Change strings here only; breaks are authored. -->
+<div class="t mono" id="kicker">THE CALENDAR</div>
+<div class="t" id="head">The hearing<br>is set.</div>
+<div class="t" id="body">The Assembly introduced Ordinance 2026-42 in revised form December 17th. The borough posted the January 7th Committee of the Whole packet December 31st, with the ordinance as item 4c and six attachments. The public hearing is January 14th.</div>
+<div class="t mono" id="tag">SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG</div>
+<div class="t mono" id="s17"><div class="d">DECEMBER 17TH</div><div>INTRODUCED</div></div>
+<div class="t mono" id="s31"><div class="d">DECEMBER 31ST</div><div>PACKET POSTED</div></div>
+<div class="t mono" id="s14"><div class="d">JANUARY 14TH</div><div>PUBLIC HEARING</div></div>
+<div class="t mono" id="s07"><div class="d">JANUARY 7TH</div><div>COMMITTEE</div></div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script>
+/* SLIDE 02, the calendar in plan. Straight down, the key from the upper left, so every slat
+ * casts to the south east and the LENGTH of its cross-hatched cast is its height (day 0.12 u,
+ * station 0.3 u, the hearing 0.6 u, at elevation 58). 30 px per day, so the spacing IS the
+ * calendar. The block's roof sits lower right, bleeding off the edge. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 2;
+const X0 = 96, DAY = 30, SY0 = 800, SY1 = 950, SW = 24;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 88, max: 100, maxLines: 2, authored: true });
+  W.fixtures(2);
+  W.grain(0.08, W.SEEDS.grain);
+  const cx = document.getElementById('art').getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const rnd = AK.rng(SEED);
+
+  /* ---- ground: graphite, a graded pool that brightens toward the block ------------------ */
+  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+  cx.save(); cx.translate(900, 1060); cx.scale(1.45, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 620);
+  g.addColorStop(0, '#22364A'); g.addColorStop(0.35, '#1A2C3D'); g.addColorStop(0.75, '#111F2C'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 620, 0, Math.PI * 2); cx.fill(); cx.restore();
+  /* the bench tooth: a low fbm so the pool is a matte surface */
+  const img = cx.getImageData(0, 1000, 2160, 1700), d = img.data;
+  AK.reseed(SEED);
+  for (let y = 0; y < 1700; y += 1) for (let x = 0; x < 2160; x += 1) {
+    const n = AK.fbm2(x * 0.004, (y + 1000) * 0.004, 4) * 5 + (rnd() - 0.5) * 3, o = (y * 2160 + x) * 4;
+    d[o] += n; d[o + 1] += n; d[o + 2] += n;
+  }
+  cx.putImageData(img, 0, 1000);
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the slats and their casts ----------------------------------------------------------- */
+  const tiles = W.tiles();
+  const cast = h => Math.round(h / W.TILE.h * 18 * (h === 0.3 ? 44 / 45 : h === 0.6 ? 88 / 90 : 1));
+  const slats = tiles.map(t => ({ t, day: 28 - t.i, x: X0 + (28 - t.i) * DAY, L: t.kind === 'hearing' ? 88 : t.kind === 'station' ? 44 : 18 }));
+  /* casts first: the slat's footprint swept south east by L, clipped off the slat itself */
+  function castPoly(s) {
+    const x0 = s.x - SW / 2, x1 = s.x + SW / 2, k = s.L / Math.SQRT2;
+    return [[x1, SY0], [x1 + k, SY0 + k], [x1 + k, SY1 + k], [x0 + k, SY1 + k], [x0, SY1], [x1, SY1]];
+  }
+  slats.forEach(s => {
+    const poly = castPoly(s);
+    cx.save(); cx.globalAlpha = 0.35; cx.fillStyle = '#081320';
+    cx.beginPath(); poly.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
+    W.hachure(cx, poly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + s.day });
+    W.hachure(cx, poly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 100 + s.day });
+  });
+  /* slat tops: flat and calm, a lit north west lip, a lee south east edge */
+  slats.forEach(s => {
+    const x0 = s.x - SW / 2, col = s.t.kind === 'hearing' ? PAL.snow : s.t.kind === 'station' ? PAL.spruce : '#263D53';
+    cx.fillStyle = col; cx.beginPath(); cx.rect(x0, SY0, SW, SY1 - SY0); cx.fill();
+    const lg = cx.createLinearGradient(x0, SY0, x0 + SW, SY1);
+    lg.addColorStop(0, 'rgba(255,255,255,0.10)'); lg.addColorStop(1, 'rgba(0,0,0,0.12)');
+    cx.fillStyle = lg; cx.fill();
+    cx.strokeStyle = s.t.kind === 'hearing' ? '#FFFFFF' : 'rgba(191,234,242,0.28)'; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(x0 + 0.5, SY1); cx.lineTo(x0 + 0.5, SY0 + 0.5); cx.lineTo(x0 + SW, SY0 + 0.5); cx.stroke();
+    cx.strokeStyle = 'rgba(0,0,0,0.35)';
+    cx.beginPath(); cx.moveTo(x0 + SW - 0.5, SY0); cx.lineTo(x0 + SW - 0.5, SY1 - 0.5); cx.lineTo(x0, SY1 - 0.5); cx.stroke();
+  });
+  /* six attachment pips on the January 7th slat (C41) */
+  const s07 = slats.find(s => s.t.i === 7);
+  cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.lineWidth = 1.25;
+  for (let k = 0; k < 6; k++) { const y = SY0 + 20 + k * 4 * 1.5; cx.beginPath(); cx.moveTo(s07.x - 7, y); cx.lineTo(s07.x + 7, y); cx.stroke(); }
+
+  /* ---- the 25th cube: a dashed square over the hearing slat, its dotted shadow offset -------- */
+  const s14 = slats.find(s => s.t.i === 0), Q = 30, qc = [s14.x, (SY0 + SY1) / 2];
+  cx.fillStyle = 'rgba(244,248,255,0.55)';
+  for (let k = 0; k < 4; k++) for (let t = 0; t < Q; t += 5) {
+    const off = 42, pts = [[t, 0], [Q, t], [Q - t, Q], [0, Q - t]][k];
+    cx.beginPath(); cx.arc(qc[0] - Q / 2 + off + pts[0], qc[1] - Q / 2 + off + pts[1], 1.3, 0, Math.PI * 2); cx.fill();
+  }
+  cx.save(); cx.setLineDash([6, 4.5]); cx.strokeStyle = 'rgba(244,248,255,0.9)'; cx.lineWidth = 1.6;
+  cx.fillStyle = 'rgba(11,23,34,0.55)'; cx.beginPath(); cx.rect(qc[0] - Q / 2, qc[1] - Q / 2, Q, Q); cx.fill(); cx.stroke(); cx.restore();
+
+  /* ---- the block's roof in plan, lower right, bleeding off the edge ------------------------- */
+  const RX = 890, RY = 1090, CELL = 50, SQ = 46;
+  /* its cast: the roof swept 2 u south east, hatched */
+  const kb = 96 / Math.SQRT2;
+  const bpoly = [[RX + 200, RY], [RX + 200 + kb, RY + kb], [RX + 200 + kb, RY + 150 + kb], [RX + kb, RY + 150 + kb], [RX, RY + 150], [RX + 200, RY + 150]];
+  cx.save(); cx.globalAlpha = 0.4; cx.fillStyle = '#081320'; cx.beginPath(); bpoly.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
+  W.hachure(cx, bpoly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 500 });
+  W.hachure(cx, bpoly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 501 });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    const x = RX + c * CELL + 2, y = RY + r * CELL + 2, birch = (c === 3 && r === 2);
+    /* the gap between cubes reads as the south east wall's cast, hatched dark */
+    cx.fillStyle = '#0A1622'; cx.beginPath(); cx.rect(x + 3, y + 3, SQ, SQ); cx.fill();
+    cx.fillStyle = birch ? PAL.birch : PAL.ice; cx.beginPath(); cx.rect(x, y, SQ, SQ); cx.fill();
+    const lg = cx.createLinearGradient(x, y, x + SQ, y + SQ);
+    lg.addColorStop(0, 'rgba(255,255,255,0.22)'); lg.addColorStop(1, 'rgba(0,20,30,0.14)');
+    cx.fillStyle = lg; cx.fill();
+    if (birch) {
+      const rb = AK.rng(W.SEEDS.birch);
+      cx.fillStyle = PAL.lenticel;
+      for (let k = 0; k < 7; k++) { cx.beginPath(); cx.ellipse(x + 5 + rb() * 36, y + 5 + rb() * 36, 2 + rb() * 4, 0.8 + rb() * 0.7, 0, 0, Math.PI * 2); cx.fill(); }
+    }
+    cx.strokeStyle = 'rgba(244,248,255,0.5)'; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(x + 0.5, y + SQ); cx.lineTo(x + 0.5, y + 0.5); cx.lineTo(x + SQ, y + 0.5); cx.stroke();
+  }
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.05, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
+
+  /* ---- leaders, drawn in SVG-free DOM-free canvas ink after the grade, declared ---------------- */
+  cx.strokeStyle = 'rgba(159,176,187,0.6)'; cx.lineWidth = 1;
+  const Ls = [
+    { s: slats.find(s => s.t.i === 28), from: [X0, 782], lab: 'DECEMBER 17TH' },
+    { s: slats.find(s => s.t.i === 14), from: [516, 782], lab: 'DECEMBER 31ST' },
+    { s: s14, from: [s14.x, 782], lab: 'JANUARY 14TH' },
+  ];
+  window.__akLeaders = [];
+  Ls.forEach(l => {
+    const to = [l.s.x, SY0];
+    cx.beginPath(); cx.moveTo(l.s.x, l.from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
+    window.__akLeaders.push({ target: l.lab + ' slat top edge', at: [l.s.x, SY0], to, from: [l.s.x, l.from[1]], label: l.lab });
+  });
+  cx.beginPath(); cx.moveTo(s07.x, 1006); cx.lineTo(s07.x, SY1); cx.stroke();
+  window.__akLeaders.push({ target: 'JANUARY 7TH slat bottom edge', at: [s07.x, SY1], to: [s07.x, SY1], from: [s07.x, 1006], label: 'JANUARY 7TH' });
+
+  window.__akMotifs = [
+    { what: "the 25th cube, a dashed square over the hearing slat", rect: [qc[0] - 20, qc[1] - 20, 40, 40] },
+    { what: "six attachment pips on the January 7th slat", rect: [s07.x - 12, SY0 + 14, 24, 44] },
+    { what: "the block roof with the birch square at its front right", rect: [RX, RY, 190, 150] }
+  ];
+  return true;
+})();
+</script>
+</body></html>

@@ -56,7 +56,7 @@
     {
      "line_id": "l1",
      "text": "In ten pages a flood-threatened Kuskokwim city becomes a game built for browser play.",
-     "start_s": 0.15,
+     "start_s": 0.056,
      "end_s": 5.19,
      "accent_word": "flood-threatened",
      "accent_word_s": 1.47,
@@ -144,11 +144,12 @@
        "caption_chunk": "a flood-threatened",
        "framing": "wide",
        "scene": "film",
-       "duration_s": 2.34
+       "hold": "moving hold on the rising river",
+       "duration_s": 3.15
       },
       {
        "shot_id": "s1-c",
-       "start_s": 3.6,
+       "start_s": 4.41,
        "purpose": "Answers the hook, the city becomes something you play.",
        "what_the_viewer_sees": "The same city pulled back inside a web browser window, a play button pulsing under it.",
        "what_it_adds_beyond_the_words": "The browser chrome and a play button say game before the word lands.",
@@ -181,7 +182,7 @@
        "caption_chunk": "becomes a browser game",
        "framing": "medium",
        "scene": "film",
-       "duration_s": 2.25
+       "duration_s": 1.26
       }
      ]
     }
@@ -195,7 +196,7 @@
     {
      "line_id": "l2",
      "text": "So a world model rebuilds the city from drone imagery, as a cloud of Gaussian splats.",
-     "start_s": 5.65,
+     "start_s": 5.556,
      "end_s": 10.83,
      "accent_word": "rebuilds",
      "accent_word_s": 6.77,
@@ -205,7 +206,7 @@
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 5.85,
+       "start_s": 5.67,
        "purpose": "Shows the world model doing its job, rebuilding the city.",
        "what_the_viewer_sees": "A glowing scan box sweeps across a dark grid and house shapes build up behind it out of points.",
        "what_it_adds_beyond_the_words": "The rebuild happens in a sweep, block by block, not all at once.",
@@ -240,11 +241,11 @@
        "caption_chunk": "So a world model rebuilds",
        "framing": "medium close",
        "scene": "film",
-       "duration_s": 2.1
+       "duration_s": 1.89
       },
       {
        "shot_id": "s2-b",
-       "start_s": 7.95,
+       "start_s": 7.56,
        "purpose": "Shows where the model gets the city, photographs from a drone.",
        "what_the_viewer_sees": "A small drone crossing over the river from the side, photo frames dropping from it toward the rooftops.",
        "what_it_adds_beyond_the_words": "The photographs fall onto the same rooftops in overlapping frames.",
@@ -268,7 +269,7 @@
        "caption_chunk": "from drone imagery",
        "framing": "wide",
        "scene": "film",
-       "duration_s": 1.5
+       "duration_s": 1.89
       },
       {
        "shot_id": "s2-c",
@@ -296,7 +297,7 @@
        "caption_chunk": "a cloud of Gaussian splats",
        "framing": "extreme close",
        "scene": "film",
-       "duration_s": 2.1
+       "duration_s": 1.89
       }
      ]
     }
@@ -310,8 +311,8 @@
     {
      "line_id": "l3",
      "text": "But a picture can't flood, so the authors coupled it to Material Point Method physics.",
-     "start_s": 11.33,
-     "end_s": 16.47,
+     "start_s": 11.236,
+     "end_s": 16.567,
      "accent_word": "coupled",
      "accent_word_s": 14.03,
      "claim_ids": [
@@ -320,7 +321,7 @@
      "shots": [
       {
        "shot_id": "s3-a",
-       "start_s": 11.55,
+       "start_s": 11.34,
        "purpose": "Shows the obstacle, water passes through the splat city as if it were a ghost.",
        "what_the_viewer_sees": "A side cut of splat houses on the bank, a water line rising straight through them without a ripple.",
        "what_it_adds_beyond_the_words": "Nothing in the picture moves or floats when the water reaches it.",
@@ -344,11 +345,11 @@
        "caption_chunk": "But a picture can't flood",
        "framing": "medium",
        "scene": "film",
-       "duration_s": 1.95
+       "duration_s": 2.52
       },
       {
        "shot_id": "s3-b",
-       "start_s": 13.5,
+       "start_s": 13.86,
        "purpose": "Shows the fix, the splat picture is coupled to a physics engine.",
        "what_the_viewer_sees": "Two panels side by side, the splat house and a grid of physics particles, a clamp snapping them together.",
        "what_it_adds_beyond_the_words": "The physics sits underneath the picture as its own layer of particles.",
@@ -359,14 +360,7 @@
         "peak_word": "coupled"
        },
        "characters": [],
-       "props_and_labels": [
-        {
-         "id": "lbl-mpm",
-         "carries_words": "Material Point Method",
-         "text_on_screen": "MPM PARTICLES",
-         "at_s": 14.8
-        }
-       ],
+       "props_and_labels": [],
        "camera": {
         "angle": "insert",
         "move": "push in",
@@ -385,14 +379,14 @@
          "gain_db": -26
         }
        ],
-       "caption_chunk": "so the authors coupled it",
+       "caption_chunk": "coupled",
        "framing": "close",
        "scene": "film",
-       "duration_s": 1.62
+       "duration_s": 0.63
       },
       {
        "shot_id": "s3-c",
-       "start_s": 15.12,
+       "start_s": 14.49,
        "purpose": "Shows the physics working, the water now pushes the bank and the houses.",
        "what_the_viewer_sees": "A cross section of a riverbank made of particles, the water shoving the bank so it slumps and a house tilts.",
        "what_it_adds_beyond_the_words": "Thawed ground gives way under the water, the loss the flood threat means.",
@@ -403,7 +397,14 @@
         "peak_word": "physics"
        },
        "characters": [],
-       "props_and_labels": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-mpm",
+         "carries_words": "Material Point Method",
+         "text_on_screen": "MPM PARTICLES",
+         "at_s": 14.8
+        }
+       ],
        "camera": {
         "angle": "close",
         "move": "push in",
@@ -425,7 +426,7 @@
        "caption_chunk": "Material Point Method physics",
        "framing": "close",
        "scene": "film",
-       "duration_s": 2.23
+       "duration_s": 3.15
       }
      ]
     }
@@ -439,8 +440,8 @@
     {
      "line_id": "l4",
      "text": "Still, their four part framework starts by capturing the place, then encoding knowledge under governance.",
-     "start_s": 17.11,
-     "end_s": 22.91,
+     "start_s": 17.05,
+     "end_s": 22.981,
      "accent_word": "capturing",
      "accent_word_s": 19.53,
      "claim_ids": [
@@ -449,7 +450,7 @@
      "shots": [
       {
        "shot_id": "s4-a",
-       "start_s": 17.35,
+       "start_s": 17.64,
        "purpose": "Lays out the framework as four parts and lights the first.",
        "what_the_viewer_sees": "Four tiles dropping into a row, each marked with one to four dots, the first tile lighting up.",
        "what_it_adds_beyond_the_words": "Only the first two tiles carry names, the other two stay blank.",
@@ -480,7 +481,7 @@
        "caption_chunk": "their four part framework",
        "framing": "wide",
        "scene": "film",
-       "duration_s": 2.18
+       "duration_s": 1.89
       },
       {
        "shot_id": "s4-b",
@@ -505,14 +506,14 @@
        "carry_into_next_cut": "The stacked frames fold into cards that fly right.",
        "transition": "cut on action",
        "sound": [],
-       "caption_chunk": "starts by capturing the place",
+       "caption_chunk": "capturing the place",
        "framing": "medium",
        "scene": "film",
-       "duration_s": 1.52
+       "duration_s": 1.26
       },
       {
        "shot_id": "s4-c",
-       "start_s": 21.05,
+       "start_s": 20.79,
        "purpose": "Shows the second part, knowledge kept under rules.",
        "what_the_viewer_sees": "Small picture cards of river, houses and fish flying into a box, the lid closing and a seal pressing down.",
        "what_it_adds_beyond_the_words": "The knowledge goes in only under a seal, so use of it is governed.",
@@ -552,7 +553,7 @@
        "caption_chunk": "then encoding knowledge",
        "framing": "close",
        "scene": "film",
-       "duration_s": 2.65
+       "duration_s": 3.15
       }
      ]
     }
@@ -567,7 +568,7 @@
      "line_id": "l5",
      "text": "Now a player sets flood and warming dials on the rebuilt city, right in a web browser.",
      "start_s": 23.49,
-     "end_s": 28.57,
+     "end_s": 28.651,
      "accent_word": "sets",
      "accent_word_s": 24.43,
      "claim_ids": [
@@ -577,7 +578,7 @@
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 23.7,
+       "start_s": 23.94,
        "purpose": "Shows the protagonist acting, the player sets the two dials.",
        "what_the_viewer_sees": "The player at a screen showing the city, reaching to two dials marked flood and warming, the needles swinging.",
        "what_it_adds_beyond_the_words": "Two separate dials, so flood and warming move on their own.",
@@ -625,7 +626,7 @@
        "caption_chunk": "Now a player sets the dials",
        "framing": "medium wide",
        "scene": "desk",
-       "duration_s": 2.76
+       "duration_s": 2.52
       },
       {
        "shot_id": "s5-b",
@@ -674,8 +675,8 @@
     {
      "line_id": "l6",
      "text": "So the player learns whether key destinations still remain reachable as the dials move.",
-     "start_s": 29.4,
-     "end_s": 34.08,
+     "start_s": 29.34,
+     "end_s": 34.161,
      "accent_word": "reachable",
      "accent_word_s": 32.6,
      "claim_ids": [
@@ -768,7 +769,7 @@
        "framing": "wide",
        "scene": "film",
        "hold": "payoff, the reachable and cut off routes held 2.5 seconds",
-       "duration_s": 4.73
+       "duration_s": 4.83
       }
      ]
     }
@@ -779,7 +780,7 @@
   "track_id": "lofi_lion_tame_the_beast",
   "in_at_frame": 0,
   "ending": "The bed plays to the last frame (the track is too short for its real ending).",
-  "edits_on_downbeats": false,
+  "edits_on_downbeats": true,
   "title": "Tame The Beast",
   "bpm": 95.2,
   "skip_s": 32.96,
@@ -866,5 +867,5 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "The paper pages settle back over the river city, the first frame again."
  },
- "length_s": 35.6
+ "length_s": 35.7
 }

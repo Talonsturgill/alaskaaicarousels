@@ -1,0 +1,25 @@
+{
+ "opening_move": "SECOND PERSON STAKE",
+ "structure": "COLD OPEN, WARM CLOSE",
+ "closing_move": "PREDICTION (after January 14th, will the spoken record look like the written one)",
+ "caption": "January 14th puts the Fairbanks data center moratorium in front of you at a public hearing.\n\nThe Assembly introduced Ordinance 2026-42 in revised form December 17th. The packet for the January 7th Committee of the Whole went up December 31st, with the ordinance as item 4c and six attachments.\n\nThe written record so far runs 23 of 24. Staff counted 24 written comments. 23 supported the moratorium or opposed data centers. One opposed the moratorium.\n\nInside are the set calendar, the line and the clock in one recap, the borough's sentence about artificial intelligence, the 23 of 24 count, Petersburg and Sitka on one ruler and the ordinance on one sheet.\n\nIf you live in the borough, that hearing is the one date on this calendar set for the public.\n\nAfter January 14th, will the spoken record look like the written one?\n\n#FNSB #DataCenterPolicy #AlaskaAI",
+ "deck_summary": "Inside are the set calendar, the line and the clock in one recap, the borough's sentence about artificial intelligence, the 23 of 24 count, Petersburg and Sitka on one ruler and the ordinance on one sheet.",
+ "hook_chars": 91,
+ "total_chars": 857,
+ "claim_ids_used": [
+  "C37",
+  "C35",
+  "C40",
+  "C41",
+  "C48",
+  "C42",
+  "C43",
+  "C44",
+  "C46",
+  "C50",
+  "C87",
+  "C88",
+  "C23"
+ ],
+ "rationale": "The news tonight is a calendar and a count, so the cold open spends its first two paragraphs on the dated acts (C35, C40, C41) and the whole C48 wording. The warm close then gives the reader the one thing on that calendar that is theirs, and it ends on a prediction about the written record that doesn't echo No.125's rules-or-extension close. Notes for the showrunner: Sitka appears only in the deck summary line, as required by the one-line cap from story_guard, so there's no separate KCAW-attributed vote line. The governor's line (C92) is left out to stay under 900 characters and keep the focus on Fairbanks. Character counts were worked out by hand, so run them through caption_check.py to confirm. There are 7 commas against roughly 140 words."
+}

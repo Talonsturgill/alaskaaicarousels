@@ -1,0 +1,21 @@
+{
+ "agent": "fact-checker",
+ "signed": false,
+ "premortem": "a viewer wrote in to say the script implies the airline put AI in the cockpit because it moved 69.7 million pounds of cargo, and put AI in maintenance because pilots had it, and the review says neither",
+ "checked": {
+  "line_2": "Holds. 'they' is Alaska and Hawaiian from line 1, matching C08 'Together, Alaska and Hawaiian'. 69.7 million pounds and 'to, from and within Alaska' match the verbatim. It doesn't say Alaska Airlines alone, which the killed list bars. 'But' as a link raises no causal claim.",
+  "line_3_wording": "Holds apart from its opening word. It matches C03 'Since July, Alaska pilots have had AI-powered route intelligence on their iPads'. 'Alaska Airlines pilots' is the right reading per the C03 notes. Dropping 'to support operations and fuel efficiency' leaves out a fact but adds nothing false, and it attaches no savings figure.",
+  "line_4_wording": "Holds apart from its opening word. 'find' for 'identify' is a fair synonym for C05 'use it to identify recurring aircraft issues sooner', and 'use it' means AI per C04. 'its' refers to Alaska Airlines, which is correct because C04 says 'Alaska invested in AI'."
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 3, opening word",
+   "evidence": "C08 (cargo) and C03 (route intelligence) are separate items in the review, and nothing in claims.json links them. 'So since July, ... pilots have had AI' straight after the cargo line reads as though it follows from the cargo.",
+   "note": "false cause. The replacement opens with Yet and drops 'their' to stay shorter than the original",
+   "replacement": "Yet since July, Alaska Airlines pilots have had AI powered route intelligence on iPads."},
+  {"id": "f2", "rubric": "FACT", "where": "line 4, opening word",
+   "evidence": "C04 and C05 list the maintenance use as a separate item under 'Alaska invested in AI to support people across operations:'. It isn't a result of the pilots' route tool. 'So ... also' reads as a consequence of line 3.",
+   "note": "false cause. The replacement opens with But, keeps 'also' as the additive link and drops 'its' (C05 itself says 'maintenance teams') to stay within 78 characters",
+   "replacement": "But maintenance teams also use AI to find recurring aircraft issues sooner."}
+ ],
+ "lines_1_and_5": "Left unchanged as instructed."
+}

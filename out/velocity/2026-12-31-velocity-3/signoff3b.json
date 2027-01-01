@@ -1,0 +1,37 @@
+{
+ "agent": "fact-checker",
+ "signed": false,
+ "lines_sha256_checked": "18b4a284b5d5034b9ca6845881966172cf5905322fb6fa068b2ace59b16f3ee0",
+ "premortem": "a viewer wrote in to say the script set the cargo against the chat bot and the pilots' AI against the cargo, as though one undercut the other, and the review draws no such contrast between its items",
+ "source_check": "Primary re-fetched 2027-01-01, one WebFetch call. Page dated December 29, 2026.",
+ "checked": {
+  "line_1": "Holds. Source: 'Alaska and Hawaiian's web chat assistant resolved nearly half of guest inquiries.' Network wide, attributed, no percent.",
+  "line_3_wording": "Holds apart from its opening word. 'AI powered' is supported verbatim: 'Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.'",
+  "line_4_wording": "Holds apart from its opening word. Source: 'maintenance teams use it to identify recurring aircraft issues sooner', where 'it' is AI from 'Alaska invested in AI to support people across operations:'.",
+  "line_5": "Holds, and its 'But' is a fair join. Source clause attaches directly to the maintenance item: 'sooner, with employees reviewing results and making final decisions;'. AI flags, people decide is the contrast the source itself makes.",
+  "cargo_figure": "The number is right but the wording for both airlines leans on 'they', whose nearest antecedent in line 1 is 'guest questions', with the airlines only as a possessive. Source: 'Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawai'i and 69.7 million pounds to, from and within Alaska.' Name both carriers."
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 2",
+   "evidence": "Source: 'Together, Alaska and Hawaiian moved ... 69.7 million pounds to, from and within Alaska.' Cargo is a separate item from the chat assistant; the review sets no contrast between them, and 'they' can be heard as the guest questions.",
+   "note": "'But' asserts a contrast the source doesn't make, and 'they' leaves the two-carrier credit to a pronoun. Name both airlines as the source does",
+   "replacement": "Together, Alaska and Hawaiian moved sixty nine point seven million pounds of cargo to, from and within Alaska."},
+  {"id": "f2", "rubric": "FACT", "where": "line 3, opening word",
+   "evidence": "The route intelligence sentence and the cargo sentence are separate items in the review. 'Yet' frames the pilots' AI as in tension with the cargo, a relation nowhere on the page. Replacing 'So' with 'Yet' swapped a false cause for a false contrast.",
+   "note": "unsupported contrast, drop the join",
+   "replacement": "Since July, Alaska Airlines pilots have had AI powered route intelligence on iPads."},
+  {"id": "f3", "rubric": "FACT", "where": "line 4, opening word",
+   "evidence": "Source lists maintenance as one more item under 'Alaska invested in AI to support people across operations:', an addition, not a contrast with the pilots' tool. 'But ... also' asserts a contrast; 'also' alone carries the true additive relation.",
+   "note": "unsupported contrast, drop 'But' and keep 'also'",
+   "replacement": "Maintenance teams also use AI to find recurring aircraft issues sooner."}
+ ],
+ "lines_replaced_in_full": [
+  "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+  "Together, Alaska and Hawaiian moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+  "Since July, Alaska Airlines pilots have had AI powered route intelligence on iPads.",
+  "Maintenance teams also use AI to find recurring aircraft issues sooner.",
+  "But employees still review the results and make the final decisions, the airline says."
+ ],
+ "hooks": "All three hook options hold against the same chat sentence; unchanged.",
+ "narration_json": "Not modified, not signed."
+}

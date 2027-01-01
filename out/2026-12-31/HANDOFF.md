@@ -39,3 +39,7 @@
 - Caption briefs out/2026-12-31/briefs/6-2-caption-director-{1,2}.md. Directors have Read only: main session saves each JSON verbatim to out/2026-12-31/caption_candidates/director-<n>.json.
 - Deck Reel room OPEN (director_room.py init 2026-12-31 --lane deck, cap 3). Producer SCRIPT brief out/2026-12-31/briefs/6-5-velocity-producer-1.md (works from storyboard + claims in parallel with the copy chamber; writes narration.json and room/handoff.md).
 - Next runner: Phase 6 step 3 (lint each candidate with caption_check.py into caption_candidates/lint-director-<n>.txt, brief the caption-critic), then the fact-checker sign-off brief for the room's brief.json and narration.json after the producer returns.
+## Phase 6 DONE (main session)
+- LOCKED: caption.txt (candidate 2 with the critic's deck summary), deck_summary.txt, copy.json. Gates run with --copy. One slide string changed: slide 04 quote breaks as "creating a need / for physical infrastructure".
+- Deck Reel script signed (sha 3c79a82a...), brief and beats submitted, BUILD producer running from briefs/6-5-velocity-producer-2.md. Voice budget truth is voice_budget.json in the velocity worktree (21 of 60 spent at 07:13Z), not 39.
+- velocity-3 lines changed again on fact-checker rulings; build brief briefs/4.6-3-build-velocity-3b.md starts once signed.

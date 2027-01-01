@@ -1,0 +1,6 @@
+# copywriter brief, run 2026-12-31, carousel No. 149
+Paths are under /home/user/alaskaaicarousels. Read: prompts/run/phase_6.md (steps 4 to 6 and the HARD RULE), out/2026-12-31/storyboard.md, out/2026-12-31/claims.json, out/2026-12-31/selection.md, config/brand.yaml, config/search_titles.json.
+LOCKED, carry verbatim, hashtag line included: out/2026-12-31/caption.txt (post_copy) and out/2026-12-31/deck_summary.txt (deck_summary_line). caption_meta comes from out/2026-12-31/caption_candidates/director-2.json.
+Write: first_comment (sources, every date ordinal, no prose colons), document_title, search_title (35 to 58 characters, never used before), search_description (100 to 155 characters), aftercare as a LIST of strings, and polished slide strings for all 8 slides with claim ids. Slides are being drawn from the storyboard right now, so change a slide string only where it is wrong, breaks a house rule or doesn't fit, and list every changed string in a field `slide_changes` (slide, old, new, reason).
+Hold: C48 is "supported the moratorium or opposed data centers", never shortened. Sitka is a first reading reported by KCAW, never final, no vote tally. Petersburg is 5 to 2 by KFSK. No gap, matters, pattern, cannot, em or en dash.
+Return ONLY the copy.json object. It is saved verbatim to out/2026-12-31/copy.json.

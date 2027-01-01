@@ -1,108 +1,112 @@
 {
-  "run_date": "2026-12-31",
-  "carousel_no": 149,
-  "effort": "medium",
-  "date_note": "Anchorage date 2026-12-31; run_guard CLEAR. 2026-12-30 was a missed night (run carousels-2026-12-31T060459Z paid for 13 Gemini outputs and published nothing; restored to out/paid/carried/ for reuse).",
-  "phases": {
-    "wake": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/plan.md",
-        "out/2026-12-31/run_state.json"
-      ]
-    },
-    "craft_refresh": {
-      "status": "done",
-      "artifacts": [
-        "knowledge/FIELD_NOTES.md (2026-12-31 entry, 2 bullets)"
-      ],
-      "searches": 2
-    },
-    "research": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/scouts/{maritime,science,power,policy,field,community}.json",
-        "out/2026-12-31/findings_merged.json",
-        "out/2026-12-31/sources/"
-      ],
-      "note": "freshness_gate scouts PASS (science FULL, five EMPTY_DECLARED), no re-scout owed"
-    },
-    "claims": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/claims.json"
-      ],
-      "note": "claims_check PASS 92/92 usable, 69 primary. C58 notes banned word replaced."
-    },
-    "docket": {
-      "status": "done",
-      "artifacts": [
-        "ledger/docket.json",
-        "ledger/governor_ai.json",
-        "scripts/ask_answers.py"
-      ],
-      "note": "steps 0-6 done. Step 1 added sitka-ord-26-32-data-center-moratorium (Sitka Assembly agency rule added to ask_answers). Pre-flight PASS, ask headroom 12,097 bytes."
-    },
-    "gas_watch": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/cron_health.json",
-        "out/2026-12-31/gaswatch_health.json",
-        "out/2026-12-31/site_signoff_lines.txt"
-      ]
-    },
-    "selection": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/candidates.json",
-        "out/2026-12-31/freshness.json",
-        "out/2026-12-31/story_guard.json",
-        "out/2026-12-31/selection.md",
-        "out/2026-12-31/view_choices.json"
-      ],
-      "note": "lead fnsb-2026-42-revised-hearing (UPDATE of No.125), secondary sitka-ord-26-32-first-reading (REPEAT on LinkedIn only)"
-    },
-    "directors_room": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/treatments/treatment-1.md",
-        "out/2026-12-31/treatments/treatment-2.md",
-        "out/2026-12-31/treatments/treatment-3.md",
-        "out/2026-12-31/storyboard.md",
-        "out/2026-12-31/selection.md"
-      ],
-      "note": "winner treatment 3 (block model), lean to treatment 2 overturned (No.125 was THE BAND DATER); 8 slides; dossier_check PASS 8/8; social feedback [] (no action)"
-    },
-    "copy": {
-      "status": "in_progress",
-      "note": "voice false; burns in out/2026-12-31/caption_burns.txt; caption-director briefs 6-2-1 (SCENE/INVERTED PYRAMID/FORK) and 6-2-2 (SECOND PERSON STAKE/COLD OPEN WARM CLOSE/PREDICTION); No.148 moves treated as burned (ledger through 12-28)"
-    },
-    "art_build": "pending",
-    "pixel_review": "pending",
-    "flow_review": "pending",
-    "assemble": "pending",
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending",
-    "view_scorecard": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-31/view_scorecard.txt",
-        "ledger/views/scorecard.json",
-        "docs/views.json"
-      ]
-    },
-    "velocity": {
-      "status": "in_progress",
-      "worktree": "/home/user/velocity-worktree",
-      "note": "Phase 0 and 1 done, three editions picked (wildfire, Kuskokwim, Glacial Lake-Bench); script producers 1-2 and fact-checker 3 briefed"
-    }
+ "run_date": "2026-12-31",
+ "carousel_no": 149,
+ "effort": "medium",
+ "date_note": "Anchorage date 2026-12-31; run_guard CLEAR. 2026-12-30 was a missed night (run carousels-2026-12-31T060459Z paid for 13 Gemini outputs and published nothing; restored to out/paid/carried/ for reuse).",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/plan.md",
+    "out/2026-12-31/run_state.json"
+   ]
   },
-  "deck_reel": {
-    "status": "in_progress",
-    "room": "out/2026-12-31/room",
-    "note": "room opened (lane deck, cap 3); producer SCRIPT brief 6-5-velocity-producer-1.md"
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [
+    "knowledge/FIELD_NOTES.md (2026-12-31 entry, 2 bullets)"
+   ],
+   "searches": 2
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/scouts/{maritime,science,power,policy,field,community}.json",
+    "out/2026-12-31/findings_merged.json",
+    "out/2026-12-31/sources/"
+   ],
+   "note": "freshness_gate scouts PASS (science FULL, five EMPTY_DECLARED), no re-scout owed"
+  },
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/claims.json"
+   ],
+   "note": "claims_check PASS 92/92 usable, 69 primary. C58 notes banned word replaced."
+  },
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "ledger/governor_ai.json",
+    "scripts/ask_answers.py"
+   ],
+   "note": "steps 0-6 done. Step 1 added sitka-ord-26-32-data-center-moratorium (Sitka Assembly agency rule added to ask_answers). Pre-flight PASS, ask headroom 12,097 bytes."
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/cron_health.json",
+    "out/2026-12-31/gaswatch_health.json",
+    "out/2026-12-31/site_signoff_lines.txt"
+   ]
+  },
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/candidates.json",
+    "out/2026-12-31/freshness.json",
+    "out/2026-12-31/story_guard.json",
+    "out/2026-12-31/selection.md",
+    "out/2026-12-31/view_choices.json"
+   ],
+   "note": "lead fnsb-2026-42-revised-hearing (UPDATE of No.125), secondary sitka-ord-26-32-first-reading (REPEAT on LinkedIn only)"
+  },
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/treatments/treatment-1.md",
+    "out/2026-12-31/treatments/treatment-2.md",
+    "out/2026-12-31/treatments/treatment-3.md",
+    "out/2026-12-31/storyboard.md",
+    "out/2026-12-31/selection.md"
+   ],
+   "note": "winner treatment 3 (block model), lean to treatment 2 overturned (No.125 was THE BAND DATER); 8 slides; dossier_check PASS 8/8; social feedback [] (no action)"
+  },
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/caption.txt",
+    "out/2026-12-31/copy.json",
+    "out/2026-12-31/caption_report.json"
+   ]
+  },
+  "art_build": "pending",
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending",
+  "view_scorecard": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/view_scorecard.txt",
+    "ledger/views/scorecard.json",
+    "docs/views.json"
+   ]
+  },
+  "velocity": {
+   "status": "in_progress",
+   "worktree": "/home/user/velocity-worktree",
+   "note": "Phase 0 and 1 done, three editions picked (wildfire, Kuskokwim, Glacial Lake-Bench); script producers 1-2 and fact-checker 3 briefed"
   }
+ },
+ "deck_reel": {
+  "status": "in_progress",
+  "room": "out/2026-12-31/room",
+  "note": "room opened (lane deck, cap 3); producer SCRIPT brief 6-5-velocity-producer-1.md"
+ }
 }

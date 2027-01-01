@@ -1,0 +1,55 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-31",
+ "lane": "deck",
+ "brief_signed": false,
+ "narration_signed": false,
+ "premortem": "a Fairbanks reader wrote in to say the borough has no moratorium yet, the Assembly takes the ordinance up at the January 7th Committee of the Whole before any hearing, and the 23 of 24 count covers written comments only",
+ "brief": {
+  "claims_checked": ["C35", "C37", "C41", "C44", "C48", "C50", "C23", "C27"],
+  "claims_hold": true,
+  "fails": [
+   {
+    "field": "proposition",
+    "evidence": "C35 'REVISED FOR INTRODUCTION ... Introduced: 12/17/2026' and C37 '(Refer to the Committee of the Whole on January 7, 2027; Advance to January 14, 2027 for Public Hearing)'. The ordinance is introduced, not adopted.",
+    "reason": "'Fairbanks has a data center moratorium' says the moratorium exists. That contradicts the brief's own mandatory 'introduced and set for hearing, never passed or adopted'.",
+    "current": "Fairbanks has a data center moratorium with twenty-three of twenty-four written comments behind it, and its public hearing is set for January fourteenth.",
+    "replacement": "Fairbanks has a proposed data center moratorium with twenty-three of twenty-four written comments behind it, and its public hearing is set for January fourteenth."
+   }
+  ],
+  "note": "All eight claim texts, URLs and quotes match claims.json. C27 stays attributed to KCAW and needs softening there. Sign the brief once the proposition is replaced."
+ },
+ "narration": {
+  "lines_hold": [2, 3, 4, 5],
+  "line_checks": {
+   "2": "C35 'Introduced: 12/17/2026', 'REVISED FOR INTRODUCTION'. 'only introduced it' claims no vote. Holds.",
+   "3": "att11825 first WHEREAS 'The Fairbanks North Star Borough (Borough) Regional Comprehensive Plan ... was last updated in 2005, prior to growing demand from artificial intelligence'. 'its plan' is the Borough's Comprehensive Plan. Leaving out 2005 is an omission, not an error. Holds.",
+   "4": "C44 'shall be in effect through June 30, 2028, unless terminated sooner or extended'. The ordinance is not adopted, so 'would run' is right. Holds.",
+   "5": "C27 (KCAW Raven Radio) 'At its meeting on December 29, it approved a year-long ban on first reading.' 'ban' is KCAW's word. It is attributed, gives no tally and calls nothing final. Holds."
+  },
+  "notes": [
+   {
+    "id": "f1",
+    "rubric": "FACT",
+    "where": "line 1",
+    "evidence": "C48 '24 total written public comments ... 23 is support of the moratorium or against data centers'",
+    "note": "Staff counted written public comments only. 'Twenty-three of twenty-four Fairbanks data center comments' reads as every comment. 'a moratorium' also makes it a moratorium in general, not this ordinance.",
+    "current": "Twenty-three of twenty-four Fairbanks data center comments backed a moratorium or opposed data centers.",
+    "replacement": "Twenty-three of twenty-four written Fairbanks moratorium comments backed it or opposed data centers.",
+    "replacement_fit": "13 words against 14, 27 syllables against 29. The number is in words 1 to 3 and 'Fairbanks' falls on syllables 10 and 11. hook_stake becomes 'moratorium', which starts on syllable 12 and ends on syllable 16, about 3.1 s at 5.2 syl/s. 'it' in line 2 now refers back to this moratorium. The OR is kept whole."
+   },
+   {
+    "id": "f2",
+    "rubric": "FACT",
+    "where": "line 6",
+    "evidence": "C37 '(Refer to the Committee of the Whole on January 7, 2027; Advance to January 14, 2027 for Public Hearing)' and C41, item 4c on the January 7th Committee of the Whole agenda",
+    "note": "The next step is the January 7th Committee of the Whole, not the public hearing. The hearing is scheduled ('Advance to'), so 'is set' is the accurate verb. The body is the Fairbanks North Star Borough Assembly, so it is written as the borough assembly.",
+    "current": "Now the next step is a public hearing at the Fairbanks assembly on January fourteenth.",
+    "replacement": "Then a public hearing is set at the Fairbanks borough assembly for January fourteenth.",
+    "replacement_fit": "14 words against 15, 86 characters against 86, 24 syllables against 24. The payoff is still the January 14th hearing."
+   }
+  ],
+  "also_fix": "beats.json beat 6 summary says 'The next step is the Fairbanks Assembly's public hearing on January 14th.' It should say 'A public hearing is set at the Fairbanks North Star Borough Assembly for January 14th, after the January 7th Committee of the Whole.'"
+ },
+ "resign": "Once the brief proposition and lines 1 and 6 are replaced, send it back for signature. The narration's lines_sha256 will change, so 71d41540... no longer applies."
+}

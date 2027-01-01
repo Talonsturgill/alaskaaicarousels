@@ -1,0 +1,317 @@
+{
+ "scenes": {
+  "lab": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "es1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7a",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es12",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es13",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "es1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "models"
+     }
+    },
+    {
+     "prop": "es2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "spread"
+     }
+    },
+    {
+     "prop": "es3",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "tested"
+     }
+    },
+    {
+     "prop": "es4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "draws"
+     }
+    },
+    {
+     "prop": "es5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "fires"
+     }
+    },
+    {
+     "prop": "es6",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "nineteen"
+     }
+    },
+    {
+     "prop": "es7a",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "report"
+     }
+    },
+    {
+     "prop": "es7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "outweighs"
+     }
+    },
+    {
+     "prop": "es8",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "built"
+     }
+    },
+    {
+     "prop": "es9",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "thirtieth"
+     }
+    },
+    {
+     "prop": "es10",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "models"
+     }
+    },
+    {
+     "prop": "es11",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "free"
+     }
+    },
+    {
+     "prop": "es12",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "notebooks"
+     }
+    },
+    {
+     "prop": "es13",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "MIT"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s2": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s3": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s4": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s5": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s6": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s7a": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s7": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s8": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s9": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s10": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s11": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s12": {
+   "scene": "lab",
+   "component": "V1Fire"
+  },
+  "s13": {
+   "scene": "lab",
+   "component": "V1Fire"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.4
+ }
+}

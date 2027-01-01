@@ -5,7 +5,8 @@ ROOT = '/home/user/velocity-worktree'
 vt = json.load(open(f'{ROOT}/out/{E}/room/voice_timing.json'))
 nar = json.load(open(f'{ROOT}/out/velocity/{E}/narration.json'))
 words = vt['words']
-LEN = 35.6
+LEN = 35.7
+LSTART = [0.056, 5.556, 11.236, 17.05, 23.49, 29.34]
 
 
 def wt(line, word, occ=1):
@@ -63,19 +64,19 @@ shot('s1-a', 1, 0.0, 'Puts the ten page paper on top of the river city it rebuil
      'The top page lifts off and carries the eye down to the city.', 'cut on action', 'In ten pages',
      'medium close', props=[lbl('lbl-pages', 'ten pages', '10 PAGES', wt(1, 'ten') + 0.05)],
      sound=[snd('paper flutter as the pages fan', round(wt(1, 'pages') + 0.05, 3), 'The pages fanning are the count.', 'paper', -24)])
-shot('s1-b', 1, 1.4, 'Shows the stake, a river city where the water is rising.',
+shot('s1-b', 1, 1.26, 'Shows the stake, a river city where the water is rising.',
      'Overhead, a silty river bend beside a small grid of houses, the river swelling over its low banks.',
      'Permafrost thaw and flooding together, the two threats the paper names, in one label.',
      'river', 'swells over the low bank', 'flood-threatened', 'overhead', 'slow push', 'Toward the streets the water reaches.',
      'The city shrinks into a window frame on the cut.', 'cut', 'a flood-threatened',
-     'wide', props=[lbl('lbl-threat', 'Kuskokwim city', 'PERMAFROST THAW AND FLOODING', round(wt(1, 'Kuskokwim') + 0.25, 3))])
-shot('s1-c', 1, 3.6, 'Answers the hook, the city becomes something you play.',
+     'wide', hold='moving hold on the rising river', props=[lbl('lbl-threat', 'Kuskokwim city', 'PERMAFROST THAW AND FLOODING', round(wt(1, 'Kuskokwim') + 0.25, 3))])
+shot('s1-c', 1, 4.41, 'Answers the hook, the city becomes something you play.',
      'The same city pulled back inside a web browser window, a play button pulsing under it.',
      'The browser chrome and a play button say game before the word lands.',
      'browser window', 'closes its frame around the city', 'browser', 'medium', 'pull back', 'Revealing the window the city now lives in.',
      'The play button dims as the world model grid takes over.', 'cut on action', 'becomes a browser game',
      'medium', sound=[snd('soft pop as the browser frame snaps shut', round(wt(1, 'browser') + 0.05, 3), 'The city becoming a game is the hook answer.', 'pop')])
-shot('s2-a', 2, 5.85, 'Shows the world model doing its job, rebuilding the city.',
+shot('s2-a', 2, 5.67, 'Shows the world model doing its job, rebuilding the city.',
      'A glowing scan box sweeps across a dark grid and house shapes build up behind it out of points.',
      'The rebuild happens in a sweep, block by block, not all at once.',
      'world model', 'sweeps and rebuilds the houses', 'rebuilds', 'close', 'track', 'Following the scan box across the grid.',
@@ -84,57 +85,58 @@ shot('s2-a', 2, 5.85, 'Shows the world model doing its job, rebuilding the city.
                               'peak_s': round(wt(2, 'rebuilds') + 0.05, 3), 'objective': 'Rebuild the city it was shown.',
                               'obstacle': 'It only has photographs to work from.', 'entrance': 'E1',
                               'entrance_why': 'The model is already at work when the cut lands.'}])
-shot('s2-b', 2, 7.95, 'Shows where the model gets the city, photographs from a drone.',
+shot('s2-b', 2, 7.56, 'Shows where the model gets the city, photographs from a drone.',
      'A small drone crossing over the river from the side, photo frames dropping from it toward the rooftops.',
      'The photographs fall onto the same rooftops in overlapping frames.',
      'drone', 'drops photo frames on the rooftops', 'drone', 'wide', 'truck', 'Keeping pace with the drone.',
      'The last photo frame lands and breaks into soft color.', 'cut on action', 'from drone imagery',
      'wide')
-shot('s2-c', 2, 9.55, 'Shows what a Gaussian splat is, soft colored blobs that add up to a house.',
+shot('s2-c', 2, 9.45, 'Shows what a Gaussian splat is, soft colored blobs that add up to a house.',
      'An extreme close view of one roof made of hundreds of soft overlapping colored ellipses that bloom into place.',
      'Up close the house is blobs, not bricks or polygons.',
      'splat cloud', 'blooms into a roof', 'Gaussian', 'insert', 'pull back', 'Backing off until the blobs read as a house.',
      'The blob roof stays as water rises into frame.', 'cut', 'a cloud of Gaussian splats',
      'extreme close')
-shot('s3-a', 3, 11.55, 'Shows the obstacle, water passes through the splat city as if it were a ghost.',
+shot('s3-a', 3, 11.34, 'Shows the obstacle, water passes through the splat city as if it were a ghost.',
      'A side cut of splat houses on the bank, a water line rising straight through them without a ripple.',
      'Nothing in the picture moves or floats when the water reaches it.',
      'water line', 'rises through the houses without a ripple', 'flood', 'medium', 'hold with breath', 'Letting the wrongness read.',
      'The water freezes mid rise as a second panel slides beside it.', 'cut', "But a picture can't flood",
      'medium')
-shot('s3-b', 3, 13.5, 'Shows the fix, the splat picture is coupled to a physics engine.',
+shot('s3-b', 3, 13.86, 'Shows the fix, the splat picture is coupled to a physics engine.',
      'Two panels side by side, the splat house and a grid of physics particles, a clamp snapping them together.',
      'The physics sits underneath the picture as its own layer of particles.',
      'clamp', 'snaps the two panels together', 'coupled', 'insert', 'push in', 'Toward the joint the voice names.',
-     'The joined panel drops into a riverbank cross section.', 'cut on action', 'so the authors coupled it',
-     'close', props=[lbl('lbl-mpm', 'Material Point Method', 'MPM PARTICLES', round(wt(3, 'Material') + 0.05, 3))],
+     'The joined panel drops into a riverbank cross section.', 'cut on action', 'coupled',
+     'close',
      sound=[snd('clamp hit as the panels lock', round(wt(3, 'coupled') + 0.05, 3), 'The coupling is the turn of the story.', 'hit')])
-shot('s3-c', 3, 15.1, 'Shows the physics working, the water now pushes the bank and the houses.',
+shot('s3-c', 3, 14.49, 'Shows the physics working, the water now pushes the bank and the houses.',
      'A cross section of a riverbank made of particles, the water shoving the bank so it slumps and a house tilts.',
      'Thawed ground gives way under the water, the loss the flood threat means.',
      'riverbank particles', 'slump under the water', 'physics', 'close', 'push in', 'Toward the house that tilts.',
      'The slumped bank settles as four tiles drop over it.', 'cut', 'Material Point Method physics',
-     'close', sound=[snd('low rumble as the bank slumps', round(wt(3, 'physics') + 0.05, 3), 'The ground giving way is the stake made physical.', 'rumble')])
-shot('s4-a', 4, 17.35, 'Lays out the framework as four parts and lights the first.',
+     'close', props=[lbl('lbl-mpm', 'Material Point Method', 'MPM PARTICLES', round(wt(3, 'Material') + 0.05, 3))],
+     sound=[snd('low rumble as the bank slumps', round(wt(3, 'physics') + 0.05, 3), 'The ground giving way is the stake made physical.', 'rumble')])
+shot('s4-a', 4, 17.64, 'Lays out the framework as four parts and lights the first.',
      'Four tiles dropping into a row, each marked with one to four dots, the first tile lighting up.',
      'Only the first two tiles carry names, the other two stay blank.',
      'four tiles', 'drop into a row', 'four', 'wide', 'drift', 'Holding the whole row in frame.',
      'The first tile opens out into a viewfinder.', 'cut', 'their four part framework',
      'wide', props=[lbl('lbl-capture', 'capturing the place', 'CAPTURE', round(wt(4, 'starts') + 0.05, 3))])
-shot('s4-b', 4, 19.35, 'Shows the first part, capturing the real place.',
+shot('s4-b', 4, 19.53, 'Shows the first part, capturing the real place.',
      'A camera viewfinder over the riverbank and houses, the shutter flashing and frames stacking in the corner.',
      'Capture means the ground, the houses and the water line all at once.',
      'viewfinder', 'flashes and stacks frames', 'capturing', 'pov', 'hold with breath', 'The viewer looks through the capture.',
-     'The stacked frames fold into cards that fly right.', 'cut on action', 'starts by capturing the place',
+     'The stacked frames fold into cards that fly right.', 'cut on action', 'capturing the place',
      'medium')
-shot('s4-c', 4, 21.05, 'Shows the second part, knowledge kept under rules.',
+shot('s4-c', 4, 20.79, 'Shows the second part, knowledge kept under rules.',
      'Small picture cards of river, houses and fish flying into a box, the lid closing and a seal pressing down.',
      'The knowledge goes in only under a seal, so use of it is governed.',
      'seal', 'presses down on the knowledge box', 'governance', 'close', 'push in', 'Toward the seal.',
      'The seal holds as a player reaches into frame.', 'cut', 'then encoding knowledge',
      'close', props=[lbl('lbl-encode', 'encoding knowledge', 'ENCODE', round(wt(4, 'knowledge') + 0.05, 3))],
      sound=[snd('stamp as the seal presses', round(wt(4, 'governance') + 0.05, 3), 'Governance is the seal on the box.', 'stamp')])
-shot('s5-a', 5, 23.7, 'Shows the protagonist acting, the player sets the two dials.',
+shot('s5-a', 5, 23.94, 'Shows the protagonist acting, the player sets the two dials.',
      'The player at a screen showing the city, reaching to two dials marked flood and warming, the needles swinging.',
      'Two separate dials, so flood and warming move on their own.',
      'player', 'reaches and turns the dials', 'sets', 'medium', 'hold with breath', 'The player does the work.',
@@ -146,13 +148,13 @@ shot('s5-a', 5, 23.7, 'Shows the protagonist acting, the player sets the two dia
              'entrance_why': 'She is already at the screen when the cut lands.'}],
      props=[lbl('lbl-flood', 'flood', 'FLOOD', round(wt(5, 'flood') + 0.05, 3)),
             lbl('lbl-warm', 'warming', 'WARMING', round(wt(5, 'warming') + 0.05, 3))])
-shot('s5-b', 5, 26.55, 'Shows what the dial does to the rebuilt city in the browser.',
+shot('s5-b', 5, 26.46, 'Shows what the dial does to the rebuilt city in the browser.',
      'A browser window with the rebuilt city seen at an angle, water spreading into the low streets as the dial turns.',
      'The scenarios are already computed, so the browser just plays them.',
      'browser city', 'floods its low streets', 'city', 'medium', 'push in', 'Toward the streets going under.',
      'The water stops at the street edge as the player leans in.', 'cut', 'right in a web browser',
      'medium', props=[lbl('lbl-pre', 'web browser', 'PRECOMPUTED SCENARIOS', round(wt(5, 'browser') + 0.05, 3))])
-shot('s6-a', 6, 29.6, 'Shows the player reading the result, her question about to be answered.',
+shot('s6-a', 6, 29.61, 'Shows the player reading the result, her question about to be answered.',
      'The player leaning toward the screen, looking at the city.',
      'Her lean says the answer is on the map, not in a number.',
      'player', 'leans in and looks', 'learns', 'close', 'push in', 'Toward her eyeline.',
@@ -162,7 +164,7 @@ shot('s6-a', 6, 29.6, 'Shows the player reading the result, her question about t
              'peak_s': round(wt(6, 'learns') + 0.05, 3), 'objective': 'Read which places stay reachable.',
              'obstacle': 'The water keeps moving with the dials.', 'entrance': 'E1',
              'entrance_why': 'She is still at the screen from the last desk shot.'}])
-shot('s6-b', 6, 31.0, 'Pays off the game, routes to key destinations go green or red as the water moves.',
+shot('s6-b', 6, 30.87, 'Pays off the game, routes to key destinations go green or red as the water moves.',
      'Overhead, the river city with small destination markers, route lines tracing green to most and one turning red under water.',
      'One route is cut off while the others hold, the answer the player came for.',
      'routes', 'trace to the destinations and one turns red', 'reachable', 'overhead', 'hold with breath',
@@ -186,8 +188,8 @@ for bi, b in enumerate(beats_src):
     lw = [w for w in words if w['line'] == bi]
     shots = [{k: v for k, v in s.items() if k != 'line'} for s in S if s['line'] == ln]
     beats.append({'beat_id': b['id'], 'summary': b['summary'], 'link_to_next': b.get('link_to_next') or 'END',
-                  'lines': [{'line_id': f'l{ln}', 'text': L['text'], 'start_s': round(lw[0]['start_s'], 3),
-                             'end_s': round(lw[-1]['end_s'], 3), 'accent_word': ACC[ln], 'accent_word_s': wt(ln, ACC[ln]),
+                  'lines': [{'line_id': f'l{ln}', 'text': L['text'], 'start_s': LSTART[bi],
+                             'end_s': round(max(lw[-1]['end_s'], LSTART[bi] + L['seconds'] - 0.15 + 0.001), 3), 'accent_word': ACC[ln], 'accent_word_s': wt(ln, ACC[ln]),
                              'claim_ids': nar['claims_by_line'][str(ln)], 'shots': shots}]})
 plan = {
     'film_id': 'velocity-2026-12-31-2', 'edition': E, 'fps': 30, 'planned_utc': vt['locked_utc'],
@@ -214,8 +216,12 @@ try:
     old = json.load(open(f'{ROOT}/out/velocity/{E}/scene_plan.json'))
 except Exception:
     pass
-if old and old.get('music', {}).get('track_id') not in (None, 'tbd') and '--keep-music' in sys.argv:
-    plan['music'] = old['music']
+import os
+MF = f'{ROOT}/out/velocity/{E}/build/music.json'
+if old and old.get('music', {}).get('track_id') not in (None, 'tbd'):
+    json.dump(old['music'], open(MF, 'w'), indent=1)
+if os.path.exists(MF):
+    plan['music'] = json.load(open(MF))
 json.dump(plan, open(f'{ROOT}/out/velocity/{E}/scene_plan.json', 'w'), indent=1)
 
 # kit
@@ -253,6 +259,6 @@ for s in S:
     if s['scene'] == 'film':
         kit['shots'][s['shot_id']] = {'scene': 'film', 'component': 'V2Film'}
     else:
-        kit['shots'][s['shot_id']] = {'scene': 'desk', 'component': 'V2Desk', 'subject': 'actor:p.chest'}
+        kit['shots'][s['shot_id']] = {'scene': 'desk', 'component': 'V2Film', 'subject': 'actor:p.chest'}
 json.dump(kit, open(f'{ROOT}/out/velocity/{E}/kit.json', 'w'), indent=1)
 print('shots', len(S), 'len', LEN)

@@ -1,0 +1,79 @@
+{
+ "producer": "velocity-producer-1 (script stage)",
+ "proposition": "Fairbanks has a proposed data center moratorium with twenty-three of twenty-four written comments behind it, and its public hearing is set for January fourteenth.",
+ "viewer": "A Fairbanks North Star Borough resident who scrolls LinkedIn and may want a say on data centers on their land before the Assembly acts.",
+ "payoff_frame": "The calendar strip ends on the tall JANUARY 14TH tile under the 25th cube as it lands, the public hearing date, with the 23 of 24 block beside it.",
+ "mandatories": [
+  "UPDATE of No.125 (November 26th)",
+  "introduced and set for hearing, never passed or adopted",
+  "C48 OR kept whole",
+  "Sitka one beat attributed to KCAW, never final, no tally",
+  "no 7 to 0, no five amendments, no 50,000, no Hall argument",
+  "places from the gazetteer only: Fairbanks, Sitka"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C35",
+   "text": "Fairbanks North Star Borough Ordinance 2026-42 was introduced on December 17th in revised form.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+   "quote": "REVISED FOR INTRODUCTION ... Introduced: 12/17/2026"
+  },
+  {
+   "id": "C37",
+   "text": "The ordinance was referred to the Committee of the Whole on January 7th and advanced to a January 14th public hearing.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+   "quote": "(Refer to the Committee of the Whole on January 7, 2027; Advance to January 14, 2027 for Public Hearing)"
+  },
+  {
+   "id": "C41",
+   "text": "Ordinance 2026-42 is item 4c on the January 7th Committee of the Whole agenda with six attachments.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5569",
+   "quote": "ORDINANCE NO. 2026-42. An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers."
+  },
+  {
+   "id": "C44",
+   "text": "The revised moratorium runs through June 30th, 2028, unless ended sooner or extended by the Assembly.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+   "quote": "shall be in effect through June 30, 2028, unless terminated sooner or extended by ordinance of the Assembly."
+  },
+  {
+   "id": "C48",
+   "text": "The staff presentation counted 24 written public comments, 23 of them supporting the moratorium or opposing data centers.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "24 total written public comments ... 23 is support of the moratorium or against data centers ... 1 in apposition of the moratorium"
+  },
+  {
+   "id": "C50",
+   "text": "The ordinance says growing demand from artificial intelligence is creating a need for physical infrastructure the 2005 comprehensive plan did not anticipate.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364",
+   "quote": "was last updated in 2005, prior to growing demand from artificial intelligence creating a need for physical infrastructure,"
+  },
+  {
+   "id": "C23",
+   "text": "The Sitka Assembly agenda for December 29th lists ORD 26-32 under New Business First Reading.",
+   "source_url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf",
+   "quote": "New Business First Reading D ORD 26-32 Instating a temporary moratorium on the establishment, construction, and expansion of data centers"
+  },
+  {
+   "id": "C27",
+   "text": "On December 29th the Assembly approved a year-long ban on first reading, KCAW reports.",
+   "source_url": "https://www.kcaw.org/feed/",
+   "quote": "At its meeting on December 29, it approved a year-long ban on first reading."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C35",
+   "C37",
+   "C41",
+   "C44",
+   "C48",
+   "C50",
+   "C23",
+   "C27"
+  ],
+  "open_flags": []
+ }
+}

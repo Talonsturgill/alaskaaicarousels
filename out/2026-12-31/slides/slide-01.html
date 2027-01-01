@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:6}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+#kicker{left:96px;top:125px;font-size:26px;line-height:26px;color:#9FB0BB}
+#head{left:90px;top:168px;width:700px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:740;font-size:188px;line-height:0.94;letter-spacing:-0.02em;color:#F4F8FF}
+#sub{left:96px;top:566px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:500;font-size:46px;line-height:1.18;color:#C9D4DA}
+#label{right:96px;top:1252px;font-size:26px;line-height:26px;color:#9FB0BB}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<!-- COPY (slide 01). Change strings here only; breaks are authored. -->
+<div class="t mono" id="kicker">UPDATE &middot; ORDINANCE 2026-42</div>
+<div class="t" id="head">January<br>14th.</div>
+<div class="t" id="sub">Fairbanks' data center moratorium<br>gets its public hearing.</div>
+<div class="t mono" id="label">24 WRITTEN COMMENTS</div>
+<!-- /COPY -->
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akordmodel.js"></script>
+<script type="module">
+/* SLIDE 01, the cover. THE DATE WITH A COUNT UNDER IT: the block model as a GPU PBR still in
+ * dimetric orthographic (yaw 45, pitch 26.565), frustum 11 u high (122.7 px per u), the block
+ * centre (2, 1, 1.5) placed at (730, 952) by offsetting the frustum. The 25th cube is a dashed
+ * wireframe over the JANUARY 14TH tile, drawn in 2D through the same camera. */
+const W = AKORD, PAL = W.PAL, SEED = 20261231 + 1;
+const FRUST = 11, PX = 1350 / FRUST, AT = [730, 952], TGT = [2, 1, 1.5];
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 176, max: 196, maxLines: 2, authored: true });
+  W.fixtures(1);
+  W.grain(0.08, W.SEEDS.grain);
+  const art = document.getElementById('art'), cx = art.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+
+  /* the same camera as a 2D projector, for the overlays and the fallback */
+  const P = W.dimetric(PX, AT[0] - 0, AT[1] - 0, 45);
+  const Pw = (x, y, z) => P(x - TGT[0], y - TGT[1], z - TGT[2]);
+  Pw.depth = P.depth; Pw.s = PX;
+
+  let gl = false;
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, bg: 0x0B1722, softShadows: 6 });
+    const half = FRUST / 2, aspect = 1080 / 1350;
+    const dx = (AT[0] - 540) / PX, dy = (AT[1] - 675) / PX;
+    const cam = new THREE.OrthographicCamera(-half * aspect - dx, half * aspect - dx, half + dy, -half + dy, 0.1, 100);
+    const p = Math.atan(0.5), y = Math.PI / 4, D = 16;
+    cam.position.set(TGT[0] + Math.sin(y) * Math.cos(p) * D, TGT[1] + Math.sin(p) * D, TGT[2] + Math.cos(y) * Math.cos(p) * D);
+    cam.lookAt(TGT[0], TGT[1], TGT[2]); cam.updateProjectionMatrix(); R.camera = cam;
+    R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.018);
+    const world = W.buildGL(THREE, AKT, R, { pool: [2.6, 2.2], poolR: 6.5 });
+    W.keyLight(THREE, R, [2, 0, 4], { intensity: 2.4, fill: 0.85, span: 10 });
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore(); gl = true; }
+  }
+  if (!gl) { cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350); W.paint2D(cx, Pw, { yaw: 45 }); }
+
+  /* ---- the 25th cube: a dashed wireframe hovering over the JANUARY 14TH tile ------------ */
+  const T0 = W.tiles()[0];
+  const C25 = [T0.c[0], T0.h + 1.42 + W.EDGE / 2, T0.c[2]];
+  /* its dotted shadow on the tile's top, pushed along the key's ground direction */
+  const sh = 0.5 * (C25[1] - T0.h) / Math.tan(58 * Math.PI / 180) * 0;   // straight below at this scale
+  cx.save();
+  cx.fillStyle = 'rgba(244,248,255,0.55)';
+  const top = T0.h + 0.002;
+  const ring = [[-0.42, -0.42], [0.42, -0.42], [0.42, 0.42], [-0.42, 0.42]];
+  for (let k = 0; k < 4; k++) {
+    const a = ring[k], b = ring[(k + 1) % 4];
+    for (let t = 0; t < 1; t += 0.125) {
+      const q = Pw(C25[0] + a[0] + (b[0] - a[0]) * t + sh, top, C25[2] + a[1] + (b[1] - a[1]) * t);
+      cx.beginPath(); cx.arc(q[0], q[1], 1.6, 0, Math.PI * 2); cx.fill();
+    }
+  }
+  cx.restore();
+  /* the edges: dash 0.08 u, gap 0.06 u, snow at 0.8; the three hidden edges at a lower alpha */
+  const edges = W.cubeEdges(C25, W.EDGE);
+  const near = [C25[0] + 0.48, C25[1] - 0.48, C25[2] + 0.48];   // the vertex nearest the camera is drawn whole
+  const far = [C25[0] - 0.48, C25[1] - 0.48, C25[2] - 0.48];
+  cx.save(); cx.lineCap = 'round'; cx.setLineDash([0.08 * PX, 0.06 * PX]);
+  edges.forEach(e => {
+    const hidden = e.some(v => Math.abs(v[0] - far[0]) < 1e-6 && Math.abs(v[1] - far[1]) < 1e-6 && Math.abs(v[2] - far[2]) < 1e-6);
+    const a = Pw(...e[0]), b = Pw(...e[1]);
+    cx.strokeStyle = hidden ? 'rgba(244,248,255,0.34)' : 'rgba(244,248,255,0.82)';
+    cx.lineWidth = hidden ? 1.2 : 1.8;
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+  });
+  cx.restore();
+  const c25 = Pw(...C25);
+
+  /* ---- the dimension call along the block's front right bottom edge ---------------------- */
+  const e0 = Pw(4, 0, 3), e1 = Pw(4, 0, 0);
+  const ux = e1[0] - e0[0], uy = e1[1] - e0[1], L = Math.hypot(ux, uy), nx = uy / L, ny = -ux / L;   // normal, down and right
+  const off = 18, a0 = [e0[0] - nx * off, e0[1] - ny * off], a1 = [e1[0] - nx * off, e1[1] - ny * off];
+  cx.save(); cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25; cx.lineCap = 'butt';
+  cx.beginPath(); cx.moveTo(a0[0], a0[1]); cx.lineTo(a1[0], a1[1]);
+  [a0, a1].forEach(q => { cx.moveTo(q[0] + nx * 8, q[1] + ny * 8); cx.lineTo(q[0] - nx * 8, q[1] - ny * 8); });
+  cx.stroke(); cx.restore();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
+    lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.12, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.2 });
+
+  /* ---- declarations ---------------------------------------------------------------------- */
+  const pts = W.cubes().map(k => Pw(k.c[0], k.c[1] + 0.5, k.c[2])).map(p => [Math.round(p[0]), Math.round(p[1])]);
+  const bc = W.cubes().find(k => k.birch), bp = Pw(bc.c[0], bc.c[1] + 0.48, bc.c[2]);
+  window.__akAssert = [{ what: "24 written comments, one cube each, 23 ice and 1 birch", expect: 24, points: pts, unit: "marks" }];
+  window.__akMotifs = [
+    { what: "the 25th cube, a dashed form over the JANUARY 14TH tile", rect: [Math.round(c25[0] - 80), Math.round(c25[1] - 88), 160, 176] },
+    { what: "the one birch cube at the top front right", rect: [Math.round(bp[0] - 50), Math.round(bp[1] - 20), 100, 60] }
+  ];
+  window.__ordDebug = { c25, e0, e1, a0, a1, bp, gl };
+  return true;
+})();
+</script>
+</body></html>

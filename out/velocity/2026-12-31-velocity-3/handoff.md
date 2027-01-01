@@ -1,26 +1,23 @@
-# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), SCRIPT stage done
+# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), BUILD stage stopped before the voice lock
 
-Room: out/2026-12-31-velocity-3/room/, round `voice`. Brief signed (claims C01 C02 C03 C04 C05 C08, by fact-checker) and beats (5, BUT / THEREFORE / THEREFORE / BUT) submitted and locked.
+Room: out/2026-12-31-velocity-3/room/, round `voice` (nothing submitted this stage). Brief and beats locked in the room.
 
-Files in out/velocity/2026-12-31-velocity-3/:
-- brief.json, beats.json (locked in the room).
-- narration.json: 5 lines, 75 words, `reel_voice.py --lint --film` clean, opener_problems clean, pause_before_s last line 0.6, hook_options 3, hook_who "Alaska guest", hook_stake "nearly half of guest questions", claims_by_line one list per line. NOT yet signed: no fact_check block.
-- copy.json: document_title, deck_summary_line.
+Done this stage (out/velocity/2026-12-31-velocity-3/):
+- narration.json signed (sha 705d533a...de4 recomputed and matching), lint --film clean, 78 words. Not changed.
+- beats.json summaries and traces_to brought in line with the signed lines (links kept BUT / THEREFORE / THEREFORE / BUT). The room's locked beats.json is untouched.
+- copy.json deck_summary_line now says "the Alaska and Hawaiian web chat assistant" (it said "its", which read as Alaska-only).
+- Voiced once with `deck_reel.py --film --measure`: 5 paid takes. takes_result.json built from the cache (.tmp/reel-voice/10e62..., ba22..., da5d..., 43a9..., 2647...).
 
-Lines (sha_of(lines) = 332d4d4932de6c810b880b88333c48964316b12efcf52e4ecf8c5f8c8ac81934):
-1. Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says. [C01 C02]
-2. But together the two airlines moved sixty nine point seven million pounds of Alaska cargo. [C08]
-3. So the review turns to AI, and pilots have had route intelligence on their iPads since July. [C03 C04]
-4. Now maintenance teams use AI to find recurring aircraft issues sooner than before. [C04 C05]
-5. But employees still review the results and make the final decisions, the airline says. [C05]
+Why it stopped: the pace. The takes are 5.28, 7.00, 7.28, 4.89, 4.39 s (trimmed, no trailing air). `scene_plan.py lock` gives length_s 30.49, so 60*78/30.34 = 154 wpm, under the room's 160 to 185 (A11): `submit voice` would refuse it. Pace is set in reel_voice's profile, so only the words can fix it. The hook is fine: "Alaska" at about 1.9 s, "guest questions" by 1.5 s.
+Second problem: lines 2, 3 and 4 have no turn word in their first five words ("Together", "Since", "And"), so links_but_therefore (5 points) fails in the preflight and for the judge, even with the beats' links kept.
 
-Next: the fact-checker signs narration.json (`fact_check: {by, lines_sha256, open_flags: []}`). Then the build producer voices once (`deck_reel.py --film x --measure --copy .../copy.json --out x`) and `submit voice`.
+ONE PROPOSAL (lines 1 and 5 unchanged and cached, 3 paid takes). Linted clean, 74 words, sha_of(lines) 51e720d8af40e99dde905836a481d25c507b65085ca20dffe4ef4d71807bcd52. Scratch copy: /tmp/claude-0/-home-user-alaskaaicarousels/f7e24208-4972-52f0-8171-aca8c10a4c32/scratchpad/prop/narration.json
+2. But together they moved sixty nine point seven million pounds of cargo to, from and within Alaska. [C08; "they" = Alaska and Hawaiian, both named in line 1, as C08's "Together, Alaska and Hawaiian"]
+3. So since July, Alaska Airlines pilots have had AI powered route intelligence on their iPads. [C03 verbatim "on their iPads"; drops "to support operations and fuel efficiency", about 2 s]
+4. Now its maintenance teams use AI to find recurring aircraft issues sooner. [C04 C05; "its" = Alaska Airlines, as C04 "Alaska invested in AI ... maintenance teams use it"; "find" for "identify", 3 syllables shorter]
+Estimate from the measured per-line rates: about 164 wpm, length about 27.2 s. Keeping "identify" in line 4 gives about 161, too close to 160 to pay for.
 
-Open notes for the fact-checker and build:
-- The chat assistant is never called AI in the voice. Line 3 says "the review turns to AI" (C04) and leaves route intelligence unlabelled, although C03's verbatim says "AI-powered"; the brief said route tools are not called AI in their own sentences, so it was kept conservative.
-- "Alaska cargo" stands for C08's "to, from and within Alaska", credited to both airlines together. "More than" is not claimed.
-- Pace estimate: about 117 syllables, about 23 s of speech at 5.2 syll/s, so roughly 170 to 180 wpm. If the lock comes in over 185, lengthen a line with short words (it needs a new signature). Alaska is at syllable 10 of line 1, about 2.1 s.
-- Pronunciation: iPads, Hawaiian's. Listen for both.
-- Screen: never a percent, never the chat labelled AI, never Alaska-only, no fuel savings number, no hub or airfield named.
+Next: the fact-checker signs the proposal (or a better one) in narration.json; a build producer re-measures (only lines 2 to 4 are paid), rebuilds takes_result.json from the cache digests (sha256 of "Sulafat\n" + reel_voice.prompt_for(line, {}), first 20 hex) and runs `director_room.py submit 2026-12-31-velocity-3 voice out/velocity/2026-12-31-velocity-3/narration.json out/velocity/2026-12-31-velocity-3/takes_result.json`, then the plan. beats.json summaries for 2 to 4 should then start "But", "So", "Now".
+Screen rules still bind: never a percent, the chat never labelled AI, never Alaska-only, no fuel savings number, no hub or airfield named, no airline logo, livery or tail face.
 
-Gemini takes: 0 spent for this post (18 left), 16 spent in the run (44 left).
+Gemini takes: 5 spent for this post (13 left), 21 in the run (39 left).

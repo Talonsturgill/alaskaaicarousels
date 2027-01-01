@@ -1,0 +1,27 @@
+{
+ "opening_move": "SCENE",
+ "structure": "INVERTED PYRAMID",
+ "closing_move": "FORK (should the line stay at 5 MW and 40,000 square feet, or reach smaller builds too)",
+ "caption": "On January 14th the public gets the floor in the Fairbanks borough Assembly chamber on a data center moratorium.\n\nOrdinance 2026-42 was introduced in revised form December 17th. Its January 7th committee packet posted December 31st with the ordinance as item 4c.\n\n23 of 24 written comments so far supported the moratorium or opposed data centers. One opposed it.\n\nThe line is 5 MW or more of peak demand or more than 40,000 square feet of gross floor area. The pause would run through June 30th, 2028.\n\nSitka passed its own unanimously on first reading December 29th and still owes final approval, KCAW reports.\n\nThe set calendar and the line in recap. The borough's AI sentence and the 23 of 24. Petersburg and Sitka on one ruler, then the ordinance on one sheet.\n\nShould the line stay at 5 MW and 40,000 square feet, or reach smaller builds too?\n\n#FNSB #DataCenterPolicy #AlaskaAI",
+ "deck_summary": "The set calendar and the line in recap. The borough's AI sentence and the 23 of 24. Petersburg and Sitka on one ruler, then the ordinance on one sheet.",
+ "hook_chars": 112,
+ "total_chars": 888,
+ "claim_ids_used": [
+  "C37",
+  "C35",
+  "C40",
+  "C41",
+  "C48",
+  "C42",
+  "C43",
+  "C44",
+  "C23",
+  "C26",
+  "C27",
+  "C30",
+  "C50",
+  "C87",
+  "C88"
+ ],
+ "rationale": "The news is a dated public act in a real room, so a scene at the January 14th hearing puts the one date that belongs to the public first, and the inverted pyramid widens from there to the calendar that leads to it, the 23 of 24 record, the recap of the line and the clock, and one attributed Sitka line, the same order the deck argues in. The fork close goes back to the number the hearing will actually argue over, where the line sits, which is not the who-decides kind just burned and not No.125's prediction close. Working notes: the hook names no hour, to steer clear of the burned date-and-hour opener. The six attachments (C41) and the governor's line (C92) were cut to stay under 900 characters. The caption has 4 commas in about 146 words, well inside both comma budgets, and 888 is my hand count, so confirm it with caption_check.py --deck-summary."
+}

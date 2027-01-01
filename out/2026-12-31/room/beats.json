@@ -1,0 +1,48 @@
+{
+ "payoff_frame": "The calendar strip ends on the tall JANUARY 14TH tile under the 25th cube as it lands, the public hearing date, with the 23 of 24 block beside it.",
+ "beats": [
+  {
+   "summary": "Twenty-three of twenty-four written comments support the Fairbanks moratorium or oppose data centers.",
+   "traces_to": [
+    "C48"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The ordinance is only introduced, in revised form on December 17th.",
+   "traces_to": [
+    "C35"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The borough's own reason is that its plan was last updated prior to growing demand from artificial intelligence.",
+   "traces_to": [
+    "C50"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The moratorium on land use permits for large-scale data centers would run through June 30th, 2028.",
+   "traces_to": [
+    "C41",
+    "C44"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Sitka moved too, with KCAW reporting a year-long ban approved on first reading December 29th.",
+   "traces_to": [
+    "C23",
+    "C27"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "A public hearing is set at the Fairbanks North Star Borough Assembly for January 14th, after the January 7th Committee of the Whole.",
+   "traces_to": [
+    "C37"
+   ]
+  }
+ ]
+}

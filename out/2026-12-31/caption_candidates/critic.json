@@ -1,0 +1,28 @@
+{
+ "winner": "B",
+ "verdicts": {
+  "A": {
+   "passes": false,
+   "fails": [
+    "ANTI-TEMPLATE. SCENE plus INVERTED PYRAMID in the Fairbanks Assembly chamber is the exact shape of No.125 (2026-11-26), the deck this one updates. It goes to the same returning readers, and No.125's own ledger note burned the room-name scene opener. SCENE also shipped 12-22 and INVERTED PYRAMID shipped 12-23. A regular reader would predict this shape.",
+    "COMMITTED CRAFT. The scene is one clause ('gets the floor in the Fairbanks borough Assembly chamber'), and everything after it is a list of dated facts. No room, no person and no moment is ever built, so the move is gestured at and not carried through.",
+    "TRUE AND SPECIFIC, brief binding. The whole fourth paragraph gives No.125's 5 MW, 40,000 square feet and June 30th, 2028 as if they were news, and the fork close is built on those same recap numbers. Tonight's news is the calendar and the 23 of 24.",
+    "STORY GUARD. Sitka gets two lines, the KCAW vote line plus 'Petersburg and Sitka on one ruler' in the deck summary. The cap is one.",
+    "DECK SUMMARY. 'The set calendar and the line in recap' and 'on one ruler' are the studio's slide-plan words, not the contents, so a screen-reader user learns nothing from them.",
+    "House rules pass (lint PASS, 882 chars, hook 112). C48 is kept whole, and Sitka is attributed to KCAW and never called final. The fails above are craft and brief fails, not mechanical ones."
+   ]
+  },
+  "B": {
+   "passes": true,
+   "fails": [
+    "Not a fail but a conditional. B's lint never ran. lint-2.txt is a caption_check.py crash (FileNotFoundError at os.replace on caption_report.json.tmp), most likely because both lints wrote the same report path at once. By hand it checks out at about 856 chars with the hook at 91, 7 commas in about 145 words, no colons, dashes, semicolons or 'cannot', first 4 words not in the last 12, exactly 3 hashtags and a question close. Re-run it alone with --deck-summary before it ships.",
+    "DECK SUMMARY (the fix below). 'Inside are' is the soft list head the critic flagged on 12-16, and 'INSIDE,' shipped 12-22. It is connective tissue a reader has seen. 'the line and the clock in one recap' and 'on one ruler' are also slide-plan jargon that a screen-reader user can't decode.",
+    "Minor, not a fail. The second-person hook reaches Outside readers who aren't in the borough. It survives because paragraph five narrows it honestly ('If you live in the borough'), and the stake it names is the literal one the storyboard argues, the one date set for the public.",
+    "Why it passes the rest. SECOND PERSON STAKE is not among the last 6 openers, and COLD OPEN, WARM CLOSE is not among the last 3 structures. Fairbanks leads. C48 is kept whole. Sitka is held to one line with no vote claim, so no KCAW tag is owed. The recap is kept out of the body. The prediction close (will the spoken record match the written 23 of 24) is new phrasing that argues this deck's thesis and doesn't echo No.125's finished-rules-or-extension close."
+   ]
+  }
+ },
+ "one_fix": "Replace the deck summary line 'Inside are the set calendar, the line and the clock in one recap, the borough's sentence about artificial intelligence, the 23 of 24 count, Petersburg and Sitka on one ruler and the ordinance on one sheet.' with this exact text, in the caption and in deck_summary: 'Four dates from December 17th to January 14th, the 5 MW and 40,000 square foot line in recap, the borough's sentence on AI, the 23 of 24 count, Petersburg beside Sitka's first reading and the ordinance on one sheet.' It keeps 4 commas and adds about 11 characters, for roughly 868 total. It drops the flagged 'Inside are' head, names real contents a screen-reader user can use, and stays Sitka's one line with no vote claim and nothing called final. B survives the fix. Then re-run caption_check.py for B alone with --deck-summary set to that string.",
+ "deck_summary": "Four dates from December 17th to January 14th, the 5 MW and 40,000 square foot line in recap, the borough's sentence on AI, the 23 of 24 count, Petersburg beside Sitka's first reading and the ordinance on one sheet.",
+ "if_neither": ""
+}

@@ -1,0 +1,29 @@
+{
+ "agent": "fact-checker",
+ "signed": false,
+ "lines_sha256_checked": "deba4e10408bee78441875536b551638ba8c64a73a10d6666e54bc20fcc4168d",
+ "premortem": "a viewer wrote in to say the airline only started using AI in maintenance after the pilots got it in July, because the script said 'Since July' and then 'Now', and the review gives no start date for the maintenance use at all",
+ "source_check": "No new fetch. Ruled against the primary's wording as recorded in claims.json (C03, C04, C05, C08) and signoff3b.json, fetched 2027-01-01.",
+ "checked": {
+  "line_1": "Holds, unchanged. 'Alaska and Hawaiian's web chat assistant resolved nearly half of guest inquiries.'",
+  "line_2": "Holds. 'The two airlines' has a clear antecedent in line 1, which names Alaska and Hawaiian, and 'Together' is the source's own word: 'Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo ... and 69.7 million pounds to, from and within Alaska.' No 'But', no 'they', no contrast.",
+  "line_3": "Holds. Verbatim in substance: 'Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.' No join.",
+  "line_4": "Does not hold as written. 'the airline's' is fine and 'also' is a true addition. 'Now' claims neither cause nor contrast, but placed right after 'Since July' it sets up a sequence, pilots from July and maintenance afterward. The source dates only the route intelligence. The maintenance clause, 'maintenance teams use it to identify recurring aircraft issues sooner', has no start date. claims.json already killed an unsupported 'now' on the same ground, that the source doesn't say when the use began.",
+  "line_5": "Holds, unchanged. 'sooner, with employees reviewing results and making final decisions;'"
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 4, opening word",
+   "evidence": "Source: 'maintenance teams use it to identify recurring aircraft issues sooner', with no date. Only the route intelligence carries one, 'Since July'. claims.json kills 'now' where the source doesn't say when a use began.",
+   "note": "'Now' after 'Since July' suggests the maintenance use came later than July, and the source has no timing for it. Drop 'Now' and keep 'the airline's' and 'also'",
+   "replacement": "The airline's maintenance teams also use AI to find recurring aircraft issues sooner."}
+ ],
+ "lines_replaced_in_full": [
+  "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+  "Together the two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+  "Since July, Alaska Airlines pilots have had AI powered route intelligence on their iPads.",
+  "The airline's maintenance teams also use AI to find recurring aircraft issues sooner.",
+  "But employees still review the results and make the final decisions, the airline says."
+ ],
+ "hooks": "All three hook options hold against the same chat sentence. Unchanged.",
+ "narration_json": "Not modified, not signed."
+}
