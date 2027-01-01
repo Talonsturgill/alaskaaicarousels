@@ -21,6 +21,8 @@ serves all three posts. This script is the part of the lane that has to be a gua
   check      a candidate's entities, keywords and sources against that list. Exit 1 on a likely
              repeat.
   copy-check the owner's writing rules on caption files. Exit 1 on any break.
+  pick-check pick.md tells one chain of causes (a Chain: line in BUT, THEREFORE, AND THEN) and lists
+             no more than four parallel things in its Story or Format. Exit 1 on a list pick (D9).
   x-room     the live X count. Reads Upload-Post history and the scheduled list, counts every
              alaska_ai X post in every rolling 24 hours that would hold the new post, and names the
              first velocity X slot (the edition's own or a later one) that stays at or under the
@@ -316,6 +318,61 @@ def copy_problems(text, label="copy"):
         probs.append(f"{label} has an it's-not-X-it's-Y line")
     if FOLLOW.search(bare):
         probs.append(f"{label} asks people to follow")
+    return probs
+
+
+# ------------------------------------------------------------------ pick rules
+
+# A story told as a list fails the judge's D9 whatever the join words (2026-12-31, velocity-3: the
+# Alaska Airlines year in review was picked as five parallel things, chat, pilots, maintenance,
+# cargo and a jet, the script read AND THEN, and three fact-checkers refused every But, So and Yet
+# put in to join them, because the source lists them as separate items). The pick is where that is
+# cheap to catch: before a script is signed or a take is paid for.
+CHAIN_LINK = re.compile(r"\b(BUT|THEREFORE|AND THEN)\b")
+PARALLEL_MAX = 4
+
+
+def _pick_field(text, name):
+    m = re.search(rf"^{name}:\s*(.+?)(?:\n\s*\n|\Z)", text, re.M | re.S)
+    return " ".join(m.group(1).split()) if m else ""
+
+
+def parallel_items(line):
+    """How many parallel things a line lists: the comma list after its last colon or semicolon,
+    with a final 'and' counted as its own item."""
+    tail = re.split(r"[:;]", line)[-1]
+    tail = re.sub(r"\([^)]*\)", "", tail)
+    parts = [x for x in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=an?\s|the\s)", tail) if x.strip()]
+    return len(parts)
+
+
+def pick_problems(text, label="pick.md"):
+    """The story as one chain of causes, not a list. pick.md carries a Chain: line that reads the
+    story as clauses joined by BUT, THEREFORE or AND THEN (the room's own links), and neither its
+    Story nor its Format lists more than PARALLEL_MAX parallel things."""
+    probs = []
+    chain = _pick_field(text, "Chain")
+    if not chain:
+        probs.append(f"{label} has no Chain: line (the story as one chain of causes, clauses joined by "
+                     "BUT, THEREFORE or AND THEN)")
+    else:
+        links = CHAIN_LINK.findall(chain)
+        clauses = [c for c in CHAIN_LINK.split(chain) if c.strip() and c not in ("BUT", "THEREFORE", "AND THEN")]
+        if len(links) < 2 or len(clauses) != len(links) + 1:
+            probs.append(f"{label} Chain: needs at least three clauses joined by BUT or THEREFORE, got {len(links)} link(s)")
+        elif links.count("AND THEN") * 2 > len(links):
+            probs.append(f"{label} Chain: most links read AND THEN, which is D9 (scenes are cards, not causes)")
+        elif any(a == b == "AND THEN" for a, b in zip(links, links[1:])):
+            probs.append(f"{label} Chain: two AND THEN links in a row")
+    story = _pick_field(text, "Story")
+    claims = 1 + len(re.findall(r",\s*(?:and\s+)?that\s", story))
+    if claims > PARALLEL_MAX:
+        probs.append(f"{label} Story: lists {claims} parallel claims; tell one of them, or the script reads AND THEN (D9)")
+    fmt = _pick_field(text, "Format")
+    n = parallel_items(fmt) if fmt else 0
+    if n > PARALLEL_MAX:
+        probs.append(f"{label} Format: the picture is a list of {n} parallel scenes, a slideshow (D9); "
+                     "draw one chain where each cut carries the last shot's object")
     return probs
 
 
@@ -1058,6 +1115,23 @@ def self_test():
                                                    {"posts": [], "runs": []}) == [],
        "editions before December 10th keep their old record shape")
 
+    # pick-check: the Alaska Airlines list pick of 2026-12-31 fails, a chained pick passes.
+    listed = ("Story: The review says the chat assistant resolved nearly half of guest inquiries, that its pilots "
+              "have had AI route intelligence since July, and that maintenance teams use AI to find recurring "
+              "issues sooner.\n\nFormat: film, the voiced illustrated film (video first): a jet over Alaska, a "
+              "chat window answering, a pilot's iPad route, a mechanic checking a flagged part, freight pallets "
+              "into Anchorage.\n")
+    lp = pick_problems(listed)
+    ok(any("no Chain" in x for x in lp) and any("5 parallel scenes" in x for x in lp),
+       "pick-check refuses a listed pick with no chain (velocity-3, December 31st)")
+    chained = ("Story: 64 wildfire spread models trained on 1,115 fires.\n\nChain: crews guess where a fire runs "
+               "tomorrow BUT 64 models learned from 1,115 fires THEREFORE last week's burn now says more than the "
+               "model\n\nFormat: film, the voiced illustrated film (video first); the story has a place and a "
+               "moving process to draw.\n")
+    ok(pick_problems(chained) == [], f"pick-check passes a chained pick {pick_problems(chained)}")
+    ok(any("AND THEN" in x for x in pick_problems("Chain: a AND THEN b AND THEN c BUT d\n")),
+       "pick-check refuses a chain that is mostly AND THEN")
+
     led = load()
     ok(led["schema"] == "alaska-velocity/1" and all("edition_id" in p for p in led["posts"]),
        "ledger/velocity.json reads")
@@ -1088,6 +1162,8 @@ def main(argv=None):
     c.add_argument("--sources", default="")
     c.add_argument("--days", type=int, default=30)
     c = sub.add_parser("copy-check")
+    c.add_argument("files", nargs="+")
+    c = sub.add_parser("pick-check")
     c.add_argument("files", nargs="+")
     c = sub.add_parser("x-room")
     c.add_argument("--history", action="append", default=[], help="a saved `read history` result; repeat per page")
@@ -1143,6 +1219,13 @@ def main(argv=None):
                       "sources": split(a.sources)}, items)
         print(json.dumps({"likely_repeat": bool(hits), "matches": hits}, indent=1, ensure_ascii=False))
         return 1 if hits else 0
+    if a.cmd == "pick-check":
+        bad = 0
+        for f in a.files:
+            probs = pick_problems(Path(f).read_text(), f)
+            bad += len(probs)
+            print("\n".join(probs) if probs else f"{f}: one chain, OK")
+        return 1 if bad else 0
     if a.cmd == "copy-check":
         probs, seen = [], {}
         for f in a.files:

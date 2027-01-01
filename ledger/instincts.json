@@ -3452,6 +3452,22 @@
       "evidence": "No.149's 'January 14th.' read at 160 px but scored thumb-stop 7 because the stake lived in a 46 px subline and the art had nothing visibly Alaskan.",
       "confidence": 0.4,
       "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "velocity-pick-one-chain",
+      "learned": "2026-12-31",
+      "instinct": "PICK A CHAIN, NOT A LIST: a velocity story that reads as several parallel facts fails D9 whatever the joins, so re-angle it to one cause at the pick.",
+      "evidence": "No.149 velocity-3 (Alaska Airlines year in review: chat, pilots, maintenance, cargo, a jet) hard-failed D9 at 68 and three fact-checkers refused every But and So put in to join items the source lists separately; the rebuilt one-chain script (the AI finds, the crew decides) carried no D9 on its next cut.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-31"
+    },
+    {
+      "id": "film-cuts-one-worker",
+      "learned": "2026-12-31",
+      "instinct": "RENDER EVERY SHIPPING CUT WITH ONE WORKER and run frame_flicker.py on it, because a two-worker render on the shared engine can keep stale caption frames that sound and motion checks pass.",
+      "evidence": "No.149 velocity-1's --concurrency 2 render kept 'License.' on every other frame from 935 on (90 hits); the one-worker render of the same film had 1.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-31"
     }
   ]
 }
