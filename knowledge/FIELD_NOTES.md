@@ -9995,3 +9995,10 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 ## 2026-12-31 (No.149, craft refresh)
 - BALANCE HAS A LINE CAP. For tonight's standing weakness (legibility, with "ragged display line" shipping inside a WARN in 5 of the last 10 runs), Chrome's own guidance says `text-wrap: balance` is for short blocks like headings and that browsers cap how many lines they balance, "typically 6 lines in Chromium and 10 lines in Firefox", past which they fall back to ordinary wrapping (https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md). Our renderer is Chromium, so a display block of seven or more lines gets no balancing at all, and balance never chose a break by sense anyway (DESIGN_DOCTRINE, line 67). The repair qa.py names stays the rule: author the break with <br> before the word it names, and keep display blocks to six lines or fewer.
 - LINKEDIN, NOTHING NEW. No December measurement found; the same AuthoredUp, Socialinsider and Taplio figures recorded since October 29th came back. No change to CAROUSEL_CRAFT.
+
+## 2026-12-31 (No.149, Fairbanks moratorium hearing set for January 14th)
+- An UPDATE of No.125 shipped at 8.39 against 8.0 (round 1 8.23). The news was the December 17th revised introduction, the December 31st packet and the 23 of 24 written-comment count, which No.125 never printed; the recap held to one frame.
+- The treatment lean was overturned by the artwork ledger: the essayist's date stamp repeated No.125's band dater object on the same story. Read the prior deck's hero before leaning to an object.
+- Round 2's ONE WORLD fix (the cover's GPU scene under the painted frames) is what made the contact sheet read as one sequence; the craft cycle on 02, 04, 06, 07 and 01 lifted art 7 to 8.
+- Still at 7: thumb-stop (a bare date with the stake in the subline, placeless bench), arc (no words at the junctions), variety (house navy ground) and copy. Next bench deck carries a local cue in the art and a stake in the big type.
+- Sitka held to one line on LinkedIn by story_guard REPEAT, one shared frame with Petersburg on the slides.
