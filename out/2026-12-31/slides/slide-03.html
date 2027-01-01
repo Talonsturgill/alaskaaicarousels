@@ -14,13 +14,13 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #mw{left:356px;top:656px}
 #sq{left:652px;top:816px}
 #sq80{left:652px;top:690px}
-#zero{left:142px;top:972px}
-#mw10{right:450px;top:972px}
+#zero{left:142px;top:966px}
+#mw10{right:450px;top:966px}
 #covered{left:430px;top:742px;padding:6px 10px;background:#132433}
-#starts{left:222px;top:1000px}
-#june{right:200px;top:1028px}
-#draft{right:444px;top:1140px}
-#study{left:96px;top:1238px}
+#starts{left:222px;top:1028px}
+#june{right:200px;top:1050px}
+#draft{right:444px;top:1158px}
+#study{left:96px;top:1244px}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the two threshold walls","state":"present"}]' data-scale='[{"what":"peak electrical demand, the x axis","axis":"x","unit":"MW","from":[150,0],"to":[630,10],"band":[962,967],"marks":[{"at":150,"means":"0 MW"},{"at":198,"means":"1 MW"},{"at":246,"means":"2 MW"},{"at":294,"means":"3 MW"},{"at":342,"means":"4 MW"},{"at":390,"means":"5 MW, the threshold"},{"at":438,"means":"6 MW"},{"at":486,"means":"7 MW"},{"at":534,"means":"8 MW"},{"at":582,"means":"9 MW"},{"at":630,"means":"10 MW"}]},{"what":"gross floor area, the y axis","axis":"y","unit":"square feet","from":[960,0],"to":[700,80000],"band":[143,148],"marks":[{"at":960.0,"means":"0"},{"at":927.5,"means":"10,000"},{"at":895.0,"means":"20,000"},{"at":862.5,"means":"30,000"},{"at":830.0,"means":"40,000, the threshold"},{"at":797.5,"means":"50,000"},{"at":765.0,"means":"60,000"},{"at":732.5,"means":"70,000"},{"at":700.0,"means":"80,000"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -64,13 +64,13 @@ window.renderReady = (async () => {
 
   /* ---- ground and the lit pool under the clock ---------------------------------------- */
   cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(540, 1150); cx.scale(1.6, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 420);
+  cx.save(); cx.translate(660, 1150); cx.scale(1.7, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 470);
   g.addColorStop(0, '#22364A'); g.addColorStop(0.5, '#172A3B'); g.addColorStop(1, 'rgba(11,23,34,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 420, 0, Math.PI * 2); cx.fill(); cx.restore();
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 470, 0, Math.PI * 2); cx.fill(); cx.restore();
 
   /* ---- the board the elevation is drawn on: lifted, a lit top edge, a soft drop shadow -- */
-  const B = [110, 640, 880, 372];
+  const B = [110, 640, 880, 360];   /* bottom at 1000, 28 px over the STARTS label */
   cx.save(); cx.shadowColor = 'rgba(3,8,14,0.7)'; cx.shadowBlur = 36; cx.shadowOffsetX = 10; cx.shadowOffsetY = 14;
   cx.fillStyle = PAL.elev1; cx.beginPath(); cx.roundRect(B[0], B[1], B[2], B[3], 3); cx.fill(); cx.restore();
   const bg = cx.createLinearGradient(0, B[1], 0, B[1] + B[3]);
@@ -81,8 +81,34 @@ window.renderReady = (async () => {
   /* ---- the covered L, hachure ramped denser at the walls (seed 14903) --------------------- */
   const L = [[X0, Y1], [X1, Y1], [X1, Y0], [WX, Y0], [WX, WY], [X0, WY]];
   const near = (x, y) => Math.min(Math.abs(x - WX), Math.abs(y - WY));
-  W.hachure(cx, L, { deg: -41, color: PAL.ice, width: 1.4, alpha: 0.55, jitter: 0.4, breakMin: 60, breakMax: 140, gap: 3, seed: W.SEEDS.hachure,
-    pitch: (x, y) => { const d = near(x, y); return d < 40 ? 5 : d > 160 ? 9 : 5 + 4 * (d - 40) / 120; } });
+  /* a real ramp: strokes on a 2.5 px base grid, each 6 px piece drawn when its stroke index
+   * falls on the local pitch (every 2nd within 40 px of a wall = 5 px, every 3rd to 100 px =
+   * 7.5 px, every 4th beyond = 10 px), and brighter near the walls */
+  const wallD = (x, y) => {
+    const dv = (y >= WY && y <= Y0) ? Math.abs(x - WX) : Math.hypot(x - WX, y < WY ? y - WY : y - Y0);
+    const dh = (x >= X0 && x <= WX) ? Math.abs(y - WY) : Math.hypot(y - WY, x > WX ? x - WX : x - X0);
+    return Math.min(dv, dh);
+  };
+  {
+    const rnd = AK.rng(W.SEEDS.hachure), ang = -41 * Math.PI / 180, ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+    const cxm = (X0 + X1) / 2, cym = (Y0 + Y1) / 2, RR = Math.hypot(X1 - X0, Y0 - Y1) / 2 + 4;
+    cx.save(); cx.beginPath(); L.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.clip();
+    cx.strokeStyle = PAL.ice; cx.lineWidth = 1.4; cx.lineCap = 'butt';
+    let k = 0;
+    for (let t = -RR; t < RR; t += 2.5, k++) {
+      const j = (rnd() - 0.5) * 0.8;
+      let gapAt = 60 + rnd() * 80, run = 0;
+      for (let sp = -RR; sp < RR; sp += 6) {
+        run += 6; if (run > gapAt) { run = -3; gapAt = 60 + rnd() * 80; continue; }
+        const mx = cxm + nx * (t + j) + ux * (sp + 3), my = cym + ny * (t + j) + uy * (sp + 3);
+        const d = wallD(mx, my), n = d < 40 ? 2 : d < 100 ? 3 : 4;
+        if (k % n) continue;
+        cx.globalAlpha = d < 40 ? 0.78 : d < 100 ? 0.62 : 0.5;
+        cx.beginPath(); cx.moveTo(mx - ux * 3, my - uy * 3); cx.lineTo(mx + ux * 3.2, my + uy * 3.2); cx.stroke();
+      }
+    }
+    cx.restore();
+  }
   /* a faint ice wash so the region holds as a plane at thumb size */
   cx.save(); cx.globalAlpha = 0.07; cx.fillStyle = PAL.ice; cx.beginPath(); L.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
   /* knockout under COVERED is the DOM plate */
@@ -105,21 +131,25 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.moveTo(X0, WY); cx.lineTo(WX, WY); cx.lineTo(WX, Y0); cx.stroke();
 
   /* ---- the clock: the moratorium as an extruded ice bar in cabinet oblique ------------- */
-  const BT = 1084, BB = 1124, D = 24 / Math.SQRT2;   // front face y, depth 24 px at 45 degrees
+  const BT = 1106, BB = 1146, D = 24 / Math.SQRT2;   // front face y, depth 24 px at 45 degrees
   /* the strip in front elevation entering from the lower left, the hearing tile tallest */
   const tilesE = [];
   for (let i = 0; i < 7; i++) {
-    const x1 = OPEN - 8 - i * 31, x0 = x1 - 27, h = i === 0 ? 22 : (i === 7 ? 10 : 5);
+    const x1 = OPEN - 8 - i * 31, x0 = x1 - 27, h = i === 0 ? 24 : 13;
     tilesE.push([x0, x1, h]);
   }
   /* cast of the bar onto the bench, south east, soft */
   cx.save(); cx.filter = 'blur(12px)'; cx.fillStyle = 'rgba(3,9,16,0.75)';
   cx.beginPath(); cx.moveTo(OPEN + 6, BB); cx.lineTo(END + 8, BB); cx.lineTo(END + 30, BB + 16); cx.lineTo(OPEN + 26, BB + 16); cx.closePath(); cx.fill(); cx.restore();
   tilesE.forEach(t => {
-    cx.save(); cx.filter = 'blur(4px)'; cx.fillStyle = 'rgba(3,9,16,0.6)'; cx.fillRect(t[0] + 4, BB, t[1] - t[0] + 4, 7); cx.restore();
-    const top = BB - t[2];
-    cx.fillStyle = t[2] > 20 ? PAL.snow : '#2A4258'; cx.beginPath(); cx.moveTo(t[0], BB); cx.lineTo(t[0], top); cx.lineTo(t[1], top); cx.lineTo(t[1], BB); cx.fill();
-    cx.strokeStyle = t[2] > 20 ? '#FFFFFF' : 'rgba(191,234,242,0.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(t[0], top + 0.5); cx.lineTo(t[1], top + 0.5); cx.stroke();
+    cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(3,9,16,0.7)'; cx.fillRect(t[0] + 2, BB - 1, t[1] - t[0] + 5, 4); cx.restore();
+    const top = BB - t[2], hear = t[2] > 20;
+    /* tile front: face tone graded down, a lit top arris, a lee right edge */
+    const tf = cx.createLinearGradient(0, top, 0, BB);
+    tf.addColorStop(0, hear ? '#F4F8FF' : '#3A5672'); tf.addColorStop(1, hear ? '#C9D4DA' : '#2A4258');
+    cx.fillStyle = tf; cx.fillRect(t[0], top, t[1] - t[0], t[2]);
+    cx.fillStyle = hear ? '#FFFFFF' : 'rgba(191,234,242,0.75)'; cx.fillRect(t[0], top, t[1] - t[0], 1.5);
+    cx.fillStyle = hear ? '#9FB0BB' : '#182A3B'; cx.fillRect(t[1] - 2, top + 1.5, 2, t[2] - 1.5);
   });
   /* lee end, top face, front face */
   cx.fillStyle = PAL.iceLee; cx.beginPath(); cx.moveTo(END, BT); cx.lineTo(END + D, BT - D); cx.lineTo(END + D, BB - D); cx.lineTo(END, BB); cx.closePath(); cx.fill();
@@ -144,9 +174,9 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.rect(face[0][0], face[0][1], cs, cs); cx.stroke(); cx.restore();
 
   /* ---- the study brackets: ten months solid, six months dashed ghost ------------------ */
-  const BY = 1216;
+  const BY = 1222;
   cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
-  cx.beginPath(); cx.moveTo(OPEN, BY - 8); cx.lineTo(OPEN, BY); cx.lineTo(OPEN + 10 * MO, BY); cx.lineTo(OPEN + 10 * MO, BY - 8); cx.stroke();
+  cx.beginPath(); cx.moveTo(OPEN, BB + 6); cx.lineTo(OPEN, BY); cx.lineTo(OPEN + 10 * MO, BY); cx.lineTo(OPEN + 10 * MO, BY - 8); cx.stroke();
   cx.save(); cx.setLineDash([8, 6]); cx.strokeStyle = 'rgba(159,176,187,0.75)';
   cx.beginPath(); cx.moveTo(OPEN, BY + 8); cx.lineTo(OPEN + 6 * MO, BY + 8); cx.lineTo(OPEN + 6 * MO, BY); cx.stroke(); cx.restore();
 

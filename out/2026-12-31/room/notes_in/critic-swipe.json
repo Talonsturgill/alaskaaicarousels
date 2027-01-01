@@ -1,0 +1,106 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "It flopped because frame 0 is a pale blue box of cubes under an orange ILLUSTRATION badge, with no number, no face and no words big enough to read at feed size. The thumb had gone before the 23 OF 24 landed at 1.5s, and that number was gone again by 2.0s when the film cut to a map. The first line states a closed fact ('backed the pause') about a pause it never defines, so nobody had a question to wait on or a reason an Alaskan should care. Anyone who stayed got a text card read aloud at 3.6s, three rulers, a Sitka detour at 24s that has nothing to do with Fairbanks, and an answer in the last 1.9 seconds that undoes itself before the loop.",
+ "notes": [
+  {
+   "id": "s1",
+   "agent": "critic-swipe",
+   "rubric": "hook_test",
+   "premortem": "Frame 0 doesn't stop a thumb with the sound off.",
+   "where": "s1, frame 0 (0.0s) and the square cut rows 168 to 1248",
+   "evidence": "f0000.png (1080x1920): the only words are the orange 'ILLUSTRATION' badge (about y 252 to 318) and a thin mono 'FAIRBANKS DATA CENTER MORATORIUM' at about y 330 to 355, with glyphs I read as roughly 25 to 30 px tall on the full frame. The badge is the largest and most saturated text in the frame. No number: per the plan, lbl-count '23 OF 24 WRITTEN COMMENTS' only appears at_s 1.545. Rows 1248 to 1920 are empty dark floor. Inside the square cut, the still reads as a box of blue cubes with a disclosure tag.",
+   "note": "Hook-test question 4 fails. Frame 0 has no number, face or motion, and its one readable word at feed size is ILLUSTRATION, which says nothing about the story. The headline is too small to read at feed size, so frame 0 and the LinkedIn square don't read as a story still (linkedin_frame)."
+  },
+  {
+   "id": "s2",
+   "agent": "critic-swipe",
+   "rubric": "H3",
+   "premortem": "The stake number is on screen for under half a second inside the first 3s.",
+   "where": "s1 to s2, 1.545s to 2.0s, then 2.0s to 3.6s",
+   "evidence": "Plan: lbl-count at_s 1.545 inside s1, which ends at 2.0. f0056.png (1.867s) shows the large '23 OF 24' (I read its cap height as about 110 px). f0101.png (3.367s) is the Alaska map with 'PROPOSED DATA CENTER MORATORIUM' and no count anywhere. When the count comes back in f0164.png (5.467s) it is a small mono line, about 25 px tall.",
+   "note": "The stake number, the one concrete thing in the hook, is shown at readable size for about 0.45s and then cut away. H3 asks that a muted cold viewer at 3.0s can say what this is about. At 3.0s the screen is a generic map with a title, and no number or consequence is left on it."
+  },
+  {
+   "id": "s3",
+   "agent": "critic-swipe",
+   "rubric": "H7",
+   "premortem": "The first frames are cluttered with props that don't pay off for 33 seconds.",
+   "where": "s1, 0.0s to 2.0s",
+   "evidence": "f0000.png: a dashed outline cube (about x 200 to 335, y 650 to 790), a white cube at the block's left (about x 195 to 340, y 960 to 1085) and a strip of dark tiles running off the lower left. s1 props_and_labels lists only lbl-head and lbl-count. The plan's what_the_viewer_sees names 'a model block of 24 small cubes' and none of the other three. Per s13 they are the 25th cube and the hearing calendar, first explained at 32.9s.",
+   "note": "Three elements in the first 2 seconds have no job in the hook and no words they carry (P4, H7). In the hook window they are seductive details, and the dashed cube competes with the birch cube for the eye at the moment the count is spoken."
+  },
+  {
+   "id": "s4",
+   "agent": "critic-swipe",
+   "rubric": "H5",
+   "premortem": "The viewer has nothing to wait for.",
+   "where": "l1, 0.15s to 6.66s, answered at 34.524s",
+   "evidence": "l1: 'Twenty-three of twenty-four written Fairbanks data center comments backed the pause or opposed data centers.' hook_question: 'If 23 of 24 written comments backed it, when does the public get its say?' hook_answered_at_s 34.524, with the film ending at 36.4.",
+   "note": "The spoken hook is a completed fact and doesn't open the plan's question. The 24 commenters are the public, and they already had their say, so 'when does the public get its say' isn't implied by the words. Hook-test question 3 ('what am I waiting to have answered') has no answer from the first 3 seconds, and the answer the plan names lands 1.9s before the end."
+  },
+  {
+   "id": "s5",
+   "agent": "critic-swipe",
+   "rubric": "stake_line",
+   "premortem": "No reason for an Alaskan to care in the first 3s.",
+   "where": "l1 and s1 to s2, 0.0s to 3.6s",
+   "evidence": "l1 says 'backed the pause' before any line says what is paused. The first line with a consequence is l4 at 18.44s: 'the pause on permits for large data centers would run through June thirtieth, twenty twenty-eight'. On screen in the first 3s: 'FAIRBANKS DATA CENTER MORATORIUM' (small mono, f0000.png) and 'PROPOSED DATA CENTER MORATORIUM' (f0101.png).",
+   "note": "Hook-test question 2 fails. Nothing in the first 3 seconds says who gains or loses: no permits, power, land or bills. 'The pause' is used as if the viewer already knew about it, and the hook's number counts 24 letters, which reads as small, not as stakes."
+  },
+  {
+   "id": "s6",
+   "agent": "critic-swipe",
+   "rubric": "D10",
+   "premortem": "At 3.6s the film turns into a text card read aloud, right where the 4 to 8s retention dip sits.",
+   "where": "s3, 3.6s to 7.27s",
+   "evidence": "f0164.png (5.467s) shows five text blocks stacked over the cubes: 'ILLUSTRATION', 'FAIRBANKS DATA CENTER MORATORIUM', '23 OF 24 WRITTEN COMMENTS', a two-line heavy 'SUPPORTED THE MORATORIUM' and 'OR OPPOSED DATA CENTERS', plus the caption 'or opposed data'. The voice in that window says 'backed the pause or opposed data centers'. The cubes are lined up and static in two rows.",
+   "note": "The main thing changing in s3 is text that repeats the voice, a text card read aloud (AI tell no_slideshow, detector 10, T6). It takes up the R9 re-engagement window from 4 to 8s with no reversal, consequence or structural change, only the same fact restated in type."
+  },
+  {
+   "id": "s7",
+   "agent": "critic-swipe",
+   "rubric": "S2",
+   "premortem": "The Sitka beat is an 'and then' detour at 24s where a viewer who is still watching gives up.",
+   "where": "b4 to b5 to b6, 24.19s to 30.8s",
+   "evidence": "b4 link_to_next 'BUT' into l5 'Yet Raven Radio says Sitka approved a one year ban...'. b5 link_to_next 'THEREFORE' into l6 'Then the Fairbanks pause is set for a public hearing on January fourteenth.'",
+   "note": "Neither link holds. Sitka's ban doesn't contradict the Fairbanks pause (it agrees with it), and Sitka's first reading doesn't cause the Fairbanks hearing. The narration even says 'Then'. That is two AND THEN links in a row under BUT/THEREFORE labels, and the spine leaves its protagonist for 6.6s just before the payoff."
+  },
+  {
+   "id": "s8",
+   "agent": "critic-swipe",
+   "rubric": "P3",
+   "premortem": "The longest shot in the film is mostly labels arriving.",
+   "where": "s11, 26.0s to 30.8s",
+   "evidence": "Plan: s11 duration_s 4.8, action peak 27.229 ('ban'), then only labels at 27.88 ('SITKA ORD 26-32'), 28.097 ('FIRST READING') and 29.399 ('DEC 29TH'), with camera 'push in'. f0895.png (29.833s): a finished bar, a stamp, three text lines and the caption 'twenty-nine.' over a static ruler.",
+   "note": "After the bar finishes at about 27.2s, about 3.6s of l5 pass with only text entering and a slow push (P3, detector 10). It is also the one shot over 4.0s after the first 10s, and the plan doesn't name it as a hold (R1)."
+  },
+  {
+   "id": "s9",
+   "agent": "critic-swipe",
+   "rubric": "P8",
+   "premortem": "The middle repeats its own devices, so the viewer feels they have seen it.",
+   "where": "s7 (15.9s), s9 (21.2s), s11 (26.0s); s2 (2.0s) and s10 (24.53s); s5 (11.1s) and s12 (30.8s)",
+   "evidence": "Plan: s7 'a year ruler', s9 'a month ruler ... volume extrudes', s11 'A short birch bar extends one year along a ruler'. s10 is 'The Alaska map again ... a birch colored pin drops', the same pin-drop map as s2. s12 is 'The calendar strip' again after s5. The contact sheet shows s9 and s11 as the same composition: headline, bar on a ticked ruler, caption.",
+   "note": "Three bars-on-rulers, two pin-drop maps and two calendar strips in 36 seconds. s11 restates s9's picture in birch with a shorter bar, so the second half keeps repeating beats the viewer has already seen instead of changing scale or angle."
+  },
+  {
+   "id": "s10",
+   "agent": "critic-swipe",
+   "rubric": "R3",
+   "premortem": "The answer arrives and disappears before it can land.",
+   "where": "s13, 34.524s to 36.4s",
+   "evidence": "Plan hold: 'Payoff hold of 3.2 s from the word hearing to the last frame', but the payoff word 'fourteenth' is at 34.524 and the film ends at 36.4, 1.88s later, with 'hold then settle'. f1049.png (34.967s) shows the landed cube and 'PUBLIC HEARING / JAN 14TH'. f1091.png (36.367s) has no JAN 14TH title, the dashed outline cube is back and the white cube is single again, the same as f0000.png.",
+   "note": "The plan measures the hold from 'hearing', not from the payoff. The payoff image, the 25th cube landed with the date, holds for well under 1.9s and is undone inside that time. The last frame reverts to the unanswered state, so the loop (L2) is bought by erasing the answer and the film's one hold doesn't exist."
+  },
+  {
+   "id": "s11",
+   "agent": "critic-swipe",
+   "rubric": "L3",
+   "premortem": "The film is too long for a hook this weak.",
+   "where": "whole film, 36.4s",
+   "evidence": "Plan length_s 36.4. Brief: preflight's only miss is length_l3. L3 default is 20 to 35s while the 3s hold is under 70%.",
+   "note": "The film runs 1.4s past L3, and the extra time sits in a film whose 6.6s Sitka beat (s7) carries no Fairbanks fact."
+  }
+ ]
+}

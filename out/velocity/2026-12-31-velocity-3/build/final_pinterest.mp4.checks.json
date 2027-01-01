@@ -1,0 +1,82 @@
+{
+ "sha256": "86a39b1592be0b04f01a72f6754caa2bca89df49820221d27fcdfc30087f959a",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+  "voice_only": true,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 31.51,
+   "integrated_lufs": -16.0,
+   "lra": 2.4,
+   "true_peak_dbtp": -3.2,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.6,
+   "first_second_lufs": -16.3,
+   "first_1_5_seconds_lufs": -16.8,
+   "longest_silence_seconds": 0.8,
+   "voice_map": "none"
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 31.5,
+   "samples": 63,
+   "mean_frame_change": 7.49,
+   "mean_change_after_pan_zoom": 8.28,
+   "cuts": 6,
+   "compositions": 7,
+   "composition_seconds": [
+    6.0,
+    10.5,
+    3.5,
+    1.5,
+    4.5,
+    1.5,
+    4.0
+   ],
+   "dominant_share": 0.333,
+   "live_motion_median": 0.0622,
+   "live_motion_mean": 0.0843,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.179,
+   "opening_live_motion_median": 0.1172
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4.sheet.jpg"
+ }
+}

@@ -1,0 +1,126 @@
+{
+  "path": "out/velocity/2026-12-31-velocity-2/reel.mp4",
+  "seconds": 35.7,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-31-velocity-2/film_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.056,
+    5.556,
+    11.236,
+    17.05,
+    23.49,
+    29.34
+  ],
+  "audio": true,
+  "music": "Tame The Beast",
+  "track_id": "lofi_lion_tame_the_beast",
+  "music_log": "kept",
+  "credit": "Music \"Tame The Beast\" by Lofi Lion (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 34.16,
+  "credit_drawn_text": "Music \"Tame The Beast\" by Lofi Lion / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-31-velocity-2/narration.json",
+  "narration": [
+    "In ten pages a flood-threatened Kuskokwim city becomes a game built for browser play.",
+    "So a world model rebuilds the city from drone imagery, as a cloud of Gaussian splats.",
+    "But a picture can't flood, so the authors coupled it to Material Point Method physics.",
+    "Still, their four part framework starts by capturing the place, then encoding knowledge under governance.",
+    "Now a player sets flood and warming dials on the rebuilt city, right in a web browser.",
+    "So the player learns whether key destinations still remain reachable as the dials move."
+  ],
+  "heard": [
+    "In 10 pages, a flood-threatened Cusco Quim City becomes a game built for browser play.",
+    "So, a world model rebuilds the city from drone imagery as a cloud of Gaussian splats.",
+    "But a picture can't flood, so the author's coupled it to material point method physics.",
+    "Still, their four-part framework starts by capturing the place, then encoding knowledge under governance.",
+    "Now, a player sets flood and warming dials on the rebuilt city, right in a web browser.",
+    "So the player learns whether key destinations still remain reachable as the dials move."
+  ],
+  "voice_seconds": 32.42,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -42.0,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 32.96,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": -3.2,
+  "pause_under_voice_db": 26.2,
+  "voiced": [
+    [
+      0.08,
+      5.2
+    ],
+    [
+      5.58,
+      10.88
+    ],
+    [
+      11.26,
+      12.98
+    ],
+    [
+      13.34,
+      16.66
+    ],
+    [
+      17.06,
+      23.08
+    ],
+    [
+      23.5,
+      28.74
+    ],
+    [
+      29.36,
+      34.24
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-31-velocity-2/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 22.53,
+    "mean_change_after_pan_zoom": 22.4,
+    "cuts": 17,
+    "compositions": 13,
+    "composition_seconds": [
+      1.5,
+      4.0,
+      2.0,
+      2.0,
+      2.5,
+      3.0,
+      2.0,
+      1.5,
+      3.0,
+      2.5,
+      3.0,
+      1.5,
+      4.5
+    ],
+    "dominant_share": 0.127,
+    "live_motion_median": 0.0441,
+    "live_motion_mean": 0.065,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1737,
+    "opening_live_motion_median": 0.1295
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -3.0,
+    "first_second_lufs": -14.6,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.9,
+    "voice_over_music_db": 22.4
+  },
+  "lufs": -15.9,
+  "sha256": "e3959c608c940857937233d7669c5083883cba11857428a4cfb74e85f2f9a6ff"
+}

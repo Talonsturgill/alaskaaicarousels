@@ -114,6 +114,15 @@
      }
     },
     {
+     "id": "es11b",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
      "id": "es12",
      "type": "chip",
      "x": -400,
@@ -154,7 +163,7 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "backed"
+      "word": "opposed"
      }
     },
     {
@@ -230,6 +239,14 @@
      }
     },
     {
+     "prop": "es11b",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "reading"
+     }
+    },
+    {
      "prop": "es12",
      "act": "show",
      "at": {
@@ -294,6 +311,10 @@
    "component": "V149Block"
   },
   "s11": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s11b": {
    "scene": "bench",
    "component": "V149Block"
   },

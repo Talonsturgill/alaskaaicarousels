@@ -1,0 +1,51 @@
+{
+ "agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because the screen said the Fairbanks moratorium is IN EFFECT from NOW, and it has only been introduced.",
+ "notes": [
+  {
+   "id": "f1",
+   "agent": "fact-checker",
+   "rubric": "FACT",
+   "where": "s9, 21.2 to 24.5s (still f0709 at 23.6s)",
+   "premortem": "a viewer wrote in to say the number was wrong, because the screen said the Fairbanks moratorium is IN EFFECT from NOW, and it has only been introduced.",
+   "evidence": "C44 verbatim 'shall be in effect through June 30, 2028, unless terminated sooner or extended by ordinance of the Assembly.' is the ordinance's proposed text. C35 says introduced December 17th and C37 sets the public hearing for January 14th, so nothing is in effect yet. The kicker reads IN EFFECT THROUGH and the volume extrudes from a tick labelled NOW. Together they present a proposal as a rule already running. The narration says 'would run', which is correct.",
+   "note": "Change the kicker to WOULD RUN THROUGH, or IF ADOPTED, RUNS THROUGH. Start the volume at a JAN 14TH HEARING or IF ADOPTED tick, not at NOW. The June 30th, 2028 end tick sits correctly at month 18 after January 2027, so keep it."
+  },
+  {
+   "id": "f2",
+   "agent": "fact-checker",
+   "rubric": "FACT",
+   "where": "s11, 26.0 to 30.8s (still f0895 at 29.8s)",
+   "premortem": "a viewer wrote in to say the number was wrong, because the bar reads as a Sitka ban running from December 29th for eleven months.",
+   "evidence": "C27 verbatim 'At its meeting on December 29, it approved a year-long ban on first reading.' Dec 29 is the date of the first reading, not the date the ban starts, and C30 (not signed) says final approval is still needed. The DEC 29TH, PER KCAW label sits under the bar's start tick. On the 12-tick ruler the solid bar stops at tick 11 and the dashed box fills tick 11 to 12, so the solid length is eleven months, not the one year the headline says. The taller tick at month 6 could also be read as the six-month extension (C28), which is not signed for this film.",
+   "note": "Move DEC 29TH, PER KCAW to sit with the FIRST READING stamp (for example FIRST READING DEC 29TH, PER KCAW) and take it off the bar's start tick. Draw the full one-year span the same way all along, for example dashed or outlined end to end for 'not final', or run the solid bar the full 12 ticks with the open end beyond it. Make the month-6 tick the same height as the others."
+  },
+  {
+   "id": "f3",
+   "agent": "fact-checker",
+   "rubric": "FACT",
+   "where": "s1, 0.0 to 2.0s and the loop frame at 36.4s (stills f0000, f1091)",
+   "premortem": "a viewer wrote in to say the number was wrong, because the first frame, shared as a thumbnail, names a FAIRBANKS DATA CENTER MORATORIUM as if it already exists.",
+   "evidence": "C35 gives introduction only, and C37 gives a January 14th hearing. S2 correctly says PROPOSED DATA CENTER MORATORIUM, but the frame-0 and loop-frame header reads FAIRBANKS DATA CENTER MORATORIUM with no qualifier. Those are the frames most likely to be used as a cover or thumbnail.",
+   "note": "Add PROPOSED to the s1 header (PROPOSED FAIRBANKS DATA CENTER MORATORIUM) so the cover frame can't be read as a passed rule."
+  },
+  {
+   "id": "f4",
+   "agent": "fact-checker",
+   "rubric": "FACT",
+   "where": "scene_plan.json cast and characters for sitka (s10, s11 objective), plan only",
+   "premortem": "a viewer wrote in to say the number was wrong, because a caption or card pulled from the plan said Sitka's ban is on large data centers.",
+   "evidence": "The plan gives Sitka the objective 'Hold off large data centers for a year'. C23 verbatim 'Instating a temporary moratorium on the establishment, construction, and expansion of data centers' has no size limit, and C24 reads 'on zoned and unzoned lands'. 'Large' is the Fairbanks scope (C41 title 'Large Scale Data Centers'), not Sitka's.",
+   "note": "Change the Sitka objective to 'Hold off new data centers for a year' so no derived caption or card carries the Fairbanks size limit over to Sitka. Nothing on screen needs to change."
+  },
+  {
+   "id": "f5",
+   "agent": "fact-checker",
+   "rubric": "FACT",
+   "where": "scene_plan.json hook_question, and s13 at 32.9 to 36.4s",
+   "premortem": "a viewer wrote in to say the number was wrong, because they counted 25 cubes and the question said all 23 backed the moratorium.",
+   "evidence": "C48 verbatim '23 is support of the moratorium or against data centers'. The hook_question 'If 23 of 24 written comments backed it' drops the 'or against data centers' half that the brief requires kept whole. In s13 a 25th cube lands beside the block of 24 cubes. The only label is PUBLIC HEARING, JAN 14TH, so the extra cube can be read as a 25th comment.",
+   "note": "If the hook_question reaches a caption or the screen, write 'If 23 of 24 written comments backed it or opposed data centers'. Give the 25th cube a shape or color that no comment cube uses, or tag it YOUR TURN, so no one counts 25 comments."
+  }
+ ]
+}

@@ -117,7 +117,7 @@ const Label: React.FC<{x: number; y: number; text: string; a: number; size?: num
 
 // ---------------------------------------------------------------- the tablet and its chat (s1, s13)
 
-const TX = 140, TY = 380, TW = 800, TH = 700;
+const TX = 140, TY = 390, TW = 800, TH = 640;
 const SX = TX + 28, SY = TY + 28, SW = TW - 56, SH = TH - 56;
 const QUESTIONS = ['Can I add a checked bag?', 'Is my flight on time?', 'Where is my bag?', 'Can I pick a new seat?', 'How do I use my credit?', 'Can I bring my dog?', 'Is there wifi on board?', 'Can I change my flight?'];
 
@@ -134,29 +134,29 @@ const Bubble: React.FC<{x: number; y: number; text: string; a?: number; guest?: 
 
 // The chat as it stands at local time u (seconds since the film's start); u = 0 is frame 0.
 const ChatScreen: React.FC<{u: number; fill: number; pop: number; oy?: number}> = ({u, fill, pop, oy = 0}) => {
-  const scroll = u * 60 + pop * 90;
+  const scroll = u * 64 + pop * 100;
   const rows = [];
   for (let i = 0; i < QUESTIONS.length; i++) {
-    const y = SY + 300 + i * 90 - scroll;
-    if (y < SY + 250 || y > SY + SH + 20) continue;
-    const a = clamp01((y - (SY + 250)) / 60) * clamp01((SY + SH - y) / 60);
+    const y = SY + 310 + i * 104 - scroll;
+    if (y < SY + 240 || y > SY + SH + 20) continue;
+    const a = clamp01((y - (SY + 240)) / 60) * clamp01((SY + SH - 84 - y) / 40 + 1);
     const last = i === QUESTIONS.length - 1;
     const pa = last ? pop : 1;
-    rows.push(<Bubble key={i} x={SX + SW - 30 - (i % 2) * 40} y={y} text={QUESTIONS[(i + 3) % QUESTIONS.length]} a={a * pa} />);
+    rows.push(<Bubble key={i} x={SX + SW - 24 - (i % 2) * 30} y={y} text={QUESTIONS[(i + 3) % QUESTIONS.length]} a={a * pa} size={48} />);
   }
-  const mx = SX + 40, mw = SW - 80, my = SY + 150;
+  const mx = SX + 40, mw = SW - 80, my = SY + 166;
   return (
     <g transform={`translate(0 ${oy})`}>
       <rect x={SX} y={SY} width={SW} height={SH} rx={22} fill="#f5f7f9" />
       <rect x={SX} y={SY} width={SW} height={84} rx={22} fill="#1f3550" />
       <rect x={SX} y={SY + 60} width={SW} height={24} fill="#1f3550" />
-      <text x={SX + 36} y={SY + 57} fontFamily={SANS} fontWeight={700} fontSize={38} fill={WHITE}>Guest chat</text>
+      <text x={SX + 36} y={SY + 60} fontFamily={SANS} fontWeight={700} fontSize={48} fill={WHITE}>Guest chat</text>
       <circle cx={SX + SW - 48} cy={SY + 43} r={12} fill={GREEN} />
       <rect x={mx} y={my} width={mw} height={30} rx={15} fill="#dde3ea" />
       <rect x={mx} y={my} width={Math.max(0, mw * fill)} height={30} rx={15} fill={GREEN} />
       <line x1={mx + mw / 2} y1={my - 14} x2={mx + mw / 2} y2={my + 44} stroke="#1b2430" strokeWidth={5} />
-      <text x={mx + mw / 2} y={my + 92} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={40} fill="#1b2430">HALF</text>
-      <text x={mx} y={my - 22} fontFamily={MONO} fontWeight={700} fontSize={30} fill="#4a5a6b">RESOLVED</text>
+      <text x={mx + mw / 2} y={my + 96} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#1b2430">HALF</text>
+      <text x={mx} y={my - 20} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#4a5a6b">RESOLVED</text>
       {rows}
     </g>
   );
@@ -186,7 +186,7 @@ const S1: React.FC<Ctx> = ({f, film, from, end}) => {
           <ChatScreen u={f / FPS} fill={fill} pop={pop} />
         </Tablet>
       </g>
-      <Label x={540} y={350} text="THE AIRLINE'S FIGURE" a={E(pr(f, q, 0.3))} />
+      <Label x={540} y={1100} text="THE AIRLINE'S FIGURE" a={E(pr(f, q, 0.3))} />
     </g>
   );
 };
@@ -204,44 +204,44 @@ const S2: React.FC<Ctx> = ({f, film, from, end}) => {
   const rep = back(pr(f, chat, 0.35));
   const ck = back(pr(f, res, 0.4));
   return (
-    <g transform={`translate(540 700) scale(${push}) translate(-540 -700)`}>
-      <rect x={110} y={330} width={860} height={760} rx={36} fill="#f5f7f9" filter="url(#v3shadow)" />
-      <rect x={110} y={330} width={860} height={130} rx={36} fill="#1f3550" />
-      <rect x={110} y={420} width={860} height={40} fill="#1f3550" />
+    <g transform={`translate(540 710) scale(${push}) translate(-540 -710)`}>
+      <rect x={110} y={362} width={860} height={698} rx={36} fill="#f5f7f9" filter="url(#v3shadow)" />
+      <rect x={110} y={362} width={860} height={112} rx={36} fill="#1f3550" />
+      <rect x={110} y={434} width={860} height={40} fill="#1f3550" />
       <g opacity={E(pr(f, hw, 0.3))} transform={`translate(${(1 - E(pr(f, hw, 0.3))) * -30} 0)`}>
-        <text x={160} y={412} fontFamily={MONO} fontWeight={700} fontSize={48} fill={WHITE}>ALASKA AND HAWAIIAN</text>
+        <text x={160} y={436} fontFamily={MONO} fontWeight={700} fontSize={48} fill={WHITE}>ALASKA AND HAWAIIAN</text>
       </g>
       <g opacity={E(pr(f, web, 0.3))}>
-        <rect x={160} y={490} width={250} height={62} rx={31} fill="#e3ebf3" />
-        <text x={285} y={535} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={40} fill="#1f3550">WEB CHAT</text>
+        <rect x={160} y={494} width={290} height={70} rx={35} fill="#e3ebf3" />
+        <text x={305} y={545} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#1f3550">WEB CHAT</text>
       </g>
-      <Bubble x={920} y={600} text="Can I change my flight?" size={48} />
+      <Bubble x={920} y={588} text="Can I change my flight?" size={48} />
       {typing && (
         <g>
-          <rect x={160} y={740} width={170} height={84} rx={42} fill="#dfe9f2" />
+          <rect x={160} y={752} width={170} height={84} rx={42} fill="#dfe9f2" />
           {[0, 1, 2].map((i) => (
-            <circle key={i} cx={205 + i * 40} cy={782 - Math.max(0, Math.sin((f / FPS) * 9 - i * 0.9)) * 10} r={10} fill="#60758a" />
+            <circle key={i} cx={205 + i * 40} cy={794 - Math.max(0, Math.sin((f / FPS) * 9 - i * 0.9)) * 10} r={10} fill="#60758a" />
           ))}
         </g>
       )}
       {f >= chat && (
         <g opacity={clamp01(rep)} transform={`translate(0 ${(1 - rep) * 30})`}>
-          <text x={165} y={726} fontFamily={MONO} fontWeight={700} fontSize={30} fill="#5d6f82">CHAT ASSISTANT</text>
-          <Bubble x={160} y={740} text="Yes. Here are your options." size={48} guest={false} />
-          <rect x={160} y={850} width={360} height={70} rx={35} fill="none" stroke="#1f3550" strokeWidth={4} />
-          <text x={340} y={897} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={36} fill="#1f3550">Pick a new time</text>
+          <text x={163} y={738} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#5d6f82">CHAT ASSISTANT</text>
+          <Bubble x={160} y={752} text="Yes. Here are your options." size={48} guest={false} />
+          <rect x={160} y={860} width={440} height={80} rx={40} fill="none" stroke="#1f3550" strokeWidth={4} />
+          <text x={380} y={917} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={48} fill="#1f3550">Pick a new time</text>
         </g>
       )}
       {f >= res && (
-        <g transform={`translate(760 900) scale(${ck})`}>
-          <circle r={74} fill={GREEN} />
-          <path d="M -34 2 L -8 28 L 38 -26" fill="none" stroke="#fff" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+        <g transform={`translate(790 902) scale(${ck})`}>
+          <circle r={56} fill={GREEN} />
+          <path d="M -26 2 L -6 22 L 29 -20" fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
       {f >= res && (
         <g opacity={E(pr(f, res + sec(0.15), 0.3))}>
-          <rect x={560} y={990} width={360} height={74} rx={37} fill={GREEN} />
-          <text x={740} y={1042} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">RESOLVED</text>
+          <rect x={560} y={968} width={360} height={74} rx={37} fill={GREEN} />
+          <text x={740} y={1021} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">RESOLVED</text>
         </g>
       )}
     </g>
@@ -252,33 +252,32 @@ const S2: React.FC<Ctx> = ({f, film, from, end}) => {
 
 const S3: React.FC<Ctx> = ({f, film, from, end}) => {
   const says = at(film, 'l1', 'says');
-  const lines = ["Alaska and Hawaiian's web chat", 'assistant resolved nearly half', 'of guest inquiries.'];
+  // the source's sentence, verbatim, broken into four lines so it reads at 56 px
+  const lines = ["Alaska and Hawaiian's", 'web chat assistant', 'resolved nearly half', 'of guest inquiries.'];
   const k = E((f - from) / Math.max(1, says - from));
-  const tilt = lerp(0, -40, E((f - from) / (end - from)));
+  const track = lerp(14, -14, E((f - from) / (end - from)));
   return (
-    <g transform={`translate(0 ${tilt})`}>
-      <g transform="rotate(-2 540 720)" filter="url(#v3shadow)">
-        <rect x={120} y={330} width={840} height={860} rx={8} fill={PAPER} />
-        <text x={170} y={405} fontFamily={MONO} fontWeight={700} fontSize={32} fill="#6b6456">ALASKA AIRLINES NEWSROOM</text>
-        <rect x={170} y={425} width={740} height={3} fill="#cbbfa9" />
-        <text x={170} y={510} fontFamily={SERIF} fontWeight={700} fontSize={70} fill="#1d232a">Year in review</text>
-        <text x={170} y={568} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#8a4b2a">DECEMBER 29TH</text>
-        {[0, 1].map((i) => (
-          <rect key={i} x={170} y={610 + i * 40} width={i ? 560 : 720} height={18} rx={9} fill="#d4cab8" />
-        ))}
+    <g transform={`translate(${track} 0)`}>
+      <g transform="rotate(-1.5 540 730)" filter="url(#v3shadow)">
+        <rect x={120} y={360} width={840} height={745} rx={8} fill={PAPER} />
+        <text x={166} y={430} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#6b6456">ALASKA AIRLINES NEWSROOM</text>
+        <rect x={166} y={450} width={748} height={3} fill="#cbbfa9" />
+        <text x={166} y={534} fontFamily={SERIF} fontWeight={700} fontSize={72} fill="#1d232a">Year in review</text>
+        <text x={166} y={598} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#8a4b2a">DECEMBER 29TH</text>
+        <rect x={166} y={630} width={720} height={18} rx={9} fill="#d4cab8" />
         {lines.map((t, i) => {
-          const y = 760 + i * 72;
-          const w = [700, 690, 420][i];
-          const kk = clamp01(k * 3 - i);
+          const y = 732 + i * 78;
+          const w = [620, 560, 600, 520][i];
+          const kk = clamp01(k * 4 - i);
           return (
             <g key={i}>
-              <rect x={162} y={y - 48} width={w * kk} height={62} fill="#ffe14d" opacity={0.75} />
-              <text x={170} y={y} fontFamily={SERIF} fontWeight={600} fontSize={48} fill="#1d232a">{t}</text>
+              <rect x={158} y={y - 54} width={w * kk} height={72} fill="#ffe14d" opacity={0.75} />
+              <text x={166} y={y} fontFamily={SERIF} fontWeight={600} fontSize={56} fill="#1d232a">{t}</text>
             </g>
           );
         })}
-        {[0, 1, 2].map((i) => (
-          <rect key={i} x={170} y={1000 + i * 40} width={[730, 680, 500][i]} height={18} rx={9} fill="#d4cab8" />
+        {[0, 1].map((i) => (
+          <rect key={i} x={166} y={1020 + i * 40} width={[730, 560][i]} height={18} rx={9} fill="#d4cab8" />
         ))}
       </g>
     </g>
@@ -372,11 +371,11 @@ const S5: React.FC<Ctx> = ({f, film, from, end}) => {
     <g transform={`translate(540 760) scale(${push}) translate(-540 -760) translate(0 ${thud})`}>
       <rect x={120} y={1062} width={840} height={10} rx={5} fill="#2c3a4a" />
       {crates}
-      <g opacity={so} transform={`translate(540 610) scale(${lerp(1.5, 1, EASE.decel(st))})`}>
+      <g opacity={so} transform={`translate(540 642) scale(${lerp(1.5, 1, EASE.decel(st))})`}>
         <text x={0} y={0} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={230} fill={WHITE} stroke={NAVY} strokeWidth={6} paintOrder="stroke">69.7</text>
         <text x={0} y={80} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={60} fill={AMBER} stroke={NAVY} strokeWidth={5} paintOrder="stroke">MILLION POUNDS</text>
       </g>
-      <Label x={540} y={360} text="BOTH AIRLINES, TOGETHER" a={E(pr(f, cargo, 0.3))} />
+      <Label x={540} y={432} text="BOTH AIRLINES, TOGETHER" a={E(pr(f, cargo, 0.3))} />
     </g>
   );
 };
@@ -464,7 +463,7 @@ const S7: React.FC<Ctx> = ({f, film, from, end}) => {
           <g key={m} transform={`translate(${x + 56} ${y + 80}) scale(${s}) translate(${-(x + 56)} ${-(y + 80)})`}>
             <rect x={x} y={y} width={112} height={160} rx={14} fill={lit > 0.05 ? '#3b2a12' : '#18222e'} stroke={lit > 0.05 ? AMBER : '#34465b'} strokeWidth={4} />
             <rect x={x} y={y} width={112} height={34} rx={14} fill={lit > 0.05 ? AMBER : '#2a3848'} opacity={0.35 + 0.65 * lit} />
-            <text x={x + 56} y={y + 112} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} fill={lit > 0.05 ? AMBER : '#7a8898'}>{m}</text>
+            <text x={x + 56} y={y + 116} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52} fill={lit > 0.05 ? AMBER : '#7a8898'}>{m}</text>
             {lit > 0.05 && <rect x={x} y={y} width={112} height={160} rx={14} fill={AMBER} opacity={0.18 * lit} filter="url(#v3glow)" />}
           </g>
         );
@@ -504,13 +503,13 @@ const S8: React.FC<Ctx> = ({f, film, from, end}) => {
   return (
     <g transform={`translate(540 760) scale(${push}) translate(-540 -760)`}>
       <clipPath id="v3win">
-        <path d="M 560 390 L 1000 330 L 1000 800 L 600 780 Z" />
+        <path d="M 560 420 L 1000 380 L 1000 800 L 600 780 Z" />
       </clipPath>
       <g clipPath="url(#v3win)">
         <rect x={540} y={320} width={480} height={500} fill="url(#v3sky)" />
         <Clouds f={f} x0={540} x1={1020} y0={560} y1={780} speed={520} />
       </g>
-      <path d="M 560 390 L 1000 330 L 1000 800 L 600 780 Z" fill="none" stroke="#2a3644" strokeWidth={26} strokeLinejoin="round" />
+      <path d="M 560 420 L 1000 380 L 1000 800 L 600 780 Z" fill="none" stroke="#2a3644" strokeWidth={26} strokeLinejoin="round" />
       <rect x={120} y={820} width={900} height={280} fill="#111820" />
       <rect x={120} y={820} width={900} height={10} fill="#2d3a48" />
       {[0, 1, 2].map((i) => (
@@ -560,13 +559,13 @@ const S9: React.FC<Ctx> = ({f, film, from, end}) => {
   const on = at(film, 'l3', 'on');
   const push = lerp(1, 1.06, E((f - from) / (end - from)));
   const t = (f - from) / FPS;
-  const X0 = 130, Y0 = 330, DW = 820, DH = 560;
-  const o: [number, number] = [240, 780], dst: [number, number] = [840, 450];
+  const X0 = 130, Y0 = 385, DW = 820, DH = 510;
+  const o: [number, number] = [240, 800], dst: [number, number] = [840, 480];
   const stormK = E(pr(f, from, (ai - from) / FPS));
-  const scx = lerp(760, 540, stormK) + Math.sin(t * 1.4) * 6, scy = lerp(840, 610, stormK);
+  const scx = lerp(760, 540, stormK) + Math.sin(t * 1.4) * 6, scy = lerp(830, 630, stormK);
   const newK = D((f - route + sec(0.35)) / sec(0.35));
   const planDim = 1 - 0.7 * newK;
-  const cx = 360, cy = 420;
+  const cx = 360, cy = 450;
   const d = `M ${o[0]} ${o[1]} Q ${cx} ${cy} ${dst[0]} ${dst[1]}`;
   const u = clamp01((f - route) / sec(2.2)) * 0.8;
   const px = (1 - u) * (1 - u) * o[0] + 2 * (1 - u) * u * cx + u * u * dst[0];
@@ -654,7 +653,7 @@ const S10: React.FC<Ctx> = ({f, film, from, end}) => {
       <rect x={0} y={300} width={W} height={120} fill="#131d29" />
       {trusses}
       <line x1={0} y1={420} x2={W} y2={420} stroke="#26364a" strokeWidth={8} />
-      <path d={`M 0 1000 L ${W} 1000 L ${W} 1300 L 0 1300 Z`} fill="#1a232d" />
+      <path d={`M 0 1000 L ${W} 1000 L ${W} 1920 L 0 1920 Z`} fill="#1a232d" />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <line key={i} x1={540} y1={1000} x2={-600 + i * 460} y2={1300} stroke="#26313d" strokeWidth={4} />
       ))}
@@ -691,9 +690,9 @@ const Icon: React.FC<{x: number; y: number; k: string; col: string}> = ({x, y, k
   return <path d={`M ${x} ${y - 20} L ${x + 20} ${y + 16} L ${x - 20} ${y + 16} Z`} fill={col} />;
 };
 
-const LogRows: React.FC<{f: number; scanY: number; lit: number; checks?: number[]; x0?: number; w?: number; y0?: number; rowH?: number; size?: number}> = ({f, scanY, lit, checks = [], x0 = 150, w = 780, y0 = 470, rowH = 78, size = 40}) => (
+const LogRows: React.FC<{f: number; scanY: number; lit: number; checks?: number[]; x0?: number; w?: number; y0?: number; rowH?: number; size?: number; rows?: number}> = ({f, scanY, lit, checks = [], rows = 8, x0 = 150, w = 780, y0 = 462, rowH = 78, size = 48}) => (
   <g>
-    {PARTS.map((p, i) => {
+    {PARTS.slice(0, rows).map((p, i) => {
       const y = y0 + i * rowH;
       const rep = REP.indexOf(i) >= 0;
       const hit = rep ? lit : 0;
@@ -705,9 +704,9 @@ const LogRows: React.FC<{f: number; scanY: number; lit: number; checks?: number[
           <rect x={x0} y={y} width={w} height={rowH - 12} rx={10} fill={TEAL} opacity={0.18 * near} />
           <Icon x={x0 + 44} y={y + (rowH - 12) / 2} k={p} col={hit > 0.05 ? AMBER : '#7b8a9a'} />
           <text x={x0 + 86} y={y + (rowH - 12) / 2 + size * 0.36} fontFamily={MONO} fontWeight={700} fontSize={size} fill={hit > 0.05 ? AMBER : '#aab6c3'}>{`PART ${p}`}</text>
-          <rect x={x0 + 300} y={y + (rowH - 12) / 2 - 8} width={w * 0.38} height={16} rx={8} fill="#2d3c4c" />
+          {w - 400 > 0 && <rect x={x0 + 300} y={y + (rowH - 12) / 2 - 8} width={Math.min(w * 0.38, w - 400)} height={16} rx={8} fill="#2d3c4c" />}
           {ck > 0 && (
-            <path d={`M ${x0 + w - 70} ${y + 33} L ${x0 + w - 54} ${y + 49} L ${x0 + w - 24} ${y + 17}`} fill="none" stroke={WHITE} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" pathLength={100} strokeDasharray={`${100 * ck} 200`} />
+            <path d={`M ${x0 + w - 70} ${y + (rowH - 12) / 2} L ${x0 + w - 54} ${y + (rowH - 12) / 2 + 16} L ${x0 + w - 24} ${y + (rowH - 12) / 2 - 16}`} fill="none" stroke={WHITE} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" pathLength={100} strokeDasharray={`${100 * ck} 200`} />
           )}
         </g>
       );
@@ -718,14 +717,14 @@ const LogRows: React.FC<{f: number; scanY: number; lit: number; checks?: number[
 const S11: React.FC<Ctx> = ({f, film, from, end}) => {
   const use = at(film, 'l4', 'use');
   const rep = at(film, 'l4', 'repeat');
-  const tilt = lerp(20, -30, E((f - from) / (end - from)));
-  const scanY = f < use ? 420 : lerp(440, 1110, ((f - use) / Math.max(1, rep - use)) % 1.0001);
+  const tilt = lerp(10, -10, E((f - from) / (end - from)));
+  const scanY = f < use ? 420 : lerp(450, 1090, ((f - use) / Math.max(1, rep - use)) % 1.0001);
   const lit = back(pr(f, rep, 0.3));
   const link = D(pr(f, rep + sec(0.1), 0.4));
-  const ys = REP.map((i) => 470 + i * 78 + 33);
+  const ys = REP.map((i) => 462 + i * 78 + 33);
   return (
     <g transform={`translate(0 ${tilt})`}>
-      <rect x={120} y={340} width={840} height={800} rx={30} fill="#0c141c" stroke="#2a3a4b" strokeWidth={4} filter="url(#v3shadow)" />
+      <rect x={120} y={352} width={840} height={756} rx={30} fill="#0c141c" stroke="#2a3a4b" strokeWidth={4} filter="url(#v3shadow)" />
       <Label x={150} y={420} text="MAINTENANCE LOG" a={E(pr(f, use, 0.3))} anchor="start" fill={TEAL} plate="#0c141c" />
       <LogRows f={f} scanY={f >= use ? scanY : -100} lit={f >= rep ? lit : 0} />
       {f >= use && f < rep + sec(0.2) && <rect x={130} y={scanY - 4} width={820} height={8} fill={TEAL} opacity={0.9} />}
@@ -789,6 +788,29 @@ const Part: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 0}) => (
   </g>
 );
 
+// A gloved right hand pointing, drawn finger by finger. The fingertip is at (0, 0); `rot` turns it.
+const GLOVE = '#34404d', GLOVE_HI = '#4a5766', GLOVE_LINE = '#1a222b';
+const PointHand: React.FC<{x: number; y: number; rot?: number; press?: number; flip?: boolean}> = ({x, y, rot = -34, press = 0, flip = false}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1) translate(0 ${press * 6})`}>
+    <rect x={-50} y={214} width={150} height={420} rx={20} fill={AMBER} />
+    <rect x={-50} y={300} width={150} height={20} fill="#f4f1e6" opacity={0.9} />
+    <rect x={-40} y={190} width={130} height={36} rx={10} fill="#222b35" />
+    {/* palm and back of the hand */}
+    <rect x={-30} y={84} width={114} height={122} rx={34} fill={GLOVE} stroke={GLOVE_LINE} strokeWidth={3} />
+    {/* thumb folded along the side */}
+    <rect x={-42} y={112} width={30} height={74} rx={15} fill={GLOVE_HI} stroke={GLOVE_LINE} strokeWidth={3} transform="rotate(-14 -27 150)" />
+    {/* three curled fingers, knuckles up */}
+    {[0, 1, 2].map((i) => (
+      <rect key={i} x={14 + i * 24} y={88 + i * 6} width={25} height={56 - i * 4} rx={12} fill={GLOVE_HI} stroke={GLOVE_LINE} strokeWidth={3} />
+    ))}
+    {/* the index finger, straight, in two joints */}
+    <rect x={-14} y={0} width={28} height={128} rx={14} fill={GLOVE_HI} stroke={GLOVE_LINE} strokeWidth={3} />
+    <line x1={-10} y1={46} x2={10} y2={46} stroke={GLOVE_LINE} strokeWidth={2} opacity={0.6} />
+    <line x1={-10} y1={84} x2={10} y2={84} stroke={GLOVE_LINE} strokeWidth={2} opacity={0.6} />
+    <ellipse cx={-3} cy={14} rx={6} ry={9} fill="#fff" opacity={0.12} />
+  </g>
+);
+
 const S12: React.FC<Ctx> = ({f, film, from, end}) => {
   const rv = at(film, 'l5', 'review');
   const rs = at(film, 'l5', 'results');
@@ -796,16 +818,22 @@ const S12: React.FC<Ctx> = ({f, film, from, end}) => {
   const rack = E((f - from) / Math.max(1, rv - from));
   const touches = [rv, rs, an];
   const cur = touches.filter((t) => f >= t - sec(0.15)).length - 1;
-  const rowY = (i: number) => 520 + REP[i] * 52 + 22;
-  const fx = cur < 0 ? 980 : 880;
-  const fy = cur < 0 ? 1000 : rowY(cur);
+  const RX0 = 440, RW = 540, RY0 = 474, RH = 74;
+  const rowY = (i: number) => RY0 + REP[i] * RH + (RH - 12) / 2;
+  const tx = 862;
+  const ty = cur < 0 ? rowY(0) : rowY(cur);
+  const inK = E(pr(f, rv - sec(0.35), 0.3));
+  const hx = lerp(760, tx, inK);
+  const hy = lerp(1300, ty, inK);
+  // a small press on each touch
+  const press = touches.reduce((m, t) => Math.max(m, f >= t - sec(0.05) && f < t + sec(0.2) ? Math.sin(clamp01((f - t + sec(0.05)) / sec(0.25)) * Math.PI) : 0), 0);
   const sway = Math.sin((f / FPS) * 1.3) * 4;
   return (
     <g>
-      <rect x={0} y={960} width={W} height={340} fill="#1d2731" />
+      <rect x={0} y={960} width={W} height={960} fill="#1d2731" />
       {/* the mechanic, close: shoulder and head from the left */}
       <g transform={`translate(0 ${sway})`}>
-        <path d="M -40 1300 L -40 760 Q 40 640 200 650 Q 300 660 330 760 L 360 1300 Z" fill={AMBER} />
+        <path d="M -40 1920 L -40 760 Q 40 640 200 650 Q 300 660 330 760 L 380 1920 Z" fill={AMBER} />
         <rect x={-40} y={830} width={360} height={22} fill="#f4f1e6" opacity={0.9} />
         <ellipse cx={150} cy={520} rx={96} ry={112} fill="#b98a6c" />
         <path d="M 52 506 Q 60 400 160 400 Q 250 404 252 500 Z" fill="#1f3550" />
@@ -814,23 +842,16 @@ const S12: React.FC<Ctx> = ({f, film, from, end}) => {
         <ellipse cx={212} cy={516} rx={8} ry={9} fill="#2b1f1a" />
         <path d="M 196 494 L 228 492" stroke="#2b1f1a" strokeWidth={6} strokeLinecap="round" />
       </g>
-      {/* the part in her hand, beside the tablet */}
+      {/* the part on the bench in the foreground */}
       <g style={{filter: `blur(${(lerp(0, 5, rack)).toFixed(2)}px)`}}>
-        <Part x={330} y={860} r={-8} />
-        <ellipse cx={300} cy={900} rx={46} ry={36} fill="#2b2b2b" />
+        <Part x={880} y={1044} r={-4} />
       </g>
       <g style={{filter: `blur(${(lerp(5, 0, rack)).toFixed(2)}px)`}}>
-        <rect x={470} y={460} width={470} height={520} rx={30} fill="#05080c" stroke="#3a4a5c" strokeWidth={5} />
-        <g>
-          <rect x={486} y={476} width={438} height={488} rx={16} fill="#0c141c" />
-          <LogRows f={f} scanY={-100} lit={1} x0={500} w={410} y0={520} rowH={52} size={28} checks={touches.map((t) => E(pr(f, t, 0.25)))} />
-        </g>
+        <rect x={RX0 - 20} y={RY0 - 34} width={RW + 40} height={574} rx={30} fill="#05080c" stroke="#3a4a5c" strokeWidth={5} />
+        <rect x={RX0 - 6} y={RY0 - 20} width={RW + 12} height={546} rx={16} fill="#0c141c" />
+        <LogRows f={f} scanY={-100} lit={1} x0={RX0} w={RW} y0={RY0} rowH={RH} size={48} rows={7} checks={touches.map((t) => E(pr(f, t, 0.25)))} />
       </g>
-      {/* her finger on the rows */}
-      <g transform={`translate(${lerp(980, fx, E(pr(f, rv - sec(0.3), 0.3)))} ${lerp(1000, fy, E(pr(f, rv - sec(0.3), 0.3)))})`}>
-        <path d="M 0 0 L 90 60 L 200 140 L 160 200 L 40 110 Z" fill="#2b2b2b" />
-        <ellipse cx={4} cy={2} rx={18} ry={12} fill="#2b2b2b" transform="rotate(35)" />
-      </g>
+      {inK > 0.001 && <PointHand x={hx} y={hy} press={press} rot={14} flip />}
     </g>
   );
 };
@@ -838,19 +859,28 @@ const S12: React.FC<Ctx> = ({f, film, from, end}) => {
 const FlaggedScreen: React.FC<{f: number; oy?: number}> = ({f, oy = 0}) => (
   <g transform={`translate(0 ${oy})`}>
     <rect x={SX} y={SY} width={SW} height={SH} rx={22} fill="#0c141c" />
-    <text x={SX + 36} y={SY + 66} fontFamily={MONO} fontWeight={700} fontSize={40} fill={TEAL}>MAINTENANCE LOG</text>
-    <LogRows f={f} scanY={-100} lit={1} x0={SX + 30} w={SW - 60} y0={SY + 100} rowH={56} size={32} checks={[1, 1, 1]} />
+    <text x={SX + 36} y={SY + 66} fontFamily={MONO} fontWeight={700} fontSize={48} fill={TEAL}>MAINTENANCE LOG</text>
+    <LogRows f={f} scanY={-100} lit={1} x0={SX + 30} w={SW - 60} y0={SY + 92} rowH={62} size={48} rows={7} checks={[1, 1, 1]} />
   </g>
 );
 
 const Hand: React.FC<{x: number; y: number}> = ({x, y}) => (
   <g transform={`translate(${x} ${y})`}>
-    <rect x={-60} y={-420} width={120} height={300} rx={40} fill={AMBER} transform="rotate(20)" />
-    <rect x={-52} y={-250} width={104} height={20} fill="#f4f1e6" transform="rotate(20)" />
-    <ellipse cx={30} cy={-110} rx={70} ry={60} fill="#2b2b2b" />
-    <rect x={-10} y={-90} width={60} height={70} rx={10} fill="#7a5230" />
-    <rect x={-70} y={-20} width={180} height={40} rx={8} fill="#5a3b22" />
-    <rect x={-74} y={18} width={188} height={12} rx={4} fill={RED} />
+    <g transform="rotate(14)">
+      <rect x={-56} y={-560} width={112} height={400} rx={30} fill={AMBER} />
+      <rect x={-56} y={-300} width={112} height={18} fill="#f4f1e6" opacity={0.9} />
+      <rect x={-58} y={-186} width={116} height={30} rx={8} fill="#222b35" />
+    </g>
+    {/* the stamp */}
+    <rect x={-16} y={-74} width={32} height={54} fill="#7a5230" />
+    <rect x={-90} y={-24} width={180} height={40} rx={8} fill="#5a3b22" />
+    <rect x={-94} y={14} width={188} height={14} rx={4} fill={RED} />
+    {/* the fist around the knob: back of the hand, four curled fingers, thumb */}
+    <rect x={-62} y={-166} width={124} height={86} rx={32} fill={GLOVE} stroke={GLOVE_LINE} strokeWidth={3} />
+    {[0, 1, 2, 3].map((i) => (
+      <rect key={i} x={-56 + i * 28} y={-116} width={28} height={50} rx={13} fill={GLOVE_HI} stroke={GLOVE_LINE} strokeWidth={3} />
+    ))}
+    <rect x={-80} y={-150} width={32} height={64} rx={16} fill={GLOVE_HI} stroke={GLOVE_LINE} strokeWidth={3} transform="rotate(-18 -64 -118)" />
   </g>
 );
 
@@ -859,8 +889,8 @@ const S13: React.FC<Ctx> = ({f, film, from, end}) => {
   const air = at(film, 'l5', 'airline');
   const loopA = end - sec(0.6);
   const down = f < fin ? E(pr(f, fin - sec(0.3), 0.3)) : 1 - E(pr(f, fin + sec(0.15), 0.45));
-  const hx = lerp(980, 600, f < fin ? down : 1) + (f >= fin ? E(pr(f, fin + sec(0.15), 0.45)) * 500 : 0);
-  const hy = lerp(120, 760, down);
+  const hx = lerp(980, 560, f < fin ? down : 1) + (f >= fin ? E(pr(f, fin + sec(0.15), 0.45)) * 500 : 0);
+  const hy = lerp(120, 790, down);
   const stamped = f >= fin;
   const sk = stamped ? EASE.decel(clamp01((f - fin) / sec(0.12))) : 0;
   const out = 1 - E(pr(f, loopA - sec(0.2), 0.2));
@@ -880,8 +910,8 @@ const S13: React.FC<Ctx> = ({f, film, from, end}) => {
         )}
       </Tablet>
       <g opacity={out}>
-        <Label x={540} y={1020 + 0} text="THE AIRLINE'S REVIEW" a={E(pr(f, air, 0.3))} />
-        <Label x={540} y={1092} text="DECEMBER 29TH" a={E(pr(f, air + sec(0.08), 0.3))} fill={AMBER} />
+        <Label x={540} y={1000} text="THE AIRLINE'S REVIEW" a={E(pr(f, air, 0.3))} />
+        <Label x={540} y={1076} text="DECEMBER 29TH" a={E(pr(f, air + sec(0.08), 0.3))} fill={AMBER} />
       </g>
       {down > 0.01 && f < fin + sec(0.7) && <Hand x={hx} y={hy} />}
     </g>

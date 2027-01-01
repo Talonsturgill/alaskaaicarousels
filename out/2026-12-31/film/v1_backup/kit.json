@@ -1,0 +1,317 @@
+{
+ "scenes": {
+  "bench": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "es1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7b",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es12",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es13",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "es1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "twenty-four"
+     }
+    },
+    {
+     "prop": "es2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "fairbanks"
+     }
+    },
+    {
+     "prop": "es3",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "backed"
+     }
+    },
+    {
+     "prop": "es4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "introduced"
+     }
+    },
+    {
+     "prop": "es5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "seventeenth"
+     }
+    },
+    {
+     "prop": "es6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "updated"
+     }
+    },
+    {
+     "prop": "es7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "five"
+     }
+    },
+    {
+     "prop": "es7b",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "grew"
+     }
+    },
+    {
+     "prop": "es8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "permits"
+     }
+    },
+    {
+     "prop": "es9",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "thirtieth"
+     }
+    },
+    {
+     "prop": "es10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "sitka"
+     }
+    },
+    {
+     "prop": "es11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "ban"
+     }
+    },
+    {
+     "prop": "es12",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "set"
+     }
+    },
+    {
+     "prop": "es13",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "fourteenth"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s2": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s3": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s4": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s5": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s6": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s7": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s7b": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s8": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s9": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s10": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s11": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s12": {
+   "scene": "bench",
+   "component": "V149Block"
+  },
+  "s13": {
+   "scene": "bench",
+   "component": "V149Block"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.0,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

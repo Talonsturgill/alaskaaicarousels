@@ -1,24 +1,29 @@
-# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), BUILD stage stopped on the pace (brief 4.6-3)
+# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), BUILD stage done, STOPPED for the judge (brief 4.6-3b)
 
-Room: out/2026-12-31-velocity-3/room/, round `voice`, nothing submitted this stage (status `next` still asks for the voice).
+Room: out/2026-12-31-velocity-3/room/. Round `cut`, review_round 0, round_cap 3, revoices 0 used.
 
-Done this stage (out/velocity/2026-12-31-velocity-3/):
-- Signed narration.json (sha 683b6c8c...2fd7, matching `sha_of(lines)`, lint --film clean, 75 words) measured once with `deck_reel.py --film --measure`. Lines 1, 2, 5 came from the cache; lines 3 and 4 were paid (2 takes).
-- takes_result.json rebuilt from the cache digests for the signed lines: 10e6215875e09cd9f26a, ba22570d3df69c66b460, 144c16961a3b66137abb, 6b0e7e62b6eb238829d6, 26473a5050cd632c13ba (all in .tmp/reel-voice). Seconds 5.28, 7.00, 5.64, 5.43, 4.39.
-- beats.json summaries now match the signed lines word for word (beat 2 "Together ...", beat 3 "... on their iPads", beat 4 "The airline's ... also ... find"). Links are still BUT / THEREFORE / THEREFORE / BUT. The room's locked beats are untouched.
-- links_but_therefore: three fact-checkers refused "But", "So", "Yet" and "Now" on lines 2 to 4 because the source lists these as separate items. We accept losing those 5 points. No false join goes back in.
+## Done and locked
+- Voice: signed narration.json (sha_of(lines) 1d65e416...1f2f = fact_check.lines_sha256, checked before voicing). Lint --film clean, 82 words. Measured once: lines 1 and 5 cached, lines 2 to 4 paid (3 takes). takes_result.json rebuilt from cache digests (10e62158.., 98090397.., cfac1401.., 8bf30aca.., 26473a50..). Scratch lock gave 29.97 s, 164 wpm, then `submit voice` locked (voice sha e425bcf3...).
+- beats.json summaries now equal the signed lines word for word (the links in the room are unchanged).
+- Plan: scene_plan.json (14 shots, built by build/make_plan.py, starts in build/starts.json), kit build/kit.json, custom component custom/V3Air.tsx (installed in out/velocity/engine/video-engine). validate PASS with 0 notes. Music `rexlambo_stay_with_me` ("Stay With Me", Rexlambo, CC BY 4.0), logged once, snapped (10 of 13 cuts on the beat). Preflight 92 (pass).
+- Animatic build/animatic_a1.mp4: sound and motion pass. Submitted plan and animatic; `approved` exits 0.
+- Final: build/final.mp4 (sha e283fb02...), square build/final_square.mp4 (window 168:1080, sha 82511899..., sound+motion pass), Pinterest cut build/final_pinterest.mp4 (sha dc846d53...), pin build/pin.jpg from build/pin_art.png (wordless cockpit frame).
+- `director_room.py cut` run once without --score: no hard fails, transcript match 0.963, only fix is JUDGE.
+- Stills of the final cut: build/cut_stills/index.json (30 frames, moves included).
 
-Why it stopped: the pace. `scene_plan.py lock` on these takes gives length_s 29.39, so 60*75/29.24 = 153.9 wpm, under the room's 160 to 185 (A11). `submit voice` would refuse it. Per the brief, no re-voice: here is a proposal.
-The cause: lines 1, 2 and 5 alone run at 158 wpm counting the gaps (48 words in 18.17 s), so lines 3 and 4 can't lift the film to 160 unless they are read faster than about 177 wpm. Lines 3 and 4 were read at 149 and 144 (words of 1.8 syllables each: "intelligence", "maintenance", "recurring"). The voice holds about 4.3 to 4.5 syllables a second, so the words need fewer syllables each, and the lines need more words to spread the fixed 1.5 s of gaps.
+## Points given up (accepted)
+- links_but_therefore (5): three fact-checkers refused the joins "But", "So", "Yet", "Now" on lines 2 to 4 because the source lists these as separate items. We accept the loss and put no false join back.
+- one_fact_per_sentence (3): the signed line 3 is 19 words (the preflight caps a line at 18). Lint --film passed it. Changing it would need a new signature and a paid take, so it stays.
+- So the preflight's ceiling is 92, and the plan hits 92.
 
-PROPOSAL (lines 1 and 5 unchanged and cached; 3 paid takes, 11 left for the post). Linted clean with --film, 81 words, sha_of(lines) 37fcb3565fad135cf6b9e23b14e073a4cdc1b3652c67b1b1f720ea034ea80ff6. Scratch copy (fact_check blank): /tmp/claude-0/-home-user-alaskaaicarousels/f7e24208-4972-52f0-8171-aca8c10a4c32/scratchpad/prop2/narration.json
-2. The two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska. [C08; "Together," is cut, which also cuts the comma pause the voice put after it. "The two airlines" refers back to line 1, which names Alaska and Hawaiian, so it still credits both carriers.]
-3. And since July, the pilots who fly for Alaska have had AI powered route intelligence on their iPads. [C03; "pilots who fly for Alaska" = "Alaska pilots", the airline's pilots network wide, never pilots in the state; "And" only adds, it claims no cause or contrast.]
-4. And the crews who maintain its planes also use AI to find recurring aircraft issues sooner. [C04 C05; "its" = Alaska, the airline named in line 3; "crews who maintain its planes" = "maintenance teams"; no date, no sequence word.]
-Estimate (4.3 to 4.43 syllables a second on the new lines, line 2 about 6.35 s): length about 29.5 to 29.9 s, 164 to 166 wpm. If the fact-checker refuses "crews who maintain its planes", the fallback for line 4 is "And the airline's maintenance teams also use AI to find recurring aircraft issues sooner." That comes out at about 160 to 161 wpm, too close to pay for, so only use it if the new line 3 measures fast.
-pause_before_s stays 0.6 on line 5.
+## Next (status prints "cut")
+The orchestrator briefs the video-judge (brief at /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-4-judge-velocity-3.md), then runs:
+python3 scripts/director_room.py cut 2026-12-31-velocity-3 out/velocity/2026-12-31-velocity-3/build/final.mp4 --score <judge cut_score.json> --stem out/velocity/2026-12-31-velocity-3/build/final.mp4.voice.flac --square out/velocity/2026-12-31-velocity-3/build/final_square.mp4 --voice-only out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4
 
-Next: the orchestrator's fact-checker signs the proposal (or a better one) in narration.json. Then a build producer re-measures (only lines 2 to 4 are paid), rebuilds takes_result.json from the digests (sha256 of "Sulafat\n" + reel_voice.prompt_for(line, {}), first 20 hex), checks the pace with `scene_plan.py lock ... --out <scratch>` BEFORE submitting, runs `director_room.py submit 2026-12-31-velocity-3 voice out/velocity/2026-12-31-velocity-3/narration.json out/velocity/2026-12-31-velocity-3/takes_result.json`, brings beats.json summaries into line, and goes on to plan, render and cut.
-Screen rules still bind: never a percent for "nearly half", the chat never labelled AI, the chat never shown as Alaska-only, cargo always both airlines together, attribute to the airline, no fuel savings number, no hub or airfield named, no airline logo, livery or tail face.
-
-Gemini takes: 7 spent for this post (11 left), 23 in the run (37 left).
+## Open notes
+- Map (s6) has no labels. It shows unlabeled dots at Juneau, Fairbanks, Bethel, Nome, Kotzebue and Dillingham, plotted with akProject from the gazetteer. Map declaration (w 780 at local origin, K = 1362.6470143):
+  {"projection": {"type": "conicEqualArea", "parallels": [55, 65], "rotate": [154, 0], "center": [0, 50], "scale": 1362.6470143, "translate": [461.9363057, 508.1898479]}, "labels": []}
+- Screen rules followed: "nearly half" is a meter stopped short of a HALF tick, with no percent. The chat is labelled CHAT ASSISTANT and never AI. The header reads ALASKA AND HAWAIIAN. Cargo is labelled BOTH AIRLINES, TOGETHER. The payoff is attributed with THE AIRLINE'S REVIEW, DECEMBER 29TH. There is no logo, livery or tail, no savings number and no airfield named.
+- The people are stylized flat figures (pilot, mechanic). The gloved hand in s12 is crude, so watch no_generic_people and polish.
+- Caption writers must not claim: a percent, that the chat is AI, Alaska-only chat or AI, Alaska Airlines alone moving the cargo, any fuel savings, any hub or airfield, or that "its planes" means planes in Alaska.
+- Gemini takes: 10 spent for this post (8 left), 26 in the run (34 left).

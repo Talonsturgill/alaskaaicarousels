@@ -1,0 +1,112 @@
+{
+  "path": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+  "seconds": 31.5,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-31-velocity-3/build/silent_f2.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.73,
+    12.61,
+    19.87,
+    25.58
+  ],
+  "audio": true,
+  "music": "",
+  "track_id": "",
+  "music_log": "kept",
+  "credit": "",
+  "credit_drawn": false,
+  "credit_from_s": 29.82,
+  "credit_drawn_text": "Music \"Stay With Me\" by Rexlambo / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-31-velocity-3/narration.json",
+  "narration": [
+    "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+    "The two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+    "And since July, the pilots who fly for Alaska Airlines have had AI powered route intelligence on their iPads.",
+    "And the crews who maintain its planes also use AI to find repeat aircraft issues sooner.",
+    "But employees still review the results and make the final decisions, the airline says."
+  ],
+  "heard": [
+    "Nearly half of guest questions in Alaska and Hawaiian's webchat got resolved. The airline says.",
+    "The two airlines moved 69.7 million pounds of cargo, two from and within Alaska.",
+    "And since July, the pilots who fly for Alaska Airlines have had AI-powered route intelligence on their iPads.",
+    "And the crews who maintain its planes also use AI to find repeat aircraft issues sooner.",
+    "But employees still review the results and make the final decisions the airline says."
+  ],
+  "voice_seconds": 28.32,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -35.8,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 135.97,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": 3.0,
+  "pause_under_voice_db": 20.0,
+  "voiced": [
+    [
+      0.16,
+      5.38
+    ],
+    [
+      5.74,
+      12.26
+    ],
+    [
+      12.64,
+      19.52
+    ],
+    [
+      19.9,
+      24.92
+    ],
+    [
+      25.6,
+      29.92
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-31-velocity-3/build/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 31.5,
+    "samples": 63,
+    "mean_frame_change": 7.52,
+    "mean_change_after_pan_zoom": 8.3,
+    "cuts": 6,
+    "compositions": 7,
+    "composition_seconds": [
+      6.0,
+      10.5,
+      3.5,
+      1.5,
+      4.5,
+      1.5,
+      4.0
+    ],
+    "dominant_share": 0.333,
+    "live_motion_median": 0.0625,
+    "live_motion_mean": 0.0843,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1776,
+    "opening_live_motion_median": 0.1167
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -3.2,
+    "first_second_lufs": -16.2,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -7.1,
+    "voice_over_music_db": 21.9
+  },
+  "lufs": -16.0,
+  "square_path": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
+  "voice_only_check": "pass",
+  "voice_only_path": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+  "sha256": "86a39b1592be0b04f01a72f6754caa2bca89df49820221d27fcdfc30087f959a"
+}

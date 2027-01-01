@@ -13,7 +13,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #head{left:93px;top:168px;width:880px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:84px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
 #body{left:96px;top:362px;width:890px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:33px;line-height:46px;color:#C9D4DA}
 #tHear{left:254px;top:652px}
-#tThru{right:96px;top:754px}
+#tThru{right:195px;top:754px}
 #lFbx{left:272px;top:702px}
 #lPbg{left:256px;top:806px}
 #tPbg{left:548px;top:800px}
@@ -121,23 +121,28 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.moveTo(NOW, AXY - 2); cx.lineTo(NOW, AXY - 10); cx.stroke();
 
   /* ---- Sitka's loose ruler on the bench, below the axis and not on it ---------------------- */
-  const RX0 = 300, RY0 = 972, RH = 24, RL = 12 * MO, RX1 = RX0 + RL, RX2 = RX1 + 6 * MO;
+  /* RX0 sits half a month off the axis pitch (axis ticks at 150 + 38m, 283 = mid March), so
+   * no ruler tick registers to a calendar tick: the start is not set. */
+  const RX0 = 283, RY0 = 972, RH = 24, TOPH = 9, RL = 12 * MO, RX1 = RX0 + RL, RX2 = RX1 + 6 * MO;
   cx.save(); cx.filter = 'blur(6px)'; cx.globalAlpha = 0.8; poly([[RX0 + 6, RY0 + RH], [RX1 + 4, RY0 + RH], [RX1 + 14, RY0 + RH + 10], [RX0 + 16, RY0 + RH + 10]], '#050C14'); cx.restore();
-  poly([[RX0, RY0], [RX1, RY0], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.elev2);
-  cx.save(); cx.globalAlpha = 0.5; poly([[RX0, RY0], [RX1, RY0], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.birch); cx.restore();
-  /* boxwood grain, faint */
+  /* two faces: the lit boxwood top, the shaded front */
+  poly([[RX0, RY0 + TOPH], [RX1, RY0 + TOPH], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.elev2);
+  cx.save(); cx.globalAlpha = 0.9; poly([[RX0, RY0 + TOPH], [RX1, RY0 + TOPH], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.birchLee); cx.restore();
+  cx.save(); cx.globalAlpha = 0.88; poly([[RX0, RY0], [RX1, RY0], [RX1, RY0 + TOPH], [RX0, RY0 + TOPH]], PAL.birch); cx.restore();
+  /* boxwood grain on the front, half strength */
   const rr = AK.rng(W.SEEDS.birch + 6);
-  cx.save(); cx.beginPath(); cx.rect(RX0, RY0, RL, RH); cx.clip();
-  for (let k = 0; k < 14; k++) { const y = RY0 + 2 + rr() * (RH - 4); cx.strokeStyle = 'rgba(58,47,38,' + (0.12 + rr() * 0.12) + ')'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(RX0, y); cx.bezierCurveTo(RX0 + RL * 0.3, y + (rr() - 0.5) * 3, RX0 + RL * 0.7, y + (rr() - 0.5) * 3, RX1, y + (rr() - 0.5) * 2); cx.stroke(); }
+  cx.save(); cx.beginPath(); cx.rect(RX0, RY0 + TOPH, RL, RH - TOPH); cx.clip();
+  for (let k = 0; k < 8; k++) { const y = RY0 + TOPH + 2 + rr() * (RH - TOPH - 4); cx.strokeStyle = 'rgba(58,47,38,' + (0.06 + rr() * 0.06) + ')'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(RX0, y); cx.bezierCurveTo(RX0 + RL * 0.3, y + (rr() - 0.5) * 2, RX0 + RL * 0.7, y + (rr() - 0.5) * 2, RX1, y + (rr() - 0.5) * 1.5); cx.stroke(); }
   cx.restore();
-  /* the lit top lip and the lee bottom edge */
-  cx.strokeStyle = 'rgba(244,248,255,0.55)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(RX0, RY0 + 0.5); cx.lineTo(RX1, RY0 + 0.5); cx.stroke();
-  cx.strokeStyle = '#0B1722'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(RX0, RY0 + RH); cx.lineTo(RX1, RY0 + RH); cx.stroke();
-  /* engraved month ticks, a dark line with a lit lip */
+  /* the lit north west lip, the arris between the faces, the lee line under the front */
+  cx.fillStyle = 'rgba(244,248,255,0.45)'; cx.fillRect(RX0, RY0, RL, 1); cx.fillRect(RX0, RY0, 1, TOPH);
+  cx.fillStyle = 'rgba(255,246,228,0.35)'; cx.fillRect(RX0, RY0 + TOPH - 0.5, RL, 1);
+  cx.fillStyle = '#0B1722'; cx.fillRect(RX0, RY0 + RH - 1, RL, 2); cx.fillRect(RX1 - 1.5, RY0 + TOPH, 1.5, RH - TOPH);
+  /* engraved month ticks on the top face only */
   for (let m = 1; m < 12; m++) {
-    const x = RX0 + m * MO, h = m === 6 ? 12 : 8;
-    cx.strokeStyle = 'rgba(20,16,12,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, RY0 + 1); cx.lineTo(x, RY0 + h); cx.stroke();
-    cx.strokeStyle = 'rgba(255,248,235,0.35)'; cx.beginPath(); cx.moveTo(x + 1, RY0 + 1); cx.lineTo(x + 1, RY0 + h); cx.stroke();
+    const x = RX0 + m * MO, h = m === 6 ? TOPH : 6;
+    cx.strokeStyle = 'rgba(40,30,20,0.85)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, RY0 + 1); cx.lineTo(x, RY0 + h); cx.stroke();
+    cx.strokeStyle = 'rgba(255,248,235,0.45)'; cx.beginPath(); cx.moveTo(x + 1, RY0 + 1); cx.lineTo(x + 1, RY0 + h); cx.stroke();
   }
   /* the optional six months: dashed, no body */
   cx.save(); cx.setLineDash([8, 6]); cx.strokeStyle = 'rgba(227,207,174,0.75)'; cx.lineWidth = 1.25;

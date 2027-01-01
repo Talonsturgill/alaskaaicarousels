@@ -11,8 +11,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #head{left:93px;top:168px;width:880px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:80px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
 #sheet .row{position:absolute;left:0;width:0}
 #sheet .lab{position:absolute;left:96px;font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;font-size:26px;line-height:28px;color:#9FB0BB}
-#sheet .val{position:absolute;left:440px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:440;font-size:32px;line-height:42px;color:#E8EEF1;white-space:nowrap}
+#sheet .val{position:absolute;left:440px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:440;font-size:32px;line-height:42px;color:#DCE4E8;white-space:nowrap}
 #sheet .last .val,#sheet .last .lab{color:#F4F8FF}
+#sheet .last .val{font-variation-settings:"opsz" 36,"SOFT" 60,"WONK" 0;font-weight:560;font-size:36px}
 </style></head>
 <body data-contacts='[{"what": "the sheet, a lifted card, casting onto the bench", "shadow": [[687, 1025, 26, 10]], "ground": [[687, 1081, 26, 10]]}]' data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line: the two threshold rows, as the walls on 03","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -60,7 +61,7 @@ window.renderReady = (async () => {
     r.style.top = y + 'px'; r.style.height = h + 'px';
     const v = r.querySelector('.val'), l = r.querySelector('.lab');
     /* a value over the 544 px column steps down 1 px at a time, to 28 px at the least */
-    let fs = 32; while (v.getBoundingClientRect().width > 544 && fs > 28) { fs -= 1; v.style.fontSize = fs + 'px'; }
+    let fs = r.classList.contains('last') ? 36 : 32; while (v.getBoundingClientRect().width > 544 && fs > 28) { fs -= 1; v.style.fontSize = fs + 'px'; }
     const vh = two ? 84 : 42;
     v.style.top = Math.round((h - vh) / 2) + 'px';
     l.style.top = two ? Math.round((h - vh) / 2 + 9) + 'px' : Math.round((h - 28) / 2 + 1) + 'px';
@@ -76,21 +77,21 @@ window.renderReady = (async () => {
 
   /* ---- ground and the lit bench pool under the strip ------------------------------------- */
   cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(540, 1120); cx.scale(1.8, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 330);
+  cx.save(); cx.translate(700, 1140); cx.scale(1.8, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 360);
   g.addColorStop(0, '#2A4258'); g.addColorStop(0.45, '#22364A'); g.addColorStop(0.8, '#15283A'); g.addColorStop(1, 'rgba(11,23,34,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 330, 0, Math.PI * 2); cx.fill(); cx.restore();
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 360, 0, Math.PI * 2); cx.fill(); cx.restore();
   AK.reseed(SEED);
   const img = cx.getImageData(0, 1900, 2160, 700), d = img.data;
   for (let yy = 0; yy < 700; yy++) for (let x = 0; x < 2160; x++) {
-    const n = AK.fbm2(x * 0.006, yy * 0.006, 3) * 4 + (rnd() - 0.5) * 3, o = (yy * 2160 + x) * 4;
+    const n = (rnd() + rnd() - 1) * 2.5, o = (yy * 2160 + x) * 4;   /* fine tooth, no blotches */
     d[o] += n; d[o + 1] += n; d[o + 2] += n;
   }
   cx.putImageData(img, 0, 1900);
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
   /* ---- the strip, dimetric at 60 px per u, yaw 75: i = 0 (January 14th) far right ---------- */
-  const S = 60, HX = 596, HY = 1168;
+  const S = 60, HX = 760, HY = 1150;   /* the raised tile under the value column */
   const P = W.dimetric(S, HX, HY, 75);
   const T = W.tiles().slice(0, 12);
   const tw = W.TILE.w / 2;
@@ -107,9 +108,9 @@ window.renderReady = (async () => {
     const f = face(t);
     cx.save(); cx.filter = 'blur(7px)'; cx.globalAlpha = 0.6; poly(f.foot.map(q => [q[0] + 6, q[1] + 5]), '#06101A'); cx.restore();
     cx.save(); cx.filter = 'blur(2px)'; cx.globalAlpha = 0.8; poly(f.foot.map(q => [q[0] + 1.5, q[1] + 1.5]), '#06101A'); cx.restore();
-    const c = t.kind === 'hearing' ? [PAL.snow, '#DCE4EB', '#9FAEBB'] : t.kind === 'station' ? ['#46806F', PAL.spruce, '#1C3A33'] : ['#35506A', PAL.tile, '#132433'];
+    const c = t.kind === 'hearing' ? [PAL.snow, '#DCE4EB', '#9FAEBB'] : t.kind === 'station' ? ['#5A9A86', '#3A7263', '#1C3A33'] : ['#56728E', '#34506A', '#182A3B'];
     poly(f.fz, c[2]); poly(f.fx, c[1]); poly(f.top, c[0]);
-    cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 0.8;
+    cx.strokeStyle = 'rgba(244,248,255,0.45)'; cx.lineWidth = 1;
     cx.beginPath(); cx.moveTo(f.top[0][0], f.top[0][1]); cx.lineTo(f.top[3][0], f.top[3][1]); cx.stroke();
     if (t.i > 5) { cx.globalAlpha = 0.07 * (t.i - 5) / 6; [f.top, f.fx, f.fz].forEach(p => poly(p, PAL.haze)); cx.globalAlpha = 1; }
   });
@@ -132,8 +133,8 @@ window.renderReady = (async () => {
   [Q.top, Q.fx, Q.fz].forEach(p => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.stroke(); });
 
   /* ---- the sheet: a lifted card, its soft drop shadow on the bench ------------------------- */
-  cx.save(); cx.filter = 'blur(20px)'; cx.globalAlpha = 0.5; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 10, SY0 + 18, SX1 - SX0, SY1 - SY0); cx.restore();
-  cx.save(); cx.filter = 'blur(4px)'; cx.globalAlpha = 0.6; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 2, SY0 + 4, SX1 - SX0, SY1 - SY0); cx.restore();
+  cx.save(); cx.filter = 'blur(20px)'; cx.globalAlpha = 0.8; cx.fillStyle = '#030A12'; cx.fillRect(SX0 + 8, SY0 + 22, SX1 - SX0, SY1 - SY0 + 6); cx.restore();
+  cx.save(); cx.filter = 'blur(4px)'; cx.globalAlpha = 0.7; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 2, SY0 + 4, SX1 - SX0, SY1 - SY0); cx.restore();
   const cg = cx.createLinearGradient(0, SY0, 0, SY1);
   cg.addColorStop(0, '#16293A'); cg.addColorStop(1, '#122232');
   cx.fillStyle = cg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
@@ -141,6 +142,7 @@ window.renderReady = (async () => {
   const lr = rowBox[rowBox.length - 1];
   const lg = cx.createLinearGradient(SX0, 0, SX1, 0);
   lg.addColorStop(0, 'rgba(142,216,232,0.10)'); lg.addColorStop(0.6, 'rgba(142,216,232,0.04)'); lg.addColorStop(1, 'rgba(142,216,232,0)');
+  cx.fillStyle = '#1C2E3E'; cx.fillRect(SX0 + 2, lr.y, SX1 - SX0 - 4, lr.h);
   cx.fillStyle = lg; cx.fillRect(SX0, lr.y, SX1 - SX0, lr.h);
   /* paper tooth on the card, faint */
   AK.reseed(SEED + 1);
@@ -155,13 +157,18 @@ window.renderReady = (async () => {
   /* ---- border, lit top edge, hairlines and leading rules in SVG, so they stay vector -------- */
   const svg = document.getElementById('rules'), NS = 'http://www.w3.org/2000/svg';
   const add = (tag, a) => { const el = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v)); svg.appendChild(el); return el; };
-  add('rect', { x: SX0 + 1.25, y: SY0 + 1.25, width: SX1 - SX0 - 2.5, height: SY1 - SY0 - 2.5, fill: 'none', stroke: '#9FB0BB', 'stroke-width': 2.5 });
-  add('line', { x1: SX0 + 3, y1: SY0 + 3.5, x2: SX1 - 3, y2: SY0 + 3.5, stroke: '#2A4258', 'stroke-width': 1.5 });
+  /* the card's edges lit from the upper left: a bright top arris, a faint lit left edge, the
+   * right and bottom edges in shade */
+  add('rect', { x: SX0 + 0.75, y: SY0 + 0.75, width: SX1 - SX0 - 1.5, height: SY1 - SY0 - 1.5, fill: 'none', stroke: '#9FB0BB', 'stroke-opacity': 0.45, 'stroke-width': 1.5 });
+  add('line', { x1: SX0, y1: SY0 + 0.75, x2: SX1, y2: SY0 + 0.75, stroke: '#C9D4DA', 'stroke-opacity': 0.9, 'stroke-width': 1.5 });
+  add('line', { x1: SX0 + 2.5, y1: SY0 + 2.75, x2: SX1 - 2, y2: SY0 + 2.75, stroke: '#2A4258', 'stroke-width': 1.5 });
+  add('line', { x1: SX0 + 0.75, y1: SY0, x2: SX0 + 0.75, y2: SY1, stroke: '#C9D4DA', 'stroke-opacity': 0.55, 'stroke-width': 1 });
+  add('line', { x1: SX0, y1: SY1 - 0.75, x2: SX1, y2: SY1 - 0.75, stroke: '#06101A', 'stroke-opacity': 0.8, 'stroke-width': 1.5 });
   add('line', { x1: 428, y1: SY0 + 8, x2: 428, y2: SY1 - 8, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
   rowBox.forEach((r, i) => {
     if (i > 0) add('line', { x1: SX0 + 8, y1: r.y + 0.5, x2: SX1 - 8, y2: r.y + 0.5, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
     if (r.rule === 'red') add('line', { x1: 82, y1: r.y + 12, x2: 82, y2: r.y + r.h - 12, stroke: '#F0563A', 'stroke-width': 3.5 });
-    if (r.rule === 'snow') add('line', { x1: 82, y1: r.y + 10, x2: 82, y2: r.y + r.h - 10, stroke: '#F4F8FF', 'stroke-width': 2 });
+    if (r.rule === 'snow') add('line', { x1: 82, y1: r.y + 10, x2: 82, y2: r.y + r.h - 10, stroke: '#F4F8FF', 'stroke-width': 3.5 });
   });
 
   const cq = [(Q.top[0][0] + Q.top[2][0]) / 2, (Q.top[0][1] + Q.top[2][1]) / 2];

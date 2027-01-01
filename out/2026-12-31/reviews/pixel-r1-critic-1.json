@@ -1,0 +1,74 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated",
+    "transcription": ["ALASKA.AI", "01 / 08", "UPDATE · ORDINANCE 2026-42", "January", "14th.", "Fairbanks' data center moratorium", "gets its public hearing.", "24 WRITTEN COMMENTS", "alaskaaihq.com", "64°50'N 147°43'W"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the 24-cube block (4 x 3 x 2, 23 ice and 1 birch)", "where": "x 430-1030, y 714-1190", "why": "It is the best-modelled thing on the frame: rounded bevels, lit ice tops (#BFEAF2 range), lee right faces in deep teal, a PCF cast shadow falling to the right onto a lit navy pool, and contact darkening at every foot. One light direction (upper left) throughout. The birch cube's defects are logged under d and as a separate major."},
+      "c": {"ok": false, "where": "x 0-540, y 900-1350 (strip); eventless field x 0-330, y 700-1080", "why": "The strip renders, but the tiles are near-black slabs (tops about #1B2B40, sides close to black). They read as flat dark shapes rather than three-face lit tiles, with no contact shadow you can see and no station tile in view. The pool grade to the left edge is so dark that x 0-330, y 700-1080 is a 380 px graphite field with nothing happening in it, outside the declared quiet zone (x 760-1040, y 160-540)."},
+      "d": {"ok": false, "where": "tile r3c2 (x 540-1080, y 900-1350): the birch cube at about x 693-853, y 908-1075 design", "why": "At 100 percent the birch texture has vertical dark streaks running down the lee face (crop x 480-560, y 180-320) and a long horizontal scratch across the top face. The dossier specifies horizontal lenticel dashes, so these marks run across the form and read as scratches, not bark. The block itself is clean, with no banding in the pool. Tiles r1c1, r1c2, r2c1, r2c2 and r3c1 are free of artifacts."}
+    },
+    "checklist_results": [
+      {"item": "headline in exactly two lines, January / 14th., nothing soft-wrapped", "pass": true},
+      {"item": "24 cubes countable at 100 percent, one birch at the top front right", "pass": false},
+      {"item": "lit tops and lee sides read at 432 px; contact shadow under every foot", "pass": true},
+      {"item": "strip runs off the lower left; JANUARY 14TH tile tallest and snow", "pass": true},
+      {"item": "no art inside 28 px of any text rect", "pass": true},
+      {"item": "cover word count 12", "pass": true},
+      {"item": "gold only on the Polaris by the wordmark", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "birch cube, x 693-853, y 908-1075 design (tile r3c2)", "problem": "The birch cube looks dislodged. A lit ledge of the lower cube's top shows in front of it (crop r3c2 x 310-630, y 300-350), its right face is exposed, and there is a stepped notch in the top right of the block at about (938, 918). This is the rendering-fault read the dossier's risk flag warned about. Its colour is also a cool grey-beige (about #B8B49A lit), not the warm #E3CFAE, so it reads as concrete, not birch.", "fix": "In slide-01.html, place the birch mesh at exactly the grid cell (x 3, z 2, y 1) from akordmodel.js, with the same RoundedBoxGeometry(0.96,0.96,0.96,4,0.05) and no scale or offset override, so it sits flush. Set its material color to #E3CFAE with roughness 0.7, and check toneMapping does not grey it out (raise map brightness or set color multiplier 1.08)."},
+      {"severity": "major", "where": "birch bark CanvasTexture (seed 14901)", "problem": "Vertical streaks and a long horizontal scratch show at 100 percent. The lenticels must be short horizontal dashes running around the trunk.", "fix": "Generate the 38 lenticels as 2-9 px horizontal dashes only, and set texture.wrapS/wrapT = RepeatWrapping with rotation 0 on every face: use a per-face UV or a BoxGeometry-style UV so the side faces do not stretch the map vertically. Remove the long crack stroke. Set anisotropy to renderer.capabilities.getMaxAnisotropy()."},
+      {"severity": "major", "where": "25th cube wireframe, x 338-506, y 718-898 design", "problem": "The dashed wireframe is drawn through the solid front-left ice cube (dashes cross its lit top and front face at x 430-506, y 790-898). It reads as an x-ray glitch, not as a cube hovering over the JAN 14TH tile.", "fix": "Set depthTest true on the LineDashedMaterial so the block occludes it, or raise the cube from 2.9 u to about 4.0 u above the tile so its projected bbox clears the block's top silhouette. Keep its bottom at least 28 px below the subline (y 676) and recheck the clearance."},
+      {"severity": "major", "where": "calendar strip and left field, x 0-540, y 700-1350", "problem": "The 4a promise of 'three-face lit tiles with contact shadows' renders as near-black slabs, and the upper-left field is an eventless graphite block.", "fix": "Lift the day tile colour to #2A4158, or add a spot/area fill on the strip. Add the declared contact catcher under each tile (foot plus 2 px, darker #06101A at 0.6). Widen the baked pool so it reaches x 80-500, y 1000-1300 at L* about 14, and let the strip run long enough that the December 31st spruce station tile shows at the frame's lower left, if it fits the pitch."},
+      {"severity": "polish", "where": "headline line 1 'January', x 94-790 design", "problem": "'January' runs to about x 790, past the 700 px max width and 30 px into the declared quiet zone (x 760-1040).", "fix": "Set the AK.fitText ceiling to 180 px or wdth 100, so the line ends at or before x 760."}
+    ],
+    "strengths": [
+      "The thumb stops the scroll: 'January 14th.' is huge and clean, and the block reads at once at 432 px",
+      "The block's lighting is coherent, with one key from the upper left, lit tops, lee right faces and a soft PCF cast shadow on a navy pool",
+      "The raised snow JAN 14TH tile at the block's foot, with its dotted shadow edge, is a clear anchor",
+      "The dimension line and '24 WRITTEN COMMENTS' label are clean, tabular and right-aligned at x 984",
+      "Gold is held to the Polaris only"
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated",
+    "transcription": ["ALASKA.AI", "02 / 08", "THE CALENDAR", "The hearing", "is set.", "The Assembly introduced Ordinance 2026-42 in", "revised form December 17th. The borough posted", "the January 7th Committee of the Whole packet", "December 31st, with the ordinance as item 4c and", "six attachments. The public hearing is January 14th.", "SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG", "DECEMBER 31ST", "PACKET POSTED", "JANUARY 14TH", "PUBLIC HEARING", "DECEMBER 17TH", "INTRODUCED", "JANUARY 7TH", "COMMITTEE", "alaskaaihq.com", "64°50'N 147°43'W"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the 29-slat calendar strip", "where": "x 84-950, y 800-950", "why": "The slats render as plain flat navy bars with a faint vertical gradient: no lit top edge, no lee edge. The 18 px day-slat shadows merge into one serrated dark band under the row, so only the JANUARY 14TH shadow reads as modelling. At 432 px the strip reads as the barcode the risk flag warned about."},
+      "c": {"ok": false, "where": "x 0-880, y 1090-1300", "why": "The bottom band carries the block roof at the far right only. The rest is an 880 x 210 px field of blotchy low-frequency cloud noise with nothing in it but the site fixture. 4a promised a graded pool from #22364A under the block to #0B1722 at the left edge. What renders is mottled noise, lightest mid-frame and not under the block."},
+      "d": {"ok": false, "where": "tile r3c1 (x 0-540, y 900-1350), shadow band at y 950-1010", "why": "At 100 percent the day-slat cast shadows have stair-stepped diagonal edges (crop r3c1 x 190-1080, y 100-160), a jagged sawtooth and not a clean 45 degree cut. The cross hatch is fine, with no moire seen in r2c1, r2c2 or r3c2. The background cloud noise shows as visible blotches in r3c1 and r3c2."}
+    },
+    "checklist_results": [
+      {"item": "four stations labelled and none overlapping; JANUARY 14TH label in snow", "pass": true},
+      {"item": "slat spacing visibly wider December 17th to 31st than after", "pass": true},
+      {"item": "the January 14th slat's cross-hatched shadow is the longest", "pass": true},
+      {"item": "six pips on the January 7th slat", "pass": false},
+      {"item": "body in five lines or fewer; no headline line ends on a function word", "pass": true},
+      {"item": "the block roof bleeds off the right edge with the birch square at its front right", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "attachment pips on the January 7th slat, about x 718-734, y 818-852 design (tile r2c2)", "problem": "At 100 percent I count seven hair ticks, not six (crop r2c2 y 740-800). C41 says six attachments, so the data-in-art count is wrong.", "fix": "In slide-02.html, draw exactly 6 ticks (for i in 0..5) at 4 px pitch. Assert the count equals C41's 6 in the build."},
+      {"severity": "major", "where": "tag 'SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG', x 96-996, baseline 676", "problem": "The tag runs to about x 996, past the 984 text column edge.", "fix": "Set tracking on the tag from +8 to +5 percent, or size 25 px, so it ends at or before x 984. Alternatively break it after 'SPONSORS' into two authored lines if the strip clearance allows."},
+      {"severity": "major", "where": "block roof cast shadow against the coordinates fixture, x 780-1000, y 1240-1310", "problem": "The block's hatched shadow runs under '64°50'N 147°43'W'. The last characters sit on the hatch edge, breaking the 28 px clearance law.", "fix": "Clip the block shadow polygon to y at most 1270, or move the block roof up 40 px (y 1000-1160), so the shadow ends at least 28 px above the fixture baseline 1310."},
+      {"severity": "major", "where": "slats, x 84-950, y 800-950", "problem": "The slats are flat bars with no modelling, and the strip reads as a barcode at the thumb.", "fix": "Give each slat top a 1.5 px lit edge on its north and west sides (#4A6580 for day slats, #4E8C7A for stations, #FFFFFF for JAN 14TH) and a 1 px lee edge on the south and east (#142232). Make the day-slat shadows a clean 45 degree parallelogram 18 px long with antialiased edges, drawn per slat and clipped, not a merged stepped band."},
+      {"severity": "major", "where": "background and lower band, x 0-880, y 1000-1350", "problem": "Blotchy cloud noise stands in for the graded pool, and the lower band is eventless.", "fix": "Replace the noise field with a radial gradient centred under the block roof (x 980, y 1140), #22364A to #0B1722 at radius 900, plus the grain tile only. Let the strip's cast-shadow band and the January 7th label row carry the left, or extend the block roof's hatched shadow and a faint bench edge line across y 1180 so the band has an event."},
+      {"severity": "polish", "where": "25th cube dashed square on the JAN 14TH slat, x 920-952, y 860-890", "problem": "A grey filled square wider than the 24 px slat reads as a smudge on the white slat, not a hovering cube.", "fix": "Remove the grey fill (fill none) and draw only the dashed 1.25 px #F4F8FF outline. Offset it a few px north-west of the slat so its dotted shadow offset reads as height."}
+    ],
+    "strengths": [
+      "The slat spacing is exact: 420 px December 17th to 31st, then 210 and 210, so the calendar is the data",
+      "The staggered station labels never collide, the leaders land on slat edges, and the JANUARY 14TH line is in snow",
+      "The headline 'The hearing / is set.' breaks cleanly, and the body is a crisp five lines of Fraunces with no function-word breaks",
+      "The JANUARY 14TH slat's long hatched shadow is the one clear height read, and it must stay the longest",
+      "The block roof bleeds off the right with the birch lenticels legible"
+    ],
+    "score_0_10": 6.5
+  }
+]

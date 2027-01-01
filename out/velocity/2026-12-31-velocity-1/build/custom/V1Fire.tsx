@@ -249,8 +249,8 @@ const S2: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
       </g>
     </g>
     <g opacity={lab}>
-      <line x1={fx - 30} y1={fy + 75} x2={300} y2={938} stroke={TEAL} strokeWidth={3} />
-      <text x={150} y={990} fontFamily={MONO} fontSize={54} fontWeight={700} fill={TEAL}>NEXT DAY EDGE</text>
+      <line x1={fx - 30} y1={fy + 75} x2={300} y2={1000} stroke={TEAL} strokeWidth={3} />
+      <text x={150} y={1058} fontFamily={MONO} fontSize={54} fontWeight={700} fill={TEAL}>NEXT DAY EDGE</text>
     </g>
     </>
   );
@@ -466,7 +466,7 @@ const S7: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const out = resolveAt({line: 'l3', word: 'outweighs'}, film.timing);
   const tip = (f - out + 3) / 10;
   let ang = -5 + Math.sin(f * 0.12) * 1.4 * (tip < 0 ? 1 : 0);
-  if (tip >= 0) ang = lerp(-5, 15, back(tip));
+  if (tip >= 0) ang = lerp(-5, -15, back(tip));
   const px = 540;
   const py = 560;
   const Lb = 360;
@@ -494,7 +494,7 @@ const S7: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
       {tip > 0 && tip < 2 && <ellipse cx={lx} cy={ly + hang + 30} rx={170 * clamp01(tip)} ry={22} fill={FLAME} opacity={0.5 * (1 - tip / 2)} filter="url(#v1bloom)" />}
     </g>
     <g opacity={lab}>
-      <text x={130} y={372} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
+      <text x={130} y={392} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
     </g>
     </>
   );
@@ -570,7 +570,7 @@ const S10: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   const code = resolveAt({line: 'l4', word: 'code'}, film.timing);
   const trained = resolveAt({line: 'l4', word: 'trained'}, film.timing);
   const models = resolveAt({line: 'l4', word: 'models'}, film.timing);
-  const dy = -30 * E((f - from) / 80);
+  const dy = 5 - 20 * E((f - from) / 80);
   const lines = [];
   for (let i = 0; i < 6; i++) {
     const t0 = rel + i * ((code - rel + 8) / 6);
@@ -628,7 +628,7 @@ const S11: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   const rise = E((f - from) / 22);
   const open = back((f - free + 2) / 8);
   const by = lerp(900, 760, rise);
-  const nodes: [number, number][] = [[540, 420], [300, 470], [780, 470], [200, 620], [880, 620], [420, 330], [660, 330]];
+  const nodes: [number, number][] = [[540, 420], [300, 470], [780, 470], [200, 620], [880, 620], [420, 372], [660, 372]];
   const pulse = (f * 0.04) % 1;
   return (
     <g transform={`translate(0 ${lerp(40, 0, rise)})`}>

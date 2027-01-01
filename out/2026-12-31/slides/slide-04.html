@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #quote{left:96px;top:258px;width:860px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 72,"SOFT" 60,"WONK" 0;font-weight:380;font-size:56px;line-height:63px;color:#F4F8FF}
 #attr{left:96px;top:608px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;line-height:28px;letter-spacing:0.08em;text-transform:uppercase;color:#9FB0BB;white-space:nowrap}
 </style></head>
-<body data-contacts='[{"what": "the block on the bench, front foot", "shadow": [[787, 968, 26, 10]], "ground": [[787, 974, 26, 10]]}]' data-breather data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
+<body data-contacts='[{"what": "the block on the bench, front foot", "shadow": [[747, 1111, 26, 10]], "ground": [[747, 1139, 26, 10]]}]' data-breather data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <!-- COPY (slide 04). Change strings here only; breaks are authored. -->
 <div class="t" id="lead">The borough's comprehensive plan</div>
@@ -39,27 +39,35 @@ window.renderReady = (async () => {
   const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
   await new Promise(r => setTimeout(r, 0));
   let gl = false, R = null;
-  const CAM = [2.2, 0.9, 25.5];
+  /* the reader stands at the bench off the block's front right: 22 u from the block centre on a
+   * bearing 22 degrees east of its front normal, eye 3 u up, so the lit top, the key-side front
+   * and the lee east face all show and the strip comes in from the near left */
+  const BR = 30 * Math.PI / 180, CAM = [2 + 26 * Math.sin(BR), 5.2, 1.5 + 26 * Math.cos(BR)];
   if (AKT.webglOK()) {
     const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
     R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.0, bg: 0x0B1722, softShadows: 7 });
-    const cam = new THREE.PerspectiveCamera(28, 1080 / 1350, 0.1, 200);
+    const cam = new THREE.PerspectiveCamera(30, 1080 / 1350, 0.1, 400);
     cam.position.set(CAM[0], CAM[1], CAM[2]);
     /* aim: the block centre, then yaw 4 degrees left and pitch up 4 degrees */
-    const yaw = Math.atan2(2 - CAM[0], CAM[2] - 1.5) - 4 * Math.PI / 180, pit = 4 * Math.PI / 180;
+    const yaw = Math.atan2(2 - CAM[0], CAM[2] - 1.5) - 4.5 * Math.PI / 180;
+    const pit = Math.atan2(1 - CAM[1], Math.hypot(2 - CAM[0], 1.5 - CAM[2])) + 7 * Math.PI / 180;
     cam.lookAt(CAM[0] + Math.sin(yaw) * Math.cos(pit), CAM[1] + Math.sin(pit), CAM[2] - Math.cos(yaw) * Math.cos(pit));
     cam.updateProjectionMatrix(); R.camera = cam;
     R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.024);
     /* the studio wall far behind the bench: graphite lifting to #132433 toward the horizon */
-    const wc = document.createElement('canvas'); wc.width = 16; wc.height = 512;
-    const wg = wc.getContext('2d'), gg = wg.createLinearGradient(0, 0, 0, 512);
+    const wc = document.createElement('canvas'); wc.width = 256; wc.height = 2048;
+    const wg = wc.getContext('2d'), gg = wg.createLinearGradient(0, 0, 0, 2048);
     gg.addColorStop(0, '#0B1722'); gg.addColorStop(0.62, '#0E1C29'); gg.addColorStop(1, '#162838');
-    wg.fillStyle = gg; wg.fillRect(0, 0, 16, 512);
-    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
+    wg.fillStyle = gg; wg.fillRect(0, 0, 256, 2048);
+    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.minFilter = THREE.LinearFilter; wt.generateMipmaps = false;
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(160, 40), new THREE.MeshBasicMaterial({ map: wt, fog: false }));
     wall.position.set(2, 19.9, -32); R.scene.add(wall);
-    const world = W.buildGL(THREE, AKT, R, { pool: [2.4, 4.5], poolR: 9 });
-    W.keyLight(THREE, R, [2, 0, 6], { intensity: 2.4, fill: 0.85, span: 14 });
+    const world = W.buildGL(THREE, AKT, R, { pool: [3.6, 4.2], poolR: 11, poolCore: '#4A6680', poolMid: '#30485E' });
+    /* the bench runs on past the 60 u map as plain graphite, so its far edge dissolves in the
+     * haze instead of printing a lit trapezoid against the wall */
+    const apron = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x101D29, roughness: 0.9, metalness: 0 }));
+    apron.rotation.x = -Math.PI / 2; apron.position.y = -0.04; apron.receiveShadow = true; R.scene.add(apron);
+    W.keyLight(THREE, R, [3, 0, 8], { intensity: 2.5, fill: 0.85, span: 22 });
     AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
     AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
     const shot = await AKT.snapshot(R);
@@ -69,10 +77,17 @@ window.renderReady = (async () => {
       const bl = document.createElement('canvas'); bl.width = 2160; bl.height = 2700;
       const bx = bl.getContext('2d'); bx.filter = 'blur(18px)'; bx.drawImage(glc, 0, 0); bx.filter = 'none';
       bx.globalCompositeOperation = 'destination-in';
-      const mg = bx.createLinearGradient(0, 2100, 0, 2500);
-      mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(1, 'rgba(0,0,0,1)');
+      /* the ramp runs from the block (sharp, upper right of the bench) toward the near lower
+       * left, where the strip passes closest to the reader */
+      const mg = bx.createLinearGradient(1500, 1960, 520, 2560);
+      mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(0.35, 'rgba(0,0,0,0.55)'); mg.addColorStop(1, 'rgba(0,0,0,1)');
       bx.fillStyle = mg; bx.fillRect(0, 0, 2160, 2700);
       cx.drawImage(bl, 0, 0); cx.restore();
+      /* per-pixel triangular dither over the wall and the far bench, at device resolution, so
+       * the 8-bit graphite ramp the GPU wrote never shows its steps as bands */
+      { const dr = AK.rng(SEED + 7), H = 1700, di = cx.getImageData(0, 0, 2160, H), dd = di.data;
+        for (let q = 0; q < dd.length; q += 4) { const t = (dr() + dr() - 1) * 2.2; dd[q] += t; dd[q + 1] += t; dd[q + 2] += t; }
+        cx.putImageData(di, 0, 0); }
       gl = true;
     }
   }
@@ -83,11 +98,11 @@ window.renderReady = (async () => {
   }
 
   /* ---- the 25th cube: a faint whole form in the haze over the JANUARY 14TH tile ---------- */
-  const T0 = W.tiles()[0], C25 = [T0.c[0], T0.h + 0.95 + W.EDGE / 2, T0.c[2]];
+  const T0 = W.tiles()[0], C25 = [T0.c[0], T0.h + 2.0 + W.EDGE / 2, T0.c[2]];
   const proj = (x, y, z) => { if (R) { const p = AKT.projectPoint(R, x, y, z); return [p.x, p.y]; } return [0, 0]; };
   let c25 = [0, 0];
   if (gl) {
-    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 1.2; cx.lineCap = 'round';
+    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.26)'; cx.lineWidth = 1.2; cx.lineCap = 'round';
     W.cubeEdges(C25, W.EDGE).forEach(e => { const a = proj(...e[0]), b = proj(...e[1]); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); });
     cx.restore(); c25 = proj(...C25);
   }

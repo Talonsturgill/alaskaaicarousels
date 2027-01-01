@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #kicker{left:96px;top:124px}
 #head{left:93px;top:168px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
 #body{left:96px;top:390px;width:820px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:34px;line-height:47px;color:#C9D4DA}
-#tag{left:96px;top:654px}
+#tag{left:96px;top:654px;letter-spacing:0.05em}
 #s17{left:96px;top:1010px}
 #s31{right:552px;top:722px;text-align:right}
 #s14{right:120px;top:722px;text-align:right}
@@ -23,10 +23,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 <div class="t" id="head">The hearing<br>is set.</div>
 <div class="t" id="body">The Assembly introduced Ordinance 2026-42 in revised form December 17th. The borough posted the January 7th Committee of the Whole packet December 31st, with the ordinance as item 4c and six attachments. The public hearing is January 14th.</div>
 <div class="t mono" id="tag">SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG</div>
-<div class="t mono" id="s17"><div class="d">DECEMBER 17TH</div><div>INTRODUCED</div></div>
-<div class="t mono" id="s31"><div class="d">DECEMBER 31ST</div><div>PACKET POSTED</div></div>
-<div class="t mono" id="s14"><div class="d">JANUARY 14TH</div><div>PUBLIC HEARING</div></div>
-<div class="t mono" id="s07"><div class="d">JANUARY 7TH</div><div>COMMITTEE</div></div>
+<div class="t mono" id="s17"><span class="d">DECEMBER 17TH</span><br>INTRODUCED</div>
+<div class="t mono" id="s31"><span class="d">DECEMBER 31ST</span><br>PACKET POSTED</div>
+<div class="t mono" id="s14"><span class="d">JANUARY 14TH</span><br>PUBLIC HEARING</div>
+<div class="t mono" id="s07"><span class="d">JANUARY 7TH</span><br>COMMITTEE</div>
 <!-- /COPY -->
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
@@ -48,21 +48,22 @@ window.renderReady = (async () => {
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const rnd = AK.rng(SEED);
 
-  /* ---- ground: graphite, a graded pool that brightens toward the block ------------------ */
+  /* ---- ground: graphite, one smooth graded pool under the block roof, grain tile only ---- */
   cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(900, 1060); cx.scale(1.45, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 620);
-  g.addColorStop(0, '#22364A'); g.addColorStop(0.35, '#1A2C3D'); g.addColorStop(0.75, '#111F2C'); g.addColorStop(1, 'rgba(11,23,34,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 620, 0, Math.PI * 2); cx.fill(); cx.restore();
-  /* the bench tooth: a low fbm so the pool is a matte surface */
-  const img = cx.getImageData(0, 1000, 2160, 1700), d = img.data;
-  AK.reseed(SEED);
-  for (let y = 0; y < 1700; y += 1) for (let x = 0; x < 2160; x += 1) {
-    const n = AK.fbm2(x * 0.004, (y + 1000) * 0.004, 4) * 5 + (rnd() - 0.5) * 3, o = (y * 2160 + x) * 4;
-    d[o] += n; d[o + 1] += n; d[o + 2] += n;
-  }
-  cx.putImageData(img, 0, 1000);
-  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.save(); cx.translate(980, 1120); cx.scale(1.35, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 900);
+  g.addColorStop(0, '#22364A'); g.addColorStop(0.3, '#1C2F41'); g.addColorStop(0.62, '#142433'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 900, 0, Math.PI * 2); cx.fill(); cx.restore();
+  /* the bench's front edge: a lit lip at y 1180 and the darker apron below it, running in
+   * from the left edge to the block, so the lower band is a table and not a field */
+  const EY = 1180;
+  let ap = cx.createLinearGradient(0, EY, 0, 1350);
+  ap.addColorStop(0, 'rgba(4,10,16,0.30)'); ap.addColorStop(1, 'rgba(4,10,16,0.45)');
+  cx.fillStyle = ap; cx.fillRect(0, EY, 1080, 1350 - EY);
+  let lip = cx.createLinearGradient(0, 0, 1080, 0);
+  lip.addColorStop(0, 'rgba(125,151,166,0.10)'); lip.addColorStop(0.75, 'rgba(125,151,166,0.42)'); lip.addColorStop(1, 'rgba(125,151,166,0.30)');
+  cx.fillStyle = lip; cx.fillRect(0, EY - 1.5, 1080, 1.5);
+  cx.fillStyle = 'rgba(0,0,0,0.35)'; cx.fillRect(0, EY, 1080, 3);
 
   /* ---- the slats and their casts ----------------------------------------------------------- */
   const tiles = W.tiles();
@@ -72,29 +73,34 @@ window.renderReady = (async () => {
     const x0 = s.x - SW / 2, x1 = s.x + SW / 2, k = s.L / Math.SQRT2;
     return [[x1, SY0], [x1 + k, SY0 + k], [x1 + k, SY1 + k], [x0 + k, SY1 + k], [x0, SY1], [x1, SY1]];
   }
-  slats.forEach(s => {
+  cx.save(); cx.globalAlpha = 0.62; cx.fillStyle = '#050D16'; cx.beginPath();
+  slats.forEach(s => { castPoly(s).forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); });
+  cx.fill('nonzero'); cx.restore();
+  slats.filter(s => s.t.kind === 'hearing').forEach(s => {
     const poly = castPoly(s);
-    cx.save(); cx.globalAlpha = 0.35; cx.fillStyle = '#081320';
-    cx.beginPath(); poly.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
     W.hachure(cx, poly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + s.day });
     W.hachure(cx, poly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 100 + s.day });
   });
   /* slat tops: flat and calm, a lit north west lip, a lee south east edge */
   slats.forEach(s => {
-    const x0 = s.x - SW / 2, col = s.t.kind === 'hearing' ? PAL.snow : s.t.kind === 'station' ? PAL.spruce : '#263D53';
+    const x0 = s.x - SW / 2, col = s.t.kind === 'hearing' ? PAL.snow : s.t.kind === 'station' ? '#35695E' : '#2C4760';
     cx.fillStyle = col; cx.beginPath(); cx.rect(x0, SY0, SW, SY1 - SY0); cx.fill();
     const lg = cx.createLinearGradient(x0, SY0, x0 + SW, SY1);
     lg.addColorStop(0, 'rgba(255,255,255,0.10)'); lg.addColorStop(1, 'rgba(0,0,0,0.12)');
     cx.fillStyle = lg; cx.fill();
-    cx.strokeStyle = s.t.kind === 'hearing' ? '#FFFFFF' : 'rgba(191,234,242,0.28)'; cx.lineWidth = 1;
-    cx.beginPath(); cx.moveTo(x0 + 0.5, SY1); cx.lineTo(x0 + 0.5, SY0 + 0.5); cx.lineTo(x0 + SW, SY0 + 0.5); cx.stroke();
-    cx.strokeStyle = 'rgba(0,0,0,0.35)';
-    cx.beginPath(); cx.moveTo(x0 + SW - 0.5, SY0); cx.lineTo(x0 + SW - 0.5, SY1 - 0.5); cx.lineTo(x0, SY1 - 0.5); cx.stroke();
+    /* lit north and west lip 1.5 px, lee south and east edge 1 px */
+    cx.fillStyle = s.t.kind === 'hearing' ? '#FFFFFF' : s.t.kind === 'station' ? '#4E8C7A' : '#4A6580';
+    cx.fillRect(x0, SY0, SW, 1.5); cx.fillRect(x0, SY0, 1.5, SY1 - SY0);
+    cx.fillStyle = s.t.kind === 'hearing' ? '#AEB9C4' : '#142232';
+    cx.fillRect(x0 + SW - 1, SY0 + 1.5, 1, SY1 - SY0 - 1.5); cx.fillRect(x0 + 1.5, SY1 - 1, SW - 1.5, 1);
   });
   /* six attachment pips on the January 7th slat (C41) */
   const s07 = slats.find(s => s.t.i === 7);
   cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.lineWidth = 1.25;
-  for (let k = 0; k < 6; k++) { const y = SY0 + 20 + k * 4 * 1.5; cx.beginPath(); cx.moveTo(s07.x - 7, y); cx.lineTo(s07.x + 7, y); cx.stroke(); }
+  const PIPS = 6, pipY = [];   /* C41: six attachments, six ticks, 10 px apart on the device grid */
+  cx.lineWidth = 1.5;
+  for (let k = 0; k < PIPS; k++) { const y = SY0 + 22.75 + k * 10; pipY.push(y); cx.beginPath(); cx.moveTo(s07.x - 7, y); cx.lineTo(s07.x + 7, y); cx.stroke(); }
+  if (pipY.length !== 6) throw new Error('pip count must equal C41 (6)');
 
   /* ---- the 25th cube: a dashed square over the hearing slat, its dotted shadow offset -------- */
   const s14 = slats.find(s => s.t.i === 0), Q = 30, qc = [s14.x, (SY0 + SY1) / 2];
@@ -104,13 +110,14 @@ window.renderReady = (async () => {
     cx.beginPath(); cx.arc(qc[0] - Q / 2 + off + pts[0], qc[1] - Q / 2 + off + pts[1], 1.3, 0, Math.PI * 2); cx.fill();
   }
   cx.save(); cx.setLineDash([6, 4.5]); cx.strokeStyle = 'rgba(244,248,255,0.9)'; cx.lineWidth = 1.6;
-  cx.fillStyle = 'rgba(11,23,34,0.55)'; cx.beginPath(); cx.rect(qc[0] - Q / 2, qc[1] - Q / 2, Q, Q); cx.fill(); cx.stroke(); cx.restore();
+  cx.lineWidth = 1.25; cx.beginPath(); cx.rect(qc[0] - Q / 2 - 4, qc[1] - Q / 2 - 5, Q, Q); cx.stroke(); cx.restore();
 
   /* ---- the block's roof in plan, lower right, bleeding off the edge ------------------------- */
   const RX = 890, RY = 1090, CELL = 50, SQ = 46;
   /* its cast: the roof swept 2 u south east, hatched */
   const kb = 96 / Math.SQRT2;
-  const bpoly = [[RX + 200, RY], [RX + 200 + kb, RY + kb], [RX + 200 + kb, RY + 150 + kb], [RX + kb, RY + 150 + kb], [RX, RY + 150], [RX + 200, RY + 150]];
+  /* clipped at y 1262 so the hatch ends 32 px clear of the coordinates fixture */
+  const YC = 1262, bpoly = [[RX + 200, RY], [RX + 200 + kb, RY + kb], [RX + 200 + kb, YC], [RX + (YC - RY - 150), YC], [RX, RY + 150], [RX + 200, RY + 150]];
   cx.save(); cx.globalAlpha = 0.4; cx.fillStyle = '#081320'; cx.beginPath(); bpoly.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
   W.hachure(cx, bpoly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 500 });
   W.hachure(cx, bpoly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 501 });
@@ -151,6 +158,7 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.moveTo(s07.x, 1006); cx.lineTo(s07.x, SY1); cx.stroke();
   window.__akLeaders.push({ target: 'JANUARY 7TH slat bottom edge', at: [s07.x, SY1], to: [s07.x, SY1], from: [s07.x, 1006], label: 'JANUARY 7TH' });
 
+  window.__akAssert = [{ what: "attachment pips on the January 7th slat (C41)", expect: 6, points: pipY.map(y => [Math.round(s07.x), Math.round(y)]), unit: "marks" }];
   window.__akMotifs = [
     { what: "the 25th cube, a dashed square over the hearing slat", rect: [qc[0] - 20, qc[1] - 20, 40, 40] },
     { what: "six attachment pips on the January 7th slat", rect: [s07.x - 12, SY0 + 14, 24, 44] },

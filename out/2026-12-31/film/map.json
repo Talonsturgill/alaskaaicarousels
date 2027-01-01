@@ -1,0 +1,36 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1642.1643506242071,
+  "translate": [
+   556.6924710006609,
+   612.4339192775607
+  ]
+ },
+ "labels": [
+  {
+   "place": "Fairbanks",
+   "text": "FAIRBANKS",
+   "x": 633.13,
+   "y": 183.4
+  },
+  {
+   "place": "Sitka",
+   "text": "SITKA",
+   "x": 843.24,
+   "y": 370.25
+  }
+ ]
+}

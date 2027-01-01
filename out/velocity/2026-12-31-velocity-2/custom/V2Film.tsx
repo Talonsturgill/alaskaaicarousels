@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, H, W, clamp01, lerp, wordTime} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {MONO, SERIF} from '../props/props';
+import {MONO} from '../props/props';
 
 // 2026-12-31-velocity-2: a flood-threatened Kuskokwim city rebuilt as a browser game.
 // One component draws every shot; each shot is keyed to the words it lands on.
@@ -136,7 +136,6 @@ const City: React.FC<CityProps> = ({flood, markers = 0, routes = 0, cutShow = 0,
 };
 
 // ---------------------------------------------------------------- the paper
-const TITLE = ['Physics-Aware', 'Gaussian Splat', 'World Models for', 'Place-Based Climate', 'Serious Games'];
 const Paper: React.FC<{fan: number; lift: number}> = ({fan, lift}) => (
   <g>
     {Array.from({length: 10}, (_, i) => {
@@ -148,8 +147,8 @@ const Paper: React.FC<{fan: number; lift: number}> = ({fan, lift}) => (
           <rect x={290} y={340} width={500} height={650} rx={6} fill={C.paper} stroke="#b9b09c" strokeWidth={2} />
           {j === 0 ? (
             <g>
-              {TITLE.map((l, k) => (
-                <text key={k} x={540} y={430 + k * 46} fontFamily={SERIF} fontSize={38} fontWeight={700} fill={C.ink} textAnchor="middle">{l}</text>
+              {[0, 1, 2].map((k) => (
+                <rect key={k} x={k === 2 ? 390 : 330} y={400 + k * 62} width={k === 2 ? 300 : 420} height={34} rx={8} fill={C.ink} />
               ))}
               {Array.from({length: 9}, (_, k) => (
                 <rect key={k} x={330} y={690 + k * 30} width={k % 4 === 3 ? 260 : 420} height={10} rx={5} fill="#c9c1ae" />
@@ -166,9 +165,26 @@ const Paper: React.FC<{fan: number; lift: number}> = ({fan, lift}) => (
   </g>
 );
 
+// the paper lies small over the middle of the city, so frame 0 is the place with the document on it
+const PS = 0.6;
+const PaperAt: React.FC<{fan: number; lift: number; s?: number}> = ({fan, lift, s = PS}) => (
+  <g transform={`translate(${540 - 540 * s} ${665 - 665 * s}) scale(${s})`}>
+    <Paper fan={fan} lift={lift} />
+  </g>
+);
+
+// the ILLUSTRATION disclosure, drawn at reading size (the kit chip draws its letters near 16 px)
+const Tag: React.FC = () => (
+  <g>
+    <rect x={126} y={250} width={540} height={86} rx={12} fill={C.night} opacity={0.8} />
+    <text x={146} y={318} fontFamily={MONO} fontSize={68} fontWeight={700} fill={C.white}>ILLUSTRATION</text>
+  </g>
+);
+
 const Label: React.FC<{x: number; y: number; lines: string[]; k: number; size?: number; color?: string; anchor?: 'start' | 'middle'}> = (
-  {x, y, lines, k, size = 52, color = C.white, anchor = 'start'}) => {
+  {x, y, lines, k, size: size0 = 68, color = C.white, anchor = 'start'}) => {
   if (k <= 0) return null;
+  const size = Math.max(size0, 68); // capitals at least 48 px tall on the 1080 frame (T5)
   const wMax = Math.max(...lines.map((l) => l.length)) * size * 0.62 + 36;
   const bx = anchor === 'middle' ? x - wMax / 2 : x - 18;
   return (
@@ -312,27 +328,27 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
   if (id === 's1-a' || id === 's6-b') {
     const last = id === 's6-b';
     const end = from + dur;
-    const settle = last ? io(t, end - 0.62, 0.55) : 1; // the loop back to frame 0
+    const settle = last ? io(t, end - 0.5, 0.45) : 1; // the loop back to frame 0
     const fan = last ? 0 : ez(t, wt('l1', 'pages') - 0.15, 0.45);
     const flood = last ? lerp(0.95, 0, settle) : 0;
     const markers = last ? ez(t, wt('l6', 'destinations') - 0.1, 0.5) * (1 - settle) : 0;
     const routes = last ? io(t, wt('l6', 'reachable') - 0.35, 0.8) * (1 - settle) : 0;
     const cutShow = last ? ez(t, wt('l6', 'reachable') + 0.35, 0.3) * (1 - settle) : 0;
-    const dim = 0.38 * settle;
+    const dim = 0.12 * settle;
     const tag = last ? ez(t, wt('l6', 'dials') - 0.05, 0.3) * (1 - settle) : 0;
-    const tenK = last ? 0 : ez(t, wt('l1', 'ten') - 0.05, 0.25);
+    const tenK = last ? ez(t, end - 0.4, 0.3) : 1; // up on frame 0, and back up as the loop lands
     body = (
       <>
         <Bg />
         <CityAt flood={flood} markers={markers} routes={routes} cutShow={cutShow} t={t} />
-        <Label x={650} y={650} lines={['CUT OFF']} k={tag} size={50} color={C.red} />
+        <Label x={560} y={650} lines={['CUT OFF']} k={tag} size={50} color={C.red} />
         <rect x={0} y={0} width={W} height={H} fill={C.night} opacity={dim} />
         {settle > 0 && (
-          <g transform={`translate(${540 - 540 * (1.25 - 0.25 * settle)} ${665 - 665 * (1.25 - 0.25 * settle)}) scale(${1.25 - 0.25 * settle})`} opacity={last ? clamp01(settle * 1.6) : 1}>
-            <Paper fan={fan} lift={0} />
+          <g opacity={last ? clamp01(settle * 1.6) : 1}>
+            <PaperAt fan={fan} lift={0} s={PS * (1.25 - 0.25 * settle)} />
           </g>
         )}
-        <Label x={540} y={1060} lines={['10 PAGES']} k={tenK} size={60} color={C.amber} anchor="middle" />
+        <Label x={540} y={1050} lines={['10 PAGES']} k={tenK} size={96} color={C.amber} anchor="middle" />
       </>
     );
   } else if (id === 's1-b') {
@@ -344,8 +360,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
       <>
         <Bg />
         <CityAt flood={flood} t={t} s={s} ponds={1 + threat * 0.6} />
-        <rect x={0} y={0} width={W} height={H} fill={C.night} opacity={0.38 * (1 - lift)} />
-        {lift < 1 && <Paper fan={1} lift={lift} />}
+        <rect x={0} y={0} width={W} height={H} fill={C.night} opacity={0.12 * (1 - lift)} />
+        {lift < 1 && <PaperAt fan={1} lift={lift} s={PS * s} />}
         <Label x={150} y={1010} lines={['PERMAFROST THAW', 'AND FLOODING']} k={threat} size={52} />
       </>
     );
@@ -470,19 +486,32 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
       </>
     );
   } else if (id === 's3-a') {
+    // the ghost town: plain house shapes made of splats, and the water rising straight through them,
+    // drawn both behind and in front so the houses stay whole and unmoved inside it
     const tf = wt('l3', 'flood');
-    const lvl = lerp(1060, 790, io(t, tf - 0.35, 1.1));
+    const lvl = lerp(905, 640, ez(t, from + 0.03, Math.max(0.6, tf + 0.1 - from)));
+    const HX = [200, 540, 880];
+    const house = (x: number, i: number) => (
+      <g key={i}>
+        <path d={`M ${x - 120} 880 V 700 L ${x} 590 L ${x + 120} 700 V 880 Z`} fill={C.wall} opacity={0.55} />
+        <path d={`M ${x - 140} 712 L ${x} 580 L ${x + 140} 712 Z`} fill={C.roofA} opacity={0.75} />
+        <rect x={x - 70} y={760} width={50} height={120} fill={C.ink} opacity={0.55} />
+        <rect x={x + 20} y={740} width={60} height={50} fill={C.ink} opacity={0.45} />
+        <Splats cx={x} cy={735} s={140} k={1} op={0.6} t={t + i} />
+        <path d={`M ${x - 120} 880 V 700 L ${x} 590 L ${x + 120} 700 V 880`} fill="none" stroke={C.white} strokeWidth={5}
+              strokeDasharray="14 10" opacity={0.9} />
+      </g>
+    );
     body = (
       <>
         <Bg a="#8fb0c8" b="#d9d4c3" />
-        <rect x={0} y={900} width={W} height={400} fill={C.soil} />
-        <rect x={0} y={1000} width={W} height={300} fill={C.perma} opacity={0.5} />
+        <rect x={0} y={lvl} width={W} height={Math.max(0, 884 - lvl)} fill={C.flood} opacity={0.35} />
+        <rect x={0} y={900} width={W} height={H - 900} fill={C.soil} />
+        <rect x={0} y={1000} width={W} height={H - 1000} fill={C.perma} opacity={0.5} />
         <rect x={0} y={880} width={W} height={24} fill={C.tundra} />
-        {[200, 540, 880].map((x, i) => (
-          <Splats key={i} cx={x} cy={745} s={150} k={1} op={0.85} t={t + i} />
-        ))}
-        <rect x={0} y={lvl} width={W} height={1300 - lvl} fill={C.flood} opacity={0.55} />
-        <line x1={0} y1={lvl} x2={W} y2={lvl} stroke="#d7ecf7" strokeWidth={4} />
+        {HX.map(house)}
+        <rect x={0} y={lvl} width={W} height={Math.max(0, 884 - lvl)} fill={C.flood} opacity={0.42} />
+        <line x1={0} y1={lvl} x2={W} y2={lvl} stroke="#eaf6fc" strokeWidth={6} />
       </>
     );
   } else if (id === 's3-b') {
@@ -542,7 +571,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
           <path d="M -74 -78 L 0 -130 L 74 -78 Z" fill={C.roofA} stroke={C.ink} strokeWidth={4} />
           <rect x={-18} y={-50} width={36} height={50} fill={C.ink} opacity={0.7} />
         </g>
-        <Label x={150} y={420} lines={['MPM PARTICLES']} k={mpm} size={52} color={C.cyan} />
+        <Label x={150} y={430} lines={['MPM PARTICLES']} k={mpm} size={52} color={C.cyan} />
       </>
     );
   } else if (id === 's4-a') {
@@ -565,7 +594,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           );
         })}
-        <Label x={225} y={900} lines={['CAPTURE']} k={lit} size={50} color={C.amber} anchor="middle" />
+        <Label x={290} y={900} lines={['CAPTURE']} k={lit} size={50} color={C.amber} anchor="middle" />
       </>
     );
   } else if (id === 's4-b') {
@@ -635,7 +664,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
             <path d="M -14 -6 V -20 A 14 14 0 0 1 14 -20 V -6" stroke={C.white} strokeWidth={8} fill="none" />
           </g>
         )}
-        <Label x={540} y={400} lines={['ENCODE']} k={enc} size={52} color={C.amber} anchor="middle" />
+        <Label x={540} y={440} lines={['ENCODE']} k={enc} size={52} color={C.amber} anchor="middle" />
       </>
     );
   } else if (id === 's5-a' || id === 's5-b' || id === 's6-a') {
@@ -661,7 +690,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
               <g transform="translate(360 1015) scale(0.6)"><Dial x={0} y={0} v={vw} col={C.amber} /></g>
             </Browser>
           </g>
-          <Label x={500} y={420} lines={['PRECOMPUTED', 'SCENARIOS']} k={pre} size={48} />
+          <Label x={400} y={430} lines={['PRECOMPUTED', 'SCENARIOS']} k={pre} size={48} />
         </>
       );
     } else {
@@ -688,8 +717,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
             <rect x={0} y={975} width={W} height={10} fill="#4d3b2d" />
             <Player hx={close ? 760 : 800} hy={close ? 1010 - 50 * lean : 1040} s={close ? 0.9 : 0.8} reach={reach} handTo={handTo} />
           </g>
-          {!close && <Label x={300} y={895} anchor="middle" lines={['FLOOD']} k={lflood} size={48} color={C.flood} />}
-          {!close && <Label x={530} y={895} anchor="middle" lines={['WARMING']} k={lwarm} size={48} color={C.amber} />}
+          {!close && <Label x={250} y={895} anchor="middle" lines={['FLOOD']} k={lflood} size={48} color={C.flood} />}
+          {!close && <Label x={560} y={895} anchor="middle" lines={['WARMING']} k={lwarm} size={48} color={C.amber} />}
         </>
       );
     }
@@ -698,6 +727,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
       {body}
+      <Tag />
     </svg>
   );
 };

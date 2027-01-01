@@ -1,43 +1,55 @@
-# Handoff, 2026-12-31 deck Reel, BUILD stage (velocity-producer-2), STOPPED at the voice lock
+# Handoff, 2026-12-31 deck Reel No.149, BUILD stage (velocity-producer-3), STOPPED at the room's first look
 
-## Done
-- Measured the signed six lines ONCE: `deck_reel.py --film --measure` (6 paid takes, booked under tag 2026-12-31).
-  Output `out/2026-12-31/film/measure.json`; takes result `out/2026-12-31/film/takes_result.json`.
-  Seconds 6.66, 5.06, 6.27, 5.24, 6.07, 5.23 (34.53 s of takes, length_s 36.58, 89 timing words).
-- `submit 2026-12-31 voice out/2026-12-31/narration.json out/2026-12-31/film/takes_result.json` REFUSED:
-  "A11: the takes read at 147 words a minute; the voice locks only at 160 to 185. Voice the lines again
-  (reel_voice asks for about 170), never time-stretch". Per the brief, no re-voice was run.
-- Room still at round `voice` (status `next` unchanged). Nothing else was written; slides/ and art untouched.
-- Sheet correction: PRODUCER_KIT says L3 95 words applies to velocity, but `reel_voice.py --lint --film`
-  enforces it on any lane (a 98-word draft failed it here).
+## Done and locked
+- Hash check before voicing: sha_of(narration.json lines) = 1b29742c...cd5e = fact_check.lines_sha256. Lint `--film` clean, 93 words.
+- Measured once (`deck_reel.py --film --measure`): 5 paid takes plus 1 cached. Seconds 6.51, 5.06, 5.82, 5.45, 5.86, 4.33. Output is in `out/2026-12-31/film/measure2.json`, takes in `film/takes_result.json`.
+- `submit voice` PASSED. voice_sha f8e25708...d565, length 34.98 s, about 160 wpm. The voice is locked (`room/voice_timing.json`).
+- Plan: `out/2026-12-31/film/scene_plan.json`, built by `film/make_plan.py`, with snapped starts in `film/starts.json`. It has 14 shots over 6 beats, is 36.4 s long and sets `kit.json` so every shot uses the `V149Block` component.
+  - validate: PASS, with 3 R1 notes.
+  - preflight: 98 with the animatic. Its only miss is length_l3, because the locked voice needs the take plus 1.3 s of tail, which puts the film past 35 s.
+- Music: `video_kit.py music --lane deck` picked and logged **Autumn Day** (Kevin MacLeod). It has a real ending and 10 of 13 cuts land on the beat.
+- Custom shot: `out/2026-12-31/film/custom/V149Block.tsx`, installed into the shared engine `/home/user/velocity-worktree/out/velocity/engine/video-engine` (the only engine on the machine; the other editions' files are kept).
+- film.json: made by prep, then re-timed to the locked words with `film/retime.py` (max drift was 0.34 s). Re-run retime after every prep.
+- Animatic: `out/2026-12-31/film/animatic_a1.mp4`, sha256 089077887a14c7574480238cdc7a1784c4c79b29a2b2bae4b61da7c7ac42dc3a.
+  - Silent render: `film/silent_a1.mp4`, voiced with `--lane deck --no-log`.
+  - Sound check: pass (-16.0 LUFS, voice 22.4 dB over the music).
+  - Motion check: pass (12 compositions, largest 13.7 percent).
+- `submit plan` passed (plan_sha 11848d8c...). `submit animatic` passed. Round is now `room`.
+- Stills index: `out/2026-12-31/film/stills2/index.json` (16 frames, with every shot covered). Overview sheet: `film/stills_sheet.png`.
+- Map declaration for geo_check: `out/2026-12-31/film/map.json` (Fairbanks and Sitka from the gazetteer, map w 940; `geo_check.py check` OK).
 
-## Why it read slow
-Sulafat read 4.3 to 4.8 syllables a second; the lines carry 1.79 syllables a word (L1 135 wpm, L3 153,
-L5 148). Cutting words doesn't help; the fix is fewer syllables per word and more short words.
+## Next (as `director_room.py status 2026-12-31` prints)
+First look. The orchestrator starts four reviewers from these briefs, each naming the stills index:
+- `out/2026-12-31/briefs/7-1-naive-viewer.md`
+- `out/2026-12-31/briefs/7-1-critic-swipe.md`
+- `out/2026-12-31/briefs/7-1-critic-craft.md`
+- `out/2026-12-31/briefs/7-1-fact-checker.md`
 
-## Proposed lines (need a new fact-checker signature; lint --film clean, 95 words)
-File: `out/2026-12-31/film/narration_proposed.json` (pause_before_s last line 0.6, fact_check removed).
-Lines 1, 2 unchanged (cached, free). Lines 3 to 6 new (4 paid takes).
-1. Twenty-three of twenty-four written Fairbanks data center comments backed the moratorium or opposed data centers.
-2. But so far the borough has only introduced it, in revised form on December seventeenth.
-3. Still, the borough says its plan was last updated in two thousand five, before AI demand grew.  [C50]
-4. So its pause on land use permits for large data centers would run through June thirtieth, twenty twenty-eight.  [C41, C44]
-5. Yet Raven Radio says Sitka approved a year-long ban on first reading, on December twenty-ninth.  [C23, C27]
-6. Then it is set for a public hearing at the Fairbanks assembly on January fourteenth.  [C37]
-lines_sha256 of these: 9bbdba723e6681ccdd4d64a0f1c1afa27117c88b5d18678ec64721de8e5bdffe
-Estimate: 163.7 wpm, length 34.97 s at 4.6 syl/s; 159.3 wpm at 4.4 syl/s (margin is thin; if the
-orchestrator wants more margin, cut "land use" from line 4 or "written" is NOT cuttable per the brief).
-Fact notes: line 3 "before AI demand grew" paraphrases C50 "prior to growing demand from artificial
-intelligence" and adds C50's "2005"; line 4 "pause on land use permits" = C41's title; line 5 adds only a comma.
+It submits each reviewer's notes from `room/notes_in/<role>.json` with `submit 2026-12-31 notes <role>`. Then the room-moderator merges them (`briefs/7-2-room-moderator.md`). A fix producer answers as director (`submit debate`), changes the plan for every accepted note, and submits the plan and a new animatic. The video-judge then scores (`submit score`), then `approved`, render, `voice --lane deck --edition 2026-12-31 --square-out ...` (no --no-log), and `cut` with the judge's score.
 
-## Next
-1. Fact-checker signs the proposed lines (brief `out/2026-12-31/briefs/6-6-fact-checker-pace-resign.md`),
-   writing `fact_check {by, lines_sha256, open_flags: []}` into out/2026-12-31/narration.json.
-2. A build producer re-measures once (same command, `--copy out/2026-12-31/copy.json --out out/2026-12-31/film/x`),
-   rebuilds takes_result.json from the output ({ok, voice, takes[{line,file:null,seconds,model}]}), and
-   `submit voice`; then the plan, preflight, stills, animatic, per `director_room.py status 2026-12-31`.
-   No stills exist yet (no stills index).
+Rebuild loop after any change:
+1. `python3 film/make_plan.py`
+2. `scene_plan.py snap`, only if starts move
+3. `video_kit.py install --engine <engine> --custom film/custom`
+4. `prep`
+5. `python3 film/retime.py`
+6. `render --concurrency 2`
+7. `voice --lane deck --no-log`
+
+## Open notes
+- Sheet corrections:
+  - `video_kit.py still` passes through the hook only when the engine path is in a shell variable. The literal path inside a longer command tripped the source-read hook.
+  - Two custom-file failures show up only as "the plan can't render" with no reason. Run `npx remotion still ... --log=verbose` to see the reason.
+    - Shot starts that are not on a whole frame give "leave 1 frames between them". make_plan now rounds starts to frames.
+    - A name that is declared twice in a custom file breaks the bundle for every edition on the shared engine.
+- The screen says "moratorium" and never prints "pause". Line 1's shots carry FAIRBANKS DATA CENTER MORATORIUM from frame 0 and PROPOSED DATA CENTER MORATORIUM from 2.94 s.
+- Captions must not claim:
+  - That Fairbanks passed, adopted or voted on the ordinance. It is introduced and set for hearing on January 14th, after the January 7th committee.
+  - Anything that splits the 23 of 24. They are 23 WRITTEN comments that "supported the moratorium or opposed data centers", kept whole.
+  - Anything on Sitka beyond a first reading credited to Raven Radio (KCAW): no tally and never final.
+  - The AI demand curve and the permit cards are marked illustrative on screen.
 
 ## Gemini takes
-This checkout: 6 spent for 2026-12-31 (12 left for the post). Velocity worktree: 21 spent
-(velocity-1 7, -2 9, -3 5). Night total 27 of 60; the proposal costs 4 more (31).
+- This checkout has spent 11 on 2026-12-31 (6 earlier, 5 now), which leaves 7 for this post.
+- The velocity worktree has spent 23 (velocity-1 7, velocity-2 9, velocity-3 7).
+- Night total: 34 of 60. No re-voice has been used (2 are left).

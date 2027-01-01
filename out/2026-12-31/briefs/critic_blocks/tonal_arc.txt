@@ -1,0 +1,9 @@
+TONAL ARC -- the CRAFT PLAN's line against each frame's mean L* at contact-sheet scale
+  declared: dark graphite on 01 with one lit block, the darkest on 02 (the plan view is almost all graphite and hatch), it lifts through the ice hachure of 03 and the haze of 04, the brightest on 05 (48 lit ice faces and a wider pool fill the lower half), mid on 06, the dark sheet on 07, and a calm dark close o
+  declared peak 05, declared darkest 02
+  measured: 01 27  02 17  03 18  04 21  05 30  06 16  07 18  08 21
+  brightest 05, darkest 06, span 14.0 L*
+  [PASS] peak: 05 measures L* 30.4, 1st of 8 by lightness
+  [PASS] darkest: 02 measures L* 16.8, 2nd of 8 by darkness
+  [WARN] plateau: 6 of 8 frames (02, 03, 04, 06, 07, 08) sit inside L* 16.4 to 21.1, one tone with 01, 05 standing out. Move at least 1 of them clear of that band, toward the arc the line declares
+VERDICT: WARN, 1 warn(s). A census for the flow critic and the craft cycle; it never fails a run.

@@ -1,0 +1,204 @@
+{
+ "moderator": "room-moderator",
+ "director": "velocity-producer",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1",
+    "naive-viewer:n9"
+   ],
+   "response": "accept",
+   "change": "s9 kicker now reads WOULD RUN THROUGH. The volume starts at a post marked IF ADOPTED at the January 14th hearing, not at NOW, and its front face stops at the JUNE 30TH, 2028 end post. The end date label is kept."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2",
+    "critic-craft:c18"
+   ],
+   "response": "accept",
+   "change": "DEC 29TH is off the bar. It now sits inside the Sitka stamp, FIRST READING DEC 29TH, in new shot s11b. The KCAW credit appears once, as RAVEN RADIO (KCAW), in s10 and stays to the end of s10. The full 12-month span of the bar is drawn in one dashed style, and all 13 ticks are one height. The lbl-ord2 label (SITKA ORD 26-32) is removed, so the wrong carries_words goes with it."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "response": "accept",
+   "change": "From frame 0 the header reads PROPOSED FAIRBANKS DATA CENTER MORATORIUM, on two 48 px lines. The last frame now shows PUBLIC HEARING JAN 14TH over the same block, so no unqualified moratorium title is left on the loop frame."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f5",
+    "naive-viewer:n2"
+   ],
+   "response": "accept",
+   "change": "hook_question now reads \"23 of 24 written comments backed it or opposed data centers, so what happens next to the Fairbanks pause?\", which keeps C48 whole. The landing object is no longer a cube. It is the white ordinance page, a flat slab with a red band (the same page stamped in s4 and carried in s12), so nobody can count 25 comments."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f4"
+   ],
+   "response": "accept",
+   "change": "The Sitka objective in s10, s11 and s11b reads \"Hold off new data centers for a year\". The screen does not change."
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n4",
+    "critic-swipe:s1"
+   ],
+   "response": "counter",
+   "change": "I checked the rule first. VELOCITY_FILM_CRAFT item 6 requires the ILLUSTRATION tag at least 48 px tall, and item 7 requires illustrative work to be labelled. Every shot in this film is drawn illustration, including the shots that carry real numbers: cubes, map, page, tiles, binder and rulers. So the tag stays on every shot, at the kit size of 48 px. It is no longer the biggest text on frame 0, because 23 OF 24 is now 180 px from frame 0. The curve also keeps its own ILLUSTRATIVE, NOT DATA label, now 48 px in #C9D4DA. The separate grey ILLUSTRATIVE in s8 is cut because the global tag already covers that shot."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "naive-viewer:n1"
+   ],
+   "response": "accept",
+   "change": "23 OF 24 is now 180 px from frame 0, with WRITTEN COMMENTS at 48 px. It holds unchanged through s2 (to 3.6 s) and stays, without the header, through s3 (to 7.27 s)."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-craft:c11"
+   ],
+   "response": "accept",
+   "change": "The dashed cube and the calendar strip with its white tile are gone from s1. Frame 0 is now the header, the count and the block of 24 only."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c10",
+    "critic-swipe:s10",
+    "naive-viewer:n12"
+   ],
+   "response": "accept",
+   "change": "The settle back is cut. s13 pushes in to the opening framing, arrives on \"fourteenth\", and then holds with no camera move. The landed page and PUBLIC HEARING JAN 14TH stay to the last frame. The loop comes from the block of 24, which sits in the same framing as frame 0. The hold field now counts from \"fourteenth\": 1.8 s. naive-viewer n12 (what a pause changes) asks for new words. Answering it needs a new voice, so the picture answers it instead: s8 shows large permits stopping at the bar."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c6",
+    "critic-craft:c7",
+    "naive-viewer:n11"
+   ],
+   "response": "accept",
+   "change": "COMMITTEE OF THE WHOLE / JAN 7TH and AFTER COMMITTEE ON JAN 7TH are both removed. s12 carries only FAIRBANKS. JAN 14TH at 150 px is the largest text in s13. It rises on \"January\" and the page lands on \"fourteenth\"."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "response": "accept",
+   "change": "(Also answers the tag part of critic-craft c17 and the headline part of critic-swipe s1, filed under items 22 and 6.) Every mono kicker and label is 48 px or more, enforced in code by Kicker and Head with a floor of 48. Day-of-week headers and small page print are removed rather than enlarged. The s8 ILLUSTRATIVE is removed (see n4). The s7b disclosure is 48 px #C9D4DA on a dark ground, about 10:1."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "response": "accept",
+   "change": "The FAIRBANKS map label is now anchored at its right end, left of the pin, so it ends near x 655, well inside x 900."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9",
+    "critic-craft:c8",
+    "naive-viewer:n5"
+   ],
+   "response": "accept",
+   "change": "s5 is now the 29-tile strip only. The green station tiles, the JAN 14TH tile and label, and the dashed square are gone. Tiles up to today are solid, the rest are dashed outlines, and only the 17 tile rises."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c15",
+    "naive-viewer:n7",
+    "naive-viewer:n6",
+    "critic-craft:c16"
+   ],
+   "response": "accept",
+   "change": "The LAST UPDATED tab now unfolds from zero width and shows nothing before the word, so the PD fragment is gone. It is 50 px, inside x 790. THE BOROUGH'S OWN PLAN header is cut. One year ruler now carries s7 and s7b: s7 is close on its 2005 end and s7b pulls back along the same ruler to its full length, labelled 2005 and NOW, with the curve starting well after 2005. naive-viewer n6 (what \"Still\" pushes against) asks for new words. The voice is locked, so the binder lifting against its dust carries it."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c12"
+   ],
+   "response": "accept",
+   "change": "s2 now starts at 1.51 s, on a beat. The pin falls about 420 px over 0.5 s and lands on \"fairbanks\" at 2.01 s. After the landing, the ring spreads over the Interior and the push follows it."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c13"
+   ],
+   "response": "accept",
+   "change": "Each of the seven appearances has its own objective and obstacle, fitted to its verb. Examples: s4 \"Put the rule formally in front of its Assembly\" / \"Introduction is not a vote\". s8 \"Stop large data center permits while it writes rules\" / \"The bar has to let every smaller permit through\". s13 \"Open its ordinance to the public in person\" / \"The hearing comes before any vote to adopt\"."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7",
+    "naive-viewer:n10"
+   ],
+   "response": "counter",
+   "change": "The beat summaries are rewritten so each link says what it really is. b4 to b5 is BUT, a contrast: Sitka has already voted on first reading, while Fairbanks has only introduced its rule. New shot s11b stages it with the two pages side by side, Fairbanks stamped INTRODUCED and Sitka stamped FIRST READING DEC 29TH. b5 to b6 keeps the THEREFORE label only because the locked word \"Then\" needs it. The summary now calls it a step in sequence, not a cause. Sitka did not cause the Fairbanks hearing, and that link can't be made causal without changing the locked voice. Who Raven Radio is now shows on screen as RAVEN RADIO (KCAW). \"Yet\" and \"Then\" are locked words."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3",
+    "critic-craft:c4",
+    "critic-swipe:s6",
+    "naive-viewer:n3"
+   ],
+   "response": "accept",
+   "change": "The s3 headlines are cut. Per the director, the screen never says \"backed the pause\" or \"supported the moratorium\" without \"or opposed data centers\", so s3 carries only 23 OF 24 WRITTEN COMMENTS. A structural change lands inside 4 to 8 s: on \"opposed\" (5.03 s) the 23 tiles close ranks into one block and the birch tile is left outside it. That follows the unpacking of the block on \"backed\". Headlines elsewhere now add a date, a place or a scale instead of repeating the line."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c5",
+    "critic-swipe:s9"
+   ],
+   "response": "accept",
+   "change": "The shoot now uses real overhead and wide angles. s3, s5 and s11b are straight overhead. s9 is a high, wide dimetric shot of a month floor. s7b is a wide pull back. The second map, s10, is a close tilt down the Southeast coast instead of a second state view."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s8"
+   ],
+   "response": "accept",
+   "change": "s11 is split at 27.43 s (a downbeat). s11 is the dashed bar (1.44 s) and s11b is the overhead stamp shot (3.36 s)."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c14"
+   ],
+   "response": "accept",
+   "change": "The tab reads REVISED, 48 px, vertical, in the s4 margin."
+  },
+  {
+   "note_ids": [
+    "critic-craft:c17",
+    "naive-viewer:n8"
+   ],
+   "response": "accept",
+   "change": "The large cards are now white, raised 14 px with a deeper shadow, and carry a rack mark. The red bar swings down across the slot mouth at a set height: the large cards queue against it and the small grey cards pass under it."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4"
+   ],
+   "response": "accept",
+   "change": "hook_question is now a question l1 opens: what happens next to the pause after that record. hook_answered_at_s is 34.524, the word \"fourteenth\", where the page lands on the hearing tile."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5"
+   ],
+   "response": "reject",
+   "reason": "No words in the first 3 s can change, because the voice is locked. On screen, the stake is already there from frame 0 in PROPOSED FAIRBANKS DATA CENTER MORATORIUM, and the director asked for fewer words on screen. A third block of text in the hook would compete with 23 OF 24. PERMITS and LARGE DATA CENTERS land on their own words in s8."
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s11"
+   ],
+   "response": "reject",
+   "reason": "Trimmed from 36.4 s to 36.3 s, which is as far as the gates allow. The last take runs 30.65 to 34.98 s, and the voice tool needs the take plus 0.30 s plus 1.0 s of tail before the film ends. That is 36.28 s, which rounds up to 36.3 s on a whole frame. Below that, `voice` refuses. L1 (at most 2.0 s after the last word) is met at 1.32 s. length_l3 stays lost, 2 points, 1.3 s over 35 s. Only a new, shorter voice fixes it, and the brief says no new takes."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Round 2, director velocity-producer (fix), answering the room-moderator merge of 46 notes in 25 items. Every A and B item is fixed in the picture or the plan: 23 OF 24 at 180 px from frame 0 through 3.6 s, PROPOSED in the header, the pause shown as IF ADOPTED to JUNE 30TH, 2028, Sitka only dated on its FIRST READING DEC 29TH stamp, the KCAW credit through s10, JAN 7TH gone, JAN 14TH the largest text, and every word 48 px or more. The landing object is now the ordinance page, not a 25th cube. The loop comes from the block of 24 held in the opening framing. The ILLUSTRATION tag stays on every shot because every shot is drawn illustration (counter to n4). Rejected: the stake words in the first 3 s (locked voice; the header already carries the stake) and L3 (36.3 s is the gate minimum for this voice). Asks for new spoken words are answered in the picture: the voice, its words and its lock are unchanged, with no re-voice and no new takes. Plan goes from 14 to 15 shots (s11 split), length from 36.4 to 36.3 s."
+}

@@ -5,8 +5,8 @@ ROOT = '/home/user/velocity-worktree'
 vt = json.load(open(f'{ROOT}/out/{E}/room/voice_timing.json'))
 nar = json.load(open(f'{ROOT}/out/velocity/{E}/narration.json'))
 words = vt['words']
-LEN = 35.7
-LSTART = [0.056, 5.556, 11.236, 17.05, 23.49, 29.34]
+LEN = 35.6
+LSTART = [0.056, 5.556, 11.236, 17.05, 23.49, 29.31]
 
 
 def wt(line, word, occ=1):
@@ -58,11 +58,11 @@ def shot(sid, line, start, purpose, sees, adds, who, verb, pw, angle, move, moti
 
 
 shot('s1-a', 1, 0.0, 'Puts the ten page paper on top of the river city it rebuilds.',
-     'A stack of paper pages lying over an overhead drawing of a river city, the pages fanning open one by one.',
-     'The paper physically covers the city, so the document and the place are one object.',
+     'From frame 0, an overhead river city in full color with a small ten page paper lying on its middle and 10 PAGES up in big amber type, the pages fanning open on the word.',
+     'The paper lies on the city it rebuilds, so the document and the place are one picture, and the number is up before the thumb decides.',
      'paper stack', 'fans its pages open', 'pages', 'close', 'hold with breath', 'The pages are the first number.',
      'The top page lifts off and carries the eye down to the city.', 'cut on action', 'In ten pages',
-     'medium close', props=[lbl('lbl-pages', 'ten pages', '10 PAGES', wt(1, 'ten') + 0.05)],
+     'medium close', props=[lbl('lbl-pages', 'ten pages', '10 PAGES', 0.0)],
      sound=[snd('paper flutter as the pages fan', round(wt(1, 'pages') + 0.05, 3), 'The pages fanning are the count.', 'paper', -24)])
 shot('s1-b', 1, 1.26, 'Shows the stake, a river city where the water is rising.',
      'Overhead, a silty river bend beside a small grid of houses, the river swelling over its low banks.',
@@ -98,8 +98,8 @@ shot('s2-c', 2, 9.45, 'Shows what a Gaussian splat is, soft colored blobs that a
      'The blob roof stays as water rises into frame.', 'cut', 'a cloud of Gaussian splats',
      'extreme close')
 shot('s3-a', 3, 11.34, 'Shows the obstacle, water passes through the splat city as if it were a ghost.',
-     'A side cut of splat houses on the bank, a water line rising straight through them without a ripple.',
-     'Nothing in the picture moves or floats when the water reaches it.',
+     'A side cut of three plain gabled houses drawn in soft splats with dashed outlines, and a bright water line rising from the ground straight up through their walls to the roofs without a ripple.',
+     'The houses stay whole and unmoved inside the water, so the picture plainly has no physics, readable with the sound off.',
      'water line', 'rises through the houses without a ripple', 'flood', 'medium', 'hold with breath', 'Letting the wrongness read.',
      'The water freezes mid rise as a second panel slides beside it.', 'cut', "But a picture can't flood",
      'medium')
@@ -165,17 +165,42 @@ shot('s6-a', 6, 29.61, 'Shows the player reading the result, her question about 
              'obstacle': 'The water keeps moving with the dials.', 'entrance': 'E1',
              'entrance_why': 'She is still at the screen from the last desk shot.'}])
 shot('s6-b', 6, 30.87, 'Pays off the game, routes to key destinations go green or red as the water moves.',
-     'Overhead, the river city with small destination markers, route lines tracing green to most and one turning red under water.',
+     'Overhead, the river city with small destination markers, route lines tracing green to most and one turning red under water, then the water drains and the ten pages settle back onto the city with 10 PAGES up, the first frame again.',
      'One route is cut off while the others hold, the answer the player came for.',
      'routes', 'trace to the destinations and one turns red', 'reachable', 'overhead', 'hold with breath',
      'The answer needs a still eye, then the water settles back.',
      'The pages settle back over the city, the first frame again.', 'hard cut, end', 'key destinations still reachable',
-     'wide', hold='payoff, the reachable and cut off routes held 2.5 seconds',
+     'wide', hold='payoff, the reachable and cut off routes held still 2.5 seconds from reachable before the loop move',
      props=[lbl('lbl-dest', 'key destinations', None, None),
             lbl('lbl-cut', 'reachable', 'CUT OFF', round(wt(6, 'dials') + 0.05, 3))],
      sound=[snd('chime as the routes resolve', round(wt(6, 'reachable') + 0.05, 3), 'The payoff is the answer to the question.', 'chime', -24)])
 
-# durations and line grouping
+# snap every cut onto the track's beat grid (the real-ending cut of the bed sets the grid), keeping
+# each cut after the previous shot's peak and at least 0.2 s before its own peak
+import os as _os
+_MF = f'{ROOT}/out/velocity/{E}/build/music.json'
+if _os.path.exists(_MF):
+    _m = json.load(open(_MF))
+    _beats = _m.get('beats') or []
+    _down = set(_m.get('downbeats') or [])
+    for i in range(1, len(S)):
+        st = S[i]['start_s']
+        lo = S[i - 1]['action']['peak_s'] + 0.2
+        hi = S[i]['action']['peak_s'] - 0.2
+        cands = [bt for bt in _beats if lo <= bt <= hi]
+        if S[i]['shot_id'] == 's5-a':   # the player is on screen as the voice names her
+            cands = [bt for bt in cands if bt <= wt(5, 'player')] or cands
+        if S[i]['shot_id'] == 's4-c':   # a short capture shot, so lengths vary inside every 10 s window
+            cands = [bt for bt in cands if bt <= wt(4, 'then')] or cands
+        if cands:
+            S[i]['start_s'] = min(cands, key=lambda bt: (abs(bt - st) - (0.1 if bt in _down else 0)))
+# durations and line grouping (every cut on a whole frame)
+for s in S:
+    s['start_s'] = round(round(s['start_s'] * 30) / 30, 3)
+NUDGE = {'s3-b': 1}   # one frame, so the short shots are under half the longest in every 10 s window
+for s in S:
+    if s['shot_id'] in NUDGE:
+        s['start_s'] = round((round(s['start_s'] * 30) + NUDGE[s['shot_id']]) / 30, 3)
 for i, s in enumerate(S):
     end = S[i + 1]['start_s'] if i + 1 < len(S) else LEN
     s['duration_s'] = round(end - s['start_s'], 3)
@@ -205,7 +230,7 @@ plan = {
              {'cast_id': 'reader', 'role': 'the player', 'named_in_line': 'l5', 'named_words': 'player'}],
     'key_idea_metaphors': {'candidates': ['a paper laid over the city it rebuilds', 'a ghost town water passes through',
                                           'a sealed box for knowledge'], 'chosen': 'a ghost town water passes through'},
-    'notes': 'Weighed three pictures for the key idea. No town is named or mapped: the city is drawn generic and tagged ILLUSTRATION, and no map is used.',
+    'notes': 'Weighed three pictures for the key idea and chose the ghost town water passes through, because it shows the turn of the story (the picture has no physics) in one image, where the paper and the sealed box only label parts. No town is named or mapped: the city is drawn generic and tagged ILLUSTRATION, and no map is used. The kit tag chip is hidden and V2Film draws ILLUSTRATION at 50 px on every frame, because the kit chip letters measure about 16 px.',
     'beats': beats,
     'music': {'track_id': 'tbd', 'in_at_frame': 0, 'ending': 'The track\'s real ending lands on the last frame.', 'edits_on_downbeats': True},
     'ending': {'last_line_id': 'l6', 'loops_to_frame_0': 'The paper pages settle back over the river city, the first frame again.'},
@@ -252,7 +277,7 @@ kit = {
                             {'actor': 'p', 'gesture': 'lean', 'at': {'line': 'l6', 'word': 'learns'}}]},
     },
     'shots': {},
-    'captions': True, 'tag': 'ILLUSTRATION',
+    'captions': True, 'tag': '',
     'grade': {'warmth': 0.05, 'vignette': 0.45, 'grain': 0.05, 'bloom': 0.35},
 }
 for s in S:

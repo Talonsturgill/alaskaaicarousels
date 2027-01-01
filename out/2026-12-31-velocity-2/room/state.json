@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-31-velocity-2",
  "lane": "velocity",
- "round": "plan",
+ "round": "render",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
  "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+  "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+  "at": "2027-01-01T07:57:10Z"
+ },
  "final": {},
  "history": [
   {
@@ -96,6 +104,18 @@
    "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
    "seconds": 34.08,
    "notes": []
+  },
+  {
+   "at": "2027-01-01T07:54:07Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+   "scored_notes": 0
+  },
+  {
+   "at": "2027-01-01T07:57:10Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
   }
  ],
  "review_round": 1,
@@ -141,7 +161,7 @@
  "panel": "judge",
  "deadline_utc": "2027-01-01T09:48:47Z",
  "voice_lines": 6,
- "animatic_plan_sha": "928d6b4d27824530b5c94061b0c35c080c225528e1bd01eefa58a6b5de20874d",
+ "animatic_plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
  "panel_done": false,
  "best_plan_total": null,
  "revoices": 1

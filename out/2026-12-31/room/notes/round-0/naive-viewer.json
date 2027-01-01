@@ -1,0 +1,115 @@
+{
+ "agent": "naive-viewer",
+ "premortem": "I scrolled away at second 15 because the voice said 'Still, the borough says its plan was last updated in two thousand five' over a shelf of books, and I could not tell what an old plan had to do with the pause or why 'Still' and then 'So' were linking them. Before that I was following the 23 of 24 count.",
+ "understood": "Fairbanks is weighing a pause on permits for large data centers that would run until mid-2028, almost every written comment backs it, Sitka has already given a one year ban its first reading, and the public hearing is January 14th.",
+ "notes": [
+  {
+   "id": "n1",
+   "agent": "naive-viewer",
+   "rubric": "hook_test",
+   "where": "s1 0.0-1.8s",
+   "premortem": "I almost scrolled before the number showed up",
+   "evidence": "f0000.png at 0.0s is a pale blue block of cubes with one tan cube, a white cube off to the left and a dashed empty cube floating above, under the line 'FAIRBANKS DATA CENTER MORATORIUM'. 23 OF 24 only lands at 1.9s (f0056.png).",
+   "note": "For almost two seconds with the sound off I had toy blocks and a title. Nothing told me what the blocks were counting."
+  },
+  {
+   "id": "n2",
+   "agent": "naive-viewer",
+   "rubric": "D2",
+   "where": "s1 0.0s and s6 35.0s",
+   "premortem": "I never found the 25th cube",
+   "evidence": "f0000.png: the stack is 3 by 4 by 2, which is 24 cubes, one of them tan. Outside it sit a solid white cube and a dashed outline cube. In f1049.png at 35.0s the white cube has turned into two stacked white cubes and the dashed cube is gone. Nothing on screen or in the voice labels either of them.",
+   "note": "I got the tan cube as the one comment that didn't back the pause, but only after 23 OF 24 came up. The white cube and the dashed cube don't mean anything to me without an explanation. Is it a 25th comment, the hearing, me? Then it changes at the end and I still didn't know what changed."
+  },
+  {
+   "id": "n3",
+   "agent": "naive-viewer",
+   "rubric": "P2",
+   "where": "s1 0.0-5.5s",
+   "premortem": "I wasn't sure 'pause' and 'moratorium' were the same thing",
+   "evidence": "The voice says 'backed the pause or opposed data centers'. The screen says 'SUPPORTED THE MORATORIUM / OR OPPOSED DATA CENTERS' (f0164.png at 5.5s) and 'PROPOSED DATA CENTER MORATORIUM' (f0101.png at 3.4s).",
+   "note": "I hear one word and read another. It took me a beat to decide they were the same policy."
+  },
+  {
+   "id": "n4",
+   "agent": "naive-viewer",
+   "rubric": "FACT",
+   "where": "all shots",
+   "premortem": "the label made me doubt the numbers",
+   "evidence": "An orange 'ILLUSTRATION' badge sits top right on every one of the 16 frames, including 23 OF 24 (f0056.png), DEC 17TH (f0368.png), 2005 (f0503.png), JUNE 30TH, 2028 (f0709.png) and JAN 14TH (f1049.png). Only f0550.png adds 'ILLUSTRATIVE, NOT DATA', and f0615.png adds 'ILLUSTRATIVE'.",
+   "note": "If the numbers are labelled illustration too, I honestly couldn't tell which of them were real and which were made up for the picture."
+  },
+  {
+   "id": "n5",
+   "agent": "naive-viewer",
+   "rubric": "D2",
+   "where": "s2 12.3s",
+   "premortem": "the calendar half read",
+   "evidence": "f0368.png: 'INTRODUCED DEC 17TH', with a Thu-to-Wed grid where 17 is lit, two cells further down the first column are green with no label, and a white 14 sits below the grid next to 'JAN 14TH HEARING'. The voice is saying 'seventeenth.'",
+   "note": "I got 'introduced on the 17th, hearing on the 14th'. I didn't know what the two green squares were. The hearing is on screen here but the voice doesn't get to it for another 22 seconds, so when it finally said January fourteenth it felt like a repeat, not a payoff."
+  },
+  {
+   "id": "n6",
+   "agent": "naive-viewer",
+   "rubric": "P4",
+   "where": "s3 15.0-19.5s",
+   "premortem": "this is where I stopped caring",
+   "evidence": "Voice: 'Still, the borough says its plan was last updated in two thousand five, before AI demand grew.' Pictures: a bookshelf with 'COMPREHENSIVE PLAN' on one spine (f0452.png), then '2005' over a timeline (f0503.png), then an 'AI DEMAND' curve marked 'ILLUSTRATIVE, NOT DATA' (f0550.png).",
+   "note": "I couldn't tell what 'Still' was pushing back against, or whether the old plan is the reason for the pause. The curve says it isn't data, so it gave me nothing to go on. Three pictures in a row that I couldn't connect to my life."
+  },
+  {
+   "id": "n7",
+   "agent": "naive-viewer",
+   "rubric": "T5",
+   "where": "s3 15.0s",
+   "premortem": "a stray tab",
+   "evidence": "f0452.png: a small white tab with the letters 'PD' is cut off by the book to its right, at about x 600-720, y 670-725.",
+   "note": "It looks like a cut-off label. I tried to read it and couldn't."
+  },
+  {
+   "id": "n8",
+   "agent": "naive-viewer",
+   "rubric": "D2",
+   "where": "s4 20.5s",
+   "premortem": "the red bar",
+   "evidence": "f0615.png: 'PERMITS / LARGE DATA CENTERS ONLY' above a row of small white server boxes, one tall red bar and a big dark block. The voice is saying 'data centers would'.",
+   "note": "I guessed the dark block was the large data center. I didn't know what the red bar was, or how large counts as large. I also didn't know if any of this is headed for Fairbanks."
+  },
+  {
+   "id": "n9",
+   "agent": "naive-viewer",
+   "rubric": "T4",
+   "where": "s4 23.6s",
+   "premortem": "the bar runs past its own end date",
+   "evidence": "f0709.png: 'IN EFFECT THROUGH JUNE 30TH, 2028'. The white end line is at about x 817, but the blue bar's front face and its side keep going to about x 877. The axis has NOW and 2028 under it.",
+   "note": "The pause looks like it lasts past the line that marks its end."
+  },
+  {
+   "id": "n10",
+   "agent": "naive-viewer",
+   "rubric": "P2",
+   "where": "s5 25.9-31.0s",
+   "premortem": "who is Raven Radio and why are we in Sitka",
+   "evidence": "Voice: 'Yet Raven Radio says Sitka approved a one year ban on its first reading'. On screen: a map with a Sitka pin and 'PER RAVEN RADIO, KCAW' (f0776.png), then 'SITKA ORD 26-32 / ONE YEAR BAN / FIRST READING' (f0895.png).",
+   "note": "I don't know Raven Radio or KCAW. 'Yet' made me expect Sitka to be the opposite of Fairbanks, but it's doing the same thing. The map helped me see it's a different town. 'Ord 26-32' and 'first reading' are council words that I skipped over."
+  },
+  {
+   "id": "n11",
+   "agent": "naive-viewer",
+   "rubric": "P2",
+   "where": "s6 32.5s",
+   "premortem": "a date the voice never mentions",
+   "evidence": "f0974.png: 'COMMITTEE OF THE WHOLE FIRST / JAN 7TH', with a timeline from JAN 7TH to JAN 14TH. f1049.png adds 'AFTER COMMITTEE ON JAN 7TH'. The voice only ever says January fourteenth.",
+   "note": "Right at the end I'm handed a second date and the phrase 'committee of the whole', and no one explains either. I couldn't tell if January 7th was the one I should show up for."
+  },
+  {
+   "id": "n12",
+   "agent": "naive-viewer",
+   "rubric": "hook_test",
+   "where": "s6 35.0-36.4s",
+   "premortem": "it ended without telling me why I should care",
+   "evidence": "The last frame (f1091.png at 36.4s) is the opening cube block again, no caption and no number. The last line is 'Then the Fairbanks pause is set for a public hearing on January fourteenth.'",
+   "note": "The film told me what the pictures mostly couldn't: a real date and a real count. But I live in Fairbanks and I still don't know what a data center, or a pause on one, would change for me. The closing cubes take me back to the puzzle from the opening with nothing new."
+  }
+ ]
+}

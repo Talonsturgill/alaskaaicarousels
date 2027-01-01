@@ -1,0 +1,100 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ALASKA.AI",
+      "07 / 08",
+      "FAIRBANKS NORTH STAR BOROUGH",
+      "Ordinance 2026-42,",
+      "on one sheet.",
+      "THRESHOLD", "5 MW or more of peak electrical demand",
+      "FLOOR AREA", "more than 40,000 square feet, gross",
+      "RUNS THROUGH", "June 30th, 2028",
+      "STUDY", "due within ten months of taking effect",
+      "ZONING TODAY", "allowed only in GU-1 and GU-5",
+      "SPONSORS", "Mayor Hopkins,", "Assemblymember Armstrong",
+      "PLANNING COMMISSION", "11 to 0 to recommend approval",
+      "WRITTEN COMMENTS", "23 of 24 supported the moratorium", "or opposed data centers",
+      "COMMITTEE", "January 7th, item 4c",
+      "PUBLIC HEARING", "January 14th",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the title-block sheet, a bordered #132433 rectangle", "where": "x 72-1008, y 372-1023", "why": "The CRAFT PLAN calls for a lifted card with a lit top edge and a soft drop shadow. In tiles r1c1, r1c2 and r3c1 the border is one even 2.5 px grey stroke on all four sides with no 1.5 px lit top edge (#2A4258). Below the bottom edge (tile r3c1, y 1023-1060) there's no visible shadow, #06101A at 0.5, falling onto the pool. It reads as a flat panel laid on the ground, which is exactly the look the risk flag warned about."},
+      "c": {"ok": false, "where": "x 660-1080, y 1040-1290", "why": "The strip renders in the left and centre of the band, with top and front faces, the raised snow JANUARY 14TH tile and the 25th cube a hair above it, so the 4a promise is partly kept. But the pool to the right of the cube (tile r3c2) is a region about 420 x 250 px with only a radial gradient and no event in it. It sits outside any quiet zone the dossier reserves (that zone is the sheet's right margin, x 880-984, y 372-1010). The sheet's shadow, the other 4a event, isn't visible."},
+      "d": {"ok": true, "where": "all six tiles, x 0-1080, y 0-1350", "why": "At native size I read all six tiles. Type is crisp, the hairlines are clean single pixels, the pool gradient has grain and no banding, and the tile and cube edges are clean with no stair-stepping, no seams and no reserve halo."}
+    },
+    "checklist_results": [
+      {"item": "ten rows, no colon anywhere on the frame", "pass": true},
+      {"item": "every value matches its claim verbatim in sense; C48's OR whole", "pass": true},
+      {"item": "the PUBLIC HEARING row is the last and the brightest", "pass": false},
+      {"item": "the sheet casts onto the bench; the strip under it is modelled", "pass": false},
+      {"item": "permit red only on the two threshold rules", "pass": true},
+      {"item": "no value soft-wraps (SPONSORS is the authored two-line break after the comma the risk flag allows)", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "sheet edges, x 72-1008, y 372-1023", "problem": "The sheet has no lit top edge and no drop shadow, so the card isn't lifted and the frame reads as a table on bare ground (frame cause b).", "fix": "In the slide-07 canvas, before drawing the card, draw its shadow: ctx.shadowColor '#06101A', shadowBlur 40 (20 design px at 2x), shadowOffsetY 16, globalAlpha 0.5, fillRect on the card rect. Then stroke a 1.5 px #2A4258 line along the top edge at y 372 and add a faint 1 px lit strip down the left edge. Draw the card before the strip's back tiles so its lower edge occludes them, as the depth plan says."},
+      {"severity": "major", "where": "PUBLIC HEARING row, x 72-1008, y 950-1010", "problem": "The focal row doesn't separate from the others. 'January 14th' is #F4F8FF against #E8EEF1 on every other value, which can't be told apart at 100 percent or in the thumb. Only the 2 px rule and the label's colour change, so the eye stops at the headline and the white cube instead of the last row.", "fix": "Set the PUBLIC HEARING value to Fraunces wght 560 at 36 px. Give the row a #1C2E3E background fill, widen the snow rule at x 80 to 3.5 px to match the red rules, and drop the other values to #DCE4E8."},
+      {"severity": "major", "where": "lower right pool, x 660-1080, y 1040-1290", "problem": "An eventless band of about 420 x 250 px to the right of the JANUARY 14TH tile (frame cause c).", "fix": "Move the strip's JAN 14TH end right and down so the raised tile sits at about x 760, y 1130, directly under the right half of the sheet (the value column). Let the strip enter from the lower left edge so it spans x 0-800. Centre the lit pool at (700, 1140), and let the sheet's shadow fall across it."},
+      {"severity": "polish", "where": "strip, x 0-640, y 1140-1260", "problem": "The strip rises about 8 degrees to the right with a steep top-face skew. That isn't the akordmodel 2:1 dimetric (axis at 26.565 degrees) the dossier names, so the tiles look like cards pasted onto a slope, and no side faces or contact shadows read.", "fix": "Project the strip with akordmodel's dimetric projector at yaw 45 and draw all three faces (lit top #BFEAF2 tint on station tiles, lee #4F8FA0 sides darkened for graphite tiles). Add a 4 px contact shadow at 0.5 under each tile."},
+      {"severity": "polish", "where": "JAN 7TH station tile, about x 155-225, y 1170-1215", "problem": "The station tile is spruce green #2F5E55, but the palette gives station tiles #22364A, so it reads as an unexplained accent.", "fix": "Set station tiles to #22364A with 0.3 u height and a lit top #2A4258, or keep the spruce only if 05 and 08 use it too."}
+    ],
+    "strengths": [
+      "The sheet's type is clean, with a crisp mono label column and Fraunces values; every value is exact to its claim and the C48 OR is whole",
+      "The two permit-red leading rules tie back to the 03 walls, and no other red appears",
+      "The headline breaks 'Ordinance 2026-42,' / 'on one sheet.' are balanced and sit at the sense boundary",
+      "The 25th cube hovers a hair over the raised snow tile, a legible state change toward 08"
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ALASKA.AI",
+      "08 / 08",
+      "One date",
+      "on this calendar",
+      "is for the public.",
+      "The public hearing on Ordinance 2026-42",
+      "is January 14th.",
+      "SAVE THIS FOR JANUARY 14TH",
+      "ALASKA.AI",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "wordmark ALASKA.AI with the Polaris close mark, lower right, x 800-984, baseline 1250", "rendered": "a second 'ALASKA.AI' with a 40 px Polaris at lower LEFT, x 96-300, baseline about 1222, plus the usual top-left wordmark", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the 24-cube block (23 ice, 1 birch)", "where": "x 378-743, y 797-1087", "why": "This is GPU PBR with bevelled cubes, lit tops, lee faces darker than the key side, a birch cube with lenticels, and a contact shadow and cast shadow on the lit pool (tiles r2c2, r3c1 and r3c2). It's the best-modelled thing on the frame."},
+      "c": {"ok": false, "where": "x 0-1080, y 1040-1350", "why": "4a promises three-face lit tiles receding to the lower LEFT. In tile r3c2 the strip runs to the lower RIGHT, and its tiles are near-black #14233A with no lit top faces, barely separated from the pool. The lower left, x 0-370, y 1000-1300 (tile r3c1), is an eventless dark field holding only the misplaced wordmark. The pool grade from #22364A is present."},
+      "d": {"ok": true, "where": "all six tiles, x 0-1080, y 0-1350", "why": "At native size I read all six tiles. Cube bevels and edges are smooth with no aliasing, the pool has no visible banding, there's no upscale blur on the akthree output, and there's no seam or reserve edge around the type."}
+    },
+    "checklist_results": [
+      {"item": "headline in exactly three lines at the authored breaks; no line ends on a function word", "pass": true},
+      {"item": "one ask only, and no 'sources in comments' anywhere", "pass": true},
+      {"item": "the 25th cube has landed on the JANUARY 14TH tile with a contact shadow", "pass": true},
+      {"item": "the camera is from the other side (yaw -45) and wider than 01 (01 not opened this round; the block fills about 365 px wide against a planned 371, consistent with the plan)", "pass": true},
+      {"item": "gold only on the Polaris close mark and the wordmark's Polaris", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "calendar strip, x 590-1080, y 1090-1350", "problem": "The strip runs off the lower RIGHT, where 4a and the layout's grid violation both specify the lower LEFT. Its last tiles pass within about 10 px of the coordinates footer '64°50'N 147°43'W' (x 780-984, y 1296-1313), breaking the 28 px text clearance.", "fix": "In slide-08 akthree setup, the strip must recede toward screen lower left: either use yaw +135/-135 variant that places world +z toward lower left, or mirror the strip to extend along world -x from the block's front right foot. Keep all tiles' projected bbox clear of the footer rect by 28 px."},
+      {"severity": "major", "where": "strip tiles, x 590-1080, y 1090-1350", "problem": "The tiles render unlit, #14233A against a #0F1B2A pool, with no lit top face and lee sides matching their tops, so the strip doesn't read as a calendar at thumb size.", "fix": "Give tile meshes the clay preset in #22364A with roughness 0.7 so the key at azimuth 315, elevation 58 lights their tops. Raise the key intensity on the strip, or add the lit pool under the strip's first 8 tiles (extend pool radius to 520 px). Station tiles 0.3 u tall in #22364A, not spruce."},
+      {"severity": "major", "where": "lower-left wordmark, x 96-300, y 1190-1240, and the top-left wordmark", "problem": "The close mark sits lower LEFT, where the dossier puts it lower right at x 800-984, baseline 1250. It repeats the top-left wordmark, and it leaves the close's eye path (headline, subline, ask, cube, mark) ending away from the cube.", "fix": "Move the close wordmark group to right-aligned x 984, baseline 1250, and fill the lower left with the strip running off the left edge as planned. Keep the top wordmark as the house fixture, or hide it on 08 if the brand kit allows."},
+      {"severity": "polish", "where": "landed 25th cube, x 540-640, y 970-1100", "problem": "The cube renders a grey #CDD1D8 clay rather than snow #F4F8FF. It stands in front of the block's front-bottom cubes and hides two of the 24, so at 432 px it reads as a grey 25th member of the block rather than a piece set down on the tile.", "fix": "Set the cube material colour to #F4F8FF with roughness 0.8 and a slight emissive lift of 0.05 so it is the frame's lightest point after the grade. Shift the camera target or the JAN 14TH tile so the cube sits clear of the block silhouette by at least 0.4 u in screen space."}
+    ],
+    "strengths": [
+      "The block is the best-rendered object in the deck so far: bevelled ice cubes, a birch cube with lenticels, soft contact shadows and one key direction",
+      "The headline breaks 'One date' / 'on this calendar' / 'is for the public.' read at 432 px, and the subline breaks cleanly before 'is January 14th.'",
+      "One imperative ask in mono caps, and no source note",
+      "Gold appears only on the two Polaris marks"
+    ],
+    "score_0_10": 6.5
+  }
+]

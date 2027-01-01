@@ -1,7 +1,4 @@
-copy_sync_check: FAIL -- 3 authored slide string(s) not found in the render:
-  S2  labels[1]  -> 'DECEMBER 17TH\nINTRODUCED'
-  S2  labels[2]  -> 'DECEMBER 31ST\nPACKET POSTED'
-  S2  labels[3]  -> 'JANUARY 14TH\nPUBLIC HEARING'
+copy_sync_check: PASS -- 69 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curly quote or em or en dash in the rendered text
 quote marks as rendered (codepoints, not glyph shapes; every one is the neutral mark the house requires):
   S1  U+0027 x1 in archivo; U+0027 x2 in jetbrains mono
   S2  U+0027 x2 in jetbrains mono
@@ -11,4 +8,3 @@ quote marks as rendered (codepoints, not glyph shapes; every one is the neutral 
   S6  U+0027 x1 in fraunces; U+0027 x2 in jetbrains mono
   S7  U+0027 x2 in jetbrains mono
   S8  U+0027 x2 in jetbrains mono
-Reconcile copy.json to the shipped render (or fix the render) before ship.
