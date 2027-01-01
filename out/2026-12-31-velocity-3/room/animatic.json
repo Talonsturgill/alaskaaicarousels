@@ -1,40 +1,40 @@
 {
- "video": "out/velocity/2026-12-31-velocity-3/build/animatic_a1.mp4",
- "sha256": "e283fb026e10a57c9c2c19ca0fc4d3c8d1f63db448c98013246b4fe42c128c22",
+ "video": "out/velocity/2026-12-31-velocity-3/build2/animatic_a1.mp4",
+ "sha256": "5e2e843d13780fceee7d1957eff83f361c8be303b828d23a1275ace8065d44fd",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/velocity/2026-12-31-velocity-3/build/animatic_a1.mp4",
+  "file": "out/velocity/2026-12-31-velocity-3/build2/animatic_a1.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 31.51,
-   "integrated_lufs": -16.0,
-   "lra": 2.4,
-   "true_peak_dbtp": -3.2,
+   "seconds": 27.61,
+   "integrated_lufs": -15.9,
+   "lra": 3.5,
+   "true_peak_dbtp": -2.3,
    "narrated": true,
    "lufs_target": -16.0,
-   "short_term_max_lufs": -14.5,
-   "first_second_lufs": -16.2,
-   "first_1_5_seconds_lufs": -16.7,
+   "short_term_max_lufs": -14.2,
+   "first_second_lufs": -14.4,
+   "first_1_5_seconds_lufs": -14.5,
    "longest_silence_seconds": 0.0,
    "voice_map": "voice stem",
-   "voiced_seconds": 27.96,
+   "voiced_seconds": 23.64,
    "voiced_span": [
-    0.16,
-    29.92
+    0.24,
+    25.98
    ],
-   "bed_first_80_lufs": -19.2,
-   "bed_last_20_lufs": -26.3,
-   "bed_jump_db": -7.1,
+   "bed_first_80_lufs": -20.2,
+   "bed_last_20_lufs": -31.7,
+   "bed_jump_db": -11.5,
    "bed_read_from": "quietest tenth",
-   "voice_stem_matched_seconds": 27.96,
-   "voice_lufs_while_speaking": -15.8,
-   "music_lufs_while_speaking": -37.7,
-   "voice_over_music_db": 21.9,
-   "music_in_pauses_lufs": -35.8,
-   "pause_music_under_voice_db": 20.0
+   "voice_stem_matched_seconds": 23.64,
+   "voice_lufs_while_speaking": -15.7,
+   "music_lufs_while_speaking": -37.8,
+   "voice_over_music_db": 22.1,
+   "music_in_pauses_lufs": -38.1,
+   "pause_music_under_voice_db": 22.4
   },
   "thresholds": {
    "lufs": [
@@ -56,32 +56,37 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/velocity/2026-12-31-velocity-3/build/animatic_a1.mp4",
+  "file": "out/velocity/2026-12-31-velocity-3/build2/animatic_a1.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds_sampled": 31.5,
-   "samples": 63,
-   "mean_frame_change": 6.96,
-   "mean_change_after_pan_zoom": 7.77,
-   "cuts": 6,
-   "compositions": 6,
+   "seconds_sampled": 27.5,
+   "samples": 55,
+   "mean_frame_change": 12.75,
+   "mean_change_after_pan_zoom": 13.23,
+   "cuts": 11,
+   "compositions": 11,
    "composition_seconds": [
-    5.0,
-    10.5,
-    3.5,
+    3.0,
+    2.0,
     1.5,
-    6.0,
-    4.0
+    1.5,
+    2.5,
+    3.5,
+    3.0,
+    2.0,
+    3.5,
+    2.0,
+    2.5
    ],
-   "dominant_share": 0.333,
-   "live_motion_median": 0.0603,
-   "live_motion_mean": 0.0852,
+   "dominant_share": 0.127,
+   "live_motion_median": 0.0539,
+   "live_motion_mean": 0.0765,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.1573,
-   "opening_live_motion_median": 0.132
+   "opening_first_second_motion": 0.1132,
+   "opening_live_motion_median": 0.0603
   },
   "thresholds": {
    "min_compositions": 3,
@@ -92,17 +97,16 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/velocity/2026-12-31-velocity-3/build/animatic_a1.mp4.sheet.jpg"
+  "contact_sheet": "out/velocity/2026-12-31-velocity-3/build2/animatic_a1.mp4.sheet.jpg"
  },
- "duration_s": 31.5,
+ "duration_s": 27.6,
  "preflight": {
-  "estimate": 92,
+  "estimate": 97,
   "bar": 92,
   "pass": true,
   "hard": [],
   "fixes": [
-   "links_but_therefore: every inner link is BUT or THEREFORE and the next line says it in its first words (but, yet, so, that's why, which means)",
-   "one_fact_per_sentence: split it: at most two numbers (a count and its window) and 18 words a sentence"
+   "pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s"
   ]
  }
 }

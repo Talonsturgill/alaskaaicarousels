@@ -35,12 +35,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 <div class="t mono hi plate" id="lFbx">FAIRBANKS</div>
 <div class="t mono hi plate" id="lPbg">PETERSBURG</div>
 <div class="t mono" id="tPbg">EXPIRES<br>SEPTEMBER 30TH, 2027</div>
-<div class="t mono" id="now">NOW</div>
 <div class="t mono" id="y27">2027</div>
 <div class="t mono" id="y28">2028</div>
 <div class="t mono hi" id="lSit">SITKA</div>
 <div class="t mono" id="tSit1">ONE YEAR, PLUS AN OPTIONAL SIX MONTHS, PER KCAW</div>
-<div class="t mono" id="tSit2">START NOT SET, FINAL APPROVAL OWED</div>
+<div class="t mono" id="tSit2">START NOT SET</div>
 <!-- /COPY -->
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
@@ -71,7 +70,7 @@ window.renderReady = (async () => {
   /* ---- ground, and the bench pool to the lower right --------------------------------------- */
   cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
   /* round 2: the room lifted to mid tone, a step under 05's */
-  { const rg = cx.createLinearGradient(0, 0, 0, 1350); rg.addColorStop(0, '#102030'); rg.addColorStop(0.6, '#172B3E'); rg.addColorStop(1, '#15283A'); cx.fillStyle = rg; cx.fillRect(0, 0, 1080, 1350); }
+  { const rg = cx.createLinearGradient(0, 0, 0, 1350); rg.addColorStop(0, '#13263A'); rg.addColorStop(0.6, '#1B3146'); rg.addColorStop(1, '#192E42'); cx.fillStyle = rg; cx.fillRect(0, 0, 1080, 1350); }
   cx.save(); cx.translate(640, 1080); cx.scale(1.7, 1);
   let g = cx.createRadialGradient(0, 0, 0, 0, 0, 380);
   g.addColorStop(0, '#2C455C'); g.addColorStop(0.5, '#1F3447'); g.addColorStop(1, 'rgba(11,23,34,0)');
@@ -80,28 +79,53 @@ window.renderReady = (async () => {
   const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
   const DP = 20 / Math.SQRT2;   // depth 20 px at 45 degrees
 
-  /* ---- a time volume: cast on the bench, lee end, lit top, front; the start open, hatched --- */
+  /* ---- a time volume, modelled like 03's bar (CRAFT CYCLE): a lit pool under it, a real south
+   * east cast in the seeded cross-hatch, the lee end, a lit top graded from the key with engraved
+   * month ticks, a front graded down, and the open start as a hachure ramp that thins -------- */
   function volume(x0, x1, y0, y1, col, seed) {
-    cx.save(); cx.filter = 'blur(10px)'; cx.globalAlpha = 0.7;
-    poly([[x0 + 30, y1], [x1 + 4, y1], [x1 + 22, y1 + 14], [x0 + 48, y1 + 14]], '#050C14'); cx.restore();
+    /* the pool the lamp lays on the bench under the volume */
+    cx.save(); cx.translate((x0 + x1) / 2 + 20, y1 + 10); cx.scale((x1 - x0) / 120, 0.32);
+    const pg = cx.createRadialGradient(0, 0, 0, 0, 0, 80); pg.addColorStop(0, 'rgba(58,82,104,0.55)'); pg.addColorStop(1, 'rgba(58,82,104,0)');
+    cx.fillStyle = pg; cx.beginPath(); cx.arc(0, 0, 80, 0, Math.PI * 2); cx.fill(); cx.restore();
+    /* the cast: the key from the north west (upper left), so the bench takes it below and right */
+    const L = 16, cast = [[x0 + 56, y1], [x1 + DP, y1 - DP + 2], [x1 + DP + L, y1 - DP + 2 + L * 0.7], [x1 + L, y1 + L * 0.7], [x0 + 56 + L, y1 + L * 0.7]];
+    cx.save(); cx.filter = 'blur(3px)'; poly(cast, 'rgba(4,10,17,0.45)'); cx.restore();
+    W.hachure(cx, cast, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.55, seed: W.SEEDS.hachure, breakMin: 40, breakMax: 110, gap: 2, jitter: 0.3 });
+    W.hachure(cx, cast, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.4, seed: W.SEEDS.hachure + 1, breakMin: 40, breakMax: 110, gap: 2, jitter: 0.3 });
+    /* lee end */
     poly([[x1, y0], [x1 + DP, y0 - DP], [x1 + DP, y1 - DP], [x1, y1]], col[2]);
-    const tg = cx.createLinearGradient(x0, 0, x1, 0); tg.addColorStop(0, 'rgba(0,0,0,0)'); tg.addColorStop(0.12, col[0]); tg.addColorStop(1, col[0]);
+    /* lit top: brightest at the key's end, a fade in at the open start */
+    const tg = cx.createLinearGradient(x0, 0, x1, 0); tg.addColorStop(0, 'rgba(0,0,0,0)'); tg.addColorStop(0.12, col[4]); tg.addColorStop(1, col[0]);
     poly([[x0, y0], [x0 + DP, y0 - DP], [x1 + DP, y0 - DP], [x1, y0]], tg);
-    const fg = cx.createLinearGradient(x0, 0, x1, 0); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.085, col[1]); fg.addColorStop(1, col[1]);
-    poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], fg);
-    /* the open start: hatched, fading out over 56 px (seed 14903) */
+    /* engraved month ticks on the lit top, one per month the volume covers, on the axis pitch */
+    for (let m = 0; m <= 19; m++) {
+      const x = TX(m); if (x < x0 + 60 || x > x1 - 4) continue;
+      cx.strokeStyle = col[6]; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x + 2, y0 - 2); cx.lineTo(x + DP - 2, y0 - DP + 2); cx.stroke();
+      cx.strokeStyle = 'rgba(255,255,255,0.5)'; cx.beginPath(); cx.moveTo(x + 3, y0 - 2); cx.lineTo(x + DP - 1, y0 - DP + 2); cx.stroke();
+    }
+    /* front graded down, the lit arris on top, a lee line at the foot */
+    const fg = cx.createLinearGradient(0, y0, 0, y1); fg.addColorStop(0, col[1]); fg.addColorStop(1, col[5]);
+    { const fc = document.createElement('canvas'); fc.width = 2160; fc.height = 2700;
+      const fx = fc.getContext('2d'); fx.setTransform(2, 0, 0, 2, 0, 0);
+      fx.fillStyle = fg; fx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      fx.globalCompositeOperation = 'destination-in';
+      const fm = fx.createLinearGradient(x0, 0, x1, 0); fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(0.085, 'rgba(0,0,0,1)');
+      fx.fillStyle = fm; fx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(fc, 0, 0); cx.restore(); }
+    /* the open start: the front fades into the ramp */
     const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
     const ox = off.getContext('2d'); ox.setTransform(2, 0, 0, 2, 0, 0);
-    W.hachure(ox, [[x0, y0 - DP], [x0 + 56 + DP, y0 - DP], [x0 + 56 + DP, y1], [x0, y1]], { deg: -41, color: col[3], width: 1.2, alpha: 0.9, jitter: 0.3, breakMin: 300, breakMax: 400, gap: 0, pitch: () => 5, seed });
+    W.hachure(ox, [[x0, y0 - DP], [x0 + 64 + DP, y0 - DP], [x0 + 64 + DP, y1], [x0, y1]], { deg: -41, color: col[3], width: 1.2, alpha: 0.9, jitter: 0.3, breakMin: 300, breakMax: 400, gap: 0, pitch: (bx) => 3 + Math.max(0, Math.min(1, (bx - x0) / 64)) * 5, seed });
     ox.globalCompositeOperation = 'destination-in';
-    const fade = ox.createLinearGradient(x0, 0, x0 + 56, 0); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
-    ox.fillStyle = fade; ox.fillRect(x0 - 2, y0 - 40, 100, y1 - y0 + 60);
+    const fade = ox.createLinearGradient(x0, 0, x0 + 64, 0); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    ox.fillStyle = fade; ox.fillRect(x0 - 2, y0 - 40, 110, y1 - y0 + 60);
     cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
-    cx.strokeStyle = 'rgba(244,248,255,0.45)'; cx.lineWidth = 1;
+    cx.strokeStyle = 'rgba(244,248,255,0.55)'; cx.lineWidth = 1;
     cx.beginPath(); cx.moveTo(x0 + 56, y0 + 0.5); cx.lineTo(x1, y0 + 0.5); cx.stroke();
+    cx.fillStyle = 'rgba(4,10,17,0.6)'; cx.fillRect(x0 + 56, y1 - 1.5, x1 - x0 - 56, 1.5);
   }
-  volume(HEAR, FBX_END, 654, 694, [PAL.iceLit, PAL.ice, PAL.iceLee, PAL.ice], W.SEEDS.hachure + 1);
-  volume(NOW, PBG_END, 766, 806, ['#46806F', PAL.spruce, '#1C3A33', '#5E9A88'], W.SEEDS.hachure + 2);
+  volume(HEAR, FBX_END, 654, 694, ['#D4F3F8', '#9CE0EE', PAL.iceLee, PAL.ice, PAL.iceLit, '#6FB6C6', 'rgba(40,96,112,0.55)'], W.SEEDS.hachure + 1);
+  volume(NOW, PBG_END, 766, 806, ['#6AA593', '#3E7466', '#1C3A33', '#5E9A88', '#4C8875', '#264B42', 'rgba(14,36,30,0.7)'], W.SEEDS.hachure + 2);
 
   /* ---- the hearing ring and the 25th cube above it, solid snow edges, open faces ------------ */
   cx.strokeStyle = PAL.snow; cx.lineWidth = 2;
@@ -114,13 +138,12 @@ window.renderReady = (async () => {
   cx.moveTo(qx + Q + d2, qy - d2); cx.lineTo(qx + Q + d2, qy + Q - d2); cx.lineTo(qx + Q, qy + Q); cx.stroke();
   cx.lineWidth = 1; cx.beginPath(); cx.moveTo(HEAR, qy + Q + 4); cx.lineTo(HEAR, 662); cx.stroke(); cx.restore();
 
-  /* ---- the axis, month ticks below it, NOW above it --------------------------------------- */
+  /* ---- the axis, month ticks below it, (NOW label cut)-------------------------------------- */
   cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
   cx.beginPath(); cx.moveTo(150, AXY); cx.lineTo(FBX_END + 20, AXY); cx.stroke();
   cx.beginPath();
   for (let m = 0; m <= 18; m++) { const x = TX(m); cx.moveTo(x, AXY + 2); cx.lineTo(x, AXY + (m === 1 || m === 13 ? 12 : 8)); }
   cx.stroke();
-  cx.beginPath(); cx.moveTo(NOW, AXY - 2); cx.lineTo(NOW, AXY - 10); cx.stroke();
 
   /* ---- Sitka's loose ruler on the bench, below the axis and not on it ---------------------- */
   /* RX0 sits half a month off the axis pitch (axis ticks at 150 + 38m, 283 = mid March), so
@@ -155,20 +178,39 @@ window.renderReady = (async () => {
 
   /* ---- the locator: a small relief plate, the state in the house conic -------------------- */
   /* round 2: a 460 px bench plate with a lit edge, the state fitted inside it */
-  const PL = [280, 1046, 460, 214];
+  /* CRAFT CYCLE: a larger relief tile. The plate is a step under the land, the land one step
+   * lighter than its plate with a lit north west rim and a dark south east rim, so the map reads
+   * as a raised tile at the thumb */
+  const PL = [236, 1046, 620, 226];
   cx.save(); cx.shadowColor = 'rgba(3,8,14,0.75)'; cx.shadowBlur = 22; cx.shadowOffsetX = 8; cx.shadowOffsetY = 10;
-  cx.fillStyle = '#16293A'; cx.beginPath(); cx.roundRect(PL[0], PL[1], PL[2], PL[3], 3); cx.fill(); cx.restore();
+  cx.fillStyle = '#13263A'; cx.beginPath(); cx.roundRect(PL[0], PL[1], PL[2], PL[3], 3); cx.fill(); cx.restore();
   { const pg = cx.createLinearGradient(0, PL[1], 0, PL[1] + PL[3]); pg.addColorStop(0, 'rgba(255,255,255,0.03)'); pg.addColorStop(1, 'rgba(0,0,0,0.06)');
     cx.fillStyle = pg; cx.beginPath(); cx.roundRect(PL[0], PL[1], PL[2], PL[3], 3); cx.fill(); }
-  cx.fillStyle = 'rgba(159,176,187,0.55)'; cx.fillRect(PL[0] + 2, PL[1], PL[2] - 4, 1.5);
+  cx.fillStyle = 'rgba(159,176,187,0.55)'; cx.fillRect(PL[0] + 2, PL[1], PL[2] - 4, 1.5); cx.fillRect(PL[0], PL[1] + 2, 1.5, PL[3] - 4);
   cx.fillStyle = 'rgba(3,8,14,0.6)'; cx.fillRect(PL[0] + 2, PL[1] + PL[3] - 1.5, PL[2] - 4, 1.5);
-  const proj = AKGeo.alaskaProjection(ak, [[PL[0] + 16, PL[1] + 12], [PL[0] + PL[2] - 16, PL[1] + PL[3] - 12]]);
+  const proj = AKGeo.alaskaProjection(ak, [[PL[0] + 10, PL[1] + 8], [PL[0] + PL[2] - 10, PL[1] + PL[3] - 8]]);
   const path = d3.geoPath(proj, cx);
-  cx.save(); cx.shadowColor = 'rgba(3,8,14,0.8)'; cx.shadowBlur = 16; cx.shadowOffsetX = 6; cx.shadowOffsetY = 8;
-  cx.beginPath(); path(ak); cx.fillStyle = PAL.elev2; cx.fill(); cx.restore();
+  cx.save(); cx.shadowColor = 'rgba(3,8,14,0.85)'; cx.shadowBlur = 10; cx.shadowOffsetX = 5; cx.shadowOffsetY = 6;
+  cx.beginPath(); path(ak); cx.fillStyle = '#2A4257'; cx.fill(); cx.restore();
+  { const lg = cx.createLinearGradient(PL[0], PL[1], PL[0] + PL[2], PL[1] + PL[3]); lg.addColorStop(0, 'rgba(191,234,242,0.10)'); lg.addColorStop(1, 'rgba(0,0,0,0.10)');
+    cx.beginPath(); path(ak); cx.fillStyle = lg; cx.fill(); }
   cx.save(); cx.beginPath(); path(ak); cx.clip();
-  cx.translate(-1.2, -1.2); cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(191,234,242,0.6)'; cx.lineWidth = 1.6; cx.stroke(); cx.restore();
-  cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(159,176,187,0.35)'; cx.lineWidth = 0.6; cx.stroke();
+  cx.save(); cx.translate(1.6, 1.6); cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(191,234,242,0.75)'; cx.lineWidth = 1.8; cx.stroke(); cx.restore();
+  cx.translate(-1.4, -1.4); cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(3,8,14,0.55)'; cx.lineWidth = 1.6; cx.stroke(); cx.restore();
+  cx.beginPath(); path(ak); cx.strokeStyle = 'rgba(159,176,187,0.3)'; cx.lineWidth = 0.6; cx.stroke();
+
+  /* ---- the carry into 07 (CRAFT CYCLE): the strip's last day tiles leave this frame at the
+   * lower right at the height where 07's strip comes in from the left. No data, the motif only - */
+  { const BB = 1262, D2 = 14 / Math.SQRT2;
+    for (let k = 0; k < 5; k++) {
+      const x0 = 934 + k * 31, x1 = x0 + 27, top = BB - 13;
+      cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(3,9,16,0.7)'; cx.fillRect(x0 + 4, BB - 1, 28, 5); cx.restore();
+      poly([[x0, top], [x0 + D2, top - D2], [x1 + D2, top - D2], [x1, top]], '#4C6884');
+      poly([[x1, top], [x1 + D2, top - D2], [x1 + D2, BB - D2], [x1, BB]], '#1B2D3F');
+      const tf = cx.createLinearGradient(0, top, 0, BB); tf.addColorStop(0, '#3A5672'); tf.addColorStop(1, '#2A4258');
+      cx.fillStyle = tf; cx.fillRect(x0, top, x1 - x0, BB - top);
+      cx.fillStyle = 'rgba(191,234,242,0.55)'; cx.fillRect(x0, top, x1 - x0, 1.2);
+    } }
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
     lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });

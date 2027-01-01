@@ -121,7 +121,14 @@
       ],
       "note": "vector PDF 5.78 MB, 8 slides"
     },
-    "scoring": "pending",
+    "scoring": {
+      "status": "in_progress",
+      "artifacts": [
+        "out/2026-12-31/score_report.json",
+        "out/2026-12-31/reviews/score_r1.json"
+      ],
+      "note": "round 1 8.23 (art 7), craft cycle applied, rescore owed"
+    },
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
@@ -145,5 +152,17 @@
     "room": "out/2026-12-31/room",
     "note": "room opened (lane deck, cap 3); producer SCRIPT brief 6-5-velocity-producer-1.md"
   },
-  "revision_rounds": 2
+  "revision_rounds": 3,
+  "craft_cycle": {
+    "status": "applied",
+    "frames": [
+      2,
+      4,
+      6,
+      7,
+      1
+    ],
+    "art_before": 7,
+    "note": "round 3 of 5; scorer 2 owed (briefs/10-3-scorer-2.md); pre-cycle renders kept in the scratchpad 'before' copy and in git (commit 0c3e6474b)"
+  }
 }

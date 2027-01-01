@@ -71,3 +71,10 @@
 - review-room AT CAP (10.4 percent): no round 3. run_state revision_rounds = 2; pixel_review, flow_review, assemble marked done.
 - Phase 9 DONE: final/ re-assembled, vector PDF 5.78 MB, 8 slides. gate_status --sync run after assembly.
 - Phase 10: run_cost phase 10 marked; critic_blocks regenerated (current crops). Scorer brief out/2026-12-31/briefs/10-1-scorer-1.md; main session saves its JSON to out/2026-12-31/score_report.json. Craft cycle owed if art < 8.5 (rounds 2 of 5).
+## Phase 10 craft cycle (round 3 of 5), Phase 9 re-assembly, scorer 2 brief (runner)
+- Craft cycle DONE on 02, 04, 06, 07, 01 (slides/*.html only; akordmodel.js untouched). Details in storyboard BUILD RECONCILIATION "CRAFT CYCLE". 02 hatched casts + lit lower band + 25th cube clear with its cast; 04 horizon dissolves (no wall, sky ramp matched to haze), bench grain, green smear gone; 06 volumes modelled like 03, larger relief locator, NOW cut, Sitka line START NOT SET, strip tail carries into 07; 07 lifted drafting card (cast, bevel, edge, grain); 01 cube/tile quieter.
+- Fairbanks sun cue NOT added (2 degree noon sun would break the deck's one key); reason in the storyboard.
+- copy.json: slide 3 labels 2027/2028 dropped, slide 6 labels synced, slide_changes entries; search_title unique vs Dec 6 to 30. caption_check --copy PASS, copy_sync PASS, aggregate PASS, plan_drift PASS, bespoke PASS, qa WARN 0 fails (06 top-loaded, 08 contact dL 7.6). tonal_arc: peak tie cleared, plateau WARN stands.
+- final/ re-assembled (vector PDF 5.96 MB, 8 slides); gate_status --sync run; critic_blocks regenerated. run_state revision_rounds = 3, craft_cycle art_before 7.
+- Pre-cycle slides/renders copied to the runner scratchpad only ("before"); git has no copy of out/. If scorer 2 scores art below 7, the checkpoint branch commit before this one holds the round 2 slides.
+- NEXT: spawn scorer from briefs/10-3-scorer-2.md; the main session saves its JSON to score_report.json, then the next runner adds "craft_cycle": {"frames": [2,4,6,7,1], "art_before": 7, "art_after": <new art>} to it (keep the better art per Phase 10) and runs ship_gate / gate_status --sync.

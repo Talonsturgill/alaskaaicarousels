@@ -1,10 +1,10 @@
 {
- "video": "out/2026-12-31/film/animatic_a2.mp4",
- "sha256": "2ec757dbabba65b8f468a2b7e28c1f0f5f10ba320af0820a4796126bd4adff51",
+ "video": "out/2026-12-31/film/animatic_a3.mp4",
+ "sha256": "d64a1fc33635cf20dfaf74876d71d343c40f7c2f7a613f676cbd0b467f3728ca",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/2026-12-31/film/animatic_a2.mp4",
+  "file": "out/2026-12-31/film/animatic_a3.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -56,15 +56,15 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/2026-12-31/film/animatic_a2.mp4",
+  "file": "out/2026-12-31/film/animatic_a3.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
    "seconds_sampled": 36.5,
    "samples": 73,
-   "mean_frame_change": 10.11,
-   "mean_change_after_pan_zoom": 10.83,
+   "mean_frame_change": 9.54,
+   "mean_change_after_pan_zoom": 10.23,
    "cuts": 12,
    "compositions": 12,
    "composition_seconds": [
@@ -82,8 +82,8 @@
     3.5
    ],
    "dominant_share": 0.164,
-   "live_motion_median": 0.0457,
-   "live_motion_mean": 0.0585,
+   "live_motion_median": 0.0463,
+   "live_motion_mean": 0.0592,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.0608,
@@ -98,7 +98,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/2026-12-31/film/animatic_a2.mp4.sheet.jpg"
+  "contact_sheet": "out/2026-12-31/film/animatic_a3.mp4.sheet.jpg"
  },
  "duration_s": 36.3
 }

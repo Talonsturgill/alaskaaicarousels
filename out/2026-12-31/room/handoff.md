@@ -1,3 +1,23 @@
+# Handoff, 2026-12-31 deck Reel No.149, ROUND 2b (fix producer answering the fact-checker's second look), STOPPED for the judge's plan score
+
+## Done and locked (2027-01-01)
+- f6: s11's dashed bar now reaches tick 12 at about 27.1 s (it finishes 0.08 s after "year" starts) and holds there to the cut at 27.43 s. All 13 ticks are birch on every frame. Shown in stills f0816, f0820 (27.35 s) and f0822.
+- f7: s9 in the plan now reads "a post marked IF ADOPTED" and "would run through June 30th, 2028 if adopted". Nothing says the January 14th hearing starts it or that it runs eighteen months. The screen is unchanged.
+- f8: s11b's purpose and adds, and the b5 summary, now give only what the claims say (Sitka: first reading approved December 29th, per KCAW, not final. Fairbanks: introduced December 17th, public hearing January 14th). "Not yet voting", "already voted" and any ranking are gone from make_plan.py, scene_plan.json and room/debate.json. room/beats.json never had them. The room's own copy at notes/round-0/debate.json was left as submitted. The stamps are unchanged.
+- s12: the January strip is bigger and centred (14 tiles, 48 px wide and 40 px deep, hearing tile rising to 330 px, a 76 by 94 page). s10: the map is lit, with a lighter sea and land and a snow coastline from frame 1, and the KCAW credit sits on a dark chip.
+- Component film/custom/V149Block.tsx, with the round 2 copy in film/round2/V149Block_r2.tsx. It is installed on the shared engine. film.json got the new plan and kit in place (the starts and music are unchanged), so no prep ran and no take was spent. The spend is still 11 on this post.
+- validate passes with 0 fails and 0 notes. Preflight scores 98 with the animatic (pass). `submit plan` passed (plan_sha 5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00).
+- Animatic: film/animatic_a3.mp4, sha256 d64a1fc33635cf20dfaf74876d71d343c40f7c2f7a613f676cbd0b467f3728ca. The silent render film/silent_a3.mp4 used 1 worker, and the voicing used `--lane deck --no-log`. Sound passes (-16.0 LUFS, voice 22.4 dB over the music) and motion passes. `submit animatic` passed and the room is at `room`, round_cap 1.
+- flicker.py: 1 hit at frame 108. It is the s3 tile unpack at the s2 to s3 cut, not a caption frame, and it is identical in silent_a2.
+- Stills: film/stills_r3/index.json (34 frames) and the overview film/stills_r3_sheet.png. briefs/7-4-judge-plan.md is updated with the new hashes and paths and says round_cap is 1.
+- No `submit debate` was run. The room did not ask for one (score needs only the existing debate), and a debate submitted after the plan would set needs_replan on the current sha. f6, f7 and f8 are answered in the plan itself.
+
+## Next
+1. The orchestrator runs briefs/7-4-judge-plan.md (`submit score`). With round_cap 1, that score releases the plan to render.
+2. `approved` → render (`video_kit.py render ... --concurrency 1`, after waiting for any render on the shared engine) → flicker.py → `voice --lane deck --edition 2026-12-31 --square-out ...` (no --no-log) → pin → `cut` with the judge's score.
+
+---
+# Round 2 handoff (kept)
 # Handoff, 2026-12-31 deck Reel No.149, ROUND 2 (fix producer as director), STOPPED for the fact-checker's second look and the judge's plan score
 
 ## Round 2, done and locked (2027-01-01)

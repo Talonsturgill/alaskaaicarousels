@@ -3,14 +3,32 @@
  "version": 1,
  "edition": "2026-12-31",
  "lane": "deck",
- "round": "room",
+ "round": "render",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
+ "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
  "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 74,
+  "bar": 85,
+  "hard_fails": [
+   "FACT",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+  "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2027-01-01T08:46:00Z",
+  "released_at_cap": true,
+  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)"
+ },
  "final": {},
  "history": [
   {
@@ -104,16 +122,41 @@
    "event": "notes",
    "role": "fact-checker",
    "count": 3
+  },
+  {
+   "at": "2027-01-01T08:40:50Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+   "scored_notes": 0
+  },
+  {
+   "at": "2027-01-01T08:40:59Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2027-01-01T08:46:00Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 74,
+   "hard": [
+    "FACT",
+    "T4",
+    "T5"
+   ],
+   "review_round": 1
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
- "animatic_plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
+ "animatic_plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
  "needs_replan": true,
  "panel_done": true,
  "director": "velocity-producer",
- "debate_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3"
+ "debate_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
+ "best_plan_total": 74
 }

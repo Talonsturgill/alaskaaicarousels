@@ -3,12 +3,12 @@
  "version": 1,
  "edition": "2026-12-31-velocity-1",
  "lane": "velocity",
- "round": "plan",
+ "round": "animatic",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "66658987ecb9d864ebab84799e2caecff7d798f8d85dd6320f64bc077bf65240",
  "voice_sha": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
  "plan_verdict": null,
  "final": {},
@@ -90,6 +90,13 @@
    "voice_sha": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
    "seconds": 32.97,
    "notes": []
+  },
+  {
+   "at": "2027-01-01T08:41:08Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "66658987ecb9d864ebab84799e2caecff7d798f8d85dd6320f64bc077bf65240",
+   "scored_notes": 0
   }
  ],
  "review_round": 1,

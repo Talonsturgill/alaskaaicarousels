@@ -1,0 +1,160 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I read caption.txt, the copy.json post_copy, the first_comment and all 8 slide strings character by character, and transcribed every render. The only dash-like marks are hyphens in '2026-42', 'GU-1', 'GU-5', 'Agenda-29.pdf' and URLs. The kicker separator on 01 and 03 is a middle dot (U+00B7), which is not a dash. The en dashes in claims.json verbatims (C18, C22, C55, C80, C87) are source text and never reach a reader-facing surface."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "No emoji in the caption, first comment or slides. The gold four-point star next to ALASKA.AI is the brand's SVG Polaris glyph, not an emoji codepoint."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "Every slide in copy.json has claim_ids (01 C35/C37/C48 through 08 C37). All of them resolve in claims.json with fetched:true. The Fairbanks claims (C35 to C50) come from primary FNSB CivicClerk records. Sitka (C23, C26 to C28, C30) is attributed to KCAW on the slide ('KCAW reports', 'PER KCAW'), and Petersburg (C87, C88) to KFSK. C92, the governor, appears only in the first comment, attributed to Alaska Public Media. C48's OR wording is kept whole on 05 and 07. plan_drift PASS with 0 drifts."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "My transcription of the renders: 01 'UPDATE · ORDINANCE 2026-42 / January 14th. / Fairbanks' data center moratorium gets its public hearing. / 24 WRITTEN COMMENTS'. 02 body through 'The public hearing is January 14th.' and 'SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG'. 03 'STUDY DUE WITHIN TEN MONTHS, FIRST DRAFT SIX'. 04 quote matches C50's verbatim word for word. 05, 06, 07 and 08 all match copy.json. No misspellings. The staff typos ('is support', 'apposition') are paraphrased, never printed. copy_sync PASS, 69 strings present."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "render 8/8 with 0 overflow warnings. Every fitText holds its authored line count (01 2/2, 02 2/2, 03 2/2, 04 5/5, 05 1/1, 06 2/2, 07 2/2, 08 3/3). No text collisions at full size. The cropped block on 02 and 07 and the strip running off the edge on 01, 04, 05, 07 and 08 are art bleeds. The 06 locator labels run past the plate edge on purpose, onto open bench, and are not clipped."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "Headlines are #F4F8FF on #0B1722 to #1C2E3E (about 15 to 17:1). Body #C9D4DA is at least 8:1. Labels #9FB0BB are at least 7.1:1 on the #132433 board and card. The 04 quote sits on the dark wall above the bench horizon, not on the lit bench. Only the decorative fixtures (site, coordinates at #46545F) are low, and they are data-decorative by design."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "8 slides (assemble_report slides: 8)."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "machine_qa verdict WARN, fails 0, warns 2 (04 fog/sky step, 08 block contact dL 7.6). assemble_report pdf_mode 'vector', 5.78 MB, title 'Fairbanks Moratorium Hearing Set for January 14th'."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "No.125, the same ordinance, ran November 26th, 35 days back and so outside the 30-day window anyway. The deck is also framed as an UPDATE (cover kicker 'UPDATE · ORDINANCE 2026-42') with material new acts: the December 17th revised introduction (C35), the December 31st packet (C40, C41), the set January 14th hearing (C37), and the 23 of 24 count (C48), which No.125 never printed. freshness PASS, primary event 0 days old."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The last 4 per the storyboard's ledger check are THE ANNUNCIATOR LEDGER (12-26), THE SHEET OVER THE LAND (12-27), THE LINE ACROSS THE SHORT DAY (12-28) and THE HUNDRED WATERLINES (12-29). THE ORDINANCE BLOCK MODEL (a parallel-projection solid data model on a bench) is none of them. bespoke_check PASS, median pairwise similarity 0.119."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "caption_check PASS (74 brand phrases loaded, 73 copy fields checked, 0 fails). word_ban PASS, 0 banned words. I found no 'gap', 'matters', 'pattern' or 'cannot' on any surface, and no 'freeze' or 'pause' on a slide. Dates are ordinal and month first. Years appear only where they do work (2027, 2028, the source block)."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "Exactly 3 hashtags: #FNSB #DataCenterPolicy #AlaskaAI. The post body has no URL. Links are only in the first comment."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "No placeholder, lorem or TODO in the renders, the caption, the first comment or copy.json. Two non-fatal loose ends go in the editor notes, not here: copy.json slide 3 still lists the labels '2027' and '2028', which the build removed, and copy.json 'voice' is false."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 7,
+   "weight": 0.14,
+   "notes": "'January 14th.' at about 178 px reads at 432 px and even at 160 px. The subline names Fairbanks and the public hearing in 12 cover words, and the block with its one birch cube is a clear single object. It falls short of 9 to 10 in three ways. (1) The headline is a bare date, and the stake lives in a 46 px subline, so a non-Fairbanks scroller gets no tension from the big type. (2) The dashed wireframe cube and the snow hearing tile on the left pull against the block: three light forms compete in the lower half. (3) Nothing in the art is visibly Alaskan. It is an ice-blue clay still life that could belong to any city's ordinance."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 7,
+   "weight": 0.14,
+   "notes": "02 pays the cover at once (the calendar is set), 04 is a real breather, 05 is the bright peak, and the 25th cube carries from 07 into its landing on 08, which now reads as a change (outline on 07, solid snow on 08). Four junctions still pull weakly on the frames as rendered. 02 to 03: nothing on 02 asks 'what gets heard'. 03 to 04: it closes on a mono study line with no lead into the borough's AI reason. 05 to 06: no plant for the neighbours. 06 to 07: no carried element. 07 restates facts the reader already has (by design, as the keepable), so the build flattens before the close. At least two frames (03 and 06) could swap order without loss."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7,
+   "weight": 0.16,
+   "notes": "The hero climbs the rendered ladder. 01, 04 and 08 are GPU PBR with bevelled cubes, a seeded birch texture, lit pools and PCF casts, and after round 2 the 05 cubes and the 07 strip and block share that world. 03's continuous hachure ramp is clean. It stops at 7 because of specific frames. 02: the hero strip is 29 flat gradient slats with stepped solid casts, not the planned cross-hatch. The band below the bench lip (display y 1830 to 2000) is dead graphite. The dashed 25th cube, a square with a dotted offset square under the white slat, still reads as a render glitch at thumb size. 04: the fogged bench ends in a hard, straight, tilted bright edge against the dark sky (machine_qa warn). The bench is a large flat blue-grey plane with little texture, the ghost cube reads as a glass box pasted in front, and a green smear bleeds at the left edge. 06: the bars are flat gradient boxes, the locator is a faint outline silhouette on a dark plate, and the frame is the busiest in the deck. 07: the hero sheet is a flat dark table with hairlines, less modelled than the strip under it. The tonal arc still plateaus: gate_status WARN, 6 of 8 frames inside L* 16.5 to 21.2. 08's block contact is only dL 7.6. No frame is lazy, but four have findable weak spots."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The art carries the numbers. 24 unit cubes are 24 written comments, 23 in ice and 1 in birch, with no enlargement, asserted on 01 and 05. The calendar strip is one tile per day, and on 02 the wider December 17th to 31st spacing IS the calendar. Six ticks are C41's six attachments. On 03 the permit-red walls sit at exactly 5 of 10 MW and 40,000 of 80,000, and the phantom end sits 228 px (six months) short. On 06, Petersburg ends 342 px (nine months) before Fairbanks, and Sitka is a loose ruler with no start, encoding 'start not set'. The 06 locator is the literal anchor. Short of 9 because a stranger would read 'a count and a calendar', not 'data center moratorium'. Nothing in the world points to data centers or power."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "Named throughout: Fairbanks North Star Borough, Ordinance 2026-42, Mayor Hopkins and Assemblymember Armstrong, GU-1 and GU-5, the Planning Commission's 11 to 0, the borough's own 2005 plan sentence, Sitka's ORD on first reading (KCAW), Petersburg's 5 to 2 (KFSK), gazetteer coordinates, and a geo-checked locator. The honesty rules hold: Fairbanks is never 'passed', Sitka never 'final'. A Fairbanks resident gets a date they can act on. Short of 9 because the imagery is a placeless studio bench, so the Alaska in the deck is carried entirely by words and one small map."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Each content slide adds verified specifics. 02 has four dated acts plus item 4c and six attachments. 03 has 5 MW, 40,000 sq ft gross, June 30th, 2028 against December 31st, 2027, and ten months against six. 04 is the verbatim WHEREAS. 05 is 23 of 24 with the OR kept whole. 06 has two neighbours with sources. 07 adds GU-1/GU-5 and the PC 11 to 0. Body lengths run 26 to 41 words. Short of 9 because 07 is mostly restatement and 08 repeats C37 a fourth time. 03 is a labelled recap of No.125."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08,
+   "notes": "New hero (parallel-projection block model), new atmosphere (indoor softbox and haze), new hook archetype (date over count), and dials justified in the storyboard. Reused subsystems: it is the house's dark navy-graphite ground again, Fraunces returns from the 12-26 pairing, and the mono caps label voice is unchanged. No.143 (12-24, a study model on a section plinth) is a cousin, a model-maker's object on a bench seven days earlier. That meets the 7 descriptor: fresh hero with 2+ reused subsystems."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8,
+   "weight": 0.07,
+   "notes": "Floors are met: body 33 to 34 px, labels 26 px, fixtures 20 to 22 px decorative. Text stays inside x 96 to 984 with counters 01/08 to 08/08 on every frame. Vector PDF is 5.78 MB with a document title. At 432 px every headline reads, and the 07 table values read. Squeakers: the 06 frame carries about 15 mono strings plus a map, and it is the one frame you have to study at thumb size. The 03 bracket and label cluster under the bar (DECEMBER 31ST, 2027, FIRST DRAFT over two nested brackets) is hard to parse at thumb size."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 7,
+   "weight": 0.05,
+   "notes": "Hook at 91 chars, 869 chars total, 0.96 commas per 100 words, deck summary present. The closing question ('After January 14th, will the spoken record look like the written one?') is real and debatable. Soft spots: the deck summary paragraph is a comma list that reads like a table of contents, and the voice deliberately takes no position, so it is more clerk than analyst. One soft line holds it at 7."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Present: vector PDF with title, 8 thumbs, contact sheet, first-comment source block with primary FNSB links first, exactly 3 hashtags, aftercare checklist, and deck_summary. Rough: the Gmail draft and image URLs can't be verified until merge. site_fresh FAILs until the Phase 11 rebuild. copy.json 'voice' is false. The copywriter flags that the search_title uniqueness check for December 6th to 30th was not run. copy.json slide 3 still lists '2027'/'2028' labels that the build removed."
+  }
+ ],
+ "calculation": "(7x0.14)+(7x0.14)+(7x0.16)+(8x0.14)+(8x0.12)+(8x0.10)+(7x0.08)+(8x0.07)+(7x0.05)+(8x0.10) = 0.98+0.98+1.12+1.12+0.96+0.80+0.56+0.56+0.35+0.80 = 8.23",
+ "weighted_total": 8.23,
+ "threshold": 8.3,
+ "ship": false,
+ "weakest_criterion": "Artwork craft & genuine detail",
+ "one_sentence_fix": "Spend the owed craft cycle on 02 and 04: replace 02's flat stepped slat casts with the planned seed-14903 cross-hatch shadows on a lit bench pool that runs through the dead band below the lip (and move the dashed 25th cube fully clear of the white slat), and fade 04's far bench into a fogged back wall so the hard tilted horizon edge disappears.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The hero calendar strip is 29 flat vertical-gradient slats with solid stepped cast polygons (no cross-hatch), and the band below the bench lip (display y about 1830 to 2000) is dead graphite. The dashed 25th cube, a square overlapping the white hearing slat's foot with a dotted square offset under it, reads as a rendering glitch at thumb size.",
+   "fix": "Draw each slat's southeast cast as the seeded cross-hatch (45/135 degrees, 3.2 px pitch, seed 14903) on a lit graded pool that extends through the bottom band to the fixtures. Move the dashed square fully past the hearing slat's far end, with its dotted shadow offset along the 315 key so the two read as object and shadow."
+  },
+  {
+   "slide": 4,
+   "problem": "The masterful-depth frame has a findable artifact: the fogged bench ends in a hard, straight, tilted bright edge against the near-black sky (machine_qa warn, 132 sRGB levels). The bench is a large untextured blue-grey plane, the 25th cube reads as a glass box in front of the haze, and a green smear bleeds at the lower left edge.",
+   "fix": "Add a dim back wall or a vertical haze-to-ground gradient behind the far bench edge so the plane dissolves into fog rather than cutting off, and give the bench the grain-tile roughness of 01. Let fog and a slight defocus act on the 25th cube. Crop or darken the off-frame green station tile."
+  },
+  {
+   "slide": 6,
+   "problem": "The densest frame: the Fairbanks and Petersburg volumes are flat gradient boxes, the locator is a faint thin-line silhouette on a dark plate, and about 15 mono strings crowd the frame. It still sits in the tonal plateau rather than the planned mid.",
+   "fix": "Give the volumes the 03 treatment (hachured open face ramp plus engraved month ticks on the lit top and a real southeast cast on a lit pool), and fill the Alaska landmass on the locator plate one step lighter than the plate with a lit northwest rim, so the map reads as a relief tile at thumb size."
+  },
+  {
+   "slide": 7,
+   "problem": "The hero title-block sheet is a flat dark table with hairlines and a barely visible lit edge. The GPU strip and block under it are better modelled than the hero.",
+   "fix": "Model the sheet as a lifted drafting card: a subtle film or paper grain inside the card, a 2 px lit bevel on the top and left edges from the 315 key, and a deeper southeast cast onto the lit pool, so the sheet is the most modelled object on the frame."
+  }
+ ],
+ "editor_notes_for_email": "Scored 8.23 against 8.3 at revision round 2 of 5, so it does not ship yet, and the one craft cycle is owed (art 7, under 8.5). No hard fails. Before posting: (1) The count is 23 of 24 who 'supported the moratorium or opposed data centers', never 23 to 1 for the moratorium. Fairbanks has introduced the ordinance and set the hearing; it has not passed it. Sitka is a KCAW-reported first reading. (2) copy.json slide 3 still lists '2027' and '2028' labels that the build removed from the render. Sync copy.json so the archive matches the slides. (3) The copywriter did not run the search_title uniqueness check for December 6th to 30th, and 'voice' is false. Run search_title and voice_mode before ship. (4) site_fresh FAILs until docs/ is rebuilt at Phase 11. It is not a deck defect, but it must clear before merge. (5) Best manual slot is Tuesday, January 5th, before the January 7th committee. Files: /home/user/alaskaaicarousels/out/2026-12-31/render/slide-02.png, /home/user/alaskaaicarousels/out/2026-12-31/render/slide-04.png, /home/user/alaskaaicarousels/out/2026-12-31/render/slide-06.png, /home/user/alaskaaicarousels/out/2026-12-31/render/slide-07.png, /home/user/alaskaaicarousels/out/2026-12-31/copy.json"
+}

@@ -3,10 +3,10 @@
  "edition": "2026-12-31-velocity-1",
  "fps": 30,
  "kit": "/home/user/velocity-worktree/out/velocity/2026-12-31-velocity-1/build/kit.json",
- "proposition": "Sixty four AI models that forecast next day fire spread in Alaska and Canada are now free to reuse.",
- "payoff_frame": "The release record dated December 30th opens: code, 64 trained checkpoints and five Kaggle notebooks under the MIT License, the map of Alaska and Canada behind it.",
- "hook_question": "Can a machine call where an Alaska fire runs tomorrow?",
- "hook_answered_at_s": 32.07,
+ "proposition": "In calling tomorrow's fire edge the fire's own recent history counts for more than model design, and all 64 models are now free to reuse.",
+ "payoff_frame": "The balance from frame 0 comes back and settles with the fire's own burn history pan down and the 64 model cells up, behind the December 30th release record stamped MIT License.",
+ "hook_question": "What counts more in calling tomorrow's fire edge, the model or the fire's own history?",
+ "hook_answered_at_s": 16.32,
  "voice": {
   "sha256": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
   "timing": "/home/user/velocity-worktree/out/2026-12-31-velocity-1/room/voice_timing.json",
@@ -30,12 +30,6 @@
    "role": "the 64 trained forecast models",
    "named_in_line": "l1",
    "named_words": "AI models"
-  },
-  {
-   "cast_id": "authors",
-   "role": "the benchmark authors",
-   "named_in_line": "l3",
-   "named_words": "authors"
   }
  ],
  "beats": [
@@ -61,12 +55,12 @@
        "shot_id": "s1",
        "start_s": 0.0,
        "duration_s": 1.27,
-       "purpose": "Opens on the 64 models themselves so the count is a thing the viewer can see.",
-       "what_the_viewer_sees": "An eight by eight grid of teal model cells, each holding a tiny orange burn, lighting in a diagonal sweep.",
-       "what_it_adds_beyond_the_words": "Each of the 64 cells is a trained checkpoint, and each one holds its own small fire map.",
+       "purpose": "Opens on the film's question: the 64 models on one pan of a balance, the fire's own burn history on the other.",
+       "what_the_viewer_sees": "A beam balance, still rocking: a short stack of daily burn tiles on the left pan, an eight by eight grid of teal model cells lighting in a sweep on the right pan.",
+       "what_it_adds_beyond_the_words": "The scale sets up the contest the film settles later, model against the fire's recent burn days.",
        "action": {
-        "who": "the grid of 64 model cells",
-        "verb": "lights cell by cell in a sweep",
+        "who": "the 64 model cells on the right pan",
+        "verb": "light cell by cell while the beam rocks",
         "peak_s": 1.15,
         "peak_word": "models"
        },
@@ -74,12 +68,12 @@
         {
          "cast_id": "models",
          "acts_on_words": "models",
-         "verb": "light up cell by cell",
+         "verb": "light up cell by cell on the right pan",
          "peak_s": 1.15,
-         "objective": "Call where the fire edge runs tomorrow",
-         "obstacle": "Only the past days of burn to go on",
-         "entrance": "E3",
-         "entrance_why": "The cells are lit from frame 0 so the film opens mid action."
+         "objective": "Outweigh the fire's own history on the scale",
+         "obstacle": "A stack of past burn days sits on the other pan",
+         "entrance": "E1",
+         "entrance_why": "The grid is on its pan and mid sweep in frame 0, so the film opens on the models at work."
         }
        ],
        "props_and_labels": [
@@ -91,12 +85,12 @@
         }
        ],
        "camera": {
-        "angle": "close",
+        "angle": "medium",
         "move": "slow push in",
-        "motivated_by": "The sweep runs toward the centre where the count lands.",
+        "motivated_by": "The push closes on the rocking beam as the count lands over the model pan.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The sweep of light carries into the map as the fire glow.",
+       "carry_into_next_cut": "The teal glow of the model pan carries into the forecast ring on the map.",
        "transition": "cut",
        "sound": [
         {
@@ -115,27 +109,16 @@
        "shot_id": "s2",
        "start_s": 1.27,
        "duration_s": 2.92,
-       "purpose": "Puts the fire on Alaska and shows the models doing their one job, the next day edge.",
+       "purpose": "Puts the fire on Alaska and shows the one job the models do, the next day edge.",
        "what_the_viewer_sees": "A map of Alaska with the Canada border line on its east side; an orange burn flares in the Interior and a dashed teal ring runs out ahead of it.",
        "what_it_adds_beyond_the_words": "The dashed ring is the forecast edge for tomorrow, drawn beyond today's burn.",
        "action": {
-        "who": "the models",
-        "verb": "draw the next day edge around the fire",
+        "who": "the forecast ring",
+        "verb": "runs out ahead of the burn",
         "peak_s": 2.95,
         "peak_word": "spread"
        },
-       "characters": [
-        {
-         "cast_id": "models",
-         "acts_on_words": "spread",
-         "verb": "draw the dashed next day edge",
-         "peak_s": 2.95,
-         "objective": "Call where the fire edge runs tomorrow",
-         "obstacle": "Only the past days of burn to go on",
-         "entrance": "E3",
-         "entrance_why": "The models are already on screen at work when the cut lands."
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
          "id": "lbl-edge",
@@ -150,7 +133,7 @@
         "motivated_by": "The push follows the forecast ring as it grows.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The dashed teal edge carries into the test tiles.",
+       "carry_into_next_cut": "The dashed teal edge carries into the dashed traces on the test tiles.",
        "transition": "match cut on the teal glow",
        "sound": [
         {
@@ -170,7 +153,7 @@
        "start_s": 4.19,
        "duration_s": 2.92,
        "purpose": "Shows what tested means: the forecast laid over a burn that already happened.",
-       "what_the_viewer_sees": "Two burn tiles stacked, each a real next day burn in orange with the models' dashed teal forecast tracing over it.",
+       "what_the_viewer_sees": "Two burn tiles stacked, each a real next day burn in orange, with the models' dashed teal forecast already tracing over the first.",
        "what_it_adds_beyond_the_words": "A legend tells the two lines apart: orange is the burn that happened, dashed teal is the forecast.",
        "action": {
         "who": "the models",
@@ -182,12 +165,12 @@
         {
          "cast_id": "models",
          "acts_on_words": "tested",
-         "verb": "trace the forecast over the past burn",
+         "verb": "trace the forecast over the real burn",
          "peak_s": 4.59,
-         "objective": "Call where the fire edge runs tomorrow",
-         "obstacle": "Only the past days of burn to go on",
-         "entrance": "E3",
-         "entrance_why": "The models are already on screen at work when the cut lands."
+         "objective": "Match the edge the fire really reached",
+         "obstacle": "The real burn edge is ragged and the trace is smooth",
+         "entrance": "E1",
+         "entrance_why": "The teal trace is already drawing on the first tile in the first frame of the shot."
         }
        ],
        "props_and_labels": [
@@ -210,7 +193,7 @@
         "motivated_by": "The eye moves from the first tile to the second as the voice crosses the border.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The burn tiles shrink into the mosaic of the benchmark.",
+       "carry_into_next_cut": "The two test tiles shrink into their slots in the benchmark mosaic, on screen in its first frame.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "tested on fires there and in Canada",
@@ -243,7 +226,7 @@
        "start_s": 7.11,
        "duration_s": 2.44,
        "purpose": "Shows the benchmark as a real pile of daily images rather than a word.",
-       "what_the_viewer_sees": "Seen from overhead, hundreds of small daily burn images fall into a mosaic, row after row.",
+       "what_the_viewer_sees": "Seen from overhead, the two test tiles shrink into a mosaic whose top rows are laid, and hundreds more daily burn images fall in row after row.",
        "what_it_adds_beyond_the_words": "The benchmark is built from 8,131 daily image tiles, far more pictures than fires.",
        "action": {
         "who": "the benchmark tiles",
@@ -266,7 +249,7 @@
         "motivated_by": "The pull back reveals how many tiles there are.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The mosaic collapses into the count.",
+       "carry_into_next_cut": "The full mosaic is on screen in the next shot's first frame and collapses into the count.",
        "transition": "J cut",
        "sound": [],
        "caption_chunk": "So their benchmark draws on",
@@ -278,7 +261,7 @@
        "start_s": 9.55,
        "duration_s": 1.3,
        "purpose": "Turns the count of fires into a crowd of individual burns.",
-       "what_the_viewer_sees": "The number 1,115 stamped large, then a field of 1,115 small fire dots bursting out around it.",
+       "what_the_viewer_sees": "The mosaic from the last shot collapses into the centre, the number 1,115 stamps there, and a field of 1,115 small fire dots bursts out around it.",
        "what_it_adds_beyond_the_words": "Every dot is one fire event, so the size of the field is the size of the benchmark.",
        "action": {
         "who": "the fire dots",
@@ -301,7 +284,7 @@
         "motivated_by": "The push lands on the number as it stamps.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The dots drift into a line that becomes the timeline.",
+       "carry_into_next_cut": "The dot field is on screen in the next first frame and pours down onto the timeline.",
        "transition": "cut on action",
        "sound": [
         {
@@ -321,7 +304,7 @@
        "start_s": 10.85,
        "duration_s": 2.83,
        "purpose": "Gives the fires their window in time, five fire seasons.",
-       "what_the_viewer_sees": "A timeline of five fire seasons with a glowing cursor sweeping from 2015 to 2019, each season flaring as it passes.",
+       "what_the_viewer_sees": "The fire dots pour onto a timeline of five fire seasons; a glowing cursor sweeps from 2015 to 2019, each season flaring and each end year lighting only as the cursor reaches it.",
        "what_it_adds_beyond_the_words": "The five seasons in between are all in the set, not just the two end years.",
        "action": {
         "who": "the year cursor",
@@ -341,7 +324,7 @@
          "id": "lbl-2019",
          "carries_words": "twenty nineteen",
          "text_on_screen": "2019",
-         "at_s": 11.97
+         "at_s": 12.19
         }
        ],
        "camera": {
@@ -350,7 +333,7 @@
         "motivated_by": "The track follows the cursor along the years.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The last season flare carries into the scale.",
+       "carry_into_next_cut": "The last season flare carries into the first burn tile, already on screen in the next shot.",
        "transition": "match cut on the dots",
        "sound": [],
        "caption_chunk": "from 2015 to 2019",
@@ -381,7 +364,7 @@
        "start_s": 13.68,
        "duration_s": 1.52,
        "purpose": "Builds the heavy thing before it is weighed: a short stack of recent burn days.",
-       "what_the_viewer_sees": "Close overhead on three daily burn tiles dropping one on top of another, each a day of the same fire growing.",
+       "what_the_viewer_sees": "Close overhead on daily burn tiles of one fire: the first already down at the cut, two more dropping on top, each day's burn a little bigger.",
        "what_it_adds_beyond_the_words": "Each tile is one more day of the same fire, so the stack is the fire's recent history.",
        "action": {
         "who": "the burn day tiles",
@@ -389,18 +372,7 @@
         "peak_s": 14.0,
         "peak_word": "report"
        },
-       "characters": [
-        {
-         "cast_id": "authors",
-         "acts_on_words": "report",
-         "verb": "stack the burn days",
-         "peak_s": 14.0,
-         "objective": "Learn what drives next day spread",
-         "obstacle": "Model design looks like it should matter more",
-         "entrance": "E3",
-         "entrance_why": "The authors act only through their finding, the stack they weigh."
-        }
-       ],
+       "characters": [],
        "props_and_labels": [],
        "camera": {
         "angle": "insert",
@@ -408,7 +380,7 @@
         "motivated_by": "The push follows each tile as it lands.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The stack lifts onto the left pan of the scale.",
+       "carry_into_next_cut": "The stack moves onto the left pan of the balance.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "But the authors report",
@@ -419,9 +391,9 @@
        "shot_id": "s7",
        "start_s": 15.2,
        "duration_s": 1.85,
-       "purpose": "Makes the finding physical: recent burn history is the heavier thing.",
-       "what_the_viewer_sees": "A beam scale with a stack of past burn day tiles on the left pan and teal model blocks on the right; the left pan drops hard.",
-       "what_it_adds_beyond_the_words": "Only the last few days of burn sit on the heavy side, a short stack against the whole model.",
+       "purpose": "Answers the hook: the fire's recent burn history is the heavier thing.",
+       "what_the_viewer_sees": "The balance from the opening: the stack of past burn day tiles on the left pan, the 64 model cells on the right; on outweighs the left pan drops hard and the model pan rises.",
+       "what_it_adds_beyond_the_words": "Only the last few days of burn sit on the heavy side, a short stack against all 64 models.",
        "action": {
         "who": "the stack of burn days",
         "verb": "drops its pan and tips the scale",
@@ -443,7 +415,7 @@
         "motivated_by": "The push tightens as the beam starts to tip.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The light teal pan rises into the close up of the blocks.",
+       "carry_into_next_cut": "The raised model pan stays on screen and the camera closes on it.",
        "transition": "J cut",
        "sound": [
         {
@@ -462,12 +434,12 @@
        "shot_id": "s8",
        "start_s": 17.05,
        "duration_s": 3.2,
-       "purpose": "Shows what architecture means: the way the blocks are wired, changed while the input stays the same.",
-       "what_the_viewer_sees": "Close on the teal blocks snapping from stacked layers into a U shape and then a chain, fed by the same burn tile on the left.",
-       "what_it_adds_beyond_the_words": "Three different wirings eat the same burn history, and the forecast on the right barely moves.",
+       "purpose": "Shows with the sound off what architecture means and that rebuilding it does not tip the scale back.",
+       "what_the_viewer_sees": "Close on the raised model pan: the 64 cells regroup from a grid into two towers, a U and two rings, the pan bobs and settles high each time, and the heavy burn pan stays down at lower left.",
+       "what_it_adds_beyond_the_words": "However the cells are wired, the model pan stays the lighter one; the layouts are drawn, not the study's.",
        "action": {
-        "who": "the model blocks",
-        "verb": "rebuild into a new layout",
+        "who": "the 64 model cells",
+        "verb": "rewire into new layouts on the raised pan",
         "peak_s": 19.26,
         "peak_word": "built"
        },
@@ -475,30 +447,36 @@
         {
          "cast_id": "models",
          "acts_on_words": "built",
-         "verb": "rebuild their wiring",
+         "verb": "rewire their cells into new layouts",
          "peak_s": 19.26,
-         "objective": "Call where the fire edge runs tomorrow",
-         "obstacle": "Only the past days of burn to go on",
-         "entrance": "E3",
-         "entrance_why": "The models are already on screen at work when the cut lands."
+         "objective": "Tip the scale back their way",
+         "obstacle": "The pan of burn history stays heavier after every rewiring",
+         "entrance": "E1",
+         "entrance_why": "The cells sit on the raised pan in the first frame, carried from the scale."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-illus",
+         "id": "lbl-design",
+         "carries_words": "model architecture",
+         "text_on_screen": "MODEL DESIGN",
+         "at_s": 17.18
+        },
+        {
+         "id": "lbl-light",
          "carries_words": "the way each model is built",
-         "text_on_screen": "ILLUSTRATIVE LAYOUTS",
+         "text_on_screen": "REWIRED, STILL LIGHTER",
          "at_s": 18.42
         }
        ],
        "camera": {
         "angle": "close",
-        "move": "rack focus",
-        "motivated_by": "Focus racks from the input tile to the rebuilt blocks.",
+        "move": "push in",
+        "motivated_by": "The push holds the raised pan in the centre while the cells rewire.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The blocks fold shut like a page turning to the calendar.",
-       "transition": "cut on action",
+       "carry_into_next_cut": "The model pan folds away behind the calendar page, which is whole in the next first frame.",
+       "transition": "match cut on the model pan",
        "sound": [],
        "caption_chunk": "the way each model is built",
        "scene": "lab",
@@ -560,7 +538,7 @@
         "motivated_by": "The push lands with the stamp.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The page lifts away to the code window.",
+       "carry_into_next_cut": "The ringed page is on screen in the next first frame and lifts away off the code window.",
        "transition": "J cut",
        "sound": [
         {
@@ -580,7 +558,7 @@
        "start_s": 21.71,
        "duration_s": 2.92,
        "purpose": "Shows what was released, the code and the 64 trained models going into one archive.",
-       "what_the_viewer_sees": "A code window typing lines of code above, and the 64 teal cells from the opening flying down into an archive box.",
+       "what_the_viewer_sees": "The ringed calendar page lifts off a code window already typing, and the 64 teal cells from the opening fly down into an archive box.",
        "what_it_adds_beyond_the_words": "The trained models ship as one checkpoint archive of 1.1 GB.",
        "action": {
         "who": "the 64 model cells",
@@ -592,12 +570,12 @@
         {
          "cast_id": "models",
          "acts_on_words": "models",
-         "verb": "pack into the archive",
+         "verb": "fly into the checkpoint archive",
          "peak_s": 24.23,
-         "objective": "Call where the fire edge runs tomorrow",
-         "obstacle": "Only the past days of burn to go on",
-         "entrance": "E3",
-         "entrance_why": "The models are already on screen at work when the cut lands."
+         "objective": "Ship as one download",
+         "obstacle": "Sixty four separate checkpoints have to fit in one archive",
+         "entrance": "E1",
+         "entrance_why": "The 64 cells wait beside the archive in the first frame of the shot."
         }
        ],
        "props_and_labels": [
@@ -641,7 +619,7 @@
         "motivated_by": "The crane follows the archive up to the network.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The open lid spills five notebooks.",
+       "carry_into_next_cut": "The open box is on screen in the next first frame with the five notebooks rising out of it.",
        "transition": "cut on action",
        "sound": [],
        "caption_chunk": "online for free",
@@ -673,11 +651,11 @@
        "start_s": 26.82,
        "duration_s": 3.98,
        "purpose": "Shows what the notebooks do, each step drawn as its own small action.",
-       "what_the_viewer_sees": "Five notebook cards fanning out, then three pictures lighting in turn: tiles sorting into rows, the model grid learning, a forecast traced over a burn.",
+       "what_the_viewer_sees": "Five notebook cards rising out of the open archive box and fanning out, then three pictures lighting in turn: tiles sorting into rows, the model grid learning, a forecast traced over a burn.",
        "what_it_adds_beyond_the_words": "The three steps are the whole pipeline, from raw tiles to a tested model.",
        "action": {
         "who": "five notebook cards",
-        "verb": "fan out and run their three steps",
+        "verb": "rise out of the open archive and fan out",
         "peak_s": 27.85,
         "peak_word": "notebooks"
        },
@@ -689,7 +667,7 @@
         "motivated_by": "The pull back makes room for the three steps.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The last step card slides behind the release record.",
+       "carry_into_next_cut": "The last step card slides behind the release record, and the balance is already in the next first frame.",
        "transition": "J cut",
        "sound": [],
        "caption_chunk": "Now five Kaggle notebooks",
@@ -699,9 +677,9 @@
        "shot_id": "s13",
        "start_s": 30.8,
        "duration_s": 4.1,
-       "purpose": "Answers the hook: the 64 models are now anyone's to reuse.",
-       "what_the_viewer_sees": "The release record card over the grid of 64 model cells, with rows of pictograms for the code, the 64 models and the five notebooks; a MIT LICENSE stamp hits it and holds.",
-       "what_it_adds_beyond_the_words": "The record is version 1, and the license is what makes reuse legal.",
+       "purpose": "Brings the balance back to close the question, then stamps the release anyone can reuse.",
+       "what_the_viewer_sees": "The balance from the opening, still tipped with the burn history pan down and the 64 model cells up, above the release record card listing the code, the 64 models and the five notebooks; a MIT LICENSE stamp hits the card and holds.",
+       "what_it_adds_beyond_the_words": "The answer stays on screen while the license makes reuse legal.",
        "action": {
         "who": "the license stamp",
         "verb": "hits the release record",
@@ -726,10 +704,10 @@
        "camera": {
         "angle": "close",
         "move": "hold then settle",
-        "motivated_by": "The hold keeps the answer still, then the card lifts to return to the opening grid.",
+        "motivated_by": "The hold keeps the answer still, then the card drops away and the balance rises back to the opening framing.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The card lifts and the grid of 64 cells settles into the opening frame.",
+       "carry_into_next_cut": "The card drops away and the balance with its 64 model cells rises into the same rocking state as frame 0.",
        "transition": "match cut on the cards",
        "sound": [
         {
@@ -743,7 +721,7 @@
        ],
        "caption_chunk": "free to reuse, MIT License",
        "scene": "lab",
-       "hold": "Payoff hold of 2.5 s on the MIT LICENSE stamp, from the word MIT to 34.6 s, before the card lifts."
+       "hold": "Payoff hold of 2.5 s from the word MIT to 34.6 s: the balance stays tipped to the burn history pan and the MIT LICENSE stamp sits still on the release record, before the card drops away."
       }
      ]
     }
@@ -828,12 +806,13 @@
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The release card lifts and the grid of 64 model cells settles into the same dim sweep state as frame 0."
+  "loops_to_frame_0": "The release card drops away and the balance rises back to the opening framing, beam level and rocking, its 64 model cells in the same sweep state as frame 0."
  },
  "length_s": 34.9,
  "key_idea_metaphors": [
-  "a beam scale for what weighs more",
-  "a calendar stamp for the release day",
-  "a padlock opening for free"
- ]
+  "PICKED: a beam balance, burn history on one pan and the 64 models on the other; it tips to history on outweighs",
+  "a tug of war, a rope of burn day tiles pulling the forecast ring away from a team of model cells",
+  "footprints, the fire's last days of burn printed on the map leading the forecast ring while a model blueprint sits unused beside it"
+ ],
+ "notes": "Key idea: short term fire history outweighs model architecture (C22). Three candidate pictures are in key_idea_metaphors. The balance is picked because the claim's own verb is outweighs, so the picture says the finding literally and reads with the sound off; it can ask the question at frame 0 (both pans loaded, beam rocking), answer it on the word outweighs (history pan drops), prove it in s8 (the model pan stays up however its cells are rewired) and close the film tipped the same way before the loop. The tug of war needs a winner moment that reads as motion, not weight, and the footprints need a map that repeats s2. No accuracy figure is shown or implied anywhere; the scale shows only which side the authors report as heavier."
 }

@@ -2,297 +2,123 @@
  "film_id": "2026-12-31-velocity-3",
  "edition": "2026-12-31-velocity-3",
  "fps": 30,
- "kit": "/home/user/velocity-worktree/out/velocity/2026-12-31-velocity-3/build/kit.json",
- "proposition": "Alaska Airlines says its web chat resolved nearly half of guest questions and its pilots and mechanics now work with AI, while employees make the final decisions.",
- "payoff_frame": "A mechanic's hand holds the flagged part beside the AI's highlighted result, and the mechanic, not the screen, stamps the final decision, held still on the year in review dated December 29th.",
- "hook_question": "If a chat and AI tools now handle so much at the airline, who makes the final call?",
- "hook_answered_at_s": 28.03,
+ "kit": "/home/user/velocity-worktree/out/velocity/2026-12-31-velocity-3/build2/kit.json",
+ "proposition": "Alaska Airlines' maintenance teams now use AI to find repeat aircraft issues sooner, and the airline says employees review the results and make the final decisions.",
+ "payoff_frame": "A mechanic, both arms drawn to the shoulder, checks the part the AI flagged and stamps an opaque DECIDED BY CREW mark into the empty sign-off box, then the picture pulls back to the cargo still going aboard with the sign-off now filled.",
+ "hook_question": "Who gets the final say on the aircraft that carry this cargo?",
+ "hook_answered_at_s": 23.665,
  "voice": {
-  "sha256": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
+  "sha256": "32774e92ddd5dd960f0939f950f4447ba5301372beff9366de9d991dc5a7f236",
   "timing": "/home/user/velocity-worktree/out/2026-12-31-velocity-3/room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
  "stake": {
-  "words": "guest questions",
-  "on_screen_s": 1.228,
+  "words": "cargo",
+  "on_screen_s": 0.0,
   "shot_id": "s1"
  },
  "protagonist": {
-  "cast_id": "airline",
-  "named_in_line": "l1",
-  "objective": "Get guests, freight and flights through with fewer repeat problems",
-  "obstacle": "Questions and aircraft faults keep coming back"
+  "cast_id": "crew",
+  "named_in_line": "l2",
+  "objective": "Keep the aircraft that carry the cargo fit to fly",
+  "obstacle": "The same aircraft issue keeps coming back on the brake"
  },
  "cast": [
   {
-   "cast_id": "airline",
-   "role": "the airline and its tools, Alaska and Hawaiian",
-   "named_in_line": "l1",
-   "named_words": "airline"
+   "cast_id": "crew",
+   "role": "the maintenance mechanic, one of the employees who review and decide",
+   "named_in_line": "l2",
+   "named_words": "maintenance teams"
   },
   {
-   "cast_id": "pilots",
-   "role": "the pilots who fly for Alaska Airlines",
-   "named_in_line": "l3",
-   "named_words": "pilots"
-  },
-  {
-   "cast_id": "crews",
-   "role": "the maintenance crews",
-   "named_in_line": "l4",
-   "named_words": "crews"
-  },
-  {
-   "cast_id": "employees",
-   "role": "the employees who decide",
-   "named_in_line": "l5",
-   "named_words": "employees"
+   "cast_id": "ai",
+   "role": "the maintenance AI, drawn as a teal scan and flag",
+   "named_in_line": "l2",
+   "named_words": "AI"
   }
  ],
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+   "summary": "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l1",
-     "text": "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+     "text": "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
      "start_s": 0.15,
-     "end_s": 5.43,
-     "accent_word": "half",
-     "accent_word_s": 0.581,
-     "claim_ids": [
-      "C01",
-      "C02"
-     ],
-     "shots": [
-      {
-       "shot_id": "s1",
-       "start_s": 0.0,
-       "duration_s": 2.2,
-       "purpose": "Opens on the chat itself so nearly half is a level the viewer watches rise.",
-       "what_the_viewer_sees": "A tablet with a web chat open; guest question bubbles scroll up the screen and a meter along the top fills to just short of its HALF tick.",
-       "what_it_adds_beyond_the_words": "The fill stops short of the tick, which is what nearly means, and the figure is the airline's own.",
-       "action": {
-        "who": "the resolved meter",
-        "verb": "fills to just under its halfway mark",
-        "peak_s": 0.581,
-        "peak_word": "half"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "lbl-fig",
-         "carries_words": "guest questions",
-         "text_on_screen": "THE AIRLINE'S FIGURE",
-         "at_s": 1.228
-        }
-       ],
-       "camera": {
-        "angle": "medium",
-        "move": "slow push in",
-        "motivated_by": "The push follows the meter toward its halfway tick.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The top question bubble carries into the close up of one chat.",
-       "transition": "cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "meter settles pop",
-         "kind": "pop",
-         "at_s": 0.581,
-         "why": "The meter lands on the word half.",
-         "gain_db": -26
-        }
-       ],
-       "caption_chunk": "Nearly half of guest questions in Alaska",
-       "scene": "air",
-       "framing": "medium"
-      },
-      {
-       "shot_id": "s2",
-       "start_s": 2.2,
-       "duration_s": 2.64,
-       "purpose": "Shows what resolved means: one guest question answered inside the chat.",
-       "what_the_viewer_sees": "Close on one chat: a guest asks to change a flight, the assistant replies with the options, and a green check stamps RESOLVED on the thread.",
-       "what_it_adds_beyond_the_words": "The chat belongs to both carriers, Alaska and Hawaiian, named in the header.",
-       "action": {
-        "who": "the chat assistant",
-        "verb": "answers a guest and stamps the question resolved",
-        "peak_s": 3.814,
-        "peak_word": "resolved"
-       },
-       "characters": [
-        {
-         "cast_id": "airline",
-         "acts_on_words": "resolved",
-         "verb": "answer the guest in the chat",
-         "peak_s": 3.814,
-         "objective": "Get guests, freight and flights through with fewer repeat problems",
-         "obstacle": "Questions and aircraft faults keep coming back",
-         "entrance": "E3",
-         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "lbl-both",
-         "carries_words": "Alaska and Hawaiian's",
-         "text_on_screen": "ALASKA AND HAWAIIAN",
-         "at_s": 2.736
-        },
-        {
-         "id": "lbl-web",
-         "carries_words": "web chat",
-         "text_on_screen": "WEB CHAT",
-         "at_s": 3.167
-        }
-       ],
-       "camera": {
-        "angle": "insert",
-        "move": "push in",
-        "motivated_by": "The push follows the reply down to the check.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The check mark carries into the highlighter on the review page.",
-       "transition": "match cut on the bubble",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "resolved check tick",
-         "kind": "tick",
-         "at_s": 3.814,
-         "why": "The check stamps on the word resolved.",
-         "gain_db": -26
-        }
-       ],
-       "caption_chunk": "and Hawaiian's web chat got resolved",
-       "scene": "air",
-       "framing": "insert"
-      },
-      {
-       "shot_id": "s3",
-       "start_s": 4.84,
-       "duration_s": 1.09,
-       "purpose": "Puts the figure on its source, the airline's year in review, so it reads as a claim.",
-       "what_the_viewer_sees": "A newsroom page headed YEAR IN REVIEW; a yellow highlighter sweeps under the printed sentence about the web chat, and the dateline reads December 29th.",
-       "what_it_adds_beyond_the_words": "The exact wording on the page says inquiries, and the date shows the review is two days old.",
-       "action": {
-        "who": "the highlighter",
-        "verb": "sweeps under the airline's own sentence",
-        "peak_s": 5.214,
-        "peak_word": "says"
-       },
-       "characters": [],
-       "props_and_labels": [],
-       "camera": {
-        "angle": "close",
-        "move": "tilt down",
-        "motivated_by": "The tilt follows the highlighter along the sentence.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The highlighted line slides into the cargo belt.",
-       "transition": "cut",
-       "sound": [],
-       "caption_chunk": "the airline says",
-       "scene": "air",
-       "framing": "close"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "beat_id": "b2",
-   "summary": "The two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
-   "link_to_next": "THEREFORE",
-   "lines": [
-    {
-     "line_id": "l2",
-     "text": "The two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
-     "start_s": 5.73,
-     "end_s": 12.31,
+     "end_s": 7.67,
      "accent_word": "million",
-     "accent_word_s": 8.841,
+     "accent_word_s": 4.525,
      "claim_ids": [
       "C08"
      ],
      "shots": [
       {
-       "shot_id": "s4",
-       "start_s": 5.93,
-       "duration_s": 1.99,
-       "purpose": "Makes the two airlines one shipper before the number lands.",
-       "what_the_viewer_sees": "Two conveyor belts of plain cargo crates, one plate reading ALASKA and one HAWAIIAN, speed up and feed into a single belt.",
-       "what_it_adds_beyond_the_words": "The cargo figure belongs to both carriers together, so the belts merge before it is counted.",
+       "shot_id": "s1",
+       "start_s": 0.0,
+       "duration_s": 3.034,
+       "purpose": "Opens on the stake, cargo going aboard, beside a sign-off that waits unsigned.",
+       "what_the_viewer_sees": "Dusk on a ramp: a plain white jet with its belly door open, a belt loader carrying cargo boxes up into the hold, and in front a maintenance sign-off sheet on a stand with its FINAL SAY box empty.",
+       "what_it_adds_beyond_the_words": "The empty FINAL SAY box raises the question before anyone says it: who signs for the aircraft this cargo rides on.",
        "action": {
-        "who": "the two cargo belts",
-        "verb": "surge forward and merge into one",
-        "peak_s": 6.926,
-        "peak_word": "moved"
+        "who": "the cargo box",
+        "verb": "rides up the belt loader and tips into the open hold",
+        "peak_s": 1.791,
+        "peak_word": "cargo"
        },
-       "characters": [
-        {
-         "cast_id": "airline",
-         "acts_on_words": "moved",
-         "verb": "push the freight onto one belt",
-         "peak_s": 6.926,
-         "objective": "Get guests, freight and flights through with fewer repeat problems",
-         "obstacle": "Questions and aircraft faults keep coming back",
-         "entrance": "E3",
-         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
-         "id": "lbl-belts",
-         "carries_words": "two airlines",
-         "text_on_screen": "ALASKA / HAWAIIAN",
-         "at_s": 6.209
+         "id": "lbl-q",
+         "carries_words": "Alaska and Hawaiian's",
+         "text_on_screen": "WHO HAS THE FINAL SAY?",
+         "at_s": 1.244
+        },
+        {
+         "id": "signoff",
+         "carries_words": "cargo"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "truck right",
-        "motivated_by": "The truck follows the crates to the merge.",
+        "move": "slow push in",
+        "motivated_by": "The push follows the box up the belt toward the door.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The merged crates stack into the pile behind the number.",
-       "transition": "J cut",
+       "carry_into_next_cut": "The box at the top of the belt carries into the close up of the door.",
+       "transition": "cut on action",
        "sound": [],
-       "caption_chunk": "The two airlines moved",
-       "scene": "air",
-       "framing": "wide"
+       "caption_chunk": "Alaska and Hawaiian's cargo",
+       "scene": "crew",
+       "framing": "wide",
+       "hold": "opening hold while the belt carries boxes up and the question lands"
       },
       {
-       "shot_id": "s5",
-       "start_s": 7.92,
-       "duration_s": 2.2,
-       "purpose": "Gives the number its weight as a pile of crates, then stamps the exact figure.",
-       "what_the_viewer_sees": "Crates stack into a tall pile, then 69.7 MILLION POUNDS stamps in large type in front of it and holds.",
-       "what_it_adds_beyond_the_words": "The pile is both airlines' freight together, and the plate under it says so.",
+       "shot_id": "s2",
+       "start_s": 3.034,
+       "duration_s": 2.199,
+       "purpose": "Puts the exact figure on the cargo itself, one box at the door.",
+       "what_the_viewer_sees": "Close on the cargo door: a cargo box tips in off the belt, and 69.7 MILLION POUNDS stamps in large type over the dark hold, with BOTH AIRLINES, TOGETHER under it.",
+       "what_it_adds_beyond_the_words": "The figure belongs to both carriers together, and the plate under it says so.",
        "action": {
-        "who": "the crate pile",
-        "verb": "thuds down to the floor behind the total",
-        "peak_s": 9.319,
-        "peak_word": "pounds"
+        "who": "the total",
+        "verb": "stamps in over the box rolling into the hold",
+        "peak_s": 4.525,
+        "peak_word": "million"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "lbl-697",
          "carries_words": "sixty nine point seven million pounds",
-         "text_on_screen": "69.7 MILLION POUNDS",
-         "at_s": 8.841
+         "text_on_screen": "69.7 MILLION POUNDS"
         },
         {
-         "id": "lbl-both2",
-         "carries_words": "cargo",
-         "text_on_screen": "BOTH AIRLINES, TOGETHER",
-         "at_s": 9.798
+         "id": "lbl-both",
+         "carries_words": "Alaska and Hawaiian's",
+         "text_on_screen": "BOTH AIRLINES, TOGETHER"
         }
        ],
        "camera": {
@@ -301,56 +127,192 @@
         "motivated_by": "The push lands with the stamp.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The crates lift off as freight arrows over the map.",
-       "transition": "cut on action",
+       "carry_into_next_cut": "The box in the door carries into the medium on the belly.",
+       "transition": "cut",
        "sound": [
         {
          "type": "sfx",
          "what": "total stamp",
-         "kind": "stamp",
-         "at_s": 8.841,
+         "kind": "hit",
+         "at_s": 4.525,
          "why": "The total stamps on the word million.",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "69.7 million pounds of cargo",
-       "scene": "air",
+       "caption_chunk": "reached 69.7 million pounds",
+       "scene": "crew",
        "framing": "close"
       },
       {
-       "shot_id": "s6",
-       "start_s": 10.12,
-       "duration_s": 2.64,
-       "purpose": "Shows the three directions the cargo went, on a true map of the state.",
-       "what_the_viewer_sees": "Overhead map of Alaska; one amber arrow flies in from the south, one flies out to the east, and three short arrows link towns inside the state.",
-       "what_it_adds_beyond_the_words": "The arrows between towns inside the state are freight that never leaves Alaska, drawn as illustrative routes.",
+       "shot_id": "s3",
+       "start_s": 5.233,
+       "duration_s": 1.32,
+       "purpose": "Lands one more box, then moves the film from the cargo to the aircraft.",
+       "what_the_viewer_sees": "Medium on the belly: the next box tips into the hold, then the camera trucks left along the belly toward the wing.",
+       "what_it_adds_beyond_the_words": "The belt keeps feeding the hold, so this aircraft is about to fly the cargo.",
        "action": {
-        "who": "the freight arrows",
-        "verb": "fly into, out of and across Alaska",
-        "peak_s": 11.114,
-        "peak_word": "within"
+        "who": "the next cargo box",
+        "verb": "tips off the belt into the hold",
+        "peak_s": 5.756,
+        "peak_word": "from"
+       },
+       "characters": [],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "medium",
+        "move": "truck left",
+        "motivated_by": "The truck follows the belly toward the wing.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The truck along the belly carries into the wide of the wing and gear.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "to, from",
+       "scene": "crew",
+       "framing": "medium"
+      },
+      {
+       "shot_id": "s4",
+       "start_s": 6.553,
+       "duration_s": 1.597,
+       "purpose": "Carries the eye from the cargo hold to the gear and its wheels, the part the story turns on.",
+       "what_the_viewer_sees": "Low and wide under the wing: the main gear and engine, snow mountains behind the ramp, and the red belly beacon starts flashing, the same jet at the same dusk.",
+       "what_it_adds_beyond_the_words": "The snow mountains behind the ramp put the aircraft in Alaska.",
+       "action": {
+        "who": "the belly beacon",
+        "verb": "starts flashing red over the main gear",
+        "peak_s": 6.85,
+        "peak_word": "alaska"
+       },
+       "characters": [],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "wide",
+        "move": "truck left",
+        "motivated_by": "The truck carries on from the belly to the gear.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The main wheel carries, same place in frame, into the hangar.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "and within Alaska",
+       "scene": "crew",
+       "framing": "wide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "Now maintenance teams at Alaska Airlines use AI to find repeat aircraft issues sooner.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "Now maintenance teams at Alaska Airlines use AI to find repeat aircraft issues sooner.",
+     "start_s": 7.97,
+     "end_s": 13.34,
+     "accent_word": "repeat",
+     "accent_word_s": 11.55,
+     "claim_ids": [
+      "C04",
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5",
+       "start_s": 8.15,
+       "duration_s": 2.362,
+       "purpose": "Moves the same wheel into the hangar where the maintenance teams work.",
+       "what_the_viewer_sees": "The same wheel, now inside a hangar: rows of floodlights snap on one after another over the gear and the brake behind it.",
+       "what_it_adds_beyond_the_words": "It is the hangar, a night shift of lights coming on, the place the crews work.",
+       "action": {
+        "who": "the hangar floodlights",
+        "verb": "snap on over the main wheel",
+        "peak_s": 8.865,
+        "peak_word": "teams"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "lbl-routes",
-         "carries_words": "within Alaska",
-         "text_on_screen": "ILLUSTRATIVE ROUTES",
-         "at_s": 11.592
+         "id": "lbl-hangar",
+         "carries_words": "maintenance teams",
+         "text_on_screen": "IN THE HANGAR",
+         "at_s": 9.984
         }
        ],
        "camera": {
-        "angle": "overhead",
-        "move": "slow push in",
-        "motivated_by": "The push follows the arrows inland.",
+        "angle": "insert",
+        "move": "push in",
+        "motivated_by": "The push follows the lights in toward the brake.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The arrow heads turn into the calendar light.",
-       "transition": "match cut on the arrows",
+       "carry_into_next_cut": "The lit brake behind the wheel carries into the close up of the brake.",
+       "transition": "match cut on the wheel",
        "sound": [],
-       "caption_chunk": "to, from and within Alaska",
-       "scene": "air",
-       "framing": "overhead"
+       "caption_chunk": "Now maintenance teams at Alaska Airlines",
+       "scene": "crew",
+       "framing": "insert"
+      },
+      {
+       "shot_id": "s6",
+       "start_s": 10.512,
+       "duration_s": 3.519,
+       "purpose": "Shows the AI doing its job for three seconds, finding the same issue come back.",
+       "what_the_viewer_sees": "Close on the brake stack: a teal scan line sweeps across it, three faded write up tags light on the same spot one after another, a line links them, and a teal REPEAT flag pins onto the brake.",
+       "what_it_adds_beyond_the_words": "Three earlier write ups on one spot is what repeat means, and the flag goes on the real part.",
+       "action": {
+        "who": "the AI scan",
+        "verb": "sweeps the brake, lights three old write ups on one spot and pins a REPEAT flag",
+        "peak_s": 11.55,
+        "peak_word": "repeat"
+       },
+       "characters": [
+        {
+         "cast_id": "ai",
+         "acts_on_words": "repeat",
+         "verb": "pin the repeat flag on the brake",
+         "peak_s": 11.55,
+         "objective": "Find the repeat issue before it comes back again",
+         "obstacle": "It is not given the final say on what it finds",
+         "entrance": "E3",
+         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "flag",
+         "carries_words": "repeat"
+        },
+        {
+         "id": "lbl-third",
+         "carries_words": "sooner",
+         "text_on_screen": "SAME SPOT, THIRD TIME",
+         "at_s": 12.893
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push in",
+        "motivated_by": "The push follows the scan onto the flagged spot.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The REPEAT flag carries into the next shot and rides onto the sign-off sheet.",
+       "transition": "match cut on the flag",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "flag pin beep",
+         "kind": "beep",
+         "at_s": 11.55,
+         "why": "The flag pins on the word repeat.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "use AI to find repeat aircraft issues",
+       "scene": "crew",
+       "framing": "close"
       }
      ]
     }
@@ -358,139 +320,78 @@
   },
   {
    "beat_id": "b3",
-   "summary": "And since July, the pilots who fly for Alaska Airlines have had AI powered route intelligence on their iPads.",
-   "link_to_next": "THEREFORE",
+   "summary": "But the AI doesn't get the final say on what it finds.",
+   "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l3",
-     "text": "And since July, the pilots who fly for Alaska Airlines have had AI powered route intelligence on their iPads.",
-     "start_s": 12.61,
-     "end_s": 19.57,
-     "accent_word": "intelligence",
-     "accent_word_s": 17.802,
+     "text": "But the AI doesn't get the final say on what it finds.",
+     "start_s": 13.64,
+     "end_s": 17.03,
+     "accent_word": "final",
+     "accent_word_s": 15.205,
      "claim_ids": [
-      "C03"
+      "C05"
      ],
      "shots": [
       {
        "shot_id": "s7",
-       "start_s": 12.76,
-       "duration_s": 1.32,
-       "purpose": "Dates the route tool so the viewer knows it has run for months.",
-       "what_the_viewer_sees": "Twelve month cards in two rows; JUL lights amber, then the light runs along AUG to DEC.",
-       "what_it_adds_beyond_the_words": "Six months of the year sit lit, from July to the review in December.",
+       "start_s": 14.031,
+       "duration_s": 3.519,
+       "purpose": "Shows the limit: the flag lands in its own row and the final box stays empty.",
+       "what_the_viewer_sees": "Medium: the teal flag lifts off the brake and rides onto the sign-off sheet clipped beside the gear; it docks in the FOUND BY AI row, and the FINAL SAY box under it stays empty.",
+       "what_it_adds_beyond_the_words": "The sheet has three rows, found, reviewed and final, and the AI fills only the first.",
        "action": {
-        "who": "the calendar light",
-        "verb": "runs from July along to December",
-        "peak_s": 13.825,
-        "peak_word": "pilots"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "lbl-jul",
-         "carries_words": "July",
-         "text_on_screen": "JUL",
-         "at_s": 13.052
-        }
-       ],
-       "camera": {
-        "angle": "insert",
-        "move": "track right",
-        "motivated_by": "The track follows the light along the months.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The lit DEC card becomes the glow of the cockpit window.",
-       "transition": "J cut",
-       "sound": [],
-       "caption_chunk": "And since July",
-       "scene": "air",
-       "framing": "insert"
-      },
-      {
-       "shot_id": "s8",
-       "start_s": 14.08,
-       "duration_s": 2.64,
-       "purpose": "Puts the pilots in their seat doing the job the tool supports.",
-       "what_the_viewer_sees": "Side view inside a cockpit: a pilot in a headset eases the throttles forward as cloud streams past the window, then taps the iPad mounted by the window.",
-       "what_it_adds_beyond_the_words": "The iPad is the pilot's own flight bag, clipped beside the window.",
-       "action": {
-        "who": "the pilot",
-        "verb": "eases the throttles forward, then taps the iPad",
-        "peak_s": 14.488,
-        "peak_word": "fly"
+        "who": "the REPEAT flag",
+        "verb": "lifts off the brake and docks on the sign-off sheet above the empty final box",
+        "peak_s": 15.205,
+        "peak_word": "final"
        },
        "characters": [
         {
-         "cast_id": "pilots",
-         "acts_on_words": "fly",
-         "verb": "ease the throttles forward",
-         "peak_s": 14.488,
-         "objective": "Fly the route that suits the day",
-         "obstacle": "Weather moves across the planned line",
+         "cast_id": "ai",
+         "acts_on_words": "final",
+         "verb": "dock the flag on the sign-off sheet",
+         "peak_s": 15.205,
+         "objective": "Find the repeat issue before it comes back again",
+         "obstacle": "It is not given the final say on what it finds",
          "entrance": "E3",
          "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
         }
        ],
-       "props_and_labels": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-notdec",
+         "carries_words": "what it finds",
+         "text_on_screen": "FLAGGED, NOT DECIDED",
+         "at_s": 16.769
+        },
+        {
+         "id": "signoff",
+         "carries_words": "final say"
+        }
+       ],
        "camera": {
         "angle": "medium",
-        "move": "push in",
-        "motivated_by": "The push follows the pilot's hand to the iPad.",
+        "move": "tilt up",
+        "motivated_by": "The tilt follows the flag up onto the sheet.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The iPad glow fills the next frame.",
-       "transition": "cut on action",
-       "sound": [],
-       "caption_chunk": "the pilots who fly for Alaska Airlines",
-       "scene": "air",
-       "framing": "medium"
-      },
-      {
-       "shot_id": "s9",
-       "start_s": 16.72,
-       "duration_s": 3.35,
-       "purpose": "Shows the AI doing its job on the iPad: it redraws a route around weather.",
-       "what_the_viewer_sees": "Close on the iPad: a straight planned route, a storm cell drifting onto it, a scan ring pulsing, then a new teal route curving around the storm.",
-       "what_it_adds_beyond_the_words": "The airline says the tool supports operations and fuel efficiency, shown on screen with no savings number.",
-       "action": {
-        "who": "the route intelligence",
-        "verb": "redraws the route around a storm cell",
-        "peak_s": 17.581,
-        "peak_word": "route"
-       },
-       "characters": [
-        {
-         "cast_id": "airline",
-         "acts_on_words": "route",
-         "verb": "redraw the route around the storm",
-         "peak_s": 17.581,
-         "objective": "Get guests, freight and flights through with fewer repeat problems",
-         "obstacle": "Questions and aircraft faults keep coming back",
-         "entrance": "E3",
-         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "lbl-fuel",
-         "carries_words": "on their iPads",
-         "text_on_screen": "SUPPORTS OPERATIONS AND FUEL EFFICIENCY",
-         "at_s": 18.686
-        }
-       ],
-       "camera": {
-        "angle": "insert",
-        "move": "push in",
-        "motivated_by": "The push follows the new route as it draws.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The teal route line carries into the hangar floor line.",
+       "carry_into_next_cut": "The sheet on the gear carries into the wide where the mechanic walks up to it.",
        "transition": "cut",
-       "sound": [],
-       "caption_chunk": "AI powered route intelligence",
-       "scene": "air",
-       "framing": "insert"
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "flag docks tick",
+         "kind": "tick",
+         "at_s": 15.205,
+         "why": "The flag docks on the word final.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "But the AI doesn't get the final say",
+       "scene": "crew",
+       "framing": "medium"
       }
      ]
     }
@@ -498,42 +399,42 @@
   },
   {
    "beat_id": "b4",
-   "summary": "And the crews who maintain its planes also use AI to find repeat aircraft issues sooner.",
+   "summary": "Instead, employees review the results, the airline says in its year in review.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l4",
-     "text": "And the crews who maintain its planes also use AI to find repeat aircraft issues sooner.",
-     "start_s": 19.87,
-     "end_s": 24.98,
-     "accent_word": "repeat",
-     "accent_word_s": 23.203,
+     "text": "Instead, employees review the results, the airline says in its year in review.",
+     "start_s": 17.33,
+     "end_s": 21.89,
+     "accent_word": "review",
+     "accent_word_s": 18.356,
      "claim_ids": [
-      "C04",
+      "C01",
       "C05"
      ],
      "shots": [
       {
-       "shot_id": "s10",
-       "start_s": 20.07,
-       "duration_s": 1.49,
-       "purpose": "Puts the maintenance crews at the aircraft before the AI helps them.",
-       "what_the_viewer_sees": "A hangar at night: an unmarked gray engine with its fan turning slowly, a mechanic in a cap and vest turning a wrench under a work light.",
-       "what_it_adds_beyond_the_words": "The engine is bare metal with no markings, one of many the crews keep flying.",
+       "shot_id": "s8",
+       "start_s": 17.55,
+       "duration_s": 1.759,
+       "purpose": "Puts the person on the job the AI handed over: checking the real part.",
+       "what_the_viewer_sees": "Wide in the hangar: a mechanic in a hi vis jacket, both arms drawn to the shoulder, crouches at the wheel and raises a flashlight onto the flagged brake while holding the sign-off sheet.",
+       "what_it_adds_beyond_the_words": "She checks the part itself, not the screen, with the light on the spot the flag marked.",
        "action": {
         "who": "the mechanic",
-        "verb": "turns a wrench inside the engine cowling",
-        "peak_s": 20.759,
-        "peak_word": "maintain"
+        "verb": "raises her flashlight onto the flagged brake",
+        "peak_s": 18.356,
+        "peak_word": "review"
        },
        "characters": [
         {
-         "cast_id": "crews",
-         "acts_on_words": "maintain",
-         "verb": "turn the wrench on the engine",
-         "peak_s": 20.759,
-         "objective": "Keep every aircraft flying",
-         "obstacle": "The same fault can come back",
+         "cast_id": "crew",
+         "acts_on_words": "review",
+         "verb": "check the flagged brake with the flashlight",
+         "peak_s": 18.356,
+         "objective": "Keep the aircraft that carry the cargo fit to fly",
+         "obstacle": "The same aircraft issue keeps coming back on the brake",
          "entrance": "E3",
          "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
         }
@@ -542,115 +443,60 @@
        "camera": {
         "angle": "wide",
         "move": "slow push in",
-        "motivated_by": "The push closes on the mechanic's hands.",
+        "motivated_by": "The push follows her light to the brake.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The work light sweeps into the log scan.",
+       "carry_into_next_cut": "Her light on the brake carries into the close of her hand on the sheet.",
        "transition": "J cut",
        "sound": [],
-       "caption_chunk": "And the crews who maintain",
-       "scene": "air",
+       "caption_chunk": "Instead, employees review",
+       "scene": "crew",
        "framing": "wide"
       },
       {
-       "shot_id": "s11",
-       "start_s": 21.56,
-       "duration_s": 2.2,
-       "purpose": "Shows the AI doing its job: reading the log and finding the fault that keeps coming back.",
-       "what_the_viewer_sees": "A maintenance log on screen; a teal scan bar sweeps down the rows and three rows with the same part icon light amber and link.",
-       "what_it_adds_beyond_the_words": "The linked rows are the same part written up on different days.",
+       "shot_id": "s9",
+       "start_s": 19.309,
+       "duration_s": 3.52,
+       "purpose": "Shows the review as work by a person: her pen checks the flag, then ticks the row.",
+       "what_the_viewer_sees": "Close over her shoulder: her gloved hand, on an arm from her shoulder, holds a pen beside the REPEAT flag on the sheet, then moves down and ticks the REVIEWED row, with the brake soft behind.",
+       "what_it_adds_beyond_the_words": "The review is a tick by a person under the AI flag, and the source is the airline's own review of December 29th.",
        "action": {
-        "who": "the maintenance AI",
-        "verb": "scans the log and links the rows that repeat",
-        "peak_s": 23.203,
-        "peak_word": "repeat"
+        "who": "the mechanic",
+        "verb": "runs her pen from the REPEAT flag down to REVIEWED and ticks it",
+        "peak_s": 21.434,
+        "peak_word": "review"
        },
        "characters": [
         {
-         "cast_id": "airline",
-         "acts_on_words": "repeat",
-         "verb": "link the repeat rows in the log",
-         "peak_s": 23.203,
-         "objective": "Get guests, freight and flights through with fewer repeat problems",
-         "obstacle": "Questions and aircraft faults keep coming back",
+         "cast_id": "crew",
+         "acts_on_words": "review",
+         "verb": "tick the REVIEWED row",
+         "peak_s": 21.434,
+         "objective": "Keep the aircraft that carry the cargo fit to fly",
+         "obstacle": "The same aircraft issue keeps coming back on the brake",
          "entrance": "E3",
          "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-log",
-         "carries_words": "use AI",
-         "text_on_screen": "MAINTENANCE LOG",
-         "at_s": 22.314
-        }
-       ],
-       "camera": {
-        "angle": "insert",
-        "move": "tilt down",
-        "motivated_by": "The tilt follows the scan bar down the log.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The amber link line drops onto the timeline below.",
-       "transition": "cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "match beep",
-         "kind": "beep",
-         "at_s": 23.203,
-         "why": "The repeat rows light on the word repeat.",
-         "gain_db": -26
-        }
-       ],
-       "caption_chunk": "its planes also use AI to find repeat",
-       "scene": "air",
-       "framing": "insert"
-      },
-      {
-       "shot_id": "s11b",
-       "start_s": 23.76,
-       "duration_s": 2.04,
-       "purpose": "Shows what sooner means: the fault is caught days before it would have been.",
-       "what_the_viewer_sees": "A day by day timeline of one aircraft; three amber write up marks sit along it and a teal flag jumps from the last mark back to the first.",
-       "what_it_adds_beyond_the_words": "Sooner is measured in days on the aircraft's own history, drawn as an illustrative timeline.",
-       "action": {
-        "who": "the AI flag",
-        "verb": "jumps back to an earlier day on the timeline",
-        "peak_s": 24.536,
-        "peak_word": "sooner"
-       },
-       "characters": [
-        {
-         "cast_id": "airline",
-         "acts_on_words": "sooner",
-         "verb": "flag the fault on an earlier day",
-         "peak_s": 24.536,
-         "objective": "Get guests, freight and flights through with fewer repeat problems",
-         "obstacle": "Questions and aircraft faults keep coming back",
-         "entrance": "E3",
-         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "lbl-time",
-         "carries_words": "aircraft issues",
-         "text_on_screen": "ILLUSTRATIVE TIMELINE",
-         "at_s": 24.091
+         "id": "lbl-src",
+         "carries_words": "the airline says in its year in review",
+         "text_on_screen": "THE AIRLINE'S REVIEW, DECEMBER 29TH",
+         "at_s": 19.838
         }
        ],
        "camera": {
         "angle": "close",
-        "move": "track left",
-        "motivated_by": "The track follows the flag back along the days.",
+        "move": "rack focus",
+        "motivated_by": "The rack follows her pen from the flag to the REVIEWED row.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The amber marks carry onto the tablet in the mechanic's hands.",
-       "transition": "cut on action",
+       "carry_into_next_cut": "The sheet with its ticked row carries into the insert of the final box.",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "aircraft issues sooner",
-       "scene": "air",
+       "caption_chunk": "the airline says in its year in review",
+       "scene": "crew",
        "framing": "close"
       }
      ]
@@ -659,114 +505,106 @@
   },
   {
    "beat_id": "b5",
-   "summary": "But employees still review the results and make the final decisions, the airline says.",
+   "summary": "People still make the final decisions on those aircraft issues.",
    "link_to_next": "END",
    "lines": [
     {
      "line_id": "l5",
-     "text": "But employees still review the results and make the final decisions, the airline says.",
-     "start_s": 25.58,
-     "end_s": 29.97,
+     "text": "People still make the final decisions on those aircraft issues.",
+     "start_s": 22.59,
+     "end_s": 26.03,
      "accent_word": "final",
-     "accent_word_s": 28.03,
+     "accent_word_s": 23.665,
      "claim_ids": [
       "C05"
      ],
      "shots": [
       {
-       "shot_id": "s12",
-       "start_s": 25.8,
-       "duration_s": 1.92,
-       "purpose": "Hands the result back to a person who checks it against the real part.",
-       "what_the_viewer_sees": "Close on a mechanic holding the flagged part beside the tablet, her finger touching each amber row in turn.",
-       "what_it_adds_beyond_the_words": "The check happens with the part in hand, not on the screen alone.",
+       "shot_id": "s10",
+       "start_s": 22.829,
+       "duration_s": 2.199,
+       "purpose": "Answers the hook: a person fills the box the AI could not.",
+       "what_the_viewer_sees": "Insert on the sign-off sheet: her arm comes down from her shoulder at the frame edge with a rubber stamp and presses an opaque red DECIDED BY CREW mark into the FINAL SAY box, under the teal flag.",
+       "what_it_adds_beyond_the_words": "The AI flag stays on the sheet above the stamp: it found the issue, a person decided it.",
        "action": {
-        "who": "the employee",
-        "verb": "checks each flagged row against the part in her hand",
-        "peak_s": 26.397,
-        "peak_word": "review"
-       },
-       "characters": [
-        {
-         "cast_id": "employees",
-         "acts_on_words": "review",
-         "verb": "check each flagged row by hand",
-         "peak_s": 26.397,
-         "objective": "Decide whether the fix is right",
-         "obstacle": "The screen only flags, it can be wrong",
-         "entrance": "E3",
-         "entrance_why": "Already at work when the cut lands, so the shot opens mid action."
-        }
-       ],
-       "props_and_labels": [],
-       "camera": {
-        "angle": "close",
-        "move": "rack focus",
-        "motivated_by": "Focus racks from the part to the flagged rows.",
-        "easing": "standard"
-       },
-       "carry_into_next_cut": "The tablet lifts into the same framing as the opening chat.",
-       "transition": "J cut",
-       "sound": [],
-       "caption_chunk": "But employees still review",
-       "scene": "air",
-       "framing": "close"
-      },
-      {
-       "shot_id": "s13",
-       "start_s": 27.72,
-       "duration_s": 3.78,
-       "purpose": "Answers the hook: a person, not the screen, makes the final call.",
-       "what_the_viewer_sees": "The tablet from the opening, now showing the flagged log; a hand brings down a red stamp reading DECIDED BY STAFF, it holds, the dateline reads December 29th, then the screen scrolls back to the web chat and its meter.",
-       "what_it_adds_beyond_the_words": "The stamp is a person's mark on the AI's result, and the review that says so is dated.",
-       "action": {
-        "who": "the employee's hand",
-        "verb": "stamps the decision onto the flagged result",
-        "peak_s": 28.03,
+        "who": "the mechanic",
+        "verb": "stamps DECIDED BY CREW into the empty final box",
+        "peak_s": 23.665,
         "peak_word": "final"
        },
        "characters": [
         {
-         "cast_id": "employees",
+         "cast_id": "crew",
          "acts_on_words": "final",
-         "verb": "stamp the decision",
-         "peak_s": 28.03,
-         "objective": "Decide whether the fix is right",
-         "obstacle": "The screen only flags, it can be wrong",
+         "verb": "stamp the final box",
+         "peak_s": 23.665,
+         "objective": "Keep the aircraft that carry the cargo fit to fly",
+         "obstacle": "The same aircraft issue keeps coming back on the brake",
          "entrance": "E1",
-         "entrance_why": "The same mechanic is still at the bench; only her hand reaches in."
+         "entrance_why": "Her arm reaches in from the shoulder at the frame edge, so the stamp is seen arriving."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-rev",
-         "carries_words": "the airline says",
-         "text_on_screen": "THE AIRLINE'S REVIEW, DECEMBER 29TH",
-         "at_s": 29.357
+         "id": "stamp",
+         "carries_words": "final decisions"
         }
        ],
        "camera": {
-        "angle": "medium",
-        "move": "hold then settle",
-        "motivated_by": "The hold keeps the stamp still, then the screen scrolls back to the opening chat.",
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "The hold keeps the box still for the stamp.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The screen scrolls back to the web chat meter of frame 0.",
-       "transition": "J cut",
+       "carry_into_next_cut": "The stamped sheet carries into the wide back on the ramp.",
+       "transition": "cut on the sheet",
        "sound": [
         {
          "type": "sfx",
          "what": "decision stamp",
          "kind": "stamp",
-         "at_s": 28.03,
+         "at_s": 23.665,
          "why": "The stamp lands on the word final.",
-         "gain_db": -24
+         "gain_db": -26
         }
        ],
-       "caption_chunk": "make the final decisions, the airline says",
-       "scene": "air",
-       "framing": "medium",
-       "hold": "Payoff hold of 2.5 s on the DECIDED BY STAFF stamp, from 28.4 s to 30.9 s, before the screen scrolls back."
+       "caption_chunk": "People still make the final decisions",
+       "scene": "crew",
+       "framing": "insert"
+      },
+      {
+       "shot_id": "s11",
+       "start_s": 25.028,
+       "duration_s": 2.572,
+       "purpose": "Holds the answer beside the cargo it protects and settles into the opening frame.",
+       "what_the_viewer_sees": "Back to the opening wide at dusk: the jet, the belt loader and its cargo boxes, and the sign-off sheet on its stand now carrying the red DECIDED BY CREW stamp.",
+       "what_it_adds_beyond_the_words": "The same opening picture, now signed, closes the loop on the question.",
+       "action": {
+        "who": "the next cargo box",
+        "verb": "tips into the hold beside the signed sheet",
+        "peak_s": 25.6,
+        "peak_word": "issues"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "signoff",
+         "carries_words": "those aircraft issues"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The hold keeps the answer still for the payoff.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The belt, boxes and sheet settle into frame 0.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "on those aircraft issues",
+       "scene": "crew",
+       "framing": "wide",
+       "hold": "payoff hold: 2.6 s still on the signed sheet beside the cargo, no camera move"
       }
      ]
     }
@@ -776,117 +614,118 @@
  "music": {
   "track_id": "rexlambo_stay_with_me",
   "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "ending": "real ending: the track's own last bar stops at 26.2 s, just after the last line, and rings out to the last frame. No fade of a mid section (skip 201.4 s of a 231.2 s track).",
   "edits_on_downbeats": true,
   "title": "Stay With Me",
   "bpm": 136.4,
-  "skip_s": 135.97,
-  "fade_s": 1.76,
-  "drop_at_s": 28.16,
-  "real_ending": false,
+  "skip_s": 201.4,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
   "beats": [
-   0.0,
-   0.44,
-   0.88,
-   1.32,
-   1.76,
-   2.2,
-   2.64,
-   3.08,
-   3.52,
-   3.96,
-   4.4,
-   4.84,
-   5.28,
-   5.72,
-   6.16,
-   6.6,
-   7.04,
-   7.48,
-   7.92,
-   8.36,
-   8.8,
-   9.24,
-   9.68,
-   10.12,
-   10.56,
-   11.0,
-   11.44,
-   11.88,
-   12.32,
-   12.76,
-   13.2,
-   13.64,
-   14.08,
-   14.52,
-   14.96,
-   15.4,
-   15.84,
-   16.28,
-   16.72,
-   17.16,
-   17.6,
-   18.04,
-   18.48,
-   18.92,
-   19.36,
-   19.8,
-   20.24,
-   20.68,
-   21.12,
-   21.56,
-   22.0,
-   22.44,
-   22.88,
-   23.32,
-   23.76,
-   24.2,
-   24.64,
-   25.08,
-   25.52,
-   25.96,
-   26.4,
-   26.84,
-   27.28,
-   27.72,
-   28.16,
-   28.6,
-   29.04,
-   29.48,
-   29.92,
-   30.36,
-   30.8,
-   31.24
+   0.395,
+   0.834,
+   1.274,
+   1.714,
+   2.154,
+   2.594,
+   3.034,
+   3.474,
+   3.914,
+   4.353,
+   4.793,
+   5.233,
+   5.673,
+   6.113,
+   6.553,
+   6.993,
+   7.433,
+   7.873,
+   8.312,
+   8.752,
+   9.192,
+   9.632,
+   10.072,
+   10.512,
+   10.952,
+   11.392,
+   11.831,
+   12.271,
+   12.711,
+   13.151,
+   13.591,
+   14.031,
+   14.471,
+   14.911,
+   15.351,
+   15.79,
+   16.23,
+   16.67,
+   17.11,
+   17.55,
+   17.99,
+   18.43,
+   18.87,
+   19.309,
+   19.749,
+   20.189,
+   20.629,
+   21.069,
+   21.509,
+   21.949,
+   22.389,
+   22.829,
+   23.268,
+   23.708,
+   24.148,
+   24.588,
+   25.028,
+   25.468,
+   25.908,
+   26.348,
+   26.787,
+   27.227
   ],
   "downbeats": [
-   0.0,
-   1.76,
-   3.52,
-   5.28,
-   7.04,
-   8.8,
-   10.56,
-   12.32,
-   14.08,
-   15.84,
-   17.6,
-   19.36,
-   21.12,
-   22.88,
-   24.64,
-   26.4,
-   28.16,
-   29.92
+   1.714,
+   3.474,
+   5.233,
+   6.993,
+   8.752,
+   10.512,
+   12.271,
+   14.031,
+   15.79,
+   17.55,
+   19.309,
+   21.069,
+   22.829,
+   24.588,
+   26.348
   ]
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The tablet screen scrolls back to the web chat with its question bubbles and empty meter, the same tablet framing as frame 0."
+  "loops_to_frame_0": "The wide settles on the same jet, belt loader, cargo boxes and sign-off sheet as frame 0, with the sheet now stamped."
  },
- "length_s": 31.5,
- "key_idea_metaphors": [
-  "a meter that stops short of half for nearly half",
-  "two belts merging for two airlines together",
-  "a stamp for the final decision"
- ]
+ "length_s": 27.6,
+ "key_idea_metaphors": {
+  "candidates": [
+   {
+    "id": "A",
+    "picture": "One continuous object chain: cargo rolls aboard an aircraft, the camera runs down the fuselage to a part, a teal AI scan rings the part and pins a REPEAT flag on it, the flag rides onto a mechanic's tablet, and the mechanic checks the real part and stamps the empty sign-off. The flag finds, the hand decides."
+   },
+   {
+    "id": "B",
+    "picture": "A two-key console: the AI's key turns and lights a READY lamp, but nothing opens until an employee turns the second key."
+   },
+   {
+    "id": "C",
+    "picture": "A workbench clock: the AI's side flashes a suggestion and the clock keeps running until a mechanic presses the button."
+   }
+  ],
+  "pick": "A",
+  "reason": "A is literal to what the source says (maintenance teams, recurring aircraft issues found sooner, employees reviewing results and making final decisions) and invents no device the airline never described. It answers the hook on the same aircraft the cargo boards, it carries one object across every cut (cargo, aircraft, part, flag, tablet, stamp), and it gives each turn word an action: the flag on 'repeat', the empty box on 'But', the mechanic's check on 'review', the stamp on 'final'. B and C are stock control metaphors that say nothing about aircraft maintenance."
+ },
+ "notes": "Key idea weighed three pictures (beats.json key_idea_metaphors): A the object chain cargo to aircraft to part to AI flag to a mechanic who decides, B a two-key console, C a workbench clock. Picked A for the reason written there."
 }

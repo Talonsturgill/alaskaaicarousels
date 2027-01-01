@@ -28,6 +28,7 @@ const BIRCH_T = '#F1E4CC';
 const SPRUCE = '#2F5E55';
 const SPRUCE_T = '#3F7A6E';
 const RED = '#F0563A';
+const STAMP = '#9E1F16'; // stamp ink dark enough for 4.5 to 1 on the paper
 const FIX = '#46545F';
 const SANS = "Inter, 'Helvetica Neue', Arial, sans-serif";
 
@@ -125,9 +126,9 @@ const Block: React.FC<{c: Pj; lift?: number; glow?: number}> = ({c, lift = 0}) =
 
 // the calendar strip: one tile a day along +z from the block's front left corner, JAN 14TH at the block
 const STATION: number[] = []; // no unnamed station tiles (room note c9)
-const Strip: React.FC<{c: Pj; n?: number; lit7?: number}> = ({c, n = 29, lit7 = 0}) => {
+const Strip: React.FC<{c: Pj; n?: number; lit7?: number; skipFirst?: boolean}> = ({c, n = 29, lit7 = 0, skipFirst = false}) => {
   const tiles = [];
-  for (let k = n - 1; k >= 0; k--) {
+  for (let k = n - 1; k >= (skipFirst ? 1 : 0); k--) {
     const z = 3.1 + k;
     const h = k === 0 ? 0.6 : STATION.includes(k) ? 0.3 : 0.12;
     const col: Cols = k === 0 ? {top: SNOW, left: '#DCE6EE', right: '#A9B9C6'} : STATION.includes(k) ? {top: k === 7 ? lerpc(SPRUCE_T, ICE_T, lit7) : SPRUCE_T, left: SPRUCE, right: '#22463F'} : {top: '#2A4257', left: POOL, right: '#182A3A'};
@@ -325,18 +326,22 @@ const S13: React.FC<{f: number; t: T; from: number; dur: number; end: number}> =
   // push in to the opening framing, reached on "fourteenth", then hold still to the last frame
   const s = lerp(0.9, 1.0, E((f - from) / (land - from)));
   const drop = clamp01((f - (land - S(0.42))) / S(0.42));
-  const yy = lerp(4.6, 0.6, EASE.accel(drop));
+  // the hearing tile stands as tall here as it rose in s12 (330 px), and the page lands on its top
+  const TALL = 330 / BLOCK_CAM.u;
+  const yy = lerp(TALL + 1.0, TALL, EASE.accel(drop));
   const bounce = f > land ? Math.sin(clamp01((f - land) / S(0.3)) * Math.PI) * 0.1 * (1 - clamp01((f - land) / S(0.3))) : 0;
   const flash = f > land ? Math.max(0, 1 - (f - land) / S(0.6)) : 0;
   const a = rise(f, t(6, 'hearing'));
   const b = rise(f, t(6, 'january'), 0.3);
-  const glow = pj(BLOCK_CAM, 0.5, 0.6, 3.55);
+  const glow = pj(BLOCK_CAM, 0.5, TALL, 3.55);
   return (
     <>
       <Bench tone="s13" horizon={620} cx={50} cy={60} />
       <Zoom s={s} cx={S1_C.cx} cy={S1_C.cy}>
-        <Strip c={BLOCK_CAM} n={14} />
+        <Strip c={BLOCK_CAM} n={14} skipFirst />
         <Block c={BLOCK_CAM} />
+        <Shadow c={BLOCK_CAM} x={0.05} z={3.1} dx={0.9} dz={0.9} h={TALL} op={0.45} />
+        <Box c={BLOCK_CAM} x={0.05} y={0} z={3.1} dx={0.9} dy={TALL} dz={0.9} col={{top: SNOW, left: '#DCE6EE', right: '#A9B9C6'}} />
         {flash > 0 ? <ellipse cx={glow[0]} cy={glow[1]} rx={120} ry={60} fill={SNOW} opacity={0.4 * flash} filter="url(#v149glow)" /> : null}
         {drop > 0 ? <Page3D c={BLOCK_CAM} x={0.07} y={yy + bounce} z={3.12} op={clamp01(drop * 3)} /> : null}
       </Zoom>
@@ -352,7 +357,7 @@ const S13: React.FC<{f: number; t: T; from: number; dur: number; end: number}> =
 
 // ------------------------------------------------------------ s2 the state map, s10 the Southeast close
 
-const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: {lon: number; lat: number}; at: number; col: string; fall?: number}[]; strokeW?: number; land?: string; coast?: string; coastOp?: number}> = ({x, y, w, f, pins, strokeW = 2, land = G2, coast = SEC, coastOp = 0.6}) => {
+const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: {lon: number; lat: number}; at: number; col: string; fall?: number; height?: number}[]; strokeW?: number; land?: string; coast?: string; coastOp?: number}> = ({x, y, w, f, pins, strokeW = 2, land = G2, coast = SEC, coastOp = 0.6}) => {
   const s = w / 1000;
   return (
     <g>
@@ -364,9 +369,9 @@ const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: 
         const k = clamp01((f - (pn.at - S(fall))) / S(fall));
         const drop = EASE.accel(k);
         const ring = f > pn.at ? clamp01((f - pn.at) / S(1.1)) : 0;
-        const py2 = py - (1 - drop) * 420;
+        const py2 = py - (1 - drop) * (pn.height ?? 420);
         return (
-          <g key={i} opacity={k > 0 ? 1 : 0}>
+          <g key={i} opacity={f >= pn.at - S(fall) ? 1 : 0}>
             {ring > 0 ? <circle cx={px} cy={py} r={16 + ring * 120} fill="none" stroke={pn.col} strokeWidth={4} opacity={0.8 * (1 - ring)} /> : null}
             <ellipse cx={px} cy={py + 2} rx={14} ry={6} fill="#050C12" opacity={0.6 * drop} />
             <line x1={px} y1={py2} x2={px} y2={py2 - 54} stroke={pn.col} strokeWidth={5} />
@@ -392,7 +397,7 @@ const S2: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from,
     <>
       <Bench tone="s2" horizon={0} cx={50} cy={62} />
       <Zoom s={s} cx={fx} cy={fy}>
-        <MapLayer {...MAP2} f={f} pins={[{p: FB, at: pinAt, col: ICE, fall: 0.5}]} />
+        <MapLayer {...MAP2} f={f} pins={[{p: FB, at: pinAt, col: ICE, fall: (pinAt - from) / FPS, height: 180}]} />
       </Zoom>
       <g opacity={pinLab}>
         <Kicker x={lx} y={fy - 40} text="FAIRBANKS" fill={SNOW} anchor="end" />
@@ -415,7 +420,7 @@ const S10: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
   return (
     <>
       <Bench tone="s10" horizon={0} cx={60} cy={62} />
-      <MapLayer {...M} f={f} strokeW={4} land="#6F8FA6" coast={SNOW} coastOp={0.95} pins={[{p: SK, at, col: BIRCH, fall: 0.35}]} />
+      <MapLayer {...M} f={f} strokeW={4} land="#6F8FA6" coast={SNOW} coastOp={0.95} pins={[{p: SK, at, col: BIRCH, fall: (at - from) / FPS}]} />
       <g opacity={sLab}>
         <Kicker x={sx - 36} y={sy + 18} text="SITKA" fill={BIRCH} size={64} anchor="end" />
       </g>
@@ -506,8 +511,8 @@ const S4: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from,
             <text transform="translate(54 30) rotate(90)" fontFamily={MONO} fontWeight={700} fontSize={48} fill={G0}>REVISED</text>
           </g>
           <g transform={`rotate(-9 460 940) translate(460 940) scale(${stampS}) translate(-460 -940)`} opacity={ks}>
-            <rect x={230} y={880} width={460} height={116} rx={10} fill="none" stroke={RED} strokeWidth={9} />
-            <text x={460} y={962} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={RED}>INTRODUCED</text>
+            <rect x={230} y={880} width={460} height={116} rx={10} fill="none" stroke={STAMP} strokeWidth={9} />
+            <text x={460} y={962} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={STAMP}>INTRODUCED</text>
           </g>
         </g>
       </Zoom>
@@ -602,7 +607,10 @@ const S6: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from,
         <rect x={100} y={1080} width={880} height={36} fill="#2A3E50" />
         <rect x={100} y={1116} width={880} height={30} fill="#050C12" opacity={0.6} />
         {spines}
-        <text transform={`translate(${250 + 70 + 18} ${my + 80}) rotate(90)`} fontFamily={SANS} fontWeight={800} fontSize={48} fill={SNOW} opacity={0.4 + lab.op * 0.6}>COMPREHENSIVE PLAN</text>
+        <g opacity={0.4 + lab.op * 0.6}>
+          <text transform={`translate(${250 + 82} ${my + 70}) rotate(90)`} fontFamily={SANS} fontWeight={800} fontSize={48} fill={SNOW}>COMPREHENSIVE</text>
+          <text transform={`translate(${250 + 24} ${my + 70}) rotate(90)`} fontFamily={SANS} fontWeight={800} fontSize={48} fill={SNOW}>PLAN</text>
+        </g>
         {/* the LAST UPDATED tab unfolds from the binder's edge as it lifts: nothing of it shows before */}
         <g transform={`translate(390 ${my + 300}) scale(${tab} 1)`} opacity={tab > 0.02 ? 1 : 0}>
           <rect x={0} y={0} width={400} height={84} rx={8} fill={SNOW} />
@@ -690,8 +698,13 @@ const S7b: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
     <>
       <Bench tone="s7b" horizon={1100} cx={70} cy={50} />
       <Zoom s={s} cx={cx} cy={RY} dx={dx}>
-        <YearRuler lit={1} labels={true} curve={g} />
+        <YearRuler lit={1} labels={false} curve={g} />
       </Zoom>
+      {/* the year labels ride the ruler at their own size, held inside x 124 to 896 on every frame */}
+      <Kicker x={Math.max(124, cx + dx + s * (RX0 - cx) - 58)} y={RY + 100} text="2005" fill={SNOW} />
+      <g opacity={D((kp - 0.75) / 0.25)}>
+        <Kicker x={Math.min(896, cx + dx + s * (RX1 - cx) + 44)} y={RY + 100} text="NOW" fill={SEC} anchor="end" />
+      </g>
       <g opacity={lab.op} transform={`translate(0 ${lab.dy})`}>
         <Head y={470} lines={['AI DEMAND']} size={110} fill={ICE} />
         <Kicker y={536} text="ILLUSTRATIVE, NOT DATA" fill={BODY} />
@@ -815,7 +828,7 @@ const S11: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
   const hit = t(5, 'ban');
   const full = t(5, 'year') + S(0.08);
   const ext = back((f - (full - S(0.6))) / S(0.6));
-  const s = lerp(1.0, 1.06, E((f - from) / dur));
+  const s = lerp(1.0, 1.15, D((f - from) / dur));
   const head = rise(f, t(5, 'one'));
   const x0 = 170;
   const step = 56;
@@ -863,8 +876,8 @@ const S11b: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, fro
         {page(560, 600, 3, 'sk')}
         {/* the Fairbanks page carries the stamp it got on December 17th */}
         <g transform="rotate(-12 290 900)">
-          <rect x={136} y={860} width={308} height={84} rx={8} fill="none" stroke={RED} strokeWidth={6} />
-          <text x={290} y={918} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill={RED}>INTRODUCED</text>
+          <rect x={136} y={860} width={308} height={84} rx={8} fill="none" stroke={STAMP} strokeWidth={6} />
+          <text x={290} y={918} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill={STAMP}>INTRODUCED</text>
         </g>
         {/* Sitka's stamp strikes on "reading", its border dashed: a first vote, not the last */}
         <g transform={`rotate(8 730 880) translate(730 880) scale(${lerp(1.7, 1, EASE.accel(ks))}) translate(-730 -880)`} opacity={ks}>

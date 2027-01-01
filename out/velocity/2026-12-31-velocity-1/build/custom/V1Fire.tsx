@@ -18,7 +18,8 @@ const TEAL = '#52d6c8';
 const TEALD = '#1f6f69';
 const PAPER = '#efe6d6';
 const INKP = '#1d232a';
-const RED = '#d8432f';
+const RED = '#b5311f';
+const STAMP = '#a52a1c';
 const TERRAIN = '#2a3326';
 
 const rnd = (i: number) => {
@@ -189,6 +190,88 @@ const sweep = (f: number) => (i: number, j: number) => (f + 9 - (i + j) * 2.2) /
 
 // ---------------------------------------------------------------- shots
 
+// ---------------------------------------------------------------- the balance (the film's question and answer)
+// Left pan: the fire's own burn history (a stack of daily tiles). Right pan: the 64 models (a mini grid).
+// ang < 0 drops the left (history) pan. The same geometry opens the film (s1), answers it (s7, s8) and closes it (s13).
+const PVX = 540;
+const PVY = 500;
+const BL = 230;
+const BH = 300;
+const ends = (ang: number) => {
+  const r = (ang * Math.PI) / 180;
+  return {lx: PVX - Math.cos(r) * BL, ly: PVY - Math.sin(r) * BL, rx: PVX + Math.cos(r) * BL, ry: PVY + Math.sin(r) * BL};
+};
+// the opening rock: level at frame 0, moving, never settled (the question is open)
+const rock = (f: number) => 4 * Math.sin(f * 0.16);
+
+// 64 cell positions relative to the pan top centre, for four wirings: grid, two towers, a U, two rings
+const cellPos = (k: number, lay: number): [number, number] => {
+  if (lay === 0) {
+    const i = k % 8;
+    const j = Math.floor(k / 8);
+    return [(i - 3.5) * 28, -(7 - j) * 28 - 14];
+  }
+  if (lay === 1) {
+    const t = k < 32 ? -1 : 1;
+    const q = k % 32;
+    return [t * 76 + ((q % 4) - 1.5) * 28, -(7 - Math.floor(q / 4)) * 28 - 14];
+  }
+  if (lay === 2) {
+    if (k < 22) return [-118 + (k % 2) * 26, -14 - Math.floor(k / 2) * 20];
+    if (k < 42) {
+      const q = k - 22;
+      return [-66 + Math.floor(q / 2) * 14.7, -14 - (q % 2) * 26];
+    }
+    const q = k - 42;
+    return [92 + (q % 2) * 26, -14 - Math.floor(q / 2) * 20];
+  }
+  const ring = k < 32 ? 104 : 60;
+  const a = ((k % 32) / 32) * Math.PI * 2 + (k < 32 ? 0 : 0.1);
+  return [Math.cos(a) * ring, -118 + Math.sin(a) * ring];
+};
+const MiniGrid: React.FC<{cx: number; cy: number; f: number; lit: (i: number, j: number) => number; layout?: number; flash?: number}> = ({cx, cy, f, lit, layout = 0, flash = 0}) => {
+  const a = Math.floor(layout);
+  const u = EASE.inOut(clamp01(layout - a));
+  const out = [];
+  for (let k = 0; k < 64; k++) {
+    const p = cellPos(k, Math.min(a, 3));
+    const q = cellPos(k, Math.min(a + 1, 3));
+    const x = cx + lerp(p[0], q[0], u);
+    const y = cy + lerp(p[1], q[1], u);
+    const L = clamp01(lit(k % 8, Math.floor(k / 8)));
+    out.push(
+      <g key={k}>
+        <rect x={x - 12} y={y - 12} width={24} height={24} rx={4} fill={L > 0.02 ? '#0f2a2c' : '#111b1f'} stroke={TEAL} strokeOpacity={0.3 + 0.7 * L + 0.2 * flash} strokeWidth={2.5} />
+        <circle cx={x} cy={y} r={3 + 3.5 * L} fill={EMBER} opacity={0.35 + 0.6 * L} />
+      </g>,
+    );
+  }
+  return <g>{out}</g>;
+};
+const Balance: React.FC<{f: number; ang: number; lit: (i: number, j: number) => number; layout?: number; flash?: number; thud?: number}> = ({f, ang, lit, layout = 0, flash = 0, thud = 0}) => {
+  const {lx, ly, rx, ry} = ends(ang);
+  const lp = ly + BH;
+  const rp = ry + BH;
+  const pan = (x: number, y: number) => `M ${x - 140} ${y} L ${x + 140} ${y} L ${x + 110} ${y + 26} L ${x - 110} ${y + 26} Z`;
+  return (
+    <g>
+      <path d={`M ${PVX - 100} 1060 L ${PVX + 100} 1060 L ${PVX + 18} ${PVY + 10} L ${PVX - 18} ${PVY + 10} Z`} fill="#2c3632" />
+      <rect x={PVX - 150} y={1052} width={300} height={22} rx={8} fill="#2c3632" />
+      <line x1={lx} y1={ly} x2={lx - 128} y2={lp} stroke="#c9c0ae" strokeWidth={3} />
+      <line x1={lx} y1={ly} x2={lx + 128} y2={lp} stroke="#c9c0ae" strokeWidth={3} />
+      <line x1={rx} y1={ry} x2={rx - 128} y2={rp} stroke="#c9c0ae" strokeWidth={3} />
+      <line x1={rx} y1={ry} x2={rx + 128} y2={rp} stroke="#c9c0ae" strokeWidth={3} />
+      <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="#c9c0ae" strokeWidth={14} strokeLinecap="round" />
+      <circle cx={PVX} cy={PVY} r={20} fill="#c9c0ae" />
+      <path d={pan(lx, lp)} fill="#c9c0ae" />
+      <path d={pan(rx, rp)} fill="#c9c0ae" />
+      <Stack x={lx - 100} y={lp - 139} s={190} f={f} land={[-999, -999, -999]} big />
+      <MiniGrid cx={rx} cy={rp} f={f} lit={lit} layout={layout} flash={flash} />
+      {thud > 0 && thud < 2 && <ellipse cx={lx} cy={lp + 30} rx={170 * clamp01(thud)} ry={22} fill={FLAME} opacity={0.5 * (1 - thud / 2)} filter="url(#v1bloom)" />}
+    </g>
+  );
+};
+
 const S1: React.FC<{f: number; film: FilmData}> = ({f, film}) => {
   const four = resolveAt({line: 'l1', word: 'four'}, film.timing);
   const models = resolveAt({line: 'l1', word: 'models'}, film.timing);
@@ -196,12 +279,14 @@ const S1: React.FC<{f: number; film: FilmData}> = ({f, film}) => {
   const k = back((f - four) / 9);
   const op = clamp01((f - four + 3) / 4);
   const z = 1 + 0.03 * E(f / 38);
+  const ang = rock(f);
+  const {rx, ry} = ends(ang);
   return (
-    <g transform={`translate(540 716) scale(${z}) translate(-540 -716)`}>
-      <Grid f={f} lit={sweep(f)} flash={flash} />
-      <g opacity={op} transform={`translate(540 716) scale(${lerp(1.35, 1, k)}) translate(-540 -716)`}>
-        <rect x={300} y={590} width={480} height={252} rx={22} fill={INKD} opacity={0.98} stroke={TEAL} strokeWidth={4} />
-        <text x={540} y={800} textAnchor="middle" fontFamily={SERIF} fontSize={220} fontWeight={700} fill="#f4efe6">64</text>
+    <g transform={`translate(540 700) scale(${z}) translate(-540 -700)`}>
+      <Balance f={f} ang={ang} lit={sweep(f)} flash={flash} />
+      <g opacity={op} transform={`translate(${rx} ${ry + 10}) scale(${lerp(1.35, 1, k)})`}>
+        <rect x={-105} y={-66} width={210} height={132} rx={18} fill={INKD} opacity={0.97} stroke={TEAL} strokeWidth={4} />
+        <text x={0} y={40} textAnchor="middle" fontFamily={SERIF} fontSize={112} fontWeight={700} fill="#f4efe6">64</text>
       </g>
     </g>
   );
@@ -261,7 +346,7 @@ const S3: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const fires = resolveAt({line: 'l1', word: 'fires'}, film.timing);
   const there = resolveAt({line: 'l1', word: 'there'}, film.timing);
   const canada = resolveAt({line: 'l1', word: 'Canada'}, film.timing);
-  const t1 = E((f - tested + 2) / 20);
+  const t1 = E((f - (from - 4)) / ((tested - from + 4) * 2));
   const t2 = E((f - canada + 2) / 20);
   const tilt = E((f - (there + 6)) / 24);
   const dy = -40 * tilt;
@@ -319,7 +404,7 @@ const S4: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
     for (let c = 0; c < cols; c++) {
       const k = r * cols + c;
       // the crest of the cascade passes the middle rows on "draws"
-      const tk = draws + (r - rows / 2) * 2.2 + rnd(k) * 5 - 2;
+      const tk = r < 3 ? from - 10 : draws + (r - rows / 2) * 2.2 + rnd(k) * 5 - 2;
       const u = D((f - tk) / 7);
       if (u <= 0) continue;
       tiles.push(
@@ -331,9 +416,25 @@ const S4: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   }
   const z = lerp(1.14, 1.0, E((f - from) / 70));
   const lab = E((f - on + 2) / 8);
+  // the two test tiles from s3 shrink into their slots (row 1, columns 4 and 9)
+  const fly = E((f - from) / 11);
+  const flyers = [
+    {sx: 130, sy: 320, seed: 7, c: 4, r: 1},
+    {sx: 130, sy: 680, seed: 19, c: 9, r: 1},
+  ].map((t, i) => {
+    const gx = 540 + (x0 + t.c * (s + g) - 540) * z;
+    const gy = 330 + (y0 + t.r * (s + g) - 330) * z;
+    const ss = lerp(400, s * z, fly);
+    return (
+      <g key={'fly' + i} opacity={1 - clamp01((fly - 0.85) / 0.15)}>
+        <Tile x={lerp(t.sx, gx, fly)} y={lerp(t.sy, gy, fly)} s={ss} sy={lerp(0.78, 1, fly)} seed={t.seed} burn={1} f={f} stroke="#566659" />
+      </g>
+    );
+  });
   return (
     <g>
-      <g transform={`translate(540 680) scale(${z}) translate(-540 -680)`}>{tiles}</g>
+      <g transform={`translate(540 330) scale(${z}) translate(-540 -330)`}>{tiles}</g>
+      {flyers}
       <g opacity={lab}>
         <rect x={120} y={1020} width={790} height={76} rx={12} fill={INKD} opacity={0.9} />
         <text x={140} y={1076} fontFamily={MONO} fontSize={50} fontWeight={700} fill={FLAME}>8,131 DAILY IMAGE TILES</text>
@@ -346,7 +447,7 @@ const S5: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const fif = resolveAt({line: 'l2', word: 'fifteen'}, film.timing);
   const fires = resolveAt({line: 'l2', word: 'fires'}, film.timing);
   const k = back((f - fif + 1) / 8);
-  const op = clamp01((f - fif + 3) / 3);
+  const op = f >= fif - 2 ? 1 : 0;
   const burst = D((f - fires + 2) / 18);
   const dots = [];
   for (let i = 0; i < 1115; i++) {
@@ -358,8 +459,28 @@ const S5: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
     dots.push(<circle key={i} cx={x} cy={y} r={3.2} fill={i % 4 ? EMBER : FLAME} opacity={0.35 + 0.6 * burst} />);
   }
   const z = 1 + 0.06 * E((f - from) / 40);
+  const col = E(clamp01((f - from) / 5));
+  const mosaic = [];
+  if (col < 1) {
+    const s = 56;
+    const g = 6;
+    const x0 = (W - (14 * (s + g) - g)) / 2;
+    for (let k = 0; k < 154; k++) {
+      const c = k % 14;
+      const r = Math.floor(k / 14);
+      const tx = x0 + c * (s + g);
+      const ty = 330 + r * (s + g);
+      const ss = lerp(s, 8, col);
+      mosaic.push(
+        <g key={k} opacity={1 - col * 0.7}>
+          <Tile x={lerp(tx, 540 - ss / 2, col)} y={lerp(ty, 700 - ss / 2, col)} s={ss} seed={k * 3.1 + 2} burn={0.35 + rnd(k + 70) * 0.75} f={f + k * 7} />
+        </g>,
+      );
+    }
+  }
   return (
     <g transform={`translate(540 700) scale(${z}) translate(-540 -700)`}>
+      <g>{mosaic}</g>
       <g>{dots}</g>
       <g opacity={op} transform={`translate(540 700) scale(${lerp(1.12, 1, k)}) translate(-540 -700)`}>
         <rect x={190} y={570} width={700} height={250} rx={24} fill={INKD} opacity={0.88} />
@@ -375,8 +496,20 @@ const S6: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
   const b = resolveAt({line: 'l2', word: 'nineteen'}, film.timing);
   const xs = [200, 355, 510, 665, 820];
   const cur = lerp(xs[0], xs[4], EASE.inOut(clamp01((f - a) / (b - a))));
-  const show = clamp01((f - from) / 6);
   const dx = lerp(10, -10, E((f - from) / 85));
+  // the fire dots from s5 pour down onto the seasons in the first frames
+  const pour = EASE.accel(clamp01((f - from) / 10));
+  const rain = [];
+  if (pour < 1) {
+    for (let i = 0; i < 260; i++) {
+      const a0 = rnd(i) * Math.PI * 2;
+      const rr = 60 + Math.sqrt(rnd(i + 2000)) * 520;
+      const sx = 540 + Math.cos(a0) * rr * 0.95 * 1.06;
+      const sy = 700 + Math.sin(a0) * rr * 0.7 * 1.06;
+      const tx = xs[i % 5] - 50 + rnd(i + 7) * 100;
+      rain.push(<circle key={i} cx={lerp(sx, tx, pour) - dx} cy={lerp(sy, 735, pour)} r={3.2} fill={i % 4 ? EMBER : FLAME} opacity={0.95 * (1 - pour)} />);
+    }
+  }
   const seasons = xs.map((x, i) => {
     const lit = clamp01((cur - x + 30) / 40);
     const flames = [];
@@ -395,17 +528,20 @@ const S6: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}
       </g>
     );
   });
-  const la = E((f - a + 2) / 7);
-  const lb = E((f - to + 2) / 7);
+  // each end year stays hidden until the cursor lights its season, then shows at full contrast
+  const litAt = (x: number) => clamp01((cur - x + 30) / 40);
+  const la = f >= a - 1 ? clamp01((litAt(xs[0]) - 0.3) / 0.3) : 0;
+  const lb = clamp01((litAt(xs[4]) - 0.3) / 0.3);
   return (
-    <g transform={`translate(${dx} 0)`} opacity={show}>
+    <g transform={`translate(${dx} 0)`}>
+      {rain}
       <line x1={150} y1={765} x2={880} y2={765} stroke="#9fb8ad" strokeWidth={4} />
       {seasons}
       <line x1={cur} y1={420} x2={cur} y2={800} stroke={TEAL} strokeWidth={5} />
       <circle cx={cur} cy={765} r={14} fill={TEAL} filter="url(#v1bloom)" />
       <circle cx={cur} cy={765} r={9} fill={TEAL} />
-      <text x={200} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * la}>2015</text>
-      <text x={820} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={0.25 + 0.75 * lb}>2019</text>
+      <text x={200} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={la > 0.5 ? 1 : 0}>2015</text>
+      <text x={820} y={870} textAnchor="middle" fontFamily={MONO} fontSize={56} fontWeight={700} fill="#f4efe6" opacity={lb > 0.5 ? 1 : 0}>2019</text>
     </g>
   );
 };
@@ -431,7 +567,7 @@ const S7a: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   const z = 1 + 0.07 * E((f - from) / 45);
   return (
     <g transform={`translate(540 700) scale(${z}) translate(-540 -700)`}>
-      <Stack x={300} y={640} s={440} f={f} land={[from + 4, rep, sh]} big />
+      <Stack x={300} y={640} s={440} f={f} land={[from - 8, rep, sh]} big />
     </g>
   );
 };
@@ -461,76 +597,67 @@ const Blocks: React.FC<{cx: number; cy: number; s: number; layout: number; f: nu
   );
 };
 
+// the beam rocks until "outweighs", then the history pan drops and the model pan rises
+const tipAng = (f: number, out: number) => {
+  const tip = (f - out + 3) / 10;
+  if (tip < 0) return rock(f);
+  return lerp(rock(out - 3), -14, back(tip));
+};
+const TRAINED = () => 0.8;
+
 const S7: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}) => {
   const hist = resolveAt({line: 'l3', word: 'history'}, film.timing);
   const out = resolveAt({line: 'l3', word: 'outweighs'}, film.timing);
   const tip = (f - out + 3) / 10;
-  let ang = -5 + Math.sin(f * 0.12) * 1.4 * (tip < 0 ? 1 : 0);
-  if (tip >= 0) ang = lerp(-5, -15, back(tip));
-  const px = 540;
-  const py = 560;
-  const Lb = 360;
-  const rad = (ang * Math.PI) / 180;
-  const lx = px - Math.cos(rad) * Lb;
-  const ly = py - Math.sin(rad) * Lb;
-  const rx = px + Math.cos(rad) * Lb;
-  const ry = py + Math.sin(rad) * Lb;
-  const hang = 230;
+  const ang = tipAng(f, out);
   const lab = E((f - hist + 2) / 8);
-  const z = 1 + 0.05 * E((f - from) / 50);
+  const z = 1.12 + 0.05 * E((f - from) / 50);
   const shake = tip > 0 && tip < 1.6 ? Math.sin(f * 2.3) * 5 * (1.6 - tip) : 0;
+  const {lx, ly} = ends(ang);
+  const sx = 540 + (lx - 540) * z;
+  const sy = 720 + (ly + BH - 200 - 720) * z + shake;
   return (
     <>
-    <g transform={`translate(0 ${shake}) translate(540 720) scale(${z}) translate(-540 -720)`}>
-      <path d={`M ${px - 90} 1060 L ${px + 90} 1060 L ${px + 20} ${py + 10} L ${px - 20} ${py + 10} Z`} fill="#2c3632" />
-      <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="#c9c0ae" strokeWidth={14} strokeLinecap="round" />
-      <circle cx={px} cy={py} r={20} fill="#c9c0ae" />
-      <line x1={lx} y1={ly} x2={lx} y2={ly + hang} stroke="#c9c0ae" strokeWidth={4} />
-      <line x1={rx} y1={ry} x2={rx} y2={ry + hang} stroke="#c9c0ae" strokeWidth={4} />
-      <path d={`M ${lx - 140} ${ly + hang} L ${lx + 140} ${ly + hang} L ${lx + 110} ${ly + hang + 26} L ${lx - 110} ${ly + hang + 26} Z`} fill="#c9c0ae" />
-      <path d={`M ${rx - 140} ${ry + hang} L ${rx + 140} ${ry + hang} L ${rx + 110} ${ry + hang + 26} L ${rx - 110} ${ry + hang + 26} Z`} fill="#c9c0ae" />
-      <Stack x={lx - 100} y={ly + hang - 150} s={200} f={f} land={[from - 30, from - 30, from - 30]} />
-      <Blocks cx={rx} cy={ry + hang - 90} s={62} layout={0} f={f} />
-      {tip > 0 && tip < 2 && <ellipse cx={lx} cy={ly + hang + 30} rx={170 * clamp01(tip)} ry={22} fill={FLAME} opacity={0.5 * (1 - tip / 2)} filter="url(#v1bloom)" />}
-    </g>
-    <g opacity={lab}>
-      <text x={130} y={392} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
-    </g>
+      <g transform={`translate(0 ${shake}) translate(540 720) scale(${z}) translate(-540 -720)`}>
+        <Balance f={f} ang={ang} lit={TRAINED} thud={tip} />
+      </g>
+      <g opacity={lab}>
+        <line x1={250} y1={412} x2={sx} y2={sy - 8} stroke={FLAME} strokeWidth={3} />
+        <rect x={116} y={338} width={570} height={74} rx={12} fill={INKD} opacity={0.9} />
+        <text x={130} y={392} fontFamily={MONO} fontSize={52} fontWeight={700} fill={FLAME}>PAST DAYS OF BURN</text>
+      </g>
     </>
   );
 };
 
+// close on the raised model pan: the 64 cells rewire, the pan bobs and settles high again each time
 const S8: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from}) => {
+  const m1 = resolveAt({line: 'l3', word: 'model', occurrence: 1}, film.timing);
   const arch = resolveAt({line: 'l3', word: 'architecture'}, film.timing);
   const way = resolveAt({line: 'l3', word: 'way'}, film.timing);
   const m2 = resolveAt({line: 'l3', word: 'model', occurrence: 2}, film.timing);
   const built = resolveAt({line: 'l3', word: 'built'}, film.timing);
-  const asm = D((f - arch + 2) / 10);
-  let layout = 0;
-  layout += clamp01((f - m2 + 2) / 9);
-  layout += clamp01((f - built + 2) / 8);
-  const rack = E((f - arch) / 20);
-  const lab = E((f - way + 2) / 8);
-  const wob = 1 + 0.04 * Math.sin(layout * Math.PI);
+  const steps = [arch, m2, built];
+  const layout = steps.reduce((acc, t) => acc + clamp01((f - t + 2) / 9), 0);
+  const bob = steps.reduce((acc, t) => acc + Math.sin(clamp01((f - t + 2) / 16) * Math.PI) * 3, 0);
+  const ang = -14 + bob + Math.sin(f * 0.11) * 0.4;
+  const ref = ends(-14);
+  const zc = 1.4 + 0.05 * E((f - from) / 96);
+  const l1 = E((f - m1 + 2) / 8);
+  const l2 = E((f - way + 2) / 8);
   return (
-    <g>
-      <g style={{filter: `blur(${(rack * 5).toFixed(2)}px)`}}>
-        <Tile x={70} y={560} s={200} sy={0.9} seed={31} burn={1} f={f} stroke="#7d8e82" />
+    <>
+      <g transform={`translate(680 730) scale(${zc}) translate(${-ref.rx} ${-(ref.ry + BH)})`}>
+        <Balance f={f} ang={ang} lit={TRAINED} layout={layout} />
       </g>
-      <line x1={280} y1={650} x2={340} y2={650} stroke={TEAL} strokeWidth={5} strokeDasharray="10 8" strokeDashoffset={-f * 2} />
-      <g opacity={asm} transform={`translate(0 ${(1 - asm) * 40})`}>
-        <Blocks cx={545} cy={660} s={105} layout={layout} f={f} />
+      <g opacity={l1}>
+        <text x={680} y={852} textAnchor="middle" fontFamily={MONO} fontSize={50} fontWeight={700} fill={TEAL}>MODEL DESIGN</text>
       </g>
-      <line x1={750} y1={650} x2={805} y2={650} stroke={TEAL} strokeWidth={5} strokeDasharray="10 8" strokeDashoffset={-f * 2} />
-      <g>
-        <rect x={810} y={560} width={200} height={180} rx={12} fill={TERRAIN} stroke="#566659" strokeWidth={3} />
-        <path d={blob(910, 650, 62 * wob, 31.2, 0.22)} fill="none" stroke={TEAL} strokeWidth={5} strokeDasharray="12 8" />
-        <path d={blob(905, 652, 40, 31, 0.28, f * 0.02)} fill={EMBER} opacity={0.9} />
+      <g opacity={l2}>
+        <rect x={120} y={995} width={700} height={76} rx={12} fill={INKD} opacity={0.92} />
+        <text x={140} y={1051} fontFamily={MONO} fontSize={50} fontWeight={700} fill="#f4efe6">REWIRED, STILL LIGHTER</text>
       </g>
-      <g opacity={lab}>
-        <text x={140} y={990} fontFamily={MONO} fontSize={50} fontWeight={700} fill={TEAL}>ILLUSTRATIVE LAYOUTS</text>
-      </g>
-    </g>
+    </>
   );
 };
 
@@ -573,7 +700,7 @@ const S10: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   const dy = 5 - 20 * E((f - from) / 80);
   const lines = [];
   for (let i = 0; i < 6; i++) {
-    const t0 = rel + i * ((code - rel + 8) / 6);
+    const t0 = from - 8 + i * ((code - from + 8) / 6);
     const u = clamp01((f - t0) / 6);
     const ind = (i % 3) * 40;
     const w1 = 120 + rnd(i) * 200;
@@ -601,7 +728,24 @@ const S10: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   }
   const land = clamp01((f - models) / 8);
   const lab = E((f - trained + 2) / 8);
+  // the s9 page, ring and all, lifts off to the upper right (no lettering on it, so nothing reads off the frame)
+  const lift = E((f - from) / 12);
+  const page = lift < 1 ? (
+    <g opacity={1 - lift} transform={`translate(${lerp(0, -520, lift)} ${lerp(0, -420, lift)}) translate(540 680) scale(${lerp(1.05, 0.45, lift)}) rotate(${-12 * lift}) translate(-540 -680)`}>
+      <rect x={272} y={372} width={560} height={640} rx={18} fill="#000" opacity={0.35} />
+      <rect x={260} y={360} width={560} height={640} rx={18} fill={PAPER} />
+      <rect x={260} y={360} width={560} height={120} rx={18} fill={RED} />
+      <rect x={260} y={440} width={560} height={40} fill={RED} />
+      <ellipse cx={540} cy={700} rx={235} ry={130} fill="none" stroke={RED} strokeWidth={12} transform="rotate(-6 540 690)" />
+      <g opacity={1 - clamp01(lift * 3)}>
+        <text x={540} y={445} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={700} fill="#fff6ea">DECEMBER</text>
+        <text x={540} y={760} textAnchor="middle" fontFamily={SERIF} fontSize={168} fontWeight={700} fill={INKP}>30TH</text>
+        <text x={540} y={930} textAnchor="middle" fontFamily={MONO} fontSize={52} fontWeight={700} fill={INKP}>VERSION 1</text>
+      </g>
+    </g>
+  ) : null;
   return (
+    <>
     <g transform={`translate(0 ${dy})`}>
       <rect x={120} y={340} width={840} height={270} rx={16} fill={INKD} stroke="#3d4a44" strokeWidth={3} />
       <circle cx={150} cy={365} r={7} fill={RED} />
@@ -620,6 +764,8 @@ const S10: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
         <text x={130} y={1095} fontFamily={MONO} fontSize={48} fontWeight={700} fill="#f4efe6">CHECKPOINTS, 1.1 GB</text>
       </g>
     </g>
+    {page}
+    </>
   );
 };
 
@@ -666,11 +812,14 @@ const S12: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
   const te = resolveAt({line: 'l5', word: 'testing'}, film.timing);
   const fan = back((f - nb + 4) / 12);
   const z = lerp(1.06, 1.0, E((f - from) / 110));
+  const rise = E((f - from) / Math.max(6, nb - 4 - from));
+  const boxOp = 1 - clamp01((fan - 0.2) / 0.5);
   const cards = [0, 1, 2, 3, 4].map((i) => {
-    const x = lerp(540, 200 + i * 170, fan);
+    const x = lerp(540 + (i - 2) * 14, 200 + i * 170, fan);
     const rot = lerp((i - 2) * 3, (i - 2) * 6, fan);
+    const y = lerp(lerp(800, 600, rise), 470, clamp01(fan));
     return (
-      <g key={i} transform={`translate(${x} 470) rotate(${rot})`}>
+      <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
         <rect x={-72} y={-98} width={144} height={196} rx={12} fill={PAPER} stroke="#c9c0ae" strokeWidth={3} />
         <rect x={-72} y={-98} width={144} height={30} rx={12} fill={TEAL} />
         {[0, 1, 2, 3].map((q) => (
@@ -705,6 +854,18 @@ const S12: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
     s2.push(<rect key={k} x={440 + i * 52} y={740 + j * 52} width={42} height={42} rx={7} fill={L > 0.05 ? '#0f2a2c' : '#111b1f'} stroke={TEAL} strokeOpacity={0.25 + 0.75 * L} strokeWidth={3} />);
   }
   const link = (x: number, k: number) => <line x1={x} y1={575} x2={x} y2={705} stroke={TEAL} strokeWidth={3} strokeDasharray="8 7" opacity={k} />;
+  const box = boxOp > 0 ? (
+    <g opacity={boxOp}>
+      <rect x={380} y={760} width={320} height={190} rx={16} fill="#2b2a26" stroke="#c9c0ae" strokeWidth={4} />
+      <g transform="rotate(-14 360 730)">
+        <rect x={360} y={730} width={360} height={46} rx={10} fill="#3a3832" stroke="#c9c0ae" strokeWidth={4} />
+      </g>
+      <g transform="translate(540 910)">
+        <rect x={-34} y={-10} width={68} height={54} rx={8} fill={FLAME} />
+        <path d="M -20 -10 L -20 -34 A 20 20 0 0 1 20 -34 L 20 -40" fill="none" stroke={FLAME} strokeWidth={9} transform="translate(0 -18)" />
+      </g>
+    </g>
+  ) : null;
   return (
     <g transform={`translate(540 700) scale(${z}) translate(-540 -700)`}>
       {cards}
@@ -717,6 +878,7 @@ const S12: React.FC<{f: number; film: FilmData; from: number}> = ({f, film, from
         <Tile x={700} y={740} s={210} sy={0.95} seed={44} burn={1} f={f} />
         <DashDraw id="v1m12" d={blob(808, 838, 74, 44.2, 0.24)} k={p3} w={5} dash="12 8" />
       </g>
+      {box}
     </g>
   );
 };
@@ -732,31 +894,36 @@ const S13: React.FC<{f: number; film: FilmData; from: number; end: number}> = ({
   const b = E((f - reuse + 2) / 7);
   const st = back((f - mit + 1) / 8);
   const sto = clamp01((f - mit + 2) / 3);
-  const blur = 7 * card;
-  // the grid behind settles into frame 0's state as the card leaves
-  const lit = (i: number, j: number) => lerp(sweep(0)(i, j), 0.55, card);
+  // the balance: small and still tipped to the burn history while the record is up,
+  // then back to frame 0's framing, angle and sweep as the card drops away (the loop)
+  const bal = 1 - leave;
+  const k = lerp(1, 0.62, bal);
+  const py = lerp(500, 350, bal);
+  const ang = lerp(0, -14 + Math.sin(f * 0.11) * 0.4, bal);
+  const lit = (i: number, j: number) => lerp(sweep(0)(i, j), 0.8, bal);
   return (
     <g>
-      <g style={{filter: `blur(${blur.toFixed(2)}px)`}}>
-        <Grid f={f} lit={lit} dim={1 - 0.45 * card} />
+      <g transform={`translate(540 ${py}) scale(${k}) translate(-540 -500)`}>
+        <Balance f={f} ang={ang} lit={lit} />
       </g>
-      <g opacity={card} transform={`translate(0 ${(1 - inn) * 60})`}>
-        <rect x={182} y={412} width={720} height={600} rx={18} fill="#000" opacity={0.35} />
-        <rect x={170} y={400} width={720} height={600} rx={18} fill={PAPER} />
-        <rect x={170} y={400} width={720} height={14} rx={7} fill={TEAL} />
+      <g opacity={card} transform={`translate(0 ${(1 - inn) * 60 + leave * 120})`}>
+        <rect x={182} y={732} width={720} height={380} rx={18} fill="#000" opacity={0.35} />
+        <rect x={170} y={720} width={720} height={380} rx={18} fill={PAPER} />
+        <rect x={170} y={720} width={720} height={14} rx={7} fill={TEAL} />
         <g opacity={a}>
-          <text x={215} y={490} fontFamily={MONO} fontSize={50} fontWeight={700} fill={INKP}>RELEASE RECORD</text>
-          <text x={215} y={552} fontFamily={MONO} fontSize={48} fontWeight={700} fill="#6b6456">VERSION 1</text>
+          <text x={200} y={792} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>RELEASE RECORD</text>
+          <text x={200} y={850} fontFamily={MONO} fontSize={48} fontWeight={700} fill="#5e584b">VERSION 1</text>
         </g>
         <g opacity={b}>
-          <rect x={215} y={600} width={630} height={3} fill="#cbbfa9" />
-          <text x={215} y={670} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>CODE</text>
-          <text x={215} y={735} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>64 TRAINED MODELS</text>
-          <text x={215} y={800} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>FIVE NOTEBOOKS</text>
+          <rect x={200} y={876} width={660} height={3} fill="#cbbfa9" />
+          <text x={200} y={938} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>CODE</text>
+          <text x={200} y={996} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>64 TRAINED MODELS</text>
+          <text x={200} y={1054} fontFamily={MONO} fontSize={48} fontWeight={700} fill={INKP}>FIVE NOTEBOOKS</text>
         </g>
-        <g opacity={sto} transform={`translate(590 900) rotate(-7) scale(${lerp(1.25, 1, st)})`}>
-          <rect x={-230} y={-56} width={460} height={112} rx={14} fill="none" stroke={RED} strokeWidth={9} />
-          <text x={0} y={24} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={800} fill={RED}>MIT LICENSE</text>
+        <g opacity={sto} transform={`translate(772 824) rotate(-7) scale(${lerp(1.25, 1, st)})`}>
+          <rect x={-130} y={-75} width={260} height={150} rx={14} fill="none" stroke={STAMP} strokeWidth={9} />
+          <text x={0} y={-8} textAnchor="middle" fontFamily={MONO} fontSize={60} fontWeight={800} fill={STAMP}>MIT</text>
+          <text x={0} y={50} textAnchor="middle" fontFamily={MONO} fontSize={52} fontWeight={800} fill={STAMP}>LICENSE</text>
         </g>
       </g>
     </g>

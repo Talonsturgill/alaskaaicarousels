@@ -5,18 +5,18 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the block on the bench, front right foot': shadow L* 3.5 vs ground L* 19.2, dL 15.7 at 432w"
+        "'the block on the bench, front right foot': shadow L* 2.7 vs ground L* 17.9, dL 15.2 at 432w"
       ],
       "motifs": [
-        "'the 25th cube, a dashed form over the JANUARY 14TH tile': canvas 61.9 dE, page 62.7 dE, 100% of its rect is clear of opaque DOM",
-        "'the one birch cube at the top front right': canvas 62.7 dE, page 63.9 dE, 100% of its rect is clear of opaque DOM"
+        "'the 25th cube, a dashed form over the JANUARY 14TH tile': canvas 35.9 dE, page 38.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the one birch cube at the top front right': canvas 63.0 dE, page 64.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'January14th.' fits 2/2 lines at 177.5px"
       ],
       "asserts": [
         "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole' holds: 12 vs 12 marks, counted over 12 declared marks (within 0)",
-        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole': 12 mark centres probed at r=14px, cohort median 57.5 dE, all present (weakest 52.4 dE)"
+        "'the top layer of the 4 by 3 by 2 block, 12 cubes seen whole': 12 mark centres probed at r=14px, cohort median 57.7 dE, all present (weakest 52.6 dE)"
       ]
     },
     {
@@ -24,9 +24,9 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the 25th cube, a dashed form past the hearing tile's near end': canvas 49.4 dE, page 72.9 dE, 100% of its rect is clear of opaque DOM",
-        "'six attachment ticks on the January 7th tile': canvas 53.0 dE, page 53.1 dE, 100% of its rect is clear of opaque DOM",
-        "'the block past the hearing tile, the birch at its front right': canvas 67.9 dE, page 67.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the 25th cube, a dashed form past the hearing tile's near end': canvas 50.0 dE, page 72.1 dE, 100% of its rect is clear of opaque DOM",
+        "'six attachment ticks on the January 7th tile': canvas 52.7 dE, page 52.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the block past the hearing tile, the birch at its front right': canvas 68.5 dE, page 68.1 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'DECEMBER 31ST tile, far top edge' lands 0.0px from its target",
@@ -76,15 +76,13 @@
     {
       "file": "slide-04.html",
       "fails": [],
-      "warns": [
-        "fog and sky disagree: the fog is #7d97a6 and the background #0b1722 (132 sRGB levels apart), so where the fogged ground meets the sky the horizon prints a straight step (No.98 06, a hard tonal edge behind the copy until fog was set to the background). Set the fog colour to the background colour"
-      ],
+      "warns": [],
       "contacts": [
-        "'the block on the bench, front foot': shadow L* 26.2 vs ground L* 40.8, dL 14.6 at 432w"
+        "'the block on the bench, front foot': shadow L* 20.7 vs ground L* 33.4, dL 12.7 at 432w"
       ],
       "motifs": [
-        "'the block model at rest on the bench, sharp': canvas 34.5 dE, page 34.4 dE, 100% of its rect is clear of opaque DOM",
-        "'the 25th cube, faint in the haze': canvas 32.5 dE, page 32.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the block model at rest on the bench, sharp': canvas 29.2 dE, page 28.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube, faint in the haze': canvas 3.0 dE, page 3.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "quote '\"was last updated in 2005,prior to growing d' fits 5/5 lines at 57.5px"
@@ -120,11 +118,13 @@
     {
       "file": "slide-06.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 23% / mid 27% / bottom 17% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
       "motifs": [
-        "'the Fairbanks volume, lit top and front': canvas 13.1 dE, page 46.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the Fairbanks volume, lit top and front': canvas 52.3 dE, page 62.6 dE, 100% of its rect is clear of opaque DOM",
         "'Sitka's loose ruler on the bench': canvas 27.6 dE, page 59.4 dE, 100% of its rect is clear of opaque DOM",
-        "'the 25th cube above the hearing ring': canvas 81.5 dE, page 81.6 dE, 100% of its rect is clear of opaque DOM"
+        "'the 25th cube above the hearing ring': canvas 79.0 dE, page 79.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the calendar, one ruler at 38 px per month' runs 0 months from December 1st, 2026 at 150 to 18.97 months from December 1st, 2026 at 871; 19 declared mark(s), and the band's census finds no others"
@@ -133,9 +133,9 @@
         "leader 'Fairbanks from the gazetteer' lands 0.0px from its target",
         "leader 'Sitka from the gazetteer' lands 0.0px from its target",
         "leader 'Petersburg from the gazetteer' lands 0.0px from its target",
-        "leader 'Fairbanks from the gazetteer' meets its label 1.7px away",
-        "leader 'Sitka from the gazetteer' meets its label 2.3px away",
-        "leader 'Petersburg from the gazetteer' meets its label 1.6px away",
+        "leader 'Fairbanks from the gazetteer' meets its label 2.2px away",
+        "leader 'Sitka from the gazetteer' meets its label 2.0px away",
+        "leader 'Petersburg from the gazetteer' meets its label 2.4px away",
         "leader 'Fairbanks from the gazetteer' is drawn 99 px at 18 degrees, inside the pointer band",
         "leader 'Sitka from the gazetteer' is drawn 41 px at 47 degrees, inside the pointer band",
         "leader 'Petersburg from the gazetteer' is drawn 34 px at 3 degrees, inside the pointer band"
@@ -153,18 +153,18 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the sheet, a lifted card, casting onto the bench': shadow L* 5.7 vs ground L* 24.4, dL 18.6 at 432w"
+        "'the sheet, a lifted card, casting onto the bench': shadow L* 4.5 vs ground L* 25.4, dL 20.9 at 432w"
       ],
       "motifs": [
-        "'the snow rule that marks the PUBLIC HEARING row, the last and brightest': canvas 0.5 dE, page 73.6 dE, 100% of its rect is clear of opaque DOM",
-        "'the 25th cube, an open outline just above the JANUARY 14TH tile': canvas 73.7 dE, page 74.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the snow rule that marks the PUBLIC HEARING row, the last and brightest': canvas 1.7 dE, page 72.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the 25th cube, an open outline just above the JANUARY 14TH tile': canvas 71.3 dE, page 71.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "head 'Ordinance 2026-42,on one sheet.' fits 2/2 lines at 83.5px"
       ],
       "asserts": [
         "'ten rows on the sheet, one per claim line' holds: 10 vs 10 rows, counted over 10 declared marks (within 0)",
-        "'ten rows on the sheet, one per claim line': 10 mark centres probed at r=14px, cohort median 76.0 dE, all present (weakest 75.5 dE)"
+        "'ten rows on the sheet, one per claim line': 10 mark centres probed at r=14px, cohort median 76.0 dE, all present (weakest 74.5 dE)"
       ]
     },
     {

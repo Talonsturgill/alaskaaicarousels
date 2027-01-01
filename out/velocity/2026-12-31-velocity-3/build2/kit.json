@@ -1,0 +1,265 @@
+{
+ "scenes": {
+  "crew": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "es1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    },
+    {
+     "id": "es11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": " "
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "es1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "cargo",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "million",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es3",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "from",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es4",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "alaska",
+      "occurrence": 2
+     }
+    },
+    {
+     "prop": "es5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "teams",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es6",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "repeat",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "final",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "review",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es9",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "review",
+      "occurrence": 2
+     }
+    },
+    {
+     "prop": "es10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "final",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "es11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "issues",
+      "occurrence": 1
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s2": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s3": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s4": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s5": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s6": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s7": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s8": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s9": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s10": {
+   "scene": "crew",
+   "component": "V3Crew"
+  },
+  "s11": {
+   "scene": "crew",
+   "component": "V3Crew"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.35,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

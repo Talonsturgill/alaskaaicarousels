@@ -1,0 +1,10 @@
+# phase-runner: run 2026-12-31, the one owed craft cycle (phase_8.md fixes, then phase_9.md assembly, then phase_10.md scorer brief)
+Scorer: 8.23 against 8.3, art 7, no hard fails. Report: out/2026-12-31/score_report.json (copy in reviews/score_r1.json). `artwork_weakest_frames` is the work list.
+1. 02 and 04 first, as the report says: 02 gets the seeded cross-hatch casts on a lit pool that runs through the lower band, and the dashed 25th cube clear of the white slat so it reads as an object with its shadow. 04's bench dissolves into haze with no hard tilted edge, gets 01's bench grain, and loses the green smear.
+2. 06 and 07: volumes modelled like 03 with engraved month ticks, Alaska filled one step lighter than its plate with a lit rim and drawn larger, fewer mono strings where one can go without losing a source or a hedge. 07's sheet becomes a lifted drafting card with film grain, a lit bevel and a real cast.
+3. Cover (7): calm the lower left so the block wins (dashed cube and snow tile quieter or smaller). Give the world one true Alaska cue where a light or ground allows, such as the real late December sun angle at Fairbanks as the long low key, only if it is computed and honest. No invented scenery.
+4. Junctions (7): a short carry from 02 to 03, 05 to 06 and 06 to 07, in the art (the 25th cube or the strip entering the next frame). Any new word needs an existing claim id, and no slide text that changes a fact.
+5. Tonal plateau: 05 stays brightest, and lift or drop others to match the planned arc.
+6. copy.json: drop slide 3's removed 2027 and 2028 labels, and check search_title is unique against runs December 6th to 30th.
+View each changed frame at full size and at 432 px, and the contact sheet before against after. Don't trade a clean frame for a busier one. Films are rendering on this 4 core machine, so render in small batches. No pixel critics: review is at its cap.
+Then assemble, run the gates, and write briefs/10-3-scorer-2.md for a fresh scorer. It names the files and the rubric, and doesn't give a target score or ask for a higher one. Return it as SPAWN. Commit, push, checkpoint, HANDOFF.

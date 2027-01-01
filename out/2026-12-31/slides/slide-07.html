@@ -83,6 +83,10 @@ window.renderReady = (async () => {
   let g = rc.createRadialGradient(0, 0, 0, 0, 0, 380);
   g.addColorStop(0, '#2C455B'); g.addColorStop(0.45, '#22364A'); g.addColorStop(0.8, '#15283A'); g.addColorStop(1, 'rgba(11,23,34,0)');
   rc.fillStyle = g; rc.beginPath(); rc.arc(0, 0, 380, 0, Math.PI * 2); rc.fill(); rc.restore();
+  /* the lit pool the card casts onto, in the room so the model and the card sit over it */
+  { const pl = rc.createRadialGradient(SX1 - 160, SY1 + 20, 0, SX1 - 160, SY1 + 20, 420);
+    pl.addColorStop(0, 'rgba(52,76,98,0.55)'); pl.addColorStop(1, 'rgba(52,76,98,0)');
+    rc.fillStyle = pl; rc.fillRect(0, 0, 1080, 1350); }
   AK.reseed(SEED);
   const img = rc.getImageData(0, 1900, 2160, 800), d = img.data;
   for (let yy = 0; yy < 800; yy++) for (let x = 0; x < 2160; x++) {
@@ -137,22 +141,36 @@ window.renderReady = (async () => {
   cx.restore();
   const Q = { top: [P(-e, yb + E, -e), P(e, yb + E, -e), P(e, yb + E, e), P(-e, yb + E, e)] };
 
-  /* ---- the sheet: a lifted card, its soft drop shadow on the bench ------------------------- */
-  cx.save(); cx.filter = 'blur(20px)'; cx.globalAlpha = 0.8; cx.fillStyle = '#030A12'; cx.fillRect(SX0 + 8, SY0 + 22, SX1 - SX0, SY1 - SY0 + 6); cx.restore();
-  cx.save(); cx.filter = 'blur(4px)'; cx.globalAlpha = 0.7; cx.fillStyle = '#06101A'; cx.fillRect(SX0 + 2, SY0 + 4, SX1 - SX0, SY1 - SY0); cx.restore();
-  const cg = cx.createLinearGradient(0, SY0, 0, SY1);
-  cg.addColorStop(0, '#16293A'); cg.addColorStop(1, '#122232');
+  /* ---- the sheet: a lifted drafting card (CRAFT CYCLE). Its south east cast falls deep onto
+   * the lit bench pool, a 5 px card edge shows on the lee sides, a 2 px bevel catches the key on
+   * the top and left, and the card carries a paper and film grain of its own -------------------- */
+  cx.save(); cx.filter = 'blur(26px)'; cx.globalAlpha = 0.85; cx.fillStyle = '#02070D'; cx.fillRect(SX0 + 26, SY0 + 34, SX1 - SX0, SY1 - SY0 + 4); cx.restore();
+  cx.save(); cx.filter = 'blur(7px)'; cx.globalAlpha = 0.8; cx.fillStyle = '#040B13'; cx.fillRect(SX0 + 8, SY0 + 10, SX1 - SX0, SY1 - SY0); cx.restore();
+  /* the card's thickness on the lee sides: right and bottom edges, 5 px */
+  poly([[SX1, SY0], [SX1 + 5, SY0 + 5], [SX1 + 5, SY1 + 5], [SX1, SY1]], '#0A1520');
+  poly([[SX0, SY1], [SX1, SY1], [SX1 + 5, SY1 + 5], [SX0 + 5, SY1 + 5]], '#0E1B28');
+  const cg = cx.createLinearGradient(SX0, SY0, SX1, SY1);
+  cg.addColorStop(0, '#182B3E'); cg.addColorStop(1, '#0F1F2F');
   cx.fillStyle = cg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
   /* the public's row a shade brighter, as if the lamp sits over it */
   const lr = rowBox[rowBox.length - 1];
   const lg = cx.createLinearGradient(SX0, 0, SX1, 0);
   lg.addColorStop(0, 'rgba(142,216,232,0.10)'); lg.addColorStop(0.6, 'rgba(142,216,232,0.04)'); lg.addColorStop(1, 'rgba(142,216,232,0)');
-  cx.fillStyle = '#1C2E3E'; cx.fillRect(SX0 + 2, lr.y, SX1 - SX0 - 4, SY1 - lr.y);
+  cx.fillStyle = '#1D3145'; cx.fillRect(SX0 + 2, lr.y, SX1 - SX0 - 4, SY1 - lr.y);
   cx.fillStyle = lg; cx.fillRect(SX0, lr.y, SX1 - SX0, SY1 - lr.y);
-  /* paper tooth on the card, faint */
+  /* the 2 px bevel: lit on the top and left from the 315 key, shaded on the right and bottom */
+  { const bt = cx.createLinearGradient(0, SY0, 0, SY0 + 3); bt.addColorStop(0, 'rgba(201,222,234,0.55)'); bt.addColorStop(1, 'rgba(201,222,234,0)');
+    cx.fillStyle = bt; cx.fillRect(SX0, SY0, SX1 - SX0, 3);
+    const bl = cx.createLinearGradient(SX0, 0, SX0 + 3, 0); bl.addColorStop(0, 'rgba(201,222,234,0.38)'); bl.addColorStop(1, 'rgba(201,222,234,0)');
+    cx.fillStyle = bl; cx.fillRect(SX0, SY0, 3, SY1 - SY0);
+    cx.fillStyle = 'rgba(3,9,15,0.45)'; cx.fillRect(SX1 - 2, SY0 + 2, 2, SY1 - SY0 - 2); cx.fillRect(SX0 + 2, SY1 - 2, SX1 - SX0 - 2, 2); }
+  /* paper tooth and film grain on the card: a low fibre in fbm plus a fine per-pixel grain */
   AK.reseed(SEED + 1);
+  const gr = AK.rng(SEED + 11);
   const im2 = cx.getImageData(SX0 * 2, SY0 * 2, (SX1 - SX0) * 2, (SY1 - SY0) * 2), d2 = im2.data, w2 = (SX1 - SX0) * 2;
-  for (let k = 0; k < d2.length; k += 4) { const p = k / 4, n = AK.fbm2((p % w2) * 0.01, Math.floor(p / w2) * 0.01, 2) * 3; d2[k] += n; d2[k + 1] += n; d2[k + 2] += n; }
+  for (let k = 0; k < d2.length; k += 4) { const p = k / 4, px = p % w2, py = Math.floor(p / w2);
+    const n = AK.fbm2(px * 0.01, py * 0.01, 2) * 4 + AK.fbm2(px * 0.08, py * 0.006, 2) * 2.2 + (gr() + gr() - 1) * 5;
+    d2[k] += n; d2[k + 1] += n; d2[k + 2] += n; }
   cx.putImageData(im2, SX0 * 2, SY0 * 2);
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
@@ -165,9 +183,9 @@ window.renderReady = (async () => {
   /* the card's edges lit from the upper left: a bright top arris, a faint lit left edge, the
    * right and bottom edges in shade */
   add('rect', { x: SX0 + 0.75, y: SY0 + 0.75, width: SX1 - SX0 - 1.5, height: SY1 - SY0 - 1.5, fill: 'none', stroke: '#9FB0BB', 'stroke-opacity': 0.45, 'stroke-width': 1.5 });
-  add('line', { x1: SX0, y1: SY0 + 0.75, x2: SX1, y2: SY0 + 0.75, stroke: '#C9D4DA', 'stroke-opacity': 0.9, 'stroke-width': 1.5 });
+  add('line', { x1: SX0, y1: SY0 + 1, x2: SX1, y2: SY0 + 1, stroke: '#DCE6EC', 'stroke-opacity': 0.95, 'stroke-width': 2 });
   add('line', { x1: SX0 + 2.5, y1: SY0 + 2.75, x2: SX1 - 2, y2: SY0 + 2.75, stroke: '#2A4258', 'stroke-width': 1.5 });
-  add('line', { x1: SX0 + 0.75, y1: SY0, x2: SX0 + 0.75, y2: SY1, stroke: '#C9D4DA', 'stroke-opacity': 0.55, 'stroke-width': 1 });
+  add('line', { x1: SX0 + 1, y1: SY0, x2: SX0 + 1, y2: SY1, stroke: '#C9D4DA', 'stroke-opacity': 0.75, 'stroke-width': 2 });
   add('line', { x1: SX0, y1: SY1 - 1.25, x2: SX1, y2: SY1 - 1.25, stroke: '#9FB0BB', 'stroke-opacity': 0.6, 'stroke-width': 2.5 });
   add('line', { x1: 428, y1: SY0 + 8, x2: 428, y2: SY1 - 8, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
   rowBox.forEach((r, i) => {

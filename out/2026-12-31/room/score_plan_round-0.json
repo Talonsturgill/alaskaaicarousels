@@ -1,0 +1,179 @@
+{
+ "judge": "video-judge",
+ "stage": "plan",
+ "video_sha256": "d64a1fc33635cf20dfaf74876d71d343c40f7c2f7a613f676cbd0b467f3728ca",
+ "items": {
+  "hook_test": {
+   "pass": true,
+   "evidence": "f0000 (0.0s): PROPOSED FAIRBANKS DATA CENTER MORATORIUM over 23 OF 24 WRITTEN COMMENTS at headline size over the block of 24 with the birch cube. 1) a proposed Fairbanks data center moratorium and its comment record; 2) large data centers could lose permits in Fairbanks; 3) what happens next to the pause; 4) a big number and a big object at frame 0, readable muted"
+  },
+  "hook_concrete_noun": {
+   "pass": true,
+   "evidence": "l1 'Twenty-three of twenty-four written Fairbanks data center comments', with a number, a place and the thing"
+  },
+  "hook_answered": {
+   "pass": true,
+   "evidence": "hook_answered_at_s 34.524 is the l6 accent 'fourteenth'. f1045 (34.833s) shows PUBLIC HEARING JAN 14TH with the page landed"
+  },
+  "first_change_1_5s": {
+   "pass": true,
+   "evidence": "s1 birch cube lifts at 0.847s (f0030 at 1.0s), and the cut to the s2 map is at 1.5s (f0062)"
+  },
+  "nothing_off_hook": {
+   "pass": true,
+   "evidence": "0 to 3s: the block, the header, the count, the Fairbanks pin (f0000, f0030, f0062). Each carries an l1 word, and the ILLUSTRATION chip is the house disclosure"
+  },
+  "links_but_therefore": {
+   "pass": false,
+   "evidence": "b5 link_to_next THEREFORE: the b6 summary itself says 'a step in sequence, not caused by Sitka', so this is an AND THEN link labelled THEREFORE. b4 to b5 BUT ('Yet ... Sitka approved') also doesn't contradict b4, it adds a second town"
+  },
+  "stake_line": {
+   "pass": true,
+   "evidence": "l4 18.44s 'the pause on permits for large data centers would run through June thirtieth, twenty twenty-eight' names who loses (large data center permits) and for how long"
+  },
+  "one_fact_per_sentence": {
+   "pass": true,
+   "evidence": "l1 to l6 each carry one new fact: the count, the introduction, the 2005 plan, the end date, the Sitka first reading, the hearing date. No preview lines"
+  },
+  "three_metaphors": {
+   "pass": false,
+   "evidence": "plan key_idea_metaphors lists five images for five different beats (block, calendar, permit bar, binder, page). It doesn't give three candidates for the one key idea or a written reason for the pick (S8)"
+  },
+  "adds_beyond_words": {
+   "pass": true,
+   "evidence": "every shot's what_it_adds_beyond_the_words adds scale, place or status: s2 Interior location, s5 solid vs dashed days, s7b curve after 2005, s8 size line on the bar, s11 dashed means not final, s11b both stamps"
+  },
+  "no_static_line_over_3s": {
+   "pass": true,
+   "evidence": "longest shots are s4 3.83s (stamp 8.678, then REVISED tab 9.92, f0270 to f0300) and s3 3.67s (unpack, then closing ranks on 'opposed', f0135 to f0170). No line goes 3s without a change"
+  },
+  "one_signal_per_word": {
+   "pass": false,
+   "evidence": "s4 camera.motivated_by 'The push lands with the stamp': push peak, stamp strike and stamp sfx all at 8.678 'introduced'. s13 camera 'push arrives at the opening framing on fourteenth' at 34.524 with the page landing and the chime on the same frame (F7, everything at once)"
+  },
+  "pairs_mean": {
+   "pass": true,
+   "evidence": "s3 to s4 is a lopsided record against 'only introduced' (contrast). s7b to s8 is demand, therefore the bar (cause). s9 to s10 is the Fairbanks pause against the Sitka ban. s11 to s11b sets the two stamps side by side"
+  },
+  "sound_off_ease": {
+   "pass": true,
+   "evidence": "muted, the labels tell it: 23 OF 24 (f0000), INTRODUCED/REVISED (f0300), DEC 17TH (f0375), 2005 to NOW (f0530), LARGE DATA CENTERS (f0610), JUNE 30TH, 2028 (f0700), SITKA ONE YEAR BAN (f0820), FIRST READING DEC 29TH (f0870), PUBLIC HEARING JAN 14TH (f1045)"
+  },
+  "verb_objective_obstacle": {
+   "pass": false,
+   "evidence": "s2 fairbanks: obstacle 'Fairbanks is one borough on a very large map' doesn't block 'Show the viewer where the rule would apply', which is a narrator's goal, not the borough's. s3 commenters: obstacle 'so the wording stays whole' is a copy note. s10 sitka: verb 'mark its place on the coast' against obstacle 'needs more than one reading' doesn't fit together"
+  },
+  "entrances_fit": {
+   "pass": false,
+   "evidence": "s1 entrance E3 with entrance_why 'on the bench from frame 0, so the film opens mid action' describes E1. s3, s5, s6, s8, s11, s11b, s12 and s13 are E3 with 'Already at work in the frame when the cut lands', which is also E1. s2 and s10 are E1 while their pins fall in from above, which is an entrance, not 'already there'"
+  },
+  "recurring_job": {
+   "pass": true,
+   "evidence": "cast lists no brand recurring character (fairbanks, commenters, sitka only), so none is used outside a job"
+  },
+  "moving_holds_one_focal": {
+   "pass": false,
+   "evidence": "C11: s4 push peak and stamp strike peak together at 8.678. s13 push arrival and page landing peak together at 34.524. s11 plans a push in, but f0805, f0816, f0820 and f0822 (26.83 to 27.40s) show the same framing, with only the dust moving"
+  },
+  "lengths_vary_payoff_hold": {
+   "pass": true,
+   "evidence": "shots run 1.2s (s7) to 3.83s (s4), and s13 hold names a 1.8s payoff hold from 'fourteenth' to the last frame (f1045 and f1088 share one framing)"
+  },
+  "half_cuts_carry": {
+   "pass": true,
+   "evidence": "every carry_into_next_cut names a matched shape or held anchor (pin ring to grid, block to page edge, tab to 2005 tick, same ruler s7 to s7b, bar to dashed ruler). s13 ends on the frame-0 framing"
+  },
+  "ambient_quarter": {
+   "pass": true,
+   "evidence": "0 of 15 shots are ambient only. Each has a subject action at its peak_s (lift, pin drop, close ranks, stamp, tile rise, binder lift, marker, curve, bar, extrude, pin, bar extend, stamp, hop, land)"
+  },
+  "j_l_cuts": {
+   "pass": true,
+   "evidence": "voice leads each topic cut: l2 at 6.96 before the s4 cut at 7.27, l3 at 12.32 before s6 at 12.53, l4 at 18.44 before s8 at 18.8, l5 at 24.19 before s10 at 24.53, l6 at 30.65 before s12 at 30.8"
+  },
+  "effects_count_reason": {
+   "pass": true,
+   "evidence": "6 sfx in 36.3s (pop 0.847, drop 2.01, stamp 8.678, hit 19.368, stamp 28.097, chime 34.524), each with a why, and each on its shot's peak"
+  },
+  "downbeats_real_ending": {
+   "pass": true,
+   "evidence": "music.real_ending true with Autumn Day's ending on the last frame. 11 of 14 cuts on the beat grid (1.5, 7.27, 11.1, 12.53, 15.9, 18.8, 21.2, 24.53, 26.0, 27.43, 30.8)"
+  },
+  "pace_pause": {
+   "pass": true,
+   "evidence": "95 words over 33.03s of speech is about 173 wpm. The gap before the payoff line l6 is 0.6s (30.05 to 30.65) against 0.3s elsewhere"
+  },
+  "loops_to_frame_0": {
+   "pass": true,
+   "evidence": "f1088 (36.267s) holds the block of 24 with the birch cube at the same position and framing as f0000"
+  },
+  "length_l3": {
+   "pass": false,
+   "evidence": "length_s 36.3, over the 35s L3 ceiling (the brief says it's known, because the locked last take plus the 1.3s tail sets it)"
+  }
+ },
+ "hard_checked": {
+  "H1": "clear",
+  "H2": "clear",
+  "H3": "clear",
+  "S2": "clear",
+  "P1": "clear",
+  "P2": "clear",
+  "P4": "clear",
+  "P7": "clear",
+  "C1": "clear",
+  "C2": "clear",
+  "C4": "clear",
+  "M1": "n/a",
+  "A1": "clear",
+  "A2": "clear",
+  "A3": "clear",
+  "A5": "clear",
+  "A7": "clear",
+  "A9": "clear",
+  "T1": "n/a",
+  "T2": "clear",
+  "T4": "fail",
+  "T5": "fail",
+  "L1": "clear",
+  "D1": "clear",
+  "D2": "clear",
+  "D4": "n/a",
+  "D9": "clear",
+  "FACT": "fail"
+ },
+ "hard_fails": [
+  {
+   "id": "FACT",
+   "where": "scene_plan.json b2 summary and s9 action.verb",
+   "evidence": "f8 is not fully applied: b2 summary still says 'so no vote has happened despite that record', and C35 gives introduction only (C38 records a 7 to 0 vote at that meeting, and whether it covered this item is unverified either way). f7 is not fully applied either: s9 action.verb still reads 'extrudes from the hearing to its end date', which ties the pause's start to the January 14th hearing, and no signed claim supports that. The screen is fine. The plan text is what the fact-checker flagged"
+  },
+  {
+   "id": "T4",
+   "where": "s7b, 17.167s, f0515 (also f0530 at 17.667s)",
+   "evidence": "in f0515 the '2005' ruler label sits at about x 8 to 205, y 1010 to 1080, left of the x 120 safe line, during the s7b pull back. In f0530 it still starts at about x 113"
+  },
+  {
+   "id": "T5",
+   "where": "s4 8.7 to 11.1s (f0270, f0300) and s11b 27.43 to 30.8s (f0825, f0870, f0900)",
+   "evidence": "the INTRODUCED stamp is coral red text on near-white paper. Pure red on white is only 4.0 to 1, and this lighter coral on off-white paper is lower still, under the 4.5 to 1 minimum"
+  }
+ ],
+ "result": {
+  "stage": "plan",
+  "total": 74,
+  "bar": 85,
+  "hard_fails": [
+   "FACT",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "5d0325060bd2a71e8c2b264ac04602c3a78d65d42ded9b4dfb2cf14ed47b7d00",
+  "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2027-01-01T08:46:00Z"
+ }
+}

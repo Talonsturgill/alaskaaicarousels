@@ -56,18 +56,38 @@ window.renderReady = (async () => {
   const room = document.createElement('canvas'); room.width = 2160; room.height = 2700;
   const rc = room.getContext('2d'); rc.setTransform(2, 0, 0, 2, 0, 0);
   rc.fillStyle = PAL.ground; rc.fillRect(0, 0, 1080, 1350);
-  rc.save(); rc.translate(640, 1060); rc.scale(1.9, 0.62);
+  /* CRAFT CYCLE: the lamp's pool is laid through the whole lower band to the fixtures (no dead
+   * apron), brightest under the strip and graded down to the site line */
+  rc.save(); rc.translate(620, 1120); rc.scale(1.7, 0.78);
   let g = rc.createRadialGradient(0, 0, 0, 0, 0, 560);
-  g.addColorStop(0, '#2E465C'); g.addColorStop(0.35, '#253B50'); g.addColorStop(0.7, '#182B3C'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  g.addColorStop(0, '#30495F'); g.addColorStop(0.32, '#273E53'); g.addColorStop(0.68, '#1A2E40'); g.addColorStop(1, 'rgba(11,23,34,0)');
   rc.fillStyle = g; rc.beginPath(); rc.arc(0, 0, 560, 0, Math.PI * 2); rc.fill(); rc.restore();
-  /* the bench's front edge: a lit lip and its darker apron, so the lower band is a table */
-  const EY = 1236;
-  const ap = rc.createLinearGradient(0, EY, 0, 1350);
-  ap.addColorStop(0, 'rgba(4,10,16,0.35)'); ap.addColorStop(1, 'rgba(4,10,16,0.5)');
-  rc.fillStyle = ap; rc.fillRect(0, EY, 1080, 1350 - EY);
-  const lip = rc.createLinearGradient(0, 0, 1080, 0);
-  lip.addColorStop(0, 'rgba(125,151,166,0.12)'); lip.addColorStop(0.6, 'rgba(125,151,166,0.45)'); lip.addColorStop(1, 'rgba(125,151,166,0.2)');
-  rc.fillStyle = lip; rc.fillRect(0, EY - 1.5, 1080, 1.5);
+  /* each slat's south east cast, the hull of its foot and its top pushed along the key's ground
+   * direction, drawn as the seeded cross-hatch (45 and 135 degrees, 3.2 px pitch, seed 14903)
+   * over a soft tone, on the pool so the strip stands on a lit bench */
+  const GD = [-W.KEY[0], -W.KEY[2]], GL = Math.hypot(GD[0], GD[1]), TAN = Math.tan(58 * Math.PI / 180);
+  const Pr = W.dimetric(PX, AT[0], AT[1], YAW, PITCH);
+  const hull = pts => { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of pts.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  const castPoly = (cx0, cz0, hx, hz, y0, y1) => {
+    const pts = [];
+    [y0, y1].forEach(y => { const L = y / TAN, ox = GD[0] / GL * L, oz = GD[1] / GL * L;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(k => pts.push(Pr(cx0 + k[0] * hx + ox, 0, cz0 + k[1] * hz + oz))); });
+    return hull(pts); };
+  const hatchCast = (poly, a) => {
+    rc.save(); rc.beginPath(); poly.forEach((q, i) => i ? rc.lineTo(q[0], q[1]) : rc.moveTo(q[0], q[1])); rc.closePath();
+    rc.fillStyle = 'rgba(4,10,17,' + (0.22 * a) + ')'; rc.fill(); rc.restore();
+    W.hachure(rc, poly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1.0, alpha: 0.5 * a, seed: W.SEEDS.hachure, breakMin: 40, breakMax: 110, gap: 2, jitter: 0.3 });
+    W.hachure(rc, poly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1.0, alpha: 0.38 * a, seed: W.SEEDS.hachure + 1, breakMin: 40, breakMax: 110, gap: 2, jitter: 0.3 });
+  };
+  W.tiles().forEach(t => hatchCast(castPoly(0, t.i, SLAT / 2, 0.4, 0, t.h * HK), 1));
+  /* the 25th cube's own cast, hovering 0.25 u over the bench in front of the hearing tile */
+  const C25w = [5.35, 0.25 + W.EDGE / 2, 0];
+  hatchCast(castPoly(C25w[0], C25w[2], 0.48, 0.48, 0.25, 0.25 + W.EDGE), 0.85);
   const rnd = AK.rng(SEED), im = rc.getImageData(0, 0, 2160, 2700), dd = im.data;
   for (let q = 0; q < dd.length; q += 4) { const n = (rnd() + rnd() - 1) * 2.5; dd[q] += n; dd[q + 1] += n; dd[q + 2] += n; }
   rc.putImageData(im, 0, 0);
@@ -82,7 +102,7 @@ window.renderReady = (async () => {
     const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, bg: 0x0B1722, softShadows: 5 });
     W.roomBackground(THREE, R, room);
     R.camera = W.orthoCam(THREE, { px: PX, at: AT, tgt: [0, 0, 0], yaw: YAW, pitch: PITCH });
-    const world = W.buildGL(THREE, AKT, R, { bench: 'shadow', shadowOpacity: 0.7, tileDims: dims, tileDay: '#46627F' });
+    const world = W.buildGL(THREE, AKT, R, { bench: 'shadow', shadowOpacity: 0.34, tileDims: dims, tileDay: '#46627F' });
     world.tiles.forEach(m => { const t = m.userData.tile; m.position.set(0, m.userData.h / 2, t.i); });
     /* the block past the hearing tile, its front face to the camera, running off the right edge */
     world.block.position.set(-2, 0, -4.35);
@@ -113,17 +133,15 @@ window.renderReady = (async () => {
   if (pipY.length !== 6) throw new Error('pip count must equal C41 (6)');
   const x07 = P(0, h07, 7)[0];
 
-  /* ---- the 25th cube: a dashed form hovering past the hearing tile's near end ------------ */
-  const C25 = [4.05, 0.3 + W.EDGE / 2, 0];
-  /* its dotted shadow on the bench, pushed along the key's ground direction (south east) */
-  const gd = [-W.KEY[0], -W.KEY[2]], gl0 = Math.hypot(gd[0], gd[1]), sl = (C25[1]) / Math.tan(58 * Math.PI / 180);
-  const so = [gd[0] / gl0 * sl, gd[1] / gl0 * sl];
-  cx.fillStyle = 'rgba(244,248,255,0.5)';
-  const ring = [[-0.46, -0.46], [0.46, -0.46], [0.46, 0.46], [-0.46, 0.46]];
-  for (let k = 0; k < 4; k++) { const a = ring[k], b = ring[(k + 1) % 4];
-    for (let t = 0; t < 1; t += 0.2) { const q = P(C25[0] + so[0] + a[0] + (b[0] - a[0]) * t, 0.01, C25[2] + so[1] + a[1] + (b[1] - a[1]) * t);
-      cx.beginPath(); cx.arc(q[0], q[1], 1.2, 0, Math.PI * 2); cx.fill(); } }
+  /* ---- the 25th cube: a dashed form hovering on the bench in front of the hearing tile, clear
+   * of every slat, its hatched cast under it on the pool (drawn in the room above) ------------ */
+  const C25 = C25w;
   const far = [C25[0] - 0.48, C25[1] + 0.48, C25[2] + 0.48];   /* the corner the camera can't see */
+  /* a faint lit top and a fainter near face, so the dashed form reads as a solid with its cast */
+  { const e = 0.48, q = (a, b, c) => P(C25[0] + a * e, C25[1] + b * e, C25[2] + c * e);
+    const fq = (pts, col) => { cx.beginPath(); pts.forEach((v, i) => i ? cx.lineTo(v[0], v[1]) : cx.moveTo(v[0], v[1])); cx.closePath(); cx.fillStyle = col; cx.fill(); };
+    fq([q(-1, 1, -1), q(1, 1, -1), q(1, 1, 1), q(-1, 1, 1)], 'rgba(244,248,255,0.16)');
+    fq([q(1, -1, -1), q(1, 1, -1), q(1, 1, 1), q(1, -1, 1)], 'rgba(244,248,255,0.07)'); }
   cx.save(); cx.lineCap = 'round'; cx.setLineDash([4, 3]);
   W.cubeEdges(C25, W.EDGE).forEach(e => {
     const hidden = e.some(v => Math.abs(v[0] - (C25[0] - 0.48)) < 1e-6 && Math.abs(v[1] - (C25[1] - 0.48)) < 1e-6);

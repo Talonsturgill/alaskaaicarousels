@@ -57,8 +57,8 @@ window.renderReady = (async () => {
     const p = Math.atan(0.5), y = Math.PI / 4, D = 16;
     cam.position.set(TGT[0] + Math.sin(y) * Math.cos(p) * D, TGT[1] + Math.sin(p) * D, TGT[2] + Math.cos(y) * Math.cos(p) * D);
     cam.lookAt(TGT[0], TGT[1], TGT[2]); cam.updateProjectionMatrix(); R.camera = cam;
-    R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.018);
-    const world = W.buildGL(THREE, AKT, R, { pool: [1.9, 3.3], poolR: 7, poolCore: '#33495E', stripZ0: SZ0 });
+    R.scene.fog = new THREE.FogExp2(0x4F6676, 0.018);   /* CRAFT CYCLE: a darker haze, so the cover is the dark graphite the arc declares and 05 stands alone as the lit frame */
+    const world = W.buildGL(THREE, AKT, R, { pool: [1.9, 3.3], poolR: 7, poolCore: '#33495E', stripZ0: SZ0, tileHearing: '#AEBCC6' });
     W.keyLight(THREE, R, [2, 0, 4], { intensity: 2.4, fill: 1.05, span: 10 });
     AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
     AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
@@ -67,13 +67,14 @@ window.renderReady = (async () => {
   }
   if (!gl) { cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350); W.paint2D(cx, Pw, { yaw: 45 }); }
 
-  /* ---- the 25th cube: a dashed wireframe hovering over the JANUARY 14TH tile ------------ */
+  /* ---- the 25th cube: a dashed wireframe hovering over the JANUARY 14TH tile. CRAFT CYCLE: it
+   * and the hearing tile are drawn quieter so the block wins the cover's lower half ---------- */
   const T0 = W.tiles(SZ0)[0];
   const C25 = [T0.c[0], T0.h + 1.42 + W.EDGE / 2, T0.c[2]];
   /* its dotted shadow on the tile's top, pushed along the key's ground direction */
   const sh = 0.5 * (C25[1] - T0.h) / Math.tan(58 * Math.PI / 180) * 0;   // straight below at this scale
   cx.save();
-  cx.fillStyle = 'rgba(244,248,255,0.55)';
+  cx.fillStyle = 'rgba(244,248,255,0.32)';
   const top = T0.h + 0.002;
   const ring = [[-0.42, -0.42], [0.42, -0.42], [0.42, 0.42], [-0.42, 0.42]];
   for (let k = 0; k < 4; k++) {
@@ -92,8 +93,8 @@ window.renderReady = (async () => {
   edges.forEach(e => {
     const hidden = e.some(v => Math.abs(v[0] - far[0]) < 1e-6 && Math.abs(v[1] - far[1]) < 1e-6 && Math.abs(v[2] - far[2]) < 1e-6);
     const a = Pw(...e[0]), b = Pw(...e[1]);
-    cx.strokeStyle = hidden ? 'rgba(244,248,255,0.34)' : 'rgba(244,248,255,0.82)';
-    cx.lineWidth = hidden ? 1.2 : 1.8;
+    cx.strokeStyle = hidden ? 'rgba(244,248,255,0.14)' : 'rgba(244,248,255,0.46)';
+    cx.lineWidth = hidden ? 1 : 1.4;
     cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
   });
   cx.restore();
