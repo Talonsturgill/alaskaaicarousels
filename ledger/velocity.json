@@ -2867,6 +2867,260 @@
     "note": "PASSED at 85, no hard fails; square and voice-only cuts recorded. The AI tells review (film_review.json) FAILED 4 of 10 checks at its round cap and the film shipped with them: clean_lettering (music credit drawn over a ghost caption at 28.0 s, the notice pin on the E of READING, coastline through a fading label in the square), no_generic_people (the clerk's stamp floats unheld, a forearm and an elbow fold back), true_geography (the PETERSBURG label sits under the Houston pin and HOUSTON floats with no pin under it, 8.2 to 10.5 s), polish (not yet beside the brand film). Disclosed."
    },
    "published": "2026-12-29"
+  },
+  {
+   "edition_id": "2026-12-31-velocity-2",
+   "headline": "10 pages rebuild a Kuskokwim River city as a flood and thaw game",
+   "angle": "A 10 page paper in the proceedings of the 60th Hawaii International Conference on System Sciences, deposited December 27th, builds a physics-aware Gaussian splat world model from drone imagery of a Kuskokwim River city facing permafrost thaw and flooding, coupled to Material Point Method physics with scenarios precomputed for browser play. A player sets flood and warming dials and learns whether key destinations remain reachable. The city is not named, no game results are claimed, no affiliations stated.",
+   "stakes": [
+    "land"
+   ],
+   "who": "Alaskans in a Kuskokwim River city facing permafrost thaw and flooding, whose access to key destinations the model tests.",
+   "source_date": "2026-12-27",
+   "lands": {
+    "linkedin": "2027-01-01T21:45:00Z",
+    "facebook": "2027-01-01T23:30:00Z",
+    "tiktok": "2027-01-02T01:15:00Z",
+    "x": "2027-01-01T23:15:00Z",
+    "threads": "2027-01-02T00:15:00Z",
+    "youtube": "2027-01-01T18:00:00Z",
+    "telegram": "2027-01-01T21:00:00Z",
+    "bluesky": "2027-01-01T22:00:00Z",
+    "instagram": "2027-01-01T22:30:00Z",
+    "pinterest": "2027-01-01T23:00:00Z"
+   },
+   "map": null,
+   "entities": [
+    "Krishna Kumar",
+    "Cheng-Hsi Hsiao",
+    "Daniel Butcher",
+    "Kasey Faust",
+    "Hawaii International Conference on System Sciences",
+    "Kuskokwim River"
+   ],
+   "keywords": [
+    "Kuskokwim",
+    "flood",
+    "permafrost",
+    "world model",
+    "Gaussian splat",
+    "drone",
+    "serious game",
+    "AI"
+   ],
+   "sources": [
+    "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-31-velocity-2, script, build and fix stages)",
+    "copy": "phase-runner 4.6-6 publish (captions from claims.json; pin headline recomposed to 'Kuskokwim River city becomes a flood game in new research' on the fact ruling)"
+   },
+   "film_review": "out/velocity/2026-12-31-velocity-2/film_review.json",
+   "readback": {
+    "linkedin": "ok",
+    "facebook": "ok",
+    "tiktok": "ok",
+    "x": "ok",
+    "threads": "ok",
+    "youtube": "ok",
+    "telegram": "ok",
+    "bluesky": "ok",
+    "instagram": "ok",
+    "pinterest": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "lofi_lion_tame_the_beast",
+   "voice": "Sulafat",
+   "x": "2027-01-01T23:15:00Z",
+   "room": {
+    "video_sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+    "square_sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+    "voice_only_sha256": null,
+    "total": 77,
+    "cut_round": 1,
+    "review_round": 2,
+    "note": "RELEASED AT CAP at 77 of 85, no hard fails (review reached ten percent of run spend). film_review.json fails no_slideshow (s5-b browser town only pushes in) and polish; shipped with them. Disclosed."
+   },
+   "published": "2026-12-31"
+  },
+  {
+   "edition_id": "2026-12-31-velocity-1",
+   "headline": "64 wildfire spread models from a Canada and Alaska benchmark say fire history beats model design",
+   "angle": "A December 30th Zenodo release (version 1) holds code and trained checkpoints for 64 next-day wildfire spread models from a Canada and Alaska benchmark of 8,131 daily image tiles representing 1,115 wildfire events, 2015 to 2019, MIT License. The study's title states short-term fire history outweighs model architecture. No accuracy figure, agency use, author origin, Alaska share or reproducibility is claimed.",
+   "stakes": [
+    "land"
+   ],
+   "who": "Interior Alaska communities and the fire crews who decide each summer day where a wildfire is likely to run next.",
+   "source_date": "2026-12-30",
+   "lands": {
+    "youtube": "2027-01-01T14:00:00Z",
+    "linkedin": "2027-01-01T18:45:00Z",
+    "telegram": "2027-01-01T16:30:00Z",
+    "pinterest": "2027-01-01T20:00:00Z",
+    "threads": "2027-01-01T16:00:00Z",
+    "tiktok": "2027-01-01T20:30:00Z",
+    "facebook": "2027-01-01T19:30:00Z",
+    "x": "2027-01-01T14:15:00Z",
+    "instagram": "2027-01-01T17:45:00Z",
+    "bluesky": "2027-01-01T17:30:00Z"
+   },
+   "map": null,
+   "entities": [
+    "Zenodo",
+    "Kaggle",
+    "Canada",
+    "Alaska"
+   ],
+   "keywords": [
+    "wildfire",
+    "fire spread",
+    "next-day prediction",
+    "benchmark",
+    "model checkpoints",
+    "fire history",
+    "MIT License",
+    "AI"
+   ],
+   "sources": [
+    "https://zenodo.org/doi/10.5281/zenodo.25780605"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-31-velocity-1, script, build and fix stages)",
+    "copy": "phase-runner 4.6-13 publish (captions from claims.json; pin recomposed to 'Canada and Alaska fire benchmark says fire history beats model design')"
+   },
+   "film_review": "out/velocity/2026-12-31-velocity-1/film_review.json",
+   "readback": {
+    "youtube": "ok",
+    "linkedin": "ok",
+    "telegram": "ok",
+    "pinterest": "ok",
+    "threads": "ok",
+    "tiktok": "ok",
+    "facebook": "ok",
+    "x": "ok",
+    "instagram": "ok",
+    "bluesky": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "shaggy_haggard_edn",
+   "voice": "Sulafat",
+   "x": "2027-01-01T14:15:00Z",
+   "room": {
+    "video_sha256": "295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21",
+    "square_sha256": "4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c",
+    "voice_only_sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+    "total": 85,
+    "cut_round": 1,
+    "review_round": 2,
+    "note": "RELEASED AT CAP, cut 2 at 85 of 85 bar with hard fail T1 (caption cards split 1,115, 2015 and 2019 across cards); review reached ten percent of run spend. film_review.json (cut 2) shipped as is; cut 1 review kept as film_review_c1.json. Disclosed."
+   },
+   "published": "2026-12-31"
+  },
+  {
+   "edition_id": "2026-12-31-velocity-3",
+   "headline": "Alaska Airlines maintenance teams use AI to find repeat aircraft issues sooner, and people make the final decisions",
+   "angle": "Alaska Airlines' December 29th year in review says Alaska and Hawaiian together moved 69.7 million pounds of cargo to, from and within Alaska, and that its maintenance teams use AI to identify recurring aircraft issues sooner with employees reviewing results and making final decisions, network wide. No chat, pilot or route tool, percent, savings, airfield, hub or count of repeats is claimed, and the AI is not tied to the cargo flights.",
+   "stakes": [
+    "money"
+   ],
+   "who": "Alaskans who ship on Alaska and Hawaiian, which moved 69.7 million pounds of cargo to, from and within Alaska, rely on aircraft whose repeat issues maintenance AI flags for people to decide.",
+   "source_date": "2026-12-29",
+   "lands": {
+    "telegram": "2027-01-02T03:15:00Z",
+    "threads": "2027-01-02T02:00:00Z",
+    "bluesky": "2027-01-02T01:45:00Z",
+    "facebook": "2027-01-02T02:30:00Z",
+    "youtube": "2027-01-01T20:00:00Z",
+    "tiktok": "2027-01-02T02:45:00Z",
+    "pinterest": "2027-01-02T01:00:00Z",
+    "x": "2027-01-02T04:45:00Z",
+    "instagram": "2027-01-02T00:45:00Z",
+    "linkedin": "2027-01-02T02:15:00Z"
+   },
+   "map": null,
+   "entities": [
+    "Alaska Airlines",
+    "Hawaiian Airlines",
+    "Alaska"
+   ],
+   "keywords": [
+    "aircraft maintenance",
+    "recurring aircraft issues",
+    "AI",
+    "cargo",
+    "year in review",
+    "final decisions"
+   ],
+   "sources": [
+    "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-31-velocity-3, build and fix stages)",
+    "copy": "phase-runner 4.6-14 publish (captions from the signed narration and C01, C04, C05, C08)"
+   },
+   "film_review": "out/velocity/2026-12-31-velocity-3/film_review.json",
+   "readback": {
+    "telegram": "ok",
+    "threads": "ok",
+    "bluesky": "ok",
+    "facebook": "ok",
+    "youtube": "ok",
+    "tiktok": "ok",
+    "pinterest": "ok",
+    "x": "ok",
+    "instagram": "ok",
+    "linkedin": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "rexlambo_stay_with_me",
+   "voice": "Sulafat",
+   "x": "2027-01-02T04:45:00Z",
+   "room": {
+    "video_sha256": "c0d298435086236772e88c0d5ac9a2cbef23909445f7443d5103079815626ae0",
+    "square_sha256": "f5c4b7e4b6f3d01eb45294348d47df266d8b0785383cf918745a81258bef2517",
+    "voice_only_sha256": "6d3905305521a55250a49fd06e73dd2f7023c8afdc3fa9c4e1fceef3ae5a17da",
+    "total": 82,
+    "cut_round": 2,
+    "review_round": 3,
+    "note": "RELEASED AT CAP, cut 3 (build/final_r3.mp4) at 82 of 85 bar with hard fail A7 (the 69.7 MILLION POUNDS stamp lands silent at 3.89 s, the hit sfx plays 0.64 s later); review reached ten percent of run spend. Cut 2 (final.mp4, false count on screen) never posted. Disclosed."
+   },
+   "published": "2026-12-31"
   }
  ],
  "runs": [
@@ -2949,6 +3203,13 @@
    "cause": null,
    "recorded": 3,
    "note": "3 of 3 films on 10 platforms: v1 HICSS Railbelt grid paper, v2 Sitka draft Ord 2026-32, v3 Alaska quake preprint; X slots velocity_1 14:15Z, velocity_2 23:15Z, velocity_3 Dec 31 04:30Z"
+  },
+  {
+   "at": "2027-01-01T09:38:52Z",
+   "outcome": "published",
+   "cause": null,
+   "recorded": 3,
+   "note": "3 of 3 films: velocity-1 Canada and Alaska wildfire benchmark (cut 2 at cap, T1), velocity-2 Kuskokwim, velocity-3 Alaska Airlines maintenance AI (cut 3 at cap 82, A7); all 10 platforms each; velocity-3 X deferred to 2027-01-02T04:45Z at the live cap"
   }
  ]
 }
