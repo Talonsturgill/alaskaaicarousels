@@ -28,16 +28,20 @@
    "note": "freshness_gate scouts PASS (science FULL, five EMPTY_DECLARED), no re-scout owed"
   },
   "claims": {
-   "status": "in_progress",
-   "note": "fact-checker briefed at out/2026-12-31/briefs/3-claims-fact-checker-1.md"
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/claims.json"
+   ],
+   "note": "claims_check PASS 92/92 usable, 69 primary. C58 notes banned word replaced."
   },
   "docket": {
-   "status": "partial",
-   "note": "steps 0, 2, 5, 6 done 2026-12-31 runner 2; step 1 (new items from claims) waits for claims.json",
+   "status": "done",
    "artifacts": [
     "ledger/docket.json",
-    "ledger/governor_ai.json"
-   ]
+    "ledger/governor_ai.json",
+    "scripts/ask_answers.py"
+   ],
+   "note": "steps 0-6 done. Step 1 added sitka-ord-26-32-data-center-moratorium (Sitka Assembly agency rule added to ask_answers). Pre-flight PASS, ask headroom 12,097 bytes."
   },
   "gas_watch": {
    "status": "done",
