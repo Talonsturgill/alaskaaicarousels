@@ -211,6 +211,12 @@ AGENCY_RULES = [
     (r"Fairbanks North Star Borough", "the Fairbanks North Star Borough Assembly",
      ("fairbanks assembly", "fnsb", "fnsb assembly", "fairbanks north star borough",
       "fairbanks borough", "fairbanks planning commission", "planning commission")),
+    # Added 2026-12-31 with the first item the City and Borough of Sitka
+    # decides, its data center moratorium Ordinance 26-32, and the self-test
+    # caught it in the Phase 3.5 pre-flight the same way it caught the
+    # Petersburg and Fairbanks ones: an item with no recognised agency.
+    (r"Sitka Assembly|City and Borough of Sitka", "the Sitka Assembly",
+     ("sitka assembly", "sitka", "city and borough of sitka", "cbs assembly")),
     # Added 2026-10-28 with the first items AIDEA itself decides, its fiber
     # subsidiary and its NuCube stake, and the self-test caught them in the
     # Phase 3.5 pre-flight the same way it caught the Fairbanks one: an item
