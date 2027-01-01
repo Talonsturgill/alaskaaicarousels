@@ -1,0 +1,141 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "roundups/2026-12-31-weekly/reel.mp4",
+ "sha256": "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2",
+ "voice_only_sha256": "9b9f01cb6a6f72c337543e25ab4a16c2af21b8b0edccd9d1f98ac722482b819f",
+ "voice_only": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+ "square_sha256": "fa24993ac080a5e5cfd32982df6dbf461852fcfaf700e1c99778a367fc3573a2",
+ "square": "roundups/2026-12-31-weekly/reel_square.mp4",
+ "plan_sha": "cbf6126167bbaec2400910346194a54a82efd8d0313bd1fc62ba75fbaca48ee1",
+ "voice_sha": "b22ed1bf9cbd8f528aeb43e119dd12f56f5e7986e4f94fec0cf3220d7109464d",
+ "total": 51,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "D9",
+  "S2",
+  "T5"
+ ],
+ "transcript_match": 0.967,
+ "fixes": [
+  {
+   "rule": "S2",
+   "problem": "judge hard fail S2: the BUT labels rest on summaries the voice never says; heard, 15.89s (airline), 22.28s (wildfire) and 28.46s (Fairbanks) are three topic jumps in a row",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: the last 2s are a running section of 'At Launch' cut at the last frame (real_ending false), not the track's real ending",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: t_09.60.png: key number '69 KV' cap height about 40 px (y 557 to 597), roughly 55 px type, under 90 px; t_32.40.png: unlit 27TH light grey on cream, under 4.5 to 1",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "D9",
+   "problem": "judge hard fail D9: every join reads 'and then' or 'too' in the transcript; the film plays as cards, not causes",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q1, Q3 and Q4 pass (t_00.00.png: cards, nouns, THREE), but Q2 fails: 0.15 to 3.0s the voice says only 'Three AI moves touch Alaska this week', no consequence and nobody who gains or loses)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (at the named 3.14s (t_03.40.png) only the first move, power lines, is answered; airline comes at 15.89s and wildfire at 22.28s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (transcript: no turn word opens lines 3, 5 or 6; 'Super Intelligence software may fall under it too' (10.89s) is an AND, and 15.89s and 22.28s start new topics)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (transcript has no line saying who gains or loses; the closest, 'people make the call' (21.0s), keeps a decision, it names no loss or gain)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (28.46 to 34.22s one sentence carries two events (Fairbanks hearing January 14th, grid webinar the 27th); 15.89s sentence carries the AI claim plus the human sign-off)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (1.43 to 4.13s the bare Alaska outline lights amber under 'touch Alaska ... Power lines' (t_01.60.png, t_03.40.png): no line, place or scale, say Alaska, show Alaska)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "one_signal_per_word",
+   "problem": "judge: no on One signal per key word (33.79s on 'twenty seventh': ring closes on 27TH, ENERGY DEPT. WEBINAR enters, pylon card lights and the chime plays together (t_34.00.png, t_34.30.png))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pairs_mean",
+   "problem": "judge: no on Adjacent pairs carry meaning (breaker to hangar at 16.1s (t_15.30.png, t_16.40.png), SIGN OFF stamp to fire tiles at 22.43s, fire field to Fairbanks map at 28.33s: bare topic jumps that mean nothing together)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s4-a verb 'raises a tablet' peaking on 'maintenance' 17.16s, but t_17.30.png shows the tablet dropped to hip height, lower than at t_16.40.png; the crew's one act on its word runs backwards)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "lengths_vary_payoff_hold",
+   "problem": "judge: no on Shot lengths vary, with one named payoff hold (window 25.5 to 35.5s: shots 3.57, 2.67, 4.53s, longest 1.7x the shortest; both dates circled only from 33.79s, and the loop move starts by 35.1s (t_35.10.png), about 1.2s of payoff)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (real_ending false: the bed runs out mid-section at 35.53s; cuts at 1.43, 4.13, 11.2, 16.1s are off the downbeats 0.59, 2.95, 5.31, 10.03, 17.11s)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (35.53s, over L3's 35s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2027-01-01T11:52:57Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "roundups/2026-12-31-weekly/reel.mp4",
+  "sha256": "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2",
+  "voice_only": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+  "voice_only_sha256": "9b9f01cb6a6f72c337543e25ab4a16c2af21b8b0edccd9d1f98ac722482b819f",
+  "square": "roundups/2026-12-31-weekly/reel_square.mp4",
+  "square_sha256": "fa24993ac080a5e5cfd32982df6dbf461852fcfaf700e1c99778a367fc3573a2",
+  "total": 51,
+  "hard_fails": [
+   "A9",
+   "D9",
+   "S2",
+   "T5"
+  ]
+ },
+ "next": "passed",
+ "state": "/home/user/roundup-worktree/out/2026-12-31-weekly/room/state.json"
+}
