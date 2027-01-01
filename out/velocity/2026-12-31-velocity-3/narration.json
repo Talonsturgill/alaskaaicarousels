@@ -1,18 +1,18 @@
 {
  "lines": [
-  "Nearly half of questions to Alaska and Hawaiian airlines' web chat got solved by an assistant this year.",
-  "But the same two airlines also moved sixty nine point seven million pounds of Alaska cargo.",
-  "So since July Alaska's pilots have had AI powered route intelligence on their iPads for fuel efficiency.",
-  "Now maintenance teams use AI to find recurring aircraft issues sooner than before.",
+  "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+  "Together the two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+  "Since July, Alaska Airlines pilots have had AI powered route intelligence to support operations and fuel efficiency.",
+  "And the airline's maintenance teams use AI to identify recurring aircraft issues sooner.",
   "But employees still review the results and make the final decisions, the airline says."
  ],
  "hook_options": [
-  "Nearly half of questions to Alaska and Hawaiian airlines' web chat got solved by an assistant this year.",
-  "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, its review says.",
+  "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+  "Nearly half of Alaska and Hawaiian guest questions in the web chat got resolved, the airline says.",
   "Nearly half of Alaska and Hawaiian guest questions got resolved in the web chat, the airline says."
  ],
  "hook_who": "Alaska",
- "hook_stake": "questions",
+ "hook_stake": "guest questions",
  "pause_before_s": [
   0,
   0,
@@ -40,5 +40,10 @@
   "5": [
    "C05"
   ]
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "705d533a601e9d5f96a1ddcef31711d60607e87610d5074434b7f766f7120de4",
+  "open_flags": []
  }
 }

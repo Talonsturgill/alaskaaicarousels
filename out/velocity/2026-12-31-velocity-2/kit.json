@@ -1,0 +1,286 @@
+{
+ "scenes": {
+  "film": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -900,
+     "y": -900,
+     "args": {
+      "text": " ",
+      "fill": "#000000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "pages"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "flood-threatened"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "browser"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "rebuilds"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "drone"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Gaussian"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "flood"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "coupled"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "physics"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "four"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "capturing"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "governance"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "city"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "reachable"
+     }
+    }
+   ]
+  },
+  "desk": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "p",
+     "cast": "reader",
+     "x": 300,
+     "facing": 1,
+     "speaks": false,
+     "emotion": "worried"
+    }
+   ],
+   "props": [
+    {
+     "id": "gf",
+     "type": "gauge",
+     "x": 330,
+     "y": 560,
+     "args": {
+      "min": 0,
+      "max": 10,
+      "value": 8,
+      "label": "FLOOD"
+     }
+    },
+    {
+     "id": "gw",
+     "type": "gauge",
+     "x": 560,
+     "y": 560,
+     "args": {
+      "min": 0,
+      "max": 10,
+      "value": 7,
+      "label": "WARMING"
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "p",
+     "gesture": "reach",
+     "at": {
+      "line": "l5",
+      "word": "sets"
+     },
+     "target": "prop:gf.center"
+    },
+    {
+     "prop": "gf",
+     "act": "swing",
+     "at": {
+      "line": "l5",
+      "word": "flood"
+     }
+    },
+    {
+     "prop": "gw",
+     "act": "swing",
+     "at": {
+      "line": "l5",
+      "word": "warming"
+     }
+    },
+    {
+     "actor": "p",
+     "gesture": "lean",
+     "at": {
+      "line": "l6",
+      "word": "learns"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s1-b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s1-c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2-a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2-b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2-c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3-a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3-b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3-c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4-a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4-b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4-c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s5-a": {
+   "scene": "desk",
+   "component": "V2Desk",
+   "subject": "actor:p.chest"
+  },
+  "s5-b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s6-a": {
+   "scene": "desk",
+   "component": "V2Desk",
+   "subject": "actor:p.chest"
+  },
+  "s6-b": {
+   "scene": "film",
+   "component": "V2Film"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}

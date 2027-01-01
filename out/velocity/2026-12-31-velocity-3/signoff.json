@@ -1,0 +1,57 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-31-velocity-3",
+ "signed": false,
+ "premortem": "a viewer wrote in to say the airline never claimed this, because line 1 states the chat result as flat fact with no attribution and a 'this year' the sentence does not carry, and line 3 makes it sound like the state's pilots",
+ "failing_lines": [
+  {
+   "line": 1,
+   "claims": ["C01", "C02"],
+   "current": "Nearly half of questions to Alaska and Hawaiian airlines' web chat got solved by an assistant this year.",
+   "rubric": "FACT",
+   "evidence": "C02 verbatim: \"Alaska and Hawaiian's web chat assistant resolved nearly half of guest inquiries.\" C02 needs_softening binds: write 'the airline says'.",
+   "reason": "C02 is flagged needs_softening and the line carries no attribution, so a company self-report is heard as fact. 'This year' is not in the chat sentence and goes wrong if the Reel is heard in 2027. The inquiries are guests' (network wide); the replacement keeps that and does not call the chat AI.",
+   "replacement": "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+   "checks": "16 words. 'Nearly half' in words 1 and 2. Stake 'questions' by syllable 6, who 'Alaska' by syllable 11 (under 3.0s). No percent, no AI, no Alaska-only reading."
+  },
+  {
+   "line": 2,
+   "claims": ["C08"],
+   "current": "But the same two airlines also moved sixty nine point seven million pounds of Alaska cargo.",
+   "rubric": "FACT",
+   "evidence": "C08 verbatim: \"69.7 million pounds to, from and within Alaska.\" credited to \"Together, Alaska and Hawaiian\".",
+   "reason": "'Alaska cargo' can be heard as Alaska Airlines' cargo or cargo from Alaska. The source says cargo to, from and within Alaska, moved by the two airlines together.",
+   "replacement": "Together the two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+   "checks": "18 words. Figure matches C08, credited to both carriers."
+  },
+  {
+   "line": 3,
+   "claims": ["C03"],
+   "current": "So since July Alaska's pilots have had AI powered route intelligence on their iPads for fuel efficiency.",
+   "rubric": "FACT",
+   "evidence": "C03 verbatim: \"Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.\"",
+   "reason": "'Alaska's pilots' is heard as the state's pilots. C03 notes that it means the airline's pilots network wide. 'For fuel efficiency' drops 'support operations' and makes fuel the only purpose.",
+   "replacement": "Since July, Alaska Airlines pilots have had AI powered route intelligence to support operations and fuel efficiency.",
+   "checks": "17 words. Purpose quoted in full, no savings figure."
+  },
+  {
+   "line": 4,
+   "claims": ["C04", "C05"],
+   "current": "Now maintenance teams use AI to find recurring aircraft issues sooner than before.",
+   "rubric": "FACT",
+   "evidence": "C05 verbatim: \"maintenance teams use it to identify recurring aircraft issues sooner\". No comparator and no start date given.",
+   "reason": "The source has no 'than before', so that comparison is added. 'Now' implies a new start that the source does not date (the same problem as the killed 'now meet AI' claim).",
+   "replacement": "And the airline's maintenance teams use AI to identify recurring aircraft issues sooner.",
+   "checks": "13 words. Matches C05 wording. 'And' rather than 'also' so the chat in line 1 isn't heard as AI."
+  }
+ ],
+ "passing_lines": [
+  {
+   "line": 5,
+   "claims": ["C05"],
+   "text": "But employees still review the results and make the final decisions, the airline says.",
+   "evidence": "C05 verbatim: \"with employees reviewing results and making final decisions\". Attributed."
+  }
+ ],
+ "script_as_heard": "With the replacements the chat is never called AI. Hawaiian is named in line 1, the cargo is credited to both carriers, and the pilots and maintenance teams are the airline's. Nothing is heard as Alaska-only except the cargo figure, which the source does tie to Alaska. Line 1 and line 5 attribute to the airline, and the cargo and AI lines are the airline's own review statements (C01, primary)."
+}
