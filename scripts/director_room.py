@@ -658,6 +658,28 @@ def note_rule(tag) -> str:
     return t
 
 
+NOTES_SHAPE = ('The notes file is {"agent": "<your role>", "premortem": "<this film flopped, why>", "notes": '
+               '[{"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "...", "evidence": "..."}]}: '
+               'agent and premortem are keys of the file, never of a note')
+
+
+def lift_file_keys(notes: dict) -> dict:
+    """A reviewer that wrote `premortem` and `agent` inside each note, with none on the file (the deck
+    Reel's fact checker, December 31st, 2026, from a brief that showed them there), meant them for the
+    file. When every note carries the same value and the file has none, the value moves to the file.
+    Notes that disagree are left alone, so the refusal prints the file shape instead."""
+    items = [n for n in (notes.get("notes") or []) if isinstance(n, dict)]
+    for key in ("premortem", "agent"):
+        if str(notes.get(key) or "").strip() or not items:
+            continue
+        vals = {str(n.get(key) or "").strip() for n in items}
+        if len(vals) == 1 and "" not in vals:
+            notes[key] = vals.pop()
+            for n in items:
+                n.pop(key, None)
+    return notes
+
+
 def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
     need(state, "room")
     if role not in ROLES:
@@ -670,10 +692,11 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
         return [f"the full panel already read this film; this look is {list(round_roles(state))} and the judge "
                 "(the judge's failing items are the fix list). Don't spend a reviewer the room won't read"]
     errs = []
+    lift_file_keys(notes)
     if not str(notes.get("premortem") or "").strip():
-        errs.append("each reviewer writes a premortem first: this film flopped, why?")
+        errs.append("each reviewer writes a premortem first: this film flopped, why? " + NOTES_SHAPE)
     if notes.get("agent") in (None, "", "director"):
-        errs.append("notes name the agent that wrote them, never the director")
+        errs.append("notes name the agent that wrote them, never the director. " + NOTES_SHAPE)
     for i, n in enumerate(notes.get("notes") or []):
         nid = n.get("id") or f"#{i + 1}"
         n["rubric"] = note_rule(n.get("rubric"))
@@ -1419,6 +1442,18 @@ def self_test() -> int:
         expect(len(worded) == 1 and "cites no rubric item" in worded[0] and "DN (D2)" in worded[0],
                "a note tagged with a word is refused, and the refusal names the accepted ids")
         submit_notes(st, "critic-swipe", dict(empty, agent="critic-swipe", strict=True, notes=[note]), root)
+        # December 31st, 2026: premortem and agent written inside every note, none on the file.
+        inside = [dict(note, id=f"n{k}", premortem="It flopped at second two.", agent="critic-craft") for k in (1, 2)]
+        lifted = {"strict": True, "notes": _copy.deepcopy(inside)}
+        took = submit_notes(st, "critic-craft", lifted, root)
+        expect(not took and lifted.get("premortem") == "It flopped at second two." and lifted.get("agent") == "critic-craft"
+               and not any("premortem" in n or "agent" in n for n in lifted["notes"]),
+               "premortem and agent written the same inside every note are lifted to the file")
+        mixed = _copy.deepcopy(inside)
+        mixed[1]["premortem"] = "Another reason."
+        got = refused(submit_notes, st, "critic-craft", {"strict": True, "notes": mixed}, root)
+        expect(got and any("premortem" in g and '"agent": "<your role>"' in g for g in got),
+               "notes that disagree are refused, and the refusal prints the file shape")
         submit_notes(st, "critic-craft", dict(empty, agent="critic-craft", strict=True), root)
         expect(refused(submit_notes, st, "critic-craft", dict(empty, agent="critic-craft", notes=[{"id": "x", "note": "meh"}]), root),
                "a note without a rubric item, a place and evidence is refused")

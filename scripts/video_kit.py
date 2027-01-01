@@ -564,7 +564,12 @@ def still(engine: Path, film: Path, frames: list[int], out_dir: Path) -> list[Pa
     return got
 
 
-def render(engine: Path, film: Path, out: Path, concurrency: int = 4) -> Path:
+# One worker (December 31st, 2026): a two-worker render of velocity-1 left every other frame from 935 on
+# holding the last caption card, and sound_check and motion_check passed it until frame_flicker went in.
+RENDER_WORKERS = 1
+
+
+def render(engine: Path, film: Path, out: Path, concurrency: int = RENDER_WORKERS) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     remotion(engine, ["render", "src/kit-index.ts", "PlanFilm", str(out.resolve()), f"--props={film.resolve()}",
                       "--codec=h264", "--crf=18", f"--concurrency={concurrency}", "--muted"])
@@ -610,14 +615,27 @@ def music(plan_path: Path, edition: str, lane: str, voice: list[Path] | None, no
     length = float(plan.get("length_s") or 0)
     if length <= 0:
         raise SystemExit("video_kit: the plan has no length_s")
-    cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--music-plan", f"{length:.3f}",
-           "--edition", edition, "--lane", lane] + (["--no-log"] if no_log else [])
-    if plan.get("hook_answered_at_s") is not None:
+    base = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--music-plan", f"{length:.3f}",
+            "--edition", edition, "--lane", lane]
+    cmd = base + (["--no-log"] if no_log else [])
+    keyed = plan.get("hook_answered_at_s") is not None
+    if keyed:
         cmd += ["--key-at", f"{float(plan['hook_answered_at_s']):.3f}"]   # the track's drop lands on the answer
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(f"video_kit: the music pick failed: {r.stderr.strip()[-400:]}")
-    m = json.loads(r.stdout.strip().splitlines()[-1])
+
+    def pick(c: list[str]) -> dict:
+        r = subprocess.run(c, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"video_kit: the music pick failed: {r.stderr.strip()[-400:]}")
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    m = pick(cmd)
+    if keyed and not m.get("real_ending"):
+        # A9 is hard: the last 2 s hold the track's real ending. Keying the drop on the answer made
+        # velocity-2 and velocity-3 fade a sustained section on December 31st, 2026 when the real
+        # ending fit the length. So when it fits, the real ending wins over the keyed drop. The second
+        # pick reads the same logged track and writes nothing (queue item 2026-12-17).
+        free = pick(base + ["--no-log"])
+        if free.get("real_ending") and free.get("track_id") == m.get("track_id"):
+            m = free
     music_ = dict(plan.get("music") or {})
     if music_.get("track_id") != m["track_id"]:
         music_.pop("credit", None)        # a hand-written credit belongs to the old track
@@ -779,6 +797,41 @@ def selftest() -> int:
             subprocess.run = real_run
         ok(got["title"] == "New Song" and "credit" not in got and got["track_id"] == "new",
            "music rewrites music.title on every pick and drops a credit written for the old track")
+        # music ending (December 31st, 2026): a keyed drop that fades loses to a real ending that fits
+        def fake_pick(real_when_free: bool, real_when_keyed: bool = False):
+            calls = []
+
+            class _P:
+                returncode, stderr = 0, ""
+
+            def run(cmd, **k):
+                calls.append(cmd)
+                keyed_ = "--key-at" in cmd
+                r = _P()
+                r.stdout = json.dumps({"track_id": "new", "title": "New Song", "bpm": 100, "beats": [], "downbeats": [],
+                                       "skip_s": 50.0 if keyed_ else 136.0, "fade_s": 2.52 if keyed_ and not real_when_keyed else 0.12,
+                                       "drop_at_s": 12.0 if keyed_ else None,
+                                       "real_ending": real_when_keyed if keyed_ else real_when_free})
+                return r
+            return calls, run
+        for free_real, keyed_real, want_skip, want_calls, why in (
+                (True, False, 136.0, 2, "the real ending that fits wins over a keyed drop that fades"),
+                (False, False, 50.0, 2, "with no real ending that fits, the keyed drop stays"),
+                (True, True, 50.0, 1, "a keyed drop that lands the real ending is kept with one pick")):
+            pk = d / "keyed.json"
+            pk.write_text(json.dumps({"length_s": 35.6, "hook_answered_at_s": 12.0, "music": {}}))
+            calls, fake = fake_pick(free_real, keyed_real)
+            subprocess.run = fake
+            try:
+                music(pk, "2026-12-31-velocity-2", "velocity", None, False)
+            finally:
+                subprocess.run = real_run
+            mu = json.loads(pk.read_text())["music"]
+            ok(mu["skip_s"] == want_skip and len(calls) == want_calls and "--key-at" in calls[0]
+               and (want_calls == 1 or ("--key-at" not in calls[1] and "--no-log" in calls[1])), f"music: {why}")
+        import inspect
+        ok(RENDER_WORKERS == 1 and inspect.signature(render).parameters["concurrency"].default == 1,
+           "render uses one worker unless asked (a two-worker render flickered on December 31st, 2026)")
         vc = seen[-1]
         ok("--lane" in seen[0] and seen[0][seen[0].index("--lane") + 1] == "deck"
            and vc[vc.index("--music-fade") + 1] == "0.000" and vc[vc.index("--square-window") + 1] == "120:1180",
@@ -811,7 +864,7 @@ def main() -> int:
     p.add_argument("--dir", type=Path, required=True); p.add_argument("--film", type=Path)
     p = sub.add_parser("render")
     p.add_argument("--engine", type=Path, required=True); p.add_argument("--film", type=Path, required=True)
-    p.add_argument("--out", type=Path, required=True); p.add_argument("--concurrency", type=int, default=4)
+    p.add_argument("--out", type=Path, required=True); p.add_argument("--concurrency", type=int, default=RENDER_WORKERS)
     p = sub.add_parser("voice")
     p.add_argument("--film", type=Path, required=True); p.add_argument("--silent", type=Path, required=True)
     p.add_argument("--copy", type=Path, required=True); p.add_argument("--out", type=Path, required=True)
