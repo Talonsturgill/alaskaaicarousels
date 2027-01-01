@@ -1,0 +1,32 @@
+{
+ "run_date": "2026-12-31",
+ "carousel_no": 149,
+ "effort": "medium",
+ "date_note": "Anchorage date 2026-12-31; run_guard CLEAR. 2026-12-30 was a missed night (run carousels-2026-12-31T060459Z paid for 13 Gemini outputs and published nothing; restored to out/paid/carried/ for reuse).",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/plan.md",
+    "out/2026-12-31/run_state.json"
+   ]
+  },
+  "craft_refresh": "pending",
+  "research": "pending",
+  "claims": "pending",
+  "docket": "pending",
+  "gas_watch": "pending",
+  "selection": "pending",
+  "directors_room": "pending",
+  "copy": "pending",
+  "art_build": "pending",
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ }
+}
