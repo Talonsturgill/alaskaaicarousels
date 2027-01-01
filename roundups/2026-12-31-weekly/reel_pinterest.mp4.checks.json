@@ -1,0 +1,91 @@
+{
+ "sha256": "9b9f01cb6a6f72c337543e25ab4a16c2af21b8b0edccd9d1f98ac722482b819f",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+  "voice_only": true,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 35.54,
+   "integrated_lufs": -16.1,
+   "lra": 2.6,
+   "true_peak_dbtp": -2.0,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.5,
+   "first_second_lufs": -15.8,
+   "first_1_5_seconds_lufs": -15.6,
+   "longest_silence_seconds": 0.8,
+   "voice_map": "none"
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 35.5,
+   "samples": 71,
+   "mean_frame_change": 10.34,
+   "mean_change_after_pan_zoom": 10.76,
+   "cuts": 8,
+   "compositions": 8,
+   "composition_seconds": [
+    6.5,
+    8.5,
+    5.0,
+    1.5,
+    2.5,
+    3.5,
+    2.5,
+    4.5
+   ],
+   "dominant_share": 0.239,
+   "live_motion_median": 0.054,
+   "live_motion_mean": 0.0746,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.0418,
+   "opening_live_motion_median": 0.0418
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "flicker": {
+   "video": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+   "frames": 1066,
+   "hits": 0,
+   "ranges": [],
+   "max_hits": 5,
+   "pass": true
+  },
+  "contact_sheet": "roundups/2026-12-31-weekly/reel_pinterest.mp4.sheet.jpg"
+ }
+}

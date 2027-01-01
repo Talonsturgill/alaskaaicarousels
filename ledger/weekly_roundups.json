@@ -79,6 +79,29 @@
      "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/"
     }
    ]
+  },
+  {
+   "edition_id": "2026-12-31-weekly",
+   "published": "2027-01-01",
+   "cover": "What moved in Alaska AI this week",
+   "summary": "The Energy Department proposed a grid security rule that names Alaska's power lines, Alaska Airlines said it uses AI in maintenance and researchers released 64 wildfire models.",
+   "items": [
+    {
+     "lead_key": "deck:2026-12-28",
+     "headline": "The Energy Department proposed a grid security rule that names Alaska's lines.",
+     "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26453.htm"
+    },
+    {
+     "lead_key": "news:alaska-airlines-2026-review",
+     "headline": "Alaska Airlines said maintenance teams use AI to find repeat aircraft issues sooner.",
+     "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together"
+    },
+    {
+     "lead_key": "news:canada-alaska-wildfire-benchmark",
+     "headline": "Researchers released 64 trained wildfire spread models from Canada and Alaska fires.",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    }
+   ]
   }
  ],
  "runs": [
@@ -96,6 +119,11 @@
    "at": "2026-12-24T13:06:49Z",
    "outcome": "published",
    "note": "2026-12-24-weekly: 4 moves (Law gen AI RFI, CLEAR at ANC, NOAA seabed AI, governor card bans AI art); all 10 platforms SCHEDULED Dec 24 17:30Z to Dec 25 05:00Z (Reel on IG/FB/YT/TikTok, PDF on LinkedIn, slides on X/Threads/Bluesky/Telegram, pin on Pinterest); Discord not connected"
+  },
+  {
+   "at": "2027-01-01T12:02:26Z",
+   "outcome": "partial",
+   "note": "2026-12-31-weekly: 3 moves (DOE proposed grid rule names Alaska 69 kV lines, Alaska Airlines maintenance AI, 64 wildfire spread models); film released at cap, score 51, hard fails S2 D9 A9 T5, no fact flags; 9 platforms SCHEDULED Jan 1 17:30Z to Jan 2 05:00Z (Reel on IG/FB/YT, PDF on LinkedIn, slide"
   }
  ]
 }

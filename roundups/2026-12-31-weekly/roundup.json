@@ -1,0 +1,51 @@
+{
+ "edition_id": "2026-12-31-weekly",
+ "cover": {
+  "headline": "What moved in Alaska AI this week"
+ },
+ "summary": "The Energy Department proposed a grid security rule that names Alaska's power lines, Alaska Airlines said it uses AI in maintenance and researchers released 64 wildfire models.",
+ "items": [
+  {
+   "tag": "FEDERAL GRID RULE",
+   "short": "DOE grid rule names Alaska",
+   "lead_key": "deck:2026-12-28",
+   "headline": "The Energy Department proposed a grid security rule that names Alaska's lines.",
+   "body": "It covers transmission lines rated at 69 kilovolts or more in Alaska, and Super Intelligence software that directly runs grid equipment may qualify under it.",
+   "source_name": "Federal Register",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26453.htm",
+   "evidence": "The term includes transmission lines rated at 69,000 volts (69 kilovolts) or more located in the contiguous United States, Alaska, Hawaii, and the Territories of the United States but does not include [[Page 86896]] facilities used in the local distribution of electric energy."
+  },
+  {
+   "tag": "AIRLINE MAINTENANCE",
+   "short": "Airline AI spots repeat issues",
+   "lead_key": "news:alaska-airlines-2026-review",
+   "headline": "Alaska Airlines said maintenance teams use AI to find repeat aircraft issues sooner.",
+   "body": "Employees review what the AI finds and make the final decisions, the airline's year in review said.",
+   "source_name": "Alaska Airlines Newsroom",
+   "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+   "evidence": "Alaska invested in AI to support people across operations: maintenance teams use it to identify recurring aircraft issues sooner, with employees reviewing results and making final decisions"
+  },
+  {
+   "tag": "WILDFIRE SCIENCE",
+   "short": "64 wildfire models go public",
+   "lead_key": "news:canada-alaska-wildfire-benchmark",
+   "headline": "Researchers released 64 trained wildfire spread models from Canada and Alaska fires.",
+   "body": "Their benchmark draws on 1,115 fires from 2015 to 2019, and the code is free. The study's title says recent fire history outweighs model design.",
+   "source_name": "Zenodo",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "evidence": "across Canada and Alaska during 2015–2019. The experiments use 8,131 daily image tiles representing 1,115 wildfire events at a spatial resolution of 50 m. The repository includes: Python source code and five Kaggle notebooks for data preprocessing, model training and evaluation. Trained checkpoints for 64 models, including six additional strict-split experiments."
+  }
+ ],
+ "watch": [
+  {
+   "date": "2027-01-14",
+   "what": "Fairbanks holds a public hearing on its data center pause",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/5364"
+  },
+  {
+   "date": "2027-01-27",
+   "what": "The Energy Department holds a webinar on its grid security rule",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26453.htm"
+  }
+ ]
+}

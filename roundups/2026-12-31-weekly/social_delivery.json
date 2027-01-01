@@ -1,0 +1,241 @@
+{
+ "edition": "2026-12-31-weekly",
+ "slot": "roundup",
+ "reel": {
+  "path": "roundups/2026-12-31-weekly/reel.mp4",
+  "sha256": "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2",
+  "square": "roundups/2026-12-31-weekly/reel_square.mp4",
+  "square_sha256": "fa24993ac080a5e5cfd32982df6dbf461852fcfaf700e1c99778a367fc3573a2",
+  "pinterest_cut": "roundups/2026-12-31-weekly/reel_pinterest.mp4",
+  "pinterest_cut_sha256": "9b9f01cb6a6f72c337543e25ab4a16c2af21b8b0edccd9d1f98ac722482b819f",
+  "verdict": "released_at_cap, judge total 51, hard fails S2 D9 A9 T5, no fact flags (cut_score.json)",
+  "score_total": 51,
+  "hard_fails": [
+   "S2",
+   "D9",
+   "A9",
+   "T5"
+  ],
+  "fact_flags": 0,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "roundups/2026-12-31-weekly/narration.json",
+  "voice_over_music_db": 23.0,
+  "music": "At Launch",
+  "track_id": "at_launch",
+  "music_log": "recorded on claude/music-log-v1 (2027-01-01T10:45:41Z roundup at_launch); reel.json says off",
+  "credit": "Music \"At Launch\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_in_captions": "Instagram, Facebook, YouTube (every copy with music)"
+ },
+ "pin": {
+  "path": "roundups/2026-12-31-weekly/pin.jpg",
+  "sha256": "fa1df3dffa778bb4e2452055d1db03d43ceb83f226c0faba92503c02a990fd55",
+  "title": "Alaska AI, a proposed grid rule, maintenance teams and wildfire models"
+ },
+ "linkedin_caption_check": "PASS (839 chars, hook 100)",
+ "linkedin_mentions": [
+  "Alaska Airlines"
+ ],
+ "story_guard": "exempt (weekly roundup recaps by design); the wildfire item is also 2026-12-31 velocity X at 14:15Z, allowed as a recap",
+ "voice_mode": "false (standard voice)",
+ "instagram_alert_ask": "not added (deck-only ask)",
+ "format_mix": "OK for LinkedIn document and photos on TikTok, Threads, Bluesky, Telegram",
+ "caption_audit": "dry run 2027-01-01T12:05Z, 0 to fix",
+ "platforms": {
+  "linkedin": {
+   "state": "SCHEDULED",
+   "media_type": "document",
+   "media": [
+    "roundups/2026-12-31-weekly/carousel.pdf"
+   ],
+   "sha256": [
+    "f51a97a7a9980d5e62416240c2df243a2de616c1da1451a5a7cb43ea1fe2d899"
+   ],
+   "request_id": "16be483cff454dbcb09758cb7dda3870",
+   "job_id": "326b7ed7b7eb46dfbc8c1c0a83a5eadd",
+   "scheduled_utc": "2027-01-01T17:30:00Z",
+   "scheduled_alaska": "Fri Jan 01 08:30 AM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)",
+   "note": "PDF document per the roundup lane; first comment is the signup link (?c=li, no article page); Alaska Airlines tagged"
+  },
+  "instagram": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "media": [
+    "roundups/2026-12-31-weekly/reel.mp4"
+   ],
+   "sha256": [
+    "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2"
+   ],
+   "request_id": "386dbe131a8f4b08a3d1f8a399d1c845",
+   "job_id": "b57235be27e94bff87393da0eae0b110",
+   "scheduled_utc": "2027-01-01T23:30:00Z",
+   "scheduled_alaska": "Fri Jan 01 02:30 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "facebook": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "media": [
+    "roundups/2026-12-31-weekly/reel.mp4"
+   ],
+   "sha256": [
+    "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2"
+   ],
+   "request_id": "dc042433b97047e1ac8bfccb20393d49",
+   "job_id": "4e4ffc81fdb443168b9e100c7cabdb0c",
+   "scheduled_utc": "2027-01-02T01:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 04:00 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "youtube": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "media": [
+    "roundups/2026-12-31-weekly/reel.mp4"
+   ],
+   "sha256": [
+    "3fc5861c8f3bc0b3fe8eb3760aa77a9cb040576efc7a7b17516753218bc6efb2"
+   ],
+   "request_id": "818e910c12da4030b53bda69557836b8",
+   "job_id": "637da186585048679a6e11d861b33250",
+   "scheduled_utc": "2027-01-01T22:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 01:00 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)",
+   "note": "human pace moved it from now to 2027-01-01T22:00Z (another YouTube post inside 120 minutes)"
+  },
+  "tiktok": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/slide-01.jpg",
+    "roundups/2026-12-31-weekly/slide-02.jpg",
+    "roundups/2026-12-31-weekly/slide-03.jpg",
+    "roundups/2026-12-31-weekly/slide-04.jpg",
+    "roundups/2026-12-31-weekly/slide-05.jpg"
+   ],
+   "sha256": [
+    "fde4aab6d686bee027d7027ec890244aabd53f3d9a47a626e53f9e6bc57757fa",
+    "3cced9b2e77fb694c4125cd559ba58f9b89c5d2e9a24df05301ff63314f5eed9",
+    "35804318e6d2876d49422f1319aeff685733fb399128a3b467b315b6757840fe",
+    "aee9afecf6be9842a96ba4e9fdcc2805897cb3f77b03b12556c786188901ff02",
+    "d39a3e776f1d8c0aea502e24cda562c33c1d2734d24d7c3abf9bd5add9db30bb"
+   ],
+   "request_id": "9509389689c44071a623ce995fd56613",
+   "job_id": "111670591c26474b88cddac34820161b",
+   "scheduled_utc": "2027-01-01T22:30:00Z",
+   "scheduled_alaska": "Fri Jan 01 01:30 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "note": "photo carousel of the 5 slides (format_mix OK), short title plus tiktok_description"
+  },
+  "threads": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/slide-01.jpg",
+    "roundups/2026-12-31-weekly/slide-02.jpg",
+    "roundups/2026-12-31-weekly/slide-03.jpg",
+    "roundups/2026-12-31-weekly/slide-04.jpg",
+    "roundups/2026-12-31-weekly/slide-05.jpg"
+   ],
+   "sha256": [
+    "fde4aab6d686bee027d7027ec890244aabd53f3d9a47a626e53f9e6bc57757fa",
+    "3cced9b2e77fb694c4125cd559ba58f9b89c5d2e9a24df05301ff63314f5eed9",
+    "35804318e6d2876d49422f1319aeff685733fb399128a3b467b315b6757840fe",
+    "aee9afecf6be9842a96ba4e9fdcc2805897cb3f77b03b12556c786188901ff02",
+    "d39a3e776f1d8c0aea502e24cda562c33c1d2734d24d7c3abf9bd5add9db30bb"
+   ],
+   "request_id": "5a2a7c57260c4a3db1401a2cbb0bd2ec",
+   "job_id": "324251b58fc44a1e9a58f3d9485f82b4",
+   "scheduled_utc": "2027-01-01T22:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 01:00 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "bluesky": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/slide-01.jpg",
+    "roundups/2026-12-31-weekly/slide-02.jpg",
+    "roundups/2026-12-31-weekly/slide-03.jpg",
+    "roundups/2026-12-31-weekly/slide-04.jpg",
+    "roundups/2026-12-31-weekly/slide-05.jpg"
+   ],
+   "sha256": [
+    "fde4aab6d686bee027d7027ec890244aabd53f3d9a47a626e53f9e6bc57757fa",
+    "3cced9b2e77fb694c4125cd559ba58f9b89c5d2e9a24df05301ff63314f5eed9",
+    "35804318e6d2876d49422f1319aeff685733fb399128a3b467b315b6757840fe",
+    "aee9afecf6be9842a96ba4e9fdcc2805897cb3f77b03b12556c786188901ff02",
+    "d39a3e776f1d8c0aea502e24cda562c33c1d2734d24d7c3abf9bd5add9db30bb"
+   ],
+   "request_id": "5a767b439fb94795887a033562b0b299",
+   "job_id": "f6a050e259d943c3a8a24db4bbadf0f6",
+   "scheduled_utc": "2027-01-02T03:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 06:00 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "pinterest": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/pin.jpg"
+   ],
+   "sha256": [
+    "fa1df3dffa778bb4e2452055d1db03d43ceb83f226c0faba92503c02a990fd55"
+   ],
+   "request_id": "e869b584ea8646f68121a142819448f9",
+   "job_id": "45735a3a80dc43a5a1c28dcb2945ef47",
+   "scheduled_utc": "2027-01-02T05:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 08:00 PM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "note": "designed 2:3 pin recomposed with pinterest_pins.py compose (maintenance teams, proposed grid rule), silent, brand board passed, helper routes by subject"
+  },
+  "telegram": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/slide-01.jpg",
+    "roundups/2026-12-31-weekly/slide-02.jpg",
+    "roundups/2026-12-31-weekly/slide-03.jpg",
+    "roundups/2026-12-31-weekly/slide-04.jpg",
+    "roundups/2026-12-31-weekly/slide-05.jpg"
+   ],
+   "sha256": [
+    "fde4aab6d686bee027d7027ec890244aabd53f3d9a47a626e53f9e6bc57757fa",
+    "3cced9b2e77fb694c4125cd559ba58f9b89c5d2e9a24df05301ff63314f5eed9",
+    "35804318e6d2876d49422f1319aeff685733fb399128a3b467b315b6757840fe",
+    "aee9afecf6be9842a96ba4e9fdcc2805897cb3f77b03b12556c786188901ff02",
+    "d39a3e776f1d8c0aea502e24cda562c33c1d2734d24d7c3abf9bd5add9db30bb"
+   ],
+   "request_id": "42e86dc8f3c44d9395dcff559ffb7c0d",
+   "job_id": "ff45342ab25b471b9914ce5dfbf3db63",
+   "scheduled_utc": "2027-01-01T20:00:00Z",
+   "scheduled_alaska": "Fri Jan 01 11:00 AM AKST",
+   "job_confirmed": "queued (read status 2027-01-01T12:01Z, read scheduled caption matches the manifest)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "x": {
+   "state": "BLOCKED",
+   "reason": "held for the daily posts",
+   "media_type": "photos",
+   "media": [
+    "roundups/2026-12-31-weekly/slide-01.jpg",
+    "roundups/2026-12-31-weekly/slide-02.jpg",
+    "roundups/2026-12-31-weekly/slide-03.jpg",
+    "roundups/2026-12-31-weekly/slide-04.jpg"
+   ],
+   "count": "rolling 24h 2027-01-01T03:45Z to 2027-01-02T03:45Z: 1 published (04:30Z) + 8 scheduled alaska_ai X posts (read scheduled 11:57Z) + the roundup = 10 of 10, 0 free; dry run passed, nothing sent"
+  },
+  "discord": {
+   "state": "NOT_CONNECTED",
+   "reason": "no Discord account on profile alaska_ai"
+  }
+ }
+}
