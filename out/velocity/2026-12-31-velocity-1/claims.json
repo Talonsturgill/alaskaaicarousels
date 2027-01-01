@@ -1,0 +1,149 @@
+{
+ "run_date": "2026-12-31",
+ "edition": "2026-12-31-velocity-1",
+ "story": "64 wildfire spread models trained on 1,115 Canada and Alaska fires",
+ "note": "Claims verified tonight by the run's fact-checker (out/2026-12-31/claims.json), carried over unchanged for this story only.",
+ "claims": [
+  {
+   "id": "C13",
+   "claim": "Zenodo published version 1 of the code and model checkpoints for a Canada and Alaska wildfire spread benchmark on December 30th.",
+   "value": "December 30th",
+   "verbatim": "December 30, 2026",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Story S2. Primary event date 2026-12-30 (Zenodo publication date, v1). Lead-eligible. Version DOI shown on the record is 10.5281/zenodo.25780606; the cited URL is the concept DOI 25780605."
+  },
+  {
+   "id": "C14",
+   "claim": "The release holds trained checkpoints for 64 models.",
+   "value": "64 models",
+   "verbatim": "Trained checkpoints for 64 models",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Story S2. AI element, 64 trained machine learning models for next-day fire spread."
+  },
+  {
+   "id": "C15",
+   "claim": "The 64 models include six additional strict-split experiments.",
+   "value": "six strict-split experiments",
+   "verbatim": "including six additional strict-split experiments",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Story S2."
+  },
+  {
+   "id": "C16",
+   "claim": "The experiments use 8,131 daily image tiles.",
+   "value": "8,131 daily image tiles",
+   "verbatim": "The experiments use 8,131 daily image tiles representing 1,115 wildfire events",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Story S2."
+  },
+  {
+   "id": "C17",
+   "claim": "The tiles represent 1,115 wildfire events.",
+   "value": "1,115 wildfire events",
+   "verbatim": "The experiments use 8,131 daily image tiles representing 1,115 wildfire events",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Story S2. Sanity check, about 7.3 tiles per event, plausible for multi-day fires."
+  },
+  {
+   "id": "C18",
+   "claim": "The benchmark covers Canada and Alaska from 2015 to 2019.",
+   "value": "2015 to 2019",
+   "verbatim": "across Canada and Alaska during 2015\u20132019",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Story S2. Alaska scope verified at the primary record. The share of Alaska events versus Canadian events is not stated."
+  },
+  {
+   "id": "C19",
+   "claim": "The release is published under the MIT License.",
+   "value": "MIT License",
+   "verbatim": "MIT License",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Story S2. License field."
+  },
+  {
+   "id": "C20",
+   "claim": "The model checkpoint archive is 1.1 GB.",
+   "value": "1.1 GB",
+   "verbatim": "02_model_checkpoints.zip: 1.1 GB",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Story S2. Files list; verbatim is the file row as rendered."
+  },
+  {
+   "id": "C21",
+   "claim": "The release includes five Kaggle notebooks for preprocessing, training and evaluation.",
+   "value": "five Kaggle notebooks",
+   "verbatim": "five Kaggle notebooks for data preprocessing, model training and evaluation",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.92,
+   "notes": "Story S2."
+  },
+  {
+   "id": "C22",
+   "claim": "The study's title states that short-term fire history outweighs model architecture in next-day wildfire spread prediction.",
+   "value": "fire history outweighs model architecture",
+   "verbatim": "Short-term fire history outweighs model architecture in next-day wildfire spread prediction: a Canada\u2013Alaska benchmark study",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "needs_softening": true,
+   "notes": "Story S2. This is the authors' finding as stated in their title, not independently reviewed. Hedge as 'the authors report' or 'according to the study'. Authors are from IIIT Hyderabad and the University of Cape Town, not Alaska institutions."
+  }
+ ],
+ "killed": [
+  {
+   "claim": "S2, tiles are at 50 m resolution",
+   "why": "Appeared only in the fetch tool's summary, not captured verbatim in either Zenodo response."
+  },
+  {
+   "claim": "S2, terrain and vegetation ablations with slope, EVI and LAI",
+   "why": "Summary only, not captured verbatim."
+  }
+ ]
+}

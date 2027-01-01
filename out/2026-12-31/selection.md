@@ -51,3 +51,15 @@ Pick = the top printed candidate. RUNNER-UP: canada-alaska-wildfire-64-models (Z
 ## View call
 EXPLOIT day. Beat energy_data_centers (best follows lift 1.85x), number hook, film format for the deck Reel,
 first frame already moving. out/2026-12-31/view_choices.json.
+
+## Runner-up
+canada-alaska-wildfire-64-models (S2, Zenodo December 30th, C13 to C22, CLEAR on every platform).
+
+## Considered and set aside (free for the velocity lane, none told tonight)
+- S2 wildfire 64 models (runner-up above), C13 to C22.
+- S1 Kuskokwim River climate game, HICSS-60 deposit December 27th, C01 to C12 (never name the town).
+- S5 36,000 hours of Arctic Coastal Plain sound, C51 to C61 (14 days, secondary only, not a lead).
+- S6 LADS Kenai River sonar dataset, C62 to C70 (overlap flag with the December 28th sonar post).
+- S7 VOISS-Net volcano quake classifier, C71 to C75 (overlap flag with the December 29th and 30th quake post).
+- S8 NSF TITAN-3D award to UAF, C76 to C80 (no AI element, weak fit).
+- S9 NOAA uncrewed maritime awards, C81 to C86 (no verified Alaska tie, never claim one).

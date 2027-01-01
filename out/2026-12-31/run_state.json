@@ -62,7 +62,10 @@
    ],
    "note": "lead fnsb-2026-42-revised-hearing (UPDATE of No.125), secondary sitka-ord-26-32-first-reading (REPEAT on LinkedIn only)"
   },
-  "directors_room": "pending",
+  "directors_room": {
+   "status": "in_progress",
+   "note": "social feedback reader returned [] (no action); three treatment-director briefs written (cartographer, editorial-essayist, data-journalist)"
+  },
   "copy": "pending",
   "art_build": "pending",
   "pixel_review": "pending",
@@ -80,6 +83,11 @@
     "ledger/views/scorecard.json",
     "docs/views.json"
    ]
+  },
+  "velocity": {
+   "status": "in_progress",
+   "worktree": "/home/user/velocity-worktree",
+   "note": "Phase 0 and 1 done, three editions picked (wildfire, Kuskokwim, Glacial Lake-Bench); script producers 1-2 and fact-checker 3 briefed"
   }
  }
 }
