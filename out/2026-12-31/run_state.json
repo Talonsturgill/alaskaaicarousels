@@ -51,7 +51,17 @@
     "out/2026-12-31/site_signoff_lines.txt"
    ]
   },
-  "selection": "pending",
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-31/candidates.json",
+    "out/2026-12-31/freshness.json",
+    "out/2026-12-31/story_guard.json",
+    "out/2026-12-31/selection.md",
+    "out/2026-12-31/view_choices.json"
+   ],
+   "note": "lead fnsb-2026-42-revised-hearing (UPDATE of No.125), secondary sitka-ord-26-32-first-reading (REPEAT on LinkedIn only)"
+  },
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",
