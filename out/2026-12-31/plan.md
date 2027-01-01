@@ -72,8 +72,10 @@ SCORE, most recent runs
 THE ONE WEAKNESS THIS RUN ATTACKS: Legibility and platform fitness (mean 7.38, the lowest mean in the
 window, weakest 2 of 10, marked STALE because no upgrade has ever named it), together with its live
 defect class "ragged display line" (shipped inside a WARN in 5 of the last 10 runs, latest 12-29) and
-"tiny-text" (2 runs). How: the Phase 5 dossiers set every display line's break by hand and state the
-measured line lengths (no line under 60 percent of its longest sibling), every reader-facing string
+"tiny-text" (2 runs). How: the Phase 5 dossiers set every display line's break by hand with an authored <br> (qa.py's
+ragged warn is a break against the sense, a line ending on a function word, and text-wrap: balance
+neither picks a break by sense nor balances past 6 lines in Chromium: FIELD_NOTES 2026-12-31), no
+display block over six lines, every reader-facing string
 on a slide carries a stated px size at 1080 wide with a floor checked at 360 px thumb width, and the
 type_temperature 5 pairing is chosen for legibility at thumb size first, warmth second. Artwork craft
 (weakest 3 of 10, mean 7.52) was worked on 12-27, so it is watched, not the target.

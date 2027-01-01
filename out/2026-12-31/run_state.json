@@ -11,7 +11,13 @@
     "out/2026-12-31/run_state.json"
    ]
   },
-  "craft_refresh": "pending",
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [
+    "knowledge/FIELD_NOTES.md (2026-12-31 entry, 2 bullets)"
+   ],
+   "searches": 2
+  },
   "research": "pending",
   "claims": "pending",
   "docket": "pending",
