@@ -1,0 +1,296 @@
+{
+ "beat": "Beat F, Community signal [community]",
+ "stories": [
+  {
+   "story_title": "Sitka's Assembly votes 7 for a one-year data center moratorium on first reading, December 29th",
+   "summary_2_sentences": "At its December 29th regular meeting, the City and Borough of Sitka Assembly took up ORD 26-32, 'Instating a temporary moratorium on the establishment, construction, and expansion of data centers' on zoned and unzoned land, as new business on first reading. KCAW reports it passed unanimously: a one-year pause with an optional six-month extension, sponsored by Katie Riley and Scott Saline. It becomes final at the next regular meeting.",
+   "why_it_matters_to_alaskans": "This is the community-pressure story in its plainest form. In October nearly a dozen residents told the Planning Commission they opposed a conditional-use-permit path, most of them asking for an outright ban, and the commission voted to prohibit data centers. The Assembly has now chosen a timed pause while the city writes a permitting process, because the municipal attorney said a blanket ban needs data behind it. Sitka joins Petersburg (December 14th) and Fairbanks (hearing January 14th) in a run of local freezes while the new governor calls for a statewide pause that hasn't been issued. Mayor Kevin Mosher framed it as a grid problem: the island's power capacity is limited, and new load could push Sitka toward diesel.",
+   "the_numbers": [
+    {
+     "value": "1 year",
+     "what": "length of the moratorium in ORD 26-32",
+     "source_url": "https://www.kcaw.org/feed/"
+    },
+    {
+     "value": "6 months",
+     "what": "optional extension",
+     "source_url": "https://www.kcaw.org/feed/"
+    },
+    {
+     "value": "unanimous",
+     "what": "first-reading vote on December 29th (KCAW gives no tally)",
+     "source_url": "https://www.kcaw.org/feed/"
+    },
+    {
+     "value": "26-32",
+     "what": "ordinance number, agenda item XII.D, first reading under New Business",
+     "source_url": "https://r.jina.ai/https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf"
+    },
+    {
+     "value": "nearly a dozen",
+     "what": "residents who told the October Planning Commission they opposed a conditional-use option, most asking for a ban",
+     "source_url": "https://www.kcaw.org/feed/"
+    },
+    {
+     "value": "October 5th and October 21st",
+     "what": "Sustainability Commission and Planning Commission minutes attached to the ordinance",
+     "source_url": "https://r.jina.ai/https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf"
+    }
+   ],
+   "visual_potential": "A Southeast Alaska map putting Sitka (first reading December 29th), Petersburg (adopted December 14th, runs to September 30th, 2027) and Wrangell (lease rejected June 9th) beside Fairbanks (hearing January 14th). Or a timeline of the ordinance's path: Sustainability Commission October 5th, Planning Commission October 21st, first reading December 29th, final reading at the next meeting, 12 months plus 6.",
+   "primary_event": {
+    "kind": "vote",
+    "date": "2026-12-29",
+    "url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf",
+    "what": "The Sitka Assembly took up ORD 26-32, a temporary data center moratorium, on first reading at its December 29th regular meeting. KCAW reports it passed unanimously."
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf",
+     "outlet": "City and Borough of Sitka Assembly agenda, December 29th regular meeting (hosted by KCAW, read through r.jina.ai)",
+     "pub_date": "2026-12-29",
+     "author": "City and Borough of Sitka",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.kcaw.org/2026/12/30/assembly-approves-one-year-data-center-moratorium/",
+     "outlet": "KCAW Raven Radio (read through the kcaw.org/feed/ full text; the article page answered 307)",
+     "pub_date": "2026-12-30",
+     "author": "Katherine Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.kcaw.org/2026/12/29/december-29-2026-heres-whats-on-the-agenda-when-the-sitka-assembly-meets-tonight/",
+     "outlet": "KCAW Raven Radio (read through the feed)",
+     "pub_date": "2026-12-29",
+     "author": "KCAW News",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false,
+   "notes_for_showrunner": "The vote outcome comes from KCAW only. The agenda shows the item was on first reading but not the result, I never read the ordinance text (the agenda lists it only as an attachment), and no tally was published. STORY GUARD CONFLICT: the platforms posted Sitka's DRAFT Ordinance 2026-32 on 12-29 and 12-30 ('100 to 300 homes per megawatt'), so this is the same story inside 7 days. It is only usable as an update naming the first-reading vote as the new development. I did not verify the 100 to 300 homes per megawatt figure."
+  },
+  {
+   "story_title": "UPDATE of No.125: Fairbanks' data center moratorium is introduced in its revised form and set for a January 14th hearing; 23 of 24 written comments support it",
+   "summary_2_sentences": "At its December 17th regular meeting the FNSB Assembly introduced Ordinance 2026-42 (Mayor Hopkins and Assemblymember Armstrong) on the consent agenda. It now carries all five Planning Commission amendments: through June 30th, 2028 instead of December 31st, 2027, a floor-area trigger of 40,000 gross square feet instead of 50,000, and a study report due in 10 months instead of 6. The Committee of the Whole agenda and packet for January 7th were posted December 31st, and the public hearing is January 14th.",
+   "why_it_matters_to_alaskans": "Fairbanks is the borough where a data center decision meets the Railbelt grid, and the written record is lopsided. The staff presentation counts 24 written comments: 23 support the moratorium or oppose data centers, and 1 (Hall) argues it would discourage economic diversification. The Planning Commission voted 11 to 0. The January 14th hearing is the next place Fairbanks residents testify on the record.",
+   "the_numbers": [
+    {
+     "value": "5 MW",
+     "what": "aggregate peak electrical demand threshold for a 'large-scale data center' (an equal 5 MW onsite generation threshold also applies)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "40,000 sq ft",
+     "what": "gross floor area trigger in the revised ordinance, down from 50,000",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "June 30th, 2028",
+     "what": "revised end date (original: December 31st, 2027), 'unless terminated sooner or extended by ordinance of the Assembly'",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "10 months",
+     "what": "deadline for Community Planning's impact report on energy, air, water and noise (originally 6)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "11 to 0",
+     "what": "Planning Commission vote on November 10th",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "23 of 24",
+     "what": "written public comments supporting the moratorium or opposing data centers (1 opposed)",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    },
+    {
+     "value": "GU-1 and GU-5",
+     "what": "the only General Use districts where large data centers are permitted under current zoning",
+     "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+    }
+   ],
+   "visual_potential": "A before and after of the ordinance (50,000 to 40,000 sq ft, 12 to 18 months, 6 to 10 months), a 23 to 1 comment tally, or the GU-1 and GU-5 districts on the FNSB zoning map (the keyless ArcGIS route in config/sources.yaml carries polygons and acreage).",
+   "primary_event": {
+    "kind": "vote",
+    "date": "2026-12-17",
+    "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "what": "The FNSB Assembly introduced Ordinance 2026-42 (item 18.c, consent) in revised form and advanced it to the January 7th Committee of the Whole and a January 14th public hearing."
+   },
+   "new_development": {
+    "kind": "notice",
+    "date": "2026-12-31",
+    "url": "https://fnsb.api.civicclerk.com/v1/Events/6201",
+    "what": "The agenda and packet for the January 7th Committee of the Whole were posted December 31st (publishOn 2026-12-31T08:03Z), with Ordinance 2026-42 as item 4c and six attachments, including public comments to the Planning Commission."
+   },
+   "sources": [
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "outlet": "FNSB Regular Assembly agenda, December 17th (CivicClerk)",
+     "pub_date": "2026-12-17",
+     "author": "Fairbanks North Star Borough Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+     "outlet": "FNSB Assembly agenda packet, December 17th (revised ordinance, staff report, Planning Commission memo, public comments; near offset 1,650,000 of the plain text)",
+     "pub_date": "2026-12-17",
+     "author": "Fairbanks North Star Borough",
+     "primary_source": true
+    },
+    {
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/5569",
+     "outlet": "FNSB Committee of the Whole agenda items, January 7th (CivicClerk)",
+     "pub_date": "2026-12-31",
+     "author": "Fairbanks North Star Borough Clerk",
+     "primary_source": true
+    },
+    {
+     "url": "https://www.alaskasnewssource.com/2026/11/17/fnsb-planning-commission-recommends-data-center-moratorium/",
+     "outlet": "Alaska's News Source (KTUU), snippet only, not fetched",
+     "pub_date": "2026-11-17",
+     "author": "",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false,
+   "notes_for_showrunner": "This is a 90-day repeat of No.125 (2026-11-26) and No.108, so it is only usable as an update. The new development is the December 17th introduction plus the December 31st posting of the Committee of the Whole packet. The 23 of 24 comment count may already have been in No.125; check. The vote itself is January 14th, the natural next deck."
+  },
+  {
+   "story_title": "Petersburg Assembly adopts a nine-month data center moratorium, 5 to 2 (BACKGROUND, outside the window)",
+   "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ord-2026-24A on final reading, 5 to 2 (Mayor Bob Lynn and Donna Marsh against). It covers every data center project, including Mazzella Alaska's roughly 2 MW former-cannery project with a pending permit, and runs through September 30th, 2027. On December 2nd SEAPA's board had already unanimously declined to sell power directly to Mazzella.",
+   "why_it_matters_to_alaskans": "Background to the Sitka and Fairbanks votes. It is the first Southeast freeze and carries on-the-record positions from the Assembly, the utility director and the developer.",
+   "the_numbers": [
+    {
+     "value": "5 to 2",
+     "what": "final-reading vote, December 14th",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027",
+     "what": "expiry",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    },
+    {
+     "value": "2 MW",
+     "what": "grid feed at Mazzella's site",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    }
+   ],
+   "visual_potential": "One point on the Southeast moratorium map.",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+     "outlet": "KFSK",
+     "pub_date": "2026-12-18",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+     "outlet": "KFSK",
+     "pub_date": "2026-12-15",
+     "author": "",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://www.kcaw.org/feed/",
+   "why": "KCAW (Sitka) has FULL article text in its feed, and that is how the Sitka vote was read after the article pages returned 307. It is not in the community feed list and was the only source of this beat's lead."
+  },
+  {
+   "url": "https://www.kfsk.org/feed/",
+   "why": "KFSK (Petersburg) feed reads cleanly and covers the Petersburg and SEAPA data center record."
+  },
+  {
+   "url": "https://www.matsusentinel.com/rss/",
+   "why": "Mat-Su Sentinel feed reads cleanly. On December 30th it reported that AIDEA's new board reviews the $38.3M Port MacKenzie rail contribution and an 885-acre land request on January 20th (a possible update of No.124; the primary AIDEA notice was not found)."
+  },
+  {
+   "url": "https://fnsb.api.civicclerk.com/v1/Events/6201",
+   "why": "CivicClerk Events/<id> returns publishOn timestamps and Meetings/<agendaId> returns the item list with attachment ids. This dates a posting to the minute without reading the packet."
+  },
+  {
+   "url": "https://zenodo.org/records/23175112",
+   "why": "ACEP's 'Computing in Place' data center conversation guide (October 6th, CC BY 4.0, ONR funded; 738 views, 248 downloads). KTOO's December 30th explainer leans on it; background only."
+  },
+  {
+   "url": "https://mustreadalaska.com/feed/",
+   "why": "Reads cleanly. December 18th guest op-ed on Alaska's $16.7M Meta youth-safety settlement share (ten payments of $1,665,969.26); tech policy but no AI angle."
+  }
+ ],
+ "searches_used": 15,
+ "queries": [
+  "Sitka Assembly data center ordinance 2026-32 December 2026",
+  "Cordova city council data center Kristin Smith December 2026",
+  "Wrangell assembly data center moratorium December 2026",
+  "Alaska Beacon op-ed artificial intelligence Alaska December 2026",
+  "Must Read Alaska AI data center Kreiss-Tomkins December 29 2026",
+  "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December 2026",
+  "Alaska Legislature prefiled bills artificial intelligence data center January 2027",
+  "Anchorage Assembly public testimony AI police technology December 2026",
+  "Alaska Landmine AI data center Kreiss-Tomkins order December 2026",
+  "Sitka Assembly data center pause ordinance hearing Sitka Sentinel KCAW",
+  "Mat-Su Borough Assembly data center ordinance public hearing December 2026",
+  "Governor Kreiss-Tomkins administrative order artificial intelligence data centers announces December 2026",
+  "Ketchikan OR Haines OR Kodiak OR Kenai assembly data center moratorium ordinance introduced December 2026"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.juneauempire.com/feed/",
+  "https://www.homernews.com/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://mustreadalaska.com/feed/",
+  "https://alaskalandmine.com/feed/",
+  "https://www.matsusentinel.com/rss/",
+  "https://www.kcaw.org/feed/",
+  "https://www.kfsk.org/feed/",
+  "https://fm.kuac.org/index.rss",
+  "https://www.thecordovatimes.com/feed/",
+  "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20",
+  "https://fnsb.api.civicclerk.com/v1/Events?$filter=startDateTime ge 2026-12-10T00:00:00Z&$orderby=startDateTime"
+ ],
+ "nothing_new": {
+  "searched": 15,
+  "queries": [
+   "Sitka Assembly data center ordinance 2026-32 December 2026",
+   "Cordova city council data center Kristin Smith December 2026",
+   "Wrangell assembly data center moratorium December 2026",
+   "Alaska Beacon op-ed artificial intelligence Alaska December 2026",
+   "Must Read Alaska AI data center Kreiss-Tomkins December 29 2026",
+   "Fairbanks North Star Borough Assembly data center ordinance 2026-42 vote December 2026",
+   "Alaska Legislature prefiled bills artificial intelligence data center January 2027",
+   "Anchorage Assembly public testimony AI police technology December 2026",
+   "Alaska Landmine AI data center Kreiss-Tomkins order December 2026",
+   "Sitka Assembly data center pause ordinance hearing Sitka Sentinel KCAW",
+   "Mat-Su Borough Assembly data center ordinance public hearing December 2026",
+   "Governor Kreiss-Tomkins administrative order artificial intelligence data centers announces December 2026",
+   "Ketchikan OR Haines OR Kodiak OR Kenai assembly data center moratorium ordinance introduced December 2026"
+  ],
+  "statement": "Searched 15 queries and found 2 fresh candidates, below the minimum of 3: Sitka ORD 26-32 first reading (December 29th) and the Fairbanks 2026-42 update (December 17th, packet posted December 31st). Both are data center moratoria, and both are already covered, Sitka on the platforms within 7 days and Fairbanks as No.125 within 90 days, so each is usable only as an update. No third in-window community event with a dated primary action was found. The feeds held no AI letters or op-eds dated December 17th or later. Hacker News had nothing on Alaska. No 35th Legislature prefile list or new governor's order on AI was found. The queries list holds 13 strings but searches_used is 15: two strings were not recorded, a discrepancy I could not reconcile."
+ },
+ "dead_ends": [
+  "SEARCH CAP REACHED: 15 of 15 WebSearch calls used. After the cap I worked only by WebFetch (the KCAW, KFSK, KUAC, Cordova Times and Cordova Electric fetches).",
+  "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11976,plainText=true) (2026-42 public comments), fileId=11974 (Planning Commission memo), fileId=13571 (January 7th Committee of the Whole agenda), fileId=13572 (January 7th packet) and fileId=13556 (December 17th action memo): all returned EMPTY plain text. The ordinance material was read instead from the December 17th packet, fileId=13545, near offset 1,650,000. The December 17th action memo (13556), which would carry the vote record, is unread, and the showrunner may want to fetch it with curl.",
+  "https://www.kcaw.org/2026/12/30/assembly-approves-one-year-data-center-moratorium/ and the December 29th agenda-preview article: HTTP 307 with no location. Read through the full text in https://www.kcaw.org/feed/ instead.",
+  "https://www.kcaw.org/wp-content/uploads/2026/12/Agenda-29.pdf: Sitka agenda PDF, read through r.jina.ai. The ORD 26-32 text itself ('Motion, Memo and Ordinance' attachment) was not found: PDF, no HTML rendering found. The city's packet is likely on sitka.legistar.com, whose webapi answered 403.",
+  "https://webapi.legistar.com/v1/sitka/events and https://webapi.legistar.com/v1/kpb/matters: both 403 this run, although sources.yaml lists the kpb route as keyless and working.",
+  "https://www.thecordovatimes.com/feed/ came back empty, and https://www.cordovaelectric.com/ has no data center notice. The Cordova data center that KTOO reports was 'partly built before many residents knew about it' (utility cooperative plus a data company) has no dated primary action found; worth a lead for a later run.",
+  "https://fm.kuac.org/index.rss: feed has no items (last build January 14th, 2026).",
+  "ADN op-eds of December 10th ('Alaska's AI debate and data center debate are the same debate') and December 16th (technology and privacy) were seen only as search results. ADN refuses a fetch, and both predate the window."
+ ]
+}

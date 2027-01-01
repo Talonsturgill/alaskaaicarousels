@@ -1,0 +1,158 @@
+{
+ "beat": "Beat C, Power & compute [power]",
+ "stories": [
+  {
+   "story_title": "Alaska Public Media explainer: no massive data centers in Alaska yet, and the new governor has released no specifics",
+   "summary_2_sentences": "Alaska Public Media (Hannah Flor, republished by KTOO on December 30th) reviews every live Alaska data center thread: the STAK North Slope lease (about 700 acres, 50 years, about 25 miles south of Deadhorse) now under reconsideration, AIDEA withdrawing its Houston land request, Anchorage's spring 2026 rules, the Petersburg moratorium, DeepGreen's Cook Inlet tidal proposal, the uncertain Wrangell loan and Cordova's small unit. It says Gov. Kreiss-Tomkins has called for a moratorium until the state has regulations, for data centers to pay their full electricity cost and for local approval, but has not released specifics.",
+   "why_it_matters_to_alaskans": "It is a useful map of where every proposal stands going into the January legislative session, but it reports on older actions and contains no new dated event.",
+   "the_numbers": [
+    {
+     "value": "about 700 acres",
+     "what": "STAK Energy Campus North Slope lease area, 50-year term, about 25 miles south of Deadhorse (as reported)",
+     "source_url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/"
+    }
+   ],
+   "visual_potential": "A statewide map of data center sites by status (leased and stayed, withdrawn, paused, proposed, operating)",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+     "outlet": "KTOO / Alaska Public Media",
+     "pub_date": "2026-12-30",
+     "author": "Hannah Flor",
+     "primary_source": false
+    },
+    {
+     "url": "https://alaskapublic.org/news/2026-12-30/whats-going-on-with-data-centers-in-alaska",
+     "outlet": "Alaska Public Media",
+     "pub_date": "2026-12-30",
+     "author": "Hannah Flor",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": false,
+   "background_context": true
+  },
+  {
+   "story_title": "Petersburg's nine-month data center moratorium (Ord. 2026-24A), adopted December 14th",
+   "summary_2_sentences": "The Petersburg Borough Assembly adopted a data center permit moratorium 5 to 2 on December 14th (Donna Marsh and Mayor Bob Lynn opposed). It runs to September 30th, 2027, covers grid-connected and off-grid projects, and holds Mazzella Alaska LLC's plan for the former Ocean Beauty cannery site, which already has a 2 MW grid feed. Separately, the SEAPA board voted unanimously on December 2nd against selling power to the same developer.",
+   "why_it_matters_to_alaskans": "It is the first adopted municipal data center moratorium in Southeast, but this is the 90-day repeat of No.102 and No.123. The vote falls three days before the 14-day window and has no new action inside five days.",
+   "the_numbers": [
+    {
+     "value": "5 to 2",
+     "what": "Petersburg Assembly final vote, December 14th",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    },
+    {
+     "value": "2 MW",
+     "what": "existing grid feed at the Mazzella cannery site",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    },
+    {
+     "value": "September 30th, 2027",
+     "what": "moratorium end date",
+     "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+    }
+   ],
+   "visual_potential": "A timeline showing the ordinance narrowed and then widened (November 2nd introduced, broadened in November, a 4 to 3 failed revert in December, adopted December 14th)",
+   "primary_event": null,
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+     "outlet": "KFSK",
+     "pub_date": "2026-12-18",
+     "author": "Olivia Rose",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+     "outlet": "KTOO / CoastAlaska",
+     "pub_date": "2026-12-21",
+     "author": "Angela Denning",
+     "primary_source": false
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": false,
+   "background_context": true
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://zenodo.org/records/23175112",
+   "why": "ACEP's 'Computing in Place' data center conversation guide (DOI 10.5281/zenodo.23175112, October 6th, ONR-funded), cited by Alaska Public Media. It is a standing reference for data center decks, not news."
+  },
+  {
+   "url": "https://www.kfsk.org/",
+   "why": "KFSK Petersburg reported the moratorium vote days before the statewide outlets did. Worth a feed slot for Southeast data center and SEAPA news."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "Cordova data center utility cooperative December 2026",
+  "Wrangell data center AIDEA loan December 2026",
+  "Kreiss-Tomkins data center moratorium bill prefile January 2027",
+  "Regulatory Commission of Alaska order Chugach LNG U-26-030 December 2026",
+  "Golden Valley Electric data center large load tariff December 2026",
+  "Alaska broadband BEAD Starlink LEO award NTIA December 2026",
+  "STAK Energy North Slope lease DNR reconsideration decision late December 2026",
+  "Anchorage Assembly data center ordinance introduced December 2026",
+  "Alaska borough assembly data center moratorium vote late December 2026 Ketchikan Juneau Kodiak Sitka",
+  "Homer Electric Association rate filing RCA TA tariff advice letter December 2026 3 percent",
+  "Enstar Cook Inlet gas supply announcement December 2026",
+  "GCI Quintillion Alaska fiber subsea cable announcement December 2026",
+  "Sitka Assembly data center ordinance 2026-32 first reading",
+  "Alaska Energy Authority Railbelt announcement December 29 2026 OR December 30 2026",
+  "Alaska data center news December 28 2026 OR December 29 2026 OR December 30 2026 OR December 31 2026",
+  "site:gov.alaska.gov Kreiss-Tomkins data centers administrative order OR announcement December 2026",
+  "site:aws.state.ak.us \"data center\" notice December 2026",
+  "Regulatory Commission of Alaska December 2026 order Chugach Hilcorp Beluga sale hearing schedule",
+  "Alaska utility \"data center\" interconnection request MEA OR GVEA OR \"Alaska Power & Telephone\" OR \"Kodiak Electric\" late December 2026",
+  "Mat-Su OR Kenai OR Juneau OR Ketchikan assembly data center ordinance introduced December 2026"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.ktoo.org/feed/ (offset 100000)",
+  "https://alaskabeacon.com/feed/",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "Cordova data center utility cooperative December 2026",
+   "Wrangell data center AIDEA loan December 2026",
+   "Kreiss-Tomkins data center moratorium bill prefile January 2027",
+   "Regulatory Commission of Alaska order Chugach LNG U-26-030 December 2026",
+   "Golden Valley Electric data center large load tariff December 2026",
+   "Alaska broadband BEAD Starlink LEO award NTIA December 2026",
+   "STAK Energy North Slope lease DNR reconsideration decision late December 2026",
+   "Anchorage Assembly data center ordinance introduced December 2026",
+   "Alaska borough assembly data center moratorium vote late December 2026 Ketchikan Juneau Kodiak Sitka",
+   "Homer Electric Association rate filing RCA TA tariff advice letter December 2026 3 percent",
+   "Enstar Cook Inlet gas supply announcement December 2026",
+   "GCI Quintillion Alaska fiber subsea cable announcement December 2026",
+   "Sitka Assembly data center ordinance 2026-32 first reading",
+   "Alaska Energy Authority Railbelt announcement December 29 2026 OR December 30 2026",
+   "Alaska data center news December 28 2026 OR December 29 2026 OR December 30 2026 OR December 31 2026",
+   "site:gov.alaska.gov Kreiss-Tomkins data centers administrative order OR announcement December 2026",
+   "site:aws.state.ak.us \"data center\" notice December 2026",
+   "Regulatory Commission of Alaska December 2026 order Chugach Hilcorp Beluga sale hearing schedule",
+   "Alaska utility \"data center\" interconnection request MEA OR GVEA OR \"Alaska Power & Telephone\" OR \"Kodiak Electric\" late December 2026",
+   "Mat-Su OR Kenai OR Juneau OR Ketchikan assembly data center ordinance introduced December 2026"
+  ],
+  "statement": "Searched 20 queries, found nothing new. The four feeds, the whole fallback ladder and these keyless routes turned up no Alaska power or compute story with an AI, data center or compute tie whose primary event falls on or after December 17th and is not already covered: five Federal Register API pulls from December 17th on, the NSF awards API for Alaska awardees (December 17th to 31st), the AEA press release index, HN Algolia, and the Online Public Notice and KTNA pages. The only in-window Federal Register item on the beat is DOE's bulk-power rule (2026-26453), already No.147. Petersburg's moratorium vote (December 14th) and SEAPA's refusal (December 2nd) fall before the window. The December 30th Alaska Public Media explainer reports on older actions. Both are listed as background only."
+ },
+ "dead_ends": [
+  "Homer Electric's proposed 3% base rate increase (Homer News, December 26th, effective April 1st): it has no AI tie, and the board resolution went in the December 8th packet, outside the window. The RCA tariff filing date and TA number could not be found by search. Board packet https://homerelectric.com/wp-content/uploads/2026-12-HEA-Board-Packet-PUBLIC.pdf: PDF, no HTML rendering found, not fetched.",
+  "RCA dockets U-26-030 and U-26-031 (Chugach LNG cost recovery and Beluga sale): comments closed December 23rd. No order, hearing schedule or post-comment notice turned up by search. The RCA Find a Matter route (rca.alaska.gov) was not reachable by search, so the showrunner should check it directly for any order dated December 24th to 31st.",
+  "STAK Energy ADL 422741 reconsideration: no DNR decision found after the stay already covered in No.138.",
+  "Kreiss-Tomkins data center moratorium: no administrative order or bill text found on gov.alaska.gov. Alaska Public Media (December 30th) says no specifics have been released. Legislative prefiles normally come out in early January, after this run.",
+  "FCC 1675/2020 MHz auction NPRM (FR 2026-25976, December 21st, WT 26-284, comments due January 20th, 2027): it names Alaska only as a separate licensing area and has no AI or compute tie. Off beat. The federalregister.gov HTML page redirects to unblock.federalregister.gov, and the full_text .txt route worked instead.",
+  "https://alaskapublic.org/news/energy returned 404, so there is no section index for Alaska Public energy stories.",
+  "The search cap of 20 was reached, and the rest of the work ran by WebFetch on URLs already in hand."
+ ]
+}

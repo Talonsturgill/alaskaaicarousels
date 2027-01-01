@@ -1,0 +1,203 @@
+{
+ "beat": "Beat A, Maritime & Arctic [maritime]",
+ "stories": [
+  {
+   "story_title": "NOAA puts seven ocean-drone firms, Saildrone among them, on a $74.9 million shared contract to buy data from uncrewed vessels",
+   "summary_2_sentences": "On December 21st, NOAA's Eastern Acquisition Division posted seven award notices under solicitation 1305M226R0029 for OMAO/UxSOC Uncrewed Maritime Systems (UMS) Support Services, a data-as-a-service vehicle in which contractors own and pilot the drones and NOAA buys the observations. The awardees are Saildrone, Seasatellites (Seasats), Jaia Robotics, @Orchard, XOCEAN USA, Deep Exploration Solutions and Chance Technologies, sharing a $74.9 million ceiling; the 2023 predecessor vehicle had five firms and $22.5 million.",
+   "why_it_matters_to_alaskans": "Alaska waters are where NOAA has leaned hardest on uncrewed surface vehicles. Saildrones have launched from Dutch Harbor for Bering Sea pollock acoustic surveys and Arctic missions, and a Saildrone Voyager working for NOAA covered about 3,600 nautical miles from Dutch Harbor through the Bering Strait twice in the mission reported December 6th. This vehicle is the buying channel for that kind of survey from 2027 on. CAVEAT: none of the primary records I could read names Alaska. DroneXL, reading the solicitation, says it covers the Arctic and includes fish and marine mammal surveys. The Alaska tie is an inference from past missions and has to be written that way.",
+   "the_numbers": [
+    {
+     "value": "$74.9 million",
+     "what": "shared ceiling across all awardees (the Saildrone award record shows $74,900,000)",
+     "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56"
+    },
+    {
+     "value": "7",
+     "what": "award notices posted December 21st under solicitation 1305M226R0029",
+     "source_url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search"
+    },
+    {
+     "value": "1305M227D0001",
+     "what": "Saildrone's award number, award date December 21st",
+     "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56"
+    },
+    {
+     "value": "$2,000",
+     "what": "minimum order per contract, per DroneXL's reading of the solicitation",
+     "source_url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/"
+    },
+    {
+     "value": "ordering to December 20th, 2031",
+     "what": "ordering period per HigherGov (start December 21st, 2026). DroneXL gives September 25th, 2026 to September 24th, 2031. The two conflict, so the PWS has to settle it",
+     "source_url": "https://www.highergov.com/vehicle/noaa-omao-uncrewed-maritime-systems-ums-support-services-10984/"
+    },
+    {
+     "value": "5 firms, $22.5 million",
+     "what": "the September 2023 predecessor UMS data-services IDIQs (Saildrone, Chance, Ocean Power Technologies, 1stMission, XOCEAN), September 2023 to August 2026",
+     "source_url": "https://www.omao.noaa.gov/omao/news-media/article/noaa-awards-new-contracts-small-businesses-uncrewed-marine-systems-data-services"
+    },
+    {
+     "value": "about 3,600 nautical miles",
+     "what": "Saildrone Voyager's NOAA Arctic mission from Dutch Harbor, twice through the Bering Strait (background, reported December 6th)",
+     "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"
+    }
+   ],
+   "visual_potential": "Comparison: 2023 (5 firms, $22.5M) against 2026 (7 firms, $74.9M) as two fleets of hull silhouettes. A network of seven awardee nodes feeding one NOAA data pipe. Geography: a Dutch Harbor to Bering Strait track line (3,600 nm) as the Alaska precedent, drawn from the gazetteer.",
+   "primary_event": {
+    "kind": "contract",
+    "date": "2026-12-21",
+    "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+    "what": "NOAA posted seven award notices for OMAO/UxSOC Uncrewed Maritime Systems Support Services (solicitation 1305M226R0029), including Saildrone's award 1305M227D0001 at a $74.9M shared ceiling"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://sam.gov/api/prod/opps/v2/opportunities/af5e047b9bbb4beaa4bd10092453ae56",
+     "outlet": "SAM.gov award notice (Saildrone)",
+     "pub_date": "2026-12-21",
+     "author": "NOAA Eastern Acquisition Division",
+     "primary_source": true
+    },
+    {
+     "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=1305M226R0029&page=0&size=25&mode=search",
+     "outlet": "SAM.gov search (all seven award notices plus the solicitation)",
+     "pub_date": "2026-12-21",
+     "author": "NOAA Eastern Acquisition Division",
+     "primary_source": true
+    },
+    {
+     "url": "https://dronexl.co/2026/12/22/noaa-ocean-drone-data-contract-saildrone-seasats/",
+     "outlet": "DroneXL",
+     "pub_date": "2026-12-22",
+     "author": "Haye Kesteloo",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.highergov.com/vehicle/noaa-omao-uncrewed-maritime-systems-ums-support-services-10984/",
+     "outlet": "HigherGov",
+     "pub_date": "2026-12",
+     "author": "",
+     "primary_source": false
+    },
+    {
+     "url": "https://www.omao.noaa.gov/omao/news-media/article/noaa-awards-new-contracts-small-businesses-uncrewed-marine-systems-data-services",
+     "outlet": "NOAA OMAO (2023 predecessor, background)",
+     "pub_date": "2023-09-18",
+     "author": "NOAA OMAO",
+     "primary_source": true
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/",
+     "outlet": "Robotics & Automation News (Alaska precedent, background)",
+     "pub_date": "2026-12-06",
+     "author": "Sam Francis",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=<solicitation number>&page=0&size=25&mode=search",
+   "why": "Confirmed again 2026-12-31: returns every award notice under a solicitation with dates and awardee UEIs, and /opps/v2/opportunities/<_id> gives the award number and amount. This turned a DroneXL story into a primary-sourced contract."
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=<terms>&filter=from-online-pub-date:YYYY-MM-DD,until-online-pub-date:YYYY-MM-DD&rows=20",
+   "why": "A keyless date-windowed sweep of new journal papers, with abstracts through /works/<DOI>. Relevance is loose, so use it with specific place names."
+  },
+  {
+   "url": "https://alaska-native-news.com/date/YYYY/MM/page/N/",
+   "why": "Dated archive pages that fetch cleanly and repost UAA, UAF, delegation and some agency releases. It is a route around the news.uscg.mil 403 for some items."
+  }
+ ],
+ "searches_used": 28,
+ "queries": [
+  "Coast Guard Arctic District Alaska drone uncrewed December 2026",
+  "NOAA Fisheries Alaska rule electronic monitoring December 2026",
+  "Saildrone Alaska Bering Sea survey announced December 2026",
+  "icebreaker Arctic Security Cutter contract Alaska December 2026",
+  "North Pacific Fishery Management Council February 2027 agenda electronic monitoring AI posted",
+  "Port of Nome expansion Congress appropriations December 2026 Army Corps",
+  "Alaska Marine Science Symposium 2027 machine learning abstracts",
+  "\"Alaska\" fisheries \"artificial intelligence\" OR \"machine learning\" vessel study December 2026",
+  "Alaska Marine Highway ferry December 2026 announcement",
+  "AOOS Alaska Ocean Observing System glider buoy December 2026",
+  "gCaptain Alaska Coast Guard cutter Bering Sea late December 2026",
+  "Arctic Today Alaska autonomous vessel OR drone OR AI news December 2026",
+  "HB 117 Alaska trawl electronic monitoring state waters effective January 1 2027",
+  "Alaska uncrewed surface vessel OR saildrone OR \"ocean drone\" mapping results announced late December 2026",
+  "Coast Guard Alaska Arctic District news release December 28 2026 OR December 29 2026 OR December 30 2026",
+  "\"Alaska Fisheries Science Center\" new paper automated OR \"deep learning\" OR \"neural network\" published December 2026",
+  "Bering Sea OR Aleutian OR Chukchi ship traffic AI vessel detection satellite study December 2026 Alaska",
+  "National Fisherman Alaska electronic monitoring AI review contract OR grant December 2026",
+  "Saildrone OR \"Ocean Infinity\" OR \"Seatrec\" OR \"Anduril\" Alaska contract announced December 2026",
+  "Alaska seabed minerals OR deep sea mining Aleutian Bering BOEM \"Marine Minerals\" December 2026",
+  "Alaska Longline Fishermen's Association OR OnDeck AI OR Archipelago FishVue Alaska December 2026",
+  "Kodiak OR Unalaska OR Dutch Harbor drone OR robot OR \"artificial intelligence\" port harbor news December 2026",
+  "NOAA Uncrewed Systems Operations Center UMS support services awards Saildrone XOCEAN Seasats December 2026",
+  "NOAA Office of Coast Survey Alaska uncrewed hydrographic survey 2026 season results December",
+  "ADF&G sonar fish counting artificial intelligence Alaska RFP OR contract OR project December 2026",
+  "Alaska underwater glider OR AUV OR \"ocean robot\" research news December 2026 UAF OR NOAA OR Sea Grant",
+  "Alaska fishing fleet AI camera OR computer vision OR robotics news week of December 28 2026",
+  "NOAA PMEL Saildrone 2027 Bering Sea Arctic mission plan pollock acoustic survey uncrewed"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/author/kucb/feed/",
+  "https://thecordovatimes.com/feed/",
+  "https://www.nomenugget.net/rss.xml",
+  "https://alaskaseagrant.org/feed/",
+  "https://www.ktoo.org/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://www.juneauempire.com/feed/",
+  "https://www.homernews.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 28,
+  "queries": [
+   "Coast Guard Arctic District Alaska drone uncrewed December 2026",
+   "NOAA Fisheries Alaska rule electronic monitoring December 2026",
+   "Saildrone Alaska Bering Sea survey announced December 2026",
+   "icebreaker Arctic Security Cutter contract Alaska December 2026",
+   "North Pacific Fishery Management Council February 2027 agenda electronic monitoring AI posted",
+   "Port of Nome expansion Congress appropriations December 2026 Army Corps",
+   "Alaska Marine Science Symposium 2027 machine learning abstracts",
+   "\"Alaska\" fisheries \"artificial intelligence\" OR \"machine learning\" vessel study December 2026",
+   "Alaska Marine Highway ferry December 2026 announcement",
+   "AOOS Alaska Ocean Observing System glider buoy December 2026",
+   "gCaptain Alaska Coast Guard cutter Bering Sea late December 2026",
+   "Arctic Today Alaska autonomous vessel OR drone OR AI news December 2026",
+   "HB 117 Alaska trawl electronic monitoring state waters effective January 1 2027",
+   "Alaska uncrewed surface vessel OR saildrone OR \"ocean drone\" mapping results announced late December 2026",
+   "Coast Guard Alaska Arctic District news release December 28 2026 OR December 29 2026 OR December 30 2026",
+   "\"Alaska Fisheries Science Center\" new paper automated OR \"deep learning\" OR \"neural network\" published December 2026",
+   "Bering Sea OR Aleutian OR Chukchi ship traffic AI vessel detection satellite study December 2026 Alaska",
+   "National Fisherman Alaska electronic monitoring AI review contract OR grant December 2026",
+   "Saildrone OR \"Ocean Infinity\" OR \"Seatrec\" OR \"Anduril\" Alaska contract announced December 2026",
+   "Alaska seabed minerals OR deep sea mining Aleutian Bering BOEM \"Marine Minerals\" December 2026",
+   "Alaska Longline Fishermen's Association OR OnDeck AI OR Archipelago FishVue Alaska December 2026",
+   "Kodiak OR Unalaska OR Dutch Harbor drone OR robot OR \"artificial intelligence\" port harbor news December 2026",
+   "NOAA Uncrewed Systems Operations Center UMS support services awards Saildrone XOCEAN Seasats December 2026",
+   "NOAA Office of Coast Survey Alaska uncrewed hydrographic survey 2026 season results December",
+   "ADF&G sonar fish counting artificial intelligence Alaska RFP OR contract OR project December 2026",
+   "Alaska underwater glider OR AUV OR \"ocean robot\" research news December 2026 UAF OR NOAA OR Sea Grant",
+   "Alaska fishing fleet AI camera OR computer vision OR robotics news week of December 28 2026",
+   "NOAA PMEL Saildrone 2027 Bering Sea Arctic mission plan pollock acoustic survey uncrewed"
+  ],
+  "statement": "I searched 28 queries, found 1 fresh candidate against a minimum of 4, and found nothing else new. No candidate meets the LEAD window: the one story is dated December 21st, before the December 26th lead cutoff. The ladder covered all 8 feeds, the primary set, the fallback queries and the keyless routes: the Federal Register API with Alaska and Super Intelligence/AI terms for December 17th to 31st, the NSF awards API, Crossref, the SAM.gov API and the HN Algolia API. Every in-window Alaska AI, ML or fisheries-tech Federal Register item is already covered (No.142 drone seal rule, No.145 BSEE, No.147 DOE, No.148 observer fee). Some in-window maritime actions have no AI, robotics or compute element, so I did not count them as stories. (a) WRDA 2026 (H.R. 9497), signed about December 30th per KTOO: $11.6M for Alaska water projects and a navigation study for Nome. The Nome Nugget, December 23rd, says it raises the Port of Nome cap from $505M to $1.4B. (b) Coast Guard $60M contract modification to Gilbane Federal for the Base Kodiak cargo pier for the Arctic Security Cutters: award December 16th, release December 21st, per search snippets only, because news.uscg.mil returned 403. (c) NMFS OMB 0648-0593 observer information collection, FR December 21st: 2,086 vessels, 14,709 burden hours, comments due February 19th, 2027, with no EM or AI language. (d) 2027 BSAI and GOA TAC inseason adjustments, FR December 22nd (2026-26058, 2026-26046). (e) Coast Guard Arctic District exemption permit for M/V REMOTE SUPPLIER, FR December 21st, but the permit was issued June 10th, 2026. Alaska HB 117, which authorizes trawl electronic monitoring in state waters (Chapter 7 SLA 26), became law June 18th, 2026. KTOO's December 31st new-laws piece is a roundup of it, not a new event."
+ },
+ "dead_ends": [
+  "news.uscg.mil/Arctic-District/, news.uscg.mil/Press-Releases/Category/23537/ and pacificarea.uscg.mil Arctic District News: all HTTP 403 to WebFetch. I could not confirm any Coast Guard release in the window at the primary source, including the Base Kodiak pier contract. DVIDS or content.govdelivery.com/accounts/USDHSCG are the untried routes.",
+  "federalregister.gov HTML document pages 302 to unblock.federalregister.gov. I used the JSON API and the full_text/text/.txt route instead, and both worked.",
+  "akleg.gov BASIS HB 117: 403. I used legilist.com for the action history. The effective-date text is in the enrolled bill, not read.",
+  "marinelink.com/news/maritime/arctic: 403.",
+  "apps-afsc.fisheries.noaa.gov/Publications/newPubs.php: returned 'Connection Failed' with no list, so the AFSC new-publications sweep could not run.",
+  "fisheries.noaa.gov news list filtered to Alaska returned a 2018 archive page. The fisheries.noaa.gov/region/alaska landing page works but carries no dates.",
+  "pmel.noaa.gov/news: 404.",
+  "NOAA UMS solicitation 1305M226R0029 Attachment A (PWS) and Attachment B (pricing): FedConnect lists them, but the page exposes no attachment URL and the SAM.gov v2 record has no description text. The Arctic/Alaska scope and the ordering period (DroneXL and HigherGov disagree) are unverified at the primary source. The showrunner could pull the PWS from FedConnect directly, probably a PDF, no HTML rendering found.",
+  "Chum salmon deep learning age estimation (CJFAS, DOI 10.1139/cjfas-2026-0089, AFSC co-author): version of record online December 7th, per search. That is outside the 14 day window, so I did not pursue it.",
+  "Search cap: 28 of 30 used. The ceiling did not bite, but returns were diminishing and almost every query came back with 2025 or mid-2026 material."
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "beat": "Beat E, Field AI, robotics & national-with-AK-teeth [field]",
+ "stories": [],
+ "new_sources_to_consider": [
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-18/html/2026-25770.htm",
+   "why": "FCC 26-72 (FR Doc. 2026-25770, published December 18th, effective January 19th, 2027) lets drones fly airborne in the 800 MHz Cellular band (824-849 and 869-894 MHz). The text calls the band 'particularly well-suited for drone operations in rural and suburban geographic areas' but never names Alaska. It falls in the 14 day window, not the lead window, and its Alaska impact can't be proven from the document, so it is a weak lead and not a candidate."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/html/2026-25633.htm",
+   "why": "PHMSA special permit application 22477-N from Amazon.com, Inc. to carry hazardous materials by UAS under 14 CFR Part 135 (published December 17th, comments due January 19th, 2027). Alaska is not named anywhere, so it only fits if a drone cargo angle for Alaska turns up."
+  },
+  {
+   "url": "https://www.ktoo.org/2026/12/30/whats-going-on-with-data-centers-in-alaska/",
+   "why": "Alaska Public Media explainer by Hannah Flor (December 30th). It reports no new dated action, but it names Wrangell's data center loan and a partly built Cordova data center as undated leads for the compute beat."
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "FAA Part 108 BVLOS final rule published Federal Register December 2026",
+  "Alaska drone delivery announced December 2026",
+  "Alaska mining artificial intelligence exploration December 2026",
+  "11th Airborne Division drones Alaska exercise December 2026",
+  "North Slope oil field AI autonomous robot Hilcorp ConocoPhillips December 2026",
+  "USGS Alaska machine learning wildlife study published December 2026",
+  "Alaska aviation FAA weather camera AI rural airports late December 2026",
+  "\"Alaska\" AI contract awarded Army Air Force JBER Eielson December 29 2026",
+  "University of Alaska Fairbanks drone ACUASI news December 2026",
+  "Alaska Department of Fish and Game AI camera sonar counting announcement December 2026",
+  "site:alaska.gov drone OR \"artificial intelligence\" OR \"unmanned\" December 2026",
+  "site:uaf.edu news artificial intelligence OR robot OR drone December 2026",
+  "site:usgs.gov Alaska deep learning OR \"machine learning\" 2026 publication",
+  "Waymo Fairbanks Alaska winter testing begins December 2026",
+  "Alaska \"unmanned aircraft\" OR drone notice OR award OR grant \"December 2026\" -Part 108",
+  "Alaska wildlife biologists AI drone survey moose caribou walrus new study December 2026",
+  "adn.com OR alaskabeacon.com OR alaskapublic.org artificial intelligence Alaska December 28 29 30 2026",
+  "mustreadalaska OR alaskasnewssource drone OR robot OR AI Alaska late December 2026"
+ ],
+ "feeds_read": [
+  "https://www.ktoo.org/feed/",
+  "https://www.homernews.com/feed/",
+  "https://www.akbizmag.com/feed/"
+ ],
+ "nothing_new": {
+  "searched": 20,
+  "queries": [
+   "FAA Part 108 BVLOS final rule published Federal Register December 2026",
+   "Alaska drone delivery announced December 2026",
+   "Alaska mining artificial intelligence exploration December 2026",
+   "11th Airborne Division drones Alaska exercise December 2026",
+   "North Slope oil field AI autonomous robot Hilcorp ConocoPhillips December 2026",
+   "USGS Alaska machine learning wildlife study published December 2026",
+   "Alaska aviation FAA weather camera AI rural airports late December 2026",
+   "\"Alaska\" AI contract awarded Army Air Force JBER Eielson December 29 2026",
+   "University of Alaska Fairbanks drone ACUASI news December 2026",
+   "Alaska Department of Fish and Game AI camera sonar counting announcement December 2026",
+   "site:alaska.gov drone OR \"artificial intelligence\" OR \"unmanned\" December 2026",
+   "site:uaf.edu news artificial intelligence OR robot OR drone December 2026",
+   "site:usgs.gov Alaska deep learning OR \"machine learning\" 2026 publication",
+   "Waymo Fairbanks Alaska winter testing begins December 2026",
+   "Alaska \"unmanned aircraft\" OR drone notice OR award OR grant \"December 2026\" -Part 108",
+   "Alaska wildlife biologists AI drone survey moose caribou walrus new study December 2026",
+   "adn.com OR alaskabeacon.com OR alaskapublic.org artificial intelligence Alaska December 28 29 30 2026",
+   "mustreadalaska OR alaskasnewssource drone OR robot OR AI Alaska late December 2026",
+   "KEYLESS (WebFetch) Federal Register API: term \"unmanned aircraft\", published on or after 2026-12-17",
+   "KEYLESS (WebFetch) Federal Register API: Alaska + (\"artificial intelligence\" | \"Super Intelligence\" | drone | robotic | autonomous), on or after 2026-12-17",
+   "KEYLESS (WebFetch) Federal Register API: Alaska + (\"machine learning\" | unmanned | uncrewed | automated | robot), on or after 2026-12-17",
+   "KEYLESS (WebFetch) Federal Register API: Alaska, agency FAA, on or after 2026-12-17",
+   "KEYLESS (WebFetch) Federal Register API: Alaska + (\"artificial intelligence\" | \"Super Intelligence\"), on or after 2026-12-10",
+   "KEYLESS (WebFetch) NSF awards API: keyword artificial intelligence, awardee state AK, December 15th to 31st, 2026",
+   "KEYLESS (WebFetch) NSF awards API: all AK awards, December 15th to 31st, 2026",
+   "WebFetch uaf.edu/news, gi.alaska.edu/news, dot.alaska.gov/comm/pressbox, HN Algolia search_by_date query=Alaska"
+  ],
+  "statement": "searched 20 queries plus 8 keyless primary routes, found nothing new. After the whole fallback ladder, Beat E has no fresh field AI, robotics or drone story with a dated Alaska primary event on or after 2026-12-17 that is not already covered. Every in-window Alaska hit from the Federal Register and the search index is already in ALREADY COVERED: the Hilcorp drone ringed seal rule 2026-26056 (No.142), the BSEE SEMS cyber rule 2026-26076 (No.145), the DOE bulk-power rule 2026-26453 (No.147), the BLM OHV unmanned vehicle rule 2026-26242 (posted December 25th), the EPA diesel rule 2026-26458 (posted December 31st), the DIIG drone grant NOFO of December 21st (No.146), and the USGS polar bear detector (posted December 31st). Part 108 has cleared OIRA (No.146) but is still not in the Federal Register, so there is no new development. The only NSF award to an Alaska institution in the window (2628482, UAF, December 21st, $459,185, upper-atmosphere ion-neutral coupling) has no AI content. The December 17th UAF Chena River piece uses a LiDAR drone for archaeology with no AI, reports no new dated action, and is an Alaska Science Forum column."
+ },
+ "dead_ends": [
+  "https://usgs.gov/regions/alaska/publications: WebFetch failed with getaddrinfo ENOTFOUND usgs.gov, so the host is outside this session's allowed network domains. usgs.gov has to be allowed in the session's network settings. I fell back to a site:usgs.gov search.",
+  "https://www.federalregister.gov/documents/2026/12/17/2026-25633/...: 302 redirect to unblock.federalregister.gov. I read the govinfo HTML rendering instead (https://www.govinfo.gov/content/pkg/FR-2026-12-17/html/2026-25633.htm). For federalregister.gov document pages, go to govinfo HTML.",
+  "https://www.dvidshub.net/search/?q=Alaska+drone&filter[type]=news&sort=date: came back empty (the page is rendered by JavaScript). I used an army.mil search instead, and it found nothing dated December 2026.",
+  "Feeds: KTOO and Homer News are fresh to December 31st, and Alaska Business to December 28th. None of their in-window items carries a field AI, drone or robotics primary event. The akbizmag item of December 28th on 8(a) contracting mentions AI proposal review only in passing. The KTOO item of December 31st on new laws mentions trawl electronic monitoring, which is covered by No.148.",
+  "The search cap of 20 was reached, so the remaining checks were WebFetch only. Not reached: the Alaska Online Public Notices search for UAS and AI notices dated December 17th to 31st, and the ADF&G news release page. Those are the next routes if the showrunner wants to push this beat further."
+ ]
+}
