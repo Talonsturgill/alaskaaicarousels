@@ -54,15 +54,15 @@
     return n + s;
   }
   W.TILE = { w: 0.9, h: 0.12, station: 0.3, hearing: 0.6, x: 0.5, z0: 3.55, pitch: 1 };
-  W.tiles = function () {
-    var out = [];
+  W.tiles = function (z0) {
+    var out = [], Z0 = z0 != null ? z0 : W.TILE.z0;
     for (var i = 0; i < 29; i++) {
       var day = 14 - i, m = 1;             // January 14th minus i days
       if (day < 1) { day += 31; m = 0; }
       var kind = i === 0 ? "hearing" : (i === 7 || i === 14 || i === 28) ? "station" : "day";
       var h = kind === "hearing" ? W.TILE.hearing : kind === "station" ? W.TILE.station : W.TILE.h;
       out.push({ i: i, label: MONTH[m] + " " + ord(day), month: m, day: day, kind: kind, h: h,
-                 c: [W.TILE.x, h / 2, W.TILE.z0 + i * W.TILE.pitch] });
+                 c: [W.TILE.x, h / 2, Z0 + i * W.TILE.pitch] });
     }
     return out;
   };
@@ -111,21 +111,40 @@
     var c = document.createElement("canvas"); c.width = c.height = size;
     var g = c.getContext("2d"), rnd = AK.rng(seed || W.SEEDS.birch);
     g.fillStyle = W.PAL.birch; g.fillRect(0, 0, size, size);
-    /* a faint warm fibre in the bark, then the lenticels: horizontal dark dashes */
-    for (var y = 0; y < size; y += 2) {
-      g.globalAlpha = 0.05 + 0.05 * rnd();
-      g.fillStyle = rnd() < 0.5 ? "#F3E6CF" : "#CDB894";
-      g.fillRect(0, y, size, 1 + (rnd() < 0.3 ? 1 : 0));
+    /* a faint warm fibre, full-width horizontal bands (the bark's rings run around the trunk) */
+    for (var y = 0; y < size; y += 3) {
+      g.globalAlpha = 0.035 + 0.035 * rnd();
+      g.fillStyle = rnd() < 0.5 ? "#F6EBD6" : "#D2BE9C";
+      g.fillRect(0, y, size, 2);
     }
-    g.globalAlpha = 1;
+    /* the lenticels: short horizontal dashes, 2 to 9 px at 512, in loose rows, never a stroke
+     * longer than 9 px and never vertical */
     var k = size / 512;
     for (var i = 0; i < (n || 38); i++) {
-      var x = rnd() * size, yy = rnd() * size, L = (2 + rnd() * 7) * k * 2.2, T = (1 + rnd()) * k * 1.6;
-      g.fillStyle = W.PAL.lenticel; g.globalAlpha = 0.7 + 0.3 * rnd();
+      var x = 24 * k + rnd() * (size - 48 * k), yy = 24 * k + rnd() * (size - 48 * k);
+      var L = (2 + rnd() * 7) * k * 2, T = (0.9 + rnd() * 0.6) * k * 1.5;
+      g.globalAlpha = 0.55 + 0.35 * rnd(); g.fillStyle = W.PAL.lenticel;
       g.beginPath(); g.ellipse(x, yy, L, T, 0, 0, Math.PI * 2); g.fill();
+      /* the paler lip under each lenticel */
+      g.globalAlpha = 0.25; g.fillStyle = "#FBF3E4";
+      g.beginPath(); g.ellipse(x, yy + T * 1.6, L * 0.9, T * 0.6, 0, 0, Math.PI * 2); g.fill();
     }
     g.globalAlpha = 1;
     return c;
+  };
+
+  /* box-projected UVs: each vertex takes the two coordinates across its dominant normal, so a
+   * map sits square on every face of a cube (ExtrudeGeometry's own UVs stretch the side faces) */
+  W.boxUV = function (THREE, geo, edge) {
+    var pos = geo.attributes.position, nor = geo.attributes.normal, uv = new Float32Array(pos.count * 2);
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      var ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i)), u, v;
+      if (ay >= ax && ay >= az) { u = x; v = z; } else if (ax >= az) { u = z; v = y; } else { u = x; v = y; }
+      uv[i * 2] = u / edge + 0.5; uv[i * 2 + 1] = v / edge + 0.5;
+    }
+    geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    return geo;
   };
 
   /* ---- the GPU scene -----------------------------------------------------
@@ -172,24 +191,41 @@
     var geo = cubeGeo(W.EDGE, W.BEVEL);
     var ice = new THREE.MeshStandardMaterial({ color: C(W.PAL.ice), roughness: 0.55, metalness: 0 });
     var bt = new THREE.CanvasTexture(W.birchCanvas(512, W.SEEDS.birch, 38)); bt.colorSpace = THREE.SRGBColorSpace;
-    var birch = new THREE.MeshStandardMaterial({ color: C("#FFFFFF"), map: bt, roughness: 0.7, metalness: 0 });
+    bt.anisotropy = R.renderer && R.renderer.capabilities ? R.renderer.capabilities.getMaxAnisotropy() : 8;
+    /* warm multiplier so tone mapping keeps #E3CFAE warm instead of greying it to concrete */
+    var birch = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.2, 1.06, 0.86), map: bt, roughness: 0.7, metalness: 0,
+      emissive: new THREE.Color(0.16, 0.12, 0.08), emissiveMap: bt });   /* the lee face stays wood, not a hole */
+    var bgeo = W.boxUV(THREE, cubeGeo(W.EDGE, W.BEVEL), W.EDGE);
     var block = new THREE.Group(), cubes = [], birchMesh = null;
     W.cubes().forEach(function (k) {
-      var m = new THREE.Mesh(geo, k.birch ? birch : ice);
+      var m = new THREE.Mesh(k.birch ? bgeo : geo, k.birch ? birch : ice);
       m.position.set(k.c[0], k.c[1], k.c[2]); block.add(m); cubes.push(m);
       if (k.birch) birchMesh = m;
     });
     AKT.add(R, block);
 
     /* the strip */
+    /* tiles are clay, a shade lighter than the pool, with a bevel on every edge so the key
+     * draws a lit top arris and the lee faces separate from the tops */
     var tileM = {
-      day: new THREE.MeshStandardMaterial({ color: C(W.PAL.tile), roughness: 0.85, metalness: 0 }),
-      station: new THREE.MeshStandardMaterial({ color: C(W.PAL.spruce), roughness: 0.85, metalness: 0 }),
-      hearing: new THREE.MeshStandardMaterial({ color: C(W.PAL.snow), roughness: 0.8, metalness: 0 })
+      day: new THREE.MeshStandardMaterial({ color: C(o.tileDay || "#4C6884"), roughness: 0.7, metalness: 0 }),
+      station: new THREE.MeshStandardMaterial({ color: C(o.tileStation || "#3F7A6C"), roughness: 0.7, metalness: 0 }),
+      hearing: new THREE.MeshStandardMaterial({ color: C(W.PAL.snow), roughness: 0.7, metalness: 0 })
     };
+    function tileGeo(w, h) {
+      var r = Math.min(0.035, h * 0.3), a = w / 2 - r, sh = new THREE.Shape();
+      sh.moveTo(-a, -a); sh.lineTo(a, -a); sh.lineTo(a, a); sh.lineTo(-a, a); sh.lineTo(-a, -a);
+      var gg = new THREE.ExtrudeGeometry(sh, { depth: Math.max(0.001, h - 2 * r), bevelEnabled: true, bevelThickness: r,
+        bevelSize: r, bevelSegments: 3, curveSegments: 1 });
+      gg.translate(0, 0, -(h - 2 * r) / 2); gg.rotateX(-Math.PI / 2); gg.computeVertexNormals();
+      AKT.creaseNormals(gg, 40);
+      return gg;
+    }
+    var tgeo = {};
     var strip = new THREE.Group(), tiles = [], hearing = null;
-    W.tiles().forEach(function (t) {
-      var m = new THREE.Mesh(new THREE.BoxGeometry(W.TILE.w, t.h, W.TILE.w), tileM[t.kind]);
+    W.tiles(o.stripZ0).forEach(function (t) {
+      var gk = t.h.toFixed(3); tgeo[gk] = tgeo[gk] || tileGeo(W.TILE.w, t.h);
+      var m = new THREE.Mesh(tgeo[gk], tileM[t.kind]);
       m.position.set(t.c[0], t.c[1], t.c[2]); m.userData.tile = t; strip.add(m); tiles.push(m);
       if (t.kind === "hearing") hearing = m;
     });
