@@ -67,8 +67,8 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # Hermetic, so it goes red on a real regression and never on the state's
@@ -91,10 +91,10 @@ jobs:
       # that waited in the concurrency group then swept from a queue the run
       # before it had already moved, so its commit could never rebase
       # (CONFLICT in ledger/agency_watch.json on December 21st, 22nd and 26th).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Read notices and the checkbook
