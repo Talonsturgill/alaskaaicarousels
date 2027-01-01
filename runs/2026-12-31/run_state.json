@@ -130,7 +130,7 @@
       "note": "round 1 8.23 (art 7); craft cycle; scorer 2 8.39 (art 8), threshold 8.0 at 3 rounds, no hard fails"
     },
     "ship": {
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "runs/2026-12-31/",
         "docs/",
@@ -139,9 +139,17 @@
         "ledger/instincts.json",
         "ledger/captions.json"
       ],
-      "note": "archived, webp + og, pdf shrunk 14 percent, site_build 2026-12-31 fresh, gate_status --require 0; PR open; deck Reel and social delivery owed; docket_alerts and prune_runs deferred (publish nothing until the Reel)"
+      "note": "archived, webp + og, pdf shrunk 14 percent, site_build 2026-12-31 fresh, gate_status --require 0; PR open; deck Reel and social delivery owed; docket_alerts and prune_runs deferred (publish nothing until the Reel); Reel and 12 of 13 deck posts sent (X 3 blocked by the format mix, unclaimed), docket_alerts no alerts due, prune_runs done (Phase 11 step 3 on)"
     },
-    "upgrade": "pending",
+    "upgrade": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-31/automation_retro.md",
+        "knowledge/MACHINE_QUEUE.md",
+        "runs/2026-12-31/cost.json"
+      ],
+      "note": "machine_due exit 1 (weekly pass January 3rd); in-run fixes 505bb8316 plus the five film-tool patches after the films were released; review 14 percent, over the 10 percent cap, named in the retro"
+    },
     "gmail": "pending",
     "retro": "pending",
     "view_scorecard": {
