@@ -1,0 +1,230 @@
+{
+ "edition_id": "2026-12-31",
+ "edition": "No.149",
+ "checked_at": "2027-01-01T09:35Z",
+ "reel": "released at the deck Reel round cap (2, review at ten percent of spend), not on a pass: 68 with hard fails T1, T4, T5; no fact flags",
+ "video": {
+  "path": "out/2026-12-31/film/reel_final.mp4",
+  "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260",
+  "square_path": "out/2026-12-31/film/reel_final_square.mp4",
+  "square_sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177",
+  "voice_only_sha256": "9a7287b7150f5a66ef5ea79de0fb46ec6763be7ebad4ad3d2b75fa0e65c3d95a",
+  "seconds": 36.3,
+  "tall": "1080x1920",
+  "square": "1080x1080"
+ },
+ "music": "Autumn Day",
+ "track_id": "autumn_day",
+ "music_log": "kept",
+ "credit": "Music \"Autumn Day\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "drawn end credit from 34.83 s (looked at, tall and square)",
+ "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+ "narration_source": "runs/2026-12-31/narration.json",
+ "voice_over_music_db": 23.0,
+ "room_verdict": "runs/2026-12-31/reel/room_verdict.json",
+ "deck_format": "video on every feed platform (reel_final_square.mp4 on linkedin, reel_final.mp4 elsewhere), designed pin on pinterest (runs/2026-12-31/pinterest/pin-01.jpg, recomposed, straight apostrophe); reel_final_voiceonly.mp4 not used",
+ "alert": {
+  "kind": "deadline",
+  "date": "2027-01-14",
+  "why": "the January 14th public hearing (C37); Telegram first, posted at once"
+ },
+ "docket_alerts": "docket_alerts.py --date 2026-12-31: no alerts due (dry run and real run; no Buttondown email, no alert-slot Telegram post)",
+ "instagram_alert_ask": "yes (helper added the ALERT line; post lands Friday January 1st Alaska time)",
+ "connected": {
+  "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)",
+  "pinterest": "CONNECTED, brand board 257760847362320801, helper moved the pin to Alaska Data Centers 257760847362354035"
+ },
+ "caption_changes": "facebook, tiktok, youtube: Sitka/Petersburg list item dropped (Sitka LinkedIn only); x3: 'borough Planning Commission ... recommend approval of Fairbanks' proposed' moratorium",
+ "linkedin_org_tags": "none matched",
+ "platform_coverage": "2026-12-31 10/10 platforms live or queued",
+ "platforms": {
+  "telegram": {
+   "request_id": "79f47dd3558447a1b086304669c39f91",
+   "job_id": "9a194a43877d44ae9bdb11c70961496c",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-db630e685d45a0fe66e636aadaaae2b0f7c4c9a6b6dc893922da7230b4d0cefe.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "PUBLISHED",
+   "scheduled_utc": "posted at once (alert, Telegram first) 2027-01-01T09:29Z",
+   "status_read": "completed",
+   "post_url": "https://t.me/alaskaaihq/177"
+  },
+  "linkedin": {
+   "request_id": "3230f5f99e2f40d7853e4a318d406e8f",
+   "job_id": "570c0151150f48d38f10686a1dc14f13",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-4bd29533f9f2151f261c027c0d2aa7ccd9e0e43497719432f73e5bb761e7164a.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final_square.mp4",
+     "sha256": "0a37b7b0d4dda05e6b75425ad384e7f98d94b9c139dc317db1b748d74d092177"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T20:30:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "facebook": {
+   "request_id": "6d2a10a9c297420b9a407da80110cc01",
+   "job_id": "b51291c5ce5347be8ab37441808ca7fa",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-7c38a97f08d01409bf87f15cd43213a8df009fb834dde782b3410ce14e009b38.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-02T04:00:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "instagram": {
+   "request_id": "4284950ce601482fa56c527b8ab3b2f6",
+   "job_id": "56c4eff0a95b48cb9c94f87005f792dc",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-519990834f5923fda371b4f98a5bb5144b9270268864b6e36b5f6c3525f1261b.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-02T02:00:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "tiktok": {
+   "request_id": "e1f44589e1904e0390978312e2493c29",
+   "job_id": "7366f0b29e9e4859b724cd025b22b079",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-8ee39b9edb13c6a3c0defd7d5cfe3935be3a6e66cdc1567ccd3b167f5b040927.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-02T04:00:00Z",
+   "status_read": "queued"
+  },
+  "youtube": {
+   "request_id": "dfc62e830c55440b9a6ee03f41c1be28",
+   "job_id": "6cc28a1b9d7f49b393a7828df1ef5b4a",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-eee45798fd81d6e54c85ba6147dc197bf699beecf232e471fdb57f76ceae1d74.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T12:00:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "x": {
+   "request_id": "7877733574184b8cbd6e4dd89f16fed4",
+   "job_id": "fc08a1e38c494392ad1ad681bcf07211",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-dcb1fed4668be62de6e552b672781abcf6c446ff2b1beab96b846145954908cd.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T21:00:00Z",
+   "status_read": "queued"
+  },
+  "x-1": {
+   "request_id": "9736b1015a5e4324b1739234c808a8f9",
+   "job_id": "1746d1efb47c460caaa8fb4313c12000",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-da32d6b6408f23a3a25996e5d3cb7e58fb93faba6d83d7f5cec109ffa97dbe06.json",
+   "media": [
+    {
+     "path": "/home/user/alaskaaicarousels/out/2026-12-31/social/feed/slide-03.jpg",
+     "sha256": "074fff80cbc4f62f128fff13cd910bc908a7e85eccbb1a737b5dc565c441875c"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T16:45:00Z",
+   "status_read": "queued"
+  },
+  "x-2": {
+   "request_id": "79422b4fd2534817a7d18b891d390da6",
+   "job_id": "f663a3ce805e406b93c865d199f83963",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-c6a09d7c019a363a188d705e07330898746c3832d7686959f5d8302bea40972e.json",
+   "media": [],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T19:30:00Z",
+   "status_read": "queued"
+  },
+  "threads": {
+   "request_id": "0365df1a5b06417ca199a248030c9e24",
+   "job_id": "f830d893acd646f1a706723c2041d113",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-e795a40192c0464c848453e48eeb1ea1b7b1ee90fd2d7baed3260824ea230a4c.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-01T17:00:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "bluesky": {
+   "request_id": "00a3e18df9a749ec9c24b6890cae319c",
+   "job_id": "c7bcf104ad5346589dd5fa11e7167360",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-b5f5f03554142d0e9877a207d529a52b207f8d0df2f4406300b92a8e4acc8a2a.json",
+   "media": [
+    {
+     "path": "out/2026-12-31/film/reel_final.mp4",
+     "sha256": "0d90785d5f75c8e7bf112355ece65262e4c1ec1a6b2ffa58fc67d03767ecf260"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-02T05:00:00Z",
+   "status_read": "queued",
+   "first_comment": "UNKNOWN until published, reconcile next run"
+  },
+  "pinterest": {
+   "request_id": "8a40a0cd89d74a3dbe5187eed7117c17",
+   "job_id": "036a062c31c84cc28bef253ea7a75b55",
+   "story_guard": "clear",
+   "receipt": "out/2026-12-31/social/receipts/upload-post-7b8f9ffca3340c3c0a2c4c18f07323a905479b3b3897c4742d2a41740e79c9fb.json",
+   "media": [
+    {
+     "path": "/home/user/alaskaaicarousels/runs/2026-12-31/pinterest/pin-01.jpg",
+     "sha256": "875cf3f5aedb6839784d169a9122e28080790545aeeea6f512b664b704029f5b"
+    }
+   ],
+   "state": "SCHEDULED (job found by read status, queued)",
+   "scheduled_utc": "2027-01-02T03:00:00Z",
+   "status_read": "queued"
+  },
+  "x-3": {
+   "state": "BLOCKED",
+   "message": "BLOCKED: video first (owner, December 8th, 2026): this would be still number 2 in the last 5 Alaska x posts, and the allowance is 1. Post the voiced Reel, or name the fallback (no_voice or render_failed) if the voice or the render failed",
+   "also": "as text the helper refuses: X series segment 3 takes photos",
+   "claimed": false
+  }
+ }
+}
