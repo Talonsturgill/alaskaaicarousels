@@ -127,3 +127,22 @@
 - Gmail draft r7619255183703221264 (script body verbatim, remote previews, to docket@alaskaaihq.com; the connector says it is signed in as a different address). Id on main at 3342cdacd. Editor notes added as copy.json editor_notes_for_email in out/ only; phase_3_6 block added to out/run_state.json so the sign-off table shows verdicts.
 - OPEN: ledger/upgrades.json has no entries for tonight's in-run fixes (505bb8316, 067d67816); the draft says so. The next run logs them. Local checkout is now on main.
 - NEXT: Phase 13.4.
+## Phase 13.4 weekly roundup, steps to the room brief (runner, 10:20Z)
+- Worktree /home/user/roundup-worktree (detached at origin/main 1bcc0a4f2). due true (catch-up, edition 2026-12-31-weekly, week Dec 25 to 31). run_cost phase 13.4 marked.
+- 4 moves, sources re-fetched tonight: DOE proposed grid rule names Alaska's 69 kV lines (FR Dec 29), Sitka Assembly unanimous FIRST READING Dec 29, Alaska Airlines maintenance AI (year in review Dec 29), 64 wildfire models on Zenodo Dec 30. Watch: Sitka final Jan 12, Fairbanks hearing Jan 14, DOE webinar Jan 27. Dropped: Petersburg (Dec 14), FAA Part 108 (Dec 22), BSEE (Dec 22), NMFS fee (no AI).
+- out/roundup/2026-12-31-weekly/roundup.json check ok, rendered, 6 slides looked at (clean); copied to roundups/2026-12-31-weekly/ (uncommitted, not recorded). voice_mode false.
+- Room opened in the worktree: out/2026-12-31-weekly/room/ (round brief, round_cap 1). Draft room brief out/roundup/2026-12-31-weekly/room_brief_draft.json (B01 to B13). Worktree out/paid is a symlink to the run's out/paid.
+- Gemini: 42 of 60 spent (deck 11 + velocity worktree 31), roundup has 18.
+- NEXT: fact-checker (13.4-1) signs; runner applies copy_fixes.json if any (check, re-render, recopy), then spawns velocity-producer 13.4-2 (script). Phase 3 record/commit/merge waits for the signed claims. Publish nothing yet.
+## Phase 13.4 step "room brief signed" (runner)
+- Applied fact-checker copy fixes to out/roundup/2026-12-31-weekly/roundup.json: Sitka item and Sitka watch line removed, DOE "may qualify", summary fixed; wildfire body uses "Their benchmark draws on 1,115 fires" (NOT the fix's "trained on"). Pre-fix copy kept as roundup.pre-fix.json.
+- THREE moves (routine allows 3): DOE grid rule, Alaska Airlines maintenance AI, 64 wildfire models. Watch: Jan 14 Fairbanks hearing, Jan 27 DOE webinar. No fourth lead taken.
+- check ok, render fresh (5 slides, all looked at, clean; old 6-slide render kept in render_prev_4moves/). roundups/2026-12-31-weekly/ recopied (5 jpg, pdf, copy.json, roundup.json), no Sitka anywhere. Still uncommitted, not recorded.
+- room_brief.json: proposition, payoff_frame, mandatories rewritten for three moves (old in room_brief.pre-rewrite.json). fact_check untouched: 3 open_flags stay, so the room refuses until re-signed.
+- SPAWN fact-checker brief out/2026-12-31/briefs/13.4-3-fact-checker-2.md (changed lines only). Producer brief 13.4-2 updated to three moves; start it only after open_flags is empty (or copy_fixes_2.json applied).
+## Phase 13.5 and 13.6 (runner, 10:30Z)
+- 13.5: agency_story.py candidates (out/agency/candidates.json): cap not spent, shortlist 0, 1 below bar (Law outside counsel RFI, covered by 2026-12-23-velocity-2). Logged `none`. Nothing built, no Gemini takes used.
+- 13.6: `velocity.py owed --date 2026-12-31` exit 0 (3 of 3). Plain `owed` now reads Alaska date 2027-01-01 (past local midnight) and lists Jan 1st's three as missing; those belong to the next run.
+- upgrades.json: 3 entries for 2026-12-31 (30da77685 kit tag, 505bb8316, 067d67816), no model names; self-tests re-run green. PR #759 squash-merged 79eae1016 (with the agency log line). Local checkout on main, clean.
+- Model lock: model_guard --check exit 0. settings.json has no `model` key; env pins only CLAUDE_CODE_SUBAGENT_MODEL (+FORCE) to the lock id; 18 agents name it. So the main-session model id comes from the routine's own setting, not the repo. Nothing changed.
+- NEXT: Phase 13.7.

@@ -1,0 +1,7 @@
+# phase-runner: run 2026-12-31, phase_13_5.md (agency story lane pass), then the velocity backstop phase_13_6.md
+Repo /home/user/alaskaaicarousels, on main with PR #757 and #758 merged. The weekly roundup runs in /home/user/roundup-worktree: don't touch it. If the lane needs a branch, use your own worktree from origin/main so this checkout stays clean.
+1. Agency pass: agency_watch.py had 0 candidates earlier tonight (Phase 3.5). Run the pass as prompts/agency_story_routine.md says. If nothing qualifies, log that and go on. If a story does, take it as far as it goes without a new agent and return SPAWN with the briefs. Gemini takes: check the night's count first, about 31 of 60 spent. Publish nothing without a room verdict.
+2. 13.6: `velocity.py owed` should exit 0 (three recorded).
+3. Log tonight's in-run machine fixes in ledger/upgrades.json as the ledger's own format asks (505bb8316, 067d67816, the kit tag fix 30da77685): they were missed in Phase 12. Land it on main by the repo's own route. No model names in it.
+4. Check the model lock: run scripts/model_guard.py in its read or check form and report what it says. The cost record shows the main session on a different model id from the one the lock names, while subagents match it. Change nothing. Just report whether the repo's settings name it, or whether it comes from the routine's own setting.
+Reply with the STATUS line. HANDOFF, checkpoint.
