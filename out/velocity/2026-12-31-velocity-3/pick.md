@@ -1,3 +1,13 @@
+# ANGLE CHANGE (publish runner, January 1st): the film and the copy tell the maintenance story
+
+The signed narration (narration.json) and the released cut 3 tell one thing only. Alaska and Hawaiian together
+moved 69.7 million pounds of cargo to, from and within Alaska (C08), and the airline's December 29th year in
+review (C01) says its maintenance teams use AI to identify recurring aircraft issues sooner, with employees
+reviewing results and making the final decisions (C04, C05), network wide. The chat assistant, the pilots'
+route tool, "nearly half" and every percent are out of the copy. candidates.json carries this headline now,
+and story_guard candidates (CLEAR), freshness_gate (PASS, 2 days) and velocity.py check (no repeat) were run
+again on it. Stakes stay money. The text below is the original pick, kept as the record.
+
 # 2026-12-31-velocity-3 pick (replacement, runner 2026-12-31 Phase 4.6)
 
 Killed pick: Glacial Lake-Bench v2.0 (fact-checker, no Alaska-specific number in any source). Its pick,

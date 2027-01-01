@@ -6,6 +6,27 @@
 
 Artwork craft and genuine detail, weakest on 4 of 10 runs, mean 7.6, tonight 8 after a craft cycle (7 to 8). It was last worked December 27th (3 runs ago) and trend_check marks it STALE. Tonight it is queued for the weekly pass, which is due January 3rd. Deferred because a daily run fixes only what broke in it. Tonight's art cleared at 8 after one craft cycle, so nothing in the engine broke. To tackle it the pass needs the week's critic and scorer notes, which `week_digest.py` collects. The shipping QA warns that keep recurring are top-loaded composition (4 runs, tonight on 06) and ragged display line (5 runs). Story arc and swipe momentum is second (2 of 10, last worked July 30th) and stays queued as the 2026-12-28 item.
 
+## The four films as released (the room's records)
+
+All four were released at the round cap. None passed the bar of 85 with no hard fail.
+
+- velocity-1: 85, hard fail T1 (cut 2: numbers split across caption cards, line l2).
+- velocity-2: 77, no hard fail (cut 2). Its first cut failed A9 and T5; the released cut fails none.
+- velocity-3: 82, hard fail A7 (round 3: the hit sound on the s2 total stamp).
+- deck Reel: 68, hard fails T1, T4 and T5 (cut 1: the last caption under the credit plate, the June 30th header past x 900, the REVISED tab and the Sitka stamp contrast).
+
+## Review spend over the cap
+
+`run_cost.py report`: review agents took $30.18 of $216.89 in the transcripts, 14 percent against the owner's 10 percent cap. From `by_agent` in runs/2026-12-31/cost.json:
+
+- video-judge $18.30 (9 spawns, the four films' plan and cut scores);
+- pixel-critic $5.71 (8 spawns, 2 deck rounds);
+- scorer $2.09 (2 spawns, before and after the craft cycle);
+- critic-craft $1.20, critic-swipe $0.72, naive-viewer $0.51 and room-moderator $0.48 (the deck Reel's first look);
+- caption-critic $0.62 and flow-critic $0.55.
+
+The judge is most of it. Nine judge scores for four films is what the cap of three rounds allows, and the room's review_now stop is the check that holds it.
+
 ## Deviations, phase by phase (run_state.json and HANDOFF.md)
 
 - Wake: December 30th had no run. The session that fired for it (carousels-2026-12-31T060459Z) paid for 13 Gemini outputs and published nothing. Its outputs went to out/paid/carried/. run_guard named the night at wake. Recorded in the queue as a done item: the missed-nights report and paid_outputs carry already exist, so the machine owes nothing new.
@@ -61,6 +82,19 @@ None does today: film_preflight scores the plan and its animatic, and T4 and T5 
   - deck film list script (the deck Reel still has no pick-check).
 - Closed: the 2026-12-26 kit tag item.
 
-## Patch list for the next runner (the film files are frozen while films render)
+## Patch list, applied after the films were released (Phase 12, before the merge, commit 067d67816)
 
-In HANDOFF.md. Apply these once every film has rendered. They are queued until then.
+Each patch has its own test, and none loosens a gate.
+
+1. motion_check.check() runs frame_flicker.check() and fails a film over 5 stale frames. The self-test writes a stale-caption film and expects a flicker fail, with the clean and coded films passing. The released deck Reel, tall and square, has 1 hit.
+2. video_kit.py render defaults to 1 worker (RENDER_WORKERS), with a self-test check.
+3. director_room submit notes lifts one uniform per-note premortem and agent to the file. Notes that disagree are refused, and the refusal prints the file shape. Both cases are in the self-test.
+4. video_kit.py music: when the keyed drop fades (real_ending false), it picks again without `--key-at` (with `--no-log`, the same track) and takes the real ending when it fits. Three self-test cases. deck_reel's own beat_cut is unchanged, so the queue item stays open for the deck path.
+5. reel_voice lint --film runs film_preflight's one_fact_per_sentence test: a sentence over 18 words or with more than 2 number runs fails. The room's voice round is unchanged, so a paid voice is never stalled.
+
+PRODUCER_KIT states each change.
+
+## Queued after the patches (the owner rules both sides, so no side is picked)
+
+- velocity_publish.py finds the square only as `<tall>_square.mp4`. It should read the room's `released.square`: velocity-1 needed hardlinks.
+- The X series third photo segment clashes with the one-still-in-five rule. format_mix refused x-3 as still number 2 of the last 5, and the helper refuses it as text because segment 3 takes photos. Recorded as a clash for the owner. No side is picked.

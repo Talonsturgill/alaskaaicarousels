@@ -1,0 +1,74 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-31-velocity-3/build/final_r3.mp4",
+ "sha256": "c0d298435086236772e88c0d5ac9a2cbef23909445f7443d5103079815626ae0",
+ "voice_only_sha256": "6d3905305521a55250a49fd06e73dd2f7023c8afdc3fa9c4e1fceef3ae5a17da",
+ "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest_r3.mp4",
+ "square_sha256": "f5c4b7e4b6f3d01eb45294348d47df266d8b0785383cf918745a81258bef2517",
+ "square": "out/velocity/2026-12-31-velocity-3/build/final_square_r3.mp4",
+ "plan_sha": "4e8283a386c2e56e218a0a96ce330513aef86c9f3064c4f87ffaabf46c925da8",
+ "voice_sha": "32774e92ddd5dd960f0939f950f4447ba5301372beff9366de9d991dc5a7f236",
+ "total": 82,
+ "bar": 85,
+ "hard_fails": [
+  "A7"
+ ],
+ "transcript_match": 0.969,
+ "fixes": [
+  {
+   "rule": "A7",
+   "problem": "judge hard fail A7: The plan's hit is 'total stamp', why 'The total stamps on the word million'. Cut 3 moved the 69.7 MILLION POUNDS stamp to the heard 'million' at 3.89 s: no plate at f0112 (3.733 s), plate settled at f0121 (4.033 s). The sfx times stayed on the locked syllable estimate (million 4.525 s), so the hit lands 19 frames after the event it was written for, with the stamp itself silent. At the hit frame nothing lands on screen: f0136 (4.533 s) shows no BOTH AIRLINES plate, which appears by f0140 (4.667 s). This is a regression from cut 2, where stamp and hit shared 4.525 s. The beep at 11.55 s has the same cause: the flag is pinned and at rest by f0345 (11.5 s), and film.json puts the heard 'repeat' at 11.37 s. Fix: key the stamp back onto the hit, or move the plan's sfx to the heard words (3.89 s, 11.37 s), which changes the plan hash.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (The words are unchanged from cut 2, so the same two links fail. b1 to b2 at 7.97 s ('Now maintenance teams...'): the cargo total neither contrasts with nor causes the maintenance AI. It is just the next fact from the same review (AND THEN). b4 to b5 at 22.59 s ('People still make the final decisions'): deciding follows reviewing, so this link is AND, not BUT.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (The words are unchanged. l5 at 22.59 s ('People still make the final decisions on those aircraft issues') restates l3 at 13.64 s ('the AI doesn't get the final say on what it finds'). Both carry the one source fact in C05, 'employees ... making final decisions' (S4).)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "entrances_fit",
+   "problem": "judge: no on Entrances from E1 to E6 and fit their use (The plan is unchanged. s8 at 17.55 s is coded E3 (a hard cut into a close framing) but is framed wide (f0545). s10 at 22.83 s is coded E1 (already there), but the arm and stamp arrive from the right frame edge (f0690, f0705). s9 at 19.31 s is also coded E3, though the mechanic carries over from s8 in the same scene.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "effects_count_reason",
+   "problem": "judge: no on Effects 4 to 8 per 45s, each with a reason (Four sfx in 27.6 s is within the count, but A7 fails. The hit at 4.525 s has the written why 'The total stamps on the word million'. In this cut the total stamps silently on the heard 'million' at 3.89 s (f0112 to f0121), 19 frames before the hit. So the hit plays over 'pounds' (4.35 to 4.79 s) as the BOTH AIRLINES plate starts, and that plate isn't drawn yet at f0136 (4.533 s). Also, the beep at 11.55 s ('flag pins on the word repeat') plays after the flag is already pinned and at rest at f0345 (11.5 s), while the heard 'repeat' is at 11.37 s.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (The voice locked at 151 wpm, under the 160 floor (brief, known and accepted). The 0.7 s pause before l5 is fine.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  }
+ ],
+ "pass": false,
+ "review_round": 3,
+ "at": "2027-01-01T09:33:29Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-31-velocity-3/build/final_r3.mp4",
+  "sha256": "c0d298435086236772e88c0d5ac9a2cbef23909445f7443d5103079815626ae0",
+  "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest_r3.mp4",
+  "voice_only_sha256": "6d3905305521a55250a49fd06e73dd2f7023c8afdc3fa9c4e1fceef3ae5a17da",
+  "square": "out/velocity/2026-12-31-velocity-3/build/final_square_r3.mp4",
+  "square_sha256": "f5c4b7e4b6f3d01eb45294348d47df266d8b0785383cf918745a81258bef2517",
+  "total": 82,
+  "hard_fails": [
+   "A7"
+  ]
+ },
+ "next": "passed"
+}
