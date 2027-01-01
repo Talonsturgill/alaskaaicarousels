@@ -1,0 +1,84 @@
+{
+ "producer": "velocity-producer-2",
+ "proposition": "A ten page HICSS paper turns a Kuskokwim River city facing permafrost thaw and flooding into a browser game where a player sets flood and warming dials and learns whether key destinations remain reachable.",
+ "viewer": "An Alaskan on LinkedIn or Facebook who lives with river flooding and thawing ground and has never seen a town rebuilt from drone imagery.",
+ "payoff_frame": "The rebuilt river city from above with the flood dial turned up, key destinations marked reachable or cut off (labelled ILLUSTRATION), held 2.5 seconds, then settling back to frame 0.",
+ "mandatories": [
+  "Never name the town (the record says only a city on the Kuskokwim River)",
+  "No game results or numbers from the paper body",
+  "Only the first two framework components by name",
+  "ILLUSTRATION tag on every drawn city, splat and flood"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "A HICSS paper on physics-aware Gaussian splat world models for climate serious games was deposited in University of Hawaii ScholarSpace on December 27th.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "2026-12-27T17:49:59Z"
+  },
+  {
+   "id": "C03",
+   "text": "The paper appears in the Proceedings of the 60th Hawaii International Conference on System Sciences.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "Proceedings of the 60th Hawaii International Conference on System Sciences"
+  },
+  {
+   "id": "C05",
+   "text": "The paper is 10 pages long.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "10 pages"
+  },
+  {
+   "id": "C06",
+   "text": "The core of the work is a physics-aware Gaussian splat world model reconstructed from drone imagery.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "physics-aware Gaussian splat world model: a Gaussian splat reconstruction from drone imagery"
+  },
+  {
+   "id": "C07",
+   "text": "The splat reconstruction is coupled to Material Point Method physics.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "coupled to Material Point Method physics"
+  },
+  {
+   "id": "C08",
+   "text": "Scenarios are precomputed so the game can be played in a web browser.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "with scenarios precomputed for browser play"
+  },
+  {
+   "id": "C09",
+   "text": "The authors set out a four-component framework that begins with capturing the place and encoding knowledge under governance.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "We establish a four-component framework: capture the place, encode knowledge under governance"
+  },
+  {
+   "id": "C10",
+   "text": "The framework is demonstrated on a city on the Kuskokwim River facing permafrost thaw and flooding.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "a city on the Kuskokwim River facing permafrost thaw and flooding"
+  },
+  {
+   "id": "C11",
+   "text": "A player sets flood and warming dials and learns whether key destinations remain reachable.",
+   "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+   "quote": "sets flood and warming dials, and learns whether key destinations remain reachable"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (3-claims-fact-checker-1, run 2026-12-31)",
+  "signed": [
+   "C01",
+   "C03",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11"
+  ],
+  "open_flags": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-31-velocity-1",
+ "signed": false,
+ "lines_sha256_reviewed": "ef370a1b8a29ba70c4647d85d7ac5b2cd677db5690db30e8e9e0aca941ee6f45",
+ "premortem": "a viewer wrote in to say the models were never trained on all 1,115 fires, because the record says the experiments use tiles representing 1,115 events, and strict-split experiments hold some of those fires out for testing.",
+ "failing_lines": [
+  {
+   "line": 1,
+   "text": "Sixty four AI models predict wildfire spread across Alaska and Canada, one day ahead.",
+   "rubric": "FACT",
+   "evidence": "C14 'Trained checkpoints for 64 models'; C22 title 'next-day wildfire spread prediction: a Canada-Alaska benchmark study'; C18 'across Canada and Alaska during 2015-2019'",
+   "reason": "The bare present tense says the models forecast Alaska and Canada fires now. The claims carry only a benchmark on 2015 to 2019 fires, and the handoff bars any suggestion of operational use. 'Sixty four AI models' holds, because the record itself says 64 models, counting the six strict-split runs, and the line does not say 64 distinct designs.",
+   "replacement": "Sixty four AI models predict wildfire spread across Alaska and Canada one day ahead, tested on past fires.",
+   "replacement_claims": ["C14", "C18", "C22"],
+   "replacement_voice_gate": "18 words, 'Sixty four' in words 1 and 2, hook_stake 'wildfire spread' in words 6 and 7, hook_who 'Alaska' in word 9, the same token positions as the original that passed lint"
+  },
+  {
+   "line": 2,
+   "text": "So the researchers trained them on one thousand one hundred fifteen fires, from twenty fifteen to twenty nineteen.",
+   "rubric": "FACT",
+   "evidence": "C17 verbatim 'The experiments use 8,131 daily image tiles representing 1,115 wildfire events'; C15 'six additional strict-split experiments'",
+   "reason": "The source says the experiments use the 1,115 events, which covers training and testing. 'Trained them on' all 1,115 is not carried, and the split experiments imply that part of the data was held out.",
+   "replacement": "So their benchmark draws on one thousand one hundred fifteen fires, from twenty fifteen to twenty nineteen.",
+   "replacement_claims": ["C17", "C18"],
+   "replacement_word_count": 17
+  },
+  {
+   "line": 4,
+   "text": "So on December thirtieth, the team released its code and all of its trained models on Zenodo.",
+   "rubric": "FACT",
+   "evidence": "C13 'version 1 of the code and model checkpoints', December 30, 2026; C14 'Trained checkpoints for 64 models'",
+   "reason": "'All of its trained models' says the team has no other models, and no claim carries that. The claims support 'the sixty four trained models' (checkpoints) and the code.",
+   "replacement": "So on December thirtieth, the team released its code and the sixty four trained models on Zenodo.",
+   "replacement_claims": ["C13", "C14"],
+   "replacement_word_count": 17
+  },
+  {
+   "line": 5,
+   "text": "Now anyone can rerun the training and the testing from five Kaggle notebooks, under the MIT License.",
+   "rubric": "FACT",
+   "evidence": "C21 'five Kaggle notebooks for data preprocessing, model training and evaluation'; C19 'MIT License'",
+   "reason": "'Anyone can rerun' claims the results can be reproduced, which nobody checked (data access, compute). The claims carry that the notebooks exist, what they cover and the license, which permits reuse.",
+   "replacement": "Now five Kaggle notebooks cover the preprocessing, training and testing, free to reuse under the MIT License.",
+   "replacement_claims": ["C21", "C19"],
+   "replacement_word_count": 17,
+   "pause_before_s_unchanged": 0.7
+  }
+ ],
+ "lines_holding": [
+  {
+   "line": 3,
+   "text": "But the authors report that short term fire history outweighs model architecture, the way each model is built.",
+   "claims": ["C22"],
+   "note": "Hedged as C22 requires. 'The way each model is built' is a fair plain gloss of architecture. 18 words."
+  }
+ ],
+ "open_flags": ["line 1", "line 2", "line 4", "line 5"]
+}

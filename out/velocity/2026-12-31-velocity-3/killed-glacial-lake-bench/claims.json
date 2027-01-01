@@ -1,0 +1,221 @@
+{
+ "run_date": "2026-12-31",
+ "edition": "2026-12-31-velocity-3",
+ "story": "Glacial Lake-Bench v2.0 labels 49,594 glacial lake outlines in 18 RGI regions, Alaska region 1 (STORY KILLED, no Alaska-specific number in any source)",
+ "source_fetch_summary": {
+  "webfetch_calls": 9,
+  "distinct_urls_fetched": 8,
+  "repeat_reasons": [
+   {"url": "https://www.usgs.gov/centers/alaska-science-center/science/suicide-basin-glacial-lake-outburst-floods", "reason": "first attempt timed out (no data for 30s), retried once, timed out again"}
+  ]
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "Zenodo published Glacial Lake-Bench version 2.0 on December 30th.",
+   "value": "December 30th",
+   "verbatim": "Publication date: 2026-12-30",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Fetched via the record's API endpoint https://zenodo.org/api/records/25808367. Version v2.0. Record created 2026-12-31T01:17:20 UTC, so the listed publication date precedes the UTC creation stamp by hours. Inside the window."
+  },
+  {
+   "id": "C02",
+   "claim": "The dataset holds 18,879 image and label pairs from 18 RGI regions.",
+   "value": "18,879 image and label pairs",
+   "verbatim": "18,879 image-label pairs from 18 RGI regions (2020)",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "The pairs are 2020 imagery. Do not mix with v1: the ESSD preprint for v1 says 19,115 image-label pairs, and the v2 record says scores are not comparable across versions."
+  },
+  {
+   "id": "C03",
+   "claim": "The record lists Alaska as RGI region 1 with the code AK.",
+   "value": "region 1",
+   "verbatim": "AK | 1 Alaska",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Region naming table row. This is a naming convention only. The record gives no Alaska count of chips, pairs or lakes."
+  },
+  {
+   "id": "C04",
+   "claim": "The dataset includes 49,594 lake polygons in one file.",
+   "value": "49,594 lake polygons",
+   "verbatim": "all 49,594 lake polygons of GLB in one file, with attributes",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Polygons, not lakes. See C05: one lake can appear in several overlapping chips."
+  },
+  {
+   "id": "C05",
+   "claim": "The polygons represent 47,023 distinct lakes.",
+   "value": "47,023 lakes",
+   "verbatim": "Polygons of the same lake in overlapping chips have the same number (47,023 lakes)",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Sanity check passes, 47,023 lakes is below 49,594 polygons. Copy should say lakes or polygons precisely, never 49,594 lakes."
+  },
+  {
+   "id": "C06",
+   "claim": "The release adds a transferability set of 287 image and label pairs from 2026.",
+   "value": "287 image and label pairs",
+   "verbatim": "a transferability set of 287 image-label pairs from 2026",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Folder transferability_2026/. Its shapefile holds 1,067 polygons per the fetch response (not captured as a standalone verbatim, do not use)."
+  },
+  {
+   "id": "C07",
+   "claim": "Image chips have a 10 m pixel size, with some Sentinel-2 Level-2A bands resampled to 10 m.",
+   "value": "10 m",
+   "verbatim": "Pixel size is 10 m",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.88,
+   "needs_softening": true,
+   "notes": "Second verbatim for bands 5 and 6: 'Sentinel-2 Level-2A, resampled to 10 m'. Do not say every Sentinel-2 band is native 10 m; say the chips are 10 m pixels."
+  },
+  {
+   "id": "C08",
+   "claim": "The chips also carry Sentinel-1 radar bands.",
+   "value": "Sentinel-1",
+   "verbatim": "Sentinel-1 RTC",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Bands 9 and 10, VV and VH, with HH and HV in 5,094 chips per the response."
+  },
+  {
+   "id": "C09",
+   "claim": "Slope and elevation bands come from the Copernicus DEM at 30 m, resampled to 10 m.",
+   "value": "Copernicus DEM",
+   "verbatim": "Copernicus DEM (30 m), resampled to 10 m",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Corroborated by the ESSD preprint abstract, which lists Sentinel-2, Sentinel-1 and Copernicus DEM-derived terrain, 11 channels."
+  },
+  {
+   "id": "C10",
+   "claim": "The record includes predictions from a SegFormer model trained on the dataset's training split.",
+   "value": "SegFormer",
+   "verbatim": "predictions of SegFormer trained on the GLB training split (0/1)",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "The AI element. The v1 preprint baselines were U-Net, DeepLabv3+, DOFA and Prithvi-EO-2.0, not SegFormer, so attribute SegFormer to v2 only."
+  },
+  {
+   "id": "C11",
+   "claim": "The SegFormer seed runs scored a lake IoU of 0.845, 0.840 and 0.832.",
+   "value": "0.845, 0.840 and 0.832",
+   "verbatim": "lake IoU 0.845, 0.840 and 0.832",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.88,
+   "needs_softening": true,
+   "notes": "Authors' self-reported scores, not independently reviewed. Hedge as 'the authors report'. Paper is a preprint under ESSD review."
+  },
+  {
+   "id": "C12",
+   "claim": "The dataset's citation names Saurabh Kaushik with co-authors Beth Tellman, Ian Howat and Umesh Haritashya.",
+   "value": "Tellman, Howat and Haritashya",
+   "verbatim": "Kaushik, S., Tellman, B., Howat, I., and Haritashya, U.",
+   "source_url": "https://doi.org/10.5281/zenodo.25808367",
+   "source_outlet": "Zenodo",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-30",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Full first names confirmed by Crossref for DOI 10.5194/essd-2026-474. Record creator Kaushik is at the University of Wisconsin-Madison. License CC BY 4.0. Initial lake outlines credited to Zhang, Wang and An (2024)."
+  },
+  {
+   "id": "C13",
+   "claim": "The paper describing the dataset was posted as an ESSD preprint on July 9th and is under review.",
+   "value": "July 9th",
+   "verbatim": "currently under review for the journal ESSD",
+   "source_url": "https://essd.copernicus.org/preprints/essd-2026-474/",
+   "source_outlet": "Earth System Science Data (Copernicus Publications)",
+   "source_is_primary": true,
+   "date_of_source": "2026-07-09",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Background, outside the window. Posting date 09 Jul 2026 per the page; page last updated 25 Dec 2026. Use only to say the paper is not yet peer-review accepted."
+  },
+  {
+   "id": "C14",
+   "claim": "NWS Juneau reported that Suicide Basin released a second time on October 2nd and Mendenhall Lake crested at 10.18 ft, just above moderate flood stage.",
+   "value": "10.18 ft",
+   "verbatim": "Suicide basin released for a second time on October 2nd and the Mendenhall Lake crested at 10.18 ft, just above moderate flood stage of 10ft.",
+   "source_url": "https://www.weather.gov/ajk/suicideBasin",
+   "source_outlet": "National Weather Service Juneau",
+   "source_is_primary": true,
+   "date_of_source": "2026-10-13",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Background stake. Page last update October 13th, 2026; it also references 'the August 2026 event'. The page does NOT describe Suicide Basin as glacier-dammed, does not name the Mendenhall River or affected neighborhoods, and does not use the words outburst flood. USGS timed out twice and the CBJ URL tried was 404, so the stake is supported only as worded here."
+  }
+ ],
+ "stories_surviving": [],
+ "killed": [
+  {
+   "claim": "STORY: Glacial Lake-Bench v2.0 as an Alaska story",
+   "why": "Brief condition 1 fails. No source states an Alaska-specific number. The v2 record and the v1 record (10.5281/zenodo.17917359) name Alaska only as region code AK with no counts, and the ESSD preprint abstract has none. Per the brief the story dies. The 13 dataset claims above are verified but carry no Alaska fit."
+  },
+  {
+   "claim": "Alaska holds 3,323 images in the dataset",
+   "why": "Appears only in ESSD referee comment RC2 (Renzhe Wu, September 14th) as 'Alaska 3,323 vs. Middle East 97', a reviewer's statement about v1 that the authors' pages do not confirm, and v1 is not v2. Not a source statement of the dataset."
+  },
+  {
+   "claim": "Suicide Basin is a glacier-dammed lake whose outburst floods reach the Mendenhall River and Juneau homes",
+   "why": "Not stated on the fetched NWS Juneau page. USGS page timed out twice, CBJ URL returned 404. Stake must be rewritten to C14 wording (a Suicide Basin release and a Mendenhall Lake crest at moderate flood stage)."
+  },
+  {
+   "claim": "Juneau residents live downstream of lakes like those in the dataset",
+   "why": "No source links Suicide Basin to the dataset's polygons. Never imply Suicide Basin is in Glacial Lake-Bench."
+  },
+  {
+   "claim": "The 2026 transferability shapefile holds 1,067 polygons",
+   "why": "Seen only in the fetch tool's paraphrase, not captured as a standalone verbatim."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-31-velocity-2",
+ "signed": false,
+ "lines_sha256_reviewed": "ce885859cbc547720b900749e8b012c8360f57d807fd39566eb8ceb80156e72d",
+ "basis": "claims.json in this folder, judged line by line against claims_by_line. No new research.",
+ "failing_lines": [
+  {
+   "line": 1,
+   "current": "Ten pages turn a flooding Kuskokwim River city into a game anyone can play.",
+   "reason": "Three problems. (a) C10 says a city 'facing permafrost thaw and flooding'. 'A flooding city' says it is flooding now, and the claim doesn't carry that. (b) 'A game anyone can play' says the game is public. C08 says only 'with scenarios precomputed for browser play', which describes the design. No claim says it is released or open to everyone. (c) 'Ten pages turn' leaves the listener to work out that ten pages is the paper's length. 'In ten pages' makes that plain.",
+   "replacement": "In ten pages, a flood-threatened Kuskokwim River city becomes a game built for browser play.",
+   "replacement_claims": ["C05", "C10", "C08"],
+   "voice_gate": "15 words. Hard number 'ten' is word 2. Stake 'flood-threatened' is word 5 and who 'Kuskokwim River city' is words 6 to 8, the same slots as the current line, with one extra syllable. Check on voice_timing.json that 'city' ends by 3.0 s. If it doesn't, drop 'River' and register hook_who 'Kuskokwim city'. Set hook_who 'Kuskokwim River city' and hook_stake 'flood-threatened'."
+  },
+  {
+   "line": 2,
+   "current": "So an AI world model rebuilds the city from drone imagery, as a cloud of Gaussian splats.",
+   "reason": "The source calls it 'physics-aware Gaussian splat world model: a Gaussian splat reconstruction from drone imagery'. It never says AI. The 'learned 3D reconstruction' idea is only an interpretation in the C06 notes, not source text. 'AI world model' brings in the machine-learning sense of world model, which the record doesn't carry.",
+   "replacement": "So a world model rebuilds the city from drone imagery, as a cloud of Gaussian splats.",
+   "replacement_claims": ["C06"],
+   "voice_gate": "16 words."
+  },
+  {
+   "line": 4,
+   "current": "Still, their four part framework starts by encoding knowledge of the place under governance.",
+   "reason": "The verbatim text is 'a four-component framework: capture the place, encode knowledge under governance'. The framework starts with capturing the place. Encoding knowledge is the second part. 'Knowledge of the place' also changes the source's wording.",
+   "replacement": "Still, their four part framework starts by capturing the place, then encoding knowledge under governance.",
+   "replacement_claims": ["C09"],
+   "voice_gate": "15 words. It names only the first two components, as C09 allows."
+  },
+  {
+   "line": 6,
+   "current": "So the player learns whether key destinations across the city still remain reachable.",
+   "reason": "'Across the city' isn't in C11, which reads 'learns whether key destinations remain reachable'. The claim says nothing about where the destinations are. This is a small addition, but it isn't carried.",
+   "replacement": "So the player learns whether key destinations still remain reachable as the dials move.",
+   "replacement_claims": ["C11"],
+   "voice_gate": "14 words. Keep pause_before_s 0.7."
+  }
+ ],
+ "passing_lines": [
+  {"line": 3, "note": "C07 carries 'coupled to Material Point Method physics'. 'A picture can't flood, so' is the narrator's framing of a reason, not a sourced claim. It reads as framing, so it passes."},
+  {"line": 5, "note": "C11 carries 'sets flood and warming dials' and C08 carries 'browser play'. 'Now' is a sequence word and doesn't claim the game is out."}
+ ],
+ "after_fix": "Any change alters lines_sha256. Re-run lint and send the revised narration.json back for signature. Line 1 also changes hook_stake."
+}

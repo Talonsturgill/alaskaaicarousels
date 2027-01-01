@@ -1,0 +1,46 @@
+{
+ "payoff_frame": "The Zenodo release dated December 30th opens: code, 64 trained checkpoints and five Kaggle notebooks under the MIT License, the map of Alaska and Canada behind it.",
+ "beats": [
+  {
+   "summary": "Sixty four AI models predict wildfire spread across Alaska and Canada one day ahead, tested on past fires.",
+   "traces_to": [
+    "C14",
+    "C18",
+    "C22"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So their benchmark draws on 1,115 fires from 2015 to 2019.",
+   "traces_to": [
+    "C17",
+    "C18",
+    "C16"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the authors report that short-term fire history outweighs model architecture.",
+   "traces_to": [
+    "C22"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So on December 30th the team released its code and the 64 trained models on Zenodo.",
+   "traces_to": [
+    "C13",
+    "C14",
+    "C20"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now five Kaggle notebooks cover the preprocessing, training and testing, free to reuse under the MIT License.",
+   "traces_to": [
+    "C21",
+    "C19"
+   ]
+  }
+ ]
+}
