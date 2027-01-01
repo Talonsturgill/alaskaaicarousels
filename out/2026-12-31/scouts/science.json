@@ -1,0 +1,370 @@
+{
+ "beat": "Beat B, Science & climate [science]",
+ "stories": [
+  {
+   "story_title": "Bethel-area climate game: a drone-built 3D twin of a Kuskokwim River town, with flood and warming dials",
+   "summary_2_sentences": "A HICSS-60 paper by Krishna Kumar, Cheng-Hsi Hsiao, Daniel Butcher and Kasey Faust, deposited in the University of Hawaii ScholarSpace repository on December 27th, builds a 'physics-aware Gaussian splat world model' from drone imagery of 'a city on the Kuskokwim River facing permafrost thaw and flooding', coupled to the Material Point Method, with scenarios precomputed so the game runs in a browser. A resident walks through a photorealistic copy of their own neighborhood, sets flood and warming dials, and sees whether key destinations can still be reached; the record's subject tags include 'indigenous data sovereignty (care)'.",
+   "why_it_matters_to_alaskans": "It turns drone imagery and a learned 3D reconstruction into a planning tool that a Y-K Delta community could use to test which clinics, schools or roads stay reachable as permafrost thaws and floods rise, and it names Indigenous data governance (CARE) as part of the design.",
+   "the_numbers": [
+    {
+     "value": "4",
+     "what": "parts of the framework: capture the place, encode local knowledge under governance, couple to plausible futures, deliver situated interaction",
+     "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555"
+    },
+    {
+     "value": "10 pages",
+     "what": "length of the paper (record format field)",
+     "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555"
+    },
+    {
+     "value": "60th",
+     "what": "Hawaii International Conference on System Sciences, where the paper appears; the record's issued date is 2027-01-05",
+     "source_url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555"
+    }
+   ],
+   "visual_potential": "Place: a river town cut into a point-cloud or splat mosaic with a rising water plane. Two dials (flood, warming) and reachability lines from home to destinations that break as the water rises. Timeline: thaw and flood versus route count.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-27",
+    "url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+    "what": "HICSS-60 paper 'Physics-Aware Gaussian Splat World Models for Place-Based Climate Serious Games' deposited in ScholarSpace (dc.date 2026-12-27T17:49:59Z; issued 2027-01-05)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555",
+     "outlet": "University of Hawaii ScholarSpace (HICSS-60 proceedings), OAI-PMH record",
+     "pub_date": "2026-12-27",
+     "author": "Krishna Kumar; Cheng-Hsi Hsiao; Daniel Butcher; Kasey Faust",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.openalex.org/works?search=%22Gaussian%20Splat%20World%20Models%22",
+     "outlet": "OpenAlex (metadata and abstract index)",
+     "pub_date": "2026-12-27",
+     "author": "OpenAlex",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "64 wildfire-spread models over Canada and Alaska: recent fire history beats model architecture",
+   "summary_2_sentences": "A Zenodo software release published December 30th (DOI 10.5281/zenodo.25780606, MIT license) holds the code and 64 model checkpoints for 'Short-term fire history outweighs model architecture in next-day wildfire spread prediction: a Canada-Alaska benchmark study'. The benchmark covers 2015 to 2019 using 8,131 daily image tiles from 1,115 wildfire events at 50 m resolution, with ablations on terrain and vegetation (slope, EVI, LAI), six strict-split experiments and five Kaggle notebooks.",
+   "why_it_matters_to_alaskans": "Alaska fire managers plan each day's suppression around where a fire will run next; this benchmark says yesterday's burn footprint carries more of the forecast than fancier AI, a practical point for the Alaska Interagency Coordination Center and anyone buying AI fire tools.",
+   "the_numbers": [
+    {
+     "value": "64",
+     "what": "model checkpoints released, including six strict-split experiments",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    },
+    {
+     "value": "1,115",
+     "what": "wildfire events in Canada and Alaska, 2015 to 2019",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    },
+    {
+     "value": "8,131",
+     "what": "daily image tiles",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    },
+    {
+     "value": "50 m",
+     "what": "tile resolution",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    },
+    {
+     "value": "1.1 GB",
+     "what": "size of the checkpoint archive",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605"
+    }
+   ],
+   "visual_potential": "Comparison: a bar ranking of 64 models where the 'with fire history' group clearly beats the architecture split. Grid of 8,131 tiles as a quantity field; a fire perimeter growing day to day.",
+   "primary_event": {
+    "kind": "release",
+    "date": "2026-12-30",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+    "what": "Zenodo v1 release of code and 64 model checkpoints for a Canada-Alaska next-day wildfire spread benchmark"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+     "outlet": "Zenodo",
+     "pub_date": "2026-12-30",
+     "author": "Bhanu Sai Akhil Konda; Sandesh Nampally; Shobhan Parida; Rama Chandra Prasad (IIIT Hyderabad); Suresh Babu K V (University of Cape Town)",
+     "primary_source": true
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "36,000 hours of Arctic Coastal Plain sound, sorted by a neural network: Prudhoe Bay vs the Refuge",
+   "summary_2_sentences": "A UAF-led paper in Ecological Indicators (vol. 194, article 116011, registered December 17th) used autonomous recorders across about 8,000 km2 of Alaska's Arctic Coastal Plain over four summers (2019, 2021 to 2023) and a convolutional neural network sound-source classifier to analyze more than 36,000 hours of audio. Human noise turned up in 13.8% of recordings at the Prudhoe Bay Oilfield Complex against 1.8% in the Arctic National Wildlife Refuge, and mean loudness was 32.3 dBA against 29.3 dBA.",
+   "why_it_matters_to_alaskans": "It gives the North Slope a machine-measured noise baseline just as Coastal Plain leasing and oilfield expansion are argued over, so permits and land-use plans can cite numbers rather than impressions.",
+   "the_numbers": [
+    {
+     "value": "36,000+ hours",
+     "what": "recordings analyzed, excluding high wind",
+     "source_url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011"
+    },
+    {
+     "value": "8,000 km2",
+     "what": "study area on the Arctic Coastal Plain",
+     "source_url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011"
+    },
+    {
+     "value": "13.8% vs 1.8%",
+     "what": "recordings with human noise, Prudhoe Bay vs ANWR",
+     "source_url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011"
+    },
+    {
+     "value": "32.3 vs 29.3 dBA",
+     "what": "mean sound pressure level, Prudhoe Bay vs ANWR",
+     "source_url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011"
+    },
+    {
+     "value": "56.8% vs 40.6%",
+     "what": "silence, ANWR vs Prudhoe Bay",
+     "source_url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011"
+    },
+    {
+     "value": "NSF 1839192; NIGMS P20GM103395",
+     "what": "funding awards",
+     "source_url": "https://api.crossref.org/works/10.1016/j.ecolind.2026.116011"
+    }
+   ],
+   "visual_potential": "Geography: two regions on the coastal plain map (Prudhoe Bay and ANWR) with recorder dots. Comparison: stacked bars of anthrophony, biophony and silence. Quantity: 36,000 hours as a waveform strip.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1016/j.ecolind.2026.116011",
+    "what": "Ecological Indicators article 116011, 'The soundscapes of Alaska's Arctic coastal plain', registered and published online (Crossref created 2026-12-17; print January 2027)"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.crossref.org/works/10.1016/j.ecolind.2026.116011",
+     "outlet": "Crossref (publisher-deposited record, Elsevier)",
+     "pub_date": "2026-12-17",
+     "author": "Maxwell C. Plichta; Todd J. Brinkman; Megan E. Perra; Enis Berk Coban; Adele K. Reinking; Glen E. Liston; Natalie T. Boelman",
+     "primary_source": true
+    },
+    {
+     "url": "https://api.openalex.org/works/doi:10.1016/j.ecolind.2026.116011",
+     "outlet": "OpenAlex (abstract and affiliations: Institute of Arctic Biology, UAF)",
+     "pub_date": "2026-12-17",
+     "author": "OpenAlex",
+     "primary_source": false
+    }
+   ],
+   "confidence": "medium",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "LADS: a full Kenai River salmon season of ADF&G sonar released as an AI counting dataset",
+   "summary_2_sentences": "An arXiv preprint submitted December 18th by Caltech, MIT and Skagit Fisheries Enhancement Group researchers (Stathatos, Hobley, Gaston, Young, Beery, Perona) releases LADS, built from ADF&G's five ARIS sonars at Kenai River Mile 13.7 over the whole 2021 season (May 16th to August 20th): 22,534 ten-minute clips, about 3,622 hours, 109.4 million frames and 7.5 TB. It learns counts from ADF&G's own shortcut of marking only the first five fish in busy clips, and its counter reaches nMAE 0.24 to 0.28 against a human-to-human 0.14.",
+   "why_it_matters_to_alaskans": "Kenai sonar counts drive in-season openings and closures for one of Alaska's most contested fisheries; a counter trained on the department's existing labels could speed counts without new annotation work.",
+   "the_numbers": [
+    {
+     "value": "3,622 hours",
+     "what": "annotated sonar footage (table lists 3,623)",
+     "source_url": "https://arxiv.org/html/2612.31672v1"
+    },
+    {
+     "value": "22,534",
+     "what": "ten-minute clips, 99.9% annotated",
+     "source_url": "https://arxiv.org/html/2612.31672v1"
+    },
+    {
+     "value": "5",
+     "what": "ARIS sonar sensors at River Mile 13.7",
+     "source_url": "https://arxiv.org/html/2612.31672v1"
+    },
+    {
+     "value": "nMAE 0.24 to 0.28 vs 0.14",
+     "what": "model count error vs human-to-human agreement",
+     "source_url": "https://arxiv.org/html/2612.31672v1"
+    },
+    {
+     "value": "7.5 TB",
+     "what": "raw footage",
+     "source_url": "https://arxiv.org/html/2612.31672v1"
+    }
+   ],
+   "visual_potential": "Timeline: 95 of 97 season days as a strip of clips, peak-season density. Five sensor beams across the river cross-section. Comparison: model error vs human error bars.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-18",
+    "url": "https://arxiv.org/abs/2612.31672",
+    "what": "arXiv:2612.31672v1 submitted: LADS low-SNR sonar video counting dataset from the Kenai River"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.31672",
+     "outlet": "arXiv",
+     "pub_date": "2026-12-18",
+     "author": "Suzanne Stathatos et al.",
+     "primary_source": true
+    },
+    {
+     "url": "https://arxiv.org/html/2612.31672v1",
+     "outlet": "arXiv HTML full text",
+     "pub_date": "2026-12-18",
+     "author": "Suzanne Stathatos et al.",
+     "primary_source": true
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "An AI volcano-quake classifier tested on Alaska: 95% on old events, 62 of 127 after release",
+   "summary_2_sentences": "A single-author University of Manchester preprint on Zenodo (December 19th) tests the released VOISS-Net spectrogram classifier against reviewed earthquake origins at Alaskan volcanoes: 1,399 of 1,471 events (95.11%) got the Earthquake label at four nominally unseen volcanoes, and 138 of 147 (93.88%) at the Tanaga and Takawangha reference stations. A post-release Alaska sample scored 62 of 127, and shifting the two-minute window one minute later cost 238 net hits.",
+   "why_it_matters_to_alaskans": "AVO watches more than 50 active volcanoes in aviation corridors, so how a machine classifier holds up outside its training set is a real operational question.",
+   "the_numbers": [
+    {
+     "value": "1,399 of 1,471 (95.11%)",
+     "what": "events labeled Earthquake at four unseen Alaskan volcanoes",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25421839"
+    },
+    {
+     "value": "62 of 127",
+     "what": "hits in a post-release Alaska sample",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25421839"
+    },
+    {
+     "value": "238",
+     "what": "net hits lost by shifting the window one minute later",
+     "source_url": "https://zenodo.org/doi/10.5281/zenodo.25421839"
+    }
+   ],
+   "visual_potential": "Aleutian arc map with the named reference volcanoes; a spectrogram window sliding one minute with hits dropping away.",
+   "primary_event": {
+    "kind": "publication",
+    "date": "2026-12-19",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.25421839",
+    "what": "Zenodo preprint v1 'How catalogue selection and window position shape earthquake agreement in VOISS-Net'"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://zenodo.org/doi/10.5281/zenodo.25421839",
+     "outlet": "Zenodo",
+     "pub_date": "2026-12-19",
+     "author": "S M Abdulla Al Mamun (University of Manchester)",
+     "primary_source": true
+    }
+   ],
+   "confidence": "low",
+   "is_in_window": true,
+   "background_context": false
+  },
+  {
+   "story_title": "NSF awards UAF $459,185 for a three-site upper-atmosphere network (TITAN-3D)",
+   "summary_2_sentences": "NSF award 2628482, dated December 21st, gives the University of Alaska Fairbanks $459,185 (PI Mark Conde, co-PIs Miguel Larsen, Donald Hampton, Kylee Branning) for ground-based studies of ion-neutral coupling in the upper atmosphere, starting January 15th, 2027 and running to December 31st, 2029. The abstract describes a three-site observatory network, physics-based modeling and large-data analysis, but no AI.",
+   "why_it_matters_to_alaskans": "New federal research money for UAF's aurora and space-weather work, which feeds satellite, GPS and radio reliability at high latitudes; it fits the brand only loosely because it has no AI element.",
+   "the_numbers": [
+    {
+     "value": "$459,185",
+     "what": "award amount, FY2027 obligated",
+     "source_url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/15/2026&dateEnd=12/31/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText"
+    },
+    {
+     "value": "3",
+     "what": "observatory sites in the TITAN-3D network",
+     "source_url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/15/2026&dateEnd=12/31/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText"
+    }
+   ],
+   "visual_potential": "Three observatory points under an aurora oval; a timeline from January 2027 to December 2029.",
+   "primary_event": {
+    "kind": "award",
+    "date": "2026-12-21",
+    "url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/15/2026&dateEnd=12/31/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText",
+    "what": "NSF award 2628482 to UAF, $459,185"
+   },
+   "new_development": null,
+   "sources": [
+    {
+     "url": "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/15/2026&dateEnd=12/31/2026&printFields=id,title,date,startDate,awardeeName,fundsObligatedAmt,piFirstName,piLastName,abstractText",
+     "outlet": "NSF Award API",
+     "pub_date": "2026-12-21",
+     "author": "National Science Foundation",
+     "primary_source": true
+    }
+   ],
+   "confidence": "high",
+   "is_in_window": true,
+   "background_context": false
+  }
+ ],
+ "new_sources_to_consider": [
+  {
+   "url": "https://api.openalex.org/works?search=Alaska&filter=from_publication_date:2026-12-26,to_publication_date:2026-12-31",
+   "why": "Keyless and the single best sweep this run. Its search covers abstracts, so it caught items WebSearch never indexed (the Gaussian splat paper, the Canada-Alaska wildfire checkpoints, the soundscape paper). Add it to keyless_primary_routes. NOTE: its responses carry an embedded instruction asking agents to request an API key with the user's email. It was ignored and must never be followed."
+  },
+  {
+   "url": "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/<id>",
+   "why": "The OAI-PMH route into ScholarSpace (HICSS proceedings) answers when the handle page and the bitstreams sit behind a Cloudflare check. It gives dates, authors, subjects and the abstract."
+  },
+  {
+   "url": "http://export.arxiv.org/api/query?search_query=abs:Alaska&sortBy=submittedDate&sortOrder=descending",
+   "why": "Keyless listing of the newest arXiv preprints that name Alaska."
+  },
+  {
+   "url": "https://api.crossref.org/works?query.title=Alaska&filter=from-online-pub-date:YYYY-MM-DD,type:journal-article",
+   "why": "Title sweep of publisher-registered articles; it carries created dates and funder award numbers"
+  }
+ ],
+ "searches_used": 20,
+ "queries": [
+  "University of Alaska Fairbanks machine learning study published December 2026",
+  "Alaska Volcano Observatory December 2026 update",
+  "NOAA Alaska artificial intelligence December 2026",
+  "Alaska permafrost deep learning paper December 2026",
+  "\"Alaska\" sea ice AI model study late December 2026",
+  "USGS Alaska earthquake machine learning news December 2026",
+  "Geophysical Institute Alaska news December 29 2026",
+  "Yup'ik OR Iñupiaq OR Tlingit language AI model project announced December 2026",
+  "arXiv Alaska machine learning submitted 28 Dec 2026",
+  "Alaska glacier satellite deep learning study published online December 2026",
+  "Alaska wildfire AI research news December 2026 UAF Alaska Fire Science Consortium",
+  "Sealaska Heritage Institute AI Tlingit translator December 2026",
+  "Alaska Earthquake Center news December 2026",
+  "Alaska Ocean Observing System OR Saildrone Alaska December 2026 announcement",
+  "University of Alaska Anchorage research AI news December 2026",
+  "The Cryosphere OR \"Remote Sensing\" Alaska neural network paper published 2026-12",
+  "NASA Alaska Arctic AI satellite study December 2026 ABoVE",
+  "ACUASI drone Alaska December 2026",
+  "Alaska Native data sovereignty AI announcement December 2026",
+  "National Weather Service Alaska AI sea ice forecast new product December 2026"
+ ],
+ "feeds_read": [
+  "https://www.nomenugget.net/rss.xml",
+  "https://alaskaseagrant.org/feed/",
+  "https://www.ktoo.org/feed/",
+  "https://alaskabeacon.com/feed/",
+  "https://alaska-native-news.com/category/science/feed/",
+  "https://www.uaf.edu/news/"
+ ],
+ "nothing_new": null,
+ "dead_ends": [
+  "https://scholarspace.manoa.hawaii.edu/bitstreams/900182e3-10e1-4934-8957-1bf61058d492/download : PDF, no HTML rendering found (full text of the Gaussian splat HICSS paper, 0741.pdf). The handle page and the TEXT bitstream (https://scholarspace.manoa.hawaii.edu/bitstreams/172df88c-b52f-4cd8-a4c5-ca12bcfcd03e/download) both returned a Cloudflare check, so the showrunner should run fetch_pdf_text.py on it to name the town (the abstract says only 'a city on the Kuskokwim River') and get affiliations and any quantitative results. The OAI-PMH record was read instead.",
+  "https://www.sciencedirect.com/science/article/pii/S1470160X26014147 (soundscape paper) returned 403, and the r.jina.ai proxy hit Cloudflare. Crossref and OpenAlex records were used for dates, funders and the abstract. CNN accuracy figures are unverified.",
+  "https://pubs.usgs.gov/pubs-services/publication/?q=Alaska&mod_x_days=14 returned 403. No USGS publications sweep this run.",
+  "uarctic.uaf.edu does not resolve in this session (ENOTFOUND). The IARC news page was not read.",
+  "The feed leads were all dead for AI: the UAF index (Chena River LiDAR history, no AI; 'Why is snow white?'), Sea Grant (newest December 17th, no AI), the Nome Nugget (graphite mine permitting, no AI), the Beacon and KTOO (year-end recaps, diesel bills, 'Could Juneau be a climate refuge?', no AI or model named).",
+  "The Federal Register API (term Alaska, and 'Super Intelligence' Alaska, on or after 2026-12-17) found only covered items (2026-26056, 2026-26453, 2026-26458) and non-AI notices. I read USCG 2026-25856 (the M/V REMOTE SUPPLIER fuel exemption: 'Remote' names the delivery sites, not remote operation) and NOAA 2026-25891 (the observer information collection, no EM or AI).",
+  "The NSF Award API (AK, December) returned a single award (2628482). The keyword 'Alaska machine learning' sweep found no other Alaska awards.",
+  "Checked and dropped as not Alaska or not AI: arXiv 2612.37961 (Nilas sea ice, Barents and Weddell only), Frontiers in Water LSTM (Yukon Territory, Canada), agrformet fire-weather LSTM (Canada only), Dark Ecology NEXRAD dataset (Alaska not named), the Prudhoe Bay polar bear encounter preprint (GLM, no AI), the coastal wolves epigenetics paper (no AI), the EarthArXiv wells preprint (no Alaska).",
+  "OVERLAP FLAGS for the showrunner's story_guard and dedupe: LADS (Kenai sonar counting) sits close to the 12-28 post '11 sonar sites from Alaska to Northern California' (CFC26). The VOISS-Net preprint sits close to the 12-29/30 post '7,181 Alaska forecast points test six California trained quake models' (a different author and model, but the same preprint-on-Zenodo genre). The thaw-pond ML paper (10.2166/wcc.2026.439, December 23rd) and the soil moisture dataset (10.1038/s41597-026-08314-9) are already covered and were left out.",
+  "Search cap: 20 of 30 used. WebSearch surfaced nothing newer than November for this beat, so the rest of the work went through the keyless APIs (OpenAlex, Crossref, arXiv, NSF, Federal Register) by WebFetch."
+ ]
+}

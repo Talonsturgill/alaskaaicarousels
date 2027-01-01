@@ -19,13 +19,18 @@
    "searches": 2
   },
   "research": {
-   "status": "in_progress",
+   "status": "done",
    "artifacts": [
-    "out/2026-12-31/briefs/2-1-scout-1.md ... 2-1-scout-6.md"
+    "out/2026-12-31/scouts/{maritime,science,power,policy,field,community}.json",
+    "out/2026-12-31/findings_merged.json",
+    "out/2026-12-31/sources/"
    ],
-   "note": "scouts briefed; results go to out/2026-12-31/scouts/<beat>.json"
+   "note": "freshness_gate scouts PASS (science FULL, five EMPTY_DECLARED), no re-scout owed"
   },
-  "claims": "pending",
+  "claims": {
+   "status": "in_progress",
+   "note": "fact-checker briefed at out/2026-12-31/briefs/3-claims-fact-checker-1.md"
+  },
   "docket": {
    "status": "partial",
    "note": "steps 0, 2, 5, 6 done 2026-12-31 runner 2; step 1 (new items from claims) waits for claims.json",
