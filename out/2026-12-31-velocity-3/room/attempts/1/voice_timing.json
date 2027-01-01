@@ -1,0 +1,720 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
+ "locked_utc": "2027-01-01T07:20:36Z",
+ "voice": "Sulafat",
+ "narration_sha256": "1d65e4161469b418634cdfaab51ed73b2c37a08370eea50edbd783965c491f2f",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "141e44c198d02b6edbc50408f169142f70a3ecfbea2a72ac93fcc6eb294d59c9",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Nearly half of guest questions in Alaska and Hawaiian's web chat got resolved, the airline says.",
+   "start_s": 0.15,
+   "end_s": 5.43,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/10e6215875e09cd9f26a.wav",
+   "seconds": 5.28
+  },
+  {
+   "index": 1,
+   "text": "The two airlines moved sixty nine point seven million pounds of cargo to, from and within Alaska.",
+   "start_s": 5.73,
+   "end_s": 12.31,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/98090397062444397884.wav",
+   "seconds": 6.58
+  },
+  {
+   "index": 2,
+   "text": "And since July, the pilots who fly for Alaska Airlines have had AI powered route intelligence on their iPads.",
+   "start_s": 12.61,
+   "end_s": 19.57,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/cfac14013ded9546fcbe.wav",
+   "seconds": 6.96
+  },
+  {
+   "index": 3,
+   "text": "And the crews who maintain its planes also use AI to find repeat aircraft issues sooner.",
+   "start_s": 19.87,
+   "end_s": 24.98,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/8bf30aca68d09e4861b0.wav",
+   "seconds": 5.11
+  },
+  {
+   "index": 4,
+   "text": "But employees still review the results and make the final decisions, the airline says.",
+   "start_s": 25.58,
+   "end_s": 29.97,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/26473a5050cd632c13ba.wav",
+   "seconds": 4.39
+  }
+ ],
+ "words": [
+  {
+   "w": "Nearly",
+   "norm": "nearly",
+   "start_s": 0.15,
+   "end_s": 0.581,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "half",
+   "norm": "half",
+   "start_s": 0.581,
+   "end_s": 0.797,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 0.797,
+   "end_s": 1.012,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "guest",
+   "norm": "guest",
+   "start_s": 1.012,
+   "end_s": 1.228,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "questions",
+   "norm": "questions",
+   "start_s": 1.228,
+   "end_s": 1.659,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 1.659,
+   "end_s": 1.874,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 1.874,
+   "end_s": 2.521,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 2.521,
+   "end_s": 2.736,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "Hawaiian's",
+   "norm": "hawaiians",
+   "start_s": 2.736,
+   "end_s": 3.167,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "web",
+   "norm": "web",
+   "start_s": 3.167,
+   "end_s": 3.383,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "chat",
+   "norm": "chat",
+   "start_s": 3.383,
+   "end_s": 3.598,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "got",
+   "norm": "got",
+   "start_s": 3.598,
+   "end_s": 3.814,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "resolved",
+   "norm": "resolved",
+   "start_s": 3.814,
+   "end_s": 4.46,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.568,
+   "end_s": 4.783,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "airline",
+   "norm": "airline",
+   "start_s": 4.783,
+   "end_s": 5.214,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 5.214,
+   "end_s": 5.43,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "The",
+   "norm": "the",
+   "start_s": 5.73,
+   "end_s": 5.969,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 5.969,
+   "end_s": 6.209,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "airlines",
+   "norm": "airlines",
+   "start_s": 6.209,
+   "end_s": 6.926,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "moved",
+   "norm": "moved",
+   "start_s": 6.926,
+   "end_s": 7.405,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "sixty",
+   "norm": "sixty",
+   "start_s": 7.405,
+   "end_s": 7.883,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "nine",
+   "norm": "nine",
+   "start_s": 7.883,
+   "end_s": 8.123,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 8.123,
+   "end_s": 8.362,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 8.362,
+   "end_s": 8.841,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 8.841,
+   "end_s": 9.319,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "pounds",
+   "norm": "pounds",
+   "start_s": 9.319,
+   "end_s": 9.558,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 9.558,
+   "end_s": 9.798,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "cargo",
+   "norm": "cargo",
+   "start_s": 9.798,
+   "end_s": 10.276,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 10.276,
+   "end_s": 10.515,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 10.635,
+   "end_s": 10.874,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 10.874,
+   "end_s": 11.114,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "within",
+   "norm": "within",
+   "start_s": 11.114,
+   "end_s": 11.592,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 11.592,
+   "end_s": 12.31,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "And",
+   "norm": "and",
+   "start_s": 12.61,
+   "end_s": 12.831,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "since",
+   "norm": "since",
+   "start_s": 12.831,
+   "end_s": 13.052,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "July",
+   "norm": "july",
+   "start_s": 13.052,
+   "end_s": 13.494,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.604,
+   "end_s": 13.825,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "pilots",
+   "norm": "pilots",
+   "start_s": 13.825,
+   "end_s": 14.267,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 14.267,
+   "end_s": 14.488,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "fly",
+   "norm": "fly",
+   "start_s": 14.488,
+   "end_s": 14.709,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 14.709,
+   "end_s": 14.93,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 14.93,
+   "end_s": 15.593,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "Airlines",
+   "norm": "airlines",
+   "start_s": 15.593,
+   "end_s": 16.256,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "have",
+   "norm": "have",
+   "start_s": 16.256,
+   "end_s": 16.477,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "had",
+   "norm": "had",
+   "start_s": 16.477,
+   "end_s": 16.698,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 16.698,
+   "end_s": 16.919,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "powered",
+   "norm": "powered",
+   "start_s": 16.919,
+   "end_s": 17.581,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "route",
+   "norm": "route",
+   "start_s": 17.581,
+   "end_s": 17.802,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "intelligence",
+   "norm": "intelligence",
+   "start_s": 17.802,
+   "end_s": 18.686,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 18.686,
+   "end_s": 18.907,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 18.907,
+   "end_s": 19.128,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "iPads",
+   "norm": "ipads",
+   "start_s": 19.128,
+   "end_s": 19.57,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "And",
+   "norm": "and",
+   "start_s": 19.87,
+   "end_s": 20.092,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.092,
+   "end_s": 20.314,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "crews",
+   "norm": "crews",
+   "start_s": 20.314,
+   "end_s": 20.537,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 20.537,
+   "end_s": 20.759,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "maintain",
+   "norm": "maintain",
+   "start_s": 20.759,
+   "end_s": 21.203,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 21.203,
+   "end_s": 21.425,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "planes",
+   "norm": "planes",
+   "start_s": 21.425,
+   "end_s": 21.87,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "also",
+   "norm": "also",
+   "start_s": 21.87,
+   "end_s": 22.314,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "use",
+   "norm": "use",
+   "start_s": 22.314,
+   "end_s": 22.536,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 22.536,
+   "end_s": 22.758,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 22.758,
+   "end_s": 22.98,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "find",
+   "norm": "find",
+   "start_s": 22.98,
+   "end_s": 23.203,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "repeat",
+   "norm": "repeat",
+   "start_s": 23.203,
+   "end_s": 23.647,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "aircraft",
+   "norm": "aircraft",
+   "start_s": 23.647,
+   "end_s": 24.091,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "issues",
+   "norm": "issues",
+   "start_s": 24.091,
+   "end_s": 24.536,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "sooner",
+   "norm": "sooner",
+   "start_s": 24.536,
+   "end_s": 24.98,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 25.58,
+   "end_s": 25.784,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "employees",
+   "norm": "employees",
+   "start_s": 25.784,
+   "end_s": 26.193,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "still",
+   "norm": "still",
+   "start_s": 26.193,
+   "end_s": 26.397,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 26.397,
+   "end_s": 26.805,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.805,
+   "end_s": 27.009,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "results",
+   "norm": "results",
+   "start_s": 27.009,
+   "end_s": 27.418,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 27.418,
+   "end_s": 27.622,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "make",
+   "norm": "make",
+   "start_s": 27.622,
+   "end_s": 27.826,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 27.826,
+   "end_s": 28.03,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "final",
+   "norm": "final",
+   "start_s": 28.03,
+   "end_s": 28.439,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "decisions",
+   "norm": "decisions",
+   "start_s": 28.439,
+   "end_s": 29.051,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.153,
+   "end_s": 29.357,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "airline",
+   "norm": "airline",
+   "start_s": 29.357,
+   "end_s": 29.766,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 29.766,
+   "end_s": 29.97,
+   "line": 4,
+   "i": 81
+  }
+ ],
+ "length_s": 29.97
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ALASKA.AI",
+      "07 / 08",
+      "FAIRBANKS NORTH STAR BOROUGH",
+      "Ordinance 2026-42,",
+      "on one sheet.",
+      "THRESHOLD", "5 MW or more of peak electrical demand",
+      "FLOOR AREA", "more than 40,000 square feet, gross",
+      "RUNS THROUGH", "June 30th, 2028",
+      "STUDY", "due within ten months of taking effect",
+      "ZONING TODAY", "allowed only in GU-1 and GU-5",
+      "SPONSORS", "Mayor Hopkins,", "Assemblymember Armstrong",
+      "PLANNING COMMISSION", "11 to 0 to recommend approval",
+      "WRITTEN COMMENTS", "23 of 24 supported the moratorium", "or opposed data centers",
+      "COMMITTEE", "January 7th, item 4c",
+      "PUBLIC HEARING", "January 14th",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the title-block sheet, a lifted #132433 card", "where": "x 72-1008, y 372-1022", "why": "Round 1's major is fixed. Tiles r1c1 and r1c2 show a lit top border brighter than the sides. The card fill carries a soft mottled tone, not a flat fill. Tile r3c1 and r3c2, y 1022-1060, show a soft #06101A drop shadow falling down and to the right onto the pool. That is the CRAFT PLAN's modelling: lit top edge, lifted card, soft cast."},
+      "c": {"ok": false, "where": "x 800-1080, y 1060-1290 (tile r3c2)", "why": "4a's events are present: tiles with top and front faces, the raised snow JAN 14TH tile under the value column at about (760, 1150), the 25th cube above it and the sheet's shadow on the pool. But to the right of the cube, tile r3c2 still holds a pool-gradient field about 280 x 230 px with nothing in it but the decorative coordinates fixture at its foot. It sits outside the quiet zone the dossier reserves (the sheet's right margin, x 880-984, y 372-1010). The strip also stops dead at x 90 instead of entering from the frame edge, which leaves a second dead corner at x 0-90, y 1150-1350."},
+      "d": {"ok": false, "where": "x 72-1008, y 1016-1022 (tiles r3c1 and r3c2, crop y 232-245)", "why": "I read all six tiles. Type, hairlines, grain and tile edges are clean, with no banding and no stair-stepping. But the PUBLIC HEARING row's lifted fill stops about 6 design px short of the card's bottom edge, leaving a dark sliver band under the focal row, and the card's 2.5 px bottom border stroke is missing there (the left and right strokes run down to y 1022 and stop). It reads as a seam or reserve edge where two fills meet, right under the focal row."}
+    },
+    "checklist_results": [
+      {"item": "ten rows, no colon anywhere on the frame", "pass": true},
+      {"item": "every value matches its claim verbatim in sense; C48's OR whole", "pass": true},
+      {"item": "the PUBLIC HEARING row is the last and the brightest (bold Fraunces 36 px in snow, a lifted row fill and a snow rule; fixed since round 1)", "pass": true},
+      {"item": "the sheet casts onto the bench; the strip under it is modelled", "pass": true},
+      {"item": "permit red only on the two threshold rules", "pass": true},
+      {"item": "no value soft-wraps (SPONSORS is the authored two-line break)", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "lower-right pool, x 800-1080, y 1060-1290", "problem": "An eventless band of about 280 x 230 px sits right of the 25th cube, outside the declared quiet zone (frame cause c). Round 1's fix moved the hearing tile but didn't fill the field.", "fix": "The world module puts the strip's JAN 14TH end AT the block. So draw the block's front-left corner (2 x 2 visible cubes, ice with lit top #BFEAF2 and lee #4F8FA0, contact shadow) through akordmodel's dimetric projector at yaw 75, directly right of the hearing tile, at about x 830-1080, y 1090-1260, bleeding off the right edge. Keep it 28 px clear of the coordinates fixture rect (x 780-984, y 1296-1313). Also extend W.tiles' start so the strip enters from x 0 (bleed off the left edge) rather than starting at x 90."},
+      {"severity": "major", "where": "card bottom edge under the PUBLIC HEARING row, x 72-1008, y 1016-1022", "problem": "The lifted row fill ends about 6 px above the card's bottom and the bottom border stroke is absent, so a dark sliver seam runs under the focal row (frame cause d).", "fix": "In slide-07.html, size the PUBLIC HEARING row's background fill to the card's inner bottom (extend its height by the 6 px, or set the table's last row to bottom: 0 of the card). Then draw the card's 2.5 px #9FB0BB bottom border AFTER the row fill, so all four sides close."},
+      {"severity": "major", "where": "25th cube and strip tiles, x 90-800, y 1120-1260", "problem": "The light contradicts itself. The sheet's shadow falls down-right, which means a key from the upper left (azimuth 315, as the deck header says). But the 25th cube's left face is its dark lee (about #9AA6B4) and its front-right face is bright (#D7DEE6), and every tile's left end face is dark. Those faces are shaded as if the light came from the right.", "fix": "In the slide-07 Canvas shading (akordmodel dimetric face tones at yaw 75), give the faces whose normals point toward screen-left the lit tone (snow #EEF3F8 on the cube, #5E7C98 on the day tiles' left ends) and the front-right faces the lee tone (#A8B4C2 on the cube, the darker tile side). The tops stay the lightest."},
+      {"severity": "polish", "where": "25th cube over the raised tile, x 735-800, y 1045-1165", "problem": "The cube and the raised tile are the same snow, and the 6 px hover gap reads as a thin sliver, so at 432 px the pair reads as one two-block white stack rather than a cube about to land.", "fix": "Set the cube at the dossier's 0.9 alpha, or give the raised tile a #DCE4EA top with a #9FB0BB front, and open the hover to 10 px with a soft, faint contact shadow (alpha 0.25) on the tile top, so the 08 landing reads as the change."}
+    ],
+    "strengths": [
+      "The PUBLIC HEARING row is now unmistakably the focal row: bold 36 px snow value, a lifted fill and a snow rule, and it reads in the 432 px thumb",
+      "The sheet now casts a soft shadow and carries a lit top edge; it's a card on a bench, not a panel",
+      "Every value is exact to its claim, C48's OR is whole, and the two permit-red rules are the only red",
+      "The headline 'Ordinance 2026-42,' / 'on one sheet.' breaks at the sense boundary and reads at thumb",
+      "The hearing tile sits directly under the value column, which ties the last row to the model"
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated for this slide",
+    "transcription": [
+      "ALASKA.AI",
+      "08 / 08",
+      "One date",
+      "on this calendar",
+      "is for the public.",
+      "The public hearing on Ordinance 2026-42",
+      "is January 14th.",
+      "SAVE THIS FOR JANUARY 14TH",
+      "ALASKA.AI",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the 24-cube block (23 Chena ice, 1 birch)", "where": "x 378-742, y 795-1085", "why": "In tiles r2c1, r2c2, r3c1 and r3c2 the block is GPU PBR: bevelled cubes with lit tops and darker lee faces, a birch cube with box-mapped grain and lenticels, and a contact shadow at its foot on the lit pool. It's the best-modelled thing on the frame."},
+      "c": {"ok": true, "where": "x 0-1080, y 900-1350", "why": "Round 1's majors are fixed. The strip now recedes toward the lower left and off the frame edge (tile r3c1), with lit bevelled slab tops and front lips and the station tile bleeding off at x 0. The landed cube sits on the raised tile. The pool grades from a lit #22364A-range centre under the block to dark at the corners. The close mark sits lower right. The triangle above the strip (x 0-290, y 860-1120) is pool tone beside a diagonal, not a dead band. The block's cast shadow across the pool is thin (see polish)."},
+      "d": {"ok": true, "where": "all six tiles, x 0-1080, y 0-1350", "why": "I read all six tiles at native size. Cube bevels are smooth, the birch grain runs with the faces, the pool gradient is grained with no banding, the type has no reserve halo and there's no upscale blur on the akthree output. The dark line where the cube meets the tile is the declared contact seam (the cube at 0.96 u overhangs the 0.9 u tile), not an artifact."}
+    },
+    "checklist_results": [
+      {"item": "headline in exactly three lines at the authored breaks; no line ends on a function word", "pass": true},
+      {"item": "one ask only, and no 'sources in comments' anywhere", "pass": true},
+      {"item": "the 25th cube has landed on the JANUARY 14TH tile with a contact shadow (a contact seam reads at the join, but the cube and tile share one grey, so the landing is weak)", "pass": true},
+      {"item": "the camera is from the other side (yaw -45) and wider than 01", "pass": true},
+      {"item": "gold only on the Polaris close mark and the wordmark's Polaris", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "landed 25th cube and the raised JAN 14TH tile, x 298-397, y 1085-1245", "problem": "Round 1's polish is unfixed and is the frame's focal point. The cube renders a mid grey (top about #D3D7DF, faces #A9AFB9), not snow #F4F8FF, and the raised tile under it is the SAME grey. In the 432 px thumb the pair reads as one tall grey pillar standing beside the block, not a snow cube set down on a tile. The close's one event (the landing) doesn't read without knowing the motif.", "fix": "In slide-08's akthree setup, set the 25th cube material color to #F4F8FF, roughness 0.8, emissiveIntensity 0.06, so it is the lightest point after AKPOST.grade. Give the raised JAN 14TH tile the strip's station material, or a #3F5A74 clay with a lit top, so a value step separates cube from tile and the contact seam reads as a landing."},
+      {"severity": "polish", "where": "pool right and behind the block, x 740-1000, y 900-1100", "problem": "4a promises the block's cast shadow across the lit pool. Only a thin contact rim reads at the block's base; there's no soft PCF cast falling away from the key.", "fix": "Raise the key's shadow camera bounds to cover the block and increase shadow.radius to 6 with shadow intensity 0.55, so a soft cast falls about 1.5 u across the pool opposite the key."},
+      {"severity": "polish", "where": "between the ask and the block, x 96-540, y 640-860", "problem": "The declared quiet zone works, but the headline's first line 'One date' is about half the width of the two below it, so the display block reads ragged at the top-left. The break is authored and sits at the sense boundary, so this is a note, not a fail.", "fix": "None required. If the builder wants a tighter rag, try AK.fitText at 100 px (the top of its 88-100 range) so lines 2 and 3 run closer to the 944 px column edge."}
+    ],
+    "strengths": [
+      "The block is the deck's best GPU render: bevelled ice, birch with lenticels, one key direction, soft contacts",
+      "The strip now recedes lower left and bleeds off the edge, and the close mark sits lower right as planned. Both round 1 majors are fixed",
+      "The headline, subline and single mono ask all read at 432 px. There's one imperative and no source note",
+      "Gold appears only on the two Polaris marks"
+    ],
+    "score_0_10": 7.5
+  }
+]

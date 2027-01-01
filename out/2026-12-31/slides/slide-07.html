@@ -38,7 +38,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 <script src="@@ASSETS@@/js/aktype.js"></script>
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akordmodel.js"></script>
-<script>
+<script type="module">
 /* SLIDE 07, the keepable. The title block of an engineer's sheet: a lifted card on the bench,
  * ten rows, no colons, the public's row last and brightest. Under it the calendar strip at
  * model size in dimetric (yaw 75, so the days run off to the lower left), the JANUARY 14TH tile
@@ -75,62 +75,67 @@ window.renderReady = (async () => {
   const rnd = AK.rng(SEED);
   const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
 
-  /* ---- ground and the lit bench pool under the strip ------------------------------------- */
-  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(700, 1140); cx.scale(1.8, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 360);
-  g.addColorStop(0, '#2A4258'); g.addColorStop(0.45, '#22364A'); g.addColorStop(0.8, '#15283A'); g.addColorStop(1, 'rgba(11,23,34,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 360, 0, Math.PI * 2); cx.fill(); cx.restore();
+  /* ---- the room: ground and the lit bench pool under the strip, painted -------------------- */
+  const room = document.createElement('canvas'); room.width = 2160; room.height = 2700;
+  const rc = room.getContext('2d'); rc.setTransform(2, 0, 0, 2, 0, 0);
+  rc.fillStyle = PAL.ground; rc.fillRect(0, 0, 1080, 1350);
+  rc.save(); rc.translate(640, 1160); rc.scale(2.0, 0.9);
+  let g = rc.createRadialGradient(0, 0, 0, 0, 0, 380);
+  g.addColorStop(0, '#2C455B'); g.addColorStop(0.45, '#22364A'); g.addColorStop(0.8, '#15283A'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  rc.fillStyle = g; rc.beginPath(); rc.arc(0, 0, 380, 0, Math.PI * 2); rc.fill(); rc.restore();
   AK.reseed(SEED);
-  const img = cx.getImageData(0, 1900, 2160, 700), d = img.data;
-  for (let yy = 0; yy < 700; yy++) for (let x = 0; x < 2160; x++) {
+  const img = rc.getImageData(0, 1900, 2160, 800), d = img.data;
+  for (let yy = 0; yy < 800; yy++) for (let x = 0; x < 2160; x++) {
     const n = (rnd() + rnd() - 1) * 2.5, o = (yy * 2160 + x) * 4;   /* fine tooth, no blotches */
     d[o] += n; d[o + 1] += n; d[o + 2] += n;
   }
-  cx.putImageData(img, 0, 1900);
-  cx.setTransform(2, 0, 0, 2, 0, 0);
+  rc.putImageData(img, 0, 1900);
 
-  /* ---- the strip, dimetric at 60 px per u, yaw 75: i = 0 (January 14th) far right ---------- */
-  const S = 60, HX = 760, HY = 1150;   /* the raised tile under the value column */
+  /* ---- ROUND 2, ONE WORLD: the strip, the block's corner and the light are the cover's GPU
+   * scene, in orthographic at the Canvas dimetric's own yaw 75 and 60 px per u, so the days run
+   * off the lower left edge, the JANUARY 14TH tile stands raised under the value column and the
+   * block's front corner bleeds off the right edge. One key, azimuth 315, for every face. */
+  const S = 60, HX = 760, HY = 1150;
   const P = W.dimetric(S, HX, HY, 75);
-  const T = W.tiles().slice(0, 12);
-  const tw = W.TILE.w / 2;
-  const face = (t) => {
-    const x0 = -tw, x1 = tw, z0 = t.i - tw, z1 = t.i + tw, h = t.h;
-    return {
-      top: [P(x0, h, z0), P(x1, h, z0), P(x1, h, z1), P(x0, h, z1)],
-      fx: [P(x1, 0, z0), P(x1, 0, z1), P(x1, h, z1), P(x1, h, z0)],
-      fz: [P(x0, 0, z1), P(x1, 0, z1), P(x1, h, z1), P(x0, h, z1)],
-      foot: [P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)]
-    };
-  };
-  T.forEach(t => {
-    const f = face(t);
-    cx.save(); cx.filter = 'blur(7px)'; cx.globalAlpha = 0.6; poly(f.foot.map(q => [q[0] + 6, q[1] + 5]), '#06101A'); cx.restore();
-    cx.save(); cx.filter = 'blur(2px)'; cx.globalAlpha = 0.8; poly(f.foot.map(q => [q[0] + 1.5, q[1] + 1.5]), '#06101A'); cx.restore();
-    const c = t.kind === 'hearing' ? [PAL.snow, '#DCE4EB', '#9FAEBB'] : t.kind === 'station' ? ['#5A9A86', '#3A7263', '#1C3A33'] : ['#56728E', '#34506A', '#182A3B'];
-    poly(f.fz, c[2]); poly(f.fx, c[1]); poly(f.top, c[0]);
-    cx.strokeStyle = 'rgba(244,248,255,0.45)'; cx.lineWidth = 1;
-    cx.beginPath(); cx.moveTo(f.top[0][0], f.top[0][1]); cx.lineTo(f.top[3][0], f.top[3][1]); cx.stroke();
-    if (t.i > 5) { cx.globalAlpha = 0.07 * (t.i - 5) / 6; [f.top, f.fx, f.fz].forEach(p => poly(p, PAL.haze)); cx.globalAlpha = 1; }
-  });
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let gl = false;
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, bg: 0x0B1722, softShadows: 5 });
+    W.roomBackground(THREE, R, room);
+    R.camera = W.orthoCam(THREE, { px: S, at: [HX, HY], tgt: [0, 0, 0], yaw: 75 });
+    const world = W.buildGL(THREE, AKT, R, { bench: 'shadow', shadowOpacity: 0.6 });
+    world.tiles.forEach(m => { const t = m.userData.tile; if (t.i > 15) m.visible = false; m.position.set(0, m.userData.h / 2, t.i); });
+    world.strip.children.filter(m => !m.visible).forEach(m => world.strip.remove(m));
+    world.block.position.set(-0.5, 0, -4.6);
+    W.keyLight(THREE, R, [0, 0, 4], { intensity: 2.4, fill: 1.0, span: 14, dist: 40 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 1.8, darkness: 1.2, opacity: 0.75, pad: 1.05, res: 1024 });
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.4, darkness: 1.3, opacity: 0.8, pad: 1.3 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore(); gl = true; }
+  }
+  if (!gl) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(room, 0, 0); cx.restore(); W.paint2D(cx, P, { yaw: 75, skipBlock: true }); }
 
-  /* ---- the 25th cube, solid snow at 0.9, 6 px above the raised tile, shadow not yet touching */
-  const E = 0.96, lift = 6 / (S * Math.cos(Math.atan(0.5))), yb = W.TILE.hearing + lift, e = E / 2;
-  const Q = {
-    top: [P(-e, yb + E, -e), P(e, yb + E, -e), P(e, yb + E, e), P(-e, yb + E, e)],
-    fx: [P(e, yb, -e), P(e, yb, e), P(e, yb + E, e), P(e, yb + E, -e)],
-    fz: [P(-e, yb, e), P(e, yb, e), P(e, yb + E, e), P(-e, yb + E, e)]
-  };
-  const ht = face(T[0]).top;
+  /* ---- the 25th cube: an open outline 10 px above the raised tile, not yet landed ---------- */
+  const E = 0.96, lift = 10 / (S * Math.cos(Math.atan(0.5))), yb = W.TILE.hearing + lift, e = E / 2;
+  const C25 = [0, yb + e, 0];
+  const ht = [P(-0.45, W.TILE.hearing, -0.45), P(0.45, W.TILE.hearing, -0.45), P(0.45, W.TILE.hearing, 0.45), P(-0.45, W.TILE.hearing, 0.45)];
   cx.save(); cx.beginPath(); ht.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.clip();
-  const sc = P(0.06, W.TILE.hearing, 0.08);
-  const sg = cx.createRadialGradient(sc[0], sc[1], 0, sc[0], sc[1], 30);
-  sg.addColorStop(0, 'rgba(60,80,100,0.55)'); sg.addColorStop(1, 'rgba(60,80,100,0)');
+  const sc = P(0.06, W.TILE.hearing, -0.06);
+  const sg = cx.createRadialGradient(sc[0], sc[1], 0, sc[0], sc[1], 26);
+  sg.addColorStop(0, 'rgba(40,58,76,0.25)'); sg.addColorStop(1, 'rgba(40,58,76,0)');
   cx.fillStyle = sg; cx.fillRect(sc[0] - 40, sc[1] - 30, 80, 60); cx.restore();
-  poly(Q.fz, '#98A9B7'); poly(Q.fx, '#D3DDE6'); poly(Q.top, PAL.snow);
-  cx.strokeStyle = 'rgba(255,255,255,0.9)'; cx.lineWidth = 1.2; cx.lineJoin = 'round';
-  [Q.top, Q.fx, Q.fz].forEach(p => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.stroke(); });
+  cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  W.cubeEdges(C25, E).forEach(ed => {
+    const hidden = ed.some(v => v[0] < -0.4 && v[1] < C25[1] - 0.4 && v[2] < -0.4);
+    const a = P(...ed[0]), b = P(...ed[1]);
+    cx.strokeStyle = hidden ? 'rgba(244,248,255,0.28)' : 'rgba(244,248,255,0.95)'; cx.lineWidth = hidden ? 1 : 1.6;
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+  });
+  cx.restore();
+  const Q = { top: [P(-e, yb + E, -e), P(e, yb + E, -e), P(e, yb + E, e), P(-e, yb + E, e)] };
 
   /* ---- the sheet: a lifted card, its soft drop shadow on the bench ------------------------- */
   cx.save(); cx.filter = 'blur(20px)'; cx.globalAlpha = 0.8; cx.fillStyle = '#030A12'; cx.fillRect(SX0 + 8, SY0 + 22, SX1 - SX0, SY1 - SY0 + 6); cx.restore();
@@ -142,8 +147,8 @@ window.renderReady = (async () => {
   const lr = rowBox[rowBox.length - 1];
   const lg = cx.createLinearGradient(SX0, 0, SX1, 0);
   lg.addColorStop(0, 'rgba(142,216,232,0.10)'); lg.addColorStop(0.6, 'rgba(142,216,232,0.04)'); lg.addColorStop(1, 'rgba(142,216,232,0)');
-  cx.fillStyle = '#1C2E3E'; cx.fillRect(SX0 + 2, lr.y, SX1 - SX0 - 4, lr.h);
-  cx.fillStyle = lg; cx.fillRect(SX0, lr.y, SX1 - SX0, lr.h);
+  cx.fillStyle = '#1C2E3E'; cx.fillRect(SX0 + 2, lr.y, SX1 - SX0 - 4, SY1 - lr.y);
+  cx.fillStyle = lg; cx.fillRect(SX0, lr.y, SX1 - SX0, SY1 - lr.y);
   /* paper tooth on the card, faint */
   AK.reseed(SEED + 1);
   const im2 = cx.getImageData(SX0 * 2, SY0 * 2, (SX1 - SX0) * 2, (SY1 - SY0) * 2), d2 = im2.data, w2 = (SX1 - SX0) * 2;
@@ -163,7 +168,7 @@ window.renderReady = (async () => {
   add('line', { x1: SX0, y1: SY0 + 0.75, x2: SX1, y2: SY0 + 0.75, stroke: '#C9D4DA', 'stroke-opacity': 0.9, 'stroke-width': 1.5 });
   add('line', { x1: SX0 + 2.5, y1: SY0 + 2.75, x2: SX1 - 2, y2: SY0 + 2.75, stroke: '#2A4258', 'stroke-width': 1.5 });
   add('line', { x1: SX0 + 0.75, y1: SY0, x2: SX0 + 0.75, y2: SY1, stroke: '#C9D4DA', 'stroke-opacity': 0.55, 'stroke-width': 1 });
-  add('line', { x1: SX0, y1: SY1 - 0.75, x2: SX1, y2: SY1 - 0.75, stroke: '#06101A', 'stroke-opacity': 0.8, 'stroke-width': 1.5 });
+  add('line', { x1: SX0, y1: SY1 - 1.25, x2: SX1, y2: SY1 - 1.25, stroke: '#9FB0BB', 'stroke-opacity': 0.6, 'stroke-width': 2.5 });
   add('line', { x1: 428, y1: SY0 + 8, x2: 428, y2: SY1 - 8, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
   rowBox.forEach((r, i) => {
     if (i > 0) add('line', { x1: SX0 + 8, y1: r.y + 0.5, x2: SX1 - 8, y2: r.y + 0.5, stroke: '#9FB0BB', 'stroke-opacity': 0.3, 'stroke-width': 1 });
@@ -175,7 +180,7 @@ window.renderReady = (async () => {
   window.__akAssert = [{ what: "ten rows on the sheet, one per claim line", expect: 10, points: rowBox.map(r => [440, Math.round(r.y + r.h / 2)]), unit: "rows" }];
   window.__akMotifs = [
     { what: "the snow rule that marks the PUBLIC HEARING row, the last and brightest", rect: [76, lr.y + 8, 14, lr.h - 16] },
-    { what: "the 25th cube a hair above the JANUARY 14TH tile", rect: [Math.round(cq[0] - 40), Math.round(cq[1] - 20), 80, 90] }
+    { what: "the 25th cube, an open outline just above the JANUARY 14TH tile", rect: [Math.round(cq[0] - 40), Math.round(cq[1] - 20), 80, 90] }
   ];
   return true;
 })();

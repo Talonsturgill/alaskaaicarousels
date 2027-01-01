@@ -1,0 +1,55 @@
+{
+ "agent": "fact-checker",
+ "by": "fact-checker",
+ "signed": false,
+ "lines_sha256_checked": "4963bad8267fd7f6faea703bc11bcc13590acaedfda386ade81d45c9433607d0",
+ "lines_sha256": "",
+ "premortem": "a viewer wrote in to say the airline never said reviewing results is what makes people the deciders, because the film said 'that means' as if the final decisions were our inference and not the airline's own statement",
+ "source_check": {
+  "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+  "source_outlet": "Alaska Airlines Newsroom",
+  "source_is_primary": true,
+  "date_of_source": "2026-12-29",
+  "fetched_on": "2027-01-01",
+  "verbatim_maintenance": "maintenance teams use it to identify recurring aircraft issues sooner, with employees reviewing results and making final decisions",
+  "verbatim_cargo": "Hawai'i and 69.7 million pounds to, from and within Alaska",
+  "note": "The second fetch closed the ellipsis in C05. The two fragments are joined by a comma only, with no words between 'sooner' and 'with employees'.",
+  "source_fetch_summary": {
+   "webfetch_calls": 2,
+   "distinct_urls_fetched": 1,
+   "repeat_reasons": [
+    {"url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+     "reason": "Incomplete response. The first reply paraphrased the AI sentence and did not give the words between 'sooner' and 'with employees'. One targeted repeat got them verbatim."}
+   ]
+  }
+ },
+ "rulings": {
+  "line_1": {"claims": ["C08"], "ruling": "holds",
+   "why": "Reconfirmed tonight. The page reads 'Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawai'i and 69.7 million pounds to, from and within Alaska.' Both carriers get joint credit, and 'reached' is true whether or not 'more than' carries over."},
+  "line_2": {"claims": ["C04", "C05"], "ruling": "holds",
+   "why": "'Now' in the present-day sense is backed by the present tense 'maintenance teams use it' in a review dated December 29th that says 'Alaska invested in AI'. It makes no causal claim about the cargo line, and the listener hears a pivot, not a 'so'. 'repeat' is a fair synonym for 'recurring', and 'find' fits 'identify'. 'at Alaska Airlines' is the airline network wide, as in C04."},
+  "line_3": {"claims": ["C05"], "ruling": "holds",
+   "why": "Fair reading. If employees make the final decisions on the results, the AI does not, and 'what it finds' means the same as 'results'. 'But' carries the source's own qualifier on 'sooner, with employees reviewing results and making final decisions'."},
+  "line_4": {"claims": ["C05", "C01"], "ruling": "holds",
+   "why": "'Instead' sets employee review against AI final say. The source pairs 'reviewing results' and 'making final decisions' in one clause, and line 5 completes the pairing. 'the airline says in its year in review' matches C01, the airline's own newsroom review of December 29th."},
+  "line_5": {"claims": ["C05"], "ruling": "refused",
+   "why": "'That means' frames the final decisions as a consequence of the reviewing in line 4. The source states them as a parallel fact of its own, 'reviewing results and making final decisions', and reviewing does not entail deciding. 'still' holds in the sense of 'even with the AI', and 'on those aircraft issues' fairly reads the maintenance clause. So the restatement is fair and the 'That means' join is not.",
+   "replacement": "People still make the final decisions on those aircraft issues."}
+ },
+ "joins": {
+  "L1_to_L2_Now": "Holds as a present-day pivot. It is not heard as a cause.",
+  "L2_to_L3_But": "Holds. It is the source's own qualifier.",
+  "L3_to_L4_Instead": "Holds. Employees in place of AI final say, as the source pairs them.",
+  "L4_to_L5_That_means": "Refused. It presents a stated fact as an inference. Drop the join."
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 5, 'That means'",
+   "evidence": "Source: 'with employees reviewing results and making final decisions'. The two are listed as parallel facts, not as cause and effect.",
+   "note": "'That means' asserts entailment from the reviewing. Drop the join and keep the rest.",
+   "replacement": "People still make the final decisions on those aircraft issues."}
+ ],
+ "open_flags": [
+  "line_5: replace with 'People still make the final decisions on those aircraft issues.' (10 words), then recompute lines_sha256 and re-sign. Lines 1 to 4 stand."
+ ],
+ "narration_json": "Not modified. Not signed."
+}

@@ -1,5 +1,5 @@
 {
- "sha256": "c50ac946a424ece8e61080651c19d0fc1d6fd2626da29dd3822ab73155163938",
+ "sha256": "38cccc4b041f92fffb14baaeed5d8bcf6b227a385d2c1592b07b08443df7a390",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -18,7 +18,12 @@
    "first_second_lufs": -14.4,
    "first_1_5_seconds_lufs": -14.6,
    "longest_silence_seconds": 0.6,
-   "voice_map": "none"
+   "voice_map": "reel.json",
+   "voiced_seconds": 31.06,
+   "voiced_span": [
+    0.16,
+    33.1
+   ]
   },
   "thresholds": {
    "lufs": [
@@ -47,9 +52,9 @@
   "measurements": {
    "seconds_sampled": 35.0,
    "samples": 70,
-   "mean_frame_change": 9.77,
-   "mean_change_after_pan_zoom": 10.3,
-   "cuts": 14,
+   "mean_frame_change": 9.73,
+   "mean_change_after_pan_zoom": 10.26,
+   "cuts": 13,
    "compositions": 13,
    "composition_seconds": [
     1.5,
@@ -64,11 +69,11 @@
     3.0,
     2.5,
     4.0,
-    3.5
+    4.0
    ],
    "dominant_share": 0.114,
-   "live_motion_median": 0.0439,
-   "live_motion_mean": 0.0529,
+   "live_motion_median": 0.0451,
+   "live_motion_mean": 0.0561,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.2263,

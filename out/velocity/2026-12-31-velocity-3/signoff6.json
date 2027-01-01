@@ -1,0 +1,36 @@
+{
+ "agent": "fact-checker",
+ "by": "fact-checker",
+ "signed": true,
+ "lines_sha256": "9c1685aadfcffb55a9af716022153c820f84b4c2a50c2d84e6260f40085333aa",
+ "premortem": "a viewer wrote in to say the AI was not what moved the cargo, because the film went from the cargo figure straight to 'Now' and the AI, and it sounded as if the AI had produced the cargo number",
+ "source_check": {
+  "source_url": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together",
+  "source_outlet": "Alaska Airlines Newsroom",
+  "source_is_primary": true,
+  "date_of_source": "2026-12-29",
+  "fetches_this_pass": 0,
+  "basis": "No new fetches, as instructed. Judged against claims.json C01, C04, C05 and C08 and the verbatim recorded in signoff5.json source_check: 'maintenance teams use it to identify recurring aircraft issues sooner, with employees reviewing results and making final decisions' and 'Hawai'i and 69.7 million pounds to, from and within Alaska'."
+ },
+ "continuity_check": {
+  "line_5": "Matches signoff5.json's replacement word for word: 'People still make the final decisions on those aircraft issues.'",
+  "lines_1_to_4": "signoff5.json does not store full line text, only its rulings and the hash of the earlier set (4963bad8...). Every fragment it quotes for lines 1 to 4 ('reached', 'Now', 'repeat', 'find', 'at Alaska Airlines', 'But', 'what it finds', 'Instead', 'the airline says in its year in review') appears in the current lines, and none contradicts them. The current five lines were also judged directly against the source, so this signature rests on their text.",
+  "hash": "lines_sha256 is the value the caller supplied. This pass had no shell, so it was not recomputed here. The gate's own recompute binds it."
+ },
+ "rulings": {
+  "line_1": {"claims": ["C08"], "ruling": "holds",
+   "why": "The source credits 'Together, Alaska and Hawaiian' with '69.7 million pounds to, from and within Alaska.' 'Reached' holds whether or not 'more than' carries over. No year is spoken, so nothing is dated wrong."},
+  "line_2": {"claims": ["C04", "C05"], "ruling": "holds",
+   "why": "'maintenance teams use it to identify recurring aircraft issues sooner', where 'it' is the AI named in 'Alaska invested in AI'. 'Repeat' stands for 'recurring' and 'find' for 'identify'. 'Now' rests on the present tense 'use' and works as a pivot. It does not tie the AI to the cargo."},
+  "line_3": {"claims": ["C05"], "ruling": "holds",
+   "why": "If employees make the final decisions, the AI does not have the final say. 'What it finds' means the 'results'."},
+  "line_4": {"claims": ["C01", "C05"], "ruling": "holds",
+   "why": "'with employees reviewing results'. The attribution matches C01, the airline's own year in review on its newsroom."},
+  "line_5": {"claims": ["C05"], "ruling": "holds",
+   "why": "'and making final decisions'. The 'That means' join is gone, so this line now states a fact alongside line 4, as the source lists it, and not as something inferred from it. 'People' plainly means the employees of line 4. 'Still' means even with the AI. 'Those aircraft issues' reads the maintenance clause fairly."}
+ },
+ "whole_listen": "Taken together, the five lines give one sourced fact about cargo, then one maintenance AI use and the source's own limit on it: employees review the results and make the final decisions. The line 4 attribution covers lines 2 to 5, all from one clause in the airline's review. Nothing is added beyond the source. No percent, no hub, no Alaska-only use and no savings figure is spoken, so no killed claim comes back. The cargo-to-AI pivot risk named in the premortem is heard as a change of subject, not a cause. It holds.",
+ "notes": [],
+ "open_flags": [],
+ "narration_json": "fact_check set to {by: fact-checker, lines_sha256: 9c1685aa..., open_flags: []}. Nothing else changed."
+}

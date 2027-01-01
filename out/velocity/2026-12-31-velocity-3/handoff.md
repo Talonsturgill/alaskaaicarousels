@@ -1,29 +1,49 @@
-# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), BUILD stage done, STOPPED for the judge (brief 4.6-3b)
+# handoff: 2026-12-31-velocity-3 (Alaska Airlines 2026 review), REBREAK SCRIPT stage done (brief 4.6-7), STOPPED for the fact-checker
 
-Room: out/2026-12-31-velocity-3/room/. Round `cut`, review_round 0, round_cap 3, revoices 0 used.
+Room: out/2026-12-31-velocity-3/room/. Round `beats` (status: attempt 2, review_round 1, round_cap 2, revoices 1 used).
+The next cut is the LAST one. Round 1 scored 68 (hard fails A9 ending, D9 "and then" story); its files are in
+prev_r1/ (old narration.json, beats.json, the round 1 build handoff with the map declaration and screen rules).
 
-## Done and locked
-- Voice: signed narration.json (sha_of(lines) 1d65e416...1f2f = fact_check.lines_sha256, checked before voicing). Lint --film clean, 82 words. Measured once: lines 1 and 5 cached, lines 2 to 4 paid (3 takes). takes_result.json rebuilt from cache digests (10e62158.., 98090397.., cfac1401.., 8bf30aca.., 26473a50..). Scratch lock gave 29.97 s, 164 wpm, then `submit voice` locked (voice sha e425bcf3...).
-- beats.json summaries now equal the signed lines word for word (the links in the room are unchanged).
-- Plan: scene_plan.json (14 shots, built by build/make_plan.py, starts in build/starts.json), kit build/kit.json, custom component custom/V3Air.tsx (installed in out/velocity/engine/video-engine). validate PASS with 0 notes. Music `rexlambo_stay_with_me` ("Stay With Me", Rexlambo, CC BY 4.0), logged once, snapped (10 of 13 cuts on the beat). Preflight 92 (pass).
-- Animatic build/animatic_a1.mp4: sound and motion pass. Submitted plan and animatic; `approved` exits 0.
-- Final: build/final.mp4 (sha e283fb02...), square build/final_square.mp4 (window 168:1080, sha 82511899..., sound+motion pass), Pinterest cut build/final_pinterest.mp4 (sha dc846d53...), pin build/pin.jpg from build/pin_art.png (wordless cockpit frame).
-- `director_room.py cut` run once without --score: no hard fails, transcript match 0.963, only fix is JUDGE.
-- Stills of the final cut: build/cut_stills/index.json (30 frames, moves included).
+## Done (not locked, not signed)
+- narration.json: five lines, 73 words (16, 17, 13, 13, 14), one story (cargo stake, who decides, the airline's
+  AI is for support, maintenance finds issues sooner, employees decide). Chat figure dropped. hook_who "Alaska"
+  (word 1), hook_stake "cargo" (word 4), number at word 6. pause_before_s 0.7 on line 5. fact_check left empty.
+  sha_of(lines) = 26abe2d9bbaf3c19de85b5ef176089bf11b89c5a009b65ea82531baadaf92d15
+- Lint `reel_voice.py --lint ... --film`: clean, 73 words. film_problems: none. opener_problems: none.
+- Preflight on a stub plan (no voice): links_but_therefore, one_fact_per_sentence, three_metaphors, stake_line and
+  hook_concrete_noun all pass; only plan items (effects, music, length) are open, as expected.
+- beats.json: five beats THEREFORE, BUT, THEREFORE, BUT, each with why_link; key_idea "The AI finds, the people
+  decide" with three candidate pictures (A highlighter beam plus stamping hand, B two-key console, C workbench
+  clock), pick A with a written reason. Copy `key_idea_metaphors` into scene_plan.json (three_metaphors, S8).
+- Fact-checker brief: /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-7-fact-checker-velocity-3.md,
+  ruling to signoff4.json.
 
-## Points given up (accepted)
-- links_but_therefore (5): three fact-checkers refused the joins "But", "So", "Yet", "Now" on lines 2 to 4 because the source lists these as separate items. We accept the loss and put no false join back.
-- one_fact_per_sentence (3): the signed line 3 is 19 words (the preflight caps a line at 18). Lint --film passed it. Changing it would need a new signature and a paid take, so it stays.
-- So the preflight's ceiling is 92, and the plan hits 92.
+## Next
+1. The fact-checker rules (signoff4.json). If it refuses a line, put its exact replacement in, re-lint, recompute
+   sha_of(lines), update beats.json summaries to match.
+2. Write fact_check {by, lines_sha256, open_flags: []} into narration.json, then `director_room.py submit
+   2026-12-31-velocity-3 beats beats.json` (status prints beats).
+3. Build: voice once (line 5 is cached, lines 1 to 4 are four paid takes), submit voice, plan, music, preflight 92.
 
-## Next (status prints "cut")
-The orchestrator briefs the video-judge (brief at /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-4-judge-velocity-3.md), then runs:
-python3 scripts/director_room.py cut 2026-12-31-velocity-3 out/velocity/2026-12-31-velocity-3/build/final.mp4 --score <judge cut_score.json> --stem out/velocity/2026-12-31-velocity-3/build/final.mp4.voice.flac --square out/velocity/2026-12-31-velocity-3/build/final_square.mp4 --voice-only out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4
+## For the build stage (the judge took these last time)
+- MUSIC, A9 hard fail: pick a track whose REAL ending lands on the last line. Plan music.real_ending true, no
+  skip_s into the middle and no fade of a mid section. If the logged track can't end there, pick one that can
+  (length near the film plus the hold), and write "real ending" in music.ending. edits_on_downbeats true.
+- STORM on line 2 (pilots, route intelligence): the storm cell must visibly CROSS the dashed planned route, and
+  the new route bends around it. Last time the cell sat below the line (verb_objective_obstacle failed). Put the
+  weather in the cockpit shot too, or don't name it there.
+- STAMP in the payoff: opaque fill, nothing of the rows showing through it.
+- MECHANIC: arms attached to shoulders in every frame, hands on the end of the arms (no floating fist or glove).
+- Pairs must mean (pairs_mean failed): cut from cargo to the question on a carry (the cargo crate becomes the
+  iPad route, or the plane on the map becomes the plane on the iPad), and from line 3 to line 4 with the same
+  log or tablet continuing.
+- Hook test: "who makes the final call" is spoken at about 6 s now; put a question label or the empty DECIDED BY
+  box on screen by line 2 so the muted viewer sees the question too.
 
-## Open notes
-- Map (s6) has no labels. It shows unlabeled dots at Juneau, Fairbanks, Bethel, Nome, Kotzebue and Dillingham, plotted with akProject from the gazetteer. Map declaration (w 780 at local origin, K = 1362.6470143):
-  {"projection": {"type": "conicEqualArea", "parallels": [55, 65], "rotate": [154, 0], "center": [0, 50], "scale": 1362.6470143, "translate": [461.9363057, 508.1898479]}, "labels": []}
-- Screen rules followed: "nearly half" is a meter stopped short of a HALF tick, with no percent. The chat is labelled CHAT ASSISTANT and never AI. The header reads ALASKA AND HAWAIIAN. Cargo is labelled BOTH AIRLINES, TOGETHER. The payoff is attributed with THE AIRLINE'S REVIEW, DECEMBER 29TH. There is no logo, livery or tail, no savings number and no airfield named.
-- The people are stylized flat figures (pilot, mechanic). The gloved hand in s12 is crude, so watch no_generic_people and polish.
-- Caption writers must not claim: a percent, that the chat is AI, Alaska-only chat or AI, Alaska Airlines alone moving the cargo, any fuel savings, any hub or airfield, or that "its planes" means planes in Alaska.
-- Gemini takes: 10 spent for this post (8 left), 26 in the run (34 left).
+## Limits (unchanged)
+Both airlines together for the cargo, no fuel savings, no percent, "its planes" never means planes in Alaska,
+"the airline says" on its own claims, no hub or airfield named, no logo or livery. The chat assistant is no
+longer in the film: no chat figure on screen or in the caption's lead.
+
+## Gemini takes
+10 spent for this post (8 left), 26 in the run (34 left). This stage paid none.

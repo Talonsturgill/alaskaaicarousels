@@ -50,3 +50,24 @@
 - Deviations logged in storyboard BUILD RECONCILIATION (gate_status --sync run, row PASS): 08 strip runs lower RIGHT at yaw -45, close mark moved lower left; fog/camera distances lighter than planned; 25th cube heights on 01, 06, 07.
 - Phase 8: steps 1 and 1b done. Step 2 briefs: out/2026-12-31/briefs/8-2-pixel-critic-{1..4}.md (pairs 01-02, 03-04, 05-06, 07-08), results to out/2026-12-31/reviews/pixel-r1-critic-{1..4}.json. Open gate rows for later steps: copy_sync, aggregate (aggregates.json missing), plan_drift (C35 on 01, 07 not in the index), site_fresh, tonal_arc WARN (peak planned on 05, 01 measures brightest).
 - video-kit/src/PlanFilm.tsx is modified in the tree and not mine (film producers); left uncommitted.
+- Phase 8 step 3 (round 1 pixel fixes) DONE: all 8 slides re-rendered; module assets/js/akordmodel.js has lit bevelled tiles, birch grain and W.tiles(z0); 02 pips asserted 6 (C41); the 06 Sitka ruler starts at x 283, off the axis; 04 camera turned (bearing 30) with near-tile blur; 05 is the brightest frame (L* 30). Committed with video-kit/src/PlanFilm.tsx; checkpoint saved (pixel-r1-fixes).
+- storyboard BUILD RECONCILIATION has a new ROUND 1 PIXEL FIXES block; final/ re-assembled (contact_sheet, carousel.pdf).
+- Gates: copy_sync PASS (02 labels are now a span plus <br>), qa WARN 0 fails (04 fog/sky, 05 and 08 contact dL about 7.5, 06 top-loaded), tonal_arc plateau WARN.
+- Still open for step 5 and on: aggregates.json missing (aggregate FAIL), plan_drift FAIL (C35 on 01 and 07, C40 on 06 not in the claims index), site_fresh, ship_gate (unscored).
+- Round 2 briefs: briefs/8-3-pixel-critic-{1..4}.md write to reviews/pixel-r2-critic-{1..4}.json; flow critic briefs/8-4-flow-critic-1.md writes to flow_review.json. review-room is open (6.4 percent); rounds used 2 of 5.
+## Phase 4.6 step 6 publish velocity-2 (runner)
+- pin.jpg (= pin-01.jpg) recomposed from pin_art.png, headline "Kuskokwim River city becomes a flood game in new research", 10 / pages, one HICSS paper; looked at, clean.
+- 13 caption files in $VW/out/velocity/2026-12-31-velocity-2/captions/ (voice_mode false; no town, no affiliation, no results, not public, not "AI built it"). copy-check, style_lint, caption_gate all clean; dry run 10/10 ok.
+- velocity_publish.py publish --reserve carousel exit 0: sent 10, read back ok 10, X slot velocity_2. Lands (UTC Jan 1st to 2nd): youtube 18:00, telegram 21:00, linkedin 21:45, bluesky 22:00, instagram 22:30, pinterest 23:00, x 23:15, facebook 23:30, threads 00:15, tiktok 01:15.
+- Film shipped RELEASED AT CAP 77/85; film_review.json fails no_slideshow and polish (the gate did not refuse). Disclose in the summary. Videos unchanged (cb673ad7..., 7ec302af...).
+- post.json written, velocity.py record OK, platform_coverage edition exit 0. ledger/velocity.json in the worktree is uncommitted, left for the lane's Wrap.
+- velocity.py owed --date 2026-12-31 showed 0 recorded before this one: velocity-1 has no post.json/record yet (check before Wrap).
+## Render flicker (main session)
+- Two-worker renders from the shared engine can leave stale caption frames on every other frame (seen on velocity-1). RENDER FILMS WITH 1 WORKER tonight. Checker: scratchpad flicker.py, strict alternating test; velocity-2's posted reel and velocity-3's first cut are clean. PHASE 12: queue the check for motion_check.py and the cause in the kit.
+## Phase 8 round 2 fixes, Phase 9 assembly, Phase 10 scorer brief (fix runner 2)
+- Round 2 fixes DONE on all 8 slides (slides/*.html, assets/js/akordmodel.js committed). ONE WORLD: 02, 05, 07 now draw the cover's GPU scene over their painted rooms via new W.orthoCam / W.cabinetCam / W.roomBackground and buildGL options (bench 'shadow', tileDims, tileHearing; keyLight dir). Details in storyboard BUILD RECONCILIATION "ROUND 2 PIXEL AND FLOW FIXES".
+- 06 body cut per brief, copy.json synced (slide_changes entry); caption_check --copy PASS; aggregates.json written (14 declared, PASS); plan_drift PASS (index C35 on 01/02/07, C40 on 02/06; 06 body in dossier updated).
+- qa.py WARN 0 fails (04 fog/sky, 08 contact dL 7.6). tonal_arc plateau WARN (01, 05 stand out). site_fresh FAIL open: docs/ rebuild is Phase 11's.
+- review-room AT CAP (10.4 percent): no round 3. run_state revision_rounds = 2; pixel_review, flow_review, assemble marked done.
+- Phase 9 DONE: final/ re-assembled, vector PDF 5.78 MB, 8 slides. gate_status --sync run after assembly.
+- Phase 10: run_cost phase 10 marked; critic_blocks regenerated (current crops). Scorer brief out/2026-12-31/briefs/10-1-scorer-1.md; main session saves its JSON to out/2026-12-31/score_report.json. Craft cycle owed if art < 8.5 (rounds 2 of 5).

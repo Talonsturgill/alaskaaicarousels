@@ -111,7 +111,7 @@
       "slide": 6,
       "kicker": "SITKA AND PETERSBURG",
       "headline": "Two more towns,\nthe same question.",
-      "body": "Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.",
+      "body": "Petersburg adopted its moratorium 5 to 2, KFSK reports. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. Final approval is still owed.",
       "labels": [
         "FAIRBANKS",
         "PETERSBURG",
@@ -199,6 +199,13 @@
       "old": "\"was last updated in 2005,\nprior to growing demand\nfrom artificial intelligence\ncreating a need for\nphysical infrastructure\"",
       "new": "\"was last updated in 2005,\nprior to growing demand\nfrom artificial intelligence\ncreating a need\nfor physical infrastructure\"",
       "reason": "Legibility law 2 says no display line ends on a function word, and line 4 ended on 'for'. Moving 'for' down keeps five authored lines and the verbatim words. The new line 5 is 29 characters including the quote, about the same as line 3 (28), so it fits the 820 px measure at 56 px."
+    },
+    {
+      "slide": 6,
+      "field": "body",
+      "old": "Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.",
+      "new": "Petersburg adopted its moratorium 5 to 2, KFSK reports. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. Final approval is still owed.",
+      "why": "pixel round 2 and flow critic: 06 was the densest frame; the end date and the length stay on the bars and the ruler"
     }
   ],
   "aftercare": [

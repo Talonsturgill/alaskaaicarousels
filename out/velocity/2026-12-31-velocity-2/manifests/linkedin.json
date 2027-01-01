@@ -1,0 +1,21 @@
+{
+ "repository": "Talonsturgill/alaskaaicarousels",
+ "edition_id": "2026-12-31-velocity-2",
+ "user": "alaska_ai",
+ "placement": "feed",
+ "segment_index": 0,
+ "slot": "velocity_2",
+ "platform": "linkedin",
+ "media_type": "video",
+ "media": [
+  {
+   "path": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+   "sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93"
+  }
+ ],
+ "title": "10 pages in the new HICSS proceedings rebuild a Kuskokwim River city as a climate game. The paper went into the proceedings archive on December 27th. It describes a city facing permafrost thaw and flooding, reconstructed in 3D from drone imagery and turned into something a player can test.\n\nThe AI element is the world model itself. The four authors build a Gaussian splat reconstruction of the place from drone imagery and couple it to Material Point Method physics. Scenarios are precomputed so the game runs in a web browser. A player sets flood and warming dials and learns whether key destinations remain reachable.\n\nFor Alaska the stakes are land and access. On the Kuskokwim the ground under a town is thawing and the river rises. A model that shows which places a flood cuts off turns thaw and flood scenarios into a map of where people can still get to.\n\nThe authors are Krishna Kumar, Cheng-Hsi Hsiao, Daniel Butcher and Kasey Faust. They set out a four-component framework that begins by capturing the place and encoding knowledge under governance. The record is tagged with indigenous data sovereignty under the CARE principles. The proceedings of the 60th Hawaii International Conference on System Sciences carry an issue date of January 5th.",
+ "options": {
+  "target_linkedin_page_id": "117084989",
+  "first_comment": "Source is the paper's record in the Proceedings of the 60th Hawaii International Conference on System Sciences. Get the Alaska AI alerts https://alaskaaihq.com/subscribe/?c=li"
+ }
+}

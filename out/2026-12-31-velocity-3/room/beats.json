@@ -1,42 +1,67 @@
 {
- "payoff_frame": "A mechanic's hand holds the flagged part beside the AI's highlighted result, and the mechanic, not the screen, stamps the final decision, held still on the year in review dated December 29th.",
+ "story": "ONE story: the cargo rides on aircraft that maintenance crews keep flying, AI now finds repeat aircraft issues for those crews sooner, and the airline's own answer to who decides is that employees review the results and make the final decisions.",
+ "hook_question": "Who gets the final say on the aircraft that carry this cargo?",
+ "payoff_frame": "A mechanic, both arms drawn to the shoulder, checks the part the AI flagged and stamps an opaque DECIDED BY CREW mark into the empty sign-off box, then the picture pulls back to the cargo still going aboard with the sign-off now filled.",
  "beats": [
   {
-   "summary": "The airline says nearly half of guest questions in Alaska and Hawaiian's web chat got resolved.",
-   "traces_to": [
-    "C01",
-    "C02"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "summary": "But together the two airlines moved 69.7 million pounds of Alaska cargo.",
+   "summary": "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
    "traces_to": [
     "C08"
    ],
-   "link_to_next": "THEREFORE"
+   "link_to_next": "BUT",
+   "why_link": "BUT from meaning, said as 'Now': the stake is the cargo on the aircraft, and the turn is that a new tool now works on those aircraft's repeat issues, which raises who decides. 'Now' is a pivot to the present, not a cause, as the fact-checker ruled."
   },
   {
-   "summary": "So the review turns to AI, and pilots have had route intelligence on their iPads since July.",
-   "traces_to": [
-    "C03",
-    "C04"
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "summary": "Now maintenance teams use AI to find recurring aircraft issues sooner.",
+   "summary": "Now maintenance teams at Alaska Airlines use AI to find repeat aircraft issues sooner.",
    "traces_to": [
     "C04",
     "C05"
    ],
-   "link_to_next": "BUT"
+   "link_to_next": "BUT",
+   "why_link": "BUT, said as 'But': what the tool does (finds issues sooner) against what it is not given (the final say), the source's own qualifier in one clause."
   },
   {
-   "summary": "But employees still review the results and make the final decisions, the airline says.",
+   "summary": "But the AI doesn't get the final say on what it finds.",
+   "traces_to": [
+    "C05"
+   ],
+   "link_to_next": "BUT",
+   "why_link": "BUT, said as 'Instead': employees review the results in place of an AI final say, the pairing the source makes."
+  },
+  {
+   "summary": "Instead, employees review the results, the airline says in its year in review.",
+   "traces_to": [
+    "C01",
+    "C05"
+   ],
+   "link_to_next": "BUT",
+   "why_link": "BUT, said as 'still': even with the AI finding the issues, people still make the final decisions. A parallel fact from the same clause, never an inference from the review."
+  },
+  {
+   "summary": "People still make the final decisions on those aircraft issues.",
    "traces_to": [
     "C05"
    ]
   }
- ]
+ ],
+ "key_idea": "The AI flags, a person decides.",
+ "key_idea_metaphors": {
+  "candidates": [
+   {
+    "id": "A",
+    "picture": "One continuous object chain: cargo rolls aboard an aircraft, the camera runs down the fuselage to a part, a teal AI scan rings the part and pins a REPEAT flag on it, the flag rides onto a mechanic's tablet, and the mechanic checks the real part and stamps the empty sign-off. The flag finds, the hand decides."
+   },
+   {
+    "id": "B",
+    "picture": "A two-key console: the AI's key turns and lights a READY lamp, but nothing opens until an employee turns the second key."
+   },
+   {
+    "id": "C",
+    "picture": "A workbench clock: the AI's side flashes a suggestion and the clock keeps running until a mechanic presses the button."
+   }
+  ],
+  "pick": "A",
+  "reason": "A is literal to what the source says (maintenance teams, recurring aircraft issues found sooner, employees reviewing results and making final decisions) and invents no device the airline never described. It answers the hook on the same aircraft the cargo boards, it carries one object across every cut (cargo, aircraft, part, flag, tablet, stamp), and it gives each turn word an action: the flag on 'repeat', the empty box on 'But', the mechanic's check on 'review', the stamp on 'final'. B and C are stock control metaphors that say nothing about aircraft maintenance."
+ },
+ "cut_from_the_list": "The chat figure, pilots and the route tool, the hub platform, airfield modeling, fares, Club 49 and the guest counts are out: none serves who decides."
 }

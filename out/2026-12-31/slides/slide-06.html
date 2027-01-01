@@ -11,25 +11,25 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 .map{color:#F4F8FF;text-shadow:0 0 3px #132433,0 0 3px #132433,0 0 6px #132433}
 #kicker{left:96px;top:124px}
 #head{left:93px;top:168px;width:880px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:84px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
-#body{left:96px;top:362px;width:890px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:33px;line-height:46px;color:#C9D4DA}
-#tHear{left:254px;top:652px}
-#tThru{right:195px;top:754px}
-#lFbx{left:272px;top:702px}
-#lPbg{left:256px;top:806px}
-#tPbg{left:548px;top:800px}
-#now{left:159px;top:862px}
-#y27{left:151px;top:916px}
-#y28{left:607px;top:916px}
-#lSit{left:96px;top:974px}
-#tSit1{left:96px;top:1016px}
-#tSit2{left:96px;top:1048px}
+#body{left:96px;top:362px;width:890px;text-wrap:pretty;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:33px;line-height:46px;color:#C9D4DA}
+#tHear{left:254px;top:606px}
+#tThru{right:195px;top:708px}
+#lFbx{left:272px;top:656px}
+#lPbg{left:256px;top:768px}
+#tPbg{left:548px;top:762px}
+#now{left:159px;top:816px}
+#y27{left:151px;top:870px}
+#y28{left:607px;top:870px}
+#lSit{left:96px;top:928px}
+#tSit1{left:96px;top:970px}
+#tSit2{left:96px;top:1002px}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]' data-scale='[{"what":"the calendar, one ruler at 38 px per month","axis":"x","unit":"months from December 1st, 2026","from":[150,0],"to":[871,18.97],"band":[903,908],"marks":[{"at":150,"means":"December 1st, 2026"},{"at":188,"means":"January 1st, 2027"},{"at":226,"means":"February 1st, 2027"},{"at":264,"means":"March 1st, 2027"},{"at":302,"means":"April 1st, 2027"},{"at":340,"means":"May 1st, 2027"},{"at":378,"means":"June 1st, 2027"},{"at":416,"means":"July 1st, 2027"},{"at":454,"means":"August 1st, 2027"},{"at":492,"means":"September 1st, 2027"},{"at":530,"means":"October 1st, 2027"},{"at":568,"means":"November 1st, 2027"},{"at":606,"means":"December 1st, 2027"},{"at":644,"means":"January 1st, 2028"},{"at":682,"means":"February 1st, 2028"},{"at":720,"means":"March 1st, 2028"},{"at":758,"means":"April 1st, 2028"},{"at":796,"means":"May 1st, 2028"},{"at":834,"means":"June 1st, 2028"}]}]'>
+<body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]' data-scale='[{"what":"the calendar, one ruler at 38 px per month","axis":"x","unit":"months from December 1st, 2026","from":[150,0],"to":[871,18.97],"band":[857,862],"marks":[{"at":150,"means":"December 1st, 2026"},{"at":188,"means":"January 1st, 2027"},{"at":226,"means":"February 1st, 2027"},{"at":264,"means":"March 1st, 2027"},{"at":302,"means":"April 1st, 2027"},{"at":340,"means":"May 1st, 2027"},{"at":378,"means":"June 1st, 2027"},{"at":416,"means":"July 1st, 2027"},{"at":454,"means":"August 1st, 2027"},{"at":492,"means":"September 1st, 2027"},{"at":530,"means":"October 1st, 2027"},{"at":568,"means":"November 1st, 2027"},{"at":606,"means":"December 1st, 2027"},{"at":644,"means":"January 1st, 2028"},{"at":682,"means":"February 1st, 2028"},{"at":720,"means":"March 1st, 2028"},{"at":758,"means":"April 1st, 2028"},{"at":796,"means":"May 1st, 2028"},{"at":834,"means":"June 1st, 2028"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <!-- COPY (slide 06). Change strings here only; breaks are authored. -->
 <div class="t mono" id="kicker">SITKA AND PETERSBURG</div>
 <div class="t" id="head">Two more towns,<br>the same question.</div>
-<div class="t" id="body">Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.</div>
+<div class="t" id="body">Petersburg adopted its moratorium 5 to 2, KFSK reports. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. Final approval is still owed.</div>
 <div class="t mono hi" id="tHear">HEARING JANUARY 14TH</div>
 <div class="t mono" id="tThru">THROUGH JUNE 30TH, 2028</div>
 <div class="t mono hi plate" id="lFbx">FAIRBANKS</div>
@@ -56,7 +56,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
  * boxwood scale lying on the bench below the axis, 456 px solid for a year and 228 px dashed
  * for the optional six months, its left end cut square with no date. A 300 px locator. */
 const W = AKORD, PAL = W.PAL, SEED = 20261231 + 6;
-const MO = 38, TX = m => 150 + m * MO, AXY = 900;
+const MO = 38, TX = m => 150 + m * MO, AXY = 854;
 const FBX_END = TX(18.97), PBG_END = TX(9.97), HEAR = TX(43 / 30), NOW = TX(30 / 31);
 window.renderReady = (async () => {
   await document.fonts.ready;
@@ -70,9 +70,11 @@ window.renderReady = (async () => {
 
   /* ---- ground, and the bench pool to the lower right --------------------------------------- */
   cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(640, 1060); cx.scale(1.55, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 360);
-  g.addColorStop(0, '#22364A'); g.addColorStop(0.5, '#182B3C'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  /* round 2: the room lifted to mid tone, a step under 05's */
+  { const rg = cx.createLinearGradient(0, 0, 0, 1350); rg.addColorStop(0, '#102030'); rg.addColorStop(0.6, '#172B3E'); rg.addColorStop(1, '#15283A'); cx.fillStyle = rg; cx.fillRect(0, 0, 1080, 1350); }
+  cx.save(); cx.translate(640, 1080); cx.scale(1.7, 1);
+  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 380);
+  g.addColorStop(0, '#2C455C'); g.addColorStop(0.5, '#1F3447'); g.addColorStop(1, 'rgba(11,23,34,0)');
   cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 360, 0, Math.PI * 2); cx.fill(); cx.restore();
 
   const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
@@ -98,19 +100,19 @@ window.renderReady = (async () => {
     cx.strokeStyle = 'rgba(244,248,255,0.45)'; cx.lineWidth = 1;
     cx.beginPath(); cx.moveTo(x0 + 56, y0 + 0.5); cx.lineTo(x1, y0 + 0.5); cx.stroke();
   }
-  volume(HEAR, FBX_END, 700, 740, [PAL.iceLit, PAL.ice, PAL.iceLee, PAL.ice], W.SEEDS.hachure + 1);
-  volume(NOW, PBG_END, 804, 844, ['#46806F', PAL.spruce, '#1C3A33', '#5E9A88'], W.SEEDS.hachure + 2);
+  volume(HEAR, FBX_END, 654, 694, [PAL.iceLit, PAL.ice, PAL.iceLee, PAL.ice], W.SEEDS.hachure + 1);
+  volume(NOW, PBG_END, 766, 806, ['#46806F', PAL.spruce, '#1C3A33', '#5E9A88'], W.SEEDS.hachure + 2);
 
   /* ---- the hearing ring and the 25th cube above it, solid snow edges, open faces ------------ */
   cx.strokeStyle = PAL.snow; cx.lineWidth = 2;
-  cx.beginPath(); cx.arc(HEAR, 720, 10, 0, Math.PI * 2); cx.stroke();
-  const Q = 40, qx = HEAR - Q / 2, qy = 620 + DP;
+  cx.beginPath(); cx.arc(HEAR, 674, 10, 0, Math.PI * 2); cx.stroke();
+  const Q = 40, qx = HEAR - Q / 2, qy = 574 + DP;
   cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.95)'; cx.lineWidth = 1.5; cx.lineJoin = 'round';
   cx.beginPath(); cx.rect(qx, qy, Q, Q); cx.stroke();
   const d2 = Q * 0.5 / Math.SQRT2;
   cx.beginPath(); cx.moveTo(qx, qy); cx.lineTo(qx + d2, qy - d2); cx.lineTo(qx + Q + d2, qy - d2); cx.lineTo(qx + Q, qy);
   cx.moveTo(qx + Q + d2, qy - d2); cx.lineTo(qx + Q + d2, qy + Q - d2); cx.lineTo(qx + Q, qy + Q); cx.stroke();
-  cx.lineWidth = 1; cx.beginPath(); cx.moveTo(HEAR, qy + Q + 4); cx.lineTo(HEAR, 708); cx.stroke(); cx.restore();
+  cx.lineWidth = 1; cx.beginPath(); cx.moveTo(HEAR, qy + Q + 4); cx.lineTo(HEAR, 662); cx.stroke(); cx.restore();
 
   /* ---- the axis, month ticks below it, NOW above it --------------------------------------- */
   cx.strokeStyle = PAL.sec; cx.lineWidth = 1.25;
@@ -123,7 +125,7 @@ window.renderReady = (async () => {
   /* ---- Sitka's loose ruler on the bench, below the axis and not on it ---------------------- */
   /* RX0 sits half a month off the axis pitch (axis ticks at 150 + 38m, 283 = mid March), so
    * no ruler tick registers to a calendar tick: the start is not set. */
-  const RX0 = 283, RY0 = 972, RH = 24, TOPH = 9, RL = 12 * MO, RX1 = RX0 + RL, RX2 = RX1 + 6 * MO;
+  const RX0 = 283, RY0 = 926, RH = 24, TOPH = 9, RL = 12 * MO, RX1 = RX0 + RL, RX2 = RX1 + 6 * MO;
   cx.save(); cx.filter = 'blur(6px)'; cx.globalAlpha = 0.8; poly([[RX0 + 6, RY0 + RH], [RX1 + 4, RY0 + RH], [RX1 + 14, RY0 + RH + 10], [RX0 + 16, RY0 + RH + 10]], '#050C14'); cx.restore();
   /* two faces: the lit boxwood top, the shaded front */
   poly([[RX0, RY0 + TOPH], [RX1, RY0 + TOPH], [RX1, RY0 + RH], [RX0, RY0 + RH]], PAL.elev2);
@@ -152,7 +154,15 @@ window.renderReady = (async () => {
   cx.beginPath(); [RX0, RX2].forEach(x => { cx.moveTo(x, RY0 - 8); cx.lineTo(x, RY0 - 2); }); cx.stroke();
 
   /* ---- the locator: a small relief plate, the state in the house conic -------------------- */
-  const proj = AKGeo.alaskaProjection(ak, [[96, 1096], [396, 1276]]);
+  /* round 2: a 460 px bench plate with a lit edge, the state fitted inside it */
+  const PL = [280, 1046, 460, 214];
+  cx.save(); cx.shadowColor = 'rgba(3,8,14,0.75)'; cx.shadowBlur = 22; cx.shadowOffsetX = 8; cx.shadowOffsetY = 10;
+  cx.fillStyle = '#16293A'; cx.beginPath(); cx.roundRect(PL[0], PL[1], PL[2], PL[3], 3); cx.fill(); cx.restore();
+  { const pg = cx.createLinearGradient(0, PL[1], 0, PL[1] + PL[3]); pg.addColorStop(0, 'rgba(255,255,255,0.03)'); pg.addColorStop(1, 'rgba(0,0,0,0.06)');
+    cx.fillStyle = pg; cx.beginPath(); cx.roundRect(PL[0], PL[1], PL[2], PL[3], 3); cx.fill(); }
+  cx.fillStyle = 'rgba(159,176,187,0.55)'; cx.fillRect(PL[0] + 2, PL[1], PL[2] - 4, 1.5);
+  cx.fillStyle = 'rgba(3,8,14,0.6)'; cx.fillRect(PL[0] + 2, PL[1] + PL[3] - 1.5, PL[2] - 4, 1.5);
+  const proj = AKGeo.alaskaProjection(ak, [[PL[0] + 16, PL[1] + 12], [PL[0] + PL[2] - 16, PL[1] + PL[3] - 12]]);
   const path = d3.geoPath(proj, cx);
   cx.save(); cx.shadowColor = 'rgba(3,8,14,0.8)'; cx.shadowBlur = 16; cx.shadowOffsetX = 6; cx.shadowOffsetY = 8;
   cx.beginPath(); path(ak); cx.fillStyle = PAL.elev2; cx.fill(); cx.restore();
@@ -165,9 +175,9 @@ window.renderReady = (async () => {
 
   /* ---- the three places, from the gazetteer, with leaders to their labels ------------------ */
   const places = [
-    { n: 'Fairbanks', lab: 'FAIRBANKS', dx: 26, dy: -34, anchor: 'left' },
-    { n: 'Sitka', lab: 'SITKA', dx: -26, dy: 24, anchor: 'right' },
-    { n: 'Petersburg', lab: 'PETERSBURG', dx: 30, dy: -30, anchor: 'left' }
+    { n: 'Fairbanks', lab: 'FAIRBANKS', dx: 96, dy: -30, anchor: 'left' },
+    { n: 'Sitka', lab: 'SITKA', dx: -30, dy: 30, anchor: 'right' },
+    { n: 'Petersburg', lab: 'PETERSBURG', dx: 36, dy: 2, anchor: 'left' }
   ];
   window.__akLeaders = [];
   places.forEach(p => {
@@ -191,7 +201,7 @@ window.renderReady = (async () => {
     { what: "Sitka's ruler, twelve months solid", expect: 456, actual: RX1 - RX0, tol: 0.5, unit: "px" }
   ];
   window.__akMotifs = [
-    { what: "the Fairbanks volume, lit top and front", rect: [Math.round(HEAR + 240), 686, 360, 54] },
+    { what: "the Fairbanks volume, lit top and front", rect: [Math.round(HEAR + 240), 640, 360, 54] },
     { what: "Sitka's loose ruler on the bench", rect: [RX0 + 20, RY0, 400, RH] },
     { what: "the 25th cube above the hearing ring", rect: [Math.round(qx - 4), Math.round(qy - d2 - 4), Q + 24, Q + 24] }
   ];

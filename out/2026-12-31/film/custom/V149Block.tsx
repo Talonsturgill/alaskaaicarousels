@@ -178,7 +178,7 @@ const Defs: React.FC = () => (
 );
 
 // the north window light and ice fog: haze drifting and motes in the beam, so no frame sits still
-const Air: React.FC<{f: number; n?: number}> = ({f, n = 40}) => {
+const Air: React.FC<{f: number; n?: number}> = ({f, n = 70}) => {
   const t = f / FPS;
   const blobs = [];
   for (let i = 0; i < 6; i++) {
@@ -217,7 +217,7 @@ const TONE: Record<string, Tone> = {
   s7b: {wt: '#2F5A6A', wb: '#0B1722', fc: '#0B1722', fe: '#050B10'},
   s8: {wt: '#2A4257', wb: '#1C2E3E', fc: '#0E1A24', fe: '#060C12'},
   s9: {wt: '#0B1722', wb: '#132433', fc: '#62849A', fe: '#2A4257'},
-  s10: {wt: '#050B10', wb: '#050B10', fc: '#0B1722', fe: '#03070A'},
+  s10: {wt: '#1C3447', wb: '#2A4A60', fc: '#3E6078', fe: '#1C3447'},
   s11: {wt: '#14110E', wb: '#1E1914', fc: '#6A5840', fe: '#2A2119'},
   s12: {wt: '#3A566E', wb: '#22364A', fc: '#0B1722', fe: '#050B10'},
   s11b: {wt: '#1A1610', wb: '#1A1610', fc: '#4A3E2E', fe: '#15110C'},
@@ -304,13 +304,15 @@ const Page3D: React.FC<{c: Pj; x: number; y: number; z: number; op?: number}> = 
 
 const S1: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from}) => {
   // the push runs the whole hook (to the end of s3's count) so s1 alone stays gentle
-  const s = lerp(1.0, 1.05, E((f - from) / S(1.51)));
+  const k1 = (f - from) / S(1.51);
+  const s = lerp(1.0, 1.14, EASE.inOut(clamp01(k1)));
+  const dxc = lerp(0, -36, EASE.inOut(clamp01(k1)));
   const lift0 = t(1, 'twenty-four') - S(0.32);
   const lift = back((f - lift0) / S(0.32));
   return (
     <>
       <Bench tone="s1" horizon={620} cx={50} cy={60} />
-      <Zoom s={s} cx={S1_C.cx} cy={S1_C.cy}>
+      <Zoom s={s} cx={S1_C.cx} cy={S1_C.cy} dx={dxc}>
         <Block c={BLOCK_CAM} lift={lift} />
       </Zoom>
       <CountBand />
@@ -350,12 +352,12 @@ const S13: React.FC<{f: number; t: T; from: number; dur: number; end: number}> =
 
 // ------------------------------------------------------------ s2 the state map, s10 the Southeast close
 
-const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: {lon: number; lat: number}; at: number; col: string; fall?: number}[]; strokeW?: number; land?: string}> = ({x, y, w, f, pins, strokeW = 2, land = G2}) => {
+const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: {lon: number; lat: number}; at: number; col: string; fall?: number}[]; strokeW?: number; land?: string; coast?: string; coastOp?: number}> = ({x, y, w, f, pins, strokeW = 2, land = G2, coast = SEC, coastOp = 0.6}) => {
   const s = w / 1000;
   return (
     <g>
       <path d={AK_GEO_PATH} transform={`translate(${x + 10} ${y + 14}) scale(${s})`} fill="#050C12" opacity={0.6} filter="url(#v149soft)" />
-      <path d={AK_GEO_PATH} transform={`translate(${x} ${y}) scale(${s})`} fill={land} stroke={SEC} strokeWidth={strokeW / s} strokeOpacity={0.6} />
+      <path d={AK_GEO_PATH} transform={`translate(${x} ${y}) scale(${s})`} fill={land} stroke={coast} strokeWidth={strokeW / s} strokeOpacity={coastOp} />
       {pins.map((pn, i) => {
         const [px, py] = akProject(pn.p.lon, pn.p.lat, {x, y, w});
         const fall = pn.fall ?? 0.28;
@@ -377,12 +379,12 @@ const MapLayer: React.FC<{x: number; y: number; w: number; f: number; pins: {p: 
   );
 };
 
-const MAP2 = {x: 110, y: 690, w: 860};
+const MAP2 = {x: 110, y: 740, w: 860};
 
 const S2: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from, dur}) => {
   const pinAt = t(1, 'fairbanks');
   const [fx, fy] = akProject(FB.lon, FB.lat, MAP2);
-  const s = lerp(1.0, 1.12, E((f - from) / dur));
+  const s = lerp(1.0, 1.3, E((f - from) / dur));
   const pinLab = D((f - pinAt) / S(0.3));
   // the label sits left of the pin, well inside x 900
   const lx = S1_C.cx + (fx - 34 - S1_C.cx);
@@ -413,11 +415,12 @@ const S10: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
   return (
     <>
       <Bench tone="s10" horizon={0} cx={60} cy={62} />
-      <MapLayer {...M} f={f} strokeW={3} land="#3A566E" pins={[{p: SK, at, col: BIRCH, fall: 0.35}]} />
+      <MapLayer {...M} f={f} strokeW={4} land="#6F8FA6" coast={SNOW} coastOp={0.95} pins={[{p: SK, at, col: BIRCH, fall: 0.35}]} />
       <g opacity={sLab}>
         <Kicker x={sx - 36} y={sy + 18} text="SITKA" fill={BIRCH} size={64} anchor="end" />
       </g>
       <g opacity={credit.op} transform={`translate(0 ${credit.dy})`}>
+        <rect x={106} y={346} width={560} height={74} rx={10} fill="#0B1722" opacity={0.85} />
         <Kicker y={400} text="RAVEN RADIO (KCAW)" fill={BIRCH} />
       </g>
     </>
@@ -653,14 +656,14 @@ const YearRuler: React.FC<{lit: number; labels: boolean; curve: number}> = ({lit
 
 const S7: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from, dur}) => {
   const hit = t(3, 'five');
-  const tx = lerp(0, -120, E((f - from) / dur));
+  const tx = lerp(40, -60, E((f - from) / dur));
   const ks = clamp01((f - (hit - S(0.16))) / S(0.16));
   const lit = f > hit ? D((f - hit) / S(0.9)) * 0.45 : 0;
   const mx = yearX(2005);
   return (
     <>
       <Bench tone="s7" horizon={0} cx={30} cy={55} />
-      <Zoom s={2.0} cx={RX0 + 60} cy={RY} dx={tx}>
+      <Zoom s={2.0} cx={90} cy={RY} dx={tx}>
         <YearRuler lit={lit} labels={false} curve={0} />
         <g transform={`translate(${mx} ${RY}) scale(${lerp(1.6, 1, EASE.accel(ks))})`} opacity={ks}>
           <polygon points="0,0 -14,-26 14,-26" fill={SNOW} />
@@ -680,13 +683,13 @@ const S7b: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
   // the pull back from the 2005 end to the whole ruler, then the curve climbs on "grew"
   const kp = E((f - from) / S(0.55));
   const s = lerp(2.0, 1.0, kp);
-  const cx = lerp(RX0 + 60, 515, kp);
-  const dx = lerp(-120, 0, kp);
+  const cx = lerp(90, 515, kp);
+  const dx = lerp(-60, 0, kp);
   const g = D((f - (hit - S(0.45))) / S(0.45));
   return (
     <>
       <Bench tone="s7b" horizon={1100} cx={70} cy={50} />
-      <Zoom s={s} cx={cx} cy={RY} dx={dx + (515 - cx)}>
+      <Zoom s={s} cx={cx} cy={RY} dx={dx}>
         <YearRuler lit={1} labels={true} curve={g} />
       </Zoom>
       <g opacity={lab.op} transform={`translate(0 ${lab.dy})`}>
@@ -810,7 +813,8 @@ const S9: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from,
 
 const S11: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from, dur}) => {
   const hit = t(5, 'ban');
-  const ext = back((f - (hit - S(0.55))) / S(0.55));
+  const full = t(5, 'year') + S(0.08);
+  const ext = back((f - (full - S(0.6))) / S(0.6));
   const s = lerp(1.0, 1.06, E((f - from) / dur));
   const head = rise(f, t(5, 'one'));
   const x0 = 170;
@@ -823,7 +827,7 @@ const S11: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
       <Zoom s={s} cx={x0 + 340} cy={y}>
         <rect x={x0 - 10} y={y + 110} width={12 * step + 20} height={6} fill={FIX} />
         {Array.from({length: 13}).map((_, m) => (
-          <rect key={m} x={x0 + m * step - 2} y={y + 110} width={4} height={22} fill={x0 + m * step <= x1 + 1 ? BIRCH : FIX} />
+          <rect key={m} x={x0 + m * step - 2} y={y + 110} width={4} height={22} fill={BIRCH} />
         ))}
         {/* the whole year drawn in one dashed style: approved on first reading, not final */}
         <rect x={x0} y={y} width={Math.max(0, x1 - x0)} height={84} fill={BIRCH} opacity={0.22} />
@@ -882,38 +886,44 @@ const S12: React.FC<{f: number; t: T; from: number; dur: number}> = ({f, t, from
   const hit = t(6, 'set');
   const lab = rise(f, t(6, 'fairbanks'));
   const tx = lerp(24, -24, E((f - from) / dur));
-  const x0 = 132;
-  const p = 52;
-  const y = 980;
+  // the January strip, big and centred: 14 day tiles across x 152 to 928, hearing tile last
+  const p = 56;
+  const tw = 48;
+  const x0 = 540 - (13 * p + tw + 16) / 2;
+  const y = 900;
+  const base = 40;
   const grow = back((f - (hit - S(0.3))) / S(0.3));
   const tiles = [];
   for (let d = 1; d <= 14; d++) {
     const x = x0 + (d - 1) * p;
-    const h = d === 14 ? lerp(18, 150, grow) : 18;
-    const top = d === 14 ? lerpc('#2A4257', SNOW, grow) : '#2A4257';
-    const front = d === 14 ? lerpc(POOL, '#DCE6EE', grow) : POOL;
+    const h = d === 14 ? lerp(base, 330, grow) : base;
+    const top = d === 14 ? lerpc('#3E6078', SNOW, grow) : '#3E6078';
+    const front = d === 14 ? lerpc('#2A4257', '#DCE6EE', grow) : '#2A4257';
     tiles.push(
       <g key={d}>
-        <rect x={x + 10} y={y + 4} width={44} height={16} fill="#050C12" opacity={0.5} filter="url(#v149soft)" />
-        <polygon points={poly([[x, y - h], [x + 14, y - h - 10], [x + 58, y - h - 10], [x + 44, y - h]])} fill={top} />
-        <rect x={x} y={y - h} width={44} height={h} fill={front} />
+        <rect x={x + 12} y={y + 6} width={tw} height={22} fill="#050C12" opacity={0.55} filter="url(#v149soft)" />
+        <polygon points={poly([[x, y - h], [x + 16, y - h - 12], [x + tw + 16, y - h - 12], [x + tw, y - h]])} fill={top} />
+        <rect x={x} y={y - h} width={tw} height={h} fill={front} />
       </g>,
     );
   }
   // the page rides the strip from the first days of January toward the hearing tile
   const k = D((f - from) / (hit - from));
-  const px = lerp(x0 - 20, x0 + 12 * p + 4, k);
-  const hop = Math.abs(Math.sin(k * Math.PI * 6)) * 16 * (1 - k);
-  const py = y - 18 - 44 - hop;
+  const px = lerp(x0 - 24, x0 + 12 * p + 2, k);
+  const hop = Math.abs(Math.sin(k * Math.PI * 6)) * 28 * (1 - k);
+  const py = y - base - 12 - 92 - hop;
   return (
     <>
       <Bench tone="s12" horizon={760} cx={50} cy={68} />
       <g transform={`translate(${tx} 0)`}>
         {tiles}
         <g transform={`translate(${px} ${py}) rotate(-6)`}>
-          <rect x={4} y={6} width={48} height={60} fill="#050C12" opacity={0.5} filter="url(#v149soft)" />
-          <rect x={0} y={0} width={48} height={60} fill={SNOW} />
-          <rect x={6} y={30} width={36} height={8} fill={RED} />
+          <rect x={6} y={8} width={76} height={94} fill="#050C12" opacity={0.5} filter="url(#v149soft)" />
+          <rect x={0} y={0} width={76} height={94} fill={SNOW} />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={10} y={14 + i * 12} width={56 - (i % 2) * 18} height={5} rx={2} fill="#8C9AA6" opacity={0.6} />
+          ))}
+          <rect x={10} y={58} width={56} height={12} fill={RED} />
         </g>
       </g>
       <g opacity={lab.op} transform={`translate(0 ${lab.dy})`}>

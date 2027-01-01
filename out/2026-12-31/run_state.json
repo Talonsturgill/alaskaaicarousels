@@ -98,17 +98,29 @@
       ]
     },
     "pixel_review": {
-      "status": "in_progress",
-      "round": 1,
-      "briefs": [
-        "out/2026-12-31/briefs/8-2-pixel-critic-1.md",
-        "out/2026-12-31/briefs/8-2-pixel-critic-2.md",
-        "out/2026-12-31/briefs/8-2-pixel-critic-3.md",
-        "out/2026-12-31/briefs/8-2-pixel-critic-4.md"
-      ]
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-31/reviews/pixel-r1-critic-{1..4}.json",
+        "out/2026-12-31/reviews/pixel-r2-critic-{1..4}.json"
+      ],
+      "note": "2 editing rounds; round 2 fixes applied, review-room AT CAP (10.4 percent), no third pixel round"
     },
-    "flow_review": "pending",
-    "assemble": "pending",
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-31/flow_review.json"
+      ],
+      "note": "flow 7.2 revise; ONE WORLD, 07/08 landing and 06 density fixed in round 2"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-31/final/carousel.pdf",
+        "out/2026-12-31/final/contact_sheet.png",
+        "out/2026-12-31/final/assemble_report.json"
+      ],
+      "note": "vector PDF 5.78 MB, 8 slides"
+    },
     "scoring": "pending",
     "ship": "pending",
     "upgrade": "pending",
@@ -132,5 +144,6 @@
     "status": "in_progress",
     "room": "out/2026-12-31/room",
     "note": "room opened (lane deck, cap 3); producer SCRIPT brief 6-5-velocity-producer-1.md"
-  }
+  },
+  "revision_rounds": 2
 }

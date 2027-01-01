@@ -1,13 +1,14 @@
-{"reviewer": "video-judge", "rounds": 1,
- "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "pass"},
+{"reviewer": "video-judge", "rounds": 2,
+ "checks": {"story_specific": "pass", "no_slideshow": "fail", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
  "notes": {
-  "clean_lettering": "The frames are clean. The title page at t_0.0.png is spelled as in C02, and the labels at about 4s and 16s are spelled right. But pin.jpg isn't in the edition folder, so the pin's lettering can't be checked, and the ILLUSTRATION tag at t_0.0.png is about 16 px (T5).",
-  "story_specific": "The paper's own title page (t_0.0.png), MPM particles (16s), flood and warming dials (24s) and the reachability markers (32s) are this story's. The city is generic and tagged ILLUSTRATION, as C10 requires.",
-  "no_generic_people": "The player in s5-a and s6-a (sheet cell 7, 24s) is seen from behind in a parka with a job, the dials. No face or crowd.",
-  "true_geography": "There is no map and no named or labeled town. The river city is a generic drawing under ILLUSTRATION, consistent with C10's 'a city on the Kuskokwim River'.",
-  "numbers_match": "The only on-screen number is 10 PAGES (C05), planned at 0.32s. It isn't visible in t_0.0.png or in the sheet cells. The framework tiles use dots. Nothing contradicts the claims.",
-  "voice_natural": "No audio file was in my brief. Whisper's 'Cusco Quim' at 2.33 to 2.91s maps onto KUS-ko-kwim, and the transcript matched 0.978. Judged from the transcript only.",
-  "captions_earned": "The captions track the voice in short chunks ('becomes a game built', 'Method physics.'). The labels add facts the voice doesn't say (PERMAFROST THAW AND FLOODING, MPM PARTICLES).",
-  "linkedin_frame": "The first cell of reel_square.mp4.sheet.jpg (the title page over the river city) reads as a still at feed size.",
-  "polish": "The film is clean and on-model throughout. The weak spot is 12s, where the splat houses read as flowers (see sound_off_ease in cut_score.json)."
+  "story_specific": "Every scene draws this paper's own parts: the river town, the drone, splats, MPM particles, flood and warming dials and routes cut off (t_0.00, t_8.15, t_9.90, t_16.03, t_24.58, t_34.60).",
+  "no_slideshow": "s5-b, t_27.02.png to t_28.00.png: the browser town only pushes in and no water spreads into the streets, so a still sits under a zoom for 3.8s. Fails adds_beyond_words too.",
+  "clean_lettering": "Every word is real and spelled right at phone size: ILLUSTRATION, 10 PAGES, PERMAFROST THAW AND FLOODING, MPM PARTICLES, ENCODE, CUT OFF, the captions and the pin.jpg headline.",
+  "no_generic_people": "One person, the player, drawn from behind for this story and reaching to a dial at t_24.58.",
+  "true_geography": "No map, no labeled place and no distance. The town is generic and tagged ILLUSTRATION in every frame.",
+  "numbers_match": "10 PAGES matches C05 and the voice. Four tiles match 'four part' (C09).",
+  "voice_natural": "The transcript heard 'Cusco Quim City', which sounds like KUS-ko-kwim, the right stress. The rest reads as natural speech at about 167 wpm. Judged from the transcript.",
+  "captions_earned": "The captions are the voice word for word (T1). The labels PERMAFROST THAW AND FLOODING, MPM PARTICLES and CUT OFF add things the voice leaves out.",
+  "linkedin_frame": "reel_square.mp4.sheet.jpg cell 1: paper, town and 10 PAGES read as a still at feed size, with the tag clear of the edges.",
+  "polish": "The ILLUSTRATION tag sits on top of the browser chrome and hides its window dots at t_4.76.png, t_27.02.png, t_28.00.png and t_30.33.png. The ENCODE box cuts across the open lid at t_22.02.png. pin.jpg headline 'Alaska research turns...': claims.json C04 gives no affiliation, so 'Alaska research' has no source. Write 'Research turns...' or name the Kuskokwim River."
  }}

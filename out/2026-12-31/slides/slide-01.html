@@ -7,7 +7,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 .t{position:absolute;z-index:6}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
 #kicker{left:96px;top:125px;font-size:26px;line-height:26px;color:#9FB0BB}
-#head{left:90px;top:168px;width:700px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:740;font-size:188px;line-height:0.94;letter-spacing:-0.02em;color:#F4F8FF}
+#head{left:90px;top:168px;width:700px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:740;font-size:176px;line-height:0.94;letter-spacing:-0.02em;color:#F4F8FF}
 #sub{left:96px;top:566px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:500;font-size:46px;line-height:1.18;color:#C9D4DA}
 #label{right:96px;top:1252px;font-size:26px;line-height:26px;color:#9FB0BB}
 </style></head>
@@ -33,7 +33,7 @@ const SZ0 = 4.65;   /* the strip starts 1.65 u off the block so the hovering 25t
 const FRUST = 11, PX = 1350 / FRUST, AT = [730, 952], TGT = [2, 1, 1.5];
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText(document.getElementById('head'), { min: 176, max: 196, maxLines: 2, authored: true });
+  AK.fitText(document.getElementById('head'), { min: 168, max: 178, maxLines: 2, authored: true });
   W.fixtures(1);
   W.grain(0.08, W.SEEDS.grain);
   const art = document.getElementById('art'), cx = art.getContext('2d');
@@ -59,7 +59,7 @@ window.renderReady = (async () => {
     cam.lookAt(TGT[0], TGT[1], TGT[2]); cam.updateProjectionMatrix(); R.camera = cam;
     R.scene.fog = new THREE.FogExp2(0x7D97A6, 0.018);
     const world = W.buildGL(THREE, AKT, R, { pool: [1.9, 3.3], poolR: 7, poolCore: '#33495E', stripZ0: SZ0 });
-    W.keyLight(THREE, R, [2, 0, 4], { intensity: 2.4, fill: 0.85, span: 10 });
+    W.keyLight(THREE, R, [2, 0, 4], { intensity: 2.4, fill: 1.05, span: 10 });
     AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.6, darkness: 1.3, opacity: 0.8, pad: 1.4 });
     AKT.contactShadow(R, world.strip, { y: 0, height: 0.25, blur: 2.0, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
     const shot = await AKT.snapshot(R);
@@ -107,6 +107,12 @@ window.renderReady = (async () => {
   cx.beginPath(); cx.moveTo(a0[0], a0[1]); cx.lineTo(a1[0], a1[1]);
   [a0, a1].forEach(q => { cx.moveTo(q[0] + nx * 8, q[1] + ny * 8); cx.lineTo(q[0] - nx * 8, q[1] - ny * 8); });
   cx.stroke(); cx.restore();
+
+  /* ---- round 2: the north window's light, a soft lit patch on the left bench -------------- */
+  cx.save(); cx.globalCompositeOperation = 'screen'; cx.translate(180, 930); cx.rotate(-0.5); cx.scale(1.5, 0.78);
+  const wl = cx.createRadialGradient(0, 0, 0, 0, 0, 260);
+  wl.addColorStop(0, 'rgba(38,62,86,0.85)'); wl.addColorStop(0.5, 'rgba(30,50,72,0.5)'); wl.addColorStop(1, 'rgba(20,36,52,0)');
+  cx.fillStyle = wl; cx.beginPath(); cx.arc(0, 0, 260, 0, Math.PI * 2); cx.fill(); cx.restore();
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.04, filmic: false,
     lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.24, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.2 });

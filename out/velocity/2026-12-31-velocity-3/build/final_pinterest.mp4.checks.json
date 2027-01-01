@@ -18,7 +18,12 @@
    "first_second_lufs": -16.3,
    "first_1_5_seconds_lufs": -16.8,
    "longest_silence_seconds": 0.8,
-   "voice_map": "none"
+   "voice_map": "reel.json",
+   "voiced_seconds": 27.96,
+   "voiced_span": [
+    0.16,
+    29.92
+   ]
   },
   "thresholds": {
    "lufs": [

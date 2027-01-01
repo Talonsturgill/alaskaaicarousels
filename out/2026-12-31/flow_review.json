@@ -1,0 +1,184 @@
+{
+ "verdict": "revise",
+ "arc_assessment": "The arc keeps its promise: the cover sets January 14th over a 24-cube block, slide 02 answers right away with the set calendar, the recap is held to one frame on 03, the borough's AI sentence is a real breather on 04, 23 of 24 is the bright peak on 05, and 08 lands the date with the 25th cube. The soft part is 05 to 07: 06 is the densest text frame in the deck, and it turns to secondary towns just after the peak. 07 then repeats facts the reader already has, so the escalation flattens before the close.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "The date over a count under a dashed, unfilled 25th cube, with the strip running off the lower left. 'January 14th' asks for its calendar and the strip is that calendar.",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "The block roof, cropped at the lower right edge, and the idea of a hearing that is set. Nothing in the copy asks what gets heard, so only the cropped block pulls.",
+   "strength": "weak"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "Only the break in tone. 03 closes on a mono line about the study, and nothing on it points to the borough's reasons or to AI.",
+   "strength": "weak"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "The block back in sharp focus under the quote, with the birch cube standing out. It asks what the one odd cube is, and 05 answers.",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "The dashed 25th cube at the end of the row and 'before the January 14th hearing'. Neither points beyond Fairbanks, so the jump to Sitka and Petersburg has no lead-in.",
+   "strength": "weak"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "pull": "The Fairbanks bar running to June 30th, 2028 sets up 'here is Fairbanks in one place', but only as an idea. No visible element carries across.",
+   "strength": "weak"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "pull": "The PUBLIC HEARING row is marked last and brightest, with the white cube a hair above the JANUARY 14TH tile right under it. The reader wants to see it land.",
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "major",
+   "where": "slides 7-8, 25th cube",
+   "problem": "On 07 the 25th cube is already drawn as a solid, filled snow cube sitting a hair above a snow tile, so it reads as two stacked white cubes. On 08 it reads the same. The landing, which is the motif's payoff, changes nothing visible.",
+   "fix": "On 07, draw the cube as the state table's solid edges with open faces (the 06 form), lowered to 6 px above the tile. Then 08 is the first frame where it is filled snow with a contact shadow."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 02, 25th cube",
+   "problem": "The dashed square in plan overlaps the white hearing slat and is half hidden by it, and its dotted shadow floats to the right. At thumb size it reads as a rendering glitch, not a motif.",
+   "fix": "Move the dashed square fully clear of the slat, over its far end, with the dotted shadow offset along the 315 key vector so the pair reads as object and shadow."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 5-6 camera stations",
+   "problem": "05 was planned as Canvas dimetric at yaw 45 but renders as a cabinet-style oblique with depth going up and to the right. 06 is cabinet oblique, so two adjacent frames share one projection family, against the 'no two adjacent stations' rule.",
+   "fix": "Render 05 through the akordmodel dimetric projector (2:1) as planned, so the 24 cubes sit at the same yaw as the cover block."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 04, 25th cube state",
+   "problem": "The table calls for a 'faint whole form in the haze'. It renders as a crisp thin-line wireframe that the fog doesn't touch, so it sits in front of the depth, not inside it.",
+   "fix": "Let the fog affect the 25th cube's material and defocus it slightly, so it reads as sitting in the haze."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "polish",
+   "where": "slides 02-03 and 06-07",
+   "problem": "Density runs light 01, dense 02, dense 03, breather 04, medium 05, dense 06, dense 07, light 08. No run of three, but 06 and 07 are the two heaviest frames back to back just after the peak, and that is where fatigue sets in.",
+   "fix": "Cut 06's body to three lines. The bars and ruler already carry Petersburg's end date and Sitka's year, so drop the restated dates and keep the attributions."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 04 breather",
+   "problem": "The breather lands where it was planned and works. This is noted so a revise doesn't add density to it.",
+   "fix": "Leave 04's copy as it is."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "major",
+   "where": "slides 01, 04, 08 against 05, 07 (and 02)",
+   "problem": "The same world is drawn in two voices. On the GPU frames the cubes are soft rounded PBR solids with bark texture in horizontal lenticel dashes. On 05 and 07 they are hard-edged vector boxes with three flat tones, and on 05 and 02 the birch has round blotches. On the sheet the 24 cubes of 05 look like a different object from the block on 01, so it feels pasted in from another deck.",
+   "fix": "Give the Canvas projector in akordmodel.js the shared bevel (0.05 u rounded edge highlight on the lit faces) and the seed-14901 horizontal lenticel birch texture, so Canvas cubes and GPU cubes match in edge and material."
+  },
+  {
+   "severity": "polish",
+   "where": "all slides, fixtures",
+   "problem": "Transcribed counters: 01 / 08, 02 / 08, 03 / 08, 04 / 08, 05 / 08, 06 / 08, 07 / 08, 08 / 08, all correct. Wordmark, counter, site fixture and coordinates sit in the same positions on every frame. 06 carries the Sitka coordinates as planned, and the 08 close mark is intended. Light falls from the upper left on every frame (shadows go southeast on 02, 04, 05, 06 and 08). Nothing to fix.",
+   "fix": "None."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 6,
+  "why": "After 05 the reader has the date, the calendar and the 23 of 24. 06 is the densest frame in the deck: five body lines, two bars, a ruler, a second ruler and a map, about two other towns. It's the first slide a Fairbanks reader can skip without losing the story, and the 5 to 6 junction gives them no reason to stay.",
+  "fix": "Plant the neighbours on 05 in one mono line (for example 'TWO MORE TOWNS HAVE ASKED THE SAME QUESTION', with no new claim beyond C23 and C87 attributions if used), and cut 06 to a three-line body so the bars carry the comparison."
+ },
+ "craft": {
+  "predicted_artwork_score": 6.8,
+  "weakest_frames": [
+   {
+    "slide": 2,
+    "score": 6.0,
+    "cause": "b",
+    "problem": "The largest object, the 29-slat calendar strip, is its least modelled: flat vertical gradient slats with solid, stair-stepped dark shadow polygons. The cross-hatched cast shadows and graded bench pool promised in the CRAFT PLAN are missing. The band below y of about 1750 (display scale) is flat graphite with one rule, and the block roof is cropped off the right edge. It also reads as the darkest, flattest frame on the sheet.",
+    "fix": "Draw the slats' cast shadows as the promised seeded cross-hatch (seed 14903) falling southeast onto a visible lit bench pool under the strip, replacing the solid stepped polygons."
+   },
+   {
+    "slide": 7,
+    "score": 6.5,
+    "cause": "b",
+    "problem": "The largest object, the title-block sheet, is a flat dark rectangle with faint row rules and a barely visible lit top edge. It is a typographic table on graphite, and the strip and cube under it are better modelled than the hero.",
+    "fix": "Model the sheet as a lifted card: a visible paper-grain or drafting-film texture, a lit bevel along the top and left edges from the 315 key, and a soft cast shadow falling southeast onto the lit pool, so the sheet is the most modelled object."
+   },
+   {
+    "slide": 6,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "The time volumes are flat gradient boxes. The lower third is a flat silhouette locator map on bare graphite, with no bench pool and no cast shadows. machine_qa flags the composition as top-loaded (bottom third at 72 percent of average craft density), and the frame measures darkest in the deck (L* 16) against a declared 'mid'.",
+    "fix": "Set the Fairbanks, Petersburg and Sitka volumes on a lit bench pool that runs down through the lower third, with southeast cast shadows, and seat the locator on that bench as a small raised relief tile with its own shadow."
+   },
+   {
+    "slide": 4,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The masterful-depth frame has a findable artifact: the fogged bench ends in a hard, straight, bright horizon edge against the dark sky (machine_qa: fog #7D97A6 against background #0B1722, 132 levels apart). The depth reads as a lit plane cut off by a ruler, not a bench receding into haze.",
+    "fix": "Fade the far bench into the wall with a vertical gradient from haze to ground behind the horizon, or add a dim back wall that catches the same fog. Do not just recolour the fog, which would kill the aerial haze the frame is built on."
+   },
+   {
+    "slide": 5,
+    "score": 7.0,
+    "cause": "c",
+    "problem": "The peak frame has a large eventless band between the body copy and the cube row (display y of about 830 to 1150), flat gradient only. The 24 cubes are flat three-tone vector boxes, and the contact shadow measures dL 7.2, under the comfort band.",
+    "fix": "Bring the cube row up into the dead band and widen the lit pool under it with a real contact and cast shadow per cube, so the brightest frame is bright because of modelled ice, not empty gradient."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     3,
+     5,
+     6,
+     7
+    ],
+    "problem": "The REUSE census finds no shared helper. On the sheet, though, the moratorium bar on 03, the 24 cubes on 05, the time volumes on 06 and the strip and cube on 07 (and the slats on 02) are all one inline drawing: an oblique extruded box with a lit-top gradient, a flat darker lee face and a soft drop. Four or more frames share the same mark-making, which is what the scorers mean by 'the same drawing'.",
+    "fix": "Give each frame its own mark-making, as the CRAFT PLAN declares: cross-hatch shadows on 02, a hachure density ramp on 03's region and bar, PBR-matched bevelled cubes on 05, engraved or hachured volume faces on 06, and a textured lifted card on 07. Fix each cause on its own frame, not by retuning one shared gradient parameter."
+   },
+   {
+    "cause": "e",
+    "slides": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8
+    ],
+    "problem": "The tonal census WARNs a plateau: measured L* 01 27, 02 17, 03 18, 04 21, 05 30, 06 16, 07 18, 08 21, so six of eight frames sit in L* 16.4 to 21.1. That miss is what I see. The peak (05) and the darkest-by-plan (02) pass, but 06 was declared 'mid' and measures darkest at 16, and 03 and 04 were declared to 'lift' but sit in the band. The middle of the deck reads as one navy tone.",
+    "fix": "Lift 06 to mid (L* around 24) with the lit bench pool from its weakest-frame fix, and lift 04's lower half through the haze, so 03, 04 and 06 step clear of 02 and 07 as the arc line says."
+   },
+   {
+    "cause": "c",
+    "slides": [
+     2,
+     6
+    ],
+    "problem": "Two frames have a flat or weak lower third. On 02 it is a graphite band under a rule, and on 06 it is a silhouette map on bare ground.",
+    "fix": "Covered by the 02 and 06 weakest-frame fixes. Run the lit bench pool into the bottom band on both."
+   }
+  ],
+  "masterful_depth_frame": 4
+ },
+ "score_0_10": 7.2
+}

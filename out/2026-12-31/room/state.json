@@ -8,7 +8,7 @@
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
+ "plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
  "voice_sha": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
  "plan_verdict": null,
  "final": {},
@@ -78,6 +78,32 @@
    "event": "notes",
    "role": "fact-checker",
    "count": 5
+  },
+  {
+   "at": "2027-01-01T08:25:05Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 46
+  },
+  {
+   "at": "2027-01-01T08:25:09Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
+   "scored_notes": 0
+  },
+  {
+   "at": "2027-01-01T08:25:15Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2027-01-01T08:29:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 3
   }
  ],
  "review_round": 0,
@@ -85,5 +111,9 @@
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3",
- "animatic_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3"
+ "animatic_plan_sha": "b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd",
+ "needs_replan": true,
+ "panel_done": true,
+ "director": "velocity-producer",
+ "debate_plan_sha": "11848d8c3e138a0467a4f6e5a3c5fb99554f932d9a97bb9a6a7e4ae5638ba8b3"
 }

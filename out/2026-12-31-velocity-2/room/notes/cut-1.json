@@ -1,0 +1,70 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-31-velocity-2/reel.mp4",
+ "sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+ "square": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+ "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+ "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+ "total": 77,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.989,
+ "fixes": [
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (l4 at 17.05 ('Still, their four part framework starts by capturing the place...') doesn't follow from the l3 physics coupling. The b3 to b4 link is marked BUT but plays as 'and then'. The b4 to b5 link ('Now a player sets...', 23.49) is only loosely causal.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l1 (0.06 to 5.19s) packs ten pages, flood threat, Kuskokwim city, game and browser into one sentence. l4 (17.05 to 22.98s) packs four parts, capture, encoding and governance.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s4-a, t_18.23.png: four tiles with one to four dots under 'four part framework', which only restates 'four'. The planned first tile lighting isn't visible. s5-b, t_27.02.png and t_28.00.png: a browser under 'right in a web browser' with no water spreading into the streets, so it says browser and shows a browser.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "pairs_mean",
+   "problem": "judge: no on Adjacent pairs carry meaning (17.3s, s3-c to s4-a: a slumping particle bank (t_16.03) cuts to four empty dotted tiles (t_18.23), and the pair says nothing together. 23.6s, s4-c to s5-a: a sealed box with a fish card (t_22.02) cuts to a player at dials (t_24.58), with no contrast, cause or scale between them.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the middle barely reads. The four tiles at t_18.23 are unlabeled and the fish-card box at t_22.02 only makes sense through its caption. At t_27.02, t_28.00 and t_30.33 the two dials carry no FLOOD or WARMING label, although the plan has the labels up from 24.86 and 25.5s. The ends read; the middle leans on the captions.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (Runtime 35.6s (reel.json seconds) is over the L3 ceiling of 35s. The locked-take floor explains it but doesn't put it inside the rule.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2027-01-01T08:11:57Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-31-velocity-2/reel.mp4",
+  "sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+  "square_sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+  "total": 77,
+  "hard_fails": []
+ },
+ "next": "passed"
+}

@@ -4,8 +4,8 @@
  "fps": 30,
  "kit": "/home/user/alaskaaicarousels/out/2026-12-31/film/kit.json",
  "proposition": "Fairbanks has a proposed data center moratorium with twenty-three of twenty-four written comments behind it, and its public hearing is set for January fourteenth.",
- "payoff_frame": "The calendar strip ends on the tall JANUARY 14TH tile under the 25th cube as it lands, the public hearing date, with the 23 of 24 block beside it.",
- "hook_question": "If 23 of 24 written comments backed it, when does the public get its say?",
+ "payoff_frame": "The white ordinance page lands on the tall JANUARY 14TH tile beside the block of 24 under PUBLIC HEARING JAN 14TH, and holds to the last frame in the opening framing.",
+ "hook_question": "23 of 24 written comments backed it or opposed data centers, so what happens next to the Fairbanks pause?",
  "hook_answered_at_s": 34.524,
  "voice": {
   "sha256": "f8e25708c197622aef7f9676b492031f94d25dfdd791cac8baf32f3edc3dd565",
@@ -47,7 +47,7 @@
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "Twenty-three of twenty-four written comments support the Fairbanks moratorium or oppose data centers.",
+   "summary": "Twenty-three of twenty-four written comments supported the Fairbanks moratorium or opposed data centers, a lopsided record.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -64,10 +64,10 @@
       {
        "shot_id": "s1",
        "start_s": 0.0,
-       "duration_s": 2.0,
+       "duration_s": 1.5,
        "purpose": "Opens on the written record itself as a solid the viewer can count.",
-       "what_the_viewer_sees": "A model block of 24 small cubes on a graphite bench in parallel projection, 23 ice blue and one birch, the birch cube lifting clear of the block.",
-       "what_it_adds_beyond_the_words": "Each cube is one written comment, and the one birch cube is the single comment that did not back it.",
+       "what_the_viewer_sees": "A model block of 24 small cubes on a graphite bench in parallel projection, 23 ice blue and one birch, the birch cube lifting clear of the block, under 23 OF 24 at headline size from frame 0.",
+       "what_it_adds_beyond_the_words": "Each cube is one written comment, and the one birch cube is the single comment that did not back it; the header says the rule is only proposed.",
        "action": {
         "who": "the birch comment cube",
         "verb": "lifts out of the block of 24",
@@ -81,7 +81,7 @@
          "verb": "set the odd cube apart",
          "peak_s": 0.847,
          "objective": "Put their view on the written record before the hearing",
-         "obstacle": "Only a written comment counts until the public hearing",
+         "obstacle": "One of the 24 did not agree, and the block shows it",
          "entrance": "E3",
          "entrance_why": "The record is on the bench from frame 0, so the film opens mid action."
         }
@@ -89,14 +89,13 @@
        "props_and_labels": [
         {
          "id": "lbl-head",
-         "carries_words": "data center",
-         "text_on_screen": "FAIRBANKS DATA CENTER MORATORIUM"
+         "carries_words": "Fairbanks data center",
+         "text_on_screen": "PROPOSED FAIRBANKS DATA CENTER MORATORIUM"
         },
         {
          "id": "lbl-count",
-         "carries_words": "written",
-         "text_on_screen": "23 OF 24 WRITTEN COMMENTS",
-         "at_s": 1.545
+         "carries_words": "twenty-four written",
+         "text_on_screen": "23 OF 24 WRITTEN COMMENTS"
         }
        ],
        "camera": {
@@ -122,14 +121,14 @@
       },
       {
        "shot_id": "s2",
-       "start_s": 2.0,
-       "duration_s": 1.6,
+       "start_s": 1.5,
+       "duration_s": 2.1,
        "purpose": "Puts the record in one place, the borough that wrote the moratorium.",
-       "what_the_viewer_sees": "A graphite map of Alaska from the gazetteer with one ice blue pin dropping onto Fairbanks and a ring spreading on the land.",
-       "what_it_adds_beyond_the_words": "The pin sits in the Interior, far from the coast cities, and the title names the rule under review.",
+       "what_the_viewer_sees": "A graphite map of Alaska from the gazetteer; one ice blue pin falls from above the frame and lands on Fairbanks on its word, a ring spreads over the Interior, and 23 OF 24 stays at headline size above it.",
+       "what_it_adds_beyond_the_words": "The pin sits in the Interior, far from the coast cities, while the count holds on screen past three seconds.",
        "action": {
         "who": "the Fairbanks pin",
-        "verb": "drops onto the Interior of the Alaska map",
+        "verb": "falls half a second and lands on the Interior of the Alaska map",
         "peak_s": 2.01,
         "peak_word": "fairbanks"
        },
@@ -137,29 +136,29 @@
         {
          "cast_id": "fairbanks",
          "acts_on_words": "fairbanks",
-         "verb": "mark its place on the map",
+         "verb": "land its pin on the Interior",
          "peak_s": 2.01,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Show the viewer where the rule would apply",
+         "obstacle": "Fairbanks is one borough on a very large map",
          "entrance": "E1",
          "entrance_why": "The borough is named here for the first time, so it enters with its pin."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-moratorium",
-         "carries_words": "data center",
-         "text_on_screen": "PROPOSED DATA CENTER MORATORIUM",
-         "at_s": 2.94
+         "id": "lbl-fbk",
+         "carries_words": "Fairbanks",
+         "text_on_screen": "FAIRBANKS",
+         "at_s": 2.21
         }
        ],
        "camera": {
         "angle": "wide",
         "move": "slow push in",
-        "motivated_by": "The push follows the pin toward Fairbanks.",
+        "motivated_by": "The push follows the ring out from the pin toward Fairbanks.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The pin ring becomes the bench pool under the unpacked cubes.",
+       "carry_into_next_cut": "The pin ring becomes the overhead grid of cubes.",
        "transition": "cut",
        "sound": [
         {
@@ -178,52 +177,47 @@
        "shot_id": "s3",
        "start_s": 3.6,
        "duration_s": 3.6667,
-       "purpose": "Shows what the 23 said in the staff count's own words, kept whole.",
-       "what_the_viewer_sees": "The block unpacks: 23 ice cubes line up in two rows on the lit bench under a two part label, and the birch cube sits alone at the end.",
-       "what_it_adds_beyond_the_words": "The wording is the staff count's, moratorium or opposed data centers, so the 23 are not all one opinion.",
+       "purpose": "Shows the 23 as one group and the one comment outside it, from straight above.",
+       "what_the_viewer_sees": "Straight down on the bench: the block unpacks, its top layer lifting off and landing beside the bottom one as 24 tiles, then on opposed the 23 ice tiles slide together into one block and the birch tile sits alone outside it.",
+       "what_it_adds_beyond_the_words": "From above the count becomes a shape: one solid group of 23 and one tile apart, with 23 OF 24 WRITTEN COMMENTS kept whole above it.",
        "action": {
-        "who": "the 23 ice cubes",
-        "verb": "unpack into a row under their wording",
-        "peak_s": 3.87,
-        "peak_word": "backed"
+        "who": "the 23 ice comment tiles",
+        "verb": "close ranks into one block and leave the birch tile outside",
+        "peak_s": 5.032,
+        "peak_word": "opposed"
        },
        "characters": [
         {
          "cast_id": "commenters",
-         "acts_on_words": "backed",
-         "verb": "line up their 23 cubes",
-         "peak_s": 3.87,
+         "acts_on_words": "opposed",
+         "verb": "close their 23 tiles into one block",
+         "peak_s": 5.032,
          "objective": "Put their view on the written record before the hearing",
-         "obstacle": "Only a written comment counts until the public hearing",
+         "obstacle": "Their 23 comments do not all say the same thing, so the wording stays whole",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-support",
-         "carries_words": "pause",
-         "text_on_screen": "SUPPORTED THE MORATORIUM",
-         "at_s": 4.567
-        },
-        {
-         "id": "lbl-oppose",
-         "carries_words": "opposed data centers",
-         "text_on_screen": "OR OPPOSED DATA CENTERS",
-         "at_s": 5.032
+         "id": "lbl-count2",
+         "carries_words": "twenty-four written",
+         "text_on_screen": "23 OF 24 WRITTEN COMMENTS"
         }
        ],
        "camera": {
-        "angle": "medium",
+        "angle": "overhead",
         "move": "truck right",
-        "motivated_by": "The truck follows the row as it forms.",
+        "motivated_by": "The truck drifts with the top layer as it lands beside the bottom one.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The row of cubes squares up into the edge of the ordinance page.",
+       "carry_into_next_cut": "The closed block of tiles squares up into the edge of the ordinance page.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "backed the pause or opposed data centers",
-       "scene": "bench"
+       "scene": "bench",
+       "framing": "overhead",
+       "hold": "Moving hold on the closed block of 23 and the lone birch tile while the wording is spoken, the truck still moving."
       }
      ]
     }
@@ -231,7 +225,7 @@
   },
   {
    "beat_id": "b2",
-   "summary": "The ordinance is only introduced, in revised form on December 17th.",
+   "summary": "BUT the ordinance is only introduced, in revised form on December 17th, so no vote has happened despite that record.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -250,8 +244,8 @@
        "start_s": 7.2667,
        "duration_s": 3.8333,
        "purpose": "Shows where the ordinance really is: introduced, a step before any vote.",
-       "what_the_viewer_sees": "Close on a paper ordinance page, ORDINANCE 2026-42, with an ink stamp striking INTRODUCED at an angle, then a REVISED tab folding out on the margin.",
-       "what_it_adds_beyond_the_words": "The ordinance number and the revised tab show this is the second version, still a proposal.",
+       "what_the_viewer_sees": "Close on a paper ordinance page titled DATA CENTER MORATORIUM; an ink stamp strikes INTRODUCED at an angle, then a blue tab printed REVISED folds out of the margin.",
+       "what_it_adds_beyond_the_words": "The revised tab shows this is a second version of the page, still a proposal.",
        "action": {
         "who": "the borough stamp",
         "verb": "strikes INTRODUCED onto the ordinance page",
@@ -264,17 +258,17 @@
          "acts_on_words": "introduced",
          "verb": "stamp its ordinance introduced",
          "peak_s": 8.678,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Put the rule formally in front of its Assembly",
+         "obstacle": "Introduction is not a vote, so nothing is in force yet",
          "entrance": "E3",
          "entrance_why": "The borough acts only through its stamp on its own page."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-ord",
+         "id": "lbl-rev",
          "carries_words": "revised form",
-         "text_on_screen": "REVISED ORDINANCE 2026-42",
+         "text_on_screen": "REVISED",
          "at_s": 9.92
         }
        ],
@@ -298,18 +292,19 @@
        ],
        "caption_chunk": "only introduced it, in revised form",
        "scene": "bench",
-       "framing": "insert"
+       "framing": "insert",
+       "hold": "Moving hold on the stamped page while the REVISED tab unfolds and the date is spoken, the push still moving."
       },
       {
        "shot_id": "s5",
        "start_s": 11.1,
        "duration_s": 1.4333,
-       "purpose": "Dates the introduction and shows how far the hearing still sits ahead.",
-       "what_the_viewer_sees": "Straight down on a strip of 29 day tiles; the first tile rises and lights while the far end carries a tall JANUARY 14TH tile under a dashed cube.",
-       "what_it_adds_beyond_the_words": "One tile per day, so the distance to January 14th is four weeks of tiles.",
+       "purpose": "Dates the introduction and shows the road of days it started.",
+       "what_the_viewer_sees": "Straight down on a strip of 29 day tiles in rows of seven; the first tile, 17, rises and lights; the tiles up to today are solid and the rest of the road is drawn in dashed outline.",
+       "what_it_adds_beyond_the_words": "One tile per day: the solid run is the two weeks already gone, the dashed run the days still ahead.",
        "action": {
         "who": "the December 17th day tile",
-        "verb": "rises out of the calendar strip",
+        "verb": "rises and lights at the head of a 29 day strip",
         "peak_s": 11.447,
         "peak_word": "seventeenth"
        },
@@ -319,8 +314,8 @@
          "acts_on_words": "seventeenth",
          "verb": "raise the first day tile",
          "peak_s": 11.447,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Start the clock on its revised ordinance",
+         "obstacle": "Every step after introduction takes its own date",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
@@ -329,7 +324,7 @@
         {
          "id": "lbl-dec17",
          "carries_words": "December seventeenth",
-         "text_on_screen": "INTRODUCED DEC 17TH",
+         "text_on_screen": "DEC 17TH",
          "at_s": 11.85
         }
        ],
@@ -352,7 +347,7 @@
   },
   {
    "beat_id": "b3",
-   "summary": "The borough's own reason is that its plan was last updated prior to growing demand from artificial intelligence.",
+   "summary": "BUT the borough still has its reason to press on: its comprehensive plan was last updated in 2005, before AI demand grew.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
@@ -371,11 +366,11 @@
        "start_s": 12.5333,
        "duration_s": 3.3667,
        "purpose": "Gives the borough's own reason a body: an old plan on a shelf.",
-       "what_the_viewer_sees": "A binder marked COMPREHENSIVE PLAN lifting off a graphite shelf, dust falling from its top edge, a tab reading LAST UPDATED swinging out.",
+       "what_the_viewer_sees": "A binder marked COMPREHENSIVE PLAN lifting off a graphite shelf, dust falling from its top edge, a white tab printed LAST UPDATED unfolding from its edge as it rises.",
        "what_it_adds_beyond_the_words": "The plan is the borough's land use rulebook, and the dust says how long it has sat.",
        "action": {
-        "who": "the 2005 comprehensive plan binder",
-        "verb": "lifts off the shelf and sheds its dust",
+        "who": "the comprehensive plan binder",
+        "verb": "lifts off the shelf, sheds its dust and unfolds its LAST UPDATED tab",
         "peak_s": 14.624,
         "peak_word": "updated"
        },
@@ -385,8 +380,8 @@
          "acts_on_words": "updated",
          "verb": "pull its old plan off the shelf",
          "peak_s": 14.624,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Show why new rules are needed now",
+         "obstacle": "The plan it would lean on predates the demand it must answer",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
@@ -397,6 +392,11 @@
          "carries_words": "plan",
          "text_on_screen": "COMPREHENSIVE PLAN",
          "at_s": 13.896
+        },
+        {
+         "id": "lbl-tab",
+         "carries_words": "last updated",
+         "text_on_screen": "LAST UPDATED"
         }
        ],
        "camera": {
@@ -416,11 +416,11 @@
        "start_s": 15.9,
        "duration_s": 1.2,
        "purpose": "Pins the plan to its year on a ruler that runs on to today.",
-       "what_the_viewer_sees": "Close on a year ruler; a snow white 2005 marker stamps down at its left end and the long empty run of years after it lights up.",
-       "what_it_adds_beyond_the_words": "The empty run after the marker is every year the plan went without an update.",
+       "what_the_viewer_sees": "Close on the left end of a year ruler; a snow white 2005 marker stamps down and the first years after it light up as the camera trucks right along the ruler.",
+       "what_it_adds_beyond_the_words": "The ruler starts at the plan's year, so everything to its right is time the plan never covered.",
        "action": {
         "who": "the 2005 marker",
-        "verb": "stamps onto the year ruler",
+        "verb": "stamps onto the left end of the year ruler",
         "peak_s": 16.321,
         "peak_word": "five"
        },
@@ -429,31 +429,32 @@
         {
          "id": "lbl-2005",
          "carries_words": "two thousand five",
-         "text_on_screen": "2005 PLAN"
+         "text_on_screen": "2005"
         }
        ],
        "camera": {
         "angle": "close",
         "move": "track right",
-        "motivated_by": "The track runs from the 2005 marker along the empty years.",
+        "motivated_by": "The track runs from the 2005 marker along the ruler.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The lit run of years leads the eye to the curve at its right end.",
+       "carry_into_next_cut": "The same ruler pulls back to its full length.",
        "transition": "cut on action",
        "sound": [],
        "caption_chunk": "in 2005",
-       "scene": "bench"
+       "scene": "bench",
+       "framing": "close"
       },
       {
        "shot_id": "s7b",
        "start_s": 17.1,
        "duration_s": 1.7,
        "purpose": "Shows the thing the plan never saw coming, growing after it.",
-       "what_the_viewer_sees": "Insert on the right end of the ruler; an ice blue curve labelled AI DEMAND climbs steeply off the top of the last years.",
-       "what_it_adds_beyond_the_words": "The curve is drawn for scale only and carries no data, which the label says.",
+       "what_the_viewer_sees": "The same ruler pulled back to its whole length, 2005 at the left and NOW at the right; an ice blue curve labelled AI DEMAND climbs steeply off its last years.",
+       "what_it_adds_beyond_the_words": "The curve starts well after the 2005 end of the ruler and is drawn for scale only, which its label says.",
        "action": {
         "who": "the AI demand curve",
-        "verb": "climbs past the end of the ruler",
+        "verb": "climbs off the ruler after 2005",
         "peak_s": 17.897,
         "peak_word": "grew"
        },
@@ -462,14 +463,19 @@
         {
          "id": "lbl-ai",
          "carries_words": "AI demand",
-         "text_on_screen": "AI DEMAND, ILLUSTRATIVE",
+         "text_on_screen": "AI DEMAND, ILLUSTRATIVE, NOT DATA",
          "at_s": 17.412
+        },
+        {
+         "id": "lbl-now",
+         "carries_words": "two thousand five",
+         "text_on_screen": "NOW"
         }
        ],
        "camera": {
-        "angle": "insert",
-        "move": "tilt up",
-        "motivated_by": "The tilt rides the curve as it climbs.",
+        "angle": "wide",
+        "move": "pull back",
+        "motivated_by": "The pull back reveals the whole ruler before the curve climbs.",
         "easing": "standard"
        },
        "carry_into_next_cut": "The ruler turns on end into the permit counter.",
@@ -477,7 +483,7 @@
        "sound": [],
        "caption_chunk": "before AI demand grew",
        "scene": "bench",
-       "framing": "insert"
+       "framing": "wide"
       }
      ]
     }
@@ -485,7 +491,7 @@
   },
   {
    "beat_id": "b4",
-   "summary": "The moratorium on land use permits for large-scale data centers would run through June 30th, 2028.",
+   "summary": "THEREFORE the proposed pause on permits for large data centers would run through June 30th, 2028, if adopted.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -505,11 +511,11 @@
        "start_s": 18.8,
        "duration_s": 2.4,
        "purpose": "Shows what the pause does in practice: no new permit goes through for a big one.",
-       "what_the_viewer_sees": "Front on, permit cards feed toward a slot in a counter; a permit red bar drops across the slot and the next card stops against it.",
-       "what_it_adds_beyond_the_words": "Only the large cards stop, the small ones still pass, so the rule has a size line.",
+       "what_the_viewer_sees": "Front on, permit cards ride a belt toward a slot in a counter; a permit red bar swings down across the slot mouth, the large white cards queue against it and the small grey cards pass under it.",
+       "what_it_adds_beyond_the_words": "The bar is set at a height, so only the large cards stop: the rule has a size line.",
        "action": {
         "who": "the moratorium bar",
-        "verb": "drops across the permit slot",
+        "verb": "swings down across the permit slot",
         "peak_s": 19.368,
         "peak_word": "permits"
        },
@@ -519,24 +525,29 @@
          "acts_on_words": "permits",
          "verb": "drop its bar across the permit slot",
          "peak_s": 19.368,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Stop large data center permits while it writes rules",
+         "obstacle": "The bar has to let every smaller permit through",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
        ],
        "props_and_labels": [
         {
+         "id": "lbl-permits",
+         "carries_words": "permits",
+         "text_on_screen": "PERMITS"
+        },
+        {
          "id": "lbl-large",
          "carries_words": "large data centers",
-         "text_on_screen": "LARGE DATA CENTERS ONLY",
+         "text_on_screen": "LARGE DATA CENTERS",
          "at_s": 20.063
         }
        ],
        "camera": {
         "angle": "medium",
         "move": "push in",
-        "motivated_by": "The push follows the card to the bar.",
+        "motivated_by": "The push follows the queued card to the bar.",
         "easing": "standard"
        },
        "carry_into_next_cut": "The red bar tips over into the length of the time volume.",
@@ -559,16 +570,26 @@
        "start_s": 21.2,
        "duration_s": 3.3333,
        "purpose": "Makes the length of the pause a solid the viewer can measure.",
-       "what_the_viewer_sees": "A month ruler from now out to mid 2028; an ice blue volume extrudes from NOW and stops at a tick marked JUNE 30TH, 2028.",
-       "what_it_adds_beyond_the_words": "At one ruler step a month, the volume runs about 18 months from now.",
+       "what_the_viewer_sees": "Seen high and wide on a month floor: an ice blue volume extrudes from a post marked IF ADOPTED at the January 14th hearing and stops at a white end post, JUNE 30TH, 2028.",
+       "what_it_adds_beyond_the_words": "One floor tick a month: the pause would start only if adopted and run about eighteen months from there.",
        "action": {
         "who": "the moratorium volume",
-        "verb": "extrudes along the months to its end date",
+        "verb": "extrudes from the hearing to its end date",
         "peak_s": 22.151,
         "peak_word": "thirtieth"
        },
        "characters": [],
        "props_and_labels": [
+        {
+         "id": "lbl-would",
+         "carries_words": "would run through",
+         "text_on_screen": "WOULD RUN THROUGH"
+        },
+        {
+         "id": "lbl-adopt",
+         "carries_words": "would",
+         "text_on_screen": "IF ADOPTED"
+        },
         {
          "id": "lbl-end",
          "carries_words": "June thirtieth twenty twenty-eight",
@@ -595,7 +616,7 @@
   },
   {
    "beat_id": "b5",
-   "summary": "Sitka moved too, with KCAW reporting a year-long ban approved on first reading December 29th.",
+   "summary": "BUT by contrast Sitka has already voted: KCAW reports a one year ban approved on first reading December 29th, while Fairbanks has only introduced its rule.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
@@ -615,8 +636,8 @@
        "start_s": 24.5333,
        "duration_s": 1.4667,
        "purpose": "Widens the story to a second town moving on the same question.",
-       "what_the_viewer_sees": "The Alaska map again, closer on the Southeast; the Fairbanks pin stays lit in the Interior and a birch colored pin drops onto Sitka.",
-       "what_it_adds_beyond_the_words": "Sitka sits on the Southeast coast, far from the Interior, and its news is credited to the radio station that reported it.",
+       "what_the_viewer_sees": "A close, low framing on the Southeast coast, not the whole state: the camera tilts down the coastline and a birch pin drops onto Sitka under the credit RAVEN RADIO (KCAW).",
+       "what_it_adds_beyond_the_words": "Sitka sits on the outer coast far from the Interior, and its news is credited to the station that reported it.",
        "action": {
         "who": "the Sitka pin",
         "verb": "drops onto the Southeast coast",
@@ -629,8 +650,8 @@
          "acts_on_words": "sitka",
          "verb": "mark its place on the coast",
          "peak_s": 25.492,
-         "objective": "Hold off large data centers for a year",
-         "obstacle": "A first reading is not final approval",
+         "objective": "Hold off new data centers for a year",
+         "obstacle": "Its assembly still needs more than one reading",
          "entrance": "E1",
          "entrance_why": "Sitka is named here for the first time, so it enters with its pin."
         }
@@ -639,42 +660,33 @@
         {
          "id": "lbl-kcaw",
          "carries_words": "Raven Radio",
-         "text_on_screen": "PER RAVEN RADIO, KCAW",
+         "text_on_screen": "RAVEN RADIO (KCAW)",
          "at_s": 24.841
         }
        ],
        "camera": {
-        "angle": "wide",
-        "move": "pan right",
-        "motivated_by": "The pan carries the eye from Fairbanks down to Sitka.",
+        "angle": "close",
+        "move": "tilt down",
+        "motivated_by": "The tilt follows the coast down to Sitka.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The Sitka pin becomes the start of its own short ruler.",
+       "carry_into_next_cut": "The Sitka pin becomes the start of its own dashed ruler.",
        "transition": "J cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "second pin drop",
-         "kind": "drop",
-         "at_s": 25.492,
-         "why": "The second pin lands on the word Sitka.",
-         "gain_db": -26
-        }
-       ],
+       "sound": [],
        "caption_chunk": "Raven Radio says Sitka",
        "scene": "bench",
-       "framing": "medium wide"
+       "framing": "medium close"
       },
       {
        "shot_id": "s11",
        "start_s": 26.0,
-       "duration_s": 4.8,
-       "purpose": "Shows Sitka's step as shorter and not yet final.",
-       "what_the_viewer_sees": "A short birch bar extends one year along a ruler, its far end dashed and open; a FIRST READING stamp strikes above it and a DEC 29TH tick lights under its start.",
-       "what_it_adds_beyond_the_words": "The open dashed end shows the ban still needs its final vote.",
+       "duration_s": 1.4333,
+       "purpose": "Shows the length of Sitka's step and that it is not final.",
+       "what_the_viewer_sees": "A birch bar drawn entirely in dashed outline extends along a ruler of twelve equal month ticks under ONE YEAR BAN.",
+       "what_it_adds_beyond_the_words": "Every month of the bar is dashed in one style, because a first reading is not final approval.",
        "action": {
         "who": "the Sitka one year bar",
-        "verb": "extends to one year with an open end",
+        "verb": "extends twelve dashed months along its ruler",
         "peak_s": 27.229,
         "peak_word": "ban"
        },
@@ -682,45 +694,93 @@
         {
          "cast_id": "sitka",
          "acts_on_words": "ban",
-         "verb": "extend its one year bar",
+         "verb": "extend its dashed one year bar",
          "peak_s": 27.229,
-         "objective": "Hold off large data centers for a year",
-         "obstacle": "A first reading is not final approval",
+         "objective": "Hold off new data centers for a year",
+         "obstacle": "A first reading approval can still change before it is final",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-ord2",
-         "carries_words": "first",
-         "text_on_screen": "SITKA ORD 26-32",
-         "at_s": 27.88
-        },
-        {
-         "id": "lbl-first",
-         "carries_words": "first reading",
-         "text_on_screen": "FIRST READING",
-         "at_s": 28.097
-        },
-        {
-         "id": "lbl-dec29",
-         "carries_words": "December twenty-ninth",
-         "text_on_screen": "DEC 29TH",
-         "at_s": 29.399
+         "id": "lbl-year",
+         "carries_words": "one year ban",
+         "text_on_screen": "ONE YEAR BAN",
+         "at_s": 26.794
         }
        ],
        "camera": {
         "angle": "close",
         "move": "push in",
-        "motivated_by": "The push settles on the open end of the bar.",
+        "motivated_by": "The push settles on the dashed bar as it reaches a year.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The ruler turns back into the Fairbanks calendar strip.",
+       "carry_into_next_cut": "The dashed bar folds down into the Sitka page on the bench.",
        "transition": "J cut",
        "sound": [],
-       "caption_chunk": "approved a one year ban on first reading",
-       "scene": "bench"
+       "caption_chunk": "approved a one year ban",
+       "scene": "bench",
+       "framing": "close"
+      },
+      {
+       "shot_id": "s11b",
+       "start_s": 27.4333,
+       "duration_s": 3.3667,
+       "purpose": "Stages the contrast: Sitka has taken a first vote, Fairbanks has only introduced its rule.",
+       "what_the_viewer_sees": "Straight down on two pages on the bench: the Fairbanks page already carries its red INTRODUCED stamp, and a dashed birch stamp, FIRST READING DEC 29TH, strikes the Sitka page on the word reading.",
+       "what_it_adds_beyond_the_words": "Side by side the two stamps show how far each town has gone: Sitka one vote along and not final, Fairbanks not yet voting.",
+       "action": {
+        "who": "the Sitka stamp",
+        "verb": "strikes FIRST READING DEC 29TH beside the Fairbanks page",
+        "peak_s": 28.097,
+        "peak_word": "reading"
+       },
+       "characters": [
+        {
+         "cast_id": "sitka",
+         "acts_on_words": "reading",
+         "verb": "stamp its page first reading",
+         "peak_s": 28.097,
+         "objective": "Get its ban through the first of its votes",
+         "obstacle": "The date it stamps is a first reading, not final adoption",
+         "entrance": "E3",
+         "entrance_why": "Already at work in the frame when the cut lands."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-first",
+         "carries_words": "first reading",
+         "text_on_screen": "FIRST READING DEC 29TH"
+        },
+        {
+         "id": "lbl-towns",
+         "carries_words": "Sitka",
+         "text_on_screen": "FAIRBANKS SITKA"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow truck",
+        "motivated_by": "The slow truck keeps both pages in frame as the stamp lands.",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The Fairbanks page lifts off the bench onto the calendar strip.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "ink stamp",
+         "kind": "stamp",
+         "at_s": 28.097,
+         "why": "The Sitka stamp strikes on the word reading.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "on first reading, December 29th",
+       "scene": "bench",
+       "framing": "overhead"
       }
      ]
     }
@@ -728,7 +788,7 @@
   },
   {
    "beat_id": "b6",
-   "summary": "A public hearing is set at the Fairbanks North Star Borough Assembly for January 14th, after the January 7th Committee of the Whole.",
+   "summary": "THEREFORE, as the next step the locked voice names with Then (a step in sequence, not caused by Sitka), the Fairbanks pause goes to a public hearing on January 14th.",
    "link_to_next": "END",
    "lines": [
     {
@@ -746,12 +806,12 @@
        "shot_id": "s12",
        "start_s": 30.8,
        "duration_s": 2.1,
-       "purpose": "Shows the step that comes before the hearing, the Committee of the Whole.",
-       "what_the_viewer_sees": "The calendar strip in parallel projection; a marker travels along the tiles and the JANUARY 7TH tile lights, the tall JANUARY 14TH tile waiting a week further on.",
-       "what_it_adds_beyond_the_words": "The committee meets first, a week before the public gets its hearing.",
+       "purpose": "Shows the ordinance moving on toward the day the public is heard.",
+       "what_the_viewer_sees": "The January calendar strip in a low front view: the small white ordinance page with its red band hops along the day tiles and, on set, the last tile rises tall and white.",
+       "what_it_adds_beyond_the_words": "The page is the same ordinance stamped in December, now carried toward its hearing day.",
        "action": {
-        "who": "the January 7th tile",
-        "verb": "lights as the committee step",
+        "who": "the Fairbanks ordinance page",
+        "verb": "rides the January strip until the hearing tile rises",
         "peak_s": 32.017,
         "peak_word": "set"
        },
@@ -759,29 +819,29 @@
         {
          "cast_id": "fairbanks",
          "acts_on_words": "set",
-         "verb": "send its ordinance to committee",
+         "verb": "carry its ordinance to the hearing tile",
          "peak_s": 32.017,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Bring the revised ordinance to a public hearing",
+         "obstacle": "The public has had only written comments so far",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
        ],
        "props_and_labels": [
         {
-         "id": "lbl-jan7",
+         "id": "lbl-fb2",
          "carries_words": "Fairbanks",
-         "text_on_screen": "COMMITTEE OF THE WHOLE, JAN 7TH",
+         "text_on_screen": "FAIRBANKS",
          "at_s": 31.106
         }
        ],
        "camera": {
         "angle": "medium",
         "move": "track right",
-        "motivated_by": "The track follows the marker along the tiles.",
+        "motivated_by": "The track follows the page along the tiles.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The marker reaches the foot of the tall hearing tile.",
+       "carry_into_next_cut": "The page reaches the foot of the tall hearing tile.",
        "transition": "cut on action",
        "sound": [],
        "caption_chunk": "Then the Fairbanks pause is set",
@@ -790,13 +850,13 @@
       {
        "shot_id": "s13",
        "start_s": 32.9,
-       "duration_s": 3.5,
-       "purpose": "Answers the hook: the next entry in the record is made in person on January 14th.",
-       "what_the_viewer_sees": "The block of 24 cubes on the bench with the calendar strip running off to the lower left; the dashed 25th cube drops, turns solid and lands on the tall JANUARY 14TH tile.",
-       "what_it_adds_beyond_the_words": "The 25th cube is not a comment count; it stands for the public's turn at the hearing, and the label says when.",
+       "duration_s": 3.4,
+       "purpose": "Answers the hook: the ordinance goes to a public hearing on January 14th.",
+       "what_the_viewer_sees": "The block of 24 cubes on the bench, the January strip running off to the lower left; the white ordinance page, a flat slab no cube resembles, drops and lands on the tall hearing tile under PUBLIC HEARING JAN 14TH, and holds.",
+       "what_it_adds_beyond_the_words": "The landed page is the ordinance, not a 25th comment; the date says when the public speaks in person.",
        "action": {
-        "who": "the 25th cube",
-        "verb": "lands on the January 14th tile beside the block",
+        "who": "the ordinance page",
+        "verb": "lands on the January 14th tile beside the block of 24",
         "peak_s": 34.524,
         "peak_word": "fourteenth"
        },
@@ -804,10 +864,10 @@
         {
          "cast_id": "fairbanks",
          "acts_on_words": "fourteenth",
-         "verb": "open its record to the public",
+         "verb": "land its ordinance on the hearing day",
          "peak_s": 34.524,
-         "objective": "Set rules for large data centers before any permit is granted",
-         "obstacle": "Its 2005 plan never foresaw AI demand",
+         "objective": "Open its ordinance to the public in person",
+         "obstacle": "The hearing comes before any vote to adopt",
          "entrance": "E3",
          "entrance_why": "Already at work in the frame when the cut lands."
         }
@@ -816,17 +876,23 @@
         {
          "id": "lbl-hearing",
          "carries_words": "public hearing",
-         "text_on_screen": "PUBLIC HEARING, JAN 14TH",
+         "text_on_screen": "PUBLIC HEARING",
          "at_s": 33.157
+        },
+        {
+         "id": "lbl-jan14",
+         "carries_words": "January fourteenth",
+         "text_on_screen": "JAN 14TH",
+         "at_s": 33.841
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "hold then settle",
-        "motivated_by": "The hold keeps the answer still, then the camera settles back to the opening framing.",
+        "move": "push in, then hold",
+        "motivated_by": "The push arrives at the opening framing on fourteenth and holds the answer still to the last frame.",
         "easing": "standard"
        },
-       "carry_into_next_cut": "The camera settles into the opening close on the block of 24.",
+       "carry_into_next_cut": "The held frame is the opening framing of the block of 24, so the loop returns to frame 0.",
        "transition": "match cut on the block",
        "sound": [
         {
@@ -840,7 +906,7 @@
        ],
        "caption_chunk": "for a public hearing on January 14th",
        "scene": "bench",
-       "hold": "Payoff hold of 3.2 s from the word hearing to the last frame, the 25th cube landed on JANUARY 14TH, before the camera settles."
+       "hold": "Payoff hold of 1.8 s from the word fourteenth to the last frame: the ordinance page landed on JAN 14TH beside the block of 24, no camera move."
       }
      ]
     }
@@ -960,13 +1026,15 @@
  },
  "ending": {
   "last_line_id": "l6",
-  "loops_to_frame_0": "The camera settles back to the close on the block of 24 cubes with the birch cube, the same framing as frame 0."
+  "loops_to_frame_0": "The last shot ends held in the same framing as frame 0 on the block of 24 cubes with the birch cube, so the loop cuts back to the block."
  },
- "length_s": 36.4,
+ "length_s": 36.3,
  "key_idea_metaphors": [
   "a block of 24 cubes for the written record",
   "a calendar strip of day tiles for the road to the hearing",
   "a red bar across a permit slot for the pause",
-  "a dusty binder for the 2005 plan"
- ]
+  "a dusty binder for the 2005 plan",
+  "an ordinance page carried from its stamp to its hearing day"
+ ],
+ "notes": "Round 2 answers the room first look (room/notes_in/merged.md, debate.json). Length 36.3 s: the last take needs 0.30 s plus 1.0 s of tail in the voice tool, so length_l3 stays lost by 1.3 s without a new voice."
 }

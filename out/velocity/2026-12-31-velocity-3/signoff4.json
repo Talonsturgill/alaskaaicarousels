@@ -1,0 +1,46 @@
+{
+ "agent": "fact-checker",
+ "signed": false,
+ "lines_sha256_checked": "26abe2d9bbaf3c19de85b5ef176089bf11b89c5a009b65ea82531baadaf92d15",
+ "premortem": "a viewer wrote in to say the airline never said its pilots get the final call over the AI route tool, because the film asked who makes the final call for the pilots and answered with a clause the review attaches only to maintenance",
+ "source_check": "No new fetch. Ruled against the primary's wording as recorded in claims.json (C03, C04, C05, C08) and signoff3b.json, which re-fetched the page on 2027-01-01.",
+ "checked": {
+  "line_1": "Holds. 'Alaska and Hawaiian's cargo' credits both carriers jointly, matching 'Together, Alaska and Hawaiian moved more than 88.7 million pounds of cargo to, from and within Hawai'i and 69.7 million pounds to, from and within Alaska.' 'reached' is true whether or not 'more than' carries over to 69.7. Number in the first six words, 'Alaska' and 'cargo' in the first eight.",
+  "line_2": "Does not hold. 'Alaska Airlines pilots' is fine (network wide, C03), and leaving out 'since July', the fuel purpose and any savings is fine. The 'So' fails: claims.json C08 notes 'Cargo is not AI', and no cargo figure gives rise to a question about who decides, so 'So' is a false cause whichever way it is heard, and 'So ... when pilots have AI' invites the pilots' AI as a result of the cargo. The question also fails as set up: line 5 answers it with 'employees ... make the final decisions', which the source attaches only to the maintenance clause ('sooner, with employees reviewing results and making final decisions'). Heard together, lines 2 and 5 say the airline puts people in the final call over the pilots' route intelligence, and the review says nothing about who decides on route intelligence.",
+  "line_3": "Wording holds ('the airline says it invested in AI to support people across operations' paraphrases 'Alaska invested in AI to support people across operations:', attributed). The 'Still' fails. Against the question it presents the airline's support framing as an answer to 'who makes the final call', and C04 makes no decision claim. Against the corrected line 2 it sets the pilots' AI against the airline's AI investment, a contrast between two source items, when the route tool is itself 'to support operations' and fits the same framing.",
+  "line_4": "Wording holds ('its' is the airline from line 3, 'find' for 'identify'). The 'That means' fails. It asserts that the general statement entails or produces the maintenance use, and the source only lists maintenance as one item after the colon. An instance is an addition, not a consequence. 'also' carries the true relation, as signed in signoff3c.",
+  "line_5": "Holds, unchanged. 'But' is the source's own contrast inside the maintenance clause: 'sooner, with employees reviewing results and making final decisions'. With line 4 directly before it, the final-decisions claim attaches to maintenance only, as the source does."
+ },
+ "joins": {
+  "L1_to_L2_So": "Refused. False cause, and the question's answer in line 5 is misattributed from maintenance to pilots.",
+  "L2_to_L3_Still": "Refused. No contrast from meaning holds: against the question it turns a support framing into a decision answer, and against the fact line it contrasts two source items.",
+  "L3_to_L4_That_means": "Refused. Claimed as an instance but heard as a consequence; 'also' is the true join.",
+  "L4_to_L5_But": "Holds, the source's own contrast in one clause."
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 2, 'So' and the question",
+   "evidence": "claims.json C08: 'Cargo is not AI.' Source ties the final decisions to maintenance only: 'maintenance teams use it to identify recurring aircraft issues sooner ... with employees reviewing results and making final decisions'. Route intelligence: 'Since July, Alaska pilots have had AI-powered route intelligence on their iPads to support operations and fuel efficiency.', with no word on who decides.",
+   "note": "'So' is a false cause from the cargo, and the final-call question gets answered by a maintenance-only clause. State the route intelligence fact and drop the join. None of the listed turn words is true here: so and which means are false causes, still and yet false contrasts, and now after the cargo line implies a sequence the source doesn't give",
+   "replacement": "Since July, Alaska Airlines pilots have had AI powered route intelligence on their iPads."},
+  {"id": "f2", "rubric": "FACT", "where": "line 3, 'Still'",
+   "evidence": "Source: 'Alaska invested in AI to support people across operations:' followed by the listed uses. The route tool is 'to support operations', so it sits inside this framing, not against it.",
+   "note": "unsupported contrast, drop 'Still' and keep the attribution",
+   "replacement": "The airline says it invested in AI to support people across operations."},
+  {"id": "f3", "rubric": "FACT", "where": "line 4, 'That means'",
+   "evidence": "Source lists 'maintenance teams use it to identify recurring aircraft issues sooner' as one clause after the colon in 'Alaska invested in AI to support people across operations:'. A listed item, not a consequence.",
+   "note": "'That means' asserts entailment. Use the additive 'also'. 'Its' stays the airline, named in line 3",
+   "replacement": "Its maintenance teams also use AI to find recurring aircraft issues sooner."}
+ ],
+ "lines_replaced_in_full": [
+  "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
+  "Since July, Alaska Airlines pilots have had AI powered route intelligence on their iPads.",
+  "The airline says it invested in AI to support people across operations.",
+  "Its maintenance teams also use AI to find recurring aircraft issues sooner.",
+  "But employees still review the results and make the final decisions, the airline says."
+ ],
+ "word_counts": {"line_1": 16, "line_2": 14, "line_3": 12, "line_4": 12, "line_5": 14, "total": 68},
+ "constraint_conflict": "The replacements meet the 18 word line cap, the 65 to 85 word total and the line 1 hook rules. They do not put a listed turn word in the first five words of lines 2 and 3, and line 4 has only 'also'. The caller permitted dropping the join word, and no listed turn word is true at those joins. If the turn-word gate is hard, the orchestrator has to decide. It can't be met truthfully by prefixing so, which means, now, still or yet to these lines.",
+ "lines_sha256_new": "Not computed here (no shell in this session). Run scene_plan.sha_of on the lines above before any sign-off.",
+ "hooks": "Hook option 1 matches line 1 and holds. Options 2 and 3 ('came to', 'hit ... moving') hold against the same cargo sentence, joint credit intact.",
+ "narration_json": "Not modified, not signed. Lines 2, 3 and 4 need new Gemini takes (3 of the 8 left); lines 1 and 5 unchanged."
+}

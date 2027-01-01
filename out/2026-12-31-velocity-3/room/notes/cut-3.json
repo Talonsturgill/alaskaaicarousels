@@ -1,0 +1,80 @@
+{
+ "stage": "cut",
+ "cut_round": 3,
+ "video": "out/velocity/2026-12-31-velocity-3/build/final.mp4",
+ "sha256": "4c60905f5b1a7dfb3ccb555bb194e709badc1ba05acca45e555c2b00f1bdf4cc",
+ "voice_only_sha256": "86a39b1592be0b04f01a72f6754caa2bca89df49820221d27fcdfc30087f959a",
+ "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+ "square_sha256": "0626cf23735655f34ab6328c61ec50514dd95cf342882a4d1dbbba11ce9505f7",
+ "square": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
+ "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
+ "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
+ "total": 68,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "D9"
+ ],
+ "transcript_match": 0.963,
+ "fixes": [
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: music.real_ending false and fade_s 1.76 with skip_s 135.97: the film ends on a 1.76 s fade of a sustained section cut out of the middle of 'Stay With Me', never the track's real ending",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "D9",
+   "problem": "judge hard fail D9: the plan labels both THEREFORE, but cargo does not cause the pilots' route tool, nor the route tool the crews' AI. Spoken, they are 'And since July' and 'And the crews', and l1 to l2 has no join at all, so three of four links read as 'and then', cards not causes",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q3 fails. First 3 s (f0000, f0015, f0040, f0080) state a chat figure and show a Guest chat meter, but nothing opens the plan's hook_question 'who makes the final call?'. It only turns up at 28.03 s. The one question line 1 does raise (what about the other half?) is never answered, because 5.93 s cuts to cargo. Q1, Q2 and Q4 pass: frame 0 is a tablet with a RESOLVED meter and bubbles.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (accepted loss: spoken joins at l2 (no turn word), l3 'And since July' 12.61 s, l4 'And the crews' 19.87 s; only l5 turns with 'But')",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (accepted loss: signed line 3 (12.61 to 19.57 s) is 19 words and carries date, pilots and the iPad tool)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "three_metaphors",
+   "problem": "judge: no on Key idea chose among three metaphors (plan.key_idea_metaphors gives one picture each for three different ideas (nearly half, two airlines, the final decision). The key idea gets no three candidates and no written reason for the pick, as S8 asks.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "pairs_mean",
+   "problem": "judge: no on Adjacent pairs carry meaning (s3 to s4 at 5.93 s (the newsroom chat quote f0165, then cargo belts f0214) and s6 to s7 at 12.76 s (freight map f0380, then calendar f0407) pair unrelated items with no contrast, cause or scale. Two of thirteen cuts are card changes.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s9 (16.72 to 20.07 s) and s8 name the obstacle 'Weather moves across the planned line'. In f0562 and f0600 the dashed planned route runs from (223,808) to (855,470), and the storm cell sits at about (790,830), well below it. The new teal route bends up, away from a storm that never touches the line, so the obstacle is not on screen. s8 cockpit f0430 shows no weather either.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (plan music.real_ending false, ending 'the track is too short for its real ending', fade_s 1.76. The last 2 s (29.5 to 31.5 s) are a fade of a section cut out of the middle of the track, with no real ending.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2027-01-01T08:16:03Z",
+ "escalated_to": "beats",
+ "next": "beats"
+}

@@ -1,0 +1,46 @@
+{
+ "story": "ONE story: AI sits beside the people who fly and fix the planes that carry Alaska's cargo, and the question is who gets the last word. The airline's own answer is that employees review the results and make the final decisions.",
+ "hook_question": "Who makes the final call when AI is in the cockpit iPad and the maintenance log?",
+ "payoff_frame": "A mechanic's hand, attached to the arm and shoulder in frame, takes the pen from beside the AI's highlighted repeat entry in the maintenance log and stamps an opaque DECIDED BY STAFF mark, held still under THE AIRLINE'S REVIEW, DECEMBER 29TH.",
+ "beats": [
+  {
+   "summary": "Alaska and Hawaiian's cargo reached sixty nine point seven million pounds to, from and within Alaska.",
+   "traces_to": ["C08"],
+   "link_to_next": "THEREFORE",
+   "why_link": "THEREFORE from meaning, not from the source: that much cargo is the stake, so the film asks who decides. The 'So' governs the question only and claims no cause between the cargo and any AI tool."
+  },
+  {
+   "summary": "So who makes the final call when Alaska Airlines pilots have AI route intelligence on their iPads?",
+   "traces_to": ["C03"],
+   "link_to_next": "BUT",
+   "why_link": "BUT from meaning: the question fears the AI taking the call, and the airline's own framing of its AI is that it supports people (C04). Tool against the role it is given."
+  },
+  {
+   "summary": "Still, the airline says it invested in AI to support people across operations.",
+   "traces_to": ["C04"],
+   "link_to_next": "THEREFORE",
+   "why_link": "THEREFORE from the source's own structure: C04 ends in a colon and C05 is one of the uses it lists ('maintenance teams use it to identify recurring aircraft issues sooner'), so 'That means' states an instance, not a new cause."
+  },
+  {
+   "summary": "That means its maintenance teams use AI to find recurring aircraft issues sooner.",
+   "traces_to": ["C04", "C05"],
+   "link_to_next": "BUT",
+   "why_link": "BUT from meaning, the contrast the source itself makes in one clause: what the tool does (finds issues sooner) against what it isn't given (the final decision), 'sooner, with employees reviewing results and making final decisions'."
+  },
+  {
+   "summary": "But employees still review the results and make the final decisions, the airline says.",
+   "traces_to": ["C05"]
+  }
+ ],
+ "key_idea": "The AI finds, the people decide.",
+ "key_idea_metaphors": {
+  "candidates": [
+   {"id": "A", "picture": "A highlighter beam sweeps three maintenance log pages and lights the same repeat entry on each (recurring, sooner), then a mechanic's gloved hand takes the pen and stamps DECIDED BY STAFF. The light finds, the hand decides."},
+   {"id": "B", "picture": "A two-key console: the AI's key turns and lights a READY lamp, but the panel opens only when the employee's key turns beside it. The last word is a second key."},
+   {"id": "C", "picture": "A chess-style clock on a workbench: the AI's side flashes a suggested move, the clock keeps running until a mechanic's hand presses the button. Nothing moves until the person hits it."}
+  ],
+  "pick": "A",
+  "reason": "A is literal to the one place the source answers the question (maintenance, recurring aircraft issues, employees reviewing results and deciding), so it invents no device the airline never described. It puts one action on each turn word: the beam lands on 'find' and 'sooner' (line 4), the hand reaches on 'But employees' and the stamp lands on 'final' (line 5). It also carries the recurring idea on screen (the same entry lit on three pages) without a number. B and C are generic control metaphors, a two-key launch and a game clock, that read as stock and say nothing about aircraft maintenance."
+ },
+ "cut_from_the_list": "The chat figure (C02), the ChatGPT fares (C13), Club 49 (C10), guests and flights (C11, C12), the hub platform (C06) and airfield modeling (C07) are dropped: none of them serves who decides, and each would need an 'and then' join."
+}

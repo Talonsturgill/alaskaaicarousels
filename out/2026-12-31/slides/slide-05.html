@@ -25,7 +25,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 <script src="@@ASSETS@@/js/aktype.js"></script>
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akordmodel.js"></script>
-<script>
+<script type="module">
 /* SLIDE 05, the record. Otto Neurath's count built as a model: the block's 24 cubes unpacked
  * into two rows of 12 on the brightest bench of the deck, every cube the same size, 23 Chena
  * ice and 1 birch at the end of the front row, the 25th dashed beside it and never counted.
@@ -45,94 +45,83 @@ window.renderReady = (async () => {
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const rnd = AK.rng(SEED);
 
+  const room = document.createElement('canvas'); room.width = 2160; room.height = 2700;
+  const rc = room.getContext('2d'); rc.setTransform(2, 0, 0, 2, 0, 0);
   /* ---- the widest lit pool of the deck, so the cubes stand on light --------------------- */
-  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
+  rc.fillStyle = PAL.ground; rc.fillRect(0, 0, 1080, 1350);
   /* the room itself a step up from the other frames: graphite lifting toward the bench */
-  let wg0 = cx.createLinearGradient(0, 0, 0, 1350);
+  let wg0 = rc.createLinearGradient(0, 0, 0, 1350);
   wg0.addColorStop(0, '#152738'); wg0.addColorStop(0.55, '#1D344A'); wg0.addColorStop(1, '#1A3044');
-  cx.fillStyle = wg0; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(540, 1080); cx.scale(1.8, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 520);
+  rc.fillStyle = wg0; rc.fillRect(0, 0, 1080, 1350);
+  rc.save(); rc.translate(540, 1080); rc.scale(1.8, 1);
+  let g = rc.createRadialGradient(0, 0, 0, 0, 0, 520);
   g.addColorStop(0, '#48667F'); g.addColorStop(0.4, '#37526A'); g.addColorStop(0.75, '#263E53'); g.addColorStop(1, 'rgba(29,52,74,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 520, 0, Math.PI * 2); cx.fill(); cx.restore();
+  rc.fillStyle = g; rc.beginPath(); rc.arc(0, 0, 520, 0, Math.PI * 2); rc.fill(); rc.restore();
   /* matte bench tooth under the rows */
   AK.reseed(SEED);
-  const img = cx.getImageData(0, 1500, 2160, 1000), d = img.data;
+  const img = rc.getImageData(0, 1500, 2160, 1000), d = img.data;
   for (let y = 0; y < 1000; y++) for (let x = 0; x < 2160; x++) {
     const n = (rnd() + rnd() - 1) * 2.5, o = (y * 2160 + x) * 4;   /* fine tooth and dither, no low-frequency blotches */
     d[o] += n; d[o + 1] += n; d[o + 2] += n;
   }
-  cx.putImageData(img, 0, 1500);
-  cx.setTransform(2, 0, 0, 2, 0, 0);
+  rc.putImageData(img, 0, 1500);
+  rc.setTransform(2, 0, 0, 2, 0, 0);
 
-  /* ---- one cube in cabinet oblique: front face, lit top, lee right ----------------------- */
-  function cube(x, zBack, birch, opt) {
+  /* ---- one cube's faces in cabinet oblique (the geometry the leaders and the count read) -- */
+  function cube(x, zBack) {
     const P = W.cabinet(S, x, BASE);
     const v = (a, b, c) => P(a, b, c + zBack);
     const F = [v(0, 0, 0), v(E, 0, 0), v(E, E, 0), v(0, E, 0)];
     const T = [v(0, E, 0), v(E, E, 0), v(E, E, E), v(0, E, E)];
     const Rf = [v(E, 0, 0), v(E, 0, E), v(E, E, E), v(E, E, 0)];
-    const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
-    /* two-part contact shadow on the bench: a tight core and a soft ambient, under the foot */
-    const foot = [v(0, 0, 0), v(E, 0, 0), v(E, 0, E), v(0, 0, E)];
-    cx.save(); cx.filter = 'blur(14px)'; cx.globalAlpha = 0.5; poly(foot.map((q, i) => [q[0] + (i ? 6 : 2), q[1] + 6]), '#06101A'); cx.restore();
-    cx.save(); cx.filter = 'blur(3px)'; cx.globalAlpha = 0.75; poly(foot.map(q => [q[0] + 2, q[1] + 2]), '#06101A'); cx.restore();
-    const col = birch ? [PAL.birchLit, PAL.birch, PAL.birchLee] : [PAL.iceLit, PAL.ice, PAL.iceLee];
-    poly(Rf, col[2]); poly(T, col[0]); poly(F, col[1]);
-    /* the key from the upper left: a soft falloff down the front face, lee darker at its foot */
-    const fg = cx.createLinearGradient(F[3][0], F[3][1], F[1][0], F[1][1]);
-    fg.addColorStop(0, 'rgba(255,255,255,0.10)'); fg.addColorStop(1, 'rgba(6,16,26,0.10)');
-    poly(F, fg);
-    if (birch) {
-      const rb = AK.rng(W.SEEDS.birch);
-      cx.fillStyle = PAL.lenticel;
-      [F, T, Rf].forEach(face => {
-        for (let k = 0; k < 6; k++) {
-          const a = rb(), b = rb();
-          const px = face[0][0] + (face[1][0] - face[0][0]) * a + (face[3][0] - face[0][0]) * b;
-          const py = face[0][1] + (face[1][1] - face[0][1]) * a + (face[3][1] - face[0][1]) * b;
-          cx.globalAlpha = 0.8; cx.beginPath(); cx.ellipse(px, py, 2 + rb() * 4, 0.8 + rb() * 0.6, 0, 0, Math.PI * 2); cx.fill();
-        }
-      });
-      cx.globalAlpha = 1;
-    }
-    /* 1 px edge light on the top face's north west edges */
-    cx.strokeStyle = 'rgba(244,248,255,0.5)'; cx.lineWidth = 1;
-    cx.beginPath(); cx.moveTo(T[0][0], T[0][1]); cx.lineTo(T[3][0], T[3][1]); cx.lineTo(T[2][0], T[2][1]); cx.stroke();
-    return { F, T, Rf, c: [(F[0][0] + F[2][0]) / 2, (F[0][1] + F[2][1]) / 2], top: [(T[0][0] + T[2][0]) / 2, (T[0][1] + T[2][1]) / 2] };
+    return { x, zBack, F, T, Rf, c: [(F[0][0] + F[2][0]) / 2, (F[0][1] + F[2][1]) / 2], top: [(T[0][0] + T[2][0]) / 2, (T[0][1] + T[2][1]) / 2] };
   }
-
-  /* ---- the strip along the bottom, to the raised hearing tile ------------------------------ */
-  const SB = 1200, T25X = X0 + 12 * S;          // the hearing tile sits under the 25th cube's x
-  const strip = [];
-  for (let i = 14; i >= 0; i--) {
-    const kind = i === 0 ? 'hearing' : i === 7 || i === 14 ? 'station' : 'day';
-    const h = kind === 'hearing' ? 0.6 : kind === 'station' ? 0.3 : 0.12;
-    strip.push({ i, kind, h, x: T25X - i * S });
-  }
-  strip.forEach(t => {
-    const P = W.cabinet(S, t.x, SB), tw = 0.9;
-    const F = [P(0, 0, 0), P(tw, 0, 0), P(tw, t.h, 0), P(0, t.h, 0)];
-    const T = [P(0, t.h, 0), P(tw, t.h, 0), P(tw, t.h, tw), P(0, t.h, tw)];
-    const Rf = [P(tw, 0, 0), P(tw, 0, tw), P(tw, t.h, tw), P(tw, t.h, 0)];
-    const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
-    cx.save(); cx.filter = 'blur(8px)'; cx.globalAlpha = 0.55; poly([[F[0][0] + 4, F[0][1] + 3], [F[1][0] + 10, F[1][1] + 3], [Rf[1][0] + 10, Rf[1][1] + 3], [T[3][0] + 4, Rf[1][1] + 3]], '#06101A'); cx.restore();
-    const c = t.kind === 'hearing' ? [PAL.snow, '#DCE4EB', '#9FAEBB'] : t.kind === 'station' ? ['#5A9A86', '#3A7263', '#1C3A33'] : ['#56728E', '#34506A', '#182A3B'];
-    poly(Rf, c[2]); poly(T, c[0]); poly(F, c[1]);
-    /* lit north west arris on the top face */
-    cx.strokeStyle = 'rgba(244,248,255,0.4)'; cx.lineWidth = 1;
-    cx.beginPath(); cx.moveTo(T[0][0], T[0][1]); cx.lineTo(T[3][0], T[3][1]); cx.lineTo(T[2][0], T[2][1]); cx.stroke();
-    /* the strip's far end lifted 6 percent toward the haze */
-    if (t.i > 8) { cx.globalAlpha = 0.06 * (t.i - 8) / 6; [F, T, Rf].forEach(p => poly(p, PAL.haze)); cx.globalAlpha = 1; }
-  });
-
-  /* ---- the rows: back row first, then the front row, the birch last of the front ----------- */
-  const pts = [], back = [], front = [];
-  for (let i = 0; i < 12; i++) back.push(cube(X0 - 35 + i * S, BACKZ, false));
-  for (let i = 0; i < 12; i++) front.push(cube(X0 + i * S, 0, i === 11));
-  /* each cube's mark is its front top right corner, where the lit top, the front and the lee meet */
+  const back = [], front = [], pts = [];
+  for (let i = 0; i < 12; i++) back.push(cube(X0 - 35 + i * S, BACKZ));
+  for (let i = 0; i < 12; i++) front.push(cube(X0 + i * S, 0));
   back.concat(front).forEach(k => pts.push([Math.round(k.T[1][0]), Math.round(k.T[1][1])]));
   const birch = front[11];
+  const SB = 1200, T25X = X0 + 12 * S, KC = 0.5 * Math.SQRT1_2, ZS = (BASE - SB) / (KC * S);
+
+  /* ---- ROUND 2, ONE WORLD: the cubes and the strip are the cover's GPU meshes (the bevelled
+   * cube, the Chena ice and seed-14901 birch materials, the clay tiles), drawn through a shear
+   * camera that IS this frame's cabinet projection, on the painted room, with real casts. */
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let gl = false;
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.0, bg: 0x0B1722, softShadows: 4 });
+    W.roomBackground(THREE, R, room);
+    R.camera = W.cabinetCam(THREE, S, 0, BASE);
+    const world = W.buildGL(THREE, AKT, R, { bench: 'shadow', shadowOpacity: 0.55, tileDay: '#56728E', tileStation: '#3F7A6C' });
+    const k = E / W.EDGE, ice = world.cubes.filter(m => m !== world.birch);
+    const place = (m, c) => { m.scale.setScalar(k); m.position.set(c.x / S + E / 2, E / 2, -(c.zBack + E / 2)); m.frustumCulled = false; };
+    back.forEach((c, i) => place(ice[i], c));
+    front.slice(0, 11).forEach((c, i) => place(ice[12 + i], c));
+    place(world.birch, birch);
+    /* the strip: January 14th under the 25th cube, fourteen days back to the left */
+    world.tiles.forEach(m => {
+      const t = m.userData.tile;
+      if (t.i > 14) { m.visible = false; return; }
+      m.position.set((T25X - t.i * S) / S - KC * ZS + 0.45, m.userData.h / 2, -(ZS + 0.45)); m.frustumCulled = false;
+    });
+    world.strip.children.filter(m => !m.visible).forEach(m => world.strip.remove(m));
+    /* the key from the north west (cabinet north is -z here), a weak fill from the south west
+     * so the front face sits a step above the lee face, as on the cover */
+    W.keyLight(THREE, R, [8, 0, -3], { intensity: 2.2, fill: 1.0, span: 14, dist: 40, dir: [W.KEY[0], W.KEY[1], -W.KEY[2]] });
+    const fillL = new THREE.DirectionalLight(0xDDE8F0, 1.05); fillL.position.set(-8, 5, 14); R.scene.add(fillL);
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.35, blur: 1.6, darkness: 1.5, opacity: 0.85, pad: 1.1, res: 1024 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.3, blur: 1.4, darkness: 1.3, opacity: 0.75, pad: 1.05, res: 1024 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore(); gl = true; }
+  }
+  if (!gl) {
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(room, 0, 0); cx.restore();
+    const poly = (p, c) => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = c; cx.fill(); };
+    back.concat(front).forEach(c => { const col = c === birch ? [PAL.birchLit, PAL.birch, PAL.birchLee] : [PAL.iceLit, PAL.ice, PAL.iceLee]; poly(c.Rf, col[2]); poly(c.T, col[0]); poly(c.F, col[1]); });
+  }
 
   /* ---- the 25th cube at the end of the front row: dashed, three faces hachured -------------- */
   const P25 = W.cabinet(S, X0 + 12 * S, BASE);
@@ -152,12 +141,12 @@ window.renderReady = (async () => {
   const b0 = back[0].top, L23 = [[b0[0], 844], [b0[0], b0[1] - 2]];
   cx.beginPath(); cx.moveTo(L23[0][0], L23[0][1]); cx.lineTo(L23[1][0], L23[1][1]); cx.stroke();
   cx.beginPath(); cx.arc(b0[0], b0[1], 2, 0, Math.PI * 2); cx.fill();
-  const bc = birch.c, L1 = [[bc[0], 1042], [bc[0], bc[1]]];
+  const bc = birch.top, L1 = [[bc[0], 1042], [bc[0], bc[1]]];
   cx.beginPath(); cx.moveTo(L1[0][0], L1[0][1]); cx.lineTo(L1[1][0], L1[1][1] + 2); cx.stroke();
   cx.beginPath(); cx.arc(bc[0], bc[1], 2, 0, Math.PI * 2); cx.fill();
   window.__akLeaders = [
     { target: "the first cube of the 23, top face", at: [b0[0], b0[1]], to: L23[1], from: L23[0], label: "23 SUPPORTED THE MORATORIUM" },
-    { target: "the birch cube, front face", at: [bc[0], bc[1]], to: L1[1], from: L1[0], label: "1 OPPOSED THE MORATORIUM" }
+    { target: "the birch cube, top face", at: [bc[0], bc[1]], to: L1[1], from: L1[0], label: "1 OPPOSED THE MORATORIUM" }
   ];
   window.__akAssert = [{ what: "24 written comments, one cube each, 23 ice and 1 birch", expect: 24, points: pts, unit: "marks" }];
   window.__akMotifs = [

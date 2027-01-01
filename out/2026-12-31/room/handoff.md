@@ -1,3 +1,27 @@
+# Handoff, 2026-12-31 deck Reel No.149, ROUND 2 (fix producer as director), STOPPED for the fact-checker's second look and the judge's plan score
+
+## Round 2, done and locked (2027-01-01)
+- Debate: room/debate.json (46 of 46 notes answered, 0 dropped). `submit debate` accepted. Every A and B item is fixed. Two items are countered: n4/s1 (the ILLUSTRATION tag stays on every shot because every shot is drawn illustration, per craft items 6 and 7) and s7/n10 (honest beat links, with the Then link kept as sequence). Two are rejected: s5 (stake words in the first 3 s; the voice is locked and the header already carries the stake) and s11 (L3).
+- Plan: film/scene_plan.json built by film/make_plan.py, 15 shots (s11 split into s11 and s11b at 27.43 s, s2 now starts at 1.51 s), length 36.3 s. validate: 0 hard fails, 0 notes. Preflight 98, with and without the animatic. `submit plan` passed (plan_sha b86df9b069e25ae3a0fba111c0cde1f36c29961fc4ac1a0aef8dfbf084b3cebd).
+- Component: film/custom/V149Block.tsx rewritten. The round 1 copies are in film/v1_backup/. Kicker and Head enforce a 48 px floor in code. Top text starts at y 392 so it clears the kit's tag chip at y 252 to 318.
+- Animatic: film/animatic_a2.mp4, sha256 2ec757dbabba65b8f468a2b7e28c1f0f5f10ba320af0820a4796126bd4adff51. Silent render film/silent_a2.mp4, voiced with `--lane deck --no-log`. Sound and motion pass (opening motion 4.05 percent). `submit animatic` passed and the room is at round `room`.
+- Stills: film/stills_r2/index.json (31 full-size frames, every shot), overview film/stills_r2_sheet.png.
+- map.json now declares the s2 map at w 860 (Fairbanks 579.25,167.79 and Sitka 771.48,338.74). `geo_check.py check` returns OK.
+- Item 25, length: 36.3 s is the floor. The last take runs 30.65 + 4.33 = 34.98 s and the voice tool needs 0.30 + 1.0 s of tail, which gives 36.28 s, rounded up to a frame. length_l3 stays lost (2 points) unless the voice changes. L1 is met at 1.32 s after the last word.
+- The voice, its words and its lock are unchanged. No takes were spent in round 2; the spend is still 11 on this post.
+
+## Next
+1. The orchestrator runs briefs/7-4-fact-checker.md, then `submit 2026-12-31 notes fact-checker room/notes_in/fact-checker.json`.
+2. Then it runs briefs/7-4-judge-plan.md (`submit score`).
+3. On pass: `approved` → render (`video_kit.py render ... --concurrency 2`, after waiting for any running render on the shared engine) → `voice --lane deck --edition 2026-12-31 --square-out ...` (no --no-log) → `cut` with the judge's score.
+
+## Open notes for round 2
+- Weak spots: s12's January strip sits small and low, and s10 is a dark, mostly empty close map before the pin lands.
+- Sheet correction: the first animatic_a2 render failed motion in the opening ("median 2.7% in the first 3 seconds, want 3%"), because a static 23 OF 24 band over a gentle push is too still. A stronger push in s1 and s2 and more motes fixed it.
+- Captions must not claim: Fairbanks passed or voted on anything (the pause would run only IF ADOPTED); anything that splits C48; any Sitka date other than the Dec 29th first reading; that Sitka caused the Fairbanks hearing.
+
+---
+# Round 1 handoff (kept)
 # Handoff, 2026-12-31 deck Reel No.149, BUILD stage (velocity-producer-3), STOPPED at the room's first look
 
 ## Done and locked

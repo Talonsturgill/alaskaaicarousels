@@ -1,0 +1,86 @@
+{
+ "edition_id": "2026-12-31-velocity-2",
+ "headline": "10 pages rebuild a Kuskokwim River city as a flood and thaw game",
+ "angle": "A 10 page paper in the proceedings of the 60th Hawaii International Conference on System Sciences, deposited December 27th, builds a physics-aware Gaussian splat world model from drone imagery of a Kuskokwim River city facing permafrost thaw and flooding, coupled to Material Point Method physics with scenarios precomputed for browser play. A player sets flood and warming dials and learns whether key destinations remain reachable. The city is not named, no game results are claimed, no affiliations stated.",
+ "stakes": [
+  "land"
+ ],
+ "who": "Alaskans in a Kuskokwim River city facing permafrost thaw and flooding, whose access to key destinations the model tests.",
+ "source_date": "2026-12-27",
+ "lands": {
+  "linkedin": "2027-01-01T21:45:00Z",
+  "facebook": "2027-01-01T23:30:00Z",
+  "tiktok": "2027-01-02T01:15:00Z",
+  "x": "2027-01-01T23:15:00Z",
+  "threads": "2027-01-02T00:15:00Z",
+  "youtube": "2027-01-01T18:00:00Z",
+  "telegram": "2027-01-01T21:00:00Z",
+  "bluesky": "2027-01-01T22:00:00Z",
+  "instagram": "2027-01-01T22:30:00Z",
+  "pinterest": "2027-01-01T23:00:00Z"
+ },
+ "map": null,
+ "entities": [
+  "Krishna Kumar",
+  "Cheng-Hsi Hsiao",
+  "Daniel Butcher",
+  "Kasey Faust",
+  "Hawaii International Conference on System Sciences",
+  "Kuskokwim River"
+ ],
+ "keywords": [
+  "Kuskokwim",
+  "flood",
+  "permafrost",
+  "world model",
+  "Gaussian splat",
+  "drone",
+  "serious game",
+  "AI"
+ ],
+ "sources": [
+  "https://scholarspace.manoa.hawaii.edu/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:scholarspace.manoa.hawaii.edu:10125/114555"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-31-velocity-2, script, build and fix stages)",
+  "copy": "phase-runner 4.6-6 publish (captions from claims.json; pin headline recomposed to 'Kuskokwim River city becomes a flood game in new research' on the fact ruling)"
+ },
+ "film_review": "out/velocity/2026-12-31-velocity-2/film_review.json",
+ "readback": {
+  "linkedin": "ok",
+  "facebook": "ok",
+  "tiktok": "ok",
+  "x": "ok",
+  "threads": "ok",
+  "youtube": "ok",
+  "telegram": "ok",
+  "bluesky": "ok",
+  "instagram": "ok",
+  "pinterest": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "lofi_lion_tame_the_beast",
+ "voice": "Sulafat",
+ "x": "2027-01-01T23:15:00Z",
+ "room": {
+  "video_sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+  "square_sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+  "voice_only_sha256": null,
+  "total": 77,
+  "cut_round": 1,
+  "review_round": 2,
+  "note": "RELEASED AT CAP at 77 of 85, no hard fails (review reached ten percent of run spend). film_review.json fails no_slideshow (s5-b browser town only pushes in) and polish; shipped with them. Disclosed."
+ }
+}

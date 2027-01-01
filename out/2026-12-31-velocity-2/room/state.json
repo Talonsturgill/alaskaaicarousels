@@ -3,10 +3,10 @@
  "version": 1,
  "edition": "2026-12-31-velocity-2",
  "lane": "velocity",
- "round": "render",
+ "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
  "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
  "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
@@ -19,7 +19,32 @@
   "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
   "at": "2027-01-01T07:57:10Z"
  },
- "final": {},
+ "final": {
+  "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb": {
+   "sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+   "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+   "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+   "total": 77,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2027-01-01T08:11:58Z",
+   "released_at_cap": true,
+   "review_round": 2
+  },
+  "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93": {
+   "sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+   "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+   "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+   "total": 77,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2027-01-01T08:11:58Z",
+   "released_at_cap": true,
+   "review_round": 2,
+   "variant": "square",
+   "film_sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb"
+  }
+ },
  "history": [
   {
    "at": "2027-01-01T06:48:47Z",
@@ -116,9 +141,18 @@
    "at": "2027-01-01T07:57:10Z",
    "round": "render",
    "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2027-01-01T08:11:58Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+   "total": 77,
+   "hard": [],
+   "review_round": 2
   }
  ],
- "review_round": 1,
+ "review_round": 2,
  "cuts": [
   {
    "sha256": "e3959c608c940857937233d7669c5083883cba11857428a4cfb74e85f2f9a6ff",
@@ -155,6 +189,23 @@
    "review_round": 1,
    "at": "2027-01-01T07:42:38Z",
    "fixes": 9,
+   "scored": true
+  },
+  {
+   "sha256": "cb673ad70a98647efb9c09a250b3207562eaeec368c3d43e010e368afd50abbb",
+   "video": "out/velocity/2026-12-31-velocity-2/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
+   "square": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+   "plan_sha": "8562068c3a909ed08c9c72976aa162f7a574de6040adc124e91a6b430b544ee8",
+   "voice_sha": "ebc129221b55a68650699b779becaf7289a88082b038c7c7b1233295e30ba7fe",
+   "total": 77,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 2,
+   "at": "2027-01-01T08:11:57Z",
+   "fixes": 6,
    "scored": true
   }
  ],

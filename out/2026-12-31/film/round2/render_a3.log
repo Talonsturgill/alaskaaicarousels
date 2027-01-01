@@ -1,0 +1,55 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093012250.46 MB
+Memory reported by /proc/meminfo: 14808.75 MB
+Memory reported by Node: 14808.75 MB
+You might have inadvertenly set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Bundling 6%
+Bundling 19%
+Bundling 63%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting compositions
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093011980.31 MB
+Memory reported by /proc/meminfo: 14588.71 MB
+Memory reported by Node: 14588.71 MB
+You might have inadvertenly set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Composition          PlanFilm
+Codec                h264
+Output               /home/user/alaskaaicarousels/out/2026-12-31/film/silent_a3.mp4
+Concurrency          1x
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093011984.25 MB
+Memory reported by /proc/meminfo: 14585.88 MB
+Memory reported by Node: 14585.88 MB
+You might have inadvertenly set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Rendered 0/1089
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093011977.00 MB
+Memory reported by /proc/meminfo: 14583.12 MB
+Memory reported by Node: 14583.12 MB
+You might have inadvertenly set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Rendered 1/1089, time remaining: 13m 40s
+Rendered 2/1089, time remaining: 10m 35s
+Rendered 3/1089, time remaining: 9m 40s
+Rendered 4/1089, time remaining: 9m 25s
+Rendered 5/1089, time remaining: 9m 2s
+Rendered 6/1089, time remaining: 8m 47s
+Rendered 7/1089, time remaining: 8m 35s
+Rendered 8/1089, time remaining: 8m 27s
+Rendered 9/1089, time remaining: 8m 18s
+Rendered 10/1089, time remaining: 8m 11s
+Rendered 11/1089, time remaining: 8m 7s
+Rendered 12/1089, time remaining: 8m 1s
+Rendered 13/1089, time remaining: 7m 58s
+Rendered 14/1089, time remaining: 7m 56s
+Rendered 15/1089, time remaining: 7m 52s

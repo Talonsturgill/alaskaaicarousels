@@ -1,0 +1,72 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated",
+    "transcription": ["ALASKA.AI", "01 / 08", "UPDATE · ORDINANCE 2026-42", "January", "14th.", "Fairbanks' data center moratorium", "gets its public hearing.", "24 WRITTEN COMMENTS", "alaskaaihq.com", "64°50'N 147°43'W"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the 24-cube block (4 x 3 x 2, 23 ice and 1 birch)", "where": "x 430-1030, y 712-1190", "why": "This is still the best-modelled thing on the frame. The bevelled cubes have lit ice tops, mid-tone left faces and lee right faces, a PCF cast shadow falling to the right onto the pool, and contact darkening at the feet. The round 1 birch fault is fixed: the cube now sits flush in its cell at the top front right (tile r3c2, x 693-853, y 908-1075), in a warm tan with horizontal lenticels."},
+      "c": {"ok": false, "where": "eventless field x 0-240, y 680-1130 (tiles r2c1 and r3c1)", "why": "The band 4a names now renders. The lifted blue tiles (#4C6884 range) have lit tops, bevel edges and dark contact shadows, and the grey JAN 14TH tile carries a cast and a dotted rim, so y 900-1350 carries modelled tone with events in it. But the round 1 eventless field has only narrowed, not gone. Left of the dashed 25th cube and above the strip's diagonal, about 240 x 450 px of plain graphite has nothing in it, and it sits outside the declared quiet zone (x 760-1040, y 160-540)."},
+      "d": {"ok": true, "where": "all six tiles read; r3c2 x 693-853, y 908-1075 (birch) rechecked", "why": "At 100 percent the birch bark now lays horizontal lenticel dashes with the form, with no vertical streaks and no long scratch. The pool gradient shows no banding, the grain is subtle and even, the bevel edges are clean with no stair-stepping, and the dashed wireframe dashes are crisp. Tiles r1c1, r1c2, r2c1, r2c2, r3c1 and r3c2 show no seam, moire or upscale blur."}
+    },
+    "checklist_results": [
+      {"item": "headline in exactly two lines, January / 14th., nothing soft-wrapped", "pass": true},
+      {"item": "24 cubes countable at 100 percent, one birch at the top front right (reconciled: the 12 top-layer cubes the camera sees whole)", "pass": true},
+      {"item": "lit tops and lee sides read at 432 px; contact shadow under every foot", "pass": true},
+      {"item": "strip runs off the lower left; JANUARY 14TH tile is the tallest and snow", "pass": true},
+      {"item": "no art inside 28 px of any text rect", "pass": true},
+      {"item": "cover word count 12", "pass": true},
+      {"item": "gold appears only on the Polaris by the wordmark", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "bench field x 0-240, y 680-1130 design (tiles r2c1, r3c1)", "problem": "About 240 x 450 px of eventless graphite, outside the reserved quiet zone, so frame cause c fails. The lit pool is centred on the JAN 14TH tile and falls off before it reaches this field.", "fix": "In slide-01.html, add the north window's light as a tonal event: a soft-edged lit quad (or a second baked lobe in the bench texture) falling from the upper left across x 0-420, y 700-1120, peaking at about L* 15 (#1E3248) with a 60 px feather. Give the dashed 25th cube its declared dotted drop shadow on the bench and tile, so the left field carries light and a mark. Keep all of it at least 28 px from the subline rect (y 676)."},
+      {"severity": "polish", "where": "right lee face of the block, x 855-1030, y 880-1180 (tile r3c2)", "problem": "The ice lee faces crush to near black (about #0E2530), so the cube seams on the right face nearly vanish at 432 px, and the birch's own lee face (mid tan) looks lit by a different light.", "fix": "Raise HemisphereLight intensity from 0.85 to about 1.05, or add a 0.25 fill DirectionalLight from azimuth 135, so the ice lee faces land near #1E4452 and the seams stay readable."},
+      {"severity": "polish", "where": "notch at the top right of the block silhouette, about (940, 905-925) design", "problem": "A small stepped jag on the back right top edge reads as a misplaced cube.", "fix": "Check that the back right top cube uses the same grid position and gap (0.04 u) as its neighbours in akordmodel.js, with no per-cube offset."},
+      {"severity": "polish", "where": "headline line 1 'January', x 94-793 design", "problem": "Unchanged from round 1: the line runs about 33 px into the quiet zone (x 760-1040).", "fix": "Cap AK.fitText at 180 px so 'January' ends by x 760."}
+    ],
+    "strengths": [
+      "The thumb stops the scroll: 'January 14th.' is huge and clean, and the block with its one birch cube reads at once at 432 px",
+      "The birch cube is now flush, warm, and laid with horizontal lenticels: it reads as a different material, not a fault",
+      "The dashed 25th cube now floats clear over the JAN 14TH tile and no longer x-rays through the block",
+      "The strip tiles are lifted, bevelled and cast-shadowed; the grey hearing tile with its dotted rim is a strong anchor",
+      "The dimension line and '24 WRITTEN COMMENTS' label are clean and right-aligned at x 984; gold only on the Polaris"
+    ],
+    "score_0_10": 7.9
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a is stated",
+    "transcription": ["ALASKA.AI", "02 / 08", "THE CALENDAR", "The hearing", "is set.", "The Assembly introduced Ordinance 2026-42 in", "revised form December 17th. The borough posted", "the January 7th Committee of the Whole packet", "December 31st, with the ordinance as item 4c and", "six attachments. The public hearing is January 14th.", "SPONSORS MAYOR HOPKINS AND ASSEMBLYMEMBER ARMSTRONG", "DECEMBER 31ST", "PACKET POSTED", "JANUARY 14TH", "PUBLIC HEARING", "DECEMBER 17TH", "INTRODUCED", "JANUARY 7TH", "COMMITTEE", "alaskaaihq.com", "64°50'N 147°43'W"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the 29-slat calendar strip", "where": "x 84-1011, y 800-1011", "why": "The slats gained a thin lit west edge, and the JAN 14TH cast is a real cross-hatched parallelogram. But the plan's primary mark-making survives on only that one cast. The 28 day and station casts merged into one SOLID dark union band (y 948-962, with stubs at the three stations), with no cross hatch. The slat tops are plain vertical gradients, so at 432 px the strip still reads as the barcode the risk flag named."},
+      "c": {"ok": false, "where": "x 0-940, y 1070-1300", "why": "Under the bottom-row labels, the band to the site fixture is empty graphite, about 940 x 230 px. Its only mark is the 1 px bench edge at y 1180, and the floor below that line is flat and darker. 4a's events (casts, label row, block roof) all sit above y 1070 or at the far right x 890-1080. The pool is smooth now but carries no event."},
+      "d": {"ok": false, "where": "r3c2, x 780-800, y 948-962 design; r2c2, x 917-952, y 860-890", "why": "At 100 percent the solid union fill of the day casts meets the cross-hatched JAN 14TH cast at a hard seam, where two fills with different marks join on one shadow. The dashed 25th cube square is half on the white slat, so its white dashes vanish there and it renders as a broken '[' bracket, reading as a reserve or clip artifact. The hatch pitch shows no moire, and the pip ticks and slat edges are clean."}
+    },
+    "checklist_results": [
+      {"item": "four stations labelled and none overlapping; JANUARY 14TH label in snow", "pass": true},
+      {"item": "slat spacing visibly wider December 17th to 31st than after", "pass": true},
+      {"item": "the January 14th slat's cross-hatched shadow is the longest", "pass": true},
+      {"item": "six pips on the January 7th slat", "pass": true},
+      {"item": "body in five lines or fewer; no line ends on a function word in the headline", "pass": true},
+      {"item": "the block roof bleeds off the right edge with the birch square at its front right", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "day and station cast shadows, x 84-1011, y 948-1000 design", "problem": "Every cast but JAN 14TH is a solid dark union fill, so the cross-hatch drafting the CRAFT PLAN names is missing from 28 of 29 casts. This is frame cause b, and it is also the seam under cause d.", "fix": "In slide-02.html, draw the union cast polygon as the clip and fill it with the same two hatch sets as the JAN 14TH cast (45 and 135 degrees, 1 px #06101A at 0.7, pitch 3.2 px, seed 14903), so all casts share one mark. Drop the solid fill, or keep it at most alpha 0.25 under the hatch."},
+      {"severity": "major", "where": "slat tops, x 84-952, y 800-948", "problem": "The slat tops are flat gradients, so the strip reads as a barcode at the thumb.", "fix": "Give every slat top a 1.5 px lit north edge (#5A7896 day, #5FA08C station) as well as the west edge, and add a 1 px lee south edge (#142232). Darken the day slat top to #2E4660 so the green stations and the white hearing slat carry the rank. Consider also a faint 2-stop value ramp across the 29 slats toward January 14th (lighter with time), so the eye travels to the focal slat."},
+      {"severity": "major", "where": "lower band x 0-940, y 1070-1300 design", "problem": "About 940 x 230 px is empty except for a hairline bench edge, so frame cause c fails.", "fix": "Move the bench edge up to y 1120 and give its front face a modelled lit-to-lee band (y 1120-1150, #22364A to #0F1C28) with the block roof's hatched cast crossing it. Extend the block roof's shadow hatch and its pool lobe left to x 600. Or move the strip and label rows down 60 px (strip y 860-1010, bottom labels at top 1070), so the art holds the band and the empty field drops under 150 px."},
+      {"severity": "major", "where": "25th cube dashed square, x 917-952, y 860-890 design, and its dotted shadow at x 963-994, y 905-935", "problem": "The dashed square overlaps the white JAN 14TH slat, so half its dashes disappear and it renders as a broken bracket. This is the round 1 polish item, still unfixed, and it now counts as a cause d artifact.", "fix": "Draw the dashed square in #9FB0BB (not snow) where it crosses the white slat, or stroke it with a 1 px #0B1722 halo, and centre it exactly on the slat (slat x 924-948). Keep the dotted shadow square offset 30 px to the southeast, fully off the slat."},
+      {"severity": "polish", "where": "body line 1 ends 'in' (x 96-853, y 392-432)", "problem": "Body lines may end on a function word under the law, but 'in' at the end of line 1 leaves a ragged start to the paragraph.", "fix": "None required. Optionally set the body measure at 800 so 'in' falls to line 2, if it still sets in five lines."}
+    ],
+    "strengths": [
+      "The slat spacing is exact: 29 slats at a 30 px pitch, with the stations on days 0, 14, 21 and 28, so the calendar is the data",
+      "Round 1 fixes landed: exactly six pips, the tag ends at x 956 inside the column, and the block shadow clears the coordinates by about 50 px",
+      "The staggered station labels never collide, the leaders land on slat edges, and JANUARY 14TH is in snow",
+      "The headline 'The hearing / is set.' breaks cleanly, and the body is five calm lines of Fraunces",
+      "The JAN 14TH cross-hatched cast is the one clear height read and must stay the longest"
+    ],
+    "score_0_10": 6.9
+  }
+]

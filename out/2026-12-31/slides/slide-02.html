@@ -10,11 +10,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 #head{left:93px;top:168px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:720;font-size:96px;line-height:0.98;letter-spacing:-0.02em;color:#F4F8FF}
 #body{left:96px;top:390px;width:820px;font-family:"Fraunces",serif;font-variation-settings:"opsz" 30,"SOFT" 60,"WONK" 0;font-weight:420;font-size:34px;line-height:47px;color:#C9D4DA}
 #tag{left:96px;top:654px;letter-spacing:0.05em}
-#s17{left:96px;top:1010px}
-#s31{right:552px;top:722px;text-align:right}
-#s14{right:120px;top:722px;text-align:right}
+#s17{left:96px;top:1050px}
+#s31{right:552px;top:770px;text-align:right}
+#s14{right:120px;top:770px;text-align:right}
 #s14 .d{color:#F4F8FF}
-#s07{left:700px;top:1010px}
+#s07{left:680px;top:1050px}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"the Polaris by the wordmark only","state":"present"},{"hex":"#F0563A","means":"the permit line, only on the threshold frames","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -32,138 +32,131 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0B1722}
 <script src="@@ASSETS@@/js/aktype.js"></script>
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akordmodel.js"></script>
-<script>
-/* SLIDE 02, the calendar in plan. Straight down, the key from the upper left, so every slat
- * casts to the south east and the LENGTH of its cross-hatched cast is its height (day 0.12 u,
- * station 0.3 u, the hearing 0.6 u, at elevation 58). 30 px per day, so the spacing IS the
- * calendar. The block's roof sits lower right, bleeding off the edge. */
+<script type="module">
+/* SLIDE 02, the calendar. ROUND 2, ONE WORLD: the strip is the cover's own GPU scene (the
+ * bevelled clay tiles, the ice and birch block, the key from azimuth 315 with VSM casts),
+ * seen from the east in orthographic at pitch 50, 30 px per day, so the spacing IS the
+ * calendar and each tile stands on the bench with its own cast. The tiles are stretched
+ * along x into slats (4.5 u) and their heights read at three times the model (0.36, 0.9,
+ * 1.8 u) so a day, a station and the hearing separate at the thumb. The block stands past
+ * the hearing tile at the right edge; the 25th cube hovers clear of the white tile, past
+ * its near end, with its dotted shadow on the bench. */
 const W = AKORD, PAL = W.PAL, SEED = 20261231 + 2;
-const X0 = 96, DAY = 30, SY0 = 800, SY1 = 950, SW = 24;
+const PX = 30, AT = [936, 940], YAW = 90, PITCH = 50, SLAT = 4.5, HK = 3;
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('head'), { min: 88, max: 100, maxLines: 2, authored: true });
   W.fixtures(2);
   W.grain(0.08, W.SEEDS.grain);
-  const cx = document.getElementById('art').getContext('2d');
+  const art = document.getElementById('art'), cx = art.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  const rnd = AK.rng(SEED);
+  const P = W.dimetric(PX, AT[0], AT[1], YAW, PITCH);   /* tile i sits at z = i, x 0 its centre */
 
-  /* ---- ground: graphite, one smooth graded pool under the block roof, grain tile only ---- */
-  cx.fillStyle = PAL.ground; cx.fillRect(0, 0, 1080, 1350);
-  cx.save(); cx.translate(980, 1120); cx.scale(1.35, 1);
-  let g = cx.createRadialGradient(0, 0, 0, 0, 0, 900);
-  g.addColorStop(0, '#22364A'); g.addColorStop(0.3, '#1C2F41'); g.addColorStop(0.62, '#142433'); g.addColorStop(1, 'rgba(11,23,34,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 900, 0, Math.PI * 2); cx.fill(); cx.restore();
-  /* the bench's front edge: a lit lip at y 1180 and the darker apron below it, running in
-   * from the left edge to the block, so the lower band is a table and not a field */
-  const EY = 1180;
-  let ap = cx.createLinearGradient(0, EY, 0, 1350);
-  ap.addColorStop(0, 'rgba(4,10,16,0.30)'); ap.addColorStop(1, 'rgba(4,10,16,0.45)');
-  cx.fillStyle = ap; cx.fillRect(0, EY, 1080, 1350 - EY);
-  let lip = cx.createLinearGradient(0, 0, 1080, 0);
-  lip.addColorStop(0, 'rgba(125,151,166,0.10)'); lip.addColorStop(0.75, 'rgba(125,151,166,0.42)'); lip.addColorStop(1, 'rgba(125,151,166,0.30)');
-  cx.fillStyle = lip; cx.fillRect(0, EY - 1.5, 1080, 1.5);
-  cx.fillStyle = 'rgba(0,0,0,0.35)'; cx.fillRect(0, EY, 1080, 3);
+  /* ---- the room: graphite with the lamp's pool laid through the lower band ---------------- */
+  const room = document.createElement('canvas'); room.width = 2160; room.height = 2700;
+  const rc = room.getContext('2d'); rc.setTransform(2, 0, 0, 2, 0, 0);
+  rc.fillStyle = PAL.ground; rc.fillRect(0, 0, 1080, 1350);
+  rc.save(); rc.translate(640, 1060); rc.scale(1.9, 0.62);
+  let g = rc.createRadialGradient(0, 0, 0, 0, 0, 560);
+  g.addColorStop(0, '#2E465C'); g.addColorStop(0.35, '#253B50'); g.addColorStop(0.7, '#182B3C'); g.addColorStop(1, 'rgba(11,23,34,0)');
+  rc.fillStyle = g; rc.beginPath(); rc.arc(0, 0, 560, 0, Math.PI * 2); rc.fill(); rc.restore();
+  /* the bench's front edge: a lit lip and its darker apron, so the lower band is a table */
+  const EY = 1236;
+  const ap = rc.createLinearGradient(0, EY, 0, 1350);
+  ap.addColorStop(0, 'rgba(4,10,16,0.35)'); ap.addColorStop(1, 'rgba(4,10,16,0.5)');
+  rc.fillStyle = ap; rc.fillRect(0, EY, 1080, 1350 - EY);
+  const lip = rc.createLinearGradient(0, 0, 1080, 0);
+  lip.addColorStop(0, 'rgba(125,151,166,0.12)'); lip.addColorStop(0.6, 'rgba(125,151,166,0.45)'); lip.addColorStop(1, 'rgba(125,151,166,0.2)');
+  rc.fillStyle = lip; rc.fillRect(0, EY - 1.5, 1080, 1.5);
+  const rnd = AK.rng(SEED), im = rc.getImageData(0, 0, 2160, 2700), dd = im.data;
+  for (let q = 0; q < dd.length; q += 4) { const n = (rnd() + rnd() - 1) * 2.5; dd[q] += n; dd[q + 1] += n; dd[q + 2] += n; }
+  rc.putImageData(im, 0, 0);
 
-  /* ---- the slats and their casts ----------------------------------------------------------- */
-  const tiles = W.tiles();
-    const slats = tiles.map(t => ({ t, day: 28 - t.i, x: X0 + (28 - t.i) * DAY, L: t.kind === 'hearing' ? 88 : t.kind === 'station' ? 44 : 18 }));
-  /* casts first: the slat's footprint swept south east by L, clipped off the slat itself */
-  function castPoly(s) {
-    const x0 = s.x - SW / 2, x1 = s.x + SW / 2, k = s.L / Math.SQRT2;
-    return [[x1, SY0], [x1 + k, SY0 + k], [x1 + k, SY1 + k], [x0 + k, SY1 + k], [x0, SY1], [x1, SY1]];
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let gl = false;
+  const dims = t => [SLAT, 0.8, t.h * HK];
+  if (AKT.webglOK()) {
+    const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
+    const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 1.05, bg: 0x0B1722, softShadows: 5 });
+    W.roomBackground(THREE, R, room);
+    R.camera = W.orthoCam(THREE, { px: PX, at: AT, tgt: [0, 0, 0], yaw: YAW, pitch: PITCH });
+    const world = W.buildGL(THREE, AKT, R, { bench: 'shadow', shadowOpacity: 0.7, tileDims: dims, tileDay: '#46627F' });
+    world.tiles.forEach(m => { const t = m.userData.tile; m.position.set(0, m.userData.h / 2, t.i); });
+    /* the block past the hearing tile, its front face to the camera, running off the right edge */
+    world.block.position.set(-2, 0, -4.35);
+    W.keyLight(THREE, R, [0, 0, 12], { intensity: 2.6, fill: 1.7, span: 20, dist: 40 });
+    AKT.contactShadow(R, world.strip, { y: 0, height: 0.5, blur: 1.6, darkness: 1.2, opacity: 0.7, pad: 1.05, res: 1024 });
+    AKT.contactShadow(R, world.block, { y: 0, height: 0.6, blur: 2.2, darkness: 1.3, opacity: 0.8, pad: 1.3 });
+    const shot = await AKT.snapshot(R);
+    if (shot.ok) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(glc, 0, 0); cx.restore(); gl = true; }
   }
-  cx.save(); cx.globalAlpha = 0.62; cx.fillStyle = '#050D16'; cx.beginPath();
-  slats.forEach(s => { castPoly(s).forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); });
-  cx.fill('nonzero'); cx.restore();
-  slats.filter(s => s.t.kind === 'hearing').forEach(s => {
-    const poly = castPoly(s);
-    W.hachure(cx, poly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + s.day });
-    W.hachure(cx, poly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 100 + s.day });
-  });
-  /* slat tops: flat and calm, a lit north west lip, a lee south east edge */
-  slats.forEach(s => {
-    const x0 = s.x - SW / 2, col = s.t.kind === 'hearing' ? PAL.snow : s.t.kind === 'station' ? '#35695E' : '#2C4760';
-    cx.fillStyle = col; cx.beginPath(); cx.rect(x0, SY0, SW, SY1 - SY0); cx.fill();
-    const lg = cx.createLinearGradient(x0, SY0, x0 + SW, SY1);
-    lg.addColorStop(0, 'rgba(255,255,255,0.10)'); lg.addColorStop(1, 'rgba(0,0,0,0.12)');
-    cx.fillStyle = lg; cx.fill();
-    /* lit north and west lip 1.5 px, lee south and east edge 1 px */
-    cx.fillStyle = s.t.kind === 'hearing' ? '#FFFFFF' : s.t.kind === 'station' ? '#4E8C7A' : '#4A6580';
-    cx.fillRect(x0, SY0, SW, 1.5); cx.fillRect(x0, SY0, 1.5, SY1 - SY0);
-    cx.fillStyle = s.t.kind === 'hearing' ? '#AEB9C4' : '#142232';
-    cx.fillRect(x0 + SW - 1, SY0 + 1.5, 1, SY1 - SY0 - 1.5); cx.fillRect(x0 + 1.5, SY1 - 1, SW - 1.5, 1);
-  });
-  /* six attachment pips on the January 7th slat (C41) */
-  const s07 = slats.find(s => s.t.i === 7);
-  cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.lineWidth = 1.25;
-  const PIPS = 6, pipY = [];   /* C41: six attachments, six ticks, 10 px apart on the device grid */
-  cx.lineWidth = 1.5;
-  for (let k = 0; k < PIPS; k++) { const y = SY0 + 22.75 + k * 10; pipY.push(y); cx.beginPath(); cx.moveTo(s07.x - 7, y); cx.lineTo(s07.x + 7, y); cx.stroke(); }
+  if (!gl) {
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(room, 0, 0); cx.restore();
+    W.tiles().forEach(t => {
+      const h = t.h * HK, v = (a, b, c) => P(a * SLAT / 2, b * h, t.i + c * 0.4);
+      const f = (pts, col) => { cx.beginPath(); pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = col; cx.fill(); };
+      const c = t.kind === 'hearing' ? [PAL.snow, '#C9D4DA'] : t.kind === 'station' ? ['#4E8C7A', '#2F5E55'] : ['#4C6884', '#2C4760'];
+      f([v(1, 0, -1), v(1, 0, 1), v(1, 1, 1), v(1, 1, -1)], c[1]);
+      f([v(-1, 1, -1), v(1, 1, -1), v(1, 1, 1), v(-1, 1, 1)], c[0]);
+    });
+  }
+
+  /* ---- six attachment ticks across the January 7th tile's top (C41) ------------------------ */
+  const s07 = W.tiles()[7], h07 = s07.h * HK, pipY = [];
+  cx.strokeStyle = 'rgba(244,248,255,0.85)'; cx.lineWidth = 1.5;
+  for (let k = 0; k < 6; k++) {
+    const xw = -1.25 + k * 0.5, a = P(xw, h07, 7 - 0.24), b = P(xw, h07, 7 + 0.24);
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); pipY.push((a[1] + b[1]) / 2);
+  }
   if (pipY.length !== 6) throw new Error('pip count must equal C41 (6)');
+  const x07 = P(0, h07, 7)[0];
 
-  /* ---- the 25th cube: a dashed square over the hearing slat, its dotted shadow offset -------- */
-  const s14 = slats.find(s => s.t.i === 0), Q = 30, qc = [s14.x, (SY0 + SY1) / 2];
-  cx.fillStyle = 'rgba(244,248,255,0.55)';
-  for (let k = 0; k < 4; k++) for (let t = 0; t < Q; t += 5) {
-    const off = 42, pts = [[t, 0], [Q, t], [Q - t, Q], [0, Q - t]][k];
-    cx.beginPath(); cx.arc(qc[0] - Q / 2 + off + pts[0], qc[1] - Q / 2 + off + pts[1], 1.3, 0, Math.PI * 2); cx.fill();
-  }
-  cx.save(); cx.setLineDash([6, 4.5]); cx.strokeStyle = 'rgba(244,248,255,0.9)'; cx.lineWidth = 1.6;
-  cx.lineWidth = 1.25; cx.beginPath(); cx.rect(qc[0] - Q / 2 - 4, qc[1] - Q / 2 - 5, Q, Q); cx.stroke(); cx.restore();
-
-  /* ---- the block's roof in plan, lower right, bleeding off the edge ------------------------- */
-  const RX = 890, RY = 1090, CELL = 50, SQ = 46;
-  /* its cast: the roof swept 2 u south east, hatched */
-  const kb = 96 / Math.SQRT2;
-  /* clipped at y 1262 so the hatch ends 32 px clear of the coordinates fixture */
-  const YC = 1262, bpoly = [[RX + 200, RY], [RX + 200 + kb, RY + kb], [RX + 200 + kb, YC], [RX + (YC - RY - 150), YC], [RX, RY + 150], [RX + 200, RY + 150]];
-  cx.save(); cx.globalAlpha = 0.4; cx.fillStyle = '#081320'; cx.beginPath(); bpoly.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); cx.restore();
-  W.hachure(cx, bpoly, { deg: 45, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 500 });
-  W.hachure(cx, bpoly, { deg: 135, pitch: () => 3.2, color: PAL.hatch, width: 1, alpha: 0.7, jitter: 0.3, breakMin: 400, breakMax: 600, gap: 0, seed: W.SEEDS.hachure + 501 });
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
-    const x = RX + c * CELL + 2, y = RY + r * CELL + 2, birch = (c === 3 && r === 2);
-    /* the gap between cubes reads as the south east wall's cast, hatched dark */
-    cx.fillStyle = '#0A1622'; cx.beginPath(); cx.rect(x + 3, y + 3, SQ, SQ); cx.fill();
-    cx.fillStyle = birch ? PAL.birch : PAL.ice; cx.beginPath(); cx.rect(x, y, SQ, SQ); cx.fill();
-    const lg = cx.createLinearGradient(x, y, x + SQ, y + SQ);
-    lg.addColorStop(0, 'rgba(255,255,255,0.22)'); lg.addColorStop(1, 'rgba(0,20,30,0.14)');
-    cx.fillStyle = lg; cx.fill();
-    if (birch) {
-      const rb = AK.rng(W.SEEDS.birch);
-      cx.fillStyle = PAL.lenticel;
-      for (let k = 0; k < 7; k++) { cx.beginPath(); cx.ellipse(x + 5 + rb() * 36, y + 5 + rb() * 36, 2 + rb() * 4, 0.8 + rb() * 0.7, 0, 0, Math.PI * 2); cx.fill(); }
-    }
-    cx.strokeStyle = 'rgba(244,248,255,0.5)'; cx.lineWidth = 1;
-    cx.beginPath(); cx.moveTo(x + 0.5, y + SQ); cx.lineTo(x + 0.5, y + 0.5); cx.lineTo(x + SQ, y + 0.5); cx.stroke();
-  }
+  /* ---- the 25th cube: a dashed form hovering past the hearing tile's near end ------------ */
+  const C25 = [4.05, 0.3 + W.EDGE / 2, 0];
+  /* its dotted shadow on the bench, pushed along the key's ground direction (south east) */
+  const gd = [-W.KEY[0], -W.KEY[2]], gl0 = Math.hypot(gd[0], gd[1]), sl = (C25[1]) / Math.tan(58 * Math.PI / 180);
+  const so = [gd[0] / gl0 * sl, gd[1] / gl0 * sl];
+  cx.fillStyle = 'rgba(244,248,255,0.5)';
+  const ring = [[-0.46, -0.46], [0.46, -0.46], [0.46, 0.46], [-0.46, 0.46]];
+  for (let k = 0; k < 4; k++) { const a = ring[k], b = ring[(k + 1) % 4];
+    for (let t = 0; t < 1; t += 0.2) { const q = P(C25[0] + so[0] + a[0] + (b[0] - a[0]) * t, 0.01, C25[2] + so[1] + a[1] + (b[1] - a[1]) * t);
+      cx.beginPath(); cx.arc(q[0], q[1], 1.2, 0, Math.PI * 2); cx.fill(); } }
+  const far = [C25[0] - 0.48, C25[1] + 0.48, C25[2] + 0.48];   /* the corner the camera can't see */
+  cx.save(); cx.lineCap = 'round'; cx.setLineDash([4, 3]);
+  W.cubeEdges(C25, W.EDGE).forEach(e => {
+    const hidden = e.some(v => Math.abs(v[0] - (C25[0] - 0.48)) < 1e-6 && Math.abs(v[1] - (C25[1] - 0.48)) < 1e-6);
+    const a = P(...e[0]), b = P(...e[1]);
+    if (hidden) return; cx.strokeStyle = 'rgba(244,248,255,0.92)'; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+  });
+  cx.restore();
+  const c25 = P(...C25);
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.02, contrast: 1.05, filmic: false,
     lift: [0.004, 0.006, 0.010], gain: [1, 1, 1], vignette: 0.1, grain: { amount: 0.0, size: 1, seed: SEED }, dither: true, sharpen: 0.15 });
 
-  /* ---- leaders, drawn in SVG-free DOM-free canvas ink after the grade, declared ---------------- */
+  /* ---- leaders, declared --------------------------------------------------------------- */
   cx.strokeStyle = 'rgba(159,176,187,0.6)'; cx.lineWidth = 1;
-  const Ls = [
-        { s: slats.find(s => s.t.i === 14), from: [516, 782], lab: 'DECEMBER 31ST' },
-    { s: s14, from: [s14.x, 782], lab: 'JANUARY 14TH' },
-  ];
   window.__akLeaders = [];
-  Ls.forEach(l => {
-    const to = [l.s.x, SY0];
-    cx.beginPath(); cx.moveTo(l.s.x, l.from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
-    window.__akLeaders.push({ target: l.lab + ' slat top edge', at: [l.s.x, SY0], to, from: [l.s.x, l.from[1]], label: l.lab });
-  });
-  cx.beginPath(); cx.moveTo(X0, 1006); cx.lineTo(X0, SY1); cx.stroke();
-  window.__akLeaders.push({ target: 'DECEMBER 17TH slat bottom edge', at: [X0, SY1], to: [X0, SY1], from: [X0, 1006], label: 'DECEMBER 17TH' });
-  cx.beginPath(); cx.moveTo(s07.x, 1006); cx.lineTo(s07.x, SY1); cx.stroke();
-  window.__akLeaders.push({ target: 'JANUARY 7TH slat bottom edge', at: [s07.x, SY1], to: [s07.x, SY1], from: [s07.x, 1006], label: 'JANUARY 7TH' });
+  const lead = (i, top, y0, lab) => {
+    const t = W.tiles()[i], h = t.h * HK, q = top ? P(-SLAT / 2, h, i) : P(SLAT / 2, 0, i);
+    cx.beginPath(); cx.moveTo(q[0], y0); cx.lineTo(q[0], q[1] + (top ? -2 : 2)); cx.stroke();
+    window.__akLeaders.push({ target: lab + (top ? ' tile, far top edge' : ' tile, near foot'), at: [Math.round(q[0]), Math.round(q[1])], to: [Math.round(q[0]), Math.round(q[1])], from: [Math.round(q[0]), y0], label: lab });
+  };
+  lead(14, true, 830, 'DECEMBER 31ST');
+  lead(0, true, 830, 'JANUARY 14TH');
+  lead(28, false, 1046, 'DECEMBER 17TH');
+  lead(7, false, 1046, 'JANUARY 7TH');
 
-  window.__akAssert = [{ what: "attachment pips on the January 7th slat (C41)", expect: 6, points: pipY.map(y => [Math.round(s07.x), Math.round(y)]), unit: "marks" }];
+  window.__akAssert = [{ what: "attachment ticks on the January 7th tile (C41)", expect: 6, points: pipY.map(y => [Math.round(x07), Math.round(y)]), unit: "marks" }];
   window.__akMotifs = [
-    { what: "the 25th cube, a dashed square over the hearing slat", rect: [qc[0] - 20, qc[1] - 20, 40, 40] },
-    { what: "six attachment pips on the January 7th slat", rect: [s07.x - 12, SY0 + 14, 24, 44] },
-    { what: "the block roof with the birch square at its front right", rect: [RX, RY, 190, 150] }
+    { what: "the 25th cube, a dashed form past the hearing tile's near end", rect: [Math.round(c25[0] - 26), Math.round(c25[1] - 30), 52, 60] },
+    { what: "six attachment ticks on the January 7th tile", rect: [Math.round(x07 - 14), Math.round(Math.min(...pipY) - 6), 28, Math.round(Math.max(...pipY) - Math.min(...pipY) + 12)] },
+    { what: "the block past the hearing tile, the birch at its front right", rect: [956, 900, 124, 190] }
   ];
+  window.__ordDebug = { gl, c25, x07, pipY };
   return true;
 })();
 </script>

@@ -1,0 +1,104 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a states a wordless claim",
+    "transcription": [
+      "ALASKA.AI",
+      "03 / 08",
+      "RECAP · IN THE REVISED TEXT",
+      "The line,",
+      "and the clock.",
+      "Large scale means 5 MW or more of peak electrical demand, or more than 40,000 square feet of gross floor area. The revision runs the moratorium through June 30th, 2028, not December 31st, 2027. The study gets ten months, not six.",
+      "5 MW",
+      "80,000 SQ FT",
+      "COVERED",
+      "40,000 SQ FT GROSS",
+      "0",
+      "10 MW",
+      "STARTS WHEN / IT TAKES EFFECT",
+      "JUNE 30TH, 2028",
+      "DECEMBER 31ST, 2027, / FIRST DRAFT",
+      "STUDY DUE WITHIN TEN MONTHS, FIRST DRAFT SIX",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [
+      {"expected": "year ticks `2027`, `2028` (field 2)", "rendered": "absent (carried over from round 1)", "severity": "minor"},
+      {"expected": "body in four lines (field 4)", "rendered": "five lines, y about 390 to 615; inside the 6-line law", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the chart board carrying the hachured covered L, with the extruded length bar the plan pairs with it", "where": "x 108-988, y 640-1000 (board); bar x 204-888, y 1106-1150", "why": "Round 1's missing ramp is now there: the hachure is denser beside both red walls (crop r2c1, x 390-430 and y 790-830) and the bar keeps its lit top, front, lee end and cast. The board is still a plain card, but the plan's modelling survived. The way the ramp was built is the cause d failure below, not a b failure."},
+      "c": {"ok": false, "where": "x 890-1080, y 1000-1300 (crop r3c2, right of the bar's lee end and under the board's shadow)", "why": "4a's promises now render: five tile fronts with lit tops enter from the lower left, the raised January 14th tile is snow, the 25th cube is hachured, the brackets have ticks and the bar casts (crop r3c1). The right band, about 190 x 300 px, is still an eventless graded field outside the reserved quiet zone (x 700-984, y 600-780). The bar's cast stops at x about 900 and nothing happens beyond it."},
+      "d": {"ok": false, "where": "hachure, horizontal seam at y about 790 across x 150-390 and vertical seams at x about 429 and 489 over y 700-960 (crops r2c1, r3c1); also visible at the 432 px thumb", "why": "The graded hachure was built as stacked passes in discrete zones, not as a continuous ramp. Where a 5 px zone meets a 9 px zone there is a hard rectangular edge, a seam where two hatch pitches meet. The extra pass's short broken dashes sit between the main strokes and read as a second, misregistered layer. At the thumb the L reads as three tinted rectangles, not one graded fill. No banding on the bar and no aliasing on the strokes."}
+    },
+    "checklist_results": [
+      {"item": "the kicker says RECAP", "pass": true},
+      {"item": "5 MW wall at exactly half the x axis; 40,000 wall at exactly half the y axis", "pass": true},
+      {"item": "bottom-left rectangle bare; L hachured with the ramp visible near the walls", "pass": true},
+      {"item": "phantom end exactly 228 px short of the solid end", "pass": true},
+      {"item": "one mono size for every label", "pass": true},
+      {"item": "bar reads as a solid with a lit top and cast shadow at 432 px", "pass": true},
+      {"item": "permit red only on the two walls", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "covered L hachure, seams at y about 790 (x 150-390) and x about 429 and 489 (y 700-960)", "problem": "The density ramp is stepped: each zone is a separate overlaid pass with a hard boundary, so the L shows pitch seams at 100 percent and reads as stacked rectangles at 432 px.", "fix": "Replace the zone passes with ONE pass at the fine 5 px pitch (device 10 px) and thin it continuously. For each stroke segment, with the segments cut every 60 to 140 px as now, keep it with probability p = lerp(1.0, 0.55, smoothstep(0, 160, distToNearestWall)) using the seeded RNG 14903, and set its alpha to lerp(0.75, 0.5, the same t). No zone rectangles and no second pass, so there's no boundary to seam."},
+      {"severity": "major", "where": "right band, x 890-1080, y 1000-1300", "problem": "An eventless graded field of about 190 x 300 px sits outside the reserved quiet zone. The bar's cast stops at the lee end.", "fix": "Let the bench pool peak under the bar's solid end (radial centre about (760, 1150), L* 22 falling to 10 at r 420). Run the bar's cast shadow 40 px past the lee end to the southeast (offset +18, +14, blur 10). Or carry the calendar strip's tile fronts on past the bar to x 1080 at the same 38 px pitch, dimmed with distance, so the band has an event."},
+      {"severity": "polish", "where": "year ticks under the bar", "problem": "The dossier's `2027` and `2028` ticks are still absent, so the ruler has no year anchor except the labels.", "fix": "Add 26 px JetBrains Mono ticks `2027` at x 188 and `2028` at x 644, baseline 1258 (moved down 22 px with the bar), #9FB0BB, or strike them from copy.json so the record matches."},
+      {"severity": "polish", "where": "board lower right, x 650-985, y 850-1000", "problem": "The board's right third below the 40,000 label is bare card. It's close to the quiet zone but not inside it.", "fix": "Trim the board's right edge to x 900 (the label ends at about x 868), or give the board a faint 1 px lit inner bevel so the card reads as an object."}
+    ],
+    "strengths": [
+      "Both round 1 label collisions are fixed: `STARTS WHEN` now clears the board bottom (1000) by about 30 px",
+      "The lower-left strip now has tile fronts with lit tops, a snow January 14th tile and a hachured dashed 25th cube, and the brackets tick up to the open face",
+      "The bar: lit top, front, lee end, cast, and a phantom end exactly 228 px short; the brackets are 381 and 228 px",
+      "The walls sit at exactly half of each axis, and permit red appears only there",
+      "The headline breaks at a sense boundary; the thumb reads the headline, 5 MW, 40,000 and June 30th, 2028"
+    ],
+    "score_0_10": 7.2
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a states a wordless claim",
+    "transcription": [
+      "ALASKA.AI",
+      "04 / 08",
+      "The borough's comprehensive plan",
+      "\"was last updated in 2005,",
+      "prior to growing demand",
+      "from artificial intelligence",
+      "creating a need",
+      "for physical infrastructure\"",
+      "FROM THE TEXT OF ORDINANCE 2026-42",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the 24-cube block on the bench, with the receding strip", "where": "block x 500-975, y 865-1125; birch cube x 755-885, y 905-1020 (crop r3c2)", "why": "The yaw now survives. The ice cubes show a lit front against a lee right face, the cast falls to the southeast and there's contact at the foot, so this part is good. But the birch cube, which is the focal point, has no lee face. Its front and right faces carry the same value and the same grain, so it reads as one flat tan panel about 130 px wide where its neighbours are 85 px. It looks oversized and unlit, because the material didn't take the light (the box-mapped grain looks unlit, or emissive, on the side). This is a plan item that didn't survive."},
+      "c": {"ok": true, "where": "y 760-1350", "why": "4a declares the breather. The band renders what it promised: the bench recedes into #7D97A6 haze at the horizon, the near tiles are defocused (crop r3c1), and the block casts to the southeast. The dark lower-right floor (x 560-1080, y 1130-1350) is the declared breather's air."},
+      "d": {"ok": true, "where": "all six tiles; wall r1c1 and r1c2, bench r2c1 and r3c1, block r3c2", "why": "At 100 percent the wall gradient is grained and unbanded (round 1's stripes are gone). The blur mask on the near tiles fades without a visible edge, the wireframe lines are antialiased, and the lenticels now scatter over the face without notches on the bevels. No seams and no stair-stepping."}
+    },
+    "checklist_results": [
+      {"item": "data-breather set", "pass": true},
+      {"item": "quote in exactly five lines at the authored (reconciled) breaks, straight quotes", "pass": true},
+      {"item": "near tiles blurred, block sharp, far bench hazed", "pass": true},
+      {"item": "block bbox clear of the attribution by at least 28 px", "pass": true},
+      {"item": "the 25th cube faint, edges only", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "birch cube, x 755-885, y 905-1020", "problem": "The birch's right face isn't in lee. Front and side read as one continuous flat tan plane, so the focal cube looks oversized and unlit next to the shaded ice cubes. At the thumb it reads as a flat tan patch.", "fix": "Use MeshStandardMaterial (not Basic, emissive 0) for the birch, with map = the grain CanvasTexture (colorSpace SRGBColorSpace), color #FFFFFF, roughness 0.7. Check that the box geometry keeps per-face normals (don't merge vertices or call computeVertexNormals on a box-mapped merged mesh). The right face should land near the lee value #A8926E, about 60 percent of the front, like the ice cubes' lee."},
+      {"severity": "polish", "where": "lower left edge, x 0-60, y 1195-1240", "problem": "A clipped green station tile (#3F7A6C) glows at the frame edge and reads as a stray colour artifact. It's the only green on the frame.", "fix": "Start the visible strip at the January 7th tile or later, so the station tile falls off-frame, or drop that tile's color to the day-tile #4C6884 where it clips."},
+      {"severity": "polish", "where": "near strip, x 0-700, y 1000-1240", "problem": "The repoussoir is weak. The near tiles are about 100 px wide and leave by the left edge, not the 180-240 px tiles cut by the bottom edge that the depth frame promised, so the scale cue is modest.", "fix": "Within the reconciled camera, lower the eye from 5.2 to about 3.0 u, or extend the strip with W.tiles toward the camera so 2 or 3 tiles cross the bottom edge at 180 px or more with the 9 px CoC blur."},
+      {"severity": "polish", "where": "quote line 4, x 96-470, y 455-505", "problem": "`creating a need` still leaves a ragged notch (reconciled break accepted, since the dossier's `for` ending is barred).", "fix": "Accept it, or set the quote at 54 px so lines 1 to 3 tighten toward line 4."}
+    ],
+    "strengths": [
+      "The block now turns: a lit front against a lee side, a soft southeast cast and contact at the foot, under one light from the upper left",
+      "The wall gradient is clean and grained, with no banding",
+      "The near-tile focus pull works, and the far bench hazes to #7D97A6",
+      "The quote is Fraunces at rest with straight U+0022 marks, and the thumb reads the whole sentence and the attribution",
+      "The 25th cube is a faint wireframe standing over the snow January 14th tile, clear of the block and the attribution"
+    ],
+    "score_0_10": 7.4
+  }
+]

@@ -1,53 +1,5 @@
 {
- "sha256": "77ebc1264c10fe10a98c42380070d133c48cac8d6e628323740d6b9f219fef5a",
- "motion_check": {
-  "check": "motion_check",
-  "version": 3,
-  "file": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
-  "kind": "film",
-  "verdict": "pass",
-  "failures": [],
-  "measurements": {
-   "seconds_sampled": 35.5,
-   "samples": 71,
-   "mean_frame_change": 21.95,
-   "mean_change_after_pan_zoom": 22.02,
-   "cuts": 18,
-   "compositions": 13,
-   "composition_seconds": [
-    1.5,
-    3.0,
-    2.0,
-    2.0,
-    2.5,
-    3.0,
-    2.0,
-    1.5,
-    3.0,
-    2.5,
-    3.0,
-    1.5,
-    4.5
-   ],
-   "dominant_share": 0.127,
-   "live_motion_median": 0.0617,
-   "live_motion_mean": 0.0861,
-   "black_seconds": 0.0,
-   "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.267,
-   "opening_live_motion_median": 0.2151
-  },
-  "thresholds": {
-   "min_compositions": 3,
-   "min_shot_seconds": 1.5,
-   "max_dominant_share": 0.5,
-   "min_live_motion_median_film": 0.04,
-   "opening_seconds": 3.0,
-   "opening_first_second_min": 0.02,
-   "opening_live_motion_median_min": 0.03
-  },
-  "contact_sheet": "out/velocity/2026-12-31-velocity-2/reel_square.mp4.sheet.jpg"
- },
+ "sha256": "7ec302aff2c2a486fa963608b86b08c00c56f219d2e7755f5c0e26fbf515bc93",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -56,7 +8,7 @@
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 35.71,
+   "seconds": 35.61,
    "integrated_lufs": -15.9,
    "lra": 2.8,
    "true_peak_dbtp": -3.0,
@@ -70,18 +22,18 @@
    "voiced_seconds": 31.6,
    "voiced_span": [
     0.08,
-    34.24
+    34.22
    ],
    "bed_first_80_lufs": -19.7,
-   "bed_last_20_lufs": -20.6,
-   "bed_jump_db": -0.9,
+   "bed_last_20_lufs": -19.6,
+   "bed_jump_db": 0.1,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 31.6,
    "voice_lufs_while_speaking": -15.7,
-   "music_lufs_while_speaking": -38.1,
-   "voice_over_music_db": 22.4,
-   "music_in_pauses_lufs": -42.0,
-   "pause_music_under_voice_db": 26.3
+   "music_lufs_while_speaking": -38.2,
+   "voice_over_music_db": 22.5,
+   "music_in_pauses_lufs": -49.9,
+   "pause_music_under_voice_db": 34.2
   },
   "thresholds": {
    "lufs": [
@@ -99,5 +51,52 @@
    ],
    "pause_music_under_voice_db": 8.0
   }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-31-velocity-2/reel_square.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 35.5,
+   "samples": 71,
+   "mean_frame_change": 22.82,
+   "mean_change_after_pan_zoom": 22.96,
+   "cuts": 18,
+   "compositions": 12,
+   "composition_seconds": [
+    4.5,
+    1.5,
+    2.0,
+    2.0,
+    1.5,
+    2.5,
+    1.5,
+    1.5,
+    3.0,
+    2.5,
+    4.0,
+    4.5
+   ],
+   "dominant_share": 0.127,
+   "live_motion_median": 0.0677,
+   "live_motion_mean": 0.0986,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.1965,
+   "opening_live_motion_median": 0.1936
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-31-velocity-2/reel_square.mp4.sheet.jpg"
  }
 }

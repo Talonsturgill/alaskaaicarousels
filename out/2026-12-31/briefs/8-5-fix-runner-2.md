@@ -1,0 +1,11 @@
+# phase-runner: run 2026-12-31, phase_8.md step 3 and 4 fixes (round 2), then phase_9.md assembly
+Verdicts: out/2026-12-31/reviews/pixel-r2-critic-{1,2,3,4}.json, out/2026-12-31/flow_review.json. Scores 7.9 6.9 7.2 7.4 8.4 7.6 7.0 7.5, flow 7.2. Slide 05 ships: change only what the one-world fix below touches, and keep it the brightest.
+My direction, in order:
+1. ONE WORLD (flow major). The cover's modelled cubes are the deck's best art. Render 02's calendar strip, 05's cube row and 07's strip and cube with the same GPU scene, bevel, ice, birch and snow materials as 01, 04 and 08 (orthographic camera where the layout needs it), instead of the flat Canvas drawings. If a frame can't take it, match edge bevel, birch marks and light direction in akordmodel.js.
+2. 02 is the weakest: the strip must read as 29 standing tiles on a lit bench with real cast shadows, not a barcode. Six attachment ticks exactly. The 25th cube clear of the white tile. Lit pool through the lower band.
+3. 08 and 07: the landing. On 07 the 25th cube is an open outline just above its tile. On 08 it is filled snow white (#F4F8FF), clearly lighter than the tile, with a contact shadow.
+4. 06: body cut to "Petersburg adopted its moratorium 5 to 2, KFSK reports. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. Final approval is still owed." Same claims C87 C26 C27 C30. Locator about 460 px wide on a bench with an edge, labels off the coast and border lines. Lift the frame to mid tone.
+5. 03: one continuous hatch pass, no seams, lower right filled. 04: birch cube lit with a shaded side, 25th cube sitting in the haze. 01: soft lit patch on the left bench, "January" inside its quiet zone. 07: seam and missing bottom border fixed, one light direction.
+6. Sync copy.json strings, re-run the caption gate with --copy, fix the owed rows: aggregates.json, plan_drift (C35 on 01 and 07, C40 on 06), site_fresh when its phase allows.
+View every changed frame at full size and compare 01, 02, 05 and 07 side by side. Then run `run_cost.py review-room`: another pixel round only if it isn't AT CAP and a frame really changed design (02 first). Otherwise assemble (phase_9.md), then write the scorer's brief (phase_10.md) and return it as SPAWN.
+Two films may be rendering on this 4 core machine: render in small batches. Commit, push, checkpoint, HANDOFF.

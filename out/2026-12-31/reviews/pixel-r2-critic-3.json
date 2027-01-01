@@ -1,0 +1,151 @@
+[
+  {
+    "slide": 5,
+    "verdict": "ship",
+    "encoding_reads": "n/a, no dossier field 11a on this deck",
+    "transcription": [
+      "ALASKA.AI",
+      "05 / 08",
+      "THE WRITTEN RECORD, SO FAR",
+      "23 of 24.",
+      "Staff counted 24 written public comments. 23 supported the moratorium or opposed data centers. One opposed the moratorium. That count is from the staff presentation, before the January 14th hearing.",
+      "23 SUPPORTED THE MORATORIUM",
+      "OR OPPOSED DATA CENTERS",
+      "1 OPPOSED THE MORATORIUM",
+      "alaskaaihq.com",
+      "64°50'N 147°43'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the two rows of 24 unit cubes (23 ice, 1 birch)", "where": "x 96-893, y 885-1000", "why": "Tiles r3c1 and r3c2: every cube keeps three faces (lit top #BFEAF2, mid front #8ED8E8, lee right #4F8FA0), a 1 px lit top edge and a dark contact line under the front row. The birch has its own three tones and its lenticels follow the faces. It is the best-modelled thing on the frame. The contact shadow is weak (machine QA dL 7.2, see polish) but it is there."},
+      "c": {"ok": true, "where": "y 1000-1210 (tiles r3c1, r3c2)", "why": "Round 1's cause c is fixed. The strip is now bevelled lit slabs: a lit top, a lee front, a 1 px lit lip and a cast down and right. The two spruce station tiles and the raised snow JANUARY 14TH tile under the dashed 25th cube sit on a lit radial pool that is clearly the widest on the deck. The band has events in it. The strip runs off the left edge at x 0, which is consistent with the deck's strip-runs-off convention. One soft spot is the 150 px of pool between the rows and the strip at x 0-540, y 1005-1155 (polish below)."},
+      "d": {"ok": true, "where": "all six tiles r1c1 to r3c2", "why": "Read all six crops at native size. Cube and slab edges are crisp with no stair-stepping. The pool gradient has no banding and the grain is even and subtle. The 25th cube's hatch pitch is even with no seam, the birch marks run with the faces, there is no reserve halo round the labels or the numeral, and nothing is upscale-blurred. Crops are current."}
+    },
+    "checklist_results": [
+      {"item": "exactly 24 solid cubes, all the same size, 23 ice and 1 birch", "pass": true},
+      {"item": "the C48 OR wording whole in the body and the label", "pass": true},
+      {"item": "the 25th cube dashed and unlabelled", "pass": true},
+      {"item": "the brightest frame of the deck by mean lightness (the tonal arc peak)", "pass": true},
+      {"item": "contact shadow under every cube", "pass": true},
+      {"item": "numeral on one line", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "polish",
+        "where": "front row contact shadows and the left pool field, x 96-540, y 1000-1155 (tile r3c1)",
+        "problem": "Machine QA measures the front row's contact at dL 7.2, under the 8.0 band. 4a also said the cubes' shadows 'run down into' the strip. As rendered they stop at the cube feet, so a 150 px stretch of plain pool sits between the rows and the strip on the left half.",
+        "fix": "Darken the tight core under the front row to #06101A at 0.75. Draw the 14 px ambient as a cast skewed down and right (a parallelogram 24 px long at 0.3, blur 10) so it reads on the pool and points toward the strip."
+      },
+      {
+        "severity": "polish",
+        "where": "body line 1 end, x 800-820, y 390 (tile r1c2)",
+        "problem": "Still not fixed from round 1: line 1 ends on the bare '23' ('...public comments. 23' / 'supported...'), which splits the count from its verb.",
+        "fix": "In the COPY block, write 23&nbsp;supported. The body goes to 5 lines, inside the law."
+      },
+      {
+        "severity": "polish",
+        "where": "the 1 label's leader, x 808, y 940-975 (tile r3c2)",
+        "problem": "Still not fixed from round 1: the leader's dot lands on the birch cube's FRONT face. Field 11 says the top face, and window.__akLeaders now declares 'front face', which drifts from the spec.",
+        "fix": "End the leader at the birch top face centre (about x 808, y 937) and update the __akLeaders target to 'the birch cube, top face'."
+      },
+      {
+        "severity": "polish",
+        "where": "25th cube, x 888-960, y 928-1000 (tile r3c2)",
+        "problem": "Only the front and right faces are hachured and the top face is empty. Field 6 and 7 say three faces.",
+        "fix": "Hachure the top face too, at -41 degrees, 1 px, pitch 6 px (seed 14903)."
+      },
+      {
+        "severity": "polish",
+        "where": "JANUARY 14TH tile, x 888-968, y 1140-1200 (tile r3c2)",
+        "problem": "The raised snow tile is drawn at nearly the comment cubes' proportions, a 60 x 40 front with a deep top. At the 432 thumb it can read as a white cube in the same vocabulary as the count.",
+        "fix": "Cut its front face to 30 px and show the 0.12 u slab lip at its base, so it reads as a raised tile."
+      }
+    ],
+    "strengths": [
+      "'23 of 24.' at 165 px on one line reads instantly at the 432 thumb. Keep its size and position.",
+      "All 24 cubes are countable. The back-row tops show over the front row, and the birch is unmistakable in hue and texture.",
+      "The lit bench pool and the bevelled strip fixed round 1's flat lower third. Keep the slab lip and the cast.",
+      "The dashed, hatched, unlabelled 25th cube sits exactly over the JANUARY 14TH tile and reads as not-a-count.",
+      "The C48 OR wording is whole in the body and in the label, and the 1 label in birch #E3CFAE ties to its cube."
+    ],
+    "score_0_10": 8.4
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier field 11a on this deck",
+    "transcription": [
+      "ALASKA.AI",
+      "06 / 08",
+      "SITKA AND PETERSBURG",
+      "Two more towns,",
+      "the same question.",
+      "Petersburg adopted its moratorium 5 to 2, KFSK reports. It expires September 30th, 2027. Sitka's Assembly passed one unanimously on first reading December 29th, KCAW reports. It would run a year, with an optional six month extension. Final approval is still owed.",
+      "HEARING JANUARY 14TH",
+      "FAIRBANKS",
+      "THROUGH JUNE 30TH, 2028",
+      "PETERSBURG",
+      "EXPIRES",
+      "SEPTEMBER 30TH, 2027",
+      "NOW",
+      "2027",
+      "2028",
+      "SITKA",
+      "ONE YEAR, PLUS AN OPTIONAL SIX MONTHS, PER KCAW",
+      "START NOT SET, FINAL APPROVAL OWED",
+      "FAIRBANKS",
+      "PETERSBURG",
+      "SITKA",
+      "alaskaaihq.com",
+      "57°03'N 135°20'W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the Fairbanks time volume", "where": "x 204-885, y 685-740", "why": "Tiles r2c1 and r2c2: the cabinet-oblique extrusion keeps a lit top #BFEAF2, a front #8ED8E8, a lee end #4F8FA0 at x 871-885 and a soft cast down onto the bench, with the hatched open face fading in at the hearing end. It is the best-modelled object on the frame."},
+      "c": {"ok": false, "where": "x 560-1080, y 1090-1290 (tile r3c2)", "why": "Round 1's ruler fix landed. The Sitka ruler is now a boxwood scale with a lit top, a grained front, a lee line and a cast, and the locator is a relief plate. But the right half of the lower third, about 520 x 200 px below the Sitka tags, is plain graded pool with nothing in it. Machine QA flags the same region: top-loaded, bottom third at 72 percent of the slide's craft density, 'do not answer it with a bigger quiet zone'. The dossier's quiet zone x 420-984, y 1100-1280 is not reserved under any text and 4a declares no breather, so it counts as an eventless field."},
+      "d": {"ok": true, "where": "all six tiles r1c1 to r3c2", "why": "Read all six crops at native size. The open-face hatches are even with no pitch seam, and the soft glow where the Fairbanks hatch fades into the solid face (r2c1, design x 250-280, y 700-740) is the intended fade. The ruler's grain runs along its length and its ticks sit only on the top face. The coast rim is fine-grained, not stair-stepped, the pool has no banding, and there are no reserve edges. Crops are current."}
+    },
+    "checklist_results": [
+      {"item": "KCAW named on the Sitka lines and KFSK on Petersburg's; never 'final' for Sitka; no tally", "pass": true},
+      {"item": "the Sitka ruler does not touch the axis and carries no date", "pass": true},
+      {"item": "Petersburg's end left of Fairbanks' end by exactly 342 px (9 months)", "pass": true},
+      {"item": "the locator's three labels match the gazetteer and geo_check passes", "pass": true},
+      {"item": "every volume casts onto the bench", "pass": true},
+      {"item": "no overlaps among the Fairbanks tags, the ring and the 25th cube", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "lower third right half, x 560-1080, y 1090-1290 (tile r3c2)",
+        "problem": "Cause c. About 520 x 200 px of plain pool sits under the Sitka tags, and the locator is a 300 px plate crammed into the lower-left corner. Machine QA reads it as a dead lower zone. The frame sits top-heavy, with all its mass in the volumes and the body.",
+        "fix": "Scale the locator plate from 300 to 460 px wide, fitting AKGeo.alaskaProjection to x 96-556, y 1080-1290. Place PETERSBURG to the right of its dot with its leader running into the pool (label start about x 600, baseline 1200), and set SITKA below-left of its dot. Add a 1 px #22364A bench back edge with a lit lip at y 1090 from x 560 to 1080, and lengthen the ruler's cast shadow to 18 px so the pool carries modelled tone. In the same edit, amend the quiet zone in BUILD RECONCILIATION to x 640-984, y 1230-1280."
+      },
+      {
+        "severity": "polish",
+        "where": "locator, FAIRBANKS leader vs the 141W border, x 315-332, y 1115-1135 (tile r3c1)",
+        "problem": "Still not fixed from round 1: the FAIRBANKS leader ends on the border line, so leader and border read as one bent stroke running down to the panhandle.",
+        "fix": "Move the FAIRBANKS label 20 px right so its leader ends 8 px clear of the border. Draw the border at 0.5 alpha, 0.75 px."
+      },
+      {
+        "severity": "polish",
+        "where": "locator label SITKA, x 251-337, y 1236-1258 (tile r3c1)",
+        "problem": "The label's left edge sits on the Alaska Peninsula and Kodiak coast rim. It is a label-on-geography collision, on tonight's named weakness.",
+        "fix": "Move SITKA down 14 px and right 10 px so it sits in open water below the Gulf coast, keeping its #132433 halo. Alternatively, fix it through the enlarged locator above."
+      },
+      {
+        "severity": "polish",
+        "where": "THROUGH JUNE 30TH, 2028 tag vs the Petersburg volume top, y 770-790",
+        "problem": "The tag's baseline sits about 10 px above Petersburg's lit top, the tightest gap on the frame.",
+        "fix": "Move the Petersburg lane down 8 px (y 812-852). The axis and the Sitka group keep their positions."
+      }
+    ],
+    "strengths": [
+      "The headline breaks at sense boundaries ('Two more towns,' / 'the same question.') and reads at the 432 thumb.",
+      "The data is honest: Fairbanks ends at x 871 and Petersburg at x 529, 342 px apart, the hearing ring is at x 204, and Sitka is a length (456 + 228 px) with no date.",
+      "The Sitka ruler is now a convincing boxwood scale, half a month off the axis ticks, lying on a second plane. Keep it.",
+      "THROUGH JUNE 30TH, 2028 is now right-aligned to the volume's lee end.",
+      "The 25th cube over the hearing ring with its tick, and the knockout lane labels inside the volumes, are clean and collision-free."
+    ],
+    "score_0_10": 7.6
+  }
+]

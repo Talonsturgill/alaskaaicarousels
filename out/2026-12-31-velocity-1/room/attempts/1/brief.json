@@ -1,0 +1,91 @@
+{
+ "producer": "velocity-producer-1",
+ "proposition": "A December 30th release puts 64 next-day wildfire spread models, trained on 1,115 Canada and Alaska fires, in anyone's hands, and its authors report that short-term fire history outweighs model architecture.",
+ "viewer": "Interior Alaska residents and the fire crews who decide each summer day where a wildfire is likely to run next, scrolling LinkedIn.",
+ "payoff_frame": "The Zenodo release dated December 30th opens: code, 64 trained checkpoints and five Kaggle notebooks under the MIT License, the map of Alaska and Canada behind it.",
+ "mandatories": [
+  "Alaska and Canada map plotted from the gazetteer",
+  "64 models as a counted grid",
+  "fire history outweighs architecture hedged as the authors' report",
+  "December 30th on the release"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C13",
+   "text": "Zenodo published version 1 of the code and model checkpoints for a Canada and Alaska wildfire spread benchmark on December 30th.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "December 30, 2026"
+  },
+  {
+   "id": "C14",
+   "text": "The release holds trained checkpoints for 64 models.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "Trained checkpoints for 64 models"
+  },
+  {
+   "id": "C15",
+   "text": "The 64 models include six additional strict-split experiments.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "including six additional strict-split experiments"
+  },
+  {
+   "id": "C16",
+   "text": "The experiments use 8,131 daily image tiles.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "The experiments use 8,131 daily image tiles representing 1,115 wildfire events"
+  },
+  {
+   "id": "C17",
+   "text": "The tiles represent 1,115 wildfire events.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "The experiments use 8,131 daily image tiles representing 1,115 wildfire events"
+  },
+  {
+   "id": "C18",
+   "text": "The benchmark covers Canada and Alaska from 2015 to 2019.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "across Canada and Alaska during 2015\u20132019"
+  },
+  {
+   "id": "C19",
+   "text": "The release is published under the MIT License.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "MIT License"
+  },
+  {
+   "id": "C20",
+   "text": "The model checkpoint archive is 1.1 GB.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "02_model_checkpoints.zip: 1.1 GB"
+  },
+  {
+   "id": "C21",
+   "text": "The release includes five Kaggle notebooks for preprocessing, training and evaluation.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "five Kaggle notebooks for data preprocessing, model training and evaluation"
+  },
+  {
+   "id": "C22",
+   "text": "The study's title states that short-term fire history outweighs model architecture in next-day wildfire spread prediction.",
+   "source_url": "https://zenodo.org/doi/10.5281/zenodo.25780605",
+   "quote": "Short-term fire history outweighs model architecture in next-day wildfire spread prediction: a Canada\u2013Alaska benchmark study"
+  }
+ ],
+ "fact_check": {
+  "by": "claims-fact-checker-1",
+  "signed": [
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22"
+  ],
+  "open_flags": []
+ }
+}

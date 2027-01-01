@@ -155,8 +155,8 @@ shot('s8', 3, 18.79, 'permits', 'the moratorium bar', 'swings down across the pe
      carry='The red bar tips over into the length of the time volume.', transition='J cut')
 shot('s9', 3, 21.19, 'thirtieth', 'the moratorium volume', 'extrudes from the hearing to its end date',
      'Makes the length of the pause a solid the viewer can measure.',
-     'Seen high and wide on a month floor: an ice blue volume extrudes from a post marked IF ADOPTED at the January 14th hearing and stops at a white end post, JUNE 30TH, 2028.',
-     'One floor tick a month: the pause would start only if adopted and run about eighteen months from there.',
+     'Seen high and wide on a month floor: an ice blue volume extrudes from a post marked IF ADOPTED and stops at a white end post, JUNE 30TH, 2028.',
+     'One floor tick a month: the volume is the pause the ordinance proposes, which would run through June 30th, 2028 if adopted.',
      'wide', 'track right', 'The track runs with the leading face of the volume.', framing='wide',
      labels=[dict(id='lbl-would', carries_words='would run through', text_on_screen='WOULD RUN THROUGH'),
              dict(id='lbl-adopt', carries_words='would', text_on_screen='IF ADOPTED'),
@@ -182,9 +182,9 @@ shot('s11', 4, 25.99, 'ban', 'the Sitka one year bar', 'extends twelve dashed mo
      chars=[ch('sitka', 4, 'ban', 'extend its dashed one year bar', SK_OBJ, 'A first reading approval can still change before it is final')],
      carry='The dashed bar folds down into the Sitka page on the bench.', transition='J cut')
 shot('s11b', 4, 27.43, 'reading', 'the Sitka stamp', 'strikes FIRST READING DEC 29TH beside the Fairbanks page',
-     'Stages the contrast: Sitka has taken a first vote, Fairbanks has only introduced its rule.',
+     'Puts the two towns\' own records side by side, each stamp saying only what its claim says.',
      'Straight down on two pages on the bench: the Fairbanks page already carries its red INTRODUCED stamp, and a dashed birch stamp, FIRST READING DEC 29TH, strikes the Sitka page on the word reading.',
-     'Side by side the two stamps show how far each town has gone: Sitka one vote along and not final, Fairbanks not yet voting.',
+     'Sitka: first reading approved December 29th, per KCAW, and not final. Fairbanks: introduced December 17th, public hearing January 14th.',
      'overhead', 'slow truck', 'The slow truck keeps both pages in frame as the stamp lands.', framing='overhead',
      labels=[dict(id='lbl-first', carries_words='first reading', text_on_screen='FIRST READING DEC 29TH'),
              dict(id='lbl-towns', carries_words='Sitka', text_on_screen='FAIRBANKS SITKA')],
@@ -223,7 +223,7 @@ SUMS = [
     'BUT the ordinance is only introduced, in revised form on December 17th, so no vote has happened despite that record.',
     'BUT the borough still has its reason to press on: its comprehensive plan was last updated in 2005, before AI demand grew.',
     'THEREFORE the proposed pause on permits for large data centers would run through June 30th, 2028, if adopted.',
-    'BUT by contrast Sitka has already voted: KCAW reports a one year ban approved on first reading December 29th, while Fairbanks has only introduced its rule.',
+    'BUT Fairbanks is not the only town on this question: KCAW reports Sitka approved a one year ban on first reading December 29th, which is not final.',
     'THEREFORE, as the next step the locked voice names with Then (a step in sequence, not caused by Sitka), the Fairbanks pause goes to a public hearing on January 14th.',
 ]
 beats = []

@@ -1,0 +1,768 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "c9285c362f5a9a521e277fe0829d65a6b3963553eca6c439391ad95b9c8fcaa0",
+ "locked_utc": "2027-01-01T07:00:14Z",
+ "voice": "Sulafat",
+ "narration_sha256": "b8bb6a1b8c339fe9b2466fd9469d90c3a7887bf8c717eccb69d03089a89f1c29",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "35781fa4e4b5a16b6eddfd5f63839dfdfef4f88aa7a0acc8f2e8b3d328306b81",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Sixty four AI models predict Alaska fire spread one day ahead, tested on fires there and in Canada.",
+   "start_s": 0.15,
+   "end_s": 6.41,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/0e92c055458a3e41545c.wav",
+   "seconds": 6.5
+  },
+  {
+   "index": 1,
+   "text": "So their benchmark draws on one thousand one hundred fifteen fires, from twenty fifteen to twenty nineteen.",
+   "start_s": 6.95,
+   "end_s": 12.81,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/d1dabb0a6585fbccda5f.wav",
+   "seconds": 6.11
+  },
+  {
+   "index": 2,
+   "text": "But the authors report that short term fire history outweighs model architecture, the way each model is built.",
+   "start_s": 13.36,
+   "end_s": 19.44,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/a70cee0abe762770025f.wav",
+   "seconds": 6.31
+  },
+  {
+   "index": 3,
+   "text": "So on December thirtieth, the team released its code and the sixty four trained models online for free.",
+   "start_s": 19.97,
+   "end_s": 25.91,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/99a1bb5a5cf7761ada9e.wav",
+   "seconds": 6.18
+  },
+  {
+   "index": 4,
+   "text": "Now five Kaggle notebooks cover the preprocessing, training and testing, free to reuse under the MIT License.",
+   "start_s": 26.75,
+   "end_s": 32.97,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/388866ec0fa0701f704b.wav",
+   "seconds": 6.4
+  }
+ ],
+ "words": [
+  {
+   "w": "Sixty",
+   "norm": "sixty",
+   "start_s": 0.15,
+   "end_s": 0.61,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 0.61,
+   "end_s": 0.89,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 0.89,
+   "end_s": 1.15,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 1.15,
+   "end_s": 1.63,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "predict",
+   "norm": "predict",
+   "start_s": 1.63,
+   "end_s": 2.09,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.09,
+   "end_s": 2.69,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "fire",
+   "norm": "fire",
+   "start_s": 2.69,
+   "end_s": 2.95,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "spread",
+   "norm": "spread",
+   "start_s": 2.95,
+   "end_s": 3.27,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 3.27,
+   "end_s": 3.61,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "day",
+   "norm": "day",
+   "start_s": 3.61,
+   "end_s": 3.81,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "ahead",
+   "norm": "ahead",
+   "start_s": 3.81,
+   "end_s": 4.21,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "tested",
+   "norm": "tested",
+   "start_s": 4.59,
+   "end_s": 4.83,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 4.83,
+   "end_s": 5.01,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "fires",
+   "norm": "fires",
+   "start_s": 5.01,
+   "end_s": 5.27,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "there",
+   "norm": "there",
+   "start_s": 5.27,
+   "end_s": 5.65,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 5.65,
+   "end_s": 5.95,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 5.95,
+   "end_s": 6.07,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "Canada",
+   "norm": "canada",
+   "start_s": 6.07,
+   "end_s": 6.41,
+   "line": 0,
+   "i": 17
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 6.95,
+   "end_s": 7.15,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 7.15,
+   "end_s": 7.35,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "benchmark",
+   "norm": "benchmark",
+   "start_s": 7.35,
+   "end_s": 7.71,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "draws",
+   "norm": "draws",
+   "start_s": 7.71,
+   "end_s": 8.17,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 8.17,
+   "end_s": 8.45,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 8.45,
+   "end_s": 8.65,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 8.65,
+   "end_s": 9.25,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 9.25,
+   "end_s": 9.45,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 9.45,
+   "end_s": 9.81,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "fifteen",
+   "norm": "fifteen",
+   "start_s": 9.81,
+   "end_s": 10.35,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "fires",
+   "norm": "fires",
+   "start_s": 10.35,
+   "end_s": 10.89,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 11.17,
+   "end_s": 11.27,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 11.27,
+   "end_s": 11.59,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "fifteen",
+   "norm": "fifteen",
+   "start_s": 11.59,
+   "end_s": 11.97,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 11.97,
+   "end_s": 12.19,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 12.19,
+   "end_s": 12.43,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "nineteen",
+   "norm": "nineteen",
+   "start_s": 12.43,
+   "end_s": 12.81,
+   "line": 1,
+   "i": 34
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 13.36,
+   "end_s": 13.5,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.5,
+   "end_s": 13.66,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "authors",
+   "norm": "authors",
+   "start_s": 13.66,
+   "end_s": 14.0,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "report",
+   "norm": "report",
+   "start_s": 14.0,
+   "end_s": 14.46,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 14.46,
+   "end_s": 14.76,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "short",
+   "norm": "short",
+   "start_s": 14.76,
+   "end_s": 15.1,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "term",
+   "norm": "term",
+   "start_s": 15.1,
+   "end_s": 15.48,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "fire",
+   "norm": "fire",
+   "start_s": 15.48,
+   "end_s": 15.84,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "history",
+   "norm": "history",
+   "start_s": 15.84,
+   "end_s": 16.32,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "outweighs",
+   "norm": "outweighs",
+   "start_s": 16.32,
+   "end_s": 17.18,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "model",
+   "norm": "model",
+   "start_s": 17.18,
+   "end_s": 17.44,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "architecture",
+   "norm": "architecture",
+   "start_s": 17.44,
+   "end_s": 18.04,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.36,
+   "end_s": 18.42,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "way",
+   "norm": "way",
+   "start_s": 18.42,
+   "end_s": 18.54,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 18.54,
+   "end_s": 18.82,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "model",
+   "norm": "model",
+   "start_s": 18.82,
+   "end_s": 19.04,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 19.04,
+   "end_s": 19.26,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "built",
+   "norm": "built",
+   "start_s": 19.26,
+   "end_s": 19.44,
+   "line": 2,
+   "i": 52
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 19.97,
+   "end_s": 20.15,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 20.15,
+   "end_s": 20.33,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 20.33,
+   "end_s": 20.67,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "thirtieth",
+   "norm": "thirtieth",
+   "start_s": 20.67,
+   "end_s": 21.33,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 21.51,
+   "end_s": 21.57,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "team",
+   "norm": "team",
+   "start_s": 21.57,
+   "end_s": 21.85,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "released",
+   "norm": "released",
+   "start_s": 21.85,
+   "end_s": 22.11,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 22.11,
+   "end_s": 22.43,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "code",
+   "norm": "code",
+   "start_s": 22.43,
+   "end_s": 22.77,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 22.77,
+   "end_s": 23.11,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.11,
+   "end_s": 23.29,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "sixty",
+   "norm": "sixty",
+   "start_s": 23.29,
+   "end_s": 23.57,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 23.57,
+   "end_s": 23.81,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "trained",
+   "norm": "trained",
+   "start_s": 23.81,
+   "end_s": 24.23,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "models",
+   "norm": "models",
+   "start_s": 24.23,
+   "end_s": 24.57,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "online",
+   "norm": "online",
+   "start_s": 24.57,
+   "end_s": 25.21,
+   "line": 3,
+   "i": 68
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 25.21,
+   "end_s": 25.55,
+   "line": 3,
+   "i": 69
+  },
+  {
+   "w": "free",
+   "norm": "free",
+   "start_s": 25.55,
+   "end_s": 25.91,
+   "line": 3,
+   "i": 70
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 26.75,
+   "end_s": 26.95,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 26.95,
+   "end_s": 27.39,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "Kaggle",
+   "norm": "kaggle",
+   "start_s": 27.39,
+   "end_s": 27.85,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "notebooks",
+   "norm": "notebooks",
+   "start_s": 27.85,
+   "end_s": 28.19,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "cover",
+   "norm": "cover",
+   "start_s": 28.19,
+   "end_s": 28.57,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 28.57,
+   "end_s": 28.73,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "preprocessing",
+   "norm": "preprocessing",
+   "start_s": 28.73,
+   "end_s": 29.65,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "training",
+   "norm": "training",
+   "start_s": 29.75,
+   "end_s": 30.11,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 30.11,
+   "end_s": 30.27,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "testing",
+   "norm": "testing",
+   "start_s": 30.27,
+   "end_s": 30.67,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "free",
+   "norm": "free",
+   "start_s": 30.97,
+   "end_s": 31.13,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 31.13,
+   "end_s": 31.29,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "reuse",
+   "norm": "reuse",
+   "start_s": 31.29,
+   "end_s": 31.61,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 31.61,
+   "end_s": 31.91,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 31.91,
+   "end_s": 32.07,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "MIT",
+   "norm": "mit",
+   "start_s": 32.07,
+   "end_s": 32.33,
+   "line": 4,
+   "i": 86
+  },
+  {
+   "w": "License",
+   "norm": "license",
+   "start_s": 32.33,
+   "end_s": 32.97,
+   "line": 4,
+   "i": 87
+  }
+ ],
+ "length_s": 32.97
+}

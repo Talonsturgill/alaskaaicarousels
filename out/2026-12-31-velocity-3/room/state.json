@@ -3,22 +3,14 @@
  "version": 1,
  "edition": "2026-12-31-velocity-3",
  "lane": "velocity",
- "round": "cut",
- "attempt": 1,
+ "round": "plan",
+ "attempt": 2,
  "debate_round": 0,
- "cut_round": 1,
+ "cut_round": 0,
  "suspicious": false,
- "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
- "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
- "plan_verdict": {
-  "stage": "plan",
-  "pass": true,
-  "room_skipped": true,
-  "why": "owner, December 17th, 2026: velocity skips the animatic review",
-  "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
-  "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
-  "at": "2027-01-01T07:44:13Z"
- },
+ "plan_sha": null,
+ "voice_sha": "32774e92ddd5dd960f0939f950f4447ba5301372beff9366de9d991dc5a7f236",
+ "plan_verdict": null,
  "final": {},
  "history": [
   {
@@ -65,9 +57,57 @@
    "event": "cut failed",
    "route": "rerender",
    "fixes": 1
+  },
+  {
+   "at": "2027-01-01T08:10:54Z",
+   "round": "cut",
+   "event": "cut failed",
+   "route": "rerender",
+   "fixes": 1
+  },
+  {
+   "at": "2027-01-01T08:16:03Z",
+   "round": "cut",
+   "event": "archived",
+   "why": "the cut needs round beats",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2027-01-01T08:16:03Z",
+   "round": "beats",
+   "event": "escalated",
+   "to": "beats",
+   "rules": [
+    "A9",
+    "D9",
+    "downbeats_real_ending",
+    "hook_test",
+    "links_but_therefore",
+    "one_fact_per_sentence",
+    "pairs_mean",
+    "three_metaphors",
+    "verb_objective_obstacle"
+   ],
+   "why": "the cut needs round beats"
+  },
+  {
+   "at": "2027-01-01T08:28:49Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
+  },
+  {
+   "at": "2027-01-01T08:30:04Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "32774e92ddd5dd960f0939f950f4447ba5301372beff9366de9d991dc5a7f236",
+   "seconds": 26.03,
+   "notes": [
+    "locked over budget: A11: the takes read at 151 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
+   ]
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [
   {
    "sha256": "e283fb026e10a57c9c2c19ca0fc4d3c8d1f63db448c98013246b4fe42c128c22",
@@ -85,10 +125,50 @@
    "at": "2027-01-01T07:45:58Z",
    "fixes": 1,
    "scored": false
+  },
+  {
+   "sha256": "4c60905f5b1a7dfb3ccb555bb194e709badc1ba05acca45e555c2b00f1bdf4cc",
+   "video": "out/velocity/2026-12-31-velocity-3/build/final.mp4",
+   "voice_only_sha256": "86a39b1592be0b04f01a72f6754caa2bca89df49820221d27fcdfc30087f959a",
+   "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+   "square_sha256": "0626cf23735655f34ab6328c61ec50514dd95cf342882a4d1dbbba11ce9505f7",
+   "square": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
+   "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
+   "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 2,
+   "review_round": 0,
+   "at": "2027-01-01T08:10:54Z",
+   "fixes": 1,
+   "scored": false
+  },
+  {
+   "sha256": "4c60905f5b1a7dfb3ccb555bb194e709badc1ba05acca45e555c2b00f1bdf4cc",
+   "video": "out/velocity/2026-12-31-velocity-3/build/final.mp4",
+   "voice_only_sha256": "86a39b1592be0b04f01a72f6754caa2bca89df49820221d27fcdfc30087f959a",
+   "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+   "square_sha256": "0626cf23735655f34ab6328c61ec50514dd95cf342882a4d1dbbba11ce9505f7",
+   "square": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
+   "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
+   "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
+   "total": 68,
+   "hard_fails": [
+    "A9",
+    "D9"
+   ],
+   "cut_round": 3,
+   "review_round": 1,
+   "at": "2027-01-01T08:16:03Z",
+   "fixes": 9,
+   "scored": true
   }
  ],
  "panel": "judge",
  "deadline_utc": "2027-01-01T10:02:47Z",
  "voice_lines": 5,
- "animatic_plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616"
+ "animatic_plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
+ "panel_done": false,
+ "best_plan_total": null,
+ "revoices": 1
 }
