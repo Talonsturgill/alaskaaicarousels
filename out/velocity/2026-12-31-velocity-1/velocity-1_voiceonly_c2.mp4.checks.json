@@ -1,0 +1,87 @@
+{
+ "sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "voice_only": true,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 34.9,
+   "integrated_lufs": -16.0,
+   "lra": 1.9,
+   "true_peak_dbtp": -2.6,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -15.0,
+   "first_second_lufs": -14.4,
+   "first_1_5_seconds_lufs": -14.6,
+   "longest_silence_seconds": 0.6,
+   "voice_map": "none"
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 35.0,
+   "samples": 70,
+   "mean_frame_change": 9.89,
+   "mean_change_after_pan_zoom": 10.39,
+   "cuts": 12,
+   "compositions": 12,
+   "composition_seconds": [
+    1.5,
+    2.5,
+    3.0,
+    2.5,
+    1.5,
+    2.5,
+    1.5,
+    2.0,
+    3.5,
+    3.0,
+    6.5,
+    4.0
+   ],
+   "dominant_share": 0.186,
+   "live_motion_median": 0.0557,
+   "live_motion_mean": 0.0668,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.0771,
+   "opening_live_motion_median": 0.0455
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4.sheet.jpg"
+ }
+}

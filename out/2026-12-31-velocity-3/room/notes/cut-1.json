@@ -2,27 +2,85 @@
  "stage": "cut",
  "cut_round": 1,
  "video": "out/velocity/2026-12-31-velocity-3/build/final.mp4",
- "sha256": "e283fb026e10a57c9c2c19ca0fc4d3c8d1f63db448c98013246b4fe42c128c22",
- "voice_only_sha256": "dc846d53172d0be9a13ea3a71221ca0dd1588dfbaef146bc68e8d0de234517ad",
+ "sha256": "1772bbc803e21829e6cd8ba82cdfcefd72cc0fb6abd7c3ef37ff13345be94822",
+ "voice_only_sha256": "ab5bbd573359b133da6c51c45fe73fefd75585adf3d9bb1e233cdf1c8125231f",
  "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
- "square_sha256": "8251189909762d29cc0ed297c67f8af2a37d8ee95b8231cb123881f1db3f7e9f",
+ "square_sha256": "0c10ba4807f6ec902cb3384103f33af3e496c38a91c917e428389b885f78ccaf",
  "square": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
- "plan_sha": "2eba5d2a5e61ff071b5a869a302316075ea755f2b7d325595d274a7ecd198616",
- "voice_sha": "e425bcf335a82c665cb2220f4e7af003f791197a375c78ef469bcede6e41d4e4",
- "total": 0,
+ "plan_sha": "4e8283a386c2e56e218a0a96ce330513aef86c9f3064c4f87ffaabf46c925da8",
+ "voice_sha": "32774e92ddd5dd960f0939f950f4447ba5301372beff9366de9d991dc5a7f236",
+ "total": 71,
  "bar": 85,
- "hard_fails": [],
- "transcript_match": 0.963,
+ "hard_fails": [
+  "T4"
+ ],
+ "transcript_match": 0.969,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "T4",
+   "problem": "judge hard fail T4: During the s7 tilt the sign-off sheet carries its REVIEWED label at about y 1370 to 1415 and FINAL SAY at about y 1560 to 1605, under the y 1248 safe line (read off /home/user/velocity-worktree/out/velocity/2026-12-31-velocity-3/build/cut_stills/f0425.png). In the same frame the caption card sits over the sheet's FOUND BY AI row. By f0440 (14.667 s) the labels are back inside, with the caption over the FINAL SAY box.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Question 1 fails. The first 3 s are 'Alaska and Hawaiian's cargo reached sixty nine point...' over a jet loading cargo (f0000, f0045, f0091) with WHO HAS THE FINAL SAY? at 1.24 s, and 'final say' on what is never said. A cold viewer at 3.0 s can't say this film is about maintenance AI, because AI is first spoken at 10.88 s and first drawn at 10.5 s (s6). Questions 2 to 4 pass: the stake is cargo, the question is who decides, and frame 0 is a big jet with a moving belt.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (Two links are turn words with no real turn. b1 to b2 ('Now maintenance teams...', 7.97 s): the cargo total has no contrast or cause with maintenance AI, it is another fact from the same review (AND THEN). b4 to b5 ('People still make the final decisions', 22.59 s): deciding follows reviewing, so the link is AND, not BUT.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l5 at 22.59 s ('People still make the final decisions on those aircraft issues') restates l3 at 13.64 s ('the AI doesn't get the final say on what it finds'). Both tell the single source fact C05 'employees ... making final decisions', so l5 carries no new fact (S4).)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_signal_per_word",
+   "problem": "judge: no on One signal per key word (On 'million' at 4.525 s (s2) three signals land together: the camera push ('The push lands with the stamp', camera.motivated_by), the 69.7 MILLION POUNDS stamp, and a hit sfx. P6 allows one.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "entrances_fit",
+   "problem": "judge: no on Entrances from E1 to E6 and fit their use (s8 at 17.55 s is labeled E3 (a cut on action into a close framing) but it is a wide framing. s10 at 22.83 s is labeled E1 (already there) but the arm arrives from the frame edge. The codes don't match how the shots are staged.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (C11 breach at 4.525 s (s2): the camera push peak and the 69.7 MILLION POUNDS text entrance peak on the same frame (plan s2 camera.motivated_by 'The push lands with the stamp'; action.peak_s 4.525).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (The voice locked at 151 wpm, under 160 (brief, known and accepted). The 0.7 s pause before l5 is fine.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
   }
  ],
  "pass": false,
- "review_round": 0,
- "at": "2027-01-01T07:45:58Z",
- "next": "cut"
+ "review_round": 2,
+ "at": "2027-01-01T09:09:32Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-31-velocity-3/build/final.mp4",
+  "sha256": "1772bbc803e21829e6cd8ba82cdfcefd72cc0fb6abd7c3ef37ff13345be94822",
+  "voice_only": "out/velocity/2026-12-31-velocity-3/build/final_pinterest.mp4",
+  "voice_only_sha256": "ab5bbd573359b133da6c51c45fe73fefd75585adf3d9bb1e233cdf1c8125231f",
+  "square": "out/velocity/2026-12-31-velocity-3/build/final_square.mp4",
+  "square_sha256": "0c10ba4807f6ec902cb3384103f33af3e496c38a91c917e428389b885f78ccaf",
+  "total": 71,
+  "hard_fails": [
+   "T4"
+  ]
+ },
+ "next": "passed"
 }

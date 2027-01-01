@@ -977,6 +977,8 @@ const V149Block: React.FC<Props> = ({film, shot, frame}) => {
       <Defs />
       {body}
       <Air f={f} />
+      {/* repaint the caption band every frame: without damage here the browser reused a stale buffer under the caption card on alternate frames (f0404 to f0407 in silent_final) */}
+      <rect x={0} y={1080} width={W} height={200} fill="#000000" opacity={0.004 + (f % 2) * 0.002} />
     </svg>
   );
 };

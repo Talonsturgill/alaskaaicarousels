@@ -889,7 +889,7 @@ const S13: React.FC<{f: number; film: FilmData; from: number; end: number}> = ({
   const mit = resolveAt({line: 'l5', word: 'MIT'}, film.timing);
   const inn = E((f - from) / 12);
   const leave = E((f - (end - 9)) / 8);
-  const card = inn * (1 - leave);
+  const card = inn * (1 - clamp01(leave * 2.5));
   const a = E((f - fr + 2) / 7);
   const b = E((f - reuse + 2) / 7);
   const st = back((f - mit + 1) / 8);
@@ -906,7 +906,7 @@ const S13: React.FC<{f: number; film: FilmData; from: number; end: number}> = ({
       <g transform={`translate(540 ${py}) scale(${k}) translate(-540 -500)`}>
         <Balance f={f} ang={ang} lit={lit} />
       </g>
-      <g opacity={card} transform={`translate(0 ${(1 - inn) * 60 + leave * 120})`}>
+      <g opacity={card} transform={`translate(0 ${(1 - inn) * 60 + 0})`}>
         <rect x={182} y={732} width={720} height={380} rx={18} fill="#000" opacity={0.35} />
         <rect x={170} y={720} width={720} height={380} rx={18} fill={PAPER} />
         <rect x={170} y={720} width={720} height={14} rx={7} fill={TEAL} />

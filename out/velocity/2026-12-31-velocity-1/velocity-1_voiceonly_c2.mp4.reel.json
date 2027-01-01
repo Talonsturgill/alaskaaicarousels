@@ -1,0 +1,117 @@
+{
+  "path": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "seconds": 34.9,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-31-velocity-1/build/silent_c2b.mp4",
+  "slides": 0,
+  "starts": [
+    0.13,
+    6.935,
+    13.355,
+    19.965,
+    26.75
+  ],
+  "audio": true,
+  "music": "",
+  "track_id": "",
+  "music_log": "kept",
+  "credit": "",
+  "credit_drawn": false,
+  "credit_from_s": 33.0,
+  "credit_drawn_text": "Music \"Edn\" by Shaggy Haggard / Internet Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-31-velocity-1/narration.json",
+  "narration": [
+    "Sixty four AI models predict Alaska fire spread one day ahead, tested on fires there and in Canada.",
+    "So their benchmark draws on one thousand one hundred fifteen fires, from twenty fifteen to twenty nineteen.",
+    "But the authors report that short term fire history outweighs model architecture, the way each model is built.",
+    "So on December thirtieth, the team released its code and the sixty four trained models online for free.",
+    "Now five Kaggle notebooks cover the preprocessing, training and testing, free to reuse under the MIT License."
+  ],
+  "heard": [
+    "64 AI models predict Alaska Fire Spread one day ahead, tested on fires there and in Canada.",
+    "So their benchmark draws on 1115 fires from 2015 to 2019.",
+    "but the author's report that short-term fire history outweighs model architecture. The way each model is built.",
+    "So on December 30, the team released its code and the 64 trained models online for free.",
+    "Now 5 Kaggle Notebooks cover the pre-processing, training, and testing, free to reuse under the MIT license."
+  ],
+  "voice_seconds": 31.5,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -39.6,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 100.1,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -0.7,
+  "pause_under_voice_db": 23.7,
+  "voiced": [
+    [
+      0.16,
+      6.52
+    ],
+    [
+      6.94,
+      12.98
+    ],
+    [
+      13.36,
+      19.6
+    ],
+    [
+      19.98,
+      26.08
+    ],
+    [
+      26.78,
+      33.1
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-31-velocity-1/velocity-1_film_c2.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.0,
+    "samples": 70,
+    "mean_frame_change": 9.91,
+    "mean_change_after_pan_zoom": 10.43,
+    "cuts": 12,
+    "compositions": 12,
+    "composition_seconds": [
+      1.5,
+      2.5,
+      3.0,
+      2.5,
+      1.5,
+      2.5,
+      1.5,
+      2.0,
+      3.5,
+      3.0,
+      6.5,
+      4.0
+    ],
+    "dominant_share": 0.186,
+    "live_motion_median": 0.056,
+    "live_motion_mean": 0.0671,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0776,
+    "opening_live_motion_median": 0.0456
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.3,
+    "first_second_lufs": -14.3,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 2.0,
+    "voice_over_music_db": 22.3
+  },
+  "lufs": -16.0,
+  "square_path": "out/velocity/2026-12-31-velocity-1/velocity-1_square_c2.mp4",
+  "voice_only_check": "pass",
+  "voice_only_path": "out/velocity/2026-12-31-velocity-1/velocity-1_voiceonly_c2.mp4",
+  "sha256": "c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a"
+}

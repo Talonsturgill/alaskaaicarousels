@@ -1,25 +1,17 @@
-# handoff: 2026-12-31-velocity-1 (wildfire spread models), PRE-JUDGE fix done, waiting for the judge
+# handoff: 2026-12-31-velocity-1 (wildfire spread models), FIX after cut 1 done, waiting for the judge (cut 2, the last round)
 
-Room: round `render`, cut_round 0, revoices 0. Nothing was submitted to the room in this fix. The plan, words, voice and track (shaggy_haggard_edn, music_log "kept") are unchanged. No Gemini takes were spent.
+Room: round `render`, review_round 1, round_cap 2, revoices 1 (the count the room shows). Beats resubmitted (new payoff_frame), voice re-locked from the same takes (same voice sha c9285c36..., no Gemini take), plan submitted and validated clean, animatic measured (preflight 97) and the room moved straight to render. `approved` exits 0. Gemini: 7 paid takes used for this post, so 11 left. Track: shaggy_haggard_edn ("Edn"), music_log "kept".
 
-Done (all in out/velocity/2026-12-31-velocity-1/):
-- Kit reinstalled with the 48 px ILLUSTRATION tag (PlanFilm TAG_PX 48, plate y 252 to 318, x about 505 to 900). I waited for the other film's render to finish before each install.
-- build/custom/V1Fire.tsx changes:
-  - s2: the NEXT DAY EDGE label moved to baseline y 1058 (leader ends at y 1000), clear of the Aleutians. The brief said 25.9 s, but the label is in s2, at about 3.5 to 4.2 s.
-  - s7: the balance now tips the burn pan DOWN on "outweighs" (lerp -5 to -15). Before, it tipped UP, which showed the opposite of the line. PAST DAYS OF BURN label moved to baseline 392.
-  - s10: the code window drifts from y 345 to 325 (it used to drift to 310, into the tag). CHECKPOINTS label follows it.
-  - s11: the top network nodes moved from y 330 to 372 (they used to sit inside the tag's x range).
-- Text sizes checked in full frames: every word is 48 px or more. Labels are 48 to 56, the release record 48 to 60, captions 64, the credit 50 (deck_reel Archivo condensed), the tag 48. Every camera scale is 1 or more.
-- RENDER BUG FOUND: with --concurrency 2 the engine left stale frames. Every other frame from frame 995 to the end kept the last caption "License." (it showed as a ghost under the credit in the old cut), plus s13 frames from 936. A render with --concurrency 1 is clean and matches the stills. The cut uses build/silent_final.mp4, rendered with 1 worker. The bad render is kept as build/silent_c2_flicker.mp4. The kit or engine should be looked at (Captions returns null once the last card ends).
-- video_kit voice produced the film, square and voice-only cuts. sound_check and motion_check pass on all three and the checks sidecars match the sha256 values.
-  - film 8a9d25bbeea74d8be91d4806b5a7655fb59a96178410f0906475560dbf74650a
-  - square f53778cb2cac665dd5d67876d6a183352aa39721a41015a50ee0872974aeef01
-  - voice-only 38cccc4b041f92fffb14baaeed5d8bcf6b227a385d2c1592b07b08443df7a390
-- Pin re-composed. It is byte-identical in pixels to the last one (pin.jpg).
-- cut_stills/ resampled: 53 frames covering every shot's first and last second, with the index rebuilt. The old sets are in build/cut_stills_r0 and build/cut_stills_flicker.
-- Judge brief /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-3-judge-velocity-1.md updated: new sha256 values, the absolute stills index path, and a pre-judge fix section.
+Done and locked (out/velocity/2026-12-31-velocity-1/):
+- scene_plan.json (built by build/make_plan2.py). New hook question: "What counts more in calling tomorrow's fire edge, the model or the fire's own history?", answered at 16.32 s. The cast is the models only, all E1. key_idea_metaphors gives three candidates and notes gives the reason for the pick.
+- build/custom/V1Fire.tsx: a Balance component (left pan burn history, right pan the 64 cells) in s1, s7, s8 and s13. s8 rewires the cells on the raised pan. Carries are drawn at 7.11, 9.55, 10.85, 13.68, 17.05, 21.71, 26.82 and 30.8 s. The s6 years are hidden until lit. Darker reds for contrast. The s13 card fades without dropping into the credit.
+- build/film.json: 'License.' ends at 32.83 so the last caption ends before the 33.0 s credit.
+- build/silent_c2.mp4 (1 worker), then build/silent_c2b.mp4 (the last 9 frames spliced in from single-frame stills by build/tools/capfix.py). flicker.py shows 1 isolated hit at frame 488 (the designed shake). The caption band matches fresh stills at every card change, with no stale cards in this render.
+- Cut 2: velocity-1_film_c2.mp4 295e29d0d1833b7e190de36171ea33cf3b2e9637572158891775bf8147df5d21; velocity-1_square_c2.mp4 (window 168:1080) 4cec684c08c0c376765944500bf2e2e0ebc56b7a5400c66d0276c60c0593fc3c; velocity-1_voiceonly_c2.mp4 c101a241501c6633eec8c705eeeb343f41eaf7e0f22b1c5b30dd8939ebcf180a. Sound and motion pass on all three.
+- cut_stills_c2/index.json (80 frames). pin_art.png is the new balance hero. pin.jpg was re-composed with the title "Alaska wildfire study finds fire history outweighs model design", 64, "trained fire spread models, free to reuse".
+- Cut 1 is kept under its own names: velocity-1_film.mp4, square, voiceonly, cut_score.json, film_review.json, cut_stills/. Cut 1's plan, kit, tsx, film.json, pin and handoff are in build/c1/.
+- Judge brief: /home/user/alaskaaicarousels/out/2026-12-31/briefs/4.6-9-judge-velocity-1.md (it has the `cut` command).
 
-Next: the judge scores the cut. Then the orchestrator runs `director_room.py cut ... --score` as written in the judge brief.
-Open notes: the music credit starts at 33.0 s while the last caption runs to about 33.12 s, so they overlap for 0.1 s. Line 2 carries three numbers in the signed text (one_fact_per_sentence).
-Never claim: 50 m tiles, the slope/EVI/LAI ablations, the Alaska share of the 1,115 fires, that any agency uses these models, that the authors are from Alaska, that anyone can reproduce the results, or that the models were "trained on" all 1,115 fires.
-Gemini takes left: 13 for this post.
+Next: the judge scores cut 2 (to a new file, e.g. cut_score_c2.json). Then the orchestrator runs `director_room.py cut ... --score` as written in the judge brief. This is the round cap, so the room releases the better cut.
+Open notes: links_but_therefore, stake_line and one_fact_per_sentence come from the signed words and can't be fixed in the picture. The caption chunker splits "one thousand / one hundred fifteen" across two cards.
+Never claim: any accuracy figure, 50 m tiles, the ablations, the Alaska share of the 1,115 fires, that an agency uses these models, that the authors are from Alaska, that anyone reproduced the results, or that the models were "trained on" all 1,115 fires. The study is a Canada and Alaska benchmark, not Alaska alone.
